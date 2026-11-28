@@ -83,6 +83,11 @@ the Notebook Practice Protocol format (`notebook.py`).
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -e ".[dev]"
 
+# Entry points: installed console script, or the equivalent module form
+.venv/bin/hand-script --help
+.venv/bin/hand-script --version
+.venv/bin/python -m hand_script --version
+
 # Verify manifest and SHA-256 digests of preserved Space files
 .venv/bin/hand-script manifest --repo-root .
 
@@ -114,11 +119,62 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 .venv/bin/hand-script render-atlas -o sheets/hand_script_atlas.html
 ```
 
+## Command reference
+
+`hand-script` is the installed console script; `python -m hand_script` is the
+same entry point. Every command accepts `-h` / `--help`. The query and validator
+commands also accept `--json`; the render commands write to stdout when
+`-o` / `--output` is omitted.
+
+| Command | Purpose | Arguments and options |
+| --- | --- | --- |
+| `manifest` | Inspect the manifest; with `--repo-root`, verify preserved SHA-256 digests | `--repo-root PATH`, `--json` |
+| `scripts` | List writing systems or a sequencing track | `--track ID`, `--json` |
+| `check-interference ID...` | Flag lookalike groups and concurrency-cap overruns | `--cap N` (default 2), `--json` |
+| `inspect-text TEXT` | Show codepoints, categories, and combining marks | `--skip-whitespace`, `--json` |
+| `languages` | Query the comparative language map | `--family`, `--tier`, `--script`, `--status`, `--json` |
+| `canon` | Query the staged linguistics meta-canon | `--stage`, `--subfield`, `--json` |
+| `network` | Query typed lexical and translation edges | `--cluster`, `--relation`, `--json` |
+| `plan-session ID` | Build a six-step notebook practice plan | `--minutes N` (6–120, default 20), `--passage REF`, `--json` |
+| `check-log FILE` | Validate and summarize a Notebook Protocol JSONL log | `--json`; one `hand-script.practice-session/1` object per line |
+| `check-renderings FILE` | Audit rendering records for staleness and export gates | `--sources-json FILE` (`{source_id: sha256}`), `--json`; file is an array of `hand-script.rendering/1` records |
+| `glyph-sheet ID` | Render an exemplar glyph sheet | `--boxes N` (default 10), `-o/--output FILE` |
+| `practice-sheet` | Render the canonical opening-passage sheet | `--ref REF` (repeatable), `--rows N` (1–5, default 2), `-o/--output FILE` |
+| `render-atlas` | Render the standalone comparative atlas | `-o/--output FILE` |
+| `sheets ID\|all` | Write letter and line-copy HTML sheets | `--out DIR` (default `sheets`) |
+| `packet ID\|all` | Write weekly packet HTML | `--out DIR` (default `packets`), `--file LOG`, `--date YYYY-MM-DD` |
+| `log add ID` | Append one sitting to the practice log | `--minutes`, `--characters`, `--lines`, `--focus`, `--note`, `--date` |
+| `log summary` | Show totals, per-script totals, and streaks | Use `log --file PATH` before `add` or `summary` |
+
+`sheets` and `packet` take alphabet-data IDs (the JSON files with a `letters`
+table: `arabic`, `devanagari`, `greek`, `hebrew`, `hiragana`). `glyph-sheet`,
+`plan-session`, and the validator commands take the typology IDs printed by
+`scripts`. `check-log` reads the Notebook Protocol format from `notebook.py`,
+not the append-only format written by `log add`. The log path for `log` and
+`packet` comes from `--file`, then `$HAND_SCRIPT_LOG`, then
+`data/practice-log.jsonl`.
+
+Given a protocol log and a renderings array in those formats, the two validator
+commands are:
+
+```bash
+.venv/bin/hand-script check-log sessions.jsonl
+.venv/bin/hand-script check-renderings renderings.json --sources-json sources.json
+```
+
 ## Verification
 
-Verified locally across Python `3.11`, `3.12`, and `3.13` (`ruff check .`,
-`ruff format --check .`, and `pytest` — 40 passed per interpreter).
-`.github/workflows/ci.yml` mirrors the exact local `3.11` / `3.12` / `3.13`
-verification matrix. (History: the PR #1 CI runs of 2026-11-16 died at provisioning
-with `runner_id 0` — the repo was private then and the account's payments had
-failed; the repo went public 2026-11-18, so CI now runs on the public-repo tier.)
+Run the same checks locally before changing code:
+
+```bash
+.venv/bin/ruff check .
+.venv/bin/ruff format --check .
+.venv/bin/pytest  # 40 tests
+```
+
+Verified locally across Python `3.11`, `3.12`, and `3.13` (40 passed per
+interpreter). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+runners currently cannot start under the account's billing settings, so a
+pending or skipped Actions run is not verification. (History: the PR #1 CI runs
+of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public
+2026-11-18.)
