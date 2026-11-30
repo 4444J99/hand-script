@@ -1,0 +1,277 @@
+{
+  "id": "old-english",
+  "name": "Old English (insular)",
+  "direction": "ltr",
+  "order": 6,
+  "font": "'Junicode','Palatino Linotype','Times New Roman',serif",
+  "reason": "Beowulf and Caedmon's Hymn in the insular hand: the Latin letters plus four that Latin lacks (æ, ð, þ, ƿ) and the insular g (ᵹ). Not Middle English; that stays in 4444J99/chaucer.",
+  "copy_lines": [
+    {
+      "source": "Beowulf 1",
+      "text": "Hƿæt ƿe Gardena in geardagum",
+      "gloss": "Listen! We have heard of the Spear-Danes in the days of old"
+    },
+    {
+      "source": "Caedmon's Hymn 1",
+      "text": "Nu sculon herigean heofonrices ƿeard",
+      "gloss": "Now we must praise the guardian of the heavenly kingdom"
+    },
+    {
+      "source": "Lord's Prayer (West Saxon)",
+      "text": "Fæder ure þu þe eart on heofonum",
+      "gloss": "Our Father, you who are in heaven"
+    }
+  ],
+  "letters": [
+    {
+      "upper": "A",
+      "lower": "a",
+      "name": "a",
+      "sound": "/ɑ/ short, /ɑː/ long (ā)",
+      "practice": [
+        "A",
+        "a"
+      ]
+    },
+    {
+      "upper": "Æ",
+      "lower": "æ",
+      "name": "æsc (ash)",
+      "sound": "/æ/ as in cat",
+      "practice": [
+        "Æ",
+        "æ"
+      ]
+    },
+    {
+      "upper": "B",
+      "lower": "b",
+      "name": "b",
+      "sound": "/b/",
+      "practice": [
+        "B",
+        "b"
+      ]
+    },
+    {
+      "upper": "C",
+      "lower": "c",
+      "name": "c",
+      "sound": "/k/, or /tʃ/ next to front vowels (cild = child)",
+      "practice": [
+        "C",
+        "c"
+      ]
+    },
+    {
+      "upper": "D",
+      "lower": "d",
+      "name": "d",
+      "sound": "/d/",
+      "practice": [
+        "D",
+        "d"
+      ]
+    },
+    {
+      "upper": "Ð",
+      "lower": "ð",
+      "name": "eth",
+      "sound": "/θ/ or /ð/ (th); same sound as thorn",
+      "practice": [
+        "Ð",
+        "ð"
+      ]
+    },
+    {
+      "upper": "E",
+      "lower": "e",
+      "name": "e",
+      "sound": "/e/",
+      "practice": [
+        "E",
+        "e"
+      ]
+    },
+    {
+      "upper": "F",
+      "lower": "f",
+      "name": "f",
+      "sound": "/f/, /v/ between vowels",
+      "practice": [
+        "F",
+        "f"
+      ]
+    },
+    {
+      "upper": "G",
+      "lower": "g",
+      "name": "g (Carolingian)",
+      "sound": "/g/ before back vowels",
+      "practice": [
+        "G",
+        "g"
+      ]
+    },
+    {
+      "upper": "Ᵹ",
+      "lower": "ᵹ",
+      "name": "g (insular, yogh-like)",
+      "sound": "/g/, /j/, /ɣ/; the Old English scribe's usual g",
+      "practice": [
+        "Ᵹ",
+        "ᵹ"
+      ]
+    },
+    {
+      "upper": "H",
+      "lower": "h",
+      "name": "h",
+      "sound": "/h/, /x/ after a vowel",
+      "practice": [
+        "H",
+        "h"
+      ]
+    },
+    {
+      "upper": "I",
+      "lower": "i",
+      "name": "i",
+      "sound": "/i/",
+      "practice": [
+        "I",
+        "i"
+      ]
+    },
+    {
+      "upper": "L",
+      "lower": "l",
+      "name": "l",
+      "sound": "/l/",
+      "practice": [
+        "L",
+        "l"
+      ]
+    },
+    {
+      "upper": "M",
+      "lower": "m",
+      "name": "m",
+      "sound": "/m/",
+      "practice": [
+        "M",
+        "m"
+      ]
+    },
+    {
+      "upper": "N",
+      "lower": "n",
+      "name": "n",
+      "sound": "/n/",
+      "practice": [
+        "N",
+        "n"
+      ]
+    },
+    {
+      "upper": "O",
+      "lower": "o",
+      "name": "o",
+      "sound": "/o/",
+      "practice": [
+        "O",
+        "o"
+      ]
+    },
+    {
+      "upper": "P",
+      "lower": "p",
+      "name": "p",
+      "sound": "/p/",
+      "practice": [
+        "P",
+        "p"
+      ]
+    },
+    {
+      "upper": "R",
+      "lower": "r",
+      "name": "r",
+      "sound": "/r/ (trilled)",
+      "practice": [
+        "R",
+        "r"
+      ]
+    },
+    {
+      "upper": "S",
+      "lower": "s",
+      "name": "s",
+      "sound": "/s/, /z/ between vowels",
+      "practice": [
+        "S",
+        "s"
+      ]
+    },
+    {
+      "upper": "T",
+      "lower": "t",
+      "name": "t",
+      "sound": "/t/",
+      "practice": [
+        "T",
+        "t"
+      ]
+    },
+    {
+      "upper": "Þ",
+      "lower": "þ",
+      "name": "thorn",
+      "sound": "/θ/ or /ð/ (th); runic in origin",
+      "practice": [
+        "Þ",
+        "þ"
+      ]
+    },
+    {
+      "upper": "U",
+      "lower": "u",
+      "name": "u",
+      "sound": "/u/",
+      "practice": [
+        "U",
+        "u"
+      ]
+    },
+    {
+      "upper": "Ƿ",
+      "lower": "ƿ",
+      "name": "wynn",
+      "sound": "/w/; runic in origin, looks like p",
+      "practice": [
+        "Ƿ",
+        "ƿ"
+      ]
+    },
+    {
+      "upper": "X",
+      "lower": "x",
+      "name": "x",
+      "sound": "/ks/",
+      "practice": [
+        "X",
+        "x"
+      ]
+    },
+    {
+      "upper": "Y",
+      "lower": "y",
+      "name": "y",
+      "sound": "/y/ (rounded i, as French u)",
+      "practice": [
+        "Y",
+        "y"
+      ]
+    }
+  ]
+}

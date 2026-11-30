@@ -65,6 +65,7 @@ class PacketTests(unittest.TestCase):
             self.assertEqual(len(names), len(scripts.available()))
             self.assertIn("greek-week-2026-11-16.html", names)
             self.assertIn("latin-week-2026-11-16.html", names)
+            self.assertIn("old-english-week-2026-11-16.html", names)
 
 
 if __name__ == "__main__":

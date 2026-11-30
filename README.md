@@ -21,9 +21,9 @@ and deterministic printable A4 HTML handwriting sheets.
 ### Repository Layout
 
 - `docs/perplexity/` — Verbatim preserved Space artifacts (`HS-M001-project-manifest.md`, `HS-M001-inventory.json`, `HS-F001-F002-preservation-report.md`) and `PROVENANCE.md` with verified SHA-256 digests.
-- `src/hand_script/data/` — Five structured JSON registries, plus five alphabet
+- `src/hand_script/data/` — Five structured JSON registries, plus seven alphabet
   data files (`arabic.json`, `devanagari.json`, `greek.json`, `hebrew.json`,
-  `hiragana.json`) with letter inventories for the printable sheets, log, and
+  `hiragana.json`, `latin.json`, `old-english.json`) with letter inventories for the printable sheets, log, and
   weekly packet below:
   - `project_manifest.json` (`hand-script.manifest/1`): 12 native Perplexity threads, 3 imported ChatGPT exports, 3 SHA-256-verified repo documents, 3 audited unrecovered claims, and component status parity.
   - `scripts.json` (`hand-script.scripts/1`): 14 writing systems typed under Daniels & Bright (1996) (`alphabet`, `abjad`, `abugida`, `syllabary`, `morphographic`, `featural`), 4 ruling geometries (`four-line`, `abjad-rtl`, `head-line`, `square-grid`), ductus notes, exemplar glyphs, and 3 coexisting sequencing tracks (`kanji-first-stack`, `greek-first-protocol`, `typological-distance`).
@@ -147,7 +147,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `log summary` | Show totals, per-script totals, and streaks | Use `log --file PATH` before `add` or `summary` |
 
 `sheets` and `packet` take alphabet-data IDs (the JSON files with a `letters`
-table: `arabic`, `devanagari`, `greek`, `hebrew`, `hiragana`). `glyph-sheet`,
+table: `arabic`, `devanagari`, `greek`, `hebrew`, `hiragana`, `latin`, `old-english`). `glyph-sheet`,
 `plan-session`, and the validator commands take the typology IDs printed by
 `scripts`. `check-log` reads the Notebook Protocol format from `notebook.py`,
 not the append-only format written by `log add`. The log path for `log` and
@@ -169,11 +169,10 @@ Run the same checks locally before changing code:
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
-.venv/bin/pytest  # 40 tests
+.venv/bin/pytest  # 42 tests
 ```
 
-Verified locally across Python `3.11`, `3.12`, and `3.13` (40 passed per
-interpreter). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+Last verified locally on one interpreter (42 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public

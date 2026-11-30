@@ -70,6 +70,23 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(len(set(forms)), 52, "latin duplicate practice forms")
         self.assertEqual(d["direction"], "ltr")
 
+    def test_old_english_has_insular_letters_and_copy_lines(self):
+        d = scripts.load("old-english")
+        self.assertEqual(d["direction"], "ltr")
+        self.assertEqual(len(d["letters"]), 25)
+        lowers = {letter["lower"] for letter in d["letters"]}
+        self.assertTrue({"æ", "ð", "þ", "ƿ", "ᵹ"} <= lowers)
+        forms = [f for letter in d["letters"] for f in letter["practice"]]
+        self.assertEqual(len(forms), len(set(forms)), "old-english duplicate forms")
+        texts = [c["text"] for c in d["copy_lines"]]
+        self.assertIn("Nu sculon herigean heofonrices ƿeard", texts)
+        for item in d["copy_lines"]:
+            self.assertTrue(item["source"] and item["gloss"])
+        html = sheets.letter_sheet(d)
+        for ch in "æðþƿ":
+            self.assertIn(ch, html)
+        self.assertIn("Hƿæt", sheets.copy_sheet(d))
+
     def test_arabic_names_distinct(self):
         names = [letter["name"] for letter in scripts.load("arabic")["letters"]]
         self.assertEqual(len(set(names)), 28)
@@ -86,7 +103,15 @@ class SheetTests(unittest.TestCase):
                 names,
                 sorted(
                     f"{i}-{k}.html"
-                    for i in ["arabic", "devanagari", "greek", "hebrew", "hiragana", "latin"]
+                    for i in [
+                        "arabic",
+                        "devanagari",
+                        "greek",
+                        "hebrew",
+                        "hiragana",
+                        "latin",
+                        "old-english",
+                    ]
                     for k in ("copy", "letters")
                 ),
             )

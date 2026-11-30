@@ -48,8 +48,9 @@ the owner's "minutes or characters practiced" metric and the 10-minute daily min
 1. Plan + data-driven sheet generator + Greek and Hebrew letter/copy sheets — shipped PR 2.
 2. Practice log CLI with summaries and streaks — shipped in the follow-up PR.
 3. Arabic, Devanagari, Hiragana sheets (data files only) — shipped PR 4.
-4. Latin data file (26 bicameral letters, Aeneid 1.1 and Gallic War 1.1 copy lines) + printable Latin/Italian-hand sheet + tests — this run (PR pending).
+4. Latin data file (26 bicameral letters, Aeneid 1.1 and Gallic War 1.1 copy lines) + printable Latin/Italian-hand sheet + tests — shipped PR 11.
+5. Old English insular letters (25 letters incl. æ ð þ ƿ and insular ᵹ; Beowulf 1, Caedmon's Hymn, Lord's Prayer copy lines) + printable sheets `sheets/old-english-letters.html` and `sheets/old-english-copy.html` + tests — this run.
 
-Next slice (open): Old English insular letters (þ, ð, æ, ƿ) as a data file + printable sheet + tests, then Persian; then extend `sheets all` / `packet all` coverage check for every script.
+Next slice (open): Persian (Arabic script plus پ چ ژ گ) as a data file + printable sheet + tests, then Italian chancery-hand model lines and Cyrillic; then extend `sheets all` / `packet all` coverage check for every script.
 
 Out of scope for now: translation workflow, audio, OCR/feedback on scans.
