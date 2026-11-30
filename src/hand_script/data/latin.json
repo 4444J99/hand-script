@@ -1,0 +1,204 @@
+{
+  "id": "latin",
+  "name": "Latin",
+  "direction": "ltr",
+  "order": 2,
+  "font": "'Palatino Linotype','Times New Roman',serif",
+  "reason": "Virgil, Cicero, the Vulgate: 26 bicameral letters. The Italian hand writes the same letters sloped and joined — one alphabet, two hands (roman print and italic cursive).",
+  "letters": [
+    {
+      "upper": "A",
+      "lower": "a",
+      "name": "a",
+      "sound": "/a/",
+      "practice": ["A", "a"]
+    },
+    {
+      "upper": "B",
+      "lower": "b",
+      "name": "b",
+      "sound": "/b/",
+      "practice": ["B", "b"]
+    },
+    {
+      "upper": "C",
+      "lower": "c",
+      "name": "c",
+      "sound": "/k/ (always hard, as in cat)",
+      "practice": ["C", "c"]
+    },
+    {
+      "upper": "D",
+      "lower": "d",
+      "name": "d",
+      "sound": "/d/",
+      "practice": ["D", "d"]
+    },
+    {
+      "upper": "E",
+      "lower": "e",
+      "name": "e",
+      "sound": "/e/",
+      "practice": ["E", "e"]
+    },
+    {
+      "upper": "F",
+      "lower": "f",
+      "name": "f",
+      "sound": "/f/",
+      "practice": ["F", "f"]
+    },
+    {
+      "upper": "G",
+      "lower": "g",
+      "name": "g",
+      "sound": "/ɡ/ (always hard, as in go)",
+      "practice": ["G", "g"]
+    },
+    {
+      "upper": "H",
+      "lower": "h",
+      "name": "h",
+      "sound": "/h/",
+      "practice": ["H", "h"]
+    },
+    {
+      "upper": "I",
+      "lower": "i",
+      "name": "i",
+      "sound": "/iː/ (vowel); consonant /j/ as in yam",
+      "practice": ["I", "i"]
+    },
+    {
+      "upper": "J",
+      "lower": "j",
+      "name": "j",
+      "sound": "/j/ (consonantal i; medieval letter)",
+      "practice": ["J", "j"]
+    },
+    {
+      "upper": "K",
+      "lower": "k",
+      "name": "k",
+      "sound": "/k/ (rare; mostly in Kalendae)",
+      "practice": ["K", "k"]
+    },
+    {
+      "upper": "L",
+      "lower": "l",
+      "name": "l",
+      "sound": "/l/",
+      "practice": ["L", "l"]
+    },
+    {
+      "upper": "M",
+      "lower": "m",
+      "name": "m",
+      "sound": "/m/",
+      "practice": ["M", "m"]
+    },
+    {
+      "upper": "N",
+      "lower": "n",
+      "name": "n",
+      "sound": "/n/",
+      "practice": ["N", "n"]
+    },
+    {
+      "upper": "O",
+      "lower": "o",
+      "name": "o",
+      "sound": "/o/",
+      "practice": ["O", "o"]
+    },
+    {
+      "upper": "P",
+      "lower": "p",
+      "name": "p",
+      "sound": "/p/",
+      "practice": ["P", "p"]
+    },
+    {
+      "upper": "Q",
+      "lower": "q",
+      "name": "q",
+      "sound": "/k/ (always before u)",
+      "practice": ["Q", "q"]
+    },
+    {
+      "upper": "R",
+      "lower": "r",
+      "name": "r",
+      "sound": "/r/ (tapped)",
+      "practice": ["R", "r"]
+    },
+    {
+      "upper": "S",
+      "lower": "s",
+      "name": "s",
+      "sound": "/s/",
+      "practice": ["S", "s"]
+    },
+    {
+      "upper": "T",
+      "lower": "t",
+      "name": "t",
+      "sound": "/t/",
+      "practice": ["T", "t"]
+    },
+    {
+      "upper": "U",
+      "lower": "u",
+      "name": "u",
+      "sound": "/uː/ (vowel); consonant /w/ as in wine",
+      "practice": ["U", "u"]
+    },
+    {
+      "upper": "V",
+      "lower": "v",
+      "name": "v",
+      "sound": "/w/ in classical Latin; /v/ in later pronunciation",
+      "practice": ["V", "v"]
+    },
+    {
+      "upper": "W",
+      "lower": "w",
+      "name": "w",
+      "sound": "/w/ (double-u, medieval letter)",
+      "practice": ["W", "w"]
+    },
+    {
+      "upper": "X",
+      "lower": "x",
+      "name": "x",
+      "sound": "/ks/",
+      "practice": ["X", "x"]
+    },
+    {
+      "upper": "Y",
+      "lower": "y",
+      "name": "y",
+      "sound": "/y/ (Greek loans)",
+      "practice": ["Y", "y"]
+    },
+    {
+      "upper": "Z",
+      "lower": "z",
+      "name": "z",
+      "sound": "/z/ (Greek loans)",
+      "practice": ["Z", "z"]
+    }
+  ],
+  "copy_lines": [
+    {
+      "source": "Aeneid 1.1",
+      "text": "Arma virumque cano, Troiae qui primus ab oris",
+      "gloss": "I sing of arms and the man who first came from the shores of Troy"
+    },
+    {
+      "source": "Gallic War 1.1",
+      "text": "Gallia est omnis divisa in partes tres",
+      "gloss": "All Gaul is divided into three parts"
+    }
+  ]
+}
