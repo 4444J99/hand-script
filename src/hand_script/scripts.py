@@ -23,6 +23,8 @@ class ScriptRegistryError(ValueError):
 
 @dataclass(frozen=True)
 class ExemplarGlyph:
+    """One example glyph with its name, phonetic or semantic value and form note."""
+
     glyph: str
     name: str
     value: str
@@ -31,6 +33,8 @@ class ExemplarGlyph:
 
 @dataclass(frozen=True)
 class ScriptSpec:
+    """One writing system with its typology, ruling, ductus notes and exemplars."""
+
     id: str
     name: str
     typology: str
@@ -47,6 +51,8 @@ class ScriptSpec:
 
 @dataclass(frozen=True)
 class SequencingTrack:
+    """One competing order in which scripts can be learned."""
+
     id: str
     source: str
     description: str
@@ -55,6 +61,8 @@ class SequencingTrack:
 
 @dataclass(frozen=True)
 class InterferenceReport:
+    """Result of checking a concurrent script selection for interference."""
+
     selected_scripts: tuple[str, ...]
     active_count: int
     group_collisions: dict[str, tuple[str, ...]]
@@ -65,6 +73,8 @@ class InterferenceReport:
 
 @dataclass(frozen=True)
 class ScriptCatalog:
+    """Validated `scripts.json` catalog of writing systems and sequencing tracks."""
+
     schema: str
     typology_authority: str
     sequencing_note: str
@@ -72,9 +82,15 @@ class ScriptCatalog:
     scripts: tuple[ScriptSpec, ...]
 
     def by_id(self) -> dict[str, ScriptSpec]:
+        """Index the scripts by id."""
         return {script.id: script for script in self.scripts}
 
     def get_script(self, script_id: str) -> ScriptSpec:
+        """Return the script with `script_id`.
+
+        Raises:
+            KeyError: If no script has that id.
+        """
         lookup = self.by_id()
         if script_id not in lookup:
             known = ", ".join(sorted(lookup))
@@ -82,6 +98,11 @@ class ScriptCatalog:
         return lookup[script_id]
 
     def get_track(self, track_id: str) -> SequencingTrack:
+        """Return the sequencing track with `track_id`.
+
+        Raises:
+            KeyError: If no track has that id.
+        """
         for track in self.tracks:
             if track.id == track_id:
                 return track
@@ -108,6 +129,15 @@ def _require_str_list(mapping: dict[str, Any], key: str, ctx: str) -> tuple[str,
 
 
 def parse_script_catalog(raw: dict[str, Any]) -> ScriptCatalog:
+    """Validate a decoded `scripts.json` document and build a `ScriptCatalog`.
+
+    Args:
+        raw: Parsed JSON object.
+
+    Raises:
+        ScriptRegistryError: If the document breaks a typology, direction, ruling
+            or script-reference invariant.
+    """
     if not isinstance(raw, dict):
         raise ScriptRegistryError("scripts root must be a JSON object")
     schema = _require_str(raw, "schema", "scripts")
@@ -209,6 +239,7 @@ def parse_script_catalog(raw: dict[str, Any]) -> ScriptCatalog:
 
 
 def load_script_catalog(path: Path | None = None) -> ScriptCatalog:
+    """Load and validate the script catalog from `path` or the packaged data."""
     if path is None:
         raw_text = (
             resources.files("hand_script.data").joinpath("scripts.json").read_text(encoding="utf-8")
@@ -318,6 +349,15 @@ def available() -> list[str]:
 
 
 def load(script_id: str) -> dict:
+    """Load one alphabet data file by script id.
+
+    Returns:
+        The decoded alphabet document (`letters`, `direction`, `font`, ...).
+
+    Raises:
+        KeyError: If no data file exists for the id.
+        ValueError: If the document declares an unknown direction.
+    """
     root = resources.files("hand_script") / "data"
     path = root / f"{script_id}.json"
     if not path.is_file():

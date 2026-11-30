@@ -21,6 +21,7 @@ def level_for(minutes: int) -> int:
 
 
 def forms(script: dict) -> list[dict]:
+    """Flatten a script's letters into one dict per written form."""
     out = []
     for letter in script["letters"]:
         for f in letter["practice"]:
@@ -38,10 +39,12 @@ def week_letters(script: dict, week_index: int) -> list[list[dict]]:
 
 
 def week_index(first_day: date, monday: date) -> int:
+    """Weeks elapsed from `first_day` to `monday`, never negative."""
     return max(0, (monday - first_day).days // 7)
 
 
 def monday_of(day: date) -> date:
+    """Return the Monday of the week containing `day`."""
     return day - timedelta(days=day.weekday())
 
 
@@ -67,6 +70,16 @@ def _answer_key(items: list[dict], rtl: bool) -> str:
 
 
 def packet(script: dict, entries: list[dict], today: date) -> str:
+    """Render one week's printable packet for a script.
+
+    Args:
+        script: Alphabet data as returned by `scripts.load`.
+        entries: Practice log entries used for the progress summary and drill level.
+        today: Any day in the target week.
+
+    Returns:
+        A complete HTML document.
+    """
     sid = script["id"]
     mine = [e for e in entries if e["script"] == sid]
     minutes = sum(e["minutes"] for e in mine)

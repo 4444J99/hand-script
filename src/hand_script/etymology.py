@@ -30,6 +30,8 @@ class EtymologyError(ValueError):
 
 @dataclass(frozen=True)
 class LexicalNode:
+    """One root or lexeme in the lexical network."""
+
     id: str
     kind: str
     family: str
@@ -42,6 +44,8 @@ class LexicalNode:
 
 @dataclass(frozen=True)
 class ConceptCluster:
+    """A named concept cluster that groups related lexical edges."""
+
     id: str
     title: str
     summary: str
@@ -49,6 +53,8 @@ class ConceptCluster:
 
 @dataclass(frozen=True)
 class LexicalEdge:
+    """A typed, evidence-backed link between two lexical nodes."""
+
     cluster: str
     source: str
     target: str
@@ -59,6 +65,8 @@ class LexicalEdge:
 
 @dataclass(frozen=True)
 class PracticePassage:
+    """A canonical passage used as handwriting copying practice."""
+
     ref: str
     work: str
     language: str
@@ -72,6 +80,8 @@ class PracticePassage:
 
 @dataclass(frozen=True)
 class LexicalNetwork:
+    """Validated `lexical_network.json`: nodes, clusters, edges and passages."""
+
     schema: str
     design_rule: str
     nodes: tuple[LexicalNode, ...]
@@ -80,14 +90,22 @@ class LexicalNetwork:
     passages: tuple[PracticePassage, ...]
 
     def nodes_by_id(self) -> dict[str, LexicalNode]:
+        """Index the network nodes by id."""
         return {node.id: node for node in self.nodes}
 
     def clusters_by_id(self) -> dict[str, ConceptCluster]:
+        """Index the concept clusters by id."""
         return {cluster.id: cluster for cluster in self.clusters}
 
     def get_cluster_edges(
         self, cluster_id: str, *, relation: str | None = None
     ) -> tuple[LexicalEdge, ...]:
+        """Return the edges in one cluster, optionally limited to one relation.
+
+        Raises:
+            KeyError: If the cluster id is unknown.
+            EtymologyError: If `relation` is not a valid relation label.
+        """
         if cluster_id not in self.clusters_by_id():
             known = ", ".join(sorted(self.clusters_by_id()))
             raise KeyError(f"unknown cluster '{cluster_id}' (known: {known})")
@@ -100,12 +118,18 @@ class LexicalNetwork:
         )
 
     def edges_for_node_ids(self, node_ids: tuple[str, ...]) -> tuple[LexicalEdge, ...]:
+        """Return every edge touching any of the given node ids."""
         focus = set(node_ids)
         if not focus:
             return ()
         return tuple(edge for edge in self.edges if edge.source in focus or edge.target in focus)
 
     def get_passage(self, ref: str) -> PracticePassage:
+        """Return the practice passage with `ref`.
+
+        Raises:
+            KeyError: If no passage has that ref.
+        """
         for passage in self.passages:
             if passage.ref == ref:
                 return passage
@@ -123,6 +147,18 @@ def _require_str(mapping: dict[str, Any], key: str, ctx: str) -> str:
 def parse_lexical_network(
     raw: dict[str, Any], script_catalog: ScriptCatalog | None = None
 ) -> LexicalNetwork:
+    """Validate a decoded `lexical_network.json` file into a `LexicalNetwork`.
+
+    Also enforces the historical invariants: `cognate` edges may not cross
+    families and `word_formation` edges may not cross languages.
+
+    Args:
+        raw: Parsed JSON object.
+        script_catalog: Catalog used to resolve script references; loaded if omitted.
+
+    Raises:
+        EtymologyError: If the document breaks a structural or historical rule.
+    """
     if not isinstance(raw, dict):
         raise EtymologyError("lexical network root must be a JSON object")
     schema = _require_str(raw, "schema", "network")
@@ -294,6 +330,7 @@ def parse_lexical_network(
 def load_lexical_network(
     path: Path | None = None, script_catalog: ScriptCatalog | None = None
 ) -> LexicalNetwork:
+    """Load and validate the lexical network from `path` or the packaged data."""
     if path is None:
         raw_text = (
             resources.files("hand_script.data")

@@ -8,6 +8,8 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class CodepointInfo:
+    """Unicode properties of a single character."""
+
     char: str
     codepoint: str
     name: str
@@ -20,12 +22,19 @@ class CodepointInfo:
 
 @dataclass(frozen=True)
 class GraphemeBreakdown:
+    """One visible grapheme cluster: a base character plus its combining marks."""
+
     surface: str
     base: CodepointInfo
     marks: tuple[CodepointInfo, ...]
 
 
 def inspect_codepoint(ch: str) -> CodepointInfo:
+    """Describe one character's codepoint, name, category and combining behaviour.
+
+    Raises:
+        ValueError: If `ch` is not exactly one character.
+    """
     if len(ch) != 1:
         raise ValueError(f"expected single Unicode character, got length {len(ch)}")
     cp = ord(ch)
