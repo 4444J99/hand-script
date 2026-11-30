@@ -37,6 +37,7 @@ def _write_output(content: str, output_path: Path | None) -> None:
 
 
 def cmd_sheets(args: argparse.Namespace) -> int:
+    """Write a letter sheet and a line-copy sheet per script into `args.out`."""
     ids = scripts.available() if args.script == "all" else [args.script]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -54,6 +55,7 @@ def _log_path(args: argparse.Namespace) -> Path:
 
 
 def cmd_log_add(args: argparse.Namespace) -> int:
+    """Record one practice sitting in the log file chosen by `_log_path`."""
     day = date.fromisoformat(args.date) if args.date else date.today()
     entry = log.make_entry(
         day, args.script, args.minutes, args.characters, args.lines, args.focus, args.note
@@ -64,12 +66,14 @@ def cmd_log_add(args: argparse.Namespace) -> int:
 
 
 def cmd_log_summary(args: argparse.Namespace) -> int:
+    """Print totals, per-script breakdown and streaks for the practice log."""
     entries = log.read(_log_path(args))
     print(log.format_summary(log.summarize(entries, date.today())))
     return 0
 
 
 def cmd_packet(args: argparse.Namespace) -> int:
+    """Write one weekly packet HTML file per script into `args.out`."""
     ids = scripts.available() if args.script == "all" else [args.script]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -83,6 +87,7 @@ def cmd_packet(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the `hand-script` parser with every subcommand wired up."""
     parser = argparse.ArgumentParser(
         prog="hand-script",
         description=(
@@ -245,6 +250,14 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the CLI and return a process exit status.
+
+    Args:
+        argv: Argument list to parse; defaults to `sys.argv[1:]`.
+
+    Returns:
+        0 on success, 2 for a user error such as an unknown script or bad value.
+    """
     parser = build_parser()
     args = parser.parse_args(argv)
 

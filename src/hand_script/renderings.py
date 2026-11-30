@@ -35,6 +35,8 @@ class RenderingError(ValueError):
 
 @dataclass(frozen=True)
 class PermissionAxes:
+    """The five independent permission gates a public export must pass."""
+
     editorial_pool: str
     registration_status: str
     author_clearance: str
@@ -44,6 +46,8 @@ class PermissionAxes:
 
 @dataclass(frozen=True)
 class ScriptRenderingRecord:
+    """One version-bound rendering of source text into another script."""
+
     schema: str
     rendering_id: str
     source_id: str
@@ -60,6 +64,8 @@ class ScriptRenderingRecord:
 
 @dataclass(frozen=True)
 class RenderingAuditResult:
+    """Outcome of auditing one rendering for staleness and public export."""
+
     rendering_id: str
     source_id: str
     is_stale: bool
@@ -80,6 +86,16 @@ def parse_rendering_record(
     ctx: str = "rendering",
     valid_scripts: set[str] | None = None,
 ) -> ScriptRenderingRecord:
+    """Validate one decoded rendering record.
+
+    Args:
+        raw: Decoded JSON value for one record.
+        ctx: Prefix used in error messages.
+        valid_scripts: Script ids to accept for `target_script`; any when omitted.
+
+    Raises:
+        RenderingError: If the record breaks the schema or a permission axis.
+    """
     if not isinstance(raw, dict):
         raise RenderingError(f"{ctx}: record must be a JSON object")
     schema = _require_str(raw, "schema", ctx)
@@ -215,6 +231,12 @@ def audit_rendering(
 def load_renderings(
     path: Path, catalog: ScriptCatalog | None = None
 ) -> tuple[ScriptRenderingRecord, ...]:
+    """Read and validate a JSON array of rendering records from `path`.
+
+    Raises:
+        RenderingError: If the file is not a JSON array, a record is invalid, or
+            two records share a rendering id.
+    """
     cat = catalog or load_script_catalog()
     valid_scripts = set(cat.by_id())
     raw = json.loads(path.read_text(encoding="utf-8"))

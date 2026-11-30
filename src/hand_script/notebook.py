@@ -74,6 +74,8 @@ class NotebookError(ValueError):
 
 @dataclass(frozen=True)
 class PlannedStep:
+    """One protocol step with its minute allocation and instruction."""
+
     step_id: str
     minutes: int
     instruction: str
@@ -81,6 +83,8 @@ class PlannedStep:
 
 @dataclass(frozen=True)
 class SessionPlan:
+    """A 6-step notebook practice session sized to one script."""
+
     script_id: str
     script_name: str
     total_minutes: int
@@ -94,6 +98,8 @@ class SessionPlan:
 
 @dataclass(frozen=True)
 class PracticeLogEntry:
+    """One validated session entry from a Notebook Protocol JSONL log."""
+
     schema: str
     date: str
     script_id: str
@@ -111,6 +117,21 @@ def plan_session(
     passage_ref: str | None = None,
     catalog: ScriptCatalog | None = None,
 ) -> SessionPlan:
+    """Split `minutes` across the 6 protocol steps for one script.
+
+    Args:
+        script_id: Target script id from the catalog.
+        minutes: Total session length; must be between 6 and 120.
+        passage_ref: Optional practice passage to record on the plan.
+        catalog: Catalog to look the script up in; loaded if omitted.
+
+    Returns:
+        A plan whose step minutes sum exactly to `minutes`.
+
+    Raises:
+        NotebookError: If `minutes` is out of range.
+        KeyError: If the script id is unknown.
+    """
     if minutes < 6 or minutes > 120:
         raise NotebookError("session duration must be between 6 and 120 minutes")
     cat = catalog or load_script_catalog()
@@ -154,6 +175,16 @@ def parse_practice_log_entry(
     line_no: int = 1,
     valid_scripts: set[str] | None = None,
 ) -> PracticeLogEntry:
+    """Validate one decoded session log entry.
+
+    Args:
+        raw: Decoded JSON value for one log line.
+        line_no: Line number used in error messages.
+        valid_scripts: Script ids to accept; any id is accepted when omitted.
+
+    Raises:
+        NotebookError: If the entry breaks the practice-session schema.
+    """
     ctx = f"line {line_no}"
     if not isinstance(raw, dict):
         raise NotebookError(f"{ctx}: log entry must be a JSON object")
@@ -216,6 +247,11 @@ def parse_practice_log_entry(
 def load_practice_log(
     path: Path, catalog: ScriptCatalog | None = None
 ) -> tuple[PracticeLogEntry, ...]:
+    """Read and validate a Notebook Protocol JSONL log from `path`.
+
+    Raises:
+        NotebookError: If a line is not valid JSON or fails entry validation.
+    """
     cat = catalog or load_script_catalog()
     valid_scripts = set(cat.by_id())
     entries: list[PracticeLogEntry] = []
@@ -232,6 +268,7 @@ def load_practice_log(
 
 
 def summarize_practice_log(entries: tuple[PracticeLogEntry, ...]) -> dict[str, Any]:
+    """Roll session entries up into totals per script and overall."""
     by_script: dict[str, dict[str, Any]] = {}
     for entry in entries:
         bucket = by_script.setdefault(

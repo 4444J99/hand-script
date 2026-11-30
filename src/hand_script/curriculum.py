@@ -21,6 +21,8 @@ class CurriculumError(ValueError):
 
 @dataclass(frozen=True)
 class LanguageFamily:
+    """One language family in the comparative map."""
+
     id: str
     name: str
     region: str
@@ -28,6 +30,8 @@ class LanguageFamily:
 
 @dataclass(frozen=True)
 class HistoricalPathway:
+    """One labelled route from a language to the founding texts copied from it."""
+
     id: str
     label: str
     founding_texts: tuple[str, ...]
@@ -36,6 +40,8 @@ class HistoricalPathway:
 
 @dataclass(frozen=True)
 class LanguageEntry:
+    """One language with its family, tier, scripts and historical pathways."""
+
     id: str
     name: str
     family: str
@@ -48,6 +54,8 @@ class LanguageEntry:
 
 @dataclass(frozen=True)
 class LanguageMap:
+    """Validated `languages.json` registry: families plus language entries."""
+
     schema: str
     source_note: str
     families: tuple[LanguageFamily, ...]
@@ -61,6 +69,17 @@ class LanguageMap:
         script: str | None = None,
         archive_status: str | None = None,
     ) -> tuple[LanguageEntry, ...]:
+        """Return the language entries matching every filter that was given.
+
+        Args:
+            family: Keep only entries in this family id.
+            tier: Keep only entries at this study tier (1-3).
+            script: Keep only entries written in this script id.
+            archive_status: Keep only `turn6-core` or `archive-expansion` entries.
+
+        Returns:
+            Matching entries in registry order.
+        """
         out: list[LanguageEntry] = []
         for lang in self.languages:
             if family is not None and lang.family != family:
@@ -75,6 +94,7 @@ class LanguageMap:
         return tuple(out)
 
     def count_audit(self) -> dict[str, int]:
+        """Return the language and family counts used to audit the "18 languages" claim."""
         core = [lang for lang in self.languages if lang.archive_status == "turn6-core"]
         expansion = [lang for lang in self.languages if lang.archive_status == "archive-expansion"]
         core_families = {lang.family for lang in core}
@@ -89,6 +109,8 @@ class LanguageMap:
 
 @dataclass(frozen=True)
 class CanonWork:
+    """One foundational linguistics work and the stage and subfield it belongs to."""
+
     id: str
     authors: str
     title: str
@@ -100,6 +122,8 @@ class CanonWork:
 
 @dataclass(frozen=True)
 class LinguisticsCanon:
+    """Validated `linguistics_canon.json`: staged works plus the canon's own caveat."""
+
     schema: str
     caveat: str
     stages: tuple[str, ...]
@@ -109,6 +133,11 @@ class LinguisticsCanon:
     def filter_works(
         self, *, stage: str | None = None, subfield: str | None = None
     ) -> tuple[CanonWork, ...]:
+        """Return the canon works matching the given stage and subfield.
+
+        Raises:
+            CurriculumError: If the stage or subfield is not one the canon defines.
+        """
         if stage is not None and stage not in self.stages:
             raise CurriculumError(
                 f"unknown stage '{stage}' (expected one of {', '.join(self.stages)})"
@@ -135,6 +164,15 @@ def _require_str(mapping: dict[str, Any], key: str, ctx: str) -> str:
 def parse_language_map(
     raw: dict[str, Any], script_catalog: ScriptCatalog | None = None
 ) -> LanguageMap:
+    """Validate a decoded `languages.json` document and build a `LanguageMap`.
+
+    Args:
+        raw: Parsed JSON object.
+        script_catalog: Catalog used to resolve script references; loaded if omitted.
+
+    Raises:
+        CurriculumError: If the document breaks a structural or reference invariant.
+    """
     if not isinstance(raw, dict):
         raise CurriculumError("languages root must be a JSON object")
     schema = _require_str(raw, "schema", "languages")
@@ -246,6 +284,7 @@ def parse_language_map(
 def load_language_map(
     path: Path | None = None, script_catalog: ScriptCatalog | None = None
 ) -> LanguageMap:
+    """Load and validate the language map from `path` or the packaged data."""
     if path is None:
         raw_text = (
             resources.files("hand_script.data")
@@ -258,6 +297,7 @@ def load_language_map(
 
 
 def parse_linguistics_canon(raw: dict[str, Any]) -> LinguisticsCanon:
+    """Validate a decoded `linguistics_canon.json` document into a `LinguisticsCanon`."""
     if not isinstance(raw, dict):
         raise CurriculumError("canon root must be a JSON object")
     schema = _require_str(raw, "schema", "canon")
@@ -330,6 +370,7 @@ def parse_linguistics_canon(raw: dict[str, Any]) -> LinguisticsCanon:
 
 
 def load_linguistics_canon(path: Path | None = None) -> LinguisticsCanon:
+    """Load and validate the linguistics canon from `path` or the packaged data."""
     if path is None:
         raw_text = (
             resources.files("hand_script.data")

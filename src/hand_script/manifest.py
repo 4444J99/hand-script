@@ -24,6 +24,8 @@ class ManifestError(ValueError):
 
 @dataclass(frozen=True)
 class SpaceInfo:
+    """The Perplexity Space these artifacts were preserved from."""
+
     platform: str
     id: str
     slug: str
@@ -32,12 +34,16 @@ class SpaceInfo:
 
 @dataclass(frozen=True)
 class RelatedRepository:
+    """Another repository plus the scope boundary that separates it from this one."""
+
     repo: str
     boundary: str
 
 
 @dataclass(frozen=True)
 class SourceThread:
+    """One native Space thread recorded in the manifest."""
+
     id: str
     manifest_id: str | None
     platform: str
@@ -52,6 +58,8 @@ class SourceThread:
 
 @dataclass(frozen=True)
 class ExternalExport:
+    """One imported ChatGPT export recorded in the manifest."""
+
     manifest_id: str
     platform: str
     date: str
@@ -65,6 +73,8 @@ class ExternalExport:
 
 @dataclass(frozen=True)
 class ImportedDocument:
+    """A preserved document and the SHA-256 digest its file must match."""
+
     id: str
     path: str
     sha256: str
@@ -72,6 +82,8 @@ class ImportedDocument:
 
 @dataclass(frozen=True)
 class UnrecoveredClaim:
+    """A claim whose source artifact was never exported, plus its mitigation."""
+
     source: str
     claimed_artifact: str
     status: str
@@ -80,6 +92,8 @@ class UnrecoveredClaim:
 
 @dataclass(frozen=True)
 class ComponentSpec:
+    """One project component and its implementation status."""
+
     name: str
     module: str | None
     status: str
@@ -87,6 +101,8 @@ class ComponentSpec:
 
 @dataclass(frozen=True)
 class ProjectManifest:
+    """Validated `project_manifest.json` provenance record."""
+
     schema: str
     project: str
     description: str
@@ -99,6 +115,7 @@ class ProjectManifest:
     components: tuple[ComponentSpec, ...]
 
     def summary_counts(self) -> dict[str, Any]:
+        """Return the counts and component-status breakdown the `manifest` command prints."""
         by_status: dict[str, int] = {}
         for comp in self.components:
             by_status[comp.status] = by_status.get(comp.status, 0) + 1
@@ -135,6 +152,15 @@ def _validate_sha256(value: str, ctx: str) -> str:
 
 
 def parse_manifest(raw: dict[str, Any]) -> ProjectManifest:
+    """Validate a decoded `project_manifest.json` document into a `ProjectManifest`.
+
+    Args:
+        raw: Parsed JSON object.
+
+    Raises:
+        ManifestError: If the document breaks a structural, UUID, digest or
+            component-status invariant.
+    """
     if not isinstance(raw, dict):
         raise ManifestError("manifest root must be a JSON object")
     schema = _require_str(raw, "schema", "manifest")
@@ -340,6 +366,7 @@ def parse_manifest(raw: dict[str, Any]) -> ProjectManifest:
 
 
 def load_manifest(path: Path | None = None) -> ProjectManifest:
+    """Load and validate the project manifest from `path` or the packaged data."""
     if path is None:
         raw_text = (
             resources.files("hand_script.data")

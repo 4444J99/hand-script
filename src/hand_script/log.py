@@ -21,6 +21,21 @@ def make_entry(
     focus: str = "",
     note: str = "",
 ) -> dict:
+    """Build one validated log entry for a day of practice.
+
+    Args:
+        day: Practice date.
+        script: Script id; stored lowercased.
+        minutes: Minutes practised.
+        characters: Characters written.
+        lines: Lines written.
+        focus: Glyphs or forms drilled.
+        note: Free-form note.
+
+    Raises:
+        ValueError: If a counter is negative, all counters are zero, or the
+            script is blank.
+    """
     if minutes < 0 or characters < 0 or lines < 0:
         raise ValueError("minutes, characters and lines must be >= 0")
     if minutes == 0 and characters == 0 and lines == 0:
@@ -39,12 +54,21 @@ def make_entry(
 
 
 def append(path: Path, entry: dict) -> None:
+    """Append one entry as a JSON line, creating the parent directory if needed."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 
 def read(path: Path) -> list[dict]:
+    """Read and validate a JSONL practice log.
+
+    Returns:
+        The entries in file order, or an empty list if the file does not exist.
+
+    Raises:
+        ValueError: If a line is not valid JSON or fails entry validation.
+    """
     if not path.exists():
         return []
     out = []
@@ -98,6 +122,7 @@ def streaks(entries: list[dict], today: date) -> tuple[int, int]:
 
 
 def summarize(entries: list[dict], today: date) -> dict:
+    """Aggregate log entries into totals, daily-minimum status and streaks."""
     per = defaultdict(lambda: {"minutes": 0, "characters": 0, "lines": 0, "days": set()})
     by_day = defaultdict(int)
     for e in entries:
@@ -123,6 +148,7 @@ def summarize(entries: list[dict], today: date) -> dict:
 
 
 def format_summary(s: dict) -> str:
+    """Render a `summarize` result as the multi-line text the CLI prints."""
     out = [
         f"sittings {s['sittings']} on {s['days']} days: {s['minutes']} min, "
         f"{s['characters']} characters, {s['lines']} lines",
