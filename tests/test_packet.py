@@ -62,8 +62,9 @@ class PacketTests(unittest.TestCase):
                 0,
             )
             names = sorted(p.name for p in Path(d).iterdir() if p.suffix == ".html")
-            self.assertEqual(len(names), 5)
+            self.assertEqual(len(names), len(scripts.available()))
             self.assertIn("greek-week-2026-11-16.html", names)
+            self.assertIn("latin-week-2026-11-16.html", names)
 
 
 if __name__ == "__main__":

@@ -41,7 +41,7 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(finals, set("ךםןףץ"))
 
     def test_new_scripts_complete(self):
-        counts = {"hiragana": 46, "devanagari": 44, "arabic": 28}
+        counts = {"hiragana": 46, "devanagari": 44, "arabic": 28, "latin": 26}
         for sid, n in counts.items():
             d = scripts.load(sid)
             self.assertEqual(len(d["letters"]), n, sid)
@@ -49,6 +49,7 @@ class SheetTests(unittest.TestCase):
             chars = [letter["lower"] for letter in d["letters"]]
             self.assertEqual(len(set(chars)), n, f"{sid} duplicates")
         self.assertEqual(scripts.load("arabic")["direction"], "rtl")
+        self.assertEqual(scripts.load("latin")["direction"], "ltr")
 
     def test_new_script_copy_lines_exact(self):
         def texts(i):
@@ -57,6 +58,17 @@ class SheetTests(unittest.TestCase):
         self.assertIn("بسم الله الرحمن الرحيم", texts("arabic"))
         self.assertIn("अग्निमीळे पुरोहितं यज्ञस्य देवमृत्विजम्", texts("devanagari"))
         self.assertIn("いろはにほへと ちりぬるを", texts("hiragana"))
+        self.assertIn("Arma virumque cano, Troiae qui primus ab oris", texts("latin"))
+        self.assertIn("Gallia est omnis divisa in partes tres", texts("latin"))
+
+    def test_latin_has_26_bicameral_letters_and_founding_copy_lines(self):
+        d = scripts.load("latin")
+        self.assertEqual(len(d["letters"]), 26)
+        self.assertTrue(all(letter["upper"] and letter["lower"] for letter in d["letters"]))
+        forms = [f for letter in d["letters"] for f in letter["practice"]]
+        self.assertEqual(len(forms), 52)
+        self.assertEqual(len(set(forms)), 52, "latin duplicate practice forms")
+        self.assertEqual(d["direction"], "ltr")
 
     def test_arabic_names_distinct(self):
         names = [letter["name"] for letter in scripts.load("arabic")["letters"]]
@@ -74,7 +86,7 @@ class SheetTests(unittest.TestCase):
                 names,
                 sorted(
                     f"{i}-{k}.html"
-                    for i in ["arabic", "devanagari", "greek", "hebrew", "hiragana"]
+                    for i in ["arabic", "devanagari", "greek", "hebrew", "hiragana", "latin"]
                     for k in ("copy", "letters")
                 ),
             )
