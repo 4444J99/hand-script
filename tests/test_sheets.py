@@ -434,6 +434,17 @@ class SheetTests(unittest.TestCase):
                             "tibetan",
                         )
                     ]
+                    + [
+                        f"{i}-joining.html"
+                        for i in (
+                            "arabic",
+                            "persian",
+                            "syriac",
+                            "devanagari",
+                            "latin",
+                            "cyrillic",
+                        )
+                    ]
                     + ["phoenician-family-tree.html"]
                 ),
             )

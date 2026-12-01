@@ -15,6 +15,7 @@ from hand_script import (
     conventions,
     daily,
     hands,
+    joining,
     log,
     packet,
     plan,
@@ -277,6 +278,31 @@ def cmd_conventions(args: argparse.Namespace) -> int:
         _write_output(json.dumps(entries, indent=2, ensure_ascii=False), None)
     else:
         _write_output("\n".join(conventions.format_entry(e) for e in entries), None)
+    return 0
+
+
+def cmd_joining(args: argparse.Namespace) -> int:
+    """Show how letters join in one joined script, or in all of them; --audit checks the data."""
+    if args.audit:
+        problems = joining.audit()
+        for p in problems:
+            print(p)
+        print(f"{len(problems)} problem(s)" if problems else "joining data: ok")
+        return 1 if problems else 0
+    if args.script:
+        entry = joining.for_script(args.script)
+        if entry is None:
+            raise KeyError(
+                f"no joining data for '{args.script}' "
+                f"(joined scripts: {', '.join(joining.covered())})"
+            )
+        entries = [entry]
+    else:
+        entries = joining.load()["scripts"]
+    if args.json:
+        _write_output(json.dumps(entries, indent=2, ensure_ascii=False), None)
+    else:
+        _write_output("\n".join(joining.format_entry(e) for e in entries), None)
     return 0
 
 
@@ -621,6 +647,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_cv.add_argument("script", nargs="?", default=None, help="alphabet data id (all if omitted)")
     p_cv.add_argument("--json", action="store_true", help="Emit JSON output")
     p_cv.set_defaults(fn=cmd_conventions)
+    p_jn = sub.add_parser(
+        "joining", help="how letters join: connected forms, ligatures and word drills"
+    )
+    p_jn.add_argument("script", nargs="?", default=None, help="alphabet data id (all if omitted)")
+    p_jn.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_jn.add_argument("--audit", action="store_true", help="check the joining data")
+    p_jn.set_defaults(fn=cmd_joining)
     p_lk = sub.add_parser("lookalikes", help="cross-script look-alike letters")
     p_lk.add_argument("script_ids", nargs="*", help="Script IDs (default: all)")
     p_lk.add_argument(

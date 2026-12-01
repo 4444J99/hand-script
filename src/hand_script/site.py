@@ -42,6 +42,7 @@ KINDS: tuple[tuple[str, str], ...] = (
     ("copy", "Line-copy sheets"),
     ("forms", "Forms sheets"),
     ("family-tree", "Family tree"),
+    ("joining", "Joining sheets"),
     ("conventions", "Numerals, punctuation and dates sheets"),
     ("workbook-a4", "Workbooks, A4"),
     ("workbook-letter", "Workbooks, US Letter"),

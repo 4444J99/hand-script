@@ -1,0 +1,1402 @@
+{
+  "schema": "hand-script.joining/1",
+  "scope": "How letters join in the scripts that are written joined: Arabic, Persian and Syriac (positional forms), Devanagari (the headline and conjunct consonants), and the Latin and Cyrillic cursive hands. For each: every letter's connected forms, the letters that do not join or are finished after the word, the common ligatures, and word-length copy drills built only from words of the file's own founding-text passages. Joining classes are checked against the Unicode Arabic presentation forms and the Syriac letter table; the Latin entries are checked against the modern cursive hand in hands.json.",
+  "scripts": [
+    {
+      "script": "arabic",
+      "model": "positional",
+      "hand": "Naskh, the ordinary book and school hand",
+      "sources": [
+        "W. Wright, A Grammar of the Arabic Language, 3rd ed., rev. W. Robertson Smith and M. J. de Goeje (Cambridge University Press, 1896-98), vol. 1, § 1",
+        "The Unicode Standard, Version 15.0, ch. 9, Arabic: cursive joining, joining types and the lām-alif ligature"
+      ],
+      "notes": [
+        "Letters are joined within a word along the baseline, right to left. Each letter has up to four forms: isolated, initial (joined only to the letter after it, on its left), medial (joined on both sides) and final (joined only to the letter before it, on its right).",
+        "Six letters join only to the letter before them: ا د ذ ر ز و. After one of them the pen lifts, and the next letter begins a new piece in its initial (or isolated) form. The hamza seats أ إ آ ؤ and the tāʾ marbūṭa ة behave the same way.",
+        "Hamza on the line (ء) joins on neither side.",
+        "Dots, hamza and vowel signs are added after the piece or word is written.",
+        "Lām followed by alif is always written as the lām-alif ligature."
+      ],
+      "letters": [
+        {
+          "letter": "ا",
+          "joins": "right"
+        },
+        {
+          "letter": "ب",
+          "joins": "dual"
+        },
+        {
+          "letter": "ت",
+          "joins": "dual"
+        },
+        {
+          "letter": "ث",
+          "joins": "dual"
+        },
+        {
+          "letter": "ج",
+          "joins": "dual"
+        },
+        {
+          "letter": "ح",
+          "joins": "dual"
+        },
+        {
+          "letter": "خ",
+          "joins": "dual"
+        },
+        {
+          "letter": "د",
+          "joins": "right"
+        },
+        {
+          "letter": "ذ",
+          "joins": "right"
+        },
+        {
+          "letter": "ر",
+          "joins": "right"
+        },
+        {
+          "letter": "ز",
+          "joins": "right"
+        },
+        {
+          "letter": "س",
+          "joins": "dual"
+        },
+        {
+          "letter": "ش",
+          "joins": "dual"
+        },
+        {
+          "letter": "ص",
+          "joins": "dual"
+        },
+        {
+          "letter": "ض",
+          "joins": "dual"
+        },
+        {
+          "letter": "ط",
+          "joins": "dual"
+        },
+        {
+          "letter": "ظ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ع",
+          "joins": "dual"
+        },
+        {
+          "letter": "غ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ف",
+          "joins": "dual"
+        },
+        {
+          "letter": "ق",
+          "joins": "dual"
+        },
+        {
+          "letter": "ك",
+          "joins": "dual"
+        },
+        {
+          "letter": "ل",
+          "joins": "dual"
+        },
+        {
+          "letter": "م",
+          "joins": "dual"
+        },
+        {
+          "letter": "ن",
+          "joins": "dual"
+        },
+        {
+          "letter": "ه",
+          "joins": "dual"
+        },
+        {
+          "letter": "و",
+          "joins": "right"
+        },
+        {
+          "letter": "ي",
+          "joins": "dual"
+        },
+        {
+          "letter": "ء",
+          "joins": "none"
+        },
+        {
+          "letter": "أ",
+          "joins": "right"
+        },
+        {
+          "letter": "إ",
+          "joins": "right"
+        },
+        {
+          "letter": "آ",
+          "joins": "right"
+        },
+        {
+          "letter": "ؤ",
+          "joins": "right"
+        },
+        {
+          "letter": "ئ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ة",
+          "joins": "right"
+        }
+      ],
+      "ligatures": [
+        {
+          "form": "لا",
+          "parts": [
+            "ل",
+            "ا"
+          ],
+          "name": "lām-alif",
+          "unicode": "ARABIC LIGATURE LAM WITH ALEF ISOLATED FORM",
+          "note": "Obligatory: lām followed by alif is never written as two joined letters. After a letter that joins on the left it takes its final form (ـلا)."
+        },
+        {
+          "form": "لأ",
+          "parts": [
+            "ل",
+            "أ"
+          ],
+          "name": "lām-alif with hamza above",
+          "unicode": "ARABIC LIGATURE LAM WITH ALEF WITH HAMZA ABOVE ISOLATED FORM",
+          "note": "The same obligatory ligature, with the hamza written over the alif."
+        },
+        {
+          "form": "لإ",
+          "parts": [
+            "ل",
+            "إ"
+          ],
+          "name": "lām-alif with hamza below",
+          "unicode": "ARABIC LIGATURE LAM WITH ALEF WITH HAMZA BELOW ISOLATED FORM",
+          "note": "The same obligatory ligature, with the hamza written under the alif."
+        },
+        {
+          "form": "لآ",
+          "parts": [
+            "ل",
+            "آ"
+          ],
+          "name": "lām-alif with madda",
+          "unicode": "ARABIC LIGATURE LAM WITH ALEF WITH MADDA ABOVE ISOLATED FORM",
+          "note": "The same obligatory ligature, with the madda over the alif."
+        },
+        {
+          "form": "الله",
+          "parts": [
+            "ا",
+            "ل",
+            "ل",
+            "ه"
+          ],
+          "name": "Allāh",
+          "unicode": "ARABIC LIGATURE ALLAH ISOLATED FORM",
+          "note": "The name of God: the two lāms are written close and tall and the hāʾ closes the word; a shadda and a small alif are often written over the second lām."
+        }
+      ],
+      "drills": [
+        {
+          "word": "بسم",
+          "source": "Quran 1:1"
+        },
+        {
+          "word": "الله",
+          "source": "Quran 1:1"
+        },
+        {
+          "word": "الرحمن",
+          "source": "Quran 1:1"
+        },
+        {
+          "word": "الرحيم",
+          "source": "Quran 1:1"
+        },
+        {
+          "word": "الحمد",
+          "source": "Quran 1:2"
+        },
+        {
+          "word": "العالمين",
+          "source": "Quran 1:2"
+        },
+        {
+          "word": "مالك",
+          "source": "Quran 1:4"
+        },
+        {
+          "word": "يوم",
+          "source": "Quran 1:4"
+        },
+        {
+          "word": "الدين",
+          "source": "Quran 1:4"
+        },
+        {
+          "word": "نعبد",
+          "source": "Quran 1:5"
+        },
+        {
+          "word": "وإياك",
+          "source": "Quran 1:5"
+        },
+        {
+          "word": "نستعين",
+          "source": "Quran 1:5"
+        },
+        {
+          "word": "اهدنا",
+          "source": "Quran 1:6"
+        },
+        {
+          "word": "الصراط",
+          "source": "Quran 1:6"
+        },
+        {
+          "word": "المستقيم",
+          "source": "Quran 1:6"
+        },
+        {
+          "word": "أنعمت",
+          "source": "Quran 1:7 (first half)"
+        },
+        {
+          "word": "عليهم",
+          "source": "Quran 1:7 (first half)"
+        },
+        {
+          "word": "المغضوب",
+          "source": "Quran 1:7 (second half)"
+        },
+        {
+          "word": "ولا",
+          "source": "Quran 1:7 (second half)"
+        },
+        {
+          "word": "الضالين",
+          "source": "Quran 1:7 (second half)"
+        }
+      ]
+    },
+    {
+      "script": "persian",
+      "model": "positional",
+      "hand": "Naskh as used for Persian print and school writing",
+      "sources": [
+        "W. M. Thackston, An Introduction to Persian, 3rd ed. (Bethesda, MD: Ibex Publishers, 1993), the writing system",
+        "The Unicode Standard, Version 15.0, ch. 9, Arabic: cursive joining and the zero width non-joiner"
+      ],
+      "notes": [
+        "Persian joins its letters exactly as Arabic does, right to left along the baseline, with isolated, initial, medial and final forms.",
+        "Seven letters join only to the letter before them: ا د ذ ر ز ژ و. The next letter begins a new piece.",
+        "The prefix می is written separate from its verb but close to it, with a zero width non-joiner (می‌کند); the non-joiner breaks the join as a space would without the width of a space.",
+        "Persian ی has no dots in its final and isolated forms and two dots below in its initial and medial forms; Persian ک has no small mark inside its final form, unlike Arabic ك.",
+        "Lām followed by alef is always written as the lām-alef ligature."
+      ],
+      "letters": [
+        {
+          "letter": "ا",
+          "joins": "right"
+        },
+        {
+          "letter": "ب",
+          "joins": "dual"
+        },
+        {
+          "letter": "پ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ت",
+          "joins": "dual"
+        },
+        {
+          "letter": "ث",
+          "joins": "dual"
+        },
+        {
+          "letter": "ج",
+          "joins": "dual"
+        },
+        {
+          "letter": "چ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ح",
+          "joins": "dual"
+        },
+        {
+          "letter": "خ",
+          "joins": "dual"
+        },
+        {
+          "letter": "د",
+          "joins": "right"
+        },
+        {
+          "letter": "ذ",
+          "joins": "right"
+        },
+        {
+          "letter": "ر",
+          "joins": "right"
+        },
+        {
+          "letter": "ز",
+          "joins": "right"
+        },
+        {
+          "letter": "ژ",
+          "joins": "right"
+        },
+        {
+          "letter": "س",
+          "joins": "dual"
+        },
+        {
+          "letter": "ش",
+          "joins": "dual"
+        },
+        {
+          "letter": "ص",
+          "joins": "dual"
+        },
+        {
+          "letter": "ض",
+          "joins": "dual"
+        },
+        {
+          "letter": "ط",
+          "joins": "dual"
+        },
+        {
+          "letter": "ظ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ع",
+          "joins": "dual"
+        },
+        {
+          "letter": "غ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ف",
+          "joins": "dual"
+        },
+        {
+          "letter": "ق",
+          "joins": "dual"
+        },
+        {
+          "letter": "ک",
+          "joins": "dual"
+        },
+        {
+          "letter": "گ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ل",
+          "joins": "dual"
+        },
+        {
+          "letter": "م",
+          "joins": "dual"
+        },
+        {
+          "letter": "ن",
+          "joins": "dual"
+        },
+        {
+          "letter": "و",
+          "joins": "right"
+        },
+        {
+          "letter": "ه",
+          "joins": "dual"
+        },
+        {
+          "letter": "ی",
+          "joins": "dual"
+        },
+        {
+          "letter": "ء",
+          "joins": "none"
+        },
+        {
+          "letter": "آ",
+          "joins": "right"
+        },
+        {
+          "letter": "أ",
+          "joins": "right"
+        },
+        {
+          "letter": "ؤ",
+          "joins": "right"
+        },
+        {
+          "letter": "ئ",
+          "joins": "dual"
+        }
+      ],
+      "ligatures": [
+        {
+          "form": "لا",
+          "parts": [
+            "ل",
+            "ا"
+          ],
+          "name": "lām-alif",
+          "unicode": "ARABIC LIGATURE LAM WITH ALEF ISOLATED FORM",
+          "note": "Obligatory: lām followed by alif is never written as two joined letters. After a letter that joins on the left it takes its final form (ـلا)."
+        },
+        {
+          "form": "لأ",
+          "parts": [
+            "ل",
+            "أ"
+          ],
+          "name": "lām-alif with hamza above",
+          "unicode": "ARABIC LIGATURE LAM WITH ALEF WITH HAMZA ABOVE ISOLATED FORM",
+          "note": "The same obligatory ligature, with the hamza written over the alif."
+        },
+        {
+          "form": "لآ",
+          "parts": [
+            "ل",
+            "آ"
+          ],
+          "name": "lām-alif with madda",
+          "unicode": "ARABIC LIGATURE LAM WITH ALEF WITH MADDA ABOVE ISOLATED FORM",
+          "note": "The same obligatory ligature, with the madda over the alif."
+        },
+        {
+          "form": "الله",
+          "parts": [
+            "ا",
+            "ل",
+            "ل",
+            "ه"
+          ],
+          "name": "Allāh",
+          "unicode": "ARABIC LIGATURE ALLAH ISOLATED FORM",
+          "note": "The name of God: the two lāms are written close and tall and the hāʾ closes the word; a shadda and a small alif are often written over the second lām."
+        }
+      ],
+      "drills": [
+        {
+          "word": "نام",
+          "source": "Shahnameh, opening (Ferdowsi)"
+        },
+        {
+          "word": "خداوند",
+          "source": "Shahnameh, opening (Ferdowsi)"
+        },
+        {
+          "word": "جان",
+          "source": "Shahnameh, opening (Ferdowsi)"
+        },
+        {
+          "word": "خرد",
+          "source": "Shahnameh, opening (Ferdowsi)"
+        },
+        {
+          "word": "بشنو",
+          "source": "Masnavi 1.1 (Rumi)"
+        },
+        {
+          "word": "چون",
+          "source": "Masnavi 1.1 (Rumi)"
+        },
+        {
+          "word": "حکایت",
+          "source": "Masnavi 1.1 (Rumi)"
+        },
+        {
+          "word": "می‌کند",
+          "source": "Masnavi 1.1 (Rumi)"
+        },
+        {
+          "word": "الا",
+          "source": "Divan of Hafez, ghazal 1"
+        },
+        {
+          "word": "ایها",
+          "source": "Divan of Hafez, ghazal 1"
+        },
+        {
+          "word": "الساقی",
+          "source": "Divan of Hafez, ghazal 1"
+        },
+        {
+          "word": "کأسا",
+          "source": "Divan of Hafez, ghazal 1"
+        },
+        {
+          "word": "ناولها",
+          "source": "Divan of Hafez, ghazal 1"
+        }
+      ]
+    },
+    {
+      "script": "syriac",
+      "model": "positional",
+      "hand": "Estrangela",
+      "sources": [
+        "J. F. Coakley, Robinson's Paradigms and Exercises in Syriac Grammar, 6th ed. (Oxford: Oxford University Press, 2013), the alphabet and its joining forms",
+        "The Unicode Standard, Version 15.0, ch. 9, Syriac: cursive joining"
+      ],
+      "notes": [
+        "Syriac is joined like Arabic, right to left along the baseline, and most letters have isolated, initial, medial and final forms.",
+        "Eight letters join only to the letter before them: ܐ ܕ ܗ ܘ ܙ ܨ ܪ ܬ. The next letter begins a new piece.",
+        "ܕ and ܪ have the same shape and both join only on the right; the dot below makes d, the dot above makes r.",
+        "No ligature is listed here for the Estrangela hand."
+      ],
+      "letters": [
+        {
+          "letter": "ܐ",
+          "joins": "right"
+        },
+        {
+          "letter": "ܒ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ܓ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ܕ",
+          "joins": "right"
+        },
+        {
+          "letter": "ܗ",
+          "joins": "right"
+        },
+        {
+          "letter": "ܘ",
+          "joins": "right"
+        },
+        {
+          "letter": "ܙ",
+          "joins": "right"
+        },
+        {
+          "letter": "ܚ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ܛ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ܝ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ܟ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ܠ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ܡ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ܢ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ܣ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ܥ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ܦ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ܨ",
+          "joins": "right"
+        },
+        {
+          "letter": "ܩ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ܪ",
+          "joins": "right"
+        },
+        {
+          "letter": "ܫ",
+          "joins": "dual"
+        },
+        {
+          "letter": "ܬ",
+          "joins": "right"
+        }
+      ],
+      "ligatures": [],
+      "drills": [
+        {
+          "word": "ܒܪܫܝܬ",
+          "source": "Genesis 1:1 (Peshitta)"
+        },
+        {
+          "word": "ܒܪܐ",
+          "source": "Genesis 1:1 (Peshitta)"
+        },
+        {
+          "word": "ܐܠܗܐ",
+          "source": "Genesis 1:1 (Peshitta)"
+        },
+        {
+          "word": "ܫܡܝܐ",
+          "source": "Genesis 1:1 (Peshitta)"
+        },
+        {
+          "word": "ܐܪܥܐ",
+          "source": "Genesis 1:1 (Peshitta)"
+        },
+        {
+          "word": "ܐܝܬܘܗܝ",
+          "source": "John 1:1 (Peshitta)"
+        },
+        {
+          "word": "ܡܠܬܐ",
+          "source": "John 1:1 (Peshitta)"
+        },
+        {
+          "word": "ܠܘܬ",
+          "source": "John 1:1 (Peshitta)"
+        },
+        {
+          "word": "ܐܒܘܢ",
+          "source": "Matthew 6:9 (Peshitta), the Lord's Prayer"
+        },
+        {
+          "word": "ܕܒܫܡܝܐ",
+          "source": "Matthew 6:9 (Peshitta), the Lord's Prayer"
+        },
+        {
+          "word": "ܢܬܩܕܫ",
+          "source": "Matthew 6:9 (Peshitta), the Lord's Prayer"
+        },
+        {
+          "word": "ܫܡܟ",
+          "source": "Matthew 6:9 (Peshitta), the Lord's Prayer"
+        }
+      ]
+    },
+    {
+      "script": "devanagari",
+      "model": "headline",
+      "hand": "Devanagari as written for Sanskrit and Hindi",
+      "sources": [
+        "Michael Coulson, Sanskrit: An Introduction to the Classical Language (Teach Yourself Books, 1976), ch. 1 (script and conjuncts)",
+        "The Unicode Standard, Version 15.0, ch. 12, Devanagari: virama, half forms (consonant + virama + zero width joiner), reph and rakar, conjunct ligatures"
+      ],
+      "notes": [
+        "The headline (shirorekha) joins the letters of a word: it runs unbroken from the first letter to the last and stops at the space. Many writers draw it once over the whole word after the letters are written.",
+        "A consonant with no vowel before another consonant is joined to it as a conjunct. A consonant with a vertical stem drops the stem and writes its half form against the next letter (स्य).",
+        "क and फ keep their stem and shorten the curl on the right instead (क्य).",
+        "ङ छ ट ठ ड ढ द ह have no vertical stem and no half form: they are stacked over the next consonant, or written with the virama (्) shown.",
+        "र before a consonant is written as a hook (reph) above the end of the syllable (र्म); र after a consonant is a short slanting stroke below it (प्र).",
+        "A few conjuncts are written as their own ligatures: क्ष, ज्ञ, त्र, श्र.",
+        "At the end of a word a consonant with no vowel keeps the virama below it (म्)."
+      ],
+      "letters": [
+        {
+          "letter": "क",
+          "half": "hook"
+        },
+        {
+          "letter": "ख",
+          "half": "stem"
+        },
+        {
+          "letter": "ग",
+          "half": "stem"
+        },
+        {
+          "letter": "घ",
+          "half": "stem"
+        },
+        {
+          "letter": "ङ",
+          "half": "none"
+        },
+        {
+          "letter": "च",
+          "half": "stem"
+        },
+        {
+          "letter": "छ",
+          "half": "none"
+        },
+        {
+          "letter": "ज",
+          "half": "stem"
+        },
+        {
+          "letter": "झ",
+          "half": "stem"
+        },
+        {
+          "letter": "ञ",
+          "half": "stem"
+        },
+        {
+          "letter": "ट",
+          "half": "none"
+        },
+        {
+          "letter": "ठ",
+          "half": "none"
+        },
+        {
+          "letter": "ड",
+          "half": "none"
+        },
+        {
+          "letter": "ढ",
+          "half": "none"
+        },
+        {
+          "letter": "ण",
+          "half": "stem"
+        },
+        {
+          "letter": "त",
+          "half": "stem"
+        },
+        {
+          "letter": "थ",
+          "half": "stem"
+        },
+        {
+          "letter": "द",
+          "half": "none"
+        },
+        {
+          "letter": "ध",
+          "half": "stem"
+        },
+        {
+          "letter": "न",
+          "half": "stem"
+        },
+        {
+          "letter": "प",
+          "half": "stem"
+        },
+        {
+          "letter": "फ",
+          "half": "hook"
+        },
+        {
+          "letter": "ब",
+          "half": "stem"
+        },
+        {
+          "letter": "भ",
+          "half": "stem"
+        },
+        {
+          "letter": "म",
+          "half": "stem"
+        },
+        {
+          "letter": "य",
+          "half": "stem"
+        },
+        {
+          "letter": "र",
+          "half": "ra"
+        },
+        {
+          "letter": "ल",
+          "half": "stem"
+        },
+        {
+          "letter": "व",
+          "half": "stem"
+        },
+        {
+          "letter": "श",
+          "half": "stem"
+        },
+        {
+          "letter": "ष",
+          "half": "stem"
+        },
+        {
+          "letter": "स",
+          "half": "stem"
+        },
+        {
+          "letter": "ह",
+          "half": "none"
+        }
+      ],
+      "headline_breaks": [
+        {
+          "letter": "ध",
+          "contrast": "घ",
+          "note": "dha has a break in the headline over its left part; gha has the headline over the whole letter."
+        },
+        {
+          "letter": "भ",
+          "contrast": "म",
+          "note": "bha has a break in the headline over its left part; ma has the headline over the whole letter."
+        }
+      ],
+      "ligatures": [
+        {
+          "form": "क्ष",
+          "parts": [
+            "क",
+            "ष"
+          ],
+          "name": "kṣa",
+          "note": "ka + ṣa, written as its own letter shape."
+        },
+        {
+          "form": "ज्ञ",
+          "parts": [
+            "ज",
+            "ञ"
+          ],
+          "name": "jña",
+          "note": "ja + ña, written as its own letter shape."
+        },
+        {
+          "form": "त्र",
+          "parts": [
+            "त",
+            "र"
+          ],
+          "name": "tra",
+          "note": "ta + ra: the rakar stroke fused into the body of ta."
+        },
+        {
+          "form": "श्र",
+          "parts": [
+            "श",
+            "र"
+          ],
+          "name": "śra",
+          "note": "śa + ra: śa is reshaped and takes the rakar stroke."
+        }
+      ],
+      "drills": [
+        {
+          "word": "अग्निमीळे",
+          "source": "Rigveda 1.1.1 (padas a-b)"
+        },
+        {
+          "word": "पुरोहितं",
+          "source": "Rigveda 1.1.1 (padas a-b)"
+        },
+        {
+          "word": "यज्ञस्य",
+          "source": "Rigveda 1.1.1 (padas a-b)"
+        },
+        {
+          "word": "देवमृत्विजम्",
+          "source": "Rigveda 1.1.1 (padas a-b)"
+        },
+        {
+          "word": "होतारं",
+          "source": "Rigveda 1.1.1 (pada c)"
+        },
+        {
+          "word": "रत्नधातमम्",
+          "source": "Rigveda 1.1.1 (pada c)"
+        },
+        {
+          "word": "धर्मक्षेत्रे",
+          "source": "Bhagavad Gita 1.1 (a-b)"
+        },
+        {
+          "word": "कुरुक्षेत्रे",
+          "source": "Bhagavad Gita 1.1 (a-b)"
+        },
+        {
+          "word": "समवेता",
+          "source": "Bhagavad Gita 1.1 (a-b)"
+        },
+        {
+          "word": "युयुत्सवः",
+          "source": "Bhagavad Gita 1.1 (a-b)"
+        },
+        {
+          "word": "पाण्डवाश्चैव",
+          "source": "Bhagavad Gita 1.1 (c-d)"
+        },
+        {
+          "word": "किमकुर्वत",
+          "source": "Bhagavad Gita 1.1 (c-d)"
+        },
+        {
+          "word": "सञ्जय",
+          "source": "Bhagavad Gita 1.1 (c-d)"
+        }
+      ]
+    },
+    {
+      "script": "latin",
+      "model": "cursive",
+      "hand": "Modern cursive (the joined school and business hand of hands.json)",
+      "hand_id": "modern-cursive",
+      "font": "'Brush Script MT','Segoe Script',cursive",
+      "font_style": "normal",
+      "sources": [
+        "A. N. Palmer, The Palmer Method of Business Writing (New York: A. N. Palmer Company, 1915)"
+      ],
+      "notes": [
+        "Every lowercase letter is joined to the next within a word: each letter leaves on an exit stroke that becomes the entry of the next.",
+        "Most letters leave from the baseline, and the next letter begins with an upstroke from there.",
+        "b, o, v and w leave from the waistline with a short tie. After them the next letter begins at the waistline: the tie runs straight into it with no upstroke (bo, os, vi, we).",
+        "a, d, g, o and q begin at the waistline: after a baseline exit, run the joining stroke up to the waistline and start the oval from there.",
+        "m, n, v, x, y and z begin with an overcurve, a stroke arching over to the right.",
+        "Dots on i and j, the crossbar of t and the cross-stroke of x are added after the whole word is written, so the pen does not stop in the middle of the word.",
+        "Joins are recorded here for the lowercase letters only."
+      ],
+      "letters": [
+        {
+          "letter": "a",
+          "entry": "oval",
+          "exit": "baseline"
+        },
+        {
+          "letter": "b",
+          "entry": "upstroke",
+          "exit": "waistline"
+        },
+        {
+          "letter": "c",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "d",
+          "entry": "oval",
+          "exit": "baseline"
+        },
+        {
+          "letter": "e",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "f",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "g",
+          "entry": "oval",
+          "exit": "baseline"
+        },
+        {
+          "letter": "h",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "i",
+          "entry": "upstroke",
+          "exit": "baseline",
+          "lift": "dot"
+        },
+        {
+          "letter": "j",
+          "entry": "upstroke",
+          "exit": "baseline",
+          "lift": "dot"
+        },
+        {
+          "letter": "k",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "l",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "m",
+          "entry": "overcurve",
+          "exit": "baseline"
+        },
+        {
+          "letter": "n",
+          "entry": "overcurve",
+          "exit": "baseline"
+        },
+        {
+          "letter": "o",
+          "entry": "oval",
+          "exit": "waistline"
+        },
+        {
+          "letter": "p",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "q",
+          "entry": "oval",
+          "exit": "baseline"
+        },
+        {
+          "letter": "r",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "s",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "t",
+          "entry": "upstroke",
+          "exit": "baseline",
+          "lift": "crossbar"
+        },
+        {
+          "letter": "u",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "v",
+          "entry": "overcurve",
+          "exit": "waistline"
+        },
+        {
+          "letter": "w",
+          "entry": "upstroke",
+          "exit": "waistline"
+        },
+        {
+          "letter": "x",
+          "entry": "overcurve",
+          "exit": "baseline",
+          "lift": "cross-stroke"
+        },
+        {
+          "letter": "y",
+          "entry": "overcurve",
+          "exit": "baseline"
+        },
+        {
+          "letter": "z",
+          "entry": "overcurve",
+          "exit": "baseline"
+        }
+      ],
+      "ligatures": [
+        {
+          "form": "æ",
+          "parts": [
+            "a",
+            "e"
+          ],
+          "name": "ash (ae)",
+          "unicode": "LATIN SMALL LETTER AE",
+          "note": "Written for the diphthong ae in many editions of Latin texts (Troiæ for Troiae)."
+        },
+        {
+          "form": "œ",
+          "parts": [
+            "o",
+            "e"
+          ],
+          "name": "oe",
+          "unicode": "LATIN SMALL LIGATURE OE",
+          "note": "Written for the diphthong oe (pœna for poena)."
+        },
+        {
+          "form": "&",
+          "parts": [
+            "e",
+            "t"
+          ],
+          "name": "ampersand (et)",
+          "unicode": "AMPERSAND",
+          "note": "The joined e and t of Latin et, 'and'."
+        }
+      ],
+      "drills": [
+        {
+          "word": "virumque",
+          "source": "Aeneid 1.1"
+        },
+        {
+          "word": "cano",
+          "source": "Aeneid 1.1"
+        },
+        {
+          "word": "qui",
+          "source": "Aeneid 1.1"
+        },
+        {
+          "word": "primus",
+          "source": "Aeneid 1.1"
+        },
+        {
+          "word": "ab",
+          "source": "Aeneid 1.1"
+        },
+        {
+          "word": "oris",
+          "source": "Aeneid 1.1"
+        },
+        {
+          "word": "est",
+          "source": "Gallic War 1.1"
+        },
+        {
+          "word": "omnis",
+          "source": "Gallic War 1.1"
+        },
+        {
+          "word": "divisa",
+          "source": "Gallic War 1.1"
+        },
+        {
+          "word": "partes",
+          "source": "Gallic War 1.1"
+        },
+        {
+          "word": "tres",
+          "source": "Gallic War 1.1"
+        }
+      ]
+    },
+    {
+      "script": "cyrillic",
+      "model": "cursive",
+      "hand": "Russian cursive (the joined handwriting taught in Russian schools)",
+      "font_style": "italic",
+      "sources": [
+        "Nicholas J. Brown, The New Penguin Russian Course: A Complete Course for Beginners (London: Penguin Books, 1996), the handwritten alphabet"
+      ],
+      "notes": [
+        "Russian is handwritten joined: within a word every lowercase letter is joined to the next.",
+        "л, м and я begin with a small hook rising from the baseline; the joining stroke from the letter before runs into that hook.",
+        "Several letters are written in shapes that differ from print: т like m, и like u, п like n, д like g. Read the italic models on this sheet as handwriting, not as Latin letters.",
+        "The breve of й and the two dots of ё are added after the whole word is written.",
+        "A bar over т and a bar under ш are optional marks that keep the two apart in a run of down-strokes.",
+        "Joins are recorded here for the lowercase letters only."
+      ],
+      "letters": [
+        {
+          "letter": "а"
+        },
+        {
+          "letter": "б"
+        },
+        {
+          "letter": "в"
+        },
+        {
+          "letter": "г"
+        },
+        {
+          "letter": "д",
+          "shape": "written like a Latin g, or like ∂, with the stroke below the line"
+        },
+        {
+          "letter": "е"
+        },
+        {
+          "letter": "ё",
+          "lift": "diaeresis"
+        },
+        {
+          "letter": "ж"
+        },
+        {
+          "letter": "з"
+        },
+        {
+          "letter": "и",
+          "shape": "written like a Latin u"
+        },
+        {
+          "letter": "й",
+          "lift": "breve"
+        },
+        {
+          "letter": "к"
+        },
+        {
+          "letter": "л",
+          "entry": "hook"
+        },
+        {
+          "letter": "м",
+          "entry": "hook"
+        },
+        {
+          "letter": "н"
+        },
+        {
+          "letter": "о"
+        },
+        {
+          "letter": "п",
+          "shape": "written like a Latin n"
+        },
+        {
+          "letter": "р"
+        },
+        {
+          "letter": "с"
+        },
+        {
+          "letter": "т",
+          "shape": "written like a Latin m; a bar is sometimes drawn over it (т̄) to tell it from ш"
+        },
+        {
+          "letter": "у"
+        },
+        {
+          "letter": "ф"
+        },
+        {
+          "letter": "х"
+        },
+        {
+          "letter": "ц"
+        },
+        {
+          "letter": "ч"
+        },
+        {
+          "letter": "ш",
+          "shape": "three down-strokes; a bar is sometimes drawn under it (ш̱) to tell it from т"
+        },
+        {
+          "letter": "щ"
+        },
+        {
+          "letter": "ъ"
+        },
+        {
+          "letter": "ы"
+        },
+        {
+          "letter": "ь"
+        },
+        {
+          "letter": "э"
+        },
+        {
+          "letter": "ю"
+        },
+        {
+          "letter": "я",
+          "entry": "hook"
+        }
+      ],
+      "ligatures": [
+        {
+          "form": "ꙋ",
+          "parts": [
+            "о",
+            "у"
+          ],
+          "name": "uk (оу written as one letter)",
+          "unicode": "CYRILLIC SMALL LETTER MONOGRAPH UK",
+          "note": "Church Slavonic, not modern Russian: о written over у."
+        },
+        {
+          "form": "ѿ",
+          "parts": [
+            "ѡ",
+            "т"
+          ],
+          "name": "ot",
+          "unicode": "CYRILLIC SMALL LETTER OT",
+          "note": "Church Slavonic, not modern Russian: the preposition ѿ 'from', ѡ with т written over it."
+        }
+      ],
+      "drills": [
+        {
+          "word": "начале",
+          "source": "John 1:1 (Russian Synodal)"
+        },
+        {
+          "word": "было",
+          "source": "John 1:1 (Russian Synodal)"
+        },
+        {
+          "word": "небесах",
+          "source": "Matthew 6:9 (Russian Synodal)"
+        },
+        {
+          "word": "сущий",
+          "source": "Matthew 6:9 (Russian Synodal)"
+        },
+        {
+          "word": "святится",
+          "source": "Matthew 6:9 (Russian Synodal)"
+        },
+        {
+          "word": "имя",
+          "source": "Matthew 6:9 (Russian Synodal)"
+        },
+        {
+          "word": "дядя",
+          "source": "Eugene Onegin 1.1 (Pushkin)"
+        },
+        {
+          "word": "самых",
+          "source": "Eugene Onegin 1.1 (Pushkin)"
+        },
+        {
+          "word": "честных",
+          "source": "Eugene Onegin 1.1 (Pushkin)"
+        },
+        {
+          "word": "правил",
+          "source": "Eugene Onegin 1.1 (Pushkin)"
+        }
+      ]
+    }
+  ]
+}

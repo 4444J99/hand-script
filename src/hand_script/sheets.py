@@ -206,7 +206,8 @@ def sheet_kinds(script: dict) -> list[tuple[str, Callable[[dict], str]]]:
     """The `(kind, renderer)` pairs written for a script by `sheets`.
 
     Letters and copy always; forms and family tree when the data has them; the
-    numerals, punctuation and dates sheet when `writing_conventions.json` covers it.
+    joining sheet when `joining.json` covers the script; the numerals, punctuation
+    and dates sheet when `writing_conventions.json` covers it.
     """
     kinds: list[tuple[str, Callable[[dict], str]]] = [
         ("letters", letter_sheet),
@@ -216,7 +217,10 @@ def sheet_kinds(script: dict) -> list[tuple[str, Callable[[dict], str]]]:
         kinds.append(("forms", forms_sheet))
     if script.get("descent"):
         kinds.append(("family-tree", family_tree_sheet))
-    from hand_script import conventions
+    from hand_script import conventions, joining
+
+    if joining.for_script(script["id"]) is not None:
+        kinds.append(("joining", joining.joining_sheet))
 
     if conventions.for_script(script["id"]) is not None:
         kinds.append(("conventions", conventions.conventions_sheet))
