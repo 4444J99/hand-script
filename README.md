@@ -21,9 +21,9 @@ and deterministic printable A4 HTML handwriting sheets.
 ### Repository Layout
 
 - `docs/perplexity/` — Verbatim preserved Space artifacts (`HS-M001-project-manifest.md`, `HS-M001-inventory.json`, `HS-F001-F002-preservation-report.md`) and `PROVENANCE.md` with verified SHA-256 digests.
-- `src/hand_script/data/` — Five structured JSON registries, plus seven alphabet
+- `src/hand_script/data/` — Five structured JSON registries, plus eight alphabet
   data files (`arabic.json`, `devanagari.json`, `greek.json`, `hebrew.json`,
-  `hiragana.json`, `latin.json`, `old-english.json`) with letter inventories for the printable sheets, log, and
+  `hiragana.json`, `latin.json`, `old-english.json`, `persian.json`) with letter inventories for the printable sheets, log, and
   weekly packet below:
   - `project_manifest.json` (`hand-script.manifest/1`): 12 native Perplexity threads, 3 imported ChatGPT exports, 3 SHA-256-verified repo documents, 3 audited unrecovered claims, and component status parity.
   - `scripts.json` (`hand-script.scripts/1`): 14 writing systems typed under Daniels & Bright (1996) (`alphabet`, `abjad`, `abugida`, `syllabary`, `morphographic`, `featural`), 4 ruling geometries (`four-line`, `abjad-rtl`, `head-line`, `square-grid`), ductus notes, exemplar glyphs, and 3 coexisting sequencing tracks (`kanji-first-stack`, `greek-first-protocol`, `typological-distance`).

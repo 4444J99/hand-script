@@ -1,0 +1,315 @@
+{
+  "id": "persian",
+  "name": "Persian",
+  "direction": "rtl",
+  "order": 10,
+  "font": "'Geeza Pro','Al Bayan','Noto Naskh Arabic',serif",
+  "reason": "Persian (Farsi): the 32 letters of the Arabic-derived script, with پ چ ژ گ and Persian ک ی",
+  "letters": [
+    {
+      "upper": "",
+      "lower": "ا",
+      "name": "alef",
+      "sound": "ā / glottal carrier",
+      "practice": [
+        "ا"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ب",
+      "name": "be",
+      "sound": "b",
+      "practice": [
+        "ب"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "پ",
+      "name": "pe",
+      "sound": "p (Persian addition: ب + 3 dots)",
+      "practice": [
+        "پ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ت",
+      "name": "te",
+      "sound": "t",
+      "practice": [
+        "ت"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ث",
+      "name": "se",
+      "sound": "s (from Arabic th)",
+      "practice": [
+        "ث"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ج",
+      "name": "jim",
+      "sound": "j",
+      "practice": [
+        "ج"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "چ",
+      "name": "che",
+      "sound": "ch (Persian addition: ج + 3 dots)",
+      "practice": [
+        "چ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ح",
+      "name": "he (jimi)",
+      "sound": "h (light, from Arabic ḥ)",
+      "practice": [
+        "ح"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "خ",
+      "name": "khe",
+      "sound": "kh (as in Bach)",
+      "practice": [
+        "خ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "د",
+      "name": "dal",
+      "sound": "d",
+      "practice": [
+        "د"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ذ",
+      "name": "zal",
+      "sound": "z (from Arabic dh)",
+      "practice": [
+        "ذ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ر",
+      "name": "re",
+      "sound": "r (tapped)",
+      "practice": [
+        "ر"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ز",
+      "name": "ze",
+      "sound": "z",
+      "practice": [
+        "ز"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ژ",
+      "name": "zhe",
+      "sound": "zh (measure; Persian addition: ز + 3 dots)",
+      "practice": [
+        "ژ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "س",
+      "name": "sin",
+      "sound": "s",
+      "practice": [
+        "س"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ش",
+      "name": "shin",
+      "sound": "sh",
+      "practice": [
+        "ش"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ص",
+      "name": "sad",
+      "sound": "s (from Arabic ṣ)",
+      "practice": [
+        "ص"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ض",
+      "name": "zad",
+      "sound": "z (from Arabic ḍ)",
+      "practice": [
+        "ض"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ط",
+      "name": "ta",
+      "sound": "t (from Arabic ṭ)",
+      "practice": [
+        "ط"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ظ",
+      "name": "za",
+      "sound": "z (from Arabic ẓ)",
+      "practice": [
+        "ظ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ع",
+      "name": "ayn",
+      "sound": "ʔ / ʕ (glottal in Persian)",
+      "practice": [
+        "ع"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "غ",
+      "name": "ghayn",
+      "sound": "gh (voiced uvular)",
+      "practice": [
+        "غ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ف",
+      "name": "fe",
+      "sound": "f",
+      "practice": [
+        "ف"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ق",
+      "name": "qaf",
+      "sound": "q (voiced uvular stop)",
+      "practice": [
+        "ق"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ک",
+      "name": "kaf",
+      "sound": "k (Persian form, no hamza-like top stroke)",
+      "practice": [
+        "ک"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "گ",
+      "name": "gaf",
+      "sound": "g (Persian addition: ک + extra stroke)",
+      "practice": [
+        "گ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ل",
+      "name": "lam",
+      "sound": "l",
+      "practice": [
+        "ل"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "م",
+      "name": "mim",
+      "sound": "m",
+      "practice": [
+        "م"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ن",
+      "name": "nun",
+      "sound": "n",
+      "practice": [
+        "ن"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "و",
+      "name": "vav",
+      "sound": "v / ū / ow",
+      "practice": [
+        "و"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ه",
+      "name": "he",
+      "sound": "h",
+      "practice": [
+        "ه"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ی",
+      "name": "ye",
+      "sound": "y / ī (Persian form, dotless in final position)",
+      "practice": [
+        "ی"
+      ]
+    }
+  ],
+  "copy_lines": [
+    {
+      "source": "Shahnameh, opening (Ferdowsi)",
+      "text": "به نام خداوند جان و خرد",
+      "gloss": "In the name of the Lord of soul and wisdom"
+    },
+    {
+      "source": "Masnavi 1.1 (Rumi)",
+      "text": "بشنو از نی چون حکایت می‌کند",
+      "gloss": "Listen to the reed, how it tells a tale"
+    },
+    {
+      "source": "Divan of Hafez, ghazal 1",
+      "text": "الا یا ایها الساقی ادر کأسا و ناولها",
+      "gloss": "O cupbearer, pass the cup and offer it"
+    }
+  ]
+}
