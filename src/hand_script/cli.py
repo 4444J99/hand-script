@@ -20,6 +20,7 @@ from hand_script import (
     plan,
     report,
     scripts,
+    sequencing,
     sheets,
     site,
     translate,
@@ -306,6 +307,22 @@ def cmd_do_not_confuse(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_next(args: argparse.Namespace) -> int:
+    """Print what to start, review and drill today; optionally write it as one page."""
+    log_path = _log_path(args)
+    as_of = date.fromisoformat(args.date) if args.date else date.today()
+    step = sequencing.next_step(log.read(log_path), as_of, track=args.track, cap=args.cap)
+    if args.output is not None:
+        report.write_report(sequencing.render_next(step), args.output, log_path)
+    if args.json:
+        print(json.dumps(asdict(step), indent=2, default=str, ensure_ascii=False))
+    else:
+        print(sequencing.format_next(step))
+    if args.output is not None:
+        print(args.output)
+    return 0
+
+
 def cmd_report(args: argparse.Namespace) -> int:
     """Print the progress report and write it as a printable page; never writes the log."""
     log_path = _log_path(args)
@@ -545,6 +562,22 @@ def build_parser() -> argparse.ArgumentParser:
     )
     rp.add_argument("--json", action="store_true", help="Emit JSON instead of text")
     rp.set_defaults(fn=cmd_report)
+    nx = sub.add_parser(
+        "next", help="read-only: next script or letter group, today's review, look-alikes to drill"
+    )
+    nx.add_argument("--file", help="log path (default data/practice-log.jsonl or $HAND_SCRIPT_LOG)")
+    nx.add_argument("--date", help="day to plan for, YYYY-MM-DD (default today)")
+    nx.add_argument(
+        "--track",
+        default=plan.DEFAULT_TRACK,
+        help=f"sequencing track (default {plan.DEFAULT_TRACK})",
+    )
+    nx.add_argument(
+        "--cap", type=int, default=plan.DEFAULT_CAP, help="scripts in progress at once (default 2)"
+    )
+    nx.add_argument("-o", "--output", type=Path, default=None, help="also write the page as HTML")
+    nx.add_argument("--json", action="store_true", help="Emit JSON instead of text")
+    nx.set_defaults(fn=cmd_next)
     lg = sub.add_parser("log", help="practice log")
     lg.add_argument("--file", help="log path (default data/practice-log.jsonl or $HAND_SCRIPT_LOG)")
     ls = lg.add_subparsers(dest="log_cmd", required=True)

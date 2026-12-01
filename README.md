@@ -100,6 +100,7 @@ and deterministic printable A4 HTML handwriting sheets.
   - `report.py`: Read-only progress report from the practice log. It covers streaks, minutes and estimated pages per script, scripts not practised in the last 14 days, and a suggested next week built from the least-practised scripts. It reads the log through `log.read` only and refuses to write its page over the log.
   - `conventions.py`: Loads and validates `writing_conventions.json`. `number_value` recomputes every worked numeral example from its signs: positional, additive (with the Greek and Cyrillic thousands signs), Roman subtractive, and multiplicative (十, 百, 千, 万; ፻, ፼; ௰, ௱, ௲). `audit` checks coverage of every data file, every example's value, the Unicode numeric value of every sign, and the Unicode name of every punctuation mark. It also renders the `<id>-conventions.html` sheet and supplies the packet's recall prompts.
   - `plan.py`: Dated 12-week study plan (`hand-script plan`). It is deterministic from the start date. It schedules a sequencing track's scripts by week under the interference rules, sets what to copy each day, pairs the stage's canon readings with weeks, and sets a checkpoint every seventh day. It renders a one-page wall chart and one detail page per week.
+  - `sequencing.py`: What to learn next, read-only over the practice log and the sequencing tracks: the next script (or letter group) to start under the same interference test as `plan.py`, the scripts due for spaced review, and the look-alike pairs among the scripts in play.
   - `translate.py`: Gloss-it-yourself translation sheets, three A4 pages per glossed copy line: the passage word by word over blank gloss lines; the same with a first-letter hint per gloss word, an alphabetical vocabulary box and the transliteration; and the full interlinear gloss with translation, source, cited edition and the file's transliteration standard as the answer key.
   - `daily.py`: Daily copy-and-translate page, deterministic from the date: one founding-text passage in one script (rotating through every alphabet data file), ruled copy lines, three recall prompts from 1, 3 and 7 days earlier, and a fold-under answer side with the transliteration, gloss and recall answers.
   - `site.py`: Static offline site (`hand-script site`): every generated sheet,
@@ -294,6 +295,39 @@ after `--date` are ignored, so a past date shows the log as it stood then. The p
 Pages are estimates from what the log records, at the capacity of the printed sheets: 17
 ruled lines per A4 copy page (273 mm ÷ 16 mm lines) plus 190 letter cells per A4 letter
 page (19 rows of 10 written cells).
+
+## What to learn next
+
+```bash
+.venv/bin/hand-script next                       # today, from data/practice-log.jsonl
+.venv/bin/hand-script next --date 2026-12-01 --track typological-distance -o next.html
+```
+
+Read-only over the log (`--file`, then `$HAND_SCRIPT_LOG`, then
+`data/practice-log.jsonl`; a missing log is an empty one) and the sequencing
+tracks in `scripts.json`. It prints one page with three things:
+
+- **Start.** The first script on the track not yet in the log, with its first
+  letter group, if `check-interference` passes for it together with the scripts
+  in progress (no shared look-alike group, no two RTL abjads, at most `--cap`).
+  Otherwise the warnings are printed and the next letter group of the
+  least-practised script in progress is named. Letter groups follow `plan`: the
+  letters in thirds, six practice days each, then six days of passages; after 24
+  distinct practice days a script is stabilized and only reviewed. A script not
+  written for 14 days is paused and does not count against the cap.
+- **Review today.** A script is due again 1, 3, 7, 14, 30 and then every 60 days
+  after its 1st, 2nd, 3rd ... distinct practice day. Expanding intervals are the
+  principle of graduated-interval recall (P. Pimsleur, "A Memory Schedule", *The
+  Modern Language Journal* 51(2), 1967, 73-75); the day values are this project's
+  heuristic, starting from the daily page's 1-3-7 recall. Most overdue first,
+  with the letter groups met so far to write from memory.
+- **Look-alikes.** The high- and medium-risk pairs from `lookalikes.json` among
+  Latin, the script to start, the scripts in progress and those due, high risk
+  first, at most 12 (the rest are on `do-not-confuse`).
+
+Log entries may name a data file (`hiragana`) or a typology id (`kana`); Latin
+and Old English are the baseline and never scheduled; unknown names are listed
+and ignored. `-o` writes the page as HTML and refuses the log's own path.
 
 ## Translation practice sheets
 
@@ -498,6 +532,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `site` | Write every sheet, workbook, daily page and reference chart into one folder with a searchable `index.html` | `--out DIR` (default `site`), `--date YYYY-MM-DD` (default today: first daily page and plan start) |
 | `sheets ID\|all` | Write letter, line-copy, numerals/punctuation/dates and (where a `forms` table exists) forms HTML sheets, plus the family-tree sheet for a file with a `descent` table | `--out DIR` (default `sheets`) |
 | `report` | Read-only progress report: prints it and writes a printable page | `--file LOG`, `--date YYYY-MM-DD`, `-o/--output FILE` (default `reports/practice-report-DATE.html`), `--focus N` (default 2), `--json` |
+| `next` | Read-only: the next script or letter group to start, what is due for review today, and the look-alike pairs to drill, on one page | `--file LOG`, `--date YYYY-MM-DD`, `--track ID` (default `greek-first-protocol`), `--cap N` (default 2), `-o/--output FILE`, `--json` |
 | `plan` | Dated 12-week study plan: one-page wall chart plus one page per week | `--start YYYY-MM-DD` (default today), `--track ID`, `--stage undergraduate\|graduate\|doctoral\|all`, `--cap N` (default 2), `-o/--output FILE`, `--json` |
 | `daily` | Daily copy-and-translate page(s), one A4 page per day | `--date YYYY-MM-DD` (default today), `--days N` (1–366, default 1), `-o/--output FILE` |
 | `translate ID` | Three-stage translation sheet per glossed passage: blank gloss, first-letter hints with a vocabulary box, interlinear answer key | `--passage N` (1-based; default all), `-o/--output FILE` |
@@ -531,10 +566,10 @@ Run the same checks locally before changing code:
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
-.venv/bin/pytest  # 251 tests
+.venv/bin/pytest  # 263 tests
 ```
 
-Last verified locally on one interpreter (250 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+Last verified locally on one interpreter (262 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public
