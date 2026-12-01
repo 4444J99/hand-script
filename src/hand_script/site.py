@@ -3,7 +3,7 @@
 `build_site(out, start)` writes, flat into `out`, every page the other commands
 generate from the committed data (the letter, copy, forms, family-tree and
 numerals/punctuation/dates sheets, the self-assessment rubrics,
-the vocabulary list and fold-over vocabulary self-test,
+the vocabulary list and fold-over vocabulary self-test, the reading passages,
 the confusable-letter tell-apart sheet, minimal pairs and an unweighted review pack
 (dated `start`; the log-weighted pack comes from `hand-script confusables`),
 both workbooks per script, one daily page per script, the exemplar glyph sheets,
@@ -48,6 +48,7 @@ from hand_script import (
     hands,
     paper,
     plan,
+    reading,
     scripts,
     sheets,
     typology_atlas,
@@ -77,6 +78,7 @@ KINDS: tuple[tuple[str, str], ...] = (
     ("rubric", "Self-assessment rubrics"),
     ("vocabulary", "Vocabulary lists"),
     ("vocab-test", "Vocabulary self-tests"),
+    ("reading", "Reading passages"),
     ("confusables", "Confusable letters: tell-apart sheets"),
     ("minimal-pairs", "Confusable letters: minimal pairs"),
     ("confusables-review", "Confusable letters: review packs (unweighted)"),
@@ -103,6 +105,7 @@ EXERCISES: tuple[tuple[str, str], ...] = (
     ("copy-translate", "Copy and translate"),
     ("vocabulary", "Vocabulary"),
     ("recall", "Recall self-test"),
+    ("reading", "Read a passage with its gloss"),
     ("lookalikes", "Tell look-alike letters apart"),
     ("answer-key", "Answer key"),
     ("self-assessment", "Self-assessment"),
@@ -126,6 +129,7 @@ KIND_EXERCISE: dict[str, str] = {
     "rubric": "self-assessment",
     "vocabulary": "vocabulary",
     "vocab-test": "recall",
+    "reading": "reading",
     "confusables": "lookalikes",
     "minimal-pairs": "lookalikes",
     "confusables-review": "lookalikes",
@@ -164,6 +168,7 @@ KIND_STAGES: dict[str, tuple[str, ...]] = {
     "joining": ("passages",),
     "conventions": ("passages",),
     "vocabulary": ("passages",),
+    "reading": ("passages", "review"),
     "daily": ("passages",),
     "key": ("checkpoint",),
     "rubric": ("checkpoint",),
@@ -366,6 +371,8 @@ def kind_source(kind: str, data: dict, start: date | None = None) -> str:
 
     if kind in ("copy", "vocabulary", "vocab-test"):
         return _passages(data)
+    if kind == "reading":
+        return "\n".join(e["text"] for e in reading.entries(data["id"]))
     if kind == "forms":
         return "\n".join(_strings(data.get("forms", {}), frozenset({"form"})))
     if kind == "joining":
@@ -444,6 +451,17 @@ def pages(start: date) -> list[Page]:
                     (sid,),
                     vocabulary.self_test_sheet(data),
                     kind_source("vocab-test", data),
+                )
+            )
+        if reading.entries(sid):
+            result.append(
+                Page(
+                    f"{sid}-reading.html",
+                    f"{name}: reading passages",
+                    "reading",
+                    (sid,),
+                    reading.sheet(sid),
+                    kind_source("reading", data),
                 )
             )
         result.append(
