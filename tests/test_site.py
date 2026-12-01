@@ -7,10 +7,10 @@ import re
 import tempfile
 import unittest
 from datetime import date, timedelta
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 
-from hand_script import cli, daily, hands, scripts, sheets, site, workbook
+from hand_script import cli, daily, hands, paper, scripts, sheets, site, workbook
 from hand_script.etymology import load_lexical_network
 from hand_script.scripts import load_script_catalog
 
@@ -157,6 +157,125 @@ class SiteTests(unittest.TestCase):
 
     def test_practice_log_is_never_touched(self):
         self.assertFalse(self.log.exists())
+
+    # --- the "find a sheet" list and the contents pages --------------------------------
+
+    def catalog(self) -> str:
+        return self.index.split('<ul id="catalog">', 1)[1].split("</ul>", 1)[0]
+
+    def test_every_sheet_appears_exactly_once_in_the_find_list(self):
+        files = sorted(p.name for p in self.out.iterdir() if p.name != "index.html")
+        entries = HREF.findall(self.catalog())
+        self.assertEqual(len(entries), len(files))
+        self.assertEqual(sorted(entries), files)
+        self.assertEqual(self.catalog().count("<li data-file "), len(files))
+
+    def test_every_kind_has_an_exercise_type_and_stages(self):
+        kinds = {k for k, _ in site.KINDS}
+        self.assertEqual(set(site.KIND_EXERCISE), kinds)
+        self.assertEqual(set(site.KIND_STAGES), kinds)
+        self.assertLessEqual(set(site.KIND_EXERCISE.values()), set(site.EXERCISE_LABEL))
+        for stages in site.KIND_STAGES.values():
+            self.assertTrue(stages)
+            self.assertLessEqual(set(stages), set(site.STAGE_LABEL))
+
+    def entries(self) -> dict[str, dict[str, str]]:
+        """The find list's rows: file name -> the row's filter attributes."""
+        out = {}
+        for attrs, href in re.findall(r'<li data-file ([^>]*)><a href="([^"]+)"', self.catalog()):
+            out[unescape(href)] = {
+                k: unescape(v) for k, v in re.findall(r'([\w-]+)="([^"]*)"', attrs)
+            }
+        return out
+
+    def test_find_list_tags_match_the_pages(self):
+        entries = self.entries()
+        for page in site.pages(date.fromisoformat(START)):
+            t = site.tags(page)
+            e = entries[page.filename]
+            with self.subTest(page=page.filename):
+                self.assertEqual(e["data-scripts"].split(), list(page.groups))
+                self.assertEqual(e["data-exercise"], site.KIND_EXERCISE[page.kind])
+                self.assertEqual(e["data-stages"].split(), list(site.KIND_STAGES[page.kind]))
+                tokens = set(e["data-letters"].split())
+                for letter in t.letters:
+                    self.assertLessEqual(set(letter.tokens), tokens)
+
+    def test_whole_inventory_sheets_cover_every_letter(self):
+        pages = {p.filename: p for p in site.pages(date.fromisoformat(START))}
+        for sid in scripts.available():
+            n = len(scripts.load(sid)["letters"])
+            for name in (f"{sid}-letters.html", f"{sid}-key.html", workbook.filename(sid, "a4")):
+                with self.subTest(page=name):
+                    self.assertEqual(len(site.tags(pages[name]).letters), n)
+
+    def test_other_sheets_cover_the_letters_of_their_script_text(self):
+        pages = {p.filename: p for p in site.pages(date.fromisoformat(START))}
+        greek = scripts.load("greek")
+        copy = site.tags(pages["greek-copy.html"])
+        text = " ".join(line["text"] for line in greek["copy_lines"])
+        expected = [
+            f"{e['upper']} {e['lower']}"
+            for e in greek["letters"]
+            if e["upper"] in text or e["lower"] in text
+        ]
+        self.assertEqual([letter.glyph for letter in copy.letters], expected)
+        self.assertEqual(site.tags(pages["greek-rubric.html"]).letters, ())
+        self.assertEqual(site.tags(pages["atlas.html"]).letters, ())
+        day = date.fromisoformat(START)
+        passage = daily.pick(day)["passage"]["text"]
+        for letter in site.tags(pages[f"daily-{START}.html"]).letters:
+            self.assertTrue(any(f in passage for f in letter.glyph.split()))
+
+    def test_letter_search_finds_sheets_by_letter_name_or_transliteration(self):
+        entries = self.entries()
+
+        def having(token):
+            return {n for n, e in entries.items() if token in e["data-letters"].split()}
+
+        self.assertIn("cyrillic-letters.html", having("ж"))
+        self.assertIn("hebrew-letters.html", having("alef"))
+        self.assertNotIn("greek-letters.html", having("ж"))
+        # A capital typed into the box is folded to the lower case the tokens hold.
+        self.assertIn("greek-letters.html", having("Σ".lower()))
+
+    def test_filters_are_in_the_index(self):
+        for fid in ("f-script", "f-letter", "f-exercise", "f-stage"):
+            self.assertIn(f'id="{fid}"', self.index)
+        for key, _ in site.STAGES:
+            self.assertIn(f'<option value="{key}">', self.index)
+        for sid in scripts.available():
+            self.assertIn(f'<option value="{sid}">', self.index)
+
+    def test_one_contents_page_per_script_listing_each_sheet_once(self):
+        start = date.fromisoformat(START)
+        all_pages = site.pages(start)
+        contents = [p for p in all_pages if p.kind == "contents"]
+        expected = [
+            g.key
+            for g in site.groups()
+            if g.key != site.CROSS
+            and any(g.key in p.groups for p in all_pages if p not in contents)
+        ]
+        self.assertEqual([p.groups[0] for p in contents], expected)
+        self.assertLessEqual(set(scripts.available()), set(expected))
+        for page in contents:
+            g = page.groups[0]
+            listed = [p.filename for p in all_pages if g in p.groups and p.kind != "contents"]
+            body = page.html.split("<tbody>", 1)[1]
+            with self.subTest(script=g):
+                self.assertEqual(HREF.findall(body), listed)
+                self.assertIn(f'href="{page.filename}"', self.catalog())
+                self.assertTrue((self.out / page.filename).is_file())
+
+    def test_contents_page_prints_on_both_papers(self):
+        page = next(
+            p for p in site.pages(date.fromisoformat(START)) if p.filename == "contents-greek.html"
+        )
+        self.assertEqual(page.html.count("@page"), 1)
+        for paper_id in paper.PAPERS:
+            with self.subTest(paper=paper_id):
+                self.assertEqual(paper.audit(paper.apply(page.html, paper_id), paper_id), [])
 
 
 if __name__ == "__main__":
