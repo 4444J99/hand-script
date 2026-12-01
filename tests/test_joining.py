@@ -324,3 +324,38 @@ def test_cli(capsys: pytest.CaptureFixture[str]) -> None:
     assert [e["script"] for e in json.loads(capsys.readouterr().out)] == JOINED
     assert cli.main(["joining", "hebrew"]) == 2
     assert "no joining data" in capsys.readouterr().out
+
+
+def test_review_fixes() -> None:
+    dev = entry("devanagari")
+    # decomposed nukta spellings are read like the precomposed letters
+    assert joining.conjuncts("ड़्य", dev) == [("ड़्य", "stacked")]
+    assert joining.conjuncts("ज्ज़", dev) == [("ज्ज़", "half form")]
+    assert joining.conjuncts("क़्", dev) == [("क़्", "final virama")]
+    # a word with a broken-headline letter is not called unbroken
+    notes = joining.headline_notes("धर्मक्षेत्रे", dev)
+    assert "one unbroken headline over the whole word" not in notes
+    assert joining.headline_notes("समवेता", dev)[0] == "one unbroken headline over the whole word"
+    # lām-alif is found through vowel marks, never across a piece boundary
+    ar = entry("arabic")
+    assert "lām-alif written as the ligature لا" in joining.positional_notes("وَلَا", ar)
+    assert not any("لا" in n for n in joining.positional_notes("بسم", ar)[2:])
+
+
+def test_audit_review_fixes() -> None:
+    good = joining.load()
+    doc = copy.deepcopy(good)
+    latin = next(e for e in doc["scripts"] if e["script"] == "latin")
+    next(x for x in latin["letters"] if x["letter"] == "a")["entry"] = "upstroke"
+    assert any("entry of a" in p for p in joining.audit(doc))
+    doc = copy.deepcopy(good)
+    latin = next(e for e in doc["scripts"] if e["script"] == "latin")
+    latin["hand_id"] = "nonesuch"
+    latin["drills"].append({"word": "amicus", "source": "Aeneid 1.1"})
+    found = joining.audit(doc)
+    assert any("no hand 'nonesuch'" in p for p in found)
+    assert any("amicus" in p for p in found)  # the rest of the entry is still audited
+    doc = copy.deepcopy(good)
+    doc["scripts"][0]["letters"][0]["joins"] = ["dual"]
+    with pytest.raises(joining.JoiningError, match="joins"):
+        joining.validate(doc)

@@ -42,6 +42,7 @@ TATWEEL = "ـ"
 ZWJ = "‍"
 ZWNJ = "‌"
 VIRAMA = "्"
+NUKTA = "\u093c"
 ALIFS = frozenset("اأإآ")
 
 JOIN_LABEL = {
@@ -88,19 +89,28 @@ def _strs(d: dict, key: str, ctx: str, *, empty_ok: bool = False) -> list[str]:
     return v
 
 
+def _member(value: object, allowed: frozenset[str]) -> bool:
+    return isinstance(value, str) and value in allowed
+
+
 def _validate_letter(model: str, letter: dict, ctx: str) -> None:
     _str(letter, "letter", ctx)
     if model == "positional":
-        _require(letter.get("joins") in JOINS, f"{ctx}: joins must be one of {sorted(JOINS)}")
+        _require(
+            _member(letter.get("joins"), JOINS), f"{ctx}: joins must be one of {sorted(JOINS)}"
+        )
     elif model == "headline":
         _require(
-            letter.get("half") in HALF_KINDS, f"{ctx}: half must be one of {sorted(HALF_KINDS)}"
+            _member(letter.get("half"), HALF_KINDS),
+            f"{ctx}: half must be one of {sorted(HALF_KINDS)}",
         )
     else:
         if "entry" in letter:
-            _require(letter["entry"] in ENTRIES, f"{ctx}: entry must be one of {sorted(ENTRIES)}")
+            _require(
+                _member(letter["entry"], ENTRIES), f"{ctx}: entry must be one of {sorted(ENTRIES)}"
+            )
         if "exit" in letter:
-            _require(letter["exit"] in EXITS, f"{ctx}: exit must be one of {sorted(EXITS)}")
+            _require(_member(letter["exit"], EXITS), f"{ctx}: exit must be one of {sorted(EXITS)}")
         for key in ("lift", "shape"):
             if key in letter:
                 _str(letter, key, ctx)
@@ -266,10 +276,10 @@ def positional_notes(word: str, entry: dict) -> list[str]:
         f"{n} piece{'s' if n != 1 else ''}: " + " · ".join("".join(c for c, _ in p) for p in ps),
         "forms: " + " | ".join(" ".join(_shown(c, pos) for c, pos in p) for p in ps),
     ]
-    bare = word.replace(ZWNJ, "")
-    if bare == "الله":
+    bases = ["".join(c[0] for c, _ in p) for p in ps]
+    if bases == ["ا", "لله"]:
         notes.append("written as the ligature الله")
-    elif any(a == "ل" and b in ALIFS for a, b in itertools.pairwise(bare)):
+    elif any(a == "ل" and b in ALIFS for base in bases for a, b in itertools.pairwise(base)):
         notes.append("lām-alif written as the ligature لا")
     if ZWNJ in word:
         notes.append("a zero width non-joiner keeps the prefix apart from the verb")
@@ -302,13 +312,22 @@ def conjuncts(word: str, entry: dict) -> list[tuple[str, str]]:
     ligatures = {lig["form"] for lig in entry["ligatures"]}
     out: list[tuple[str, str]] = []
     for i, ch in enumerate(word):
-        if not _is_consonant(ch) or word[i + 1 : i + 2] != VIRAMA:
+        if not _is_consonant(ch):
             continue
-        nxt = word[i + 2 : i + 3]
+        j = i + 1
+        head = ch
+        if word[j : j + 1] == NUKTA:
+            head += NUKTA
+            j += 1
+        if word[j : j + 1] != VIRAMA:
+            continue
+        nxt = word[j + 1 : j + 2]
         if not nxt or not _is_consonant(nxt):
-            out.append((ch + VIRAMA, "final virama"))
+            out.append((head + VIRAMA, "final virama"))
             continue
-        cluster = ch + VIRAMA + nxt
+        if word[j + 2 : j + 3] == NUKTA:
+            nxt += NUKTA
+        cluster = head + VIRAMA + nxt
         kind = table.get(ch, {}).get("half")
         if cluster in ligatures:
             how = "ligature"
@@ -326,17 +345,18 @@ def conjuncts(word: str, entry: dict) -> list[tuple[str, str]]:
 
 def headline_notes(word: str, entry: dict) -> list[str]:
     """What to notice in a word: the headline, its conjuncts, and any broken headline."""
-    notes = ["one unbroken headline over the whole word"]
+    breaks = [b for b in entry.get("headline_breaks", []) if b["letter"] in word]
+    if breaks:
+        notes = ["one headline over the whole word, broken only where a letter below says"]
+    else:
+        notes = ["one unbroken headline over the whole word"]
     cs = conjuncts(word, entry)
     if cs:
         notes.append("conjuncts: " + ", ".join(f"{c} ({how})" for c, how in cs))
     else:
         notes.append("no conjuncts; each consonant is written whole")
-    for b in entry.get("headline_breaks", []):
-        if b["letter"] in word:
-            notes.append(
-                f"headline broken over the left part of {b['letter']} (not {b['contrast']})"
-            )
+    for b in breaks:
+        notes.append(f"headline broken over the left part of {b['letter']} (not {b['contrast']})")
     return notes
 
 
@@ -453,6 +473,17 @@ def _consonants(script: dict) -> list[str]:
     return [x["lower"] for x in script["letters"] if _is_consonant(x["lower"])]
 
 
+def _hand_entry(text: str) -> str | None:
+    """The entry kind a hand's stroke description starts with, if it names one."""
+    if text.startswith("overcurve"):
+        return "overcurve"
+    if text.startswith("upstroke"):
+        return "upstroke"
+    if text.startswith(("from the waistline", "anticlockwise oval")):
+        return "oval"
+    return None
+
+
 def audit(data: dict | None = None) -> list[str]:
     """Every problem found in the joining data; an empty list means it is sound."""
     from hand_script import hands, scripts
@@ -491,15 +522,19 @@ def audit(data: dict | None = None) -> list[str]:
                     if row is not None and row.get("joins_left") != (letter["joins"] == "dual"):
                         problems.append(f"{sid}: {ch} joining disagrees with syriac.json")
         if entry.get("hand_id"):
-            hand = hands.get_hand(entry["hand_id"])
-            for hl in hand["letters"]:
+            try:
+                hand_letters = hands.get_hand(entry["hand_id"])["letters"]
+            except (KeyError, ValueError):
+                problems.append(f"{sid}: no hand '{entry['hand_id']}' in hands.json")
+                hand_letters = []
+            for hl in hand_letters:
                 letter = table.get(hl["letter"])
                 if letter is None:
                     continue
                 text = " ".join(hl["strokes"])
                 if (letter.get("exit") == "waistline") != ("tie" in text):
                     problems.append(f"{sid}: exit of {hl['letter']} disagrees with the hand")
-                if (letter.get("entry") == "overcurve") != text.startswith("overcurve"):
+                if letter.get("entry") != _hand_entry(text):
                     problems.append(f"{sid}: entry of {hl['letter']} disagrees with the hand")
                 if ("lift" in letter) != (len(hl["strokes"]) > 1):
                     problems.append(f"{sid}: lift of {hl['letter']} disagrees with the hand")
