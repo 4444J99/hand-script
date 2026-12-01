@@ -210,7 +210,7 @@ class SheetTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1] / "sheets"
         for sid in scripts.available():
             data = scripts.load(sid)
-            for kind, fn in (("letters", sheets.letter_sheet), ("copy", sheets.copy_sheet)):
+            for kind, fn in sheets.sheet_kinds(data):
                 path = root / f"{sid}-{kind}.html"
                 self.assertTrue(path.is_file(), f"missing {path.name}; run hand-script sheets all")
                 self.assertEqual(path.read_text(encoding="utf-8"), fn(data), path.name)
@@ -230,21 +230,24 @@ class SheetTests(unittest.TestCase):
             self.assertEqual(
                 names,
                 sorted(
-                    f"{i}-{k}.html"
-                    for i in [
-                        "arabic",
-                        "devanagari",
-                        "greek",
-                        "hebrew",
-                        "hiragana",
-                        "cyrillic",
-                        "kangxi-radicals",
-                        "katakana",
-                        "latin",
-                        "old-english",
-                        "persian",
+                    [
+                        f"{i}-{k}.html"
+                        for i in [
+                            "arabic",
+                            "devanagari",
+                            "greek",
+                            "hebrew",
+                            "hiragana",
+                            "cyrillic",
+                            "kangxi-radicals",
+                            "katakana",
+                            "latin",
+                            "old-english",
+                            "persian",
+                        ]
+                        for k in ("copy", "letters")
                     ]
-                    for k in ("copy", "letters")
+                    + [f"{i}-forms.html" for i in ("arabic", "devanagari", "hebrew")]
                 ),
             )
 

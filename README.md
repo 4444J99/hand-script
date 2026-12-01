@@ -28,7 +28,13 @@ and deterministic printable A4 HTML handwriting sheets.
   printable sheets, log, and weekly packet below. Cyrillic carries the 33 Russian
   letters plus a Church Slavonic supplement (ѣ і ѳ ѵ ...); `kangxi-radicals.json`
   has all 214 radicals with number, meaning, and stroke count, plus the reduced
-  side-forms (氵 扌 忄 ...). Copy lines are founding-text passages with a translation,
+  side-forms (氵 扌 忄 ...). Three files also carry a `forms` table, the forms a learner
+  meets on the page beyond the bare letters, each with its cited edition: Devanagari vowel
+  signs (mātrā) on क and 33 common conjuncts (क्ष ज्ञ त्र श्र ...); Arabic isolated,
+  initial, medial and final forms of all 28 letters (the tatweel ـ marks the joining side;
+  ا د ذ ر ز و join on the right only) with tāʾ marbūṭa, alif maqṣūra and the لا / الله
+  ligatures; Hebrew niqqud on ב, dagesh in ב כ פ, the shin/sin dot, and the five final
+  forms. Copy lines are founding-text passages with a translation,
   a word-for-word gloss (`words`), and the cited edition (`edition`):
   - `project_manifest.json` (`hand-script.manifest/1`): 12 native Perplexity threads, 3 imported ChatGPT exports, 3 SHA-256-verified repo documents, 3 audited unrecovered claims, and component status parity.
   - `scripts.json` (`hand-script.scripts/1`): 14 writing systems typed under Daniels & Bright (1996) (`alphabet`, `abjad`, `abugida`, `syllabary`, `morphographic`, `featural`), 4 ruling geometries (`four-line`, `abjad-rtl`, `head-line`, `square-grid`), ductus notes, exemplar glyphs, and 3 coexisting sequencing tracks (`kanji-first-stack`, `greek-first-protocol`, `typological-distance`).
@@ -45,7 +51,7 @@ and deterministic printable A4 HTML handwriting sheets.
   - `packet.py`: Weekly practice packet builder (progress summary from the log plus 7 days of drills graded by minutes logged).
   - `report.py`: Read-only progress report from the practice log. It covers streaks, minutes and estimated pages per script, scripts not practised in the last 14 days, and a suggested next week built from the least-practised scripts. It reads the log through `log.read` only and refuses to write its page over the log.
   - `daily.py`: Daily copy-and-translate page, deterministic from the date: one founding-text passage in one script (rotating through every alphabet data file), ruled copy lines, three recall prompts from 1, 3 and 7 days earlier, and a fold-under answer side with the transliteration, gloss and recall answers.
-  - `sheets.py`: Printable HTML practice sheets — letter sheets and line-copy sheets per alphabet file.
+  - `sheets.py`: Printable HTML practice sheets — letter sheets and line-copy sheets per alphabet file, and a forms sheet (`<id>-forms.html`) for each file with a `forms` table.
   - `unicode_inspect.py`: Pure-stdlib `unicodedata` grapheme cluster and combining-mark inspector (Greek polytonic diacritics, Hebrew niqqud, Arabic harakat, Devanagari matras/virama).
   - `curriculum.py`: Comparative language map and staged linguistics meta-canon queries.
   - `etymology.py`: Typed lexical network validator that rejects cross-family `cognate` edges and cross-language `word_formation` edges.
@@ -57,8 +63,8 @@ and deterministic printable A4 HTML handwriting sheets.
   - `concepts.py`: One concept across every script. `concept_view` groups a cluster's forms by script and keeps the relation that ties each form to its root. `render_concept_sheet` prints the concept with each script's own ruling.
   - `study_resources.py`: Digital-exemplar and paper-source registry with citation formatting and coverage check.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
-- `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`), which a test keeps identical to `hand-script sheets all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), and the cross-script layer (`test_cross_script.py`).
+- `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) and the forms sheet for Arabic, Devanagari and Hebrew (`<id>-forms.html`), which a test keeps identical to `hand-script sheets all --out sheets`.
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), and the cross-script layer (`test_cross_script.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -82,7 +88,10 @@ and deterministic printable A4 HTML handwriting sheets.
 # Weekly packet: progress summary from the log + 7 days of drills graded by
 # minutes logged (under 60 min trace, under 180 copy, then recall; day 7 reviews),
 # a copy line and a translate line each day, and a final answer key page (the
-# week's letters by name, each copy line's translation and word-for-word gloss)
+# week's letters by name, each copy line's translation and word-for-word gloss).
+# Scripts with a `forms` table (arabic, devanagari, hebrew) also get a forms
+# recall drill each day: 3 entries by name and sound, blank cells, day 7 reviews
+# all 18, with the answers on the key page; the table advances week by week.
 .venv/bin/hand-script packet greek --out packets
 .venv/bin/hand-script packet all --date 2026-11-18
 ```
@@ -139,7 +148,9 @@ one still renders, with a note in place of the transliteration.
 New script = new JSON file in `src/hand_script/data/` (a `letters` table with a
 `direction` of `ltr` / `rtl`, `copy_lines`, and optionally a `supplement` table
 printed under its own heading); it is picked up by `sheets all` / `packet all`
-automatically. Note the two log tools differ by design: `log add` / `log summary`
+automatically. An optional `forms` table (`{"title", "edition", "sections":
+[{"title", "items": [{"form", "name", "sound"}]}]}`) adds a forms sheet and the
+packet's forms recall drill. Note the two log tools differ by design: `log add` / `log summary`
 is the append-only sitting log above, while `check-log` validates a JSONL log in
 the Notebook Practice Protocol format (`notebook.py`).
 
@@ -247,7 +258,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `resources [ID]` | Digital exemplar and paper source per script (aliases accepted) | `--json` |
 | `lookalikes [ID...]` | Cross-script look-alike letters among the scripts (all if none) | `--risk high\|medium\|low`, `--json` |
 | `do-not-confuse [ID...]` | Render the printable look-alike sheet (all scripts if none) | `-o/--output FILE` |
-| `sheets ID\|all` | Write letter and line-copy HTML sheets | `--out DIR` (default `sheets`) |
+| `sheets ID\|all` | Write letter, line-copy and (where a `forms` table exists) forms HTML sheets | `--out DIR` (default `sheets`) |
 | `report` | Read-only progress report: prints it and writes a printable page | `--file LOG`, `--date YYYY-MM-DD`, `-o/--output FILE` (default `reports/practice-report-DATE.html`), `--focus N` (default 2), `--json` |
 | `daily` | Daily copy-and-translate page(s), one A4 page per day | `--date YYYY-MM-DD` (default today), `--days N` (1–366, default 1), `-o/--output FILE` |
 | `packet ID\|all` | Write weekly packet HTML | `--out DIR` (default `packets`), `--file LOG`, `--date YYYY-MM-DD` |

@@ -8,6 +8,7 @@ from html import escape
 from . import log, sheets
 
 PER_DAY = 4  # letters per day; day 7 is review
+FORMS_PER_DAY = 3  # entries of the `forms` table recalled per day, when a script has one
 LEVELS = {
     1: "Level 1 - trace: dark model, light ghosts, then copy",
     2: "Level 2 - copy: look at the model, write it in the blank cells",
@@ -36,6 +37,30 @@ def week_letters(script: dict, week_index: int) -> list[list[dict]]:
     days = [[fs[(start + d * PER_DAY + i) % len(fs)] for i in range(PER_DAY)] for d in range(6)]
     days.append([f for day in days for f in day])  # day 7: review of the week
     return days
+
+
+def week_forms(script: dict, week_index: int) -> list[list[dict]]:
+    """Six days of FORMS_PER_DAY recall items from the `forms` table, then a review day.
+
+    Advances through the table week by week like `week_letters`; empty when the
+    script has no `forms` table.
+    """
+    fs = sheets.form_items(script)
+    if not fs:
+        return []
+    n = min(FORMS_PER_DAY, len(fs))
+    start = (week_index * 6 * n) % len(fs)
+    days = [[fs[(start + d * n + i) % len(fs)] for i in range(n)] for d in range(6)]
+    days.append([f for day in days for f in day])
+    return days
+
+
+def _forms_recall(items: list[dict], rtl: bool) -> str:
+    """Recall drill: name and sound shown, every cell blank; answers on the key page."""
+    rows = "".join(_drill_row(i, 3, rtl) for i in items)
+    return (
+        f'<div class="src">Forms recall: write each from its name, then check the key</div>{rows}'
+    )
 
 
 def week_index(first_day: date, monday: date) -> int:
@@ -69,11 +94,12 @@ def _answer_key(items: list[dict], rtl: bool) -> str:
     return f'<div class="sub"{d}>Check against: <span class="key">{chars}</span></div>'
 
 
-def answer_key(script: dict, days: list[list[dict]]) -> str:
+def answer_key(script: dict, days: list[list[dict]], extra: list[list[dict]] | None = None) -> str:
     """Final page: each day's forms with names, and each copy line's translation.
 
     Printed for every script at every level, so the copy-and-translate line on each
     day can be checked against the gloss and the word-for-word gloss afterwards.
+    `extra` holds each day's forms-recall items (see `week_forms`), keyed by day.
     """
     rtl = script["direction"] == "rtl"
     d = ' style="direction:rtl;text-align:right"' if rtl else ""
@@ -84,9 +110,19 @@ def answer_key(script: dict, days: list[list[dict]]) -> str:
         forms_ = " &nbsp; ".join(
             f'<span class="key">{escape(i["form"])}</span> {escape(i["name"])}' for i in items
         )
+        recall = ""
+        if extra:
+            recall = (
+                '<div class="sub">Forms recall: '
+                + " &nbsp; ".join(
+                    f'<span class="key">{escape(i["form"])}</span> {escape(i["name"])}'
+                    for i in extra[n]
+                )
+                + "</div>"
+            )
         parts.append(
             f'<div class="copy"><div class="src">Day {n + 1}</div>'
-            f'<div class="sub"{d}>{forms_}</div>'
+            f'<div class="sub"{d}>{forms_}</div>{recall}'
             f'<div class="src">{escape(c["source"])}: <span{d}>{escape(c["text"])}</span></div>'
             f'<div class="gloss">{escape(c["gloss"])}</div>{sheets.word_gloss(c)}</div>'
         )
@@ -124,6 +160,7 @@ def packet(script: dict, entries: list[dict], today: date) -> str:
         f'{escape(sid)} --minutes N --characters N --focus "..."</code></div>'
     ]
     days = week_letters(script, wi)
+    extra = week_forms(script, wi)
     for d, items in enumerate(days):
         day = monday + timedelta(days=d)
         title = f"Day {d + 1} - {day.strftime('%a %d %b')}" + (" - review" if d == 6 else "")
@@ -134,12 +171,13 @@ def packet(script: dict, entries: list[dict], today: date) -> str:
             f'<section class="day"><h2>{title}</h2>'
             + "".join(_drill_row(i, level, rtl) for i in items)
             + (_answer_key(items, rtl) if level == 3 else "")
+            + (_forms_recall(extra[d], rtl) if extra else "")
             + f'<div class="copy"><div class="src">Copy line: {escape(c["source"])}</div>'
             f'<div class="line model dark"{style}>{text}</div><div class="line"></div>'
             '<div class="src">Translate:</div><div class="line"></div></div>'
             '<div class="sub">&#9744; done &nbsp; minutes ____</div></section>'
         )
-    parts.append(answer_key(script, days))
+    parts.append(answer_key(script, days, extra))
     css_extra = (
         "<style>.key{font-size:16pt;color:#555}.sum{font-size:9pt;background:#f4f4f4;padding:2mm}"
         ".day{page-break-before:always}.day h2{font-size:13pt;margin:0 0 2mm}</style>"

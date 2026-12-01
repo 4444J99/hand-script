@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from html import escape
 
 CSS = """
@@ -103,6 +104,57 @@ def letter_sheet(script: dict, ghosts: int = 2, blanks: int = 8) -> str:
     return _page(
         f"{script['name']} letter sheet", head + "".join(rows), script["direction"], script["font"]
     )
+
+
+def form_items(script: dict) -> list[dict]:
+    """Flatten a script's optional `forms` table into `{form, name, sound}` dicts.
+
+    `forms` is `{"title", "edition", "sections": [{"title", "items": [...]}]}`; it
+    holds the forms a learner meets on the page beyond the bare letters (Devanagari
+    vowel signs and conjuncts, Arabic positional forms, Hebrew niqqud). Scripts
+    without one return an empty list.
+    """
+    table = script.get("forms")
+    if not table:
+        return []
+    return [dict(i) for sec in table["sections"] for i in sec["items"]]
+
+
+def forms_sheet(script: dict, ghosts: int = 2, blanks: int = 8) -> str:
+    """One row per entry of the script's `forms` table, grouped by section.
+
+    Raises:
+        KeyError: If the script has no `forms` table.
+    """
+    table = script["forms"]
+    rtl = script["direction"] == "rtl"
+    rows = []
+    for sec in table["sections"]:
+        rows.append(f'<h2 class="supp">{escape(sec["title"])}</h2>')
+        entries = [
+            {"name": i["name"], "sound": i["sound"], "practice": [i["form"]]} for i in sec["items"]
+        ]
+        rows += _letter_rows(entries, rtl, ghosts, blanks)
+    head = (
+        f"<h1>{escape(script['name'])}: {escape(table['title'])}</h1>"
+        '<div class="sub">Trace the model, copy the light forms, then write from memory '
+        "in the blank cells.</div>"
+        f'<div class="copy"><div class="ed">{escape(table["edition"])}</div></div>'
+    )
+    return _page(
+        f"{script['name']} forms sheet", head + "".join(rows), script["direction"], script["font"]
+    )
+
+
+def sheet_kinds(script: dict) -> list[tuple[str, Callable[[dict], str]]]:
+    """The `(kind, renderer)` pairs written for a script by `sheets`: letters, copy, forms."""
+    kinds: list[tuple[str, Callable[[dict], str]]] = [
+        ("letters", letter_sheet),
+        ("copy", copy_sheet),
+    ]
+    if script.get("forms"):
+        kinds.append(("forms", forms_sheet))
+    return kinds
 
 
 def copy_sheet(script: dict, blank_lines: int = 2) -> str:
