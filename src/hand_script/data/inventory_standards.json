@@ -144,6 +144,11 @@
       "letters": 30,
       "standard": "The 30 consonants (gsal byed sum cu), ཀ to ཨ (the four vowel signs are written on them).",
       "source": "Sum cu pa, attributed to Thon mi Sambhoṭa; Stephan V. Beyer, The Classical Tibetan Language (Albany: State University of New York Press, 1992), the script"
+    },
+    "tifinagh": {
+      "letters": 33,
+      "standard": "The 33 letters of the IRCAM alphabet (2003): 31 single letters and gʷ and kʷ, written ⴳ and ⴽ with the labialization mark ⵯ.",
+      "source": "M. Ameur, A. Bouhjar, F. Boukhris et al., Initiation à la langue amazighe (Rabat: Institut Royal de la Culture Amazighe, 2004); The Unicode Standard, Version 14.0 (Mountain View, CA: The Unicode Consortium, 2021), §19.3 Tifinagh, the IRCAM basic set"
     }
   },
   "numerals": {
@@ -224,6 +229,9 @@
     ],
     "cherokee": [
       {"system": "Cherokee number words (1-10)", "values": "1-10", "source": "Durbin Feeling, Cherokee-English Dictionary (Tahlequah: Cherokee Nation of Oklahoma, 1975)"}
+    ],
+    "tifinagh": [
+      {"system": "Western Arabic digits", "values": "0-9", "source": "Office of the United Nations High Commissioner for Human Rights, Universal Declaration of Human Rights Translation Project: Tamazight (Standard Moroccan), translation by Azetta Amazigh, in the Unicode text of the UDHR in XML project (E. Muller), file data/udhr/udhr_zgh.xml, github.com/eric-muller/udhr, commit e6a1b6f8: the articles are numbered and the Declaration dated with the digits 0-9 (ⴰⵎⴰⴳⵔⴰⴷ 1, 10 ⴷⵓⵊⴰⵏⴱⵉⵔ 1948); The Unicode Standard, Version 14.0 (Mountain View, CA: The Unicode Consortium, 2021), Tifinagh block U+2D30-U+2D7F, which encodes no digits"}
     ]
   }
 }

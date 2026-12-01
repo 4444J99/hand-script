@@ -12,7 +12,7 @@ import pytest
 
 from hand_script import cli, joining, scripts, sheets, site
 
-JOINED = ["arabic", "persian", "syriac", "devanagari", "latin", "cyrillic"]
+JOINED = ["arabic", "persian", "syriac", "devanagari", "latin", "cyrillic", "old-english"]
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -41,6 +41,7 @@ def test_models() -> None:
         "devanagari": "headline",
         "latin": "cursive",
         "cyrillic": "cursive",
+        "old-english": "separate",
     }
 
 
@@ -364,7 +365,7 @@ def test_audit_review_fixes() -> None:
 def test_audit_reports_missing_required_script() -> None:
     doc = copy.deepcopy(joining.load())
     doc["scripts"] = [e for e in doc["scripts"] if e["script"] != "latin"]
-    assert "latin: written joined but has no joining entry" in joining.audit(doc)
+    assert "latin: has no joining entry" in joining.audit(doc)
 
 
 def test_precomposed_nukta_uses_base_letter_class() -> None:
@@ -384,3 +385,45 @@ def test_join_controls_after_virama() -> None:
     assert joining.conjuncts("क्‍ष", dev) == [("क्‍ष", "half form (ZWJ)")]
     assert joining.conjuncts("क्‌ष", dev) == [("क्‌ष", "virama shown (ZWNJ)")]
     assert joining.conjuncts("क्ष", dev) == [("क्ष", "ligature")]
+
+
+# --- Old English: the insular hand, written apart (issue #96) ---------------------------
+
+
+def test_old_english_is_written_apart_with_cited_ligatures() -> None:
+    oe = entry("old-english")
+    assert oe["model"] == "separate"
+    assert any("Keller" in s and "Palaeographie" in s for s in oe["sources"])
+    letters = {x["letter"]: x for x in oe["letters"]}
+    assert set(letters) == {x["lower"] for x in scripts.load("old-english")["letters"]}
+    assert joining.letter_label(letters["b"], "separate") == "written apart"
+    assert letters["a"]["joins_in"] == ["æ", "ę"]
+    assert joining.letter_label(letters["s"], "separate").endswith("ſt ſƿ ſp ſc")
+    forms = [lig["form"] for lig in oe["ligatures"]]
+    assert forms[:2] == ["æ", "ę"] and "oe" not in forms  # oe is written without a ligature
+    assert "ð" in joining.not_joining(oe) and "a" not in joining.not_joining(oe)
+
+
+def test_old_english_drill_notes_name_the_ligatures() -> None:
+    oe = entry("old-english")
+    assert joining.drill_notes("Hƿæt", oe)[1] == "ligatures: æ (ash (ae))"
+    assert joining.drill_notes("sculon", oe)[1] == "ligatures: ſc (long s + c)"
+    assert joining.drill_notes("þu", oe) == ["every letter written apart: lift the pen after each"]
+
+
+def test_separate_model_rejects_an_unlisted_ligature() -> None:
+    doc = copy.deepcopy(joining.load())
+    oe = next(e for e in doc["scripts"] if e["script"] == "old-english")
+    oe["letters"][0]["joins_in"] = ["zz"]
+    with pytest.raises(joining.JoiningError, match="not a ligature"):
+        joining.validate(doc)
+    oe["letters"][0]["joins_in"] = ["ſt"]  # a is not a part of ſt
+    with pytest.raises(joining.JoiningError, match="not a part"):
+        joining.validate(doc)
+
+
+def test_old_english_joining_sheet() -> None:
+    html = joining.joining_sheet(scripts.load("old-english"))
+    assert "Letters that never join a neighbour" in html
+    assert "letter by letter, lifting the pen after each letter" in html
+    assert (ROOT / "sheets" / "old-english-joining.html").read_text(encoding="utf-8") == html

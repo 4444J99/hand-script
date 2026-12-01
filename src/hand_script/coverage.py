@@ -3,7 +3,7 @@
 `gaps(sid)` checks one alphabet data file for the seven things every script should
 have: a formation note on every letter, founding-text passages with a cited edition,
 a word-for-word gloss of each passage, joining data, numerals, a full weekly-packet
-entry and stroke-order diagrams. `lines()` gives one line per script, the 26 files
+entry and stroke-order diagrams. `lines()` gives one line per script, the 28 files
 plus each writing system of `scripts.json` with no file, and `render_block()` the
 generated part of `docs/COVERAGE.md` (a test keeps the two identical).
 """

@@ -70,7 +70,8 @@ def test_track_order_is_kept_and_unscheduled_scripts_are_listed(plans):
         assert started + list(p.after) == expected
         assert set(p.no_data) | set(p.baseline) | set(expected) == set(track)
     assert plans["kanji-first-stack"].baseline == ("latin",)
-    assert plans["typological-distance"].no_data == ("tifinagh",)
+    assert plans["typological-distance"].no_data == ()
+    assert "tifinagh" in plans["typological-distance"].files
 
 
 def test_brahmic_branch_takes_one_script_at_a_time(plans):

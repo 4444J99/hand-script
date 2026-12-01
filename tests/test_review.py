@@ -66,7 +66,6 @@ def test_lookalike_answers_come_from_the_registry() -> None:
         a, b = it.answer.split("  ")
         p = pairs[(a, b)]
         assert it.risk == p.risk and p.note in it.note
-        assert "tifinagh" not in (p.a.script, p.b.script), "no data file for Tifinagh"
     kata = next(it for it in pool if "コ" in it.answer)
     assert "Katakana" in kata.prompt and "Hiragana" not in kata.prompt
     rho = next(it for it in pool if it.answer == "P  Ρ")

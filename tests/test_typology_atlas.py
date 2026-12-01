@@ -35,7 +35,7 @@ def test_every_alphabet_data_file_belongs_to_one_registry_script() -> None:
     assert sorted(seen) == sorted(scripts.available())
     assert PROFILES["kana"].files == ("hiragana", "katakana")
     assert PROFILES["latin"].files[0] == "latin"
-    assert PROFILES["tifinagh"].files == ()
+    assert PROFILES["tifinagh"].files == ("tifinagh",)
 
 
 def test_the_typology_fields_validate() -> None:
