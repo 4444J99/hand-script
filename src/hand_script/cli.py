@@ -15,6 +15,7 @@ from hand_script import (
     confusables,
     conventions,
     daily,
+    family_history,
     hands,
     joining,
     log,
@@ -290,6 +291,28 @@ def cmd_confusables(args: argparse.Namespace) -> int:
             print(args.output)
             return 0
     _write_output(_sheet(html, args), args.output)
+    if args.output is not None:
+        print(args.output)
+    return 0
+
+
+def cmd_family_history(args: argparse.Namespace) -> int:
+    """Write the sourced history page of one script family, or of every family."""
+    pages = family_history.render_all()
+    if args.family == "all":
+        out = Path(args.out)
+        for name, html in pages.items():
+            _write_output(_sheet(html, args), out / name)
+            print(out / name)
+        return 0
+    name = f"family-{args.family}.html"
+    if name not in pages:
+        known = ", ".join(f.id for f in family_history.families())
+        print(
+            f"hand-script family-history: unknown family {args.family!r} ({known})", file=sys.stderr
+        )
+        return 2
+    _write_output(_sheet(pages[name], args), args.output)
     if args.output is not None:
         print(args.output)
     return 0
@@ -742,6 +765,15 @@ def build_parser() -> argparse.ArgumentParser:
     cf.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
     _add_paper(cf)
     cf.set_defaults(fn=cmd_confusables)
+    fh = sub.add_parser(
+        "family-history",
+        help="sourced one-page history of a script family, with its tree (HTML)",
+    )
+    fh.add_argument("family", help="family id (phoenician, brahmic, ...), or 'all'")
+    fh.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    fh.add_argument("--out", default="sheets", help="output folder for 'all' (default sheets)")
+    _add_paper(fh)
+    fh.set_defaults(fn=cmd_family_history)
     ta = sub.add_parser(
         "typology-atlas",
         help="how each writing system works: one-page matrix, then a page per script (HTML)",

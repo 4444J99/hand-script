@@ -31,6 +31,7 @@ from pathlib import Path
 from hand_script import (
     confusables,
     daily,
+    family_history,
     hands,
     paper,
     plan,
@@ -40,7 +41,7 @@ from hand_script import (
     vocabulary,
     workbook,
 )
-from hand_script.atlas import render_atlas
+from hand_script.atlas import PRACTICE_TO_CATALOG, render_atlas
 from hand_script.concepts import concept_view, render_concept_sheet
 from hand_script.etymology import load_lexical_network
 from hand_script.lookalikes import render_do_not_confuse_sheet
@@ -292,6 +293,21 @@ def pages(start: date) -> list[Page]:
             typology_atlas.render(),
         )
     )
+    for fam in family_history.families():
+        files = [
+            sid
+            for sid in scripts.available()
+            if PRACTICE_TO_CATALOG.get(sid, sid) in family_history.members(fam)
+        ]
+        result.append(
+            Page(
+                family_history.page_name(fam),
+                f"History: {fam.name}",
+                "reference",
+                (CROSS, *files),
+                family_history.render(fam),
+            )
+        )
     result.append(
         Page(
             "opening-passages.html",

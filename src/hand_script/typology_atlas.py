@@ -33,7 +33,7 @@ from dataclasses import dataclass
 from html import escape
 from importlib import resources
 
-from . import conventions, joining, paper, sheets
+from . import conventions, family_history, joining, paper, sheets
 from . import scripts as alphabet_data
 from .atlas import PRACTICE_TO_CATALOG
 from .scripts import ScriptCatalog, ScriptSpec, load_script_catalog
@@ -549,6 +549,17 @@ def matrix_html(profs: list[Profile]) -> str:
     )
 
 
+def _history_link(catalog_id: str) -> str:
+    """The link to the script's family history page (`family_history`)."""
+    fam = family_history.family_of(catalog_id)
+    if fam is None:
+        return ""
+    return (
+        f'<div class="files">Where it came from: <a href="{family_history.page_name(fam)}">'
+        f"{escape(fam.name)}</a>, a sourced one-page history of the family.</div>"
+    )
+
+
 def script_page_html(p: Profile) -> str:
     """One script's page: every property with its value and a worked example, then sources."""
     files = ", ".join(p.files) if p.files else f"none ({NO_FILE}; examples from the registry)"
@@ -562,6 +573,7 @@ def script_page_html(p: Profile) -> str:
         f'<section class="page"><h1>{escape(p.spec.name)}</h1>'
         f'<div class="files">Alphabet data files: {escape(files)}. '
         f"{isolate_rtl(p.spec.inventory_summary)}.</div>"
+        f"{_history_link(p.spec.id)}"
         '<table class="pr"><tr><th>Property</th><th>How it works</th>'
         f"<th>Worked example</th></tr>{rows}</table>"
         f'<ol class="cite">{cites}</ol></section>'
