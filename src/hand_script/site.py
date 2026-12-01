@@ -59,6 +59,7 @@ KINDS: tuple[tuple[str, str], ...] = (
     ("forms", "Forms sheets"),
     ("family-tree", "Family tree"),
     ("joining", "Joining sheets"),
+    ("marks", "Marks above and below"),
     ("conventions", "Numerals, punctuation and dates sheets"),
     ("key", "Answer keys"),
     ("rubric", "Self-assessment rubrics"),

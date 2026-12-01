@@ -20,6 +20,7 @@ from hand_script import (
     hands,
     joining,
     log,
+    marks,
     packet,
     paper,
     plan,
@@ -462,6 +463,50 @@ def cmd_joining(args: argparse.Namespace) -> int:
         _write_output(json.dumps(entries, indent=2, ensure_ascii=False), None)
     else:
         _write_output("\n".join(joining.format_entry(e) for e in entries), None)
+    return 0
+
+
+def cmd_marks(args: argparse.Namespace) -> int:
+    """Marks above and below: list a script's combinations, or fetch and run the font check."""
+    if args.fetch_fonts:
+        for line in marks.fetch_fonts(args.font_dir):
+            print(line)
+        if not args.check_fonts:
+            return 0
+    if args.check_fonts:
+        record = marks.check_fonts(args.font_dir)
+        bad = 0
+        for sid, rec in record["scripts"].items():
+            methods = ", ".join(f"{n} {k}" for k, n in rec["methods"].items())
+            print(
+                f"{sid}: {rec['combinations']} combinations in {rec['font']} at "
+                f"{rec['size_pt']:g} pt ({methods})"
+            )
+            for p in rec["problems"]:
+                print(f"  cannot draw {p['text']} ({p['base']} + {p['mark']}): {p['problem']}")
+            bad += len(rec["problems"])
+        print(f"{bad} combination(s) the fonts cannot draw" if bad else "every combination drawn")
+        if args.write:
+            marks.RENDERING_PATH.write_text(marks.dump_rendering(record), encoding="utf-8")
+            print(marks.RENDERING_PATH)
+        elif record != marks.rendering():
+            print("the committed record differs: rerun with --write to update it")
+            return 1
+        return 0
+    if args.script and args.script != "all":
+        if marks.for_script(args.script) is None:
+            raise KeyError(
+                f"no combining marks for '{args.script}' "
+                f"(scripts with marks: {', '.join(marks.covered())})"
+            )
+        ids = [args.script]
+    else:
+        ids = marks.covered()
+    if args.json:
+        out = {sid: [asdict(c) for c in marks.combinations(scripts.load(sid))] for sid in ids}
+        _write_output(json.dumps(out, indent=2, ensure_ascii=False), None)
+    else:
+        _write_output("\n".join(marks.format_entry(scripts.load(sid)) for sid in ids), None)
     return 0
 
 
@@ -978,6 +1023,29 @@ def build_parser() -> argparse.ArgumentParser:
     p_jn.add_argument("--json", action="store_true", help="Emit JSON output")
     p_jn.add_argument("--audit", action="store_true", help="check the joining data")
     p_jn.set_defaults(fn=cmd_joining)
+    p_mk = sub.add_parser(
+        "marks",
+        help="marks above and below: every vowel sign, point, diacritic and tone mark on "
+        "every base, and the font check",
+    )
+    p_mk.add_argument("script", nargs="?", default=None, help="alphabet data id (all if omitted)")
+    p_mk.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_mk.add_argument(
+        "--fetch-fonts", action="store_true", help="download the checked Noto faces (pinned)"
+    )
+    p_mk.add_argument(
+        "--check-fonts",
+        action="store_true",
+        help="check every combination in its face at print size; exit 1 if the committed "
+        "record differs",
+    )
+    p_mk.add_argument("--write", action="store_true", help="with --check-fonts: update the record")
+    p_mk.add_argument(
+        "--font-dir",
+        default=None,
+        help="folder of the faces (default $HAND_SCRIPT_FONTS or fonts/)",
+    )
+    p_mk.set_defaults(fn=cmd_marks)
     p_lk = sub.add_parser("lookalikes", help="cross-script look-alike letters")
     p_lk.add_argument("script_ids", nargs="*", help="Script IDs (default: all)")
     p_lk.add_argument(

@@ -1,17 +1,17 @@
 """Answer keys: one self-check sheet per script for every exercise the generators make.
 
 The exercises are the sheets written by `hand-script sheets` (letters, line copying,
-forms, family tree, joining, numerals / punctuation / dates) and the translation
-practice of `hand-script translate`. `exercise_keys` walks the same data, in the same
-order, as each of those renderers and returns one `Item` per exercise row: what the
-row asks for (`prompt`), what the learner should have written (`answer`) and what to
+forms, family tree, joining, marks above and below, numerals / punctuation / dates) and
+the translation practice of `hand-script translate`. `exercise_keys` walks the same
+data, in the same order, as each of those renderers and returns one `Item` per exercise
+row: what the row asks for (`prompt`), what the learner should have written (`answer`) and what to
 check it against (`detail`: the sound, transliteration, translation, value or note
 the data file records). `key_sheet` prints them as `<id>-key.html`, which `sheets`
 writes beside the exercises, on the same paper (`--paper a4|letter`).
 
 The key reads nothing the exercises do not: every string comes from the alphabet data
-file, `joining.json` or `writing_conventions.json`, so the two cannot disagree, and the
-output is byte-deterministic.
+file, `joining.json`, `marks.json` or `writing_conventions.json`, so the two cannot
+disagree, and the output is byte-deterministic.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from html import escape
 
-from hand_script import conventions, joining, paper, sheets, translate
+from hand_script import conventions, joining, marks, paper, sheets, translate
 
 
 @dataclass(frozen=True)
@@ -58,6 +58,7 @@ KINDS: tuple[tuple[str, str], ...] = (
     ("copy", "Line copying"),
     ("family-tree", "Family tree"),
     ("joining", "How letters join"),
+    ("marks", "Marks above and below"),
     ("conventions", "Numerals, punctuation and dates"),
     ("translate", "Translation practice"),
 )
@@ -192,6 +193,8 @@ NOTES = {
     "copy": "Each line as it should read, then its transliteration and translation.",
     "family-tree": "The letter to write from memory, and what it became in each script.",
     "joining": "Connected forms, non-joining letters, ligatures and word drills, in sheet order.",
+    "marks": "Each letter with each mark, in sheet order, with the sound it gives; then each "
+    "mark's copy line.",
     "conventions": "Every sign, mark and worked example, in sheet order, with its value or use.",
     "translate": "The meaning of every word, then the translation of every passage "
     "(stage 3 of the translation sheet).",
@@ -202,7 +205,7 @@ def exercise_keys(script: dict) -> list[ExerciseKey]:
     """The key to every exercise type the generators make for `script`, in `KINDS` order.
 
     Letters, copy and translation always (every file has glossed copy lines); forms,
-    family tree, joining and conventions exactly when `sheets.sheet_kinds` writes them.
+    family tree, joining, marks and conventions exactly when `sheets.sheet_kinds` writes them.
     """
     made = {k for k, _ in sheets.sheet_kinds(script)}
     builders = {
@@ -211,6 +214,7 @@ def exercise_keys(script: dict) -> list[ExerciseKey]:
         "copy": copy_rows,
         "family-tree": family_tree_rows,
         "joining": joining_rows,
+        "marks": marks.key_rows,
         "conventions": conventions_rows,
     }
     keys = []

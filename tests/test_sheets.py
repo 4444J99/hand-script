@@ -445,6 +445,27 @@ class SheetTests(unittest.TestCase):
                             "cyrillic",
                         )
                     ]
+                    + [
+                        f"{i}-marks.html"
+                        for i in (
+                            "hebrew",
+                            "arabic",
+                            "persian",
+                            "syriac",
+                            "devanagari",
+                            "bengali",
+                            "tamil",
+                            "thai",
+                            "tibetan",
+                            "greek",
+                            "cyrillic",
+                            "coptic",
+                            "latin",
+                            "old-english",
+                            "hiragana",
+                            "katakana",
+                        )
+                    ]
                     + ["phoenician-family-tree.html"]
                 ),
             )
