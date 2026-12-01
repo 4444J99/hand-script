@@ -107,13 +107,14 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
 - `src/hand_script/` — Core library and `hand-script` CLI:
   - `manifest.py`: Schema, UUID, and SHA-256 provenance verifier.
   - `scripts.py`: Writing-system catalog and `check_interference` analyzer (flags concurrent lookalike bicameral scripts, concurrent initial RTL abjads, and concurrency-cap overruns while marking numerical thresholds heuristic); also the alphabet-data loader (`available()` / `load()`) for the sheets, log, and packet commands.
-  - `log.py`: Append-only JSONL practice log (`make_entry` / `append` / `read` / `summarize`), streaks, and daily-minimum tracking.
+  - `log.py`: Append-only JSONL practice log (`make_entry` / `append` / `read` / `summarize`), streaks, and daily-minimum tracking. An entry may carry self-assessment `scores` (criterion: 0-3), validated on write and on read.
+  - `assess.py`: Self-assessment (`hand-script rubric`): the printable rubric of each alphabet data file (`<id>-rubric.html`), one row per criterion (proportion, slant, spacing, stroke order, and joins where `joining.json` covers the script) with what to look for in that script, the four levels of the 0-3 scale, a drawn good and poor example and a score box, then a tally of scored sittings. It also parses `--score` and reads the latest scores per script back from the log for `report` and `next`.
   - `packet.py`: Weekly practice packet builder (progress summary from the log plus 7 days of drills graded by minutes logged).
-  - `report.py`: Read-only progress report from the practice log. It covers streaks, minutes and estimated pages per script, scripts not practised in the last 14 days, and a suggested next week built from the least-practised scripts. It reads the log through `log.read` only and refuses to write its page over the log.
+  - `report.py`: Read-only progress report from the practice log. It covers streaks, minutes and estimated pages per script, scripts not practised in the last 14 days, the latest self-assessment scores per script with their change, and a suggested next week built from the least-practised scripts (naming any criterion scored 1 or below to work on). It reads the log through `log.read` only and refuses to write its page over the log.
   - `conventions.py`: Loads and validates `writing_conventions.json`. `number_value` recomputes every worked numeral example from its signs: positional, additive (with the Greek and Cyrillic thousands signs), Roman subtractive, and multiplicative (十, 百, 千, 万; ፻, ፼; ௰, ௱, ௲). `audit` checks coverage of every data file, every example's value, the Unicode numeric value of every sign, and the Unicode name of every punctuation mark. It also renders the `<id>-conventions.html` sheet and supplies the packet's recall prompts.
   - `plan.py`: Dated 12-week study plan (`hand-script plan`). It is deterministic from the start date. It schedules a sequencing track's scripts by week under the interference rules, sets what to copy each day, pairs the stage's canon readings with weeks, and sets a checkpoint every seventh day. It renders a one-page wall chart and one detail page per week.
   - `review.py`: Mixed-script review pages (`hand-script review --days N`): per day, look-alike pairs weighted by risk, joined forms, ligatures and joining drill words from `joining.json`, and letters from every alphabet data file in turn. Each page is deterministic from the seed and the date, and the answer key follows on its own pages.
-  - `sequencing.py`: What to learn next, read-only over the practice log and the sequencing tracks: the next script (or letter group) to start under the same interference test as `plan.py`, the scripts due for spaced review, and the look-alike pairs among the scripts in play.
+  - `sequencing.py`: What to learn next, read-only over the practice log and the sequencing tracks: the next script (or letter group) to start under the same interference test as `plan.py`, the scripts due for spaced review (a script whose latest self-assessment has a criterion at 1 or below is due at once), and the look-alike pairs among the scripts in play.
   - `translate.py`: Gloss-it-yourself translation sheets, three A4 pages per glossed copy line: the passage word by word over blank gloss lines; the same with a first-letter hint per gloss word, an alphabetical vocabulary box and the transliteration; and the full interlinear gloss with translation, source, cited edition and the file's transliteration standard as the answer key.
   - `transliterate.py`: Transliteration both ways (`hand-script transliterate`): one cited romanisation standard per script, four engines (letter table with each standard's context rules, abugida, Hangul RR transliteration, and reading-plus-meaning for pinyin, RTGS and Wylie), graded drills from the founding-text word lists by the plan's letter groups, whole-passage drills that round-trip, and an answer key on its own pages.
   - `vocabulary.py`: Per-script vocabulary from the founding-text passages (`hand-script vocab`): every distinct glossed word of the file's `copy_lines` (forms compared after Unicode NFC and full case folding), its gloss(es), its root where `lexical_network.json` links the same form to a `root` node by a `cognate` edge (or to a base by `word_formation`), and each passage line it occurs in. It renders a printable word list and a fold-over self-test, and supplies the packet's word-recall drill.
@@ -173,8 +174,8 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
     the translation practice of `translate` (the meaning of every word and the
     translation of every passage). Rows are numbered in each sheet's order.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
-- `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`, `typology-atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), the numerals, punctuation and dates sheet for every file (`<id>-conventions.html`), the joining sheet of each script written joined (`<id>-joining.html`), the answer key to every exercise of each file (`<id>-key.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), the joining data, word analysis and joining sheets (`test_joining.py`), the per-script vocabulary, its roots, sheets and packet drill (`test_vocabulary.py`), transliteration both ways: round trips of every drilled word and passage, standard values, grading, layout and print audit (`test_transliterate.py`), the per-script coverage list kept identical to `docs/COVERAGE.md` (`test_coverage.py`), the review pages: their mix, determinism, answers, key placement and print audit (`test_review.py`), the typology atlas: every registry script, its seven properties and worked examples (`test_typology_atlas.py`), the confusable letters: registry, computed sets, minimal pairs, the log-weighted review pack, sheets and CLI (`test_confusables.py`, with the fixture log `tests/fixtures/confused-log.jsonl`), and print quality: every generated page audited at A4 and US Letter, the audit's own fault cases, and `--paper` on every sheet command (`test_print_quality.py`), and the answer keys: every exercise type of every script has one, matching its sheet item for item, at both paper sizes (`test_answer_keys.py`).
+- `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`, `typology-atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), the numerals, punctuation and dates sheet for every file (`<id>-conventions.html`), the joining sheet of each script written joined (`<id>-joining.html`), the answer key to every exercise of each file (`<id>-key.html`), the self-assessment rubric of each file (`<id>-rubric.html`, kept identical to `hand-script rubric all --out sheets`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), the joining data, word analysis and joining sheets (`test_joining.py`), the per-script vocabulary, its roots, sheets and packet drill (`test_vocabulary.py`), transliteration both ways: round trips of every drilled word and passage, standard values, grading, layout and print audit (`test_transliterate.py`), the per-script coverage list kept identical to `docs/COVERAGE.md` (`test_coverage.py`), the review pages: their mix, determinism, answers, key placement and print audit (`test_review.py`), the typology atlas: every registry script, its seven properties and worked examples (`test_typology_atlas.py`), the confusable letters: registry, computed sets, minimal pairs, the log-weighted review pack, sheets and CLI (`test_confusables.py`, with the fixture log `tests/fixtures/confused-log.jsonl`), and print quality: every generated page audited at A4 and US Letter, the audit's own fault cases, and `--paper` on every sheet command (`test_print_quality.py`), and the answer keys: every exercise type of every script has one, matching its sheet item for item, at both paper sizes (`test_answer_keys.py`), and self-assessment: the rubric of every script (its rows, drawn examples, determinism and print audit), scores in the log, and their use by `report` and `next` (`test_assess.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -289,7 +290,7 @@ On A4 the printable area is 186 x 273 mm; on Letter it is 190.5 x 254 mm. A rule
 sheet holds 17 lines of 16 mm on A4 and 15 on Letter; a letter sheet holds 190 written
 cells on A4 and 180 on Letter, and the progress report estimates pages on the chosen
 paper. `tests/test_print_quality.py` renders every page the commands make (all the
-sheets, workbooks, daily pages, plan, packets, report and next page) and runs
+sheets, rubrics, workbooks, daily pages, plan, packets, report and next page) and runs
 `paper.audit` on each at both sizes.
 
 ## Answer keys
@@ -350,7 +351,7 @@ boxes to write it joined.
 ```
 
 `site` writes, flat into one folder, every page the other commands make from the data:
-the letter, line-copy, forms, family-tree, joining and numerals/punctuation/dates sheets of every alphabet data file, its vocabulary list and self-test, its confusable-letter tell-apart, minimal-pairs and (unweighted) review sheets, both
+the letter, line-copy, forms, family-tree, joining and numerals/punctuation/dates sheets, answer key and self-assessment rubric of every alphabet data file, its vocabulary list and self-test, its confusable-letter tell-apart, minimal-pairs and (unweighted) review sheets, both
 workbooks (A4 and US Letter) of every file, one daily copy-and-translate page per file
 (the daily pages for the days from `--date` through one full rotation of the scripts),
 the exemplar glyph sheet of every writing system in `scripts.json`, the Latin hand
@@ -403,10 +404,14 @@ after `--date` are ignored, so a past date shows the log as it stood then. The p
 - per script: sittings, minutes, estimated pages, days, and when it was last practised.
   The scripts listed are every alphabet data file plus anything in the log;
 - the scripts not practised in the last 14 days (never-practised scripts included);
+- the latest self-assessment of each scored script: its date, each criterion's score,
+  the mean and its change against the scored sitting before, and the criteria at 1 or
+  below (see *Self-assessment rubrics*);
 - a suggested next week (Monday to Sunday). It alternates the `--focus` least-practised
   scripts (default 2, the conservative concurrency cap): fewest minutes first, then the
   longest gap. Each day is set at the larger of the daily minimum and the recent daily
-  average, rounded up to 5 minutes. Sunday reviews them all.
+  average, rounded up to 5 minutes. Sunday reviews them all. A day's activity names the
+  criteria its script last scored 1 or below on ("work on slant").
 
 Pages are estimates from what the log records, at the capacity of the printed sheets: 17
 ruled lines per A4 copy page (273 mm ÷ 16 mm lines) plus 190 letter cells per A4 letter
@@ -436,7 +441,10 @@ tracks in `scripts.json`. It prints one page with three things:
   principle of graduated-interval recall (P. Pimsleur, "A Memory Schedule", *The
   Modern Language Journal* 51(2), 1967, 73-75); the day values are this project's
   heuristic, starting from the daily page's 1-3-7 recall. Most overdue first,
-  with the letter groups met so far to write from memory.
+  with the letter groups met so far to write from memory. A script whose latest
+  self-assessment scores any criterion 1 or below is due today whatever its
+  interval, with those criteria to rework, until a better score is logged; the
+  same criteria are named beside its next letter group.
 - **Look-alikes.** The high- and medium-risk pairs from `lookalikes.json` among
   Latin, the script to start, the scripts in progress and those due, high risk
   first, at most 12 (the rest are on `do-not-confuse`).
@@ -746,6 +754,49 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 .venv/bin/hand-script typology-atlas -o sheets/typology-atlas.html
 ```
 
+## Self-assessment rubrics
+
+```bash
+# One rubric per alphabet data file, committed in sheets/ (<id>-rubric.html)
+.venv/bin/hand-script rubric all --out sheets
+.venv/bin/hand-script rubric arabic --out sheets --paper letter
+
+# Score a written page against it, 0-3 per criterion, in the practice log
+.venv/bin/hand-script log add greek --minutes 15 --score proportion=2 --score slant=1 \
+    --score spacing=2 --score stroke-order=3
+```
+
+Each rubric is one printable page. A row per criterion says what to look for in that
+script, gives the four levels of the scale (0 not yet, 1 emerging, 2 secure, 3
+consistent), shows a drawn good and poor example, and has a box for the score:
+
+- **Proportion.** The script's frame: a square cell (Han characters, the Kangxi
+  radicals, kana, Hangul), a headline (Devanagari, Bengali, Tibetan), or one body
+  height on the baseline (every other script).
+- **Slant.** One axis through the page.
+- **Spacing.** Even gaps between letters, and between words where the script divides
+  them (the scripts written without spaces are scored on even cells only).
+- **Stroke order.** The recorded order and direction.
+- **Joins.** Only for the scripts written joined (`joining.json`: Arabic, Persian,
+  Syriac, Devanagari, Latin and Cyrillic cursive), worded for the joining model.
+
+The examples are generated, not photographed. Where the data file has stroke data
+(katakana, hiragana, Hangul) they are drawn from `stroke_paths`: four letters placed
+evenly on guide lines, then the same four scaled out of proportion, sheared to
+different slants, or crowded and spread; for stroke order, a letter's numbered
+diagram beside the same strokes in reverse order, each run backwards. The other files
+have no stroke data, so their letters are drawn from the exemplar glyphs in the sheet's
+font with the same distortions, and stroke order shows the letter's recorded formation
+and is marked *not yet drawn*. The joins example sets a drill word from `joining.json`
+whole beside the same word cut into separate letters (aksharas in Devanagari), so the
+joins and the headline break. A tally of six scored sittings closes the page.
+
+`log add --score CRITERION=N` (repeatable) stores the scores in the entry as
+`"scores": {"proportion": 2, ...}`; a scored entry needs no minutes. A joins score is
+refused for a data file not written joined, and `log.read` rejects an unknown criterion
+or a score outside 0-3. `report` shows each script's latest scores and `next` brings a
+script with a criterion at 1 or below back for review (see above).
+
 ## Mixed-script review pages
 
 ```bash
@@ -839,6 +890,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `do-not-confuse [ID...]` | Render the printable look-alike sheet (all scripts if none) | `-o/--output FILE` |
 | `hands [ID]` | List the Latin hands, or show one with pen angle, proportions and the ductus of every letter | `--json` |
 | `hand-sheet ID\|all` | Write the ruled exemplar sheet(s) for a Latin hand, drawn to its proportions | `--out DIR` (default `sheets`), `--rows N` (default 6) |
+| `rubric ID\|all` | Write the self-assessment rubric(s): criteria, levels, drawn good and poor examples, score boxes and a tally | `--out DIR` (default `sheets`), `--paper a4\|letter` |
 | `workbook [ID]` | Write the print-ready workbook (one HTML book per script and paper size) | `--all`, `--paper a4\|letter\|both` (default both), `--out DIR` (default `workbooks`) |
 | `site` | Write every sheet, workbook, daily page and reference chart into one folder with a searchable `index.html` | `--out DIR` (default `site`), `--date YYYY-MM-DD` (default today: first daily page and plan start) |
 | `sheets ID\|all` | Write letter, line-copy, numerals/punctuation/dates and (where a `forms` table exists) forms HTML sheets, the family-tree sheet for a file with a `descent` table, the joining sheet where `joining.json` covers the script, and the answer key to all of them and to `translate` (`<id>-key.html`) | `--out DIR` (default `sheets`), `--paper a4\|letter` |
@@ -849,7 +901,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `translate ID` | Three-stage translation sheet per glossed passage: blank gloss, first-letter hints with a vocabulary box, interlinear answer key | `--passage N` (1-based; default all), `-o/--output FILE` |
 | `vocab ID` | Vocabulary of the file's founding-text passages: word list with glosses, roots and lines, or the fold-over self-test | `--test`, `--json`, `-o/--output FILE` |
 | `packet ID\|all` | Write weekly packet HTML | `--out DIR` (default `packets`), `--file LOG`, `--date YYYY-MM-DD` |
-| `log add ID` | Append one sitting to the practice log | `--minutes`, `--characters`, `--lines`, `--focus`, `--note`, `--confused A/B` (repeatable), `--date` |
+| `log add ID` | Append one sitting to the practice log, optionally scored on the script's rubric | `--minutes`, `--characters`, `--lines`, `--focus`, `--note`, `--confused A/B` (repeatable), `--date`, `--score CRITERION=N` (0-3, repeatable) |
 | `log summary` | Show totals, per-script totals, and streaks | Use `log --file PATH` before `add` or `summary` |
 
 `sheets` and `packet` take alphabet-data IDs (the JSON files with a `letters`
@@ -881,7 +933,7 @@ Run the same checks locally before changing code:
 .venv/bin/pytest
 ```
 
-Last verified locally on one interpreter (801 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+Last verified locally on one interpreter (847 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public

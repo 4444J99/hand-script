@@ -11,6 +11,9 @@ from pathlib import Path
 
 DEFAULT_PATH = Path("data/practice-log.jsonl")
 DAILY_MINIMUM_MINUTES = 10  # the owner's daily minimum for script copying
+# Self-assessment criteria a sitting may be scored on (see `assess.py`), each 0..MAX_SCORE.
+SCORE_CRITERIA = ("proportion", "slant", "spacing", "stroke-order", "joins")
+MAX_SCORE = 3
 
 
 def make_entry(
@@ -22,6 +25,7 @@ def make_entry(
     focus: str = "",
     note: str = "",
     confused: list[str] | tuple[str, ...] = (),
+    scores: dict[str, int] | None = None,
 ) -> dict:
     """Build one validated log entry for a day of practice.
 
@@ -36,17 +40,24 @@ def make_entry(
         confused: Letters mixed up in the sitting, each two letters joined by
             "/" (``"シ/ツ"``); stored only when given, and read by the
             confusable-letter review pack.
+        scores: Self-assessment scores of the page written, `{criterion: 0..3}`;
+            stored as `scores` only when given.
 
     Raises:
-        ValueError: If a counter is negative, all counters are zero, the
-            script is blank, or a confused pair is not two letters joined by "/".
+        ValueError: If a counter is negative, all counters are zero and there are
+            no scores, the script is blank, a confused pair is not two letters
+            joined by "/", or a score is invalid.
     """
     if minutes < 0 or characters < 0 or lines < 0:
         raise ValueError("minutes, characters and lines must be >= 0")
-    if minutes == 0 and characters == 0 and lines == 0:
-        raise ValueError("an entry needs minutes, characters or lines")
+    if minutes == 0 and characters == 0 and lines == 0 and not scores:
+        raise ValueError("an entry needs minutes, characters, lines or scores")
     if not script.strip():
         raise ValueError("script is required")
+    if scores:
+        problem = _score_problem(scores)
+        if problem:
+            raise ValueError(problem)
     entry = {
         "date": day.isoformat(),
         "script": script.strip().lower(),
@@ -58,6 +69,8 @@ def make_entry(
     }
     if confused:
         entry["confused"] = [check_confused(c) for c in confused]
+    if scores:
+        entry["scores"] = {c: scores[c] for c in SCORE_CRITERIA if c in scores}
     return entry
 
 
@@ -129,7 +142,23 @@ def _validate(obj: object, path: Path, n: int) -> dict:
                 check_confused(value)
             except ValueError as e:
                 raise ValueError(f"{path}:{n}: {e}") from e
+    if "scores" in obj:
+        problem = _score_problem(obj["scores"])
+        if problem:
+            raise ValueError(f"{path}:{n}: {problem}")
     return obj
+
+
+def _score_problem(scores: object) -> str | None:
+    """Why a `scores` value is invalid, or None when it is a sound criterion -> 0..3 map."""
+    if not isinstance(scores, dict) or not scores:
+        return "scores must be a non-empty object of criterion: score"
+    for key, value in scores.items():
+        if key not in SCORE_CRITERIA:
+            return f"unknown score criterion {key!r} (known: {', '.join(SCORE_CRITERIA)})"
+        if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= MAX_SCORE:
+            return f"score {key!r} must be a whole number 0-{MAX_SCORE}"
+    return None
 
 
 def streaks(entries: list[dict], today: date) -> tuple[int, int]:
