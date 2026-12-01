@@ -107,14 +107,31 @@ def test_every_statement_on_the_page_is_cited(fam: F.Family) -> None:
     cited = sorted({int(n) for n in re.findall(r"<sup>\[(\d+)\]</sup>", html)})
     assert cited == list(range(1, len(refs) + 1)), "every listed source is cited, in order"
     body = html.split("<h2>Sources</h2>")[0]
-    for para in re.findall(r"<p>(.*?)</p>", body):
-        assert para.endswith("</sup>.") or para.endswith("</sup>"), para
-    for cell in re.findall(r"<tr><td>[^<]*</td><td>(.*?)</td><td>(.*?)</td></tr>", body):
-        for text in cell:
-            if text != "none in this tree":
-                assert text.endswith("</sup>"), text
-    for section in ("Origin", "Parent and daughter scripts", "Direction of writing", "Family"):
+    claims = re.findall(r"<p>(.*?)</p>", body)
+    assert len(claims) == 1 + len(fam.direction) + 1  # origin, direction notes, Unicode
+    for para in claims:
+        assert re.search(r"</sup>\.?$", para), para
+    rows = re.findall(r"<tr><td.*?</tr>", body)
+    assert len(rows) == len(F.walk(fam.tree)), "one row per script or stage"
+    for row in rows:
+        assert re.search(r'<td class="s"><sup>\[\d+\]</sup></td></tr>$', row), row
+    for section in ("Origin", "Scripts and stages", "Direction of writing", "Family tree"):
         assert f"<h2>{section}" in html
+
+
+def test_every_family_fits_the_one_page_budget() -> None:
+    # The heaviest page (Phoenician) was checked in Chromium to print on one sheet of A4
+    # and of US Letter; a family over its load must be checked again.
+    loads = {f.id: F.page_load(f) for f in F.families()}
+    assert loads["phoenician"] == F.PAGE_BUDGET
+    assert max(loads.values()) <= F.PAGE_BUDGET, loads
+
+
+def test_neo_tifinagh_is_cited_to_a_source_that_covers_it() -> None:
+    fam = next(f for f in F.families() if f.id == "libyco-berber")
+    leaf = next(n for n in F.walk(fam.tree) if n.script == "tifinagh")
+    assert leaf.source == "unicode" and "Tifinagh block" in F.sources()["unicode"]
+    assert "IRCAM" not in F.render(fam), "no claim the 1996 source cannot support"
 
 
 @pytest.mark.parametrize("fam", F.families(), ids=lambda f: f.id)

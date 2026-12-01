@@ -7,7 +7,7 @@
     "salomon": "Richard Salomon, Indian Epigraphy: A Guide to the Study of Inscriptions in Sanskrit, Prakrit, and the Other Indo-Aryan Languages (New York: Oxford University Press, 1998)",
     "mcmanus": "Damian McManus, A Guide to Ogam (Maynooth: An Sagart, 1991)",
     "haerye": "Hunminjeongeum Haerye (woodblock print, 1446; Kansong Art Museum, Seoul)",
-    "unicode": "The Unicode Standard, Version 14.0 (Unicode Consortium, 2021): Bidi_Class of the script's letters (L: left to right; R, AL: right to left)"
+    "unicode": "The Unicode Standard, Version 14.0 (Unicode Consortium, 2021): the Tifinagh block, and the Bidi_Class of each script's letters (L: left to right; R, AL: right to left)"
   },
   "families": [
     {
@@ -214,7 +214,7 @@
       "id": "libyco-berber",
       "name": "Tifinagh and the Libyco-Berber script",
       "origin": {
-        "text": "The ancient Libyco-Berber consonant script survived among the Tuareg as Tifinagh; the Moroccan IRCAM standardized Neo-Tifinagh, with vowel letters, in 2003.",
+        "text": "The ancient Libyco-Berber consonant script of North Africa survived among the Tuareg as Tifinagh.",
         "source": "dandb"
       },
       "direction": [],
@@ -233,11 +233,11 @@
             "source": "dandb",
             "children": [
               {
-                "name": "Neo-Tifinagh (IRCAM)",
+                "name": "Neo-Tifinagh",
                 "script": "tifinagh",
-                "date": "2003",
-                "note": "Standardized with vowel letters by the Moroccan IRCAM in 2003.",
-                "source": "dandb"
+                "date": null,
+                "note": "The modern Tifinagh alphabet, encoded in Unicode's Tifinagh block (U+2D30-U+2D7F).",
+                "source": "unicode"
               }
             ]
           }

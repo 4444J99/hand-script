@@ -204,11 +204,24 @@ def direction(catalog_id: str) -> tuple[str, str]:
 
 # --- the tree drawing -----------------------------------------------------------------
 
-BOX_W, BOX_H, GAP_X, GAP_Y = 21.0, 16.0, 2.0, 7.0  # mm
+BOX_W, BOX_H, GAP_X, GAP_Y = 21.0, 10.0, 2.0, 3.0  # mm
+FONT, LINE = 2.2, 2.2  # mm: label font size and line step; at most MAX_LINES lines
+MAX_LINES = 3
 MAX_WIDTH = 180.0  # mm: inside A4's 186 mm and US Letter's 190.5 mm printable width
+# One printed page. A table row takes about 5 mm and a tree level 13 mm, so a page's
+# load is its rows plus three per tree level. The heaviest family (Phoenician: 15 rows,
+# 5 levels, load 30) was checked in Chromium to print on one sheet of A4 and of US Letter
+# (250 mm of the Letter's 254); tests hold every family to that load.
+PAGE_BUDGET = 30
 
 
-def _wrap(text: str, width: int = 13) -> list[str]:
+def page_load(family: Family) -> int:
+    """The family page's height load: table rows plus three per tree level."""
+    depth = max(d for _, d in _layout(family.tree).values()) + 1
+    return len(walk(family.tree)) + 3 * depth
+
+
+def _wrap(text: str, width: int = 15) -> list[str]:
     lines: list[str] = []
     words = []
     for word in text.split():
@@ -289,16 +302,18 @@ def tree_svg(family: Family) -> str:
             f'stroke-width="{weight}"/>'
         )
         lines = _wrap(n.name)
-        y = top + 3.4
+        if len(lines) > MAX_LINES:
+            raise FamilyError(f"{n.name}: name too long for its box")
+        y = top + (2.4 if len(lines) == MAX_LINES else 2.7)
         for line in lines:
             parts.append(
-                f'<text x="{_n(cx)}" y="{_n(y)}" font-size="2.6" text-anchor="middle" '
+                f'<text x="{_n(cx)}" y="{_n(y)}" font-size="{FONT}" text-anchor="middle" '
                 f'font-family="Helvetica, Arial, sans-serif">{escape(line)}</text>'
             )
-            y += 2.9
+            y += LINE
         if n.date:
             parts.append(
-                f'<text x="{_n(cx)}" y="{_n(top + BOX_H - 1.0)}" font-size="2.3" '
+                f'<text x="{_n(cx)}" y="{_n(top + BOX_H - 0.7)}" font-size="1.9" '
                 f'text-anchor="middle" fill="#555" '
                 f'font-family="Helvetica, Arial, sans-serif">{escape(n.date)}</text>'
             )
@@ -312,24 +327,28 @@ _CSS = """
 @page { size: A4; margin: 12mm; }
 * { box-sizing: border-box; }
 body { font-family: Helvetica, Arial, FALLBACK_FONTS, sans-serif;
-       color: #222; margin: 0; font-size: 9.5pt; line-height: 1.35; }
-h1 { font-size: 15pt; margin: 0 0 2mm; }
-h2 { font-size: 11pt; margin: 4mm 0 1mm; }
-p { margin: 0 0 1.5mm; }
-sup { font-size: 7pt; color: #555; }
+       color: #222; margin: 0; font-size: 8pt; line-height: 1.2; }
+h1 { font-size: 14pt; margin: 0 0 1.5mm; }
+h2 { font-size: 10pt; margin: 2mm 0 0.6mm; }
+p { margin: 0 0 1mm; }
+sup { font-size: 6.5pt; color: #555; }
 table { width: 100%; border-collapse: collapse; }
-th, td { border-bottom: 0.2mm solid #ddd; padding: 0.7mm 1.5mm; text-align: left;
+th, td { border-bottom: 0.2mm solid #ddd; padding: 0.4mm 1.2mm; text-align: left;
          vertical-align: top; }
-th { font-size: 8pt; color: #555; }
-.tree { break-inside: avoid; page-break-inside: avoid; margin: 1mm 0 2mm; }
-ol.refs { font-size: 8pt; padding-left: 5mm; margin: 0; }
-.back { font-size: 8pt; color: #555; }
+th { font-size: 7.5pt; color: #555; }
+table { font-size: 7pt; table-layout: fixed; }
+td.s { width: 7mm; } td.s sup { font-size: 7.5pt; vertical-align: baseline; }
+.tree { break-inside: avoid; page-break-inside: avoid; margin: 1mm 0 1mm; }
+ol.refs { font-size: 7.5pt; padding-left: 5mm; margin: 0; }
+.back { font-size: 7.5pt; color: #555; }
 """
 _CSS = _CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
+NONE = "-"
 
 
 def render(family: Family) -> str:
-    """One family's printable page: every claim followed by its numbered source."""
+    """One family's printable page (one sheet of A4 or US Letter): every claim followed
+    by its numbered source."""
     refs: list[str] = []
 
     def cite(source_id: str) -> str:
@@ -337,60 +356,59 @@ def render(family: Family) -> str:
             refs.append(source_id)
         return f"<sup>[{refs.index(source_id) + 1}]</sup>"
 
-    names: dict[str, str] = {}
-    for n in walk(family.tree):
-        if n.script:
-            names.setdefault(n.script, n.name)
     parts = [
         f"<h1>{escape(family.name)}</h1>",
         f"<h2>Origin</h2><p>{isolate_rtl(family.origin.text)}{cite(family.origin.source)}</p>",
     ]
 
-    dated = [n for n in walk(family.tree) if n.date]
-    if dated:
-        rows = "".join(
-            f"<tr><td>{escape(n.name)}</td><td>{escape(n.date)}{cite(n.source)}</td>"
-            f"<td>{isolate_rtl(n.note)}{cite(n.source)}</td></tr>"
-            for n in dated
-        )
-        parts.append(
-            "<h2>Dates</h2><table><tr><th>Script or stage</th><th>Date</th><th>Note</th></tr>"
-            f"{rows}</table>"
-        )
-
     ups = parents(family.tree)
     rows = []
     for n in walk(family.tree):
-        if not n.script:
-            continue
         up = ups[n.name]
-        parent = f"{escape(up.name)}{cite(n.source)}" if up else "none in this tree"
-        kids = ", ".join(escape(c.name) for c in n.children)
-        daughters = f"{kids}{cite(n.children[0].source)}" if kids else "none in this tree"
-        rows.append(f"<tr><td>{escape(n.name)}</td><td>{parent}</td><td>{daughters}</td></tr>")
+        date = escape(n.date) if n.date else NONE
+        parent = escape(up.name) if up else NONE
+        kids = ", ".join(escape(c.name) for c in n.children) or NONE
+        name = f"<b>{escape(n.name)}</b>" if n.script else escape(n.name)
+        rows.append(
+            f'<tr><td class="n">{name}</td><td class="d">{date}</td>'
+            f'<td class="u">{parent}</td><td class="k">{kids}</td>'
+            f'<td>{isolate_rtl(n.note)}</td><td class="s">{cite(n.source)}</td></tr>'
+        )
     parts.append(
-        "<h2>Parent and daughter scripts</h2><table><tr><th>Script</th><th>Parent</th>"
-        f"<th>Daughters</th></tr>{''.join(rows)}</table>"
+        "<h2>Scripts and stages: dates, parent and daughter scripts</h2>"
+        '<p class="back">Each row\'s date, parent and note are from the source in its last '
+        "column; a script's daughters are the rows that name it as their parent.</p>"
+        '<table><colgroup><col style="width:24mm"><col style="width:15mm">'
+        '<col style="width:22mm"><col style="width:30mm"><col><col style="width:7mm">'
+        "</colgroup><tr><th>Script or stage</th><th>Date</th><th>Parent</th><th>Daughters</th>"
+        f"<th>Note</th><th>Source</th></tr>{''.join(rows)}</table>"
     )
 
     dirs = [f"<p>{isolate_rtl(c.text)}{cite(c.source)}</p>" for c in family.direction]
+    names: dict[str, str] = {}
+    for n in walk(family.tree):
+        if n.script:
+            names.setdefault(n.script, n.name)
+    groups: dict[str, list[str]] = {}
     for sid in members(family):
         way, letters = direction(sid)
-        dirs.append(
-            f"<p>In Unicode, {escape(names[sid])} is written {way}: its letters "
-            f"{_isolate(letters)} have Bidi_Class "
-            f"{'R or AL' if way == 'right to left' else 'L'}{cite('unicode')}.</p>"
-        )
+        groups.setdefault(way, []).append(f"{escape(names[sid])} ({_isolate(letters)})")
+    bidi = {"right to left": "R or AL", "left to right": "L"}
+    phrases = [
+        f"{way} (Bidi_Class {bidi[way]}): {', '.join(items)}"
+        for way, items in sorted(groups.items(), reverse=True)
+    ]
+    dirs.append(f"<p>In Unicode, written {'; '.join(phrases)}{cite('unicode')}.</p>")
     parts.append("<h2>Direction of writing</h2>" + "".join(dirs))
 
     tree_sources = list(dict.fromkeys(n.source for n in walk(family.tree)))
     tree_cites = " and ".join(f"source{cite(sid)}" for sid in tree_sources)
     parts.append(
         "<h2>Family tree</h2>"
-        '<p class="back">Dark boxes are scripts studied in this repository; light boxes are '
-        f"stages and scripts outside it. Tree after "
-        f"{tree_cites}."
-        f'</p><div class="tree">{tree_svg(family)}</div>'
+        '<p class="back">Scripts studied in this repository are in bold in the table and in '
+        f"dark boxes in the tree; light boxes are stages and scripts outside it. Tree after "
+        f"{tree_cites}.</p>"
+        f'<div class="tree">{tree_svg(family)}</div>'
     )
     cites = "".join(f"<li>{escape(sources()[s])}</li>" for s in refs)
     parts.append(f'<h2>Sources</h2><ol class="refs">{cites}</ol>')
