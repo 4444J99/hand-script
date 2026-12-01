@@ -791,7 +791,7 @@
     "items": [
       "Write each sign as one syllable: Ꭶ is ga, Ꮳ is tsa. There are no vowel signs or tone marks; tone and vowel length are not written.",
       "Read the shape, never the Latin look-alike: Ꭰ is a, Ꭱ e, Ꭲ i, Ꮃ la, Ꮪ du, Ᏼ yv; say the syllable aloud as you write.",
-      "Ꮝ is a bare s, used before another consonant (ᏍᎩᏙᏓ sgidoda). Ꭷ ka, Ꮏ hna and Ꮐ nah are the only signs outside the regular consonant + vowel rows.",
+      "Ꮝ is a bare s, used before another consonant (ᎨᏎᏍᏗ gesesdi). Ꭷ ka, Ꮏ hna and Ꮐ nah are the only signs outside the regular consonant + vowel rows.",
       "v is a nasalized schwa (as in English 'but', through the nose); tl and dl are lateral sounds; qu is kw; ts may be heard as j or ch.",
       "The syllabary is traditionally unicameral; the Unicode small letters (U+AB70-ABBF, 2015) are a typographic addition and are not drilled here."
     ]
@@ -816,13 +816,13 @@
     },
     {
       "source": "Matthew 6:9, opening of the Lord's Prayer (Cherokee New Testament)",
-      "edition": "Cherokee New Testament, tr. Samuel A. Worcester and Elias Boudinot (New York: American Bible Society, 1860), Matthew 6:9; public domain",
-      "text": "ᏍᎩᏙᏓ ᎦᎸᎳᏗ ᎮᎯ",
-      "translit": "sgidoda galvladi hehi",
+      "edition": "Cherokee New Testament, tr. Samuel A. Worcester and Elias Boudinot (New York: American Bible Society, 1860), Matthew 6:9, as transcribed by the Cherokee Bible Project; public domain",
+      "text": "ᎣᎩᏙᏓ ᎦᎸᎳᏗ ᎮᎯ",
+      "translit": "ogidoda galvladi hehi",
       "gloss": "Our Father, who are in heaven,",
       "words": [
         {
-          "w": "ᏍᎩᏙᏓ",
+          "w": "ᎣᎩᏙᏓ",
           "g": "our father"
         },
         {

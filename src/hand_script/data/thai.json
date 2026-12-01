@@ -629,7 +629,7 @@
     "items": [
       "Most letters start at a small loop (head); begin the stroke at the loop and keep it on the correct side: บ / ป differ only by the tail, ด / ต by the notch, ผ / ฝ and พ / ฟ by the tall stroke.",
       "Vowels sit before, after, above, below or around the consonant: เ แ โ ไ ใ are written first though they are said after the consonant.",
-      "Tone comes from the consonant class, the tone mark and whether the syllable is live (long vowel or sonorant final) or dead (short vowel or stop final): an unmarked live syllable is mid with a mid or low consonant, rising with a high one.",
+      "Tone comes from the consonant class, the tone mark and whether the syllable is live (a long vowel with no final, or any sonorant final m n ng y w) or dead (a short vowel with no final, or any stop final k p t, whatever the vowel length, as in จีบ): an unmarked live syllable is mid with a mid or low consonant, rising with a high one.",
       "Tone marks ่ ้ ๊ ๋ sit above the consonant, and above any vowel sign already there.",
       "Words are written without spaces; a space ends a phrase or sentence."
     ]
