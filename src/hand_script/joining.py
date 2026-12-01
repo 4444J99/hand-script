@@ -622,6 +622,14 @@ p.lead { font-size: 9pt; margin: 1mm 0; }
 """
 
 
+# Heading of the joining sheet's section on letters that do not join, by model.
+NOT_JOINING_HEADINGS = {
+    "positional": "Letters that do not join the next letter",
+    "headline": "Consonants with no half form, and broken headlines",
+    "cursive": "Pen lifts: finished after the word",
+}
+
+
 def _wcell(text: str, kind: str, rtl: bool) -> str:
     d = ' dir="rtl"' if rtl else ""
     guides = '<i class="top"></i><i class="mid"></i><i class="base"></i>'
@@ -688,11 +696,7 @@ def joining_sheet(script: dict) -> str:
         )
 
     stop = not_joining(entry)
-    heading = {
-        "positional": "Letters that do not join the next letter",
-        "headline": "Consonants with no half form, and broken headlines",
-        "cursive": "Pen lifts: finished after the word",
-    }[model]
+    heading = NOT_JOINING_HEADINGS[model]
     lead = {
         "positional": "After these the pen lifts; the next letter starts a new piece.",
         "headline": "These are stacked over the next consonant or written with the virama.",

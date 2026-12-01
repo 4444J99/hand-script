@@ -160,9 +160,18 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
     that text in each script outside Latin, Greek and Cyrillic is set in a stack naming a
     font that covers it. Every page body falls back through one Noto face per script.
   - `coverage.py`: Per-script coverage. For every alphabet data file (and each writing system with no file) it lists what is still missing of the seven things every script should have: formation notes, founding passages with a cited edition, a word-for-word gloss, joining data, numerals, a full weekly-packet entry and stroke diagrams. It generates the list in `docs/COVERAGE.md`, which also says which gaps were filled and from what standards, and why the rest stay open.
+  - `answer_keys.py`: The answer key to every exercise the generators make, one
+    `<id>-key.html` per script, written by `sheets` beside the exercises and on the same
+    paper. It walks the same data in the same order as each exercise: the letter sheet
+    (each form with its sound and transliteration), the forms sheet, line copying (each
+    passage with transliteration and translation), the family tree, the joining sheet
+    (connected forms, non-joining letters, ligatures, word drills), the numerals,
+    punctuation and dates sheet (every sign, mark and worked example with its value) and
+    the translation practice of `translate` (the meaning of every word and the
+    translation of every passage). Rows are numbered in each sheet's order.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
-- `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`, `typology-atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), the numerals, punctuation and dates sheet for every file (`<id>-conventions.html`), the joining sheet of each script written joined (`<id>-joining.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), the joining data, word analysis and joining sheets (`test_joining.py`), the per-script vocabulary, its roots, sheets and packet drill (`test_vocabulary.py`), the per-script coverage list kept identical to `docs/COVERAGE.md` (`test_coverage.py`), the review pages: their mix, determinism, answers, key placement and print audit (`test_review.py`), the typology atlas: every registry script, its seven properties and worked examples (`test_typology_atlas.py`), and print quality: every generated page audited at A4 and US Letter, the audit's own fault cases, and `--paper` on every sheet command (`test_print_quality.py`).
+- `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`, `typology-atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), the numerals, punctuation and dates sheet for every file (`<id>-conventions.html`), the joining sheet of each script written joined (`<id>-joining.html`), the answer key to every exercise of each file (`<id>-key.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), the joining data, word analysis and joining sheets (`test_joining.py`), the per-script vocabulary, its roots, sheets and packet drill (`test_vocabulary.py`), the per-script coverage list kept identical to `docs/COVERAGE.md` (`test_coverage.py`), the review pages: their mix, determinism, answers, key placement and print audit (`test_review.py`), the typology atlas: every registry script, its seven properties and worked examples (`test_typology_atlas.py`), and print quality: every generated page audited at A4 and US Letter, the audit's own fault cases, and `--paper` on every sheet command (`test_print_quality.py`), and the answer keys: every exercise type of every script has one, matching its sheet item for item, at both paper sizes (`test_answer_keys.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -279,6 +288,35 @@ cells on A4 and 180 on Letter, and the progress report estimates pages on the ch
 paper. `tests/test_print_quality.py` renders every page the commands make (all the
 sheets, workbooks, daily pages, plan, packets, report and next page) and runs
 `paper.audit` on each at both sizes.
+
+## Answer keys
+
+```bash
+.venv/bin/hand-script sheets greek --out sheets                 # greek-key.html among the rest
+.venv/bin/hand-script sheets all --out sheets-letter --paper letter
+```
+
+`sheets` writes one answer key per script, `<id>-key.html`, from the same data and on the
+same paper as the exercises, so the two never disagree. It has one numbered table per
+exercise type, its rows in the order of the sheet's rows: what the row asks for, the
+answer, and what to check it against.
+
+| Exercise | Answer | Check |
+| --- | --- | --- |
+| Letter sheet (`<id>-letters.html`) | each practice form, supplements included | sound, transliteration (Hanzi: pinyin) |
+| Forms sheet (`<id>-forms.html`) | each form | its sound |
+| Line copying (`<id>-copy.html`) | each passage | transliteration and translation |
+| Family tree (`<id>-family-tree.html`) | the letter written from memory | what it became in each script |
+| Joining (`<id>-joining.html`) | connected forms, non-joining letters, broken headlines, ligatures, drill words | joining class, parts, notes |
+| Numerals, punctuation and dates (`<id>-conventions.html`) | every sign, mark and worked example | value, use, reading |
+| Translation practice (`translate`) | the meaning of every word, then each passage's translation | |
+
+The spaced review pack (`hand-script review`), the weekly packet, the workbook, the daily
+page, the vocabulary self-test and the translation sheet (stage 3) carry their own answer
+pages, made by the same command on the same paper. `tests/test_answer_keys.py`
+reads the rows back out of every exercise sheet and checks the key against them, item for
+item, for every script; checks the review pack's key against its days the same way; and
+audits every key at A4 and US Letter.
 
 ## Joining sheets
 
@@ -693,7 +731,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `hand-sheet ID\|all` | Write the ruled exemplar sheet(s) for a Latin hand, drawn to its proportions | `--out DIR` (default `sheets`), `--rows N` (default 6) |
 | `workbook [ID]` | Write the print-ready workbook (one HTML book per script and paper size) | `--all`, `--paper a4\|letter\|both` (default both), `--out DIR` (default `workbooks`) |
 | `site` | Write every sheet, workbook, daily page and reference chart into one folder with a searchable `index.html` | `--out DIR` (default `site`), `--date YYYY-MM-DD` (default today: first daily page and plan start) |
-| `sheets ID\|all` | Write letter, line-copy, numerals/punctuation/dates and (where a `forms` table exists) forms HTML sheets, plus the family-tree sheet for a file with a `descent` table | `--out DIR` (default `sheets`) |
+| `sheets ID\|all` | Write letter, line-copy, numerals/punctuation/dates and (where a `forms` table exists) forms HTML sheets, the family-tree sheet for a file with a `descent` table, the joining sheet where `joining.json` covers the script, and the answer key to all of them and to `translate` (`<id>-key.html`) | `--out DIR` (default `sheets`), `--paper a4\|letter` |
 | `report` | Read-only progress report: prints it and writes a printable page | `--file LOG`, `--date YYYY-MM-DD`, `-o/--output FILE` (default `reports/practice-report-DATE.html`), `--focus N` (default 2), `--json` |
 | `next` | Read-only: the next script or letter group to start, what is due for review today, and the look-alike pairs to drill, on one page | `--file LOG`, `--date YYYY-MM-DD`, `--track ID` (default `greek-first-protocol`), `--cap N` (default 2), `-o/--output FILE`, `--json` |
 | `plan` | Dated 12-week study plan: one-page wall chart plus one page per week | `--start YYYY-MM-DD` (default today), `--track ID`, `--stage undergraduate\|graduate\|doctoral\|all`, `--cap N` (default 2), `-o/--output FILE`, `--json` |
@@ -730,10 +768,10 @@ Run the same checks locally before changing code:
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
-.venv/bin/pytest  # 263 tests
+.venv/bin/pytest
 ```
 
-Last verified locally on one interpreter (262 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+Last verified locally on one interpreter (590 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public
