@@ -330,7 +330,7 @@ def conjuncts(word: str, entry: dict) -> list[tuple[str, str]]:
         if word[j + 2 : j + 3] == NUKTA:
             nxt += NUKTA
         cluster = head + VIRAMA + nxt
-        kind = table.get(ch, {}).get("half")
+        kind = table.get(unicodedata.normalize("NFD", ch)[0], {}).get("half")
         if cluster in ligatures:
             how = "ligature"
         elif ch == "र":

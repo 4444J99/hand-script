@@ -365,3 +365,9 @@ def test_audit_reports_missing_required_script() -> None:
     doc = copy.deepcopy(joining.load())
     doc["scripts"] = [e for e in doc["scripts"] if e["script"] != "latin"]
     assert "latin: written joined but has no joining entry" in joining.audit(doc)
+
+
+def test_precomposed_nukta_uses_base_letter_class() -> None:
+    dev = entry("devanagari")
+    assert joining.conjuncts("ड़्य", dev) == [("ड़्य", "stacked")]
+    assert joining.conjuncts("ढ़्य", dev) == [("ढ़्य", "stacked")]
