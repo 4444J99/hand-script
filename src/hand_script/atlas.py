@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 
+from hand_script import paper
 from hand_script import scripts as alphabet_data
 from hand_script.curriculum import (
     LanguageMap,
@@ -28,13 +29,14 @@ PRACTICE_TO_CATALOG = {
 }
 
 _ATLAS_CSS = """\
+@page { size: A4; margin: 12mm; }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   padding: 24px;
   background: #f5f4ef;
   color: #191919;
-  font-family: "Noto Serif", "Iowan Old Style", Georgia, serif;
+  font-family: "Noto Serif", "Iowan Old Style", Georgia, FALLBACK_FONTS, serif;
   line-height: 1.5;
 }
 main {
@@ -96,6 +98,7 @@ th { background: #f1efe9; font-weight: 700; }
   main { max-width: none; border: none; padding: 0; }
 }
 """
+_ATLAS_CSS = _ATLAS_CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
 
 
 def practice_rows(catalog: ScriptCatalog) -> list[str]:

@@ -25,7 +25,7 @@ from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 
-from hand_script import daily, hands, plan, scripts, sheets, workbook
+from hand_script import daily, hands, paper, plan, scripts, sheets, workbook
 from hand_script.atlas import render_atlas
 from hand_script.concepts import concept_view, render_concept_sheet
 from hand_script.etymology import load_lexical_network
@@ -136,14 +136,14 @@ def pages(start: date) -> list[Page]:
             if kind == "family-tree":
                 title = f"{name}: family tree"
             result.append(Page(f"{sid}-{kind}.html", title, kind, (sid,), fn(data)))
-        for paper in workbook.PAPERS:
+        for paper_id in workbook.PAPERS:
             result.append(
                 Page(
-                    workbook.filename(sid, paper),
-                    f"{name}: workbook ({workbook.PAPERS[paper].name})",
-                    f"workbook-{paper}",
+                    workbook.filename(sid, paper_id),
+                    f"{name}: workbook ({workbook.PAPERS[paper_id].name})",
+                    f"workbook-{paper_id}",
                     (sid,),
-                    workbook.workbook(data, paper),
+                    workbook.workbook(data, paper_id),
                 )
             )
 
@@ -357,8 +357,13 @@ def render_index(all_pages: list[Page], start: date) -> str:
     )
 
 
-def build_site(out: Path, start: date) -> list[Path]:
-    """Write every page and `index.html` into `out`; return the written paths, index last."""
+def build_site(out: Path, start: date, paper_id: str = paper.DEFAULT) -> list[Path]:
+    """Write every page and `index.html` into `out`; return the written paths, index last.
+
+    Every sheet is set for `paper_id` ('a4' or 'letter'); the workbooks, which come
+    in both sizes, keep their own.
+    """
+    paper.get(paper_id)
     out.mkdir(parents=True, exist_ok=True)
     all_pages = pages(start)
     names = [p.filename for p in all_pages]
@@ -368,7 +373,8 @@ def build_site(out: Path, start: date) -> list[Path]:
     written = []
     for p in all_pages:
         path = out / p.filename
-        path.write_text(add_bar(p.html), encoding="utf-8")
+        html = p.html if p.kind.startswith("workbook") else paper.apply(p.html, paper_id)
+        path.write_text(add_bar(html), encoding="utf-8")
         written.append(path)
     index = out / "index.html"
     index.write_text(render_index(all_pages, start), encoding="utf-8")

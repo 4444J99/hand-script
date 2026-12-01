@@ -17,6 +17,8 @@ from html import escape
 from importlib import resources
 from typing import Any
 
+from hand_script import paper
+
 EXPECTED_SCHEMA = "hand-script.hands/1"
 UNITS = ("nib widths", "x-heights")
 MEASURES = ("x_height", "ascender", "descender", "slant_deg")
@@ -309,7 +311,7 @@ def format_hand(hand: dict, ductus: bool = True) -> str:
 CSS = """
 @page { size: A4; margin: 12mm; }
 * { box-sizing: border-box; }
-body { font-family: Helvetica, Arial, sans-serif; color: #222; margin: 0; }
+body { font-family: Helvetica, Arial, FALLBACK_FONTS, sans-serif; color: #222; margin: 0; }
 h1 { font-size: 16pt; margin: 0 0 1mm; }
 h2 { font-size: 11pt; margin: 4mm 0 1mm; }
 .sub { font-size: 9pt; color: #555; margin-bottom: 2mm; }
@@ -326,6 +328,7 @@ table.spec th { text-align: left; padding-right: 3mm; color: #666; font-weight: 
 .ed { font-size: 7pt; color: #999; }
 .rows { page-break-before: always; }
 """
+CSS = CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
 
 
 def hand_sheet(hand: dict, rows: int = 6) -> str:

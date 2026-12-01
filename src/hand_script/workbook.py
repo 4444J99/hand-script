@@ -31,6 +31,8 @@ import unicodedata
 from dataclasses import dataclass
 from html import escape
 
+from hand_script import paper as paper_fonts
+
 from . import hands, scripts, sheets
 from .founding import load_founding_texts
 from .scripts import load_script_catalog
@@ -777,7 +779,7 @@ def css(script: dict, paper: Paper) -> str:
 @page :right {{ margin: {p.top}mm {p.outer}mm {p.bottom}mm {p.inner}mm; }}
 * {{ box-sizing: border-box; }}
 html, body {{ margin: 0; padding: 0; background: #fff; }}
-body {{ font-family: Helvetica, Arial, sans-serif; color: #222;
+body {{ font-family: Helvetica, Arial, {paper_fonts.FALLBACK_FONTS}, sans-serif; color: #222;
        -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
 .s, .cell, .rl {{ font-family: {script["font"]}; }}
 .page {{ position: relative; width: {p.content_width:.2f}mm; height: {page_height(p):.2f}mm;

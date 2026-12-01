@@ -13,17 +13,20 @@ from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 
+from hand_script import paper
+
 from . import log, scripts
 
 STALE_DAYS = 14  # a script not written in this many days is flagged
 FOCUS_SCRIPTS = 2  # scripts in the suggested week: the conservative concurrency cap
 
 # Pages are estimated from the counters the log records, at the capacity of the
-# printed A4 sheets (12 mm margins leave 273 mm of height):
-#   copy sheet:   16 mm ruled lines        -> 273 // 16 = 17 lines per page
-#   letter sheet: 14 mm rows of 10 written -> 273 // 14 = 19 rows x 10 = 190 characters
-LINES_PER_PAGE = 17
-CHARACTERS_PER_PAGE = 190
+# printed sheets (`paper.lines_per_page`, `paper.cells_per_page`). A4 with 12 mm
+# margins leaves 273 mm of height; US Letter with 12.7 mm margins leaves 254 mm:
+#   copy sheet:   16 mm ruled lines        -> A4 17, Letter 15 lines per page
+#   letter sheet: 14 mm rows of 10 written -> A4 19 x 10 = 190, Letter 18 x 10 = 180
+LINES_PER_PAGE = paper.lines_per_page("a4")
+CHARACTERS_PER_PAGE = paper.cells_per_page("a4")
 
 
 @dataclass(frozen=True)
@@ -68,11 +71,14 @@ class Report:
     stale: tuple[str, ...]
     plan: tuple[PlanDay, ...]
     plan_minutes: int
+    paper: str = paper.DEFAULT
 
 
-def pages_for(characters: int, lines: int) -> float:
-    """Estimate printed A4 pages from characters and lines written."""
-    return round(lines / LINES_PER_PAGE + characters / CHARACTERS_PER_PAGE, 1)
+def pages_for(characters: int, lines: int, paper_id: str = paper.DEFAULT) -> float:
+    """Estimate printed pages on `paper_id` from characters and lines written."""
+    per_line = paper.lines_per_page(paper_id)
+    per_cell = paper.cells_per_page(paper_id)
+    return round(lines / per_line + characters / per_cell, 1)
 
 
 def _round_up_to_5(minutes: float) -> int:
@@ -85,6 +91,7 @@ def build_report(
     *,
     known_scripts: list[str] | None = None,
     focus: int = FOCUS_SCRIPTS,
+    paper_id: str = paper.DEFAULT,
 ) -> Report:
     """Aggregate log entries into a report as of `as_of`.
 
@@ -97,12 +104,14 @@ def build_report(
         known_scripts: Scripts to account for even if never practised; defaults to
             the alphabet data files (`scripts.available()`).
         focus: How many scripts the suggested week rotates through.
+        paper_id: The paper ('a4' or 'letter') pages are estimated on.
 
     Raises:
         ValueError: If `focus` is less than 1.
     """
     if focus < 1:
         raise ValueError("focus must be at least 1")
+    paper.get(paper_id)
     entries = [e for e in entries if date.fromisoformat(e["date"]) <= as_of]
     summary = log.summarize(entries, as_of)
     known = list(scripts.available() if known_scripts is None else known_scripts)
@@ -121,7 +130,7 @@ def build_report(
                 minutes=sum(e["minutes"] for e in mine),
                 characters=chars,
                 lines=lines,
-                pages=pages_for(chars, lines),
+                pages=pages_for(chars, lines, paper_id),
                 days=len({e["date"] for e in mine}),
                 last_practised=last,
                 days_since=(as_of - last).days if last else None,
@@ -179,6 +188,7 @@ def build_report(
         stale=stale,
         plan=tuple(plan),
         plan_minutes=sum(d.minutes for d in plan),
+        paper=paper_id,
     )
 
 
@@ -214,7 +224,8 @@ def format_report(r: Report) -> str:
 _CSS = """
 @page { size: A4; margin: 12mm; }
 * { box-sizing: border-box; }
-body { font-family: Helvetica, Arial, sans-serif; color: #222; margin: 0; font-size: 10pt; }
+body { font-family: Helvetica, Arial, FALLBACK_FONTS, sans-serif;
+       color: #222; margin: 0; font-size: 10pt; }
 h1 { font-size: 16pt; margin: 0 0 1mm; }
 h2 { font-size: 12pt; margin: 6mm 0 2mm; }
 .sub { font-size: 9pt; color: #666; margin-bottom: 3mm; }
@@ -226,13 +237,15 @@ th, td { border-bottom: 0.2mm solid #ddd; padding: 1.2mm 2mm; text-align: left; 
 th { font-size: 8.5pt; color: #555; }
 td.num, th.num { text-align: right; }
 tr.stale td { color: #8a2b2b; }
-.bar { height: 2.5mm; background: #47a; }
+.bar { height: 2.5mm; background: #47a; break-inside: avoid; }
 .box { display: inline-block; width: 4mm; height: 4mm; border: 0.3mm solid #555; }
 """
+_CSS = _CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
 
 
 def render_report(r: Report) -> str:
-    """Render a report as a printable A4 HTML page."""
+    """Render a report as a printable HTML page for the paper it was built for."""
+    sheet = paper.get(r.paper)
     top = max((p.minutes for p in r.scripts), default=0) or 1
     rows = []
     stale = set(r.stale)
@@ -266,7 +279,8 @@ def render_report(r: Report) -> str:
     body = (
         f"<h1>Practice report - {r.as_of.isoformat()}</h1>"
         f'<div class="sub">Read-only summary of the practice log. Pages are estimated at '
-        f"{LINES_PER_PAGE} ruled lines or {CHARACTERS_PER_PAGE} letter cells per A4 page.</div>"
+        f"{paper.lines_per_page(sheet)} ruled lines or {paper.cells_per_page(sheet)} letter "
+        f"cells per {sheet.name} page.</div>"
         f'<div class="stats">{stat_html}</div>'
         "<h2>Per script</h2>"
         '<table><thead><tr><th>script</th><th class="num">sittings</th>'
@@ -282,12 +296,13 @@ def render_report(r: Report) -> str:
         "<table><thead><tr><th>day</th><th>script</th><th class=num>min</th>"
         f"<th>activity</th><th>done</th></tr></thead><tbody>{plan_rows}</tbody></table>"
     )
-    return (
+    page = (
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
         f"<title>Practice report {escape(r.as_of.isoformat())}</title>"
         f"<style>{_CSS}</style></head><body>{body}</body></html>\n"
     )
+    return paper.apply(page, sheet)
 
 
 def default_output(as_of: date) -> Path:

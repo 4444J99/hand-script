@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 
+from hand_script import paper
 from hand_script.etymology import (
     LexicalNetwork,
     PracticePassage,
@@ -14,14 +15,15 @@ from hand_script.scripts import ScriptCatalog, ScriptSpec, load_script_catalog
 from hand_script.unicode_inspect import inspect_text
 
 _SHEET_CSS = """\
-@page { size: A4 portrait; margin: 12mm; }
+@page { size: A4; margin: 12mm; }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   padding: 16px 20px;
   background: #f6f5f1;
   color: #181818;
-  font-family: "Noto Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-family: "Noto Serif", "Iowan Old Style", "Palatino Linotype", Georgia, FALLBACK_FONTS,
+    serif;
   font-size: 10.5pt;
   line-height: 1.42;
 }
@@ -135,6 +137,7 @@ svg.ruling {
   main { max-width: none; border: none; padding: 0; }
 }
 """
+_SHEET_CSS = _SHEET_CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
 
 
 def _dir_attr(script: ScriptSpec) -> str:
