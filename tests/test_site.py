@@ -245,7 +245,7 @@ class SiteTests(unittest.TestCase):
             return entry[0].tokens
 
         thai = next(e for e in scripts.load("thai")["letters"] if e["name"].startswith("ko kai"))
-        self.assertIn("ko_kai", tokens("thai", thai["upper"]))
+        self.assertIn("ko_kai", tokens("thai", thai["practice"][0]))
         self.assertIn("r", tokens("greek", "Ρ"))
         self.assertIn("y", tokens("greek", "Υ"))
         self.assertEqual(site._word_token("fehu (wealth, cattle)"), "fehu")
