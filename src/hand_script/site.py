@@ -5,7 +5,7 @@ generate from the committed data (the letter, copy, forms, family-tree and
 numerals/punctuation/dates sheets,
 the vocabulary list and fold-over vocabulary self-test,
 both workbooks per script, one daily page per script, the exemplar glyph sheets,
-the Latin hand sheets, the concept sheets, the look-alike sheet, the atlas, the
+the Latin hand sheets, the concept sheets, the look-alike sheet, the atlas, the typology atlas, the
 opening-passages sheet and the 12-week plan), and an `index.html` listing them by
 script and by kind of sheet. The pages are kept flat because the atlas and the
 family tree link to sibling sheets by bare file name.
@@ -26,7 +26,17 @@ from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 
-from hand_script import daily, hands, paper, plan, scripts, sheets, vocabulary, workbook
+from hand_script import (
+    daily,
+    hands,
+    paper,
+    plan,
+    scripts,
+    sheets,
+    typology_atlas,
+    vocabulary,
+    workbook,
+)
 from hand_script.atlas import render_atlas
 from hand_script.concepts import concept_view, render_concept_sheet
 from hand_script.etymology import load_lexical_network
@@ -237,6 +247,15 @@ def pages(start: date) -> list[Page]:
             "reference",
             (CROSS,),
             render_atlas(),
+        )
+    )
+    result.append(
+        Page(
+            "typology-atlas.html",
+            "Typology atlas: how each writing system works",
+            "reference",
+            (CROSS, *scripts.available()),
+            typology_atlas.render(),
         )
     )
     result.append(

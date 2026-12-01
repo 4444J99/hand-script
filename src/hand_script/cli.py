@@ -26,6 +26,7 @@ from hand_script import (
     sheets,
     site,
     translate,
+    typology_atlas,
     vocabulary,
     workbook,
 )
@@ -215,6 +216,14 @@ def cmd_vocab(args: argparse.Namespace) -> int:
         return 0
     fn = vocabulary.self_test_sheet if args.test else vocabulary.word_list_sheet
     _write_output(_sheet(fn(data), args), args.output)
+    if args.output is not None:
+        print(args.output)
+    return 0
+
+
+def cmd_typology_atlas(args: argparse.Namespace) -> int:
+    """Write the typology atlas: the comparison matrix, then a page per script."""
+    _write_output(_sheet(typology_atlas.render(), args), args.output)
     if args.output is not None:
         print(args.output)
     return 0
@@ -604,6 +613,13 @@ def build_parser() -> argparse.ArgumentParser:
     vc.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
     _add_paper(vc)
     vc.set_defaults(fn=cmd_vocab)
+    ta = sub.add_parser(
+        "typology-atlas",
+        help="how each writing system works: one-page matrix, then a page per script (HTML)",
+    )
+    ta.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    _add_paper(ta)
+    ta.set_defaults(fn=cmd_typology_atlas)
     pl = sub.add_parser(
         "plan",
         help="dated 12-week study plan: scripts by week, daily copy work, readings, checkpoints",

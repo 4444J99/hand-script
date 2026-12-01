@@ -270,6 +270,9 @@ def render_atlas(
         "<th>Script</th><th>Daniels Type</th><th>Primary Unit</th>"
         "<th>Direction &amp; Ruling</th><th>Interference Group</th><th>Exemplars</th>"
         f"</tr></thead><tbody>{''.join(script_rows)}</tbody></table>\n"
+        "  <p>How each system writes vowels, case, joining, numerals and descent, with a worked "
+        'example of each: the printable <a href="typology-atlas.html">typology atlas</a> '
+        "(<code>hand-script typology-atlas</code>).</p>\n"
         "  <h2>2. Sequencing Hypotheses &amp; Interference Control</h2>\n"
         f'  <div class="track-grid">{"".join(track_cards)}</div>\n'
         "  <h2>3. Comparative Languages &amp; Founding Text Pathways</h2>\n"

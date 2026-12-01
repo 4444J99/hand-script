@@ -70,7 +70,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
   lines are founding-text passages with a translation,
   a word-for-word gloss (`words`), and the cited edition (`edition`):
   - `project_manifest.json` (`hand-script.manifest/1`): 12 native Perplexity threads, 3 imported ChatGPT exports, 3 SHA-256-verified repo documents, 3 audited unrecovered claims, and component status parity.
-  - `scripts.json` (`hand-script.scripts/1`): 23 writing systems typed under Daniels & Bright (1996) (`alphabet`, `abjad`, `abugida`, `syllabary`, `morphographic`, `featural`), 4 ruling geometries (`four-line`, `abjad-rtl`, `head-line`, `square-grid`), ductus notes, exemplar glyphs, and 4 coexisting sequencing tracks (`kanji-first-stack`, `greek-first-protocol`, `typological-distance`, and `brahmic-branch`, which takes Tamil, Tibetan, Thai and then Bengali one at a time after Devanagari).
+  - `scripts.json` (`hand-script.scripts/1`): 23 writing systems typed under Daniels & Bright (1996) (`alphabet`, `abjad`, `abugida`, `syllabary`, `morphographic`, `featural`), 4 ruling geometries (`four-line`, `abjad-rtl`, `head-line`, `square-grid`), ductus notes, exemplar glyphs, how each writes its vowels (`vowels`), how its letters join where `joining.json` does not cover it (`joining`), its descent where the Phoenician family tree does not (`descent`: route, note, cited source), and 4 coexisting sequencing tracks (`kanji-first-stack`, `greek-first-protocol`, `typological-distance`, and `brahmic-branch`, which takes Tamil, Tibetan, Thai and then Bengali one at a time after Devanagari).
   - `languages.json` (`hand-script.languages/1`): Comparative language and founding-text pathways across 9+ language families, separating Homeric vs Koine/Septuagint Greek and Classical Augustan vs Vulgate Latin, with an explicit boundary pointer to `4444J99/chaucer` for Middle English scansion.
   - `lexical_network.json` (`hand-script.lexical-network/1`): 25 concept clusters (the 5 archive clusters plus 20 cross-script concepts such as *mother*, *name*, *water*, *king*, *seven*), 339 nodes, 313 relationship-labeled edges (`cognate`, `word_formation`, `borrowing`, `translation`, `interpretation`, `comparison`), and 8 canonical opening passages for handwriting copying.
   - `founding_texts.json` (`hand-script.founding-texts/1`): one founding text for each of the 21 language pathways in `languages.json`, with a cited edition, public-domain status, and an opening (or representative) passage with transliteration, translation, and word-by-word gloss. Entries are `certain` or `needs-verification`, and every unverified entry says what to check.
@@ -136,6 +136,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
   - `renderings.py`: Version-bound orthogonal script rendering validator (`hand-script.rendering/1`) enforcing `source_sha256` staleness detection, `reserve` pool export blocks, native-reader review requirements, and separated author/collaborator/public permission gates.
   - `practice.py`: Deterministic A4 HTML exemplar glyph sheets and multi-script passage practice sheets with inline SVG rulings (`four-line`, right-aligned `abjad-rtl`, Shirorekha `head-line`, and Tianzige `square-grid`).
   - `atlas.py`: Self-contained HTML comparative script, root, and canon atlas, with a table of every alphabet data file (inventory, founding texts, links to its sheets).
+  - `typology_atlas.py`: Printable typology atlas (`hand-script typology-atlas`). For every writing system in `scripts.json` it gives type, direction, vowels, case, joining, numerals and descent, each with a one-line worked example from the data. The first page is a one-page matrix of all 23 systems, followed by one page per system with its sources cited.
   - `founding.py`: Founding-text registry validator. It checks that every pathway is covered, that each glossed surface form occurs in its passage, and that every passage character belongs to the declared Unicode script.
   - `concepts.py`: One concept across every script. `concept_view` groups a cluster's forms by script and keeps the relation that ties each form to its root. `render_concept_sheet` prints the concept with each script's own ruling.
   - `hands.py`: Loads and validates `hands.json`. Renders the ruled exemplar sheet for a hand, with guide lines, slant guides, pen-angle marks and a nib-width ladder drawn to the hand's proportions.
@@ -158,8 +159,8 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
     that text in each script outside Latin, Greek and Cyrillic is set in a stack naming a
     font that covers it. Every page body falls back through one Noto face per script.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
-- `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), the numerals, punctuation and dates sheet for every file (`<id>-conventions.html`), the joining sheet of each script written joined (`<id>-joining.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), the joining data, word analysis and joining sheets (`test_joining.py`), the per-script vocabulary, its roots, sheets and packet drill (`test_vocabulary.py`), and print quality: every generated page audited at A4 and US Letter, the audit's own fault cases, and `--paper` on every sheet command (`test_print_quality.py`).
+- `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`, `typology-atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), the numerals, punctuation and dates sheet for every file (`<id>-conventions.html`), the joining sheet of each script written joined (`<id>-joining.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), the joining data, word analysis and joining sheets (`test_joining.py`), the per-script vocabulary, its roots, sheets and packet drill (`test_vocabulary.py`), the typology atlas: every registry script, its seven properties and worked examples (`test_typology_atlas.py`), and print quality: every generated page audited at A4 and US Letter, the audit's own fault cases, and `--paper` on every sheet command (`test_print_quality.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -261,7 +262,7 @@ Each page carries its number and section name at the outer foot.
 
 Every command that writes a sheet takes `--paper a4` (the default) or `--paper letter`:
 `sheets`, `hand-sheet`, `glyph-sheet`, `practice-sheet`, `render-atlas`, `daily`,
-`translate`, `vocab`, `plan`, `concept-sheet`, `do-not-confuse`, `packet`, `report`, `next` and
+`translate`, `vocab`, `typology-atlas`, `plan`, `concept-sheet`, `do-not-confuse`, `packet`, `report`, `next` and
 `site`. The workbook already comes in both sizes (`workbook --paper a4|letter|both`).
 
 ```bash
@@ -593,7 +594,36 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 .venv/bin/hand-script glyph-sheet devanagari -o sheets/devanagari_abugida.glyph.html
 .venv/bin/hand-script practice-sheet -o sheets/opening_passages.practice.html
 .venv/bin/hand-script render-atlas -o sheets/hand_script_atlas.html
+.venv/bin/hand-script typology-atlas -o sheets/typology-atlas.html
 ```
+
+## Typology atlas
+
+```bash
+.venv/bin/hand-script typology-atlas -o typology-atlas.html
+.venv/bin/hand-script typology-atlas --paper letter -o typology-atlas-letter.html
+```
+
+The first page is a matrix of every writing system in the registry (`scripts.json`, 23
+systems), one row each and one column per property. Each system then gets its own page
+giving every property in full, a worked example of it, and the sources:
+
+| Property | From | Worked example |
+| --- | --- | --- |
+| Type | `typology`, `encoded_unit` (Daniels & Bright 1996) | the first registry exemplar |
+| Direction | `direction` | the first word of the first copy line |
+| Vowels | `vowels` | the first `forms` item of a *Vowel…* section; otherwise a vowel letter, a syllable sign, the seven orders, or a copy-line word against its transliteration |
+| Case | computed: any letter with an `upper` form; for a one-case table, the file's note on capitals is quoted | the first capital and small pair, or the one form drilled |
+| Joining | `joining.json` where it covers the script, else `joining` | the first joining drill and its analysis; else a syllable block or copy-line word |
+| Numerals | `writing_conventions.json` | the first numeral example, its value recomputed from the signs |
+| Descent | the family tree in `phoenician.json` (after Naveh), else `descent` with its source | the Phoenician letter's descendant; a letter whose formation names its source; a note or copy line naming a script the descent note names (Cherokee's Latin look-alikes, Ogham's bilingual stones); or the k letter of every script from the same ancestor |
+
+Where the data holds no example, the cell says so instead of showing a made-up form: today only the descent of Kanji, Ethiopic, Tifinagh and the runes. The data has no letter-level evidence for these. Tifinagh has
+no alphabet data file, so its examples come from the registry exemplars and its case and
+numerals read "not recorded". `typology_atlas.validate` checks that every system has a
+`vowels` kind, and that `joining` and `descent` appear in `scripts.json` exactly where the
+other data files leave them out. Right-to-left words quoted inside an English line are
+isolated with `<bdi>` so the line keeps its order.
 
 ## Command reference
 
@@ -617,6 +647,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `glyph-sheet ID` | Render an exemplar glyph sheet | `--boxes N` (default 10), `-o/--output FILE` |
 | `practice-sheet` | Render the canonical opening-passage sheet | `--ref REF` (repeatable), `--rows N` (1–5, default 2), `-o/--output FILE` |
 | `render-atlas` | Render the standalone comparative atlas | `-o/--output FILE` |
+| `typology-atlas` | Typology atlas: one-page matrix of every registry writing system, then a page per system with worked examples | `-o/--output FILE` |
 | `founding-texts` | Founding text, edition, public-domain status, and glossed passage per pathway | `--language ID`, `--unverified`, `--json` |
 | `concept [ID]` | List concept groups, or show one concept grouped by script | `--json` |
 | `concept-sheet ID` | Render one concept across every script with each script's ruling | `-o/--output FILE` |
