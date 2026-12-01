@@ -1,0 +1,1279 @@
+{
+  "schema": "hand-script.hands/1",
+  "alphabet": "latin",
+  "scope": "Historical and modern hands for the Latin alphabet: letter forms, pen angle, proportions and ductus (stroke order and direction) for every letter, with a copy passage. Proportions are the working values of the cited manuals, given as a nominal value and the range they allow; historical scribes varied, and the ductus is the usual teaching sequence, not a record of any one scribe.",
+  "ductus_note": "Strokes are numbered in writing order; each describes where the pen starts and which way it moves. Lines: ascender line, waistline (top of the x-height), baseline, descender line.",
+  "hands": [
+    {
+      "id": "italic",
+      "name": "Italic (chancery cursive)",
+      "period": "Italy, 15th-16th centuries; revived in the 20th century",
+      "description": "A compressed, slightly sloped hand in which most letters are written without a pen lift. Arches branch from low on the stem, giving the pointed oval of a, the model for the a-family (a d g q u y) and its inverse in the n-family (n m h b p r).",
+      "tool": "broad-edged pen (edged nib or quill)",
+      "pen_angle_deg": {
+        "nominal": 45,
+        "range": [
+          40,
+          45
+        ]
+      },
+      "unit": "nib widths",
+      "x_height": {
+        "nominal": 5,
+        "range": [
+          4.5,
+          5
+        ]
+      },
+      "ascender": {
+        "nominal": 4,
+        "range": [
+          3,
+          5
+        ]
+      },
+      "descender": {
+        "nominal": 4,
+        "range": [
+          3,
+          5
+        ]
+      },
+      "slant_deg": {
+        "nominal": 5,
+        "range": [
+          5,
+          10
+        ]
+      },
+      "scale_mm": 2.0,
+      "font": "'Cancellaresca Script','Palatino Linotype','Palatino',serif",
+      "font_style": "italic",
+      "sources": [
+        "Ludovico degli Arrighi, La Operina (Rome, 1522)",
+        "Alfred Fairbank, A Handwriting Manual (Leicester: Dryad Press, 1932)"
+      ],
+      "letters": [
+        {
+          "letter": "a",
+          "form": "narrow, pointed oval bowl joined to a straight stem; the model for the a-family (d g q u y)",
+          "strokes": [
+            "from just below the waistline, up-left along the waistline, down the left side of a narrow oval to the baseline and back up to the waistline (anticlockwise)",
+            "from the waistline, straight down the stem to the baseline, turning up-right into the exit"
+          ]
+        },
+        {
+          "letter": "b",
+          "form": "ascender stem with a bowl branching from low on the stem",
+          "strokes": [
+            "from the ascender line, straight down the stem to the baseline",
+            "from low on the stem, branch up-right to the waistline and round clockwise to close the bowl at the baseline"
+          ]
+        },
+        {
+          "letter": "c",
+          "form": "the left half of o, with a short flat top",
+          "strokes": [
+            "from just below the waistline, up-left along the waistline, down the left side and round along the baseline into a short exit (anticlockwise)"
+          ]
+        },
+        {
+          "letter": "d",
+          "form": "the a-bowl with an ascender stem",
+          "strokes": [
+            "the narrow anticlockwise bowl of a, from the waistline to the baseline and back up",
+            "from the ascender line, straight down the stem to the baseline, turning up-right into the exit"
+          ]
+        },
+        {
+          "letter": "e",
+          "form": "small closed eye in the upper half; the bowl follows the oval of o",
+          "strokes": [
+            "from mid x-height, up-right to the waistline and over anticlockwise, closing the eye, then down the left side and along the baseline into the exit"
+          ]
+        },
+        {
+          "letter": "f",
+          "form": "chancery f: a single stem from near the ascender line to the descender line, with an arched head",
+          "strokes": [
+            "from just below the ascender line, a short arch up-right over the top, then straight down the stem through the baseline to the descender line, turning left",
+            "crossbar along the waistline, left to right"
+          ]
+        },
+        {
+          "letter": "g",
+          "form": "the a-bowl with a descending stem turning left",
+          "strokes": [
+            "the narrow anticlockwise bowl of a",
+            "from the waistline, down the stem through the baseline to the descender line, turning left into a flat tail"
+          ]
+        },
+        {
+          "letter": "h",
+          "form": "ascender stem with an arch branching from low on the stem",
+          "strokes": [
+            "from the ascender line, straight down the stem to the baseline",
+            "from low on the stem, branch up-right into an arch at the waistline and down to the baseline, turning up-right into the exit"
+          ]
+        },
+        {
+          "letter": "i",
+          "form": "a single minim with a dot",
+          "strokes": [
+            "from the waistline, straight down to the baseline, turning up-right into the exit",
+            "dot above the waistline"
+          ]
+        },
+        {
+          "letter": "j",
+          "form": "a minim continued below the baseline, with a dot",
+          "strokes": [
+            "from the waistline, straight down through the baseline to the descender line, turning left",
+            "dot above the waistline"
+          ]
+        },
+        {
+          "letter": "k",
+          "form": "ascender stem with a small looped bowl and a leg",
+          "strokes": [
+            "from the ascender line, straight down the stem to the baseline",
+            "from low on the stem, up-right into a small loop at the waistline, back to the stem, then down-right to the baseline into the exit"
+          ]
+        },
+        {
+          "letter": "l",
+          "form": "a single ascender stem",
+          "strokes": [
+            "from the ascender line, straight down to the baseline, turning up-right into the exit"
+          ]
+        },
+        {
+          "letter": "m",
+          "form": "two arches branching from the stems, written without a pen lift",
+          "strokes": [
+            "from the waistline, down to the baseline; retrace up and branch into an arch, down to the baseline; retrace up and branch into a second arch, down to the baseline into the exit"
+          ]
+        },
+        {
+          "letter": "n",
+          "form": "one arch branching from the stem",
+          "strokes": [
+            "from the waistline, down to the baseline; retrace up and branch into an arch, down to the baseline into the exit"
+          ]
+        },
+        {
+          "letter": "o",
+          "form": "narrow oval, the same width as the bowl of a",
+          "strokes": [
+            "from just below the waistline, up-left along the waistline, down the left side, round the baseline and up the right side to close (anticlockwise)"
+          ]
+        },
+        {
+          "letter": "p",
+          "form": "descending stem with a bowl closing at the baseline",
+          "strokes": [
+            "from the waistline, straight down the stem through the baseline to the descender line",
+            "from the stem at the waistline, round clockwise to close the bowl at the baseline"
+          ]
+        },
+        {
+          "letter": "q",
+          "form": "the a-bowl with a straight descending stem",
+          "strokes": [
+            "the narrow anticlockwise bowl of a",
+            "from the waistline, straight down the stem to the descender line"
+          ]
+        },
+        {
+          "letter": "r",
+          "form": "a minim with a short branching shoulder",
+          "strokes": [
+            "from the waistline, down to the baseline; retrace up and branch into a short arch ending just below the waistline"
+          ]
+        },
+        {
+          "letter": "s",
+          "form": "narrow s with a diagonal spine",
+          "strokes": [
+            "from just below the waistline at the right, up-left over the top, down across the x-height in a diagonal spine and round along the baseline to the left"
+          ]
+        },
+        {
+          "letter": "t",
+          "form": "short stem rising a little above the waistline, with a crossbar",
+          "strokes": [
+            "from about halfway between the waistline and the ascender line, straight down the stem to the baseline, turning up-right into the exit",
+            "crossbar along the waistline, left to right"
+          ]
+        },
+        {
+          "letter": "u",
+          "form": "the inverted n: a minim turning into a stem",
+          "strokes": [
+            "from the waistline, down to the baseline and round up-right to the waistline (anticlockwise)",
+            "from the waistline, straight down the stem to the baseline, turning up-right into the exit"
+          ]
+        },
+        {
+          "letter": "v",
+          "form": "two diagonals meeting in a point on the baseline",
+          "strokes": [
+            "from the waistline, diagonally down-right to the baseline, then up-right to the waistline"
+          ]
+        },
+        {
+          "letter": "w",
+          "form": "two v shapes",
+          "strokes": [
+            "from the waistline, down to the baseline, up to the waistline, down to the baseline and up to the waistline"
+          ]
+        },
+        {
+          "letter": "x",
+          "form": "two crossing diagonals",
+          "strokes": [
+            "from the waistline at the left, diagonally down-right to the baseline",
+            "from the waistline at the right, diagonally down-left to the baseline, crossing the first stroke"
+          ]
+        },
+        {
+          "letter": "y",
+          "form": "the u shape with a descending stem turning left",
+          "strokes": [
+            "from the waistline, down to the baseline and round up-right to the waistline",
+            "from the waistline, down the stem through the baseline to the descender line, turning left"
+          ]
+        },
+        {
+          "letter": "z",
+          "form": "flat top, diagonal, flat base",
+          "strokes": [
+            "along the waistline left to right, diagonally down-left to the baseline, then along the baseline left to right"
+          ]
+        }
+      ],
+      "copy": {
+        "source": "Virgil, Eclogues 10.69",
+        "edition": "P. Vergili Maronis Opera, ed. R. A. B. Mynors (Oxford Classical Texts, 1969), Ecl. 10.69",
+        "text": "omnia vincit amor: et nos cedamus amori.",
+        "gloss": "Love conquers all: let us too yield to love."
+      }
+    },
+    {
+      "id": "uncial",
+      "name": "Uncial",
+      "period": "Late antiquity, 4th-8th centuries (Latin Bibles and gospel books)",
+      "description": "A single-case, rounded majuscule written with a flat pen angle between two lines. Ascenders and descenders barely break the lines; a, d, e, h, m have their characteristic round forms.",
+      "tool": "broad-edged pen held at a flat angle",
+      "pen_angle_deg": {
+        "nominal": 20,
+        "range": [
+          15,
+          30
+        ]
+      },
+      "unit": "nib widths",
+      "x_height": {
+        "nominal": 4,
+        "range": [
+          3.5,
+          5
+        ]
+      },
+      "ascender": {
+        "nominal": 1.5,
+        "range": [
+          1,
+          2
+        ]
+      },
+      "descender": {
+        "nominal": 1.5,
+        "range": [
+          1,
+          2
+        ]
+      },
+      "slant_deg": {
+        "nominal": 0,
+        "range": [
+          0,
+          0
+        ]
+      },
+      "scale_mm": 3.0,
+      "font": "'Uncial Antiqua','American Uncial',serif",
+      "font_style": "normal",
+      "sources": [
+        "Edward Johnston, Writing & Illuminating, & Lettering (London: John Hogg, 1906)",
+        "Bernhard Bischoff, Latin Palaeography: Antiquity and the Middle Ages, tr. Dáibhí Ó Cróinín and David Ganz (Cambridge: Cambridge University Press, 1990)"
+      ],
+      "letters": [
+        {
+          "letter": "a",
+          "form": "round majuscule a: a curved back with a small bowl on the left",
+          "strokes": [
+            "back: from the waistline, a slightly curved stroke down to the right to the baseline",
+            "bowl: from the middle of the back, anticlockwise down-left and round to meet the foot of the back"
+          ]
+        },
+        {
+          "letter": "b",
+          "form": "short ascender with a single round bowl",
+          "strokes": [
+            "from a little above the waistline, straight down the stem to the baseline",
+            "from the stem at the waistline, round clockwise to close the bowl at the baseline"
+          ]
+        },
+        {
+          "letter": "c",
+          "form": "round open curve with a separate top",
+          "strokes": [
+            "from the waistline, anticlockwise down the left side and round to the baseline",
+            "a short top stroke from the head of the curve to the right"
+          ]
+        },
+        {
+          "letter": "d",
+          "form": "round bowl with an ascender curving back to the left",
+          "strokes": [
+            "from the waistline, anticlockwise down the left side and round to the baseline",
+            "from the top of the backward-leaning ascender above the waistline, curving down to the right and round to close the bowl at the baseline"
+          ]
+        },
+        {
+          "letter": "e",
+          "form": "round e: a c-curve with a top and a crossbar",
+          "strokes": [
+            "from the waistline, anticlockwise down the left side and round to the baseline",
+            "a short top stroke from the head of the curve to the right",
+            "crossbar at mid x-height"
+          ]
+        },
+        {
+          "letter": "f",
+          "form": "majuscule F whose stem dips slightly below the baseline",
+          "strokes": [
+            "from the waistline, straight down the stem to a little below the baseline",
+            "upper arm along the waistline",
+            "lower arm at about the baseline of the body"
+          ]
+        },
+        {
+          "letter": "g",
+          "form": "flat top with a curved tail below the baseline",
+          "strokes": [
+            "top: a flat stroke along the waistline",
+            "from the left end of the top, down and round in a curve into a tail below the baseline"
+          ]
+        },
+        {
+          "letter": "h",
+          "form": "minuscule-like h with a short ascender",
+          "strokes": [
+            "from a little above the waistline, straight down the stem to the baseline",
+            "from the stem at the waistline, an arch over to the right and down to the baseline"
+          ]
+        },
+        {
+          "letter": "i",
+          "form": "a single stroke without a dot",
+          "strokes": [
+            "from the waistline, straight down to the baseline"
+          ]
+        },
+        {
+          "letter": "k",
+          "form": "stem with an arm and a leg",
+          "strokes": [
+            "from a little above the waistline, straight down the stem to the baseline",
+            "arm: from the waistline at the right, diagonally into the stem",
+            "leg: from the stem, diagonally down-right to the baseline"
+          ]
+        },
+        {
+          "letter": "l",
+          "form": "majuscule L with a short ascender",
+          "strokes": [
+            "from a little above the waistline, straight down the stem to the baseline",
+            "foot along the baseline to the right"
+          ]
+        },
+        {
+          "letter": "m",
+          "form": "round m: a curved left leg, a middle stem and a right arch",
+          "strokes": [
+            "left leg: from the waistline, anticlockwise down to the baseline",
+            "middle stem, from the waistline to the baseline",
+            "right arch: from the top of the middle stem, clockwise over and down to the baseline"
+          ]
+        },
+        {
+          "letter": "n",
+          "form": "majuscule N",
+          "strokes": [
+            "left stem, from the waistline to the baseline",
+            "diagonal, from the top of the left stem down to the foot of the right stem",
+            "right stem, from the waistline to the baseline"
+          ]
+        },
+        {
+          "letter": "o",
+          "form": "full circle",
+          "strokes": [
+            "left half: from the waistline, anticlockwise down to the baseline",
+            "right half: from the waistline, clockwise down to the baseline, closing"
+          ]
+        },
+        {
+          "letter": "p",
+          "form": "stem dipping below the baseline with a round bowl",
+          "strokes": [
+            "from the waistline, straight down the stem to below the baseline",
+            "from the stem at the waistline, round clockwise to close the bowl on the stem"
+          ]
+        },
+        {
+          "letter": "q",
+          "form": "round bowl with a stem dipping below the baseline",
+          "strokes": [
+            "from the waistline, anticlockwise down the left side and round to the baseline",
+            "from the waistline, straight down the stem to below the baseline"
+          ]
+        },
+        {
+          "letter": "r",
+          "form": "majuscule R: stem, small bowl and leg",
+          "strokes": [
+            "stem, from the waistline to the baseline",
+            "bowl: from the top of the stem, a small clockwise curve back to the stem",
+            "leg: from the bowl, diagonally down-right to the baseline"
+          ]
+        },
+        {
+          "letter": "s",
+          "form": "majuscule S",
+          "strokes": [
+            "spine: from upper right, down-left and diagonally across to lower right",
+            "top curve",
+            "bottom curve"
+          ]
+        },
+        {
+          "letter": "t",
+          "form": "curved stem with a flat top",
+          "strokes": [
+            "from the waistline, anticlockwise down round to the baseline, like c",
+            "flat top stroke along the waistline"
+          ]
+        },
+        {
+          "letter": "u",
+          "form": "round u: a curved left stroke and a straight right stem",
+          "strokes": [
+            "from the waistline, down and round anticlockwise into the foot",
+            "right stem, from the waistline to the baseline"
+          ]
+        },
+        {
+          "letter": "x",
+          "form": "two crossing diagonals",
+          "strokes": [
+            "from the waistline at the left, diagonally down-right to the baseline",
+            "from the waistline at the right, diagonally down-left to the baseline"
+          ]
+        },
+        {
+          "letter": "y",
+          "form": "two arms, the right one dipping below the baseline",
+          "strokes": [
+            "left arm: from the waistline, diagonally down-right to the meeting point",
+            "right arm: from the waistline, diagonally down-left through the baseline"
+          ]
+        },
+        {
+          "letter": "z",
+          "form": "flat top, diagonal, flat base",
+          "strokes": [
+            "top stroke along the waistline",
+            "diagonal from upper right to lower left",
+            "bottom stroke along the baseline"
+          ]
+        }
+      ],
+      "copy": {
+        "source": "John 1:1 (Vulgate)",
+        "edition": "Biblia Sacra iuxta Vulgatam Versionem, ed. Robert Weber (Stuttgart: Württembergische Bibelanstalt, 1969), Ioh 1:1",
+        "text": "In principio erat Verbum et Verbum erat apud Deum et Deus erat Verbum",
+        "gloss": "In the beginning was the Word, and the Word was with God, and the Word was God."
+      }
+    },
+    {
+      "id": "carolingian",
+      "name": "Carolingian minuscule",
+      "period": "Frankish empire, late 8th-12th centuries",
+      "description": "A round, upright, clearly separated minuscule with long ascenders and descenders, written with pen lifts between strokes. The model for the humanist minuscule and so for roman lower case; i has no dot, u serves for v, and j and w are not yet letters.",
+      "tool": "broad-edged pen (quill)",
+      "pen_angle_deg": {
+        "nominal": 30,
+        "range": [
+          25,
+          30
+        ]
+      },
+      "unit": "nib widths",
+      "x_height": {
+        "nominal": 3.5,
+        "range": [
+          3,
+          4.5
+        ]
+      },
+      "ascender": {
+        "nominal": 3.5,
+        "range": [
+          3,
+          4
+        ]
+      },
+      "descender": {
+        "nominal": 3.5,
+        "range": [
+          3,
+          4
+        ]
+      },
+      "slant_deg": {
+        "nominal": 0,
+        "range": [
+          0,
+          5
+        ]
+      },
+      "scale_mm": 2.5,
+      "font": "'Junicode','Palatino Linotype','Palatino',serif",
+      "font_style": "normal",
+      "sources": [
+        "Edward Johnston, Writing & Illuminating, & Lettering (London: John Hogg, 1906)",
+        "Bernhard Bischoff, Latin Palaeography: Antiquity and the Middle Ages (Cambridge: Cambridge University Press, 1990)"
+      ],
+      "letters": [
+        {
+          "letter": "a",
+          "form": "upright back with a short head and a small bowl",
+          "strokes": [
+            "head and back: from just below the waistline, a short curve up-right over the top and straight down the back to the baseline",
+            "bowl: from the back at mid x-height, round anticlockwise to close at the foot of the back"
+          ]
+        },
+        {
+          "letter": "b",
+          "form": "clubbed ascender with a round bowl",
+          "strokes": [
+            "from the ascender line, straight down the stem to the baseline",
+            "from the stem at the waistline, round clockwise to close the bowl at the baseline"
+          ]
+        },
+        {
+          "letter": "c",
+          "form": "the left half of o with a separate top",
+          "strokes": [
+            "from the waistline, anticlockwise down the left side and round to the baseline",
+            "a short top stroke from the head of the curve along the waistline to the right"
+          ]
+        },
+        {
+          "letter": "d",
+          "form": "round bowl with an upright ascender",
+          "strokes": [
+            "from the waistline, anticlockwise down the left side and round to the baseline",
+            "from the ascender line, straight down the stem to the baseline, closing the bowl, foot turned right"
+          ]
+        },
+        {
+          "letter": "e",
+          "form": "round body with a small eye above mid x-height",
+          "strokes": [
+            "from the waistline, anticlockwise down the left side and round to the baseline",
+            "from the head of the curve, a small curve to the right and back, closing the eye"
+          ]
+        },
+        {
+          "letter": "f",
+          "form": "straight stem standing on the baseline, with an arched head and a crossbar",
+          "strokes": [
+            "from the ascender line, straight down the stem to the baseline",
+            "head: from the top of the stem, a short arch to the right",
+            "crossbar along the waistline"
+          ]
+        },
+        {
+          "letter": "g",
+          "form": "small upper bowl with an open, curving tail below the baseline",
+          "strokes": [
+            "upper bowl: from the waistline, anticlockwise round a small bowl within the x-height",
+            "from the right of the bowl, down through the baseline and round to the left in an open tail"
+          ]
+        },
+        {
+          "letter": "h",
+          "form": "clubbed ascender with an arch",
+          "strokes": [
+            "from the ascender line, straight down the stem to the baseline",
+            "from the stem at the waistline, an arch over to the right and down to the baseline"
+          ]
+        },
+        {
+          "letter": "i",
+          "form": "a single minim without a dot",
+          "strokes": [
+            "from the waistline, straight down to the baseline, foot turned right"
+          ]
+        },
+        {
+          "letter": "k",
+          "form": "ascender stem with an arm and a leg (rare in Latin)",
+          "strokes": [
+            "from the ascender line, straight down the stem to the baseline",
+            "arm: from the waistline at the right, diagonally into the stem",
+            "leg: from the stem, diagonally down-right to the baseline"
+          ]
+        },
+        {
+          "letter": "l",
+          "form": "a single ascender stem with a turned foot",
+          "strokes": [
+            "from the ascender line, straight down to the baseline, foot turned right"
+          ]
+        },
+        {
+          "letter": "m",
+          "form": "three minims joined by two round arches, each a separate stroke",
+          "strokes": [
+            "first minim, from the waistline to the baseline",
+            "first arch: from the stem at the waistline, over and down to the baseline",
+            "second arch: from the second stem at the waistline, over and down to the baseline"
+          ]
+        },
+        {
+          "letter": "n",
+          "form": "two minims joined by a round arch",
+          "strokes": [
+            "first minim, from the waistline to the baseline",
+            "arch: from the stem at the waistline, over and down to the baseline"
+          ]
+        },
+        {
+          "letter": "o",
+          "form": "round, almost circular",
+          "strokes": [
+            "left half: from the waistline, anticlockwise down to the baseline",
+            "right half: from the waistline, clockwise down to the baseline, closing"
+          ]
+        },
+        {
+          "letter": "p",
+          "form": "descending stem with a round bowl",
+          "strokes": [
+            "from the waistline, straight down the stem to the descender line",
+            "from the stem at the waistline, round clockwise to close the bowl at the baseline"
+          ]
+        },
+        {
+          "letter": "q",
+          "form": "round bowl with a descending stem",
+          "strokes": [
+            "from the waistline, anticlockwise down the left side and round to the baseline",
+            "from the waistline, straight down the stem to the descender line, closing the bowl"
+          ]
+        },
+        {
+          "letter": "r",
+          "form": "a minim with a short shoulder",
+          "strokes": [
+            "minim, from the waistline to the baseline",
+            "shoulder: from the stem just below the waistline, a short curve up-right"
+          ]
+        },
+        {
+          "letter": "ſ",
+          "form": "long s: a tall stem standing on the baseline with an arched head, used at the start and inside words",
+          "strokes": [
+            "from the ascender line, straight down the stem to the baseline",
+            "head: from the top of the stem, a short arch to the right"
+          ]
+        },
+        {
+          "letter": "s",
+          "form": "round s, used mainly at the end of words",
+          "strokes": [
+            "spine: from upper right, down-left and diagonally across to lower right",
+            "top curve, along the waistline",
+            "bottom curve, along the baseline"
+          ]
+        },
+        {
+          "letter": "t",
+          "form": "low stem with a crossbar on the waistline",
+          "strokes": [
+            "from a little above the waistline, straight down the stem to the baseline, turning right",
+            "crossbar along the waistline"
+          ]
+        },
+        {
+          "letter": "u",
+          "form": "two minims, the first turning into the second at the foot (also serves for v)",
+          "strokes": [
+            "first minim, from the waistline down to the baseline, turning up to the right",
+            "second minim, from the waistline straight down to the baseline"
+          ]
+        },
+        {
+          "letter": "x",
+          "form": "two crossing diagonals, the thick one from the upper left",
+          "strokes": [
+            "from the waistline at the left, diagonally down-right to the baseline",
+            "from the waistline at the right, diagonally down-left to the baseline"
+          ]
+        },
+        {
+          "letter": "y",
+          "form": "two arms, the right one descending",
+          "strokes": [
+            "left arm: from the waistline, diagonally down-right to the baseline",
+            "right arm: from the waistline, diagonally down-left through the baseline to the descender line"
+          ]
+        },
+        {
+          "letter": "z",
+          "form": "flat top, diagonal, flat base",
+          "strokes": [
+            "top stroke along the waistline",
+            "diagonal from upper right to lower left",
+            "bottom stroke along the baseline"
+          ]
+        }
+      ],
+      "copy": {
+        "source": "Genesis 1:1 (Vulgate)",
+        "edition": "Biblia Sacra iuxta Vulgatam Versionem, ed. Robert Weber (Stuttgart: Württembergische Bibelanstalt, 1969), Gn 1:1",
+        "text": "In principio creavit Deus caelum et terram",
+        "gloss": "In the beginning God created heaven and earth."
+      }
+    },
+    {
+      "id": "secretary",
+      "name": "English secretary hand",
+      "period": "England, late 14th-17th centuries (Chaucer-era and Tudor documents)",
+      "description": "A fast, angular business and literary hand. It reached England in the later 14th century, when it mixed with Anglicana in manuscripts of Chaucer's time, and it dominated Tudor and Elizabethan documents. Its letter forms differ sharply from modern ones: reversed e, horned c and g, long s and a closed final s, twin-stemmed r, and an h that descends below the baseline.",
+      "tool": "quill cut to a fine edge",
+      "pen_angle_deg": {
+        "nominal": 35,
+        "range": [
+          30,
+          45
+        ]
+      },
+      "unit": "nib widths",
+      "x_height": {
+        "nominal": 4,
+        "range": [
+          3,
+          5
+        ]
+      },
+      "ascender": {
+        "nominal": 5,
+        "range": [
+          4,
+          7
+        ]
+      },
+      "descender": {
+        "nominal": 5,
+        "range": [
+          4,
+          7
+        ]
+      },
+      "slant_deg": {
+        "nominal": 0,
+        "range": [
+          0,
+          10
+        ]
+      },
+      "scale_mm": 1.5,
+      "font": "'Junicode','Palatino Linotype',serif",
+      "font_style": "normal",
+      "sources": [
+        "Giles E. Dawson and Laetitia Kennedy-Skipton, Elizabethan Handwriting 1500-1650: A Manual (New York: Norton, 1966)",
+        "Jean F. Preston and Laetitia Yeandle, English Handwriting 1400-1650: An Introductory Manual (Binghamton, NY: Medieval & Renaissance Texts & Studies, 1992)"
+      ],
+      "letters": [
+        {
+          "letter": "a",
+          "form": "single-compartment a with a head-stroke across the top",
+          "strokes": [
+            "bowl: from the waistline, anticlockwise round to the baseline and back up",
+            "head and back: a flat head-stroke along the waistline from the left, then down the back to the baseline"
+          ]
+        },
+        {
+          "letter": "b",
+          "form": "looped ascender with a round bowl",
+          "strokes": [
+            "ascender: up to the ascender line, looping to the left, and down the stem to the baseline",
+            "bowl: from the stem, clockwise round to close at the baseline"
+          ]
+        },
+        {
+          "letter": "c",
+          "form": "horned c: a short curve with a head-stroke that makes it look like t",
+          "strokes": [
+            "a short curve from the waistline, down and round to the baseline",
+            "horn: a head-stroke along the waistline across the top of the curve"
+          ]
+        },
+        {
+          "letter": "d",
+          "form": "round bowl with an ascender looping back over it to the left",
+          "strokes": [
+            "bowl: from the waistline, anticlockwise round to the baseline and up",
+            "ascender: from the right of the bowl, up and back to the left in a loop over the bowl"
+          ]
+        },
+        {
+          "letter": "e",
+          "form": "reversed e: two curves, the second crossing the first, so the letter looks like a backwards e or a theta",
+          "strokes": [
+            "a short curve from the waistline down to the baseline, bulging to the left",
+            "from the top, a second curve bulging to the right and back across the middle"
+          ]
+        },
+        {
+          "letter": "f",
+          "form": "tall stem from the ascender line to the descender line with a head and a cross-stroke",
+          "strokes": [
+            "from the ascender line, straight down the stem through the baseline to the descender line",
+            "head: from the top of the stem, a curve to the right",
+            "cross-stroke along the waistline"
+          ]
+        },
+        {
+          "letter": "g",
+          "form": "horned g: a small bowl with a head-stroke and a tail looping below the baseline",
+          "strokes": [
+            "bowl: a small anticlockwise bowl within the x-height",
+            "horns: a head-stroke along the waistline, extending right",
+            "tail: from the bowl, down through the baseline and round to the left"
+          ]
+        },
+        {
+          "letter": "h",
+          "form": "looped ascender with a body that descends below the baseline",
+          "strokes": [
+            "ascender: up to the ascender line, looping to the left, and down the stem to the baseline",
+            "body: from the stem, a curve over to the right and down through the baseline, the tail swinging left"
+          ]
+        },
+        {
+          "letter": "i",
+          "form": "a single minim with a dot or a short oblique tick above",
+          "strokes": [
+            "from the waistline, down to the baseline",
+            "dot or tick above the waistline"
+          ]
+        },
+        {
+          "letter": "j",
+          "form": "long i with a tail below the baseline, used for the last i in roman numerals (iij)",
+          "strokes": [
+            "from the waistline, down through the baseline, curving left",
+            "dot or tick above the waistline"
+          ]
+        },
+        {
+          "letter": "k",
+          "form": "looped ascender with a small loop and a leg",
+          "strokes": [
+            "ascender: up to the ascender line, looping to the left, and down the stem to the baseline",
+            "a small loop at the waistline, then the leg down to the baseline"
+          ]
+        },
+        {
+          "letter": "l",
+          "form": "looped ascender",
+          "strokes": [
+            "up to the ascender line, looping to the left, and down to the baseline"
+          ]
+        },
+        {
+          "letter": "m",
+          "form": "three minims joined by arches",
+          "strokes": [
+            "from the waistline down; arch and down; arch and down to the baseline"
+          ]
+        },
+        {
+          "letter": "n",
+          "form": "two minims joined by an arch",
+          "strokes": [
+            "from the waistline down; arch and down to the baseline"
+          ]
+        },
+        {
+          "letter": "o",
+          "form": "small oval, often closed with a twist at the top",
+          "strokes": [
+            "from the waistline, anticlockwise round to the baseline and up to close"
+          ]
+        },
+        {
+          "letter": "p",
+          "form": "descending stem with a bowl",
+          "strokes": [
+            "from the waistline, straight down the stem to the descender line",
+            "bowl: from the stem at the waistline, clockwise round to close"
+          ]
+        },
+        {
+          "letter": "q",
+          "form": "round bowl with a descending stem",
+          "strokes": [
+            "bowl: from the waistline, anticlockwise round to the baseline",
+            "stem: from the waistline, straight down to the descender line"
+          ]
+        },
+        {
+          "letter": "r",
+          "form": "twin-stemmed r: two short strokes joined at the top, so the letter looks like v or w",
+          "strokes": [
+            "left stroke: from the waistline down to the baseline",
+            "a short connecting stroke at the top, then the right stroke down to the baseline"
+          ]
+        },
+        {
+          "letter": "ꝛ",
+          "form": "round r, shaped like the figure 2, used after o and other round letters (Unicode: LATIN SMALL LETTER R ROTUNDA)",
+          "strokes": [
+            "from the waistline, a small curve to the right and down diagonally to the baseline",
+            "a short stroke along the baseline to the right"
+          ]
+        },
+        {
+          "letter": "ſ",
+          "form": "long s, used at the start and inside words: a tall stem from the ascender line to the descender line",
+          "strokes": [
+            "from the ascender line, straight down the stem through the baseline to the descender line",
+            "head: from the top of the stem, a curve to the right"
+          ]
+        },
+        {
+          "letter": "s",
+          "form": "final s: a closed, kidney- or sigma-shaped form within the x-height, used at the end of words",
+          "strokes": [
+            "from the waistline, anticlockwise round a closed loop within the x-height",
+            "a closing stroke across the top"
+          ]
+        },
+        {
+          "letter": "t",
+          "form": "short stem barely rising above the waistline, with a cross-stroke; easily confused with c",
+          "strokes": [
+            "from just above the waistline, straight down to the baseline",
+            "cross-stroke along the waistline"
+          ]
+        },
+        {
+          "letter": "u",
+          "form": "two minims, the first turning into the second",
+          "strokes": [
+            "from the waistline down to the baseline and up; then down to the baseline"
+          ]
+        },
+        {
+          "letter": "v",
+          "form": "used at the start of words for both u and v: a tall left limb and a short right limb",
+          "strokes": [
+            "left limb: from above the waistline, curving down to the baseline",
+            "right limb: from the meeting point up to the waistline"
+          ]
+        },
+        {
+          "letter": "w",
+          "form": "two v shapes closing with a small loop at the right",
+          "strokes": [
+            "down, up, down, up, ending in a small loop at the waistline"
+          ]
+        },
+        {
+          "letter": "x",
+          "form": "a long stroke descending below the baseline, crossed by a short diagonal",
+          "strokes": [
+            "from the waistline at the left, diagonally down-right through the baseline",
+            "from the waistline at the right, diagonally down-left to the baseline"
+          ]
+        },
+        {
+          "letter": "y",
+          "form": "two arms, the right one descending; þe is often written ye in this hand",
+          "strokes": [
+            "left arm: from the waistline down to the baseline",
+            "right arm: from the waistline down through the baseline to the descender line, the tail curving left"
+          ]
+        },
+        {
+          "letter": "z",
+          "form": "like the figure 3 on the baseline with a tail below",
+          "strokes": [
+            "from the waistline, a 3-shaped stroke down to the baseline and on into a tail below it"
+          ]
+        }
+      ],
+      "copy": {
+        "source": "Geoffrey Chaucer, The Canterbury Tales, General Prologue 1-2",
+        "edition": "The Riverside Chaucer, 3rd ed., ed. Larry D. Benson (Boston: Houghton Mifflin, 1987), General Prologue 1-2 (Ellesmere manuscript text)",
+        "text": "Whan that Aprill with his shoures soote / The droghte of March hath perced to the roote",
+        "gloss": "When April with its sweet showers has pierced the drought of March to the root"
+      }
+    },
+    {
+      "id": "modern-cursive",
+      "name": "Modern cursive (joined school and business hand)",
+      "period": "19th-20th centuries (American business and school cursive)",
+      "description": "A monoline, joined, sloping hand written with a pointed pen, pencil or ballpoint, in which every letter starts on an upstroke and leaves on an exit stroke to the next. Ascenders and descenders are loops.",
+      "tool": "pointed or ballpoint pen (monoline: no pen angle)",
+      "pen_angle_deg": null,
+      "unit": "x-heights",
+      "x_height": {
+        "nominal": 1,
+        "range": [
+          1,
+          1
+        ]
+      },
+      "ascender": {
+        "nominal": 1,
+        "range": [
+          1,
+          1.5
+        ]
+      },
+      "descender": {
+        "nominal": 1,
+        "range": [
+          1,
+          1.5
+        ]
+      },
+      "slant_deg": {
+        "nominal": 15,
+        "range": [
+          10,
+          30
+        ]
+      },
+      "scale_mm": 6.0,
+      "font": "'Brush Script MT','Segoe Script',cursive",
+      "font_style": "normal",
+      "sources": [
+        "A. N. Palmer, The Palmer Method of Business Writing (New York: A. N. Palmer Company, 1915)"
+      ],
+      "letters": [
+        {
+          "letter": "a",
+          "form": "oval with a joined down-stroke",
+          "strokes": [
+            "from the waistline, anticlockwise round an oval down to the baseline and up to close at the waistline; straight down to the baseline and up into the exit"
+          ]
+        },
+        {
+          "letter": "b",
+          "form": "looped ascender with a small closed body and a tie at the waistline",
+          "strokes": [
+            "upstroke to the ascender line, loop left and down to the baseline; retrace up and round clockwise to a small tie at the waistline"
+          ]
+        },
+        {
+          "letter": "c",
+          "form": "small hook at the top of an anticlockwise curve",
+          "strokes": [
+            "upstroke to the waistline with a small hook; anticlockwise down round to the baseline and up into the exit"
+          ]
+        },
+        {
+          "letter": "d",
+          "form": "oval with a tall stem",
+          "strokes": [
+            "anticlockwise oval as in a; up to the ascender line, straight down the stem to the baseline and up into the exit"
+          ]
+        },
+        {
+          "letter": "e",
+          "form": "small loop in the upper half of the x-height",
+          "strokes": [
+            "upstroke slanting to just below the waistline, loop back to the left and down round to the baseline into the exit"
+          ]
+        },
+        {
+          "letter": "f",
+          "form": "upper loop above and lower loop below, closing on the baseline",
+          "strokes": [
+            "upstroke to the ascender line, loop left and straight down through the baseline to the descender line; loop right and back up to close at the baseline, into the exit"
+          ]
+        },
+        {
+          "letter": "g",
+          "form": "oval with a descender loop",
+          "strokes": [
+            "anticlockwise oval as in a; straight down to the descender line, loop left and up to cross at the baseline, into the exit"
+          ]
+        },
+        {
+          "letter": "h",
+          "form": "looped ascender with an arch",
+          "strokes": [
+            "upstroke to the ascender line, loop left and down to the baseline; retrace up into an arch and down to the baseline into the exit"
+          ]
+        },
+        {
+          "letter": "i",
+          "form": "a short slanting stroke with a dot",
+          "strokes": [
+            "upstroke to the waistline, retrace down to the baseline and up into the exit",
+            "dot above the waistline"
+          ]
+        },
+        {
+          "letter": "j",
+          "form": "descender loop with a dot",
+          "strokes": [
+            "upstroke to the waistline, straight down to the descender line, loop left and up to cross at the baseline",
+            "dot above the waistline"
+          ]
+        },
+        {
+          "letter": "k",
+          "form": "looped ascender with a small loop and a leg",
+          "strokes": [
+            "upstroke to the ascender line, loop left and down to the baseline; retrace up into a small loop at the waistline, back in to the stem, and out in the leg to the baseline"
+          ]
+        },
+        {
+          "letter": "l",
+          "form": "tall loop",
+          "strokes": [
+            "upstroke to the ascender line, loop left and straight down to the baseline into the exit"
+          ]
+        },
+        {
+          "letter": "m",
+          "form": "overcurve and three down-strokes",
+          "strokes": [
+            "overcurve to the waistline and down; arch and down; arch and down to the baseline into the exit"
+          ]
+        },
+        {
+          "letter": "n",
+          "form": "overcurve and two down-strokes",
+          "strokes": [
+            "overcurve to the waistline and down; arch and down to the baseline into the exit"
+          ]
+        },
+        {
+          "letter": "o",
+          "form": "oval closed at the top with a tie",
+          "strokes": [
+            "from the waistline, anticlockwise round the oval to close at the top, then a short tie along the waistline"
+          ]
+        },
+        {
+          "letter": "p",
+          "form": "descending stem with a bowl",
+          "strokes": [
+            "upstroke to the waistline, straight down to the descender line; retrace up and round clockwise to close the bowl at the baseline, into the exit"
+          ]
+        },
+        {
+          "letter": "q",
+          "form": "oval with a straight descender and a small loop to the right",
+          "strokes": [
+            "anticlockwise oval as in a; straight down to the descender line, small loop to the right and back up to the baseline into the exit"
+          ]
+        },
+        {
+          "letter": "r",
+          "form": "upstroke to a small shoulder",
+          "strokes": [
+            "upstroke to just above the waistline, a short tick to the right, straight down to the baseline into the exit"
+          ]
+        },
+        {
+          "letter": "s",
+          "form": "upstroke to a point, then a bulge closing on the baseline",
+          "strokes": [
+            "upstroke to a point at the waistline, down round the bulge to the baseline and back to close on the upstroke, into the exit"
+          ]
+        },
+        {
+          "letter": "t",
+          "form": "short stem with a crossbar",
+          "strokes": [
+            "upstroke to halfway between the waistline and the ascender line, retrace down to the baseline and up into the exit",
+            "crossbar at the waistline"
+          ]
+        },
+        {
+          "letter": "u",
+          "form": "two down-strokes joined at the baseline",
+          "strokes": [
+            "upstroke to the waistline and down; up to the waistline and down to the baseline into the exit"
+          ]
+        },
+        {
+          "letter": "v",
+          "form": "overcurve, down-stroke and a tie at the waistline",
+          "strokes": [
+            "overcurve to the waistline, down to the baseline, up to the waistline and a short tie to the right"
+          ]
+        },
+        {
+          "letter": "w",
+          "form": "three strokes ending in a tie at the waistline",
+          "strokes": [
+            "upstroke to the waistline, down and up, down and up to the waistline, and a short tie to the right"
+          ]
+        },
+        {
+          "letter": "x",
+          "form": "overcurve with a crossing stroke",
+          "strokes": [
+            "overcurve to the waistline, slant down to the baseline into the exit",
+            "cross-stroke from upper right to lower left"
+          ]
+        },
+        {
+          "letter": "y",
+          "form": "u-shape with a descender loop",
+          "strokes": [
+            "overcurve to the waistline and down; up to the waistline, straight down to the descender line, loop left and up to cross at the baseline"
+          ]
+        },
+        {
+          "letter": "z",
+          "form": "overcurve into a small turn and a descender loop",
+          "strokes": [
+            "overcurve to the waistline, a small turn down to the baseline, then down into a loop below the baseline and up into the exit"
+          ]
+        }
+      ],
+      "copy": {
+        "source": "Abraham Lincoln, Gettysburg Address, opening",
+        "edition": "Abraham Lincoln, Address at Gettysburg, 19 November 1863, Bliss copy; public domain",
+        "text": "Four score and seven years ago our fathers brought forth on this continent, a new nation",
+        "gloss": "(English)"
+      }
+    }
+  ]
+}
