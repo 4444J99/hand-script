@@ -799,7 +799,7 @@ sets come from four places, and every sheet says which:
   for Arabic, Haas for Thai, Heisig for the kana ...). Where the data file's formation
   note records the feature (the gap in ה, the notch in ต, the pointed bowl of ƿ, the dot
   of ܕ / ܪ), the set's note agrees with it.
-- **Computed from the stroke paths** (kana, Hangul): every letter is resampled to 32
+- **Computed from the stroke paths** (kana, Hangul, Hebrew, Arabic, Persian, Syriac): every letter is resampled to 32
   points spaced evenly along its strokes on the 100 x 100 grid, and two letters are a
   pair when the symmetric chamfer distance between the point sets is at most 4 grid
   units, or at most 1 after one is mirrored (ㅏ / ㅓ, ㅗ / ㅜ). Without being told, it
@@ -1011,7 +1011,7 @@ consistent), shows a drawn good and poor example, and has a box for the score:
   Syriac, Devanagari, Latin and Cyrillic cursive), worded for the joining model.
 
 The examples are generated, not photographed. Where the data file has stroke data
-(katakana, hiragana, Hangul) they are drawn from `stroke_paths`: four letters placed
+(katakana, hiragana, Hangul, Hebrew, Arabic, Persian, Syriac) they are drawn from `stroke_paths`: four letters placed
 evenly on guide lines, then the same four scaled out of proportion, sheared to
 different slants, or crowded and spread; for stroke order, a letter's numbered
 diagram beside the same strokes in reverse order, each run backwards. The other files

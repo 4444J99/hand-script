@@ -7,6 +7,7 @@
  "reason": "Torah, Psalms, prophetic diction",
  "translit_system": "SBL Handbook of Style, 2nd ed. (Atlanta: SBL Press, 2014): Hebrew, academic style",
  "word_division": "space",
+ "stroke_source": "the square (block) script written by hand, letter shapes after the alphabet chart of Gary D. Pratico and Miles V. Van Pelt, Basics of Biblical Hebrew Grammar, 3rd ed. (Grand Rapids, MI: Zondervan, 2019), ch. 1; each letter is begun at its top: a roof that turns down into the right upright is one stroke drawn rightward and then down, uprights and legs run top to bottom, a base is drawn right to left, in the direction of writing, and a letter's main stroke comes before the short arms, legs and hooks that meet it",
  "letters": [
   {
    "upper": "",
@@ -15,6 +16,11 @@
    "sound": "silent / glottal",
    "translit": "ʾ",
    "formation": "A diagonal stroke with an arm rising on the upper right and a leg on the lower left. A square-script letter from Aramaic, ultimately Phoenician 𐤀 ʾālep.",
+   "stroke_paths": [
+    "M32 25 L70 76",
+    "M68 27 Q62 40 57 52",
+    "M40 50 Q32 62 34 76"
+   ],
    "practice": [
     "א"
    ]
@@ -26,6 +32,10 @@
    "sound": "b / v",
    "translit": "b",
    "formation": "A roof, an upright on the right and a base that projects past the upright; the square corner tells it from כ. A square-script letter from Aramaic, ultimately Phoenician 𐤁 bēt.",
+   "stroke_paths": [
+    "M32 27 L60 27 Q63 28 63 32 L63 70",
+    "M70 76 L30 76"
+   ],
    "practice": [
     "ב"
    ]
@@ -37,6 +47,10 @@
    "sound": "g",
    "translit": "g",
    "formation": "An upright with a short foot to the lower left. A square-script letter from Aramaic, ultimately Phoenician 𐤂 gīml.",
+   "stroke_paths": [
+    "M38 27 L48 27 Q51 28 51 32 L51 64 Q53 70 57 76",
+    "M50 62 Q42 66 33 76"
+   ],
    "practice": [
     "ג"
    ]
@@ -48,6 +62,10 @@
    "sound": "d",
    "translit": "d",
    "formation": "A roof that projects to the right past the upright; the sharp corner tells it from ר. A square-script letter from Aramaic, ultimately Phoenician 𐤃 dālet.",
+   "stroke_paths": [
+    "M32 27 L68 27",
+    "M59 27 L59 76"
+   ],
    "practice": [
     "ד"
    ]
@@ -59,6 +77,10 @@
    "sound": "h",
    "translit": "h",
    "formation": "A roof and right upright, with a short left leg that does not touch the roof; the gap tells it from ח. A square-script letter from Aramaic, ultimately Phoenician 𐤄 hē.",
+   "stroke_paths": [
+    "M30 27 L63 27 Q66 28 66 32 L66 76",
+    "M34 50 L34 76"
+   ],
    "practice": [
     "ה"
    ]
@@ -70,6 +92,9 @@
    "sound": "v / o / u",
    "translit": "w",
    "formation": "A single upright with a small head to the left. A square-script letter from Aramaic, ultimately Phoenician 𐤅 wāw.",
+   "stroke_paths": [
+    "M42 27 L52 27 Q55 28 55 32 L55 76"
+   ],
    "practice": [
     "ו"
    ]
@@ -81,6 +106,10 @@
    "sound": "z",
    "translit": "z",
    "formation": "An upright with a head bar across its top; the bar tells it from ו. A square-script letter from Aramaic, ultimately Phoenician 𐤆 zayin.",
+   "stroke_paths": [
+    "M36 27 L56 27",
+    "M45 28 Q44 52 48 76"
+   ],
    "practice": [
     "ז"
    ]
@@ -92,6 +121,10 @@
    "sound": "kh (guttural)",
    "translit": "ḥ",
    "formation": "A roof joined to two uprights, closed at the top (compare ה). A square-script letter from Aramaic, ultimately Phoenician 𐤇 ḥēt.",
+   "stroke_paths": [
+    "M30 27 L65 27 Q68 28 68 32 L68 76",
+    "M36 30 L36 76"
+   ],
    "practice": [
     "ח"
    ]
@@ -103,6 +136,9 @@
    "sound": "t",
    "translit": "ṭ",
    "formation": "A round body open at the top, one arm curling inward. A square-script letter from Aramaic, ultimately Phoenician 𐤈 ṭēt.",
+   "stroke_paths": [
+    "M33 26 L36 72 Q37 76 42 76 L60 76 Q72 76 72 50 Q72 26 62 26 Q54 26 52 40"
+   ],
    "practice": [
     "ט"
    ]
@@ -114,6 +150,9 @@
    "sound": "y / i",
    "translit": "y",
    "formation": "A small hanging stroke at the top of the line; the smallest letter. A square-script letter from Aramaic, ultimately Phoenician 𐤉 yōd.",
+   "stroke_paths": [
+    "M42 27 L54 27 Q58 30 55 38 L48 52"
+   ],
    "practice": [
     "י"
    ]
@@ -125,6 +164,9 @@
    "sound": "k / kh",
    "translit": "k",
    "formation": "A roof, a rounded back and a base, open on the left; the rounded corner tells it from ב. Final form ך descends below the line. A square-script letter from Aramaic, ultimately Phoenician 𐤊 kap.",
+   "stroke_paths": [
+    "M32 27 L56 27 Q68 27 68 42 L68 60 Q68 76 56 76 L31 76"
+   ],
    "practice": [
     "כ",
     "ך"
@@ -137,6 +179,9 @@
    "sound": "l",
    "translit": "l",
    "formation": "A stroke rising above the line into a mast, then a body that turns down; the only letter with an ascender. A square-script letter from Aramaic, ultimately Phoenician 𐤋 lāmed.",
+   "stroke_paths": [
+    "M34 4 L34 27 L63 27 Q67 28 67 36 L67 46 Q67 50 63 54 L48 74"
+   ],
    "practice": [
     "ל"
    ]
@@ -148,6 +193,10 @@
    "sound": "m",
    "translit": "m",
    "formation": "A body open at the lower left with a small gap. Final form ם is a closed square. A square-script letter from Aramaic, ultimately Phoenician 𐤌 mēm.",
+   "stroke_paths": [
+    "M32 27 L37 50 Q34 62 32 76",
+    "M42 34 Q48 25 60 25 Q72 27 72 45 L72 76 L46 76"
+   ],
    "practice": [
     "מ",
     "ם"
@@ -160,6 +209,9 @@
    "sound": "n",
    "translit": "n",
    "formation": "A narrow upright with a short base. Final form ן is a long upright descending below the line. A square-script letter from Aramaic, ultimately Phoenician 𐤍 nūn.",
+   "stroke_paths": [
+    "M44 27 L53 27 Q57 28 57 33 L57 70 Q57 76 51 76 L37 76"
+   ],
    "practice": [
     "נ",
     "ן"
@@ -172,6 +224,9 @@
    "sound": "s",
    "translit": "s",
    "formation": "A closed body, rounded at the bottom (compare the square final ם). A square-script letter from Aramaic, ultimately Phoenician 𐤎 sāmek.",
+   "stroke_paths": [
+    "M32 27 L58 27 Q70 27 70 50 Q70 76 50 76 Q30 76 31 50 Q31 36 36 28"
+   ],
    "practice": [
     "ס"
    ]
@@ -183,6 +238,10 @@
    "sound": "silent / pharyngeal",
    "translit": "ʿ",
    "formation": "Two arms joined at the bottom, with a tail running down to the left. A square-script letter from Aramaic, ultimately Phoenician 𐤏 ʿayin.",
+   "stroke_paths": [
+    "M68 27 Q62 60 32 82",
+    "M39 27 Q42 48 52 62"
+   ],
    "practice": [
     "ע"
    ]
@@ -194,6 +253,10 @@
    "sound": "p / f",
    "translit": "p",
    "formation": "The shape of כ with a small inward hook at the top left. Final form ף descends below the line. A square-script letter from Aramaic, ultimately Phoenician 𐤐 pē.",
+   "stroke_paths": [
+    "M31 27 L56 27 Q70 27 70 45 L70 60 Q70 76 56 76 L31 76",
+    "M35 30 Q30 52 40 52 Q46 50 48 54"
+   ],
    "practice": [
     "פ",
     "ף"
@@ -206,6 +269,10 @@
    "sound": "ts",
    "translit": "ṣ",
    "formation": "An arm and a slanted body on a base. Final form ץ descends below the line. A square-script letter from Aramaic, ultimately Phoenician 𐤑 ṣādē.",
+   "stroke_paths": [
+    "M36 27 L40 40 L62 68 Q64 76 58 76 L30 76",
+    "M67 27 Q60 42 52 52"
+   ],
    "practice": [
     "צ",
     "ץ"
@@ -218,6 +285,10 @@
    "sound": "q (k)",
    "translit": "q",
    "formation": "A roof and right side, with a left leg descending below the line. A square-script letter from Aramaic, ultimately Phoenician 𐤒 qōp.",
+   "stroke_paths": [
+    "M33 27 L60 27 Q63 28 63 34 L63 52 L49 66 L49 76",
+    "M36 48 L36 90"
+   ],
    "practice": [
     "ק"
    ]
@@ -229,6 +300,9 @@
    "sound": "r",
    "translit": "r",
    "formation": "A roof with a rounded corner over a right upright (compare the sharp corner of ד). A square-script letter from Aramaic, ultimately Phoenician 𐤓 rēš.",
+   "stroke_paths": [
+    "M32 27 L58 27 Q62 28 62 34 L62 76"
+   ],
    "practice": [
     "ר"
    ]
@@ -240,6 +314,11 @@
    "sound": "sh / s",
    "translit": "š / ś",
    "formation": "Three arms on one base; a dot on the right arm marks shin (š), on the left sin (ś). A square-script letter from Aramaic, ultimately Phoenician 𐤔 šīn.",
+   "stroke_paths": [
+    "M73 27 Q72 76 50 76 L30 76",
+    "M29 27 Q30 60 31 76",
+    "M53 27 L48 74"
+   ],
    "practice": [
     "ש"
    ]
@@ -251,6 +330,10 @@
    "sound": "t",
    "translit": "t",
    "formation": "A roof on two uprights, the left one ending in a foot. A square-script letter from Aramaic, ultimately Phoenician 𐤕 tāw.",
+   "stroke_paths": [
+    "M32 27 L64 27 Q67 28 67 33 L67 76",
+    "M38 30 Q40 56 37 76 L29 76"
+   ],
    "practice": [
     "ת"
    ]

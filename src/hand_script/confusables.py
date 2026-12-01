@@ -6,12 +6,12 @@ mixes up. Sets come from four places, each recorded as the set's `basis`:
 * ``literature`` - `confusables.json` (`hand-script.confusables/1`): sets taught as
   look-alikes, each with what tells the letters apart and the cited work whose letter
   table teaches them;
-* ``strokes`` - computed from the `stroke_paths` of a file that has them (kana, Hangul):
-  every letter is resampled to `SAMPLES` points spaced evenly along its strokes on the
-  100 x 100 grid, and two letters are a pair when the symmetric chamfer distance
-  between their point sets (the larger of the two mean nearest-point distances) is at
-  most `SHAPE_LIMIT`, or at most `MIRROR_LIMIT` after one is reflected left-right or
-  top-bottom (a mirror image such as ㅏ / ㅓ);
+* ``strokes`` - computed from the `stroke_paths` of a file that has them (kana, Hangul,
+  Hebrew, Arabic, Persian, Syriac): every letter is resampled to `SAMPLES` points spaced
+  evenly along its strokes on the 100 x 100 grid, and two letters are a pair when the
+  symmetric chamfer distance between their point sets (the larger of the two mean
+  nearest-point distances) is at most `SHAPE_LIMIT`, or at most `MIRROR_LIMIT` after one
+  is reflected left-right or top-bottom (a mirror image such as ㅏ / ㅓ);
 * ``marks`` - computed from Unicode canonical decomposition (UAX #15): two letters of
   the file are a pair when one is the other plus combining marks (е / ё, ড / ড়);
 * ``count`` - computed from per-letter stroke counts in a group (Ogham's `strokes` in

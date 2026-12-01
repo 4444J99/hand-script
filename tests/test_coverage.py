@@ -37,6 +37,9 @@ class CoverageTests(unittest.TestCase):
         # Every letter of the scripts with a cited stroke order is drawn (issue #87).
         for sid in ("hiragana", "katakana", "hangul"):
             self.assertNotIn("stroke diagram", coverage.gaps(sid), sid)
+        # ... and of the right-to-left scripts (issue #92).
+        for sid in ("hebrew", "arabic", "persian", "syriac"):
+            self.assertNotIn("stroke diagram", coverage.gaps(sid), sid)
 
     def test_unfiled_systems(self):
         self.assertEqual(coverage.unfiled_systems(), ["tifinagh"])
