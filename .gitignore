@@ -23,3 +23,6 @@ ENV/
 
 # Generated progress reports
 reports/
+
+# Generated workbooks (hand-script workbook)
+workbooks/

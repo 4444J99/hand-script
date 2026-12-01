@@ -10,7 +10,18 @@ from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 
-from hand_script import __version__, daily, hands, log, packet, plan, report, scripts, sheets
+from hand_script import (
+    __version__,
+    daily,
+    hands,
+    log,
+    packet,
+    plan,
+    report,
+    scripts,
+    sheets,
+    workbook,
+)
 from hand_script.atlas import render_atlas
 from hand_script.concepts import concept_view, format_concept_view, render_concept_sheet
 from hand_script.curriculum import load_language_map, load_linguistics_canon
@@ -50,6 +61,23 @@ def cmd_sheets(args: argparse.Namespace) -> int:
         for kind, fn in sheets.sheet_kinds(data):
             path = out / f"{sid}-{kind}.html"
             path.write_text(fn(data), encoding="utf-8")
+            print(path)
+    return 0
+
+
+def cmd_workbook(args: argparse.Namespace) -> int:
+    """Write the print-ready workbook for one script, or for every script with --all."""
+    if args.all == bool(args.script):
+        raise ValueError("give one SCRIPT or --all")
+    ids = workbook.available() if args.all else [args.script]
+    papers = list(workbook.PAPERS) if args.paper == "both" else [args.paper]
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    for sid in ids:
+        data = scripts.load(sid)
+        for paper in papers:
+            path = out / workbook.filename(sid, paper)
+            path.write_text(workbook.workbook(data, paper), encoding="utf-8")
             print(path)
     return 0
 
@@ -403,6 +431,16 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("script", help="script id or 'all'")
     s.add_argument("--out", default="sheets")
     s.set_defaults(fn=cmd_sheets)
+    wb = sub.add_parser(
+        "workbook", help="print-ready workbook per script: chart, strokes, practice, texts, test"
+    )
+    wb.add_argument("script", nargs="?", help="alphabet data id (or use --all)")
+    wb.add_argument("--all", action="store_true", help="write a workbook for every script")
+    wb.add_argument(
+        "--paper", choices=["a4", "letter", "both"], default="both", help="paper size (both)"
+    )
+    wb.add_argument("--out", default="workbooks")
+    wb.set_defaults(fn=cmd_workbook)
     pk = sub.add_parser("packet", help="weekly packet: progress summary + graded daily drills")
     pk.add_argument("script", help="script id or 'all'")
     pk.add_argument("--out", default="packets")

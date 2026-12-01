@@ -88,6 +88,9 @@ and deterministic printable A4 HTML handwriting sheets.
   - `report.py`: Read-only progress report from the practice log. It covers streaks, minutes and estimated pages per script, scripts not practised in the last 14 days, and a suggested next week built from the least-practised scripts. It reads the log through `log.read` only and refuses to write its page over the log.
   - `plan.py`: Dated 12-week study plan (`hand-script plan`). It is deterministic from the start date. It schedules a sequencing track's scripts by week under the interference rules, sets what to copy each day, pairs the stage's canon readings with weeks, and sets a checkpoint every seventh day. It renders a one-page wall chart and one detail page per week.
   - `daily.py`: Daily copy-and-translate page, deterministic from the date: one founding-text passage in one script (rotating through every alphabet data file), ruled copy lines, three recall prompts from 1, 3 and 7 days earlier, and a fold-under answer side with the transliteration, gloss and recall answers.
+  - `workbook.py`: Print-ready workbook, one bound document per script and paper size
+    (A4, US Letter): cover with contents, letter chart, stroke order, practice pages,
+    founding texts with the gloss facing the copy page, recall test, answer key, page numbers.
   - `sheets.py`: Printable HTML practice sheets — letter sheets and line-copy sheets per alphabet file, a forms sheet (`<id>-forms.html`) for each file with a `forms` table, and the family-tree sheet (`<id>-family-tree.html`) generated from a `descent` table.
   - `unicode_inspect.py`: Pure-stdlib `unicodedata` grapheme cluster and combining-mark inspector (Greek polytonic diacritics, Hebrew niqqud, Arabic harakat, Devanagari matras/virama).
   - `curriculum.py`: Comparative language map and staged linguistics meta-canon queries.
@@ -102,7 +105,7 @@ and deterministic printable A4 HTML handwriting sheets.
   - `study_resources.py`: Digital-exemplar and paper-source registry with citation formatting and coverage check.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
 - `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), and the 12-week plan (`test_plan.py`).
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), and the workbook's page structure for every script on both papers (`test_workbook.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -133,6 +136,56 @@ and deterministic printable A4 HTML handwriting sheets.
 .venv/bin/hand-script packet greek --out packets
 .venv/bin/hand-script packet all --date 2026-11-18
 ```
+
+## Printable workbook
+
+```bash
+# One print-ready HTML book per script, for A4 and US Letter (default: both), in workbooks/
+.venv/bin/hand-script workbook greek
+.venv/bin/hand-script workbook arabic --paper letter --out workbooks
+.venv/bin/hand-script workbook --all
+```
+
+Open the file in a browser and use *Print > Save as PDF* (or print directly): choose the
+paper size the file was made for, margins *Default*, scale 100%, headers and footers off.
+Every `<section class="page">` is sized to the printable area, so each becomes exactly one
+PDF page. Print double-sided, flipping on the long edge, and the book is ready to bind.
+
+The page geometry follows ISO 216 for A4 (210 x 297 mm) and ANSI/ASME Y14.1 for US Letter
+(8.5 x 11 in). Margins are mirrored for binding. A4 uses 12 mm top, bottom and outer and a
+20 mm inner (gutter) margin. US Letter uses 0.5 in top, bottom and outer and a 0.75 in
+gutter. Layout is computed in millimetres in Python, not left to the browser, so output
+is byte-deterministic (`workbooks/` is git-ignored). Sections, in order:
+
+- **Cover** (page 1). It shows the title, the first letters in the script's font and the
+  script's description. A contents table gives the first page of each section. Below it
+  are the printing settings and the sources: the Unicode code chart and paper source from
+  `study_resources.json`, the `scripts.json` entry for ruling and ductus, the `forms`
+  edition, the hand's manual for Latin, and both paper-size standards.
+- **Letter chart.** Every letter and supplement letter as a tile in a grid: its forms
+  large, then its name and sound. Seven tiles to a row, read right to left for RTL scripts.
+- **Stroke order.** First the ductus note from `scripts.json` and the script's numbered
+  writing notes. Then, letter by letter, what the data records: the stroke order of each
+  of the 100 Hanzi, the stroke count of each Kangxi radical, and the strokes of each Ogham
+  letter against the stem line. Latin gets the numbered ductus of every letter of the
+  italic hand from `hands.json` (Arrighi, *La Operina*, 1522). Each letter has a model, a
+  trace and two blank cells. A script with no per-letter stroke data says so and points to
+  its cited paper manual. No stroke order is invented.
+- **Practice.** One drill row per letter form: the name and sound, a dark model, two light
+  copies, then blank cells to the edge of the page (10 cells a row on A4, 11 on Letter). The `forms`
+  table follows with its edition, then two free pages in the script's ruling: four-line,
+  `abjad-rtl` (right-aligned), Devanagari, Bengali and Tibetan `head-line`, or the Tianzige `square-grid`.
+- **Founding texts.** Two pages for each copy line, facing. The left (even) page has the
+  passage, transliteration, translation, word-for-word gloss and the cited edition. Where
+  the data file records no edition, the page says so. The right (odd) page has the passage
+  as dark model lines, then light trace lines, then blank rules to the foot of the page. A
+  ruled *Notes* page is inserted where needed to keep each gloss on a left-hand page.
+- **Recall test.** Every letter as a numbered tile with its name and sound and a box to
+  write it in. Then each copy line's translation, with ruled lines to write it from memory.
+- **Answer key** (last). The same numbering, giving each letter's forms, then each line's
+  text and transliteration.
+
+Each page carries its number and section name at the outer foot.
 
 ## Progress report
 
@@ -338,6 +391,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `do-not-confuse [ID...]` | Render the printable look-alike sheet (all scripts if none) | `-o/--output FILE` |
 | `hands [ID]` | List the Latin hands, or show one with pen angle, proportions and the ductus of every letter | `--json` |
 | `hand-sheet ID\|all` | Write the ruled exemplar sheet(s) for a Latin hand, drawn to its proportions | `--out DIR` (default `sheets`), `--rows N` (default 6) |
+| `workbook [ID]` | Write the print-ready workbook (one HTML book per script and paper size) | `--all`, `--paper a4\|letter\|both` (default both), `--out DIR` (default `workbooks`) |
 | `sheets ID\|all` | Write letter, line-copy and (where a `forms` table exists) forms HTML sheets, plus the family-tree sheet for a file with a `descent` table | `--out DIR` (default `sheets`) |
 | `report` | Read-only progress report: prints it and writes a printable page | `--file LOG`, `--date YYYY-MM-DD`, `-o/--output FILE` (default `reports/practice-report-DATE.html`), `--focus N` (default 2), `--json` |
 | `plan` | Dated 12-week study plan: one-page wall chart plus one page per week | `--start YYYY-MM-DD` (default today), `--track ID`, `--stage undergraduate\|graduate\|doctoral\|all`, `--cap N` (default 2), `-o/--output FILE`, `--json` |
@@ -372,10 +426,10 @@ Run the same checks locally before changing code:
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
-.venv/bin/pytest  # 146 tests
+.venv/bin/pytest  # 164 tests
 ```
 
-Last verified locally on one interpreter (145 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+Last verified locally on one interpreter (163 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public
