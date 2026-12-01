@@ -8,9 +8,20 @@ the confusable-letter tell-apart sheet, minimal pairs and an unweighted review p
 (dated `start`; the log-weighted pack comes from `hand-script confusables`),
 both workbooks per script, one daily page per script, the exemplar glyph sheets,
 the Latin hand sheets, the concept sheets, the look-alike sheet, the atlas, the typology atlas, the
-opening-passages sheet and the 12-week plan), and an `index.html` listing them by
-script and by kind of sheet. The pages are kept flat because the atlas and the
-family tree link to sibling sheets by bare file name.
+opening-passages sheet and the 12-week plan), one printable contents page per
+script, and an `index.html` listing them by script and by kind of sheet, with a
+"find a sheet" list that names every page exactly once and filters it by script,
+letter, exercise type and study-plan stage. The pages are kept flat because the
+atlas and the family tree link to sibling sheets by bare file name.
+
+Every page is tagged from the same data its sheet is drawn from (`tags`): the
+scripts it is listed under, the letters of each script's data file it covers,
+its exercise type, and the stages of the 12-week plan (`plan.py`) it serves. A
+sheet that drills the whole inventory (letters, answer key, workbook, family
+tree) covers every letter; any other sheet covers the inventory letters that
+occur in the script text it is built from (its passages, forms, joins, mark bases, numerals
+and marks, confusable sets, exemplar glyphs or hand letters); a reference page
+covers none.
 
 Nothing is fetched: the index's CSS and search script are inline, and the pages are
 the same self-contained HTML the commands write, with a small screen-only bar added
@@ -23,6 +34,7 @@ which are built from it, are not part of the site.
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass
 from datetime import date, timedelta
 from html import escape
@@ -76,8 +88,99 @@ KINDS: tuple[tuple[str, str], ...] = (
     ("concept", "Concept sheets (one concept in every script)"),
     ("reference", "Reference charts"),
     ("plan", "12-week study plan"),
+    ("contents", "Contents pages (one per script, printable)"),
 )
 KIND_LABEL = dict(KINDS)
+
+# Exercise types, in filter order: (key, label).
+EXERCISES: tuple[tuple[str, str], ...] = (
+    ("copy-letters", "Copy letters"),
+    ("letter-forms", "Letter forms (vowel signs, positions, conjuncts)"),
+    ("copy-lines", "Copy lines of a passage"),
+    ("joining", "Write joined"),
+    ("marks", "Marks above and below"),
+    ("numerals", "Numerals, punctuation and dates"),
+    ("copy-translate", "Copy and translate"),
+    ("vocabulary", "Vocabulary"),
+    ("recall", "Recall self-test"),
+    ("lookalikes", "Tell look-alike letters apart"),
+    ("answer-key", "Answer key"),
+    ("self-assessment", "Self-assessment"),
+    ("workbook", "Workbook (every exercise)"),
+    ("reference", "Reference (read, no writing)"),
+    ("plan", "Study plan"),
+    ("contents", "Contents"),
+)
+EXERCISE_LABEL = dict(EXERCISES)
+
+# The exercise type of each kind of sheet.
+KIND_EXERCISE: dict[str, str] = {
+    "letters": "copy-letters",
+    "copy": "copy-lines",
+    "forms": "letter-forms",
+    "family-tree": "reference",
+    "joining": "joining",
+    "marks": "marks",
+    "conventions": "numerals",
+    "key": "answer-key",
+    "rubric": "self-assessment",
+    "vocabulary": "vocabulary",
+    "vocab-test": "recall",
+    "confusables": "lookalikes",
+    "minimal-pairs": "lookalikes",
+    "confusables-review": "lookalikes",
+    "workbook-a4": "workbook",
+    "workbook-letter": "workbook",
+    "daily": "copy-translate",
+    "glyph": "copy-letters",
+    "hand": "copy-letters",
+    "concept": "reference",
+    "reference": "reference",
+    "plan": "plan",
+    "contents": "contents",
+}
+
+# Stages of a script in the 12-week plan (`plan.py`), in plan order: (key, label).
+# Weeks 1-3 copy the letters a group at a time, week 4 copies the passages, day 7
+# of every week is the checkpoint, and after week 4 the script is in review.
+STAGES: tuple[tuple[str, str], ...] = (
+    ("letters", f"Weeks 1-{plan.LETTER_WEEKS}: letter groups"),
+    ("passages", f"Week {plan.STABILIZE_WEEKS}: passages"),
+    ("checkpoint", f"Day {plan.COPY_DAYS + 1} of each week: checkpoint"),
+    ("review", f"After week {plan.STABILIZE_WEEKS}: spaced review"),
+    ("any", "Any time: reference and planning"),
+)
+STAGE_LABEL = dict(STAGES)
+
+# The plan stages each kind of sheet serves.
+KIND_STAGES: dict[str, tuple[str, ...]] = {
+    "letters": ("letters",),
+    "forms": ("letters",),
+    "marks": ("letters",),
+    "family-tree": ("letters",),
+    "glyph": ("letters",),
+    "hand": ("letters",),
+    "copy": ("passages",),
+    "joining": ("passages",),
+    "conventions": ("passages",),
+    "vocabulary": ("passages",),
+    "daily": ("passages",),
+    "key": ("checkpoint",),
+    "rubric": ("checkpoint",),
+    "vocab-test": ("checkpoint",),
+    "confusables": ("review",),
+    "minimal-pairs": ("review",),
+    "confusables-review": ("review",),
+    "workbook-a4": ("letters", "passages", "checkpoint"),
+    "workbook-letter": ("letters", "passages", "checkpoint"),
+    "concept": ("any",),
+    "reference": ("any",),
+    "plan": ("any",),
+    "contents": ("any",),
+}
+
+# Kinds of sheet that drill a script's whole letter inventory.
+WHOLE_INVENTORY = frozenset({"letters", "key", "family-tree", "workbook-a4", "workbook-letter"})
 
 BAR_CSS = (
     "<style>.hs-site-bar{position:fixed;top:6px;right:6px;z-index:1000;display:flex;gap:6px;"
@@ -101,6 +204,26 @@ class Page:
     kind: str
     groups: tuple[str, ...]
     html: str
+    source: str = ""  # the script text the sheet is built from, for its letters
+
+
+@dataclass(frozen=True)
+class Letter:
+    """One letter of an alphabet data file, as the index shows and searches it."""
+
+    script: str  # alphabet data file id
+    glyph: str  # display form: upper and lower case, or the first practice form
+    tokens: tuple[str, ...]  # what a letter search matches: forms, name, transliteration
+
+
+@dataclass(frozen=True)
+class Tags:
+    """What the index files a page under."""
+
+    scripts: tuple[str, ...]  # script group keys
+    letters: tuple[Letter, ...]
+    exercise: str  # an `EXERCISES` key
+    stages: tuple[str, ...]  # `STAGES` keys
 
 
 @dataclass(frozen=True)
@@ -143,6 +266,103 @@ def groups() -> list[Group]:
     return out
 
 
+def _nfc(text: str) -> str:
+    return unicodedata.normalize("NFC", text)
+
+
+def _fold(text: str) -> str:
+    """The form a search compares: NFC, lower case (as JavaScript's toLowerCase)."""
+    return _nfc(text).lower()
+
+
+_INVENTORY: dict[str, tuple[tuple[Letter, tuple[str, ...]], ...]] = {}
+
+
+def inventory(sid: str) -> tuple[tuple[Letter, tuple[str, ...]], ...]:
+    """Each letter of an alphabet data file with the forms that count as writing it."""
+    if sid not in _INVENTORY:
+        out = []
+        for entry in scripts.load(sid)["letters"]:
+            forms = tuple(
+                dict.fromkeys(
+                    _nfc(f)
+                    for f in (*entry.get("practice", ()), entry.get("upper"), entry.get("lower"))
+                    if f
+                )
+            )
+            cases = [_nfc(c) for c in (entry.get("upper"), entry.get("lower")) if c]
+            glyph = " ".join(dict.fromkeys(cases)) if cases else forms[0]
+            words = [entry.get("name", ""), entry.get("translit", "")]
+            tokens = dict.fromkeys(
+                [_fold(f) for f in forms] + [_fold(w) for w in words if w and not w.isspace()]
+            )
+            tokens = {t: None for t in tokens if t and not any(c.isspace() for c in t)}
+            out.append((Letter(sid, glyph, tuple(tokens)), forms))
+        _INVENTORY[sid] = tuple(out)
+    return _INVENTORY[sid]
+
+
+def tags(page: Page) -> Tags:
+    """The scripts, letters, exercise type and plan stages a page is filed under.
+
+    Raises:
+        KeyError: For a kind of page with no exercise type or stage.
+    """
+    data_files = set(scripts.available())
+    source = _nfc(page.source)
+    letters: list[Letter] = []
+    for g in page.groups:
+        if g not in data_files:
+            continue
+        for letter, forms in inventory(g):
+            if page.kind in WHOLE_INVENTORY or any(f in source for f in forms):
+                letters.append(letter)
+    return Tags(page.groups, tuple(letters), KIND_EXERCISE[page.kind], KIND_STAGES[page.kind])
+
+
+def _strings(node: object, keys: frozenset[str]) -> list[str]:
+    """Every string value under one of `keys`, anywhere in a JSON tree, in document order."""
+    out: list[str] = []
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k in keys and isinstance(v, str):
+                out.append(v)
+            else:
+                out.extend(_strings(v, keys))
+    elif isinstance(node, list):
+        for v in node:
+            out.extend(_strings(v, keys))
+    return out
+
+
+def _passages(data: dict) -> str:
+    return "\n".join(line["text"] for line in data.get("copy_lines", []))
+
+
+def kind_source(kind: str, data: dict) -> str:
+    """The script text a per-script sheet of `kind` is built from ('' when none)."""
+    from hand_script import conventions, joining
+
+    if kind in ("copy", "vocabulary", "vocab-test"):
+        return _passages(data)
+    if kind == "forms":
+        return "\n".join(_strings(data.get("forms", {}), frozenset({"form"})))
+    if kind == "joining":
+        entry = joining.for_script(data["id"]) or {}
+        return "\n".join(_strings(entry, frozenset({"letter", "form", "word"})))
+    if kind == "marks":
+        from hand_script import marks
+
+        bases = [c.base for c in marks.combinations(data)]
+        return "\n".join([*bases, *(marks.strip_marks(b) for b in bases)])
+    if kind == "conventions":
+        entry = conventions.for_script(data["id"]) or {}
+        return "\n".join(_strings(entry, frozenset({"glyph", "written", "mark", "text"})))
+    if kind in ("confusables", "minimal-pairs", "confusables-review"):
+        return "\n".join(letter.glyph for cset in confusables.sets(data) for letter in cset.letters)
+    return ""
+
+
 def files_for_catalog(catalog_id: str) -> tuple[str, ...]:
     """The script groups a catalog script id is listed under (its alphabet files, or itself)."""
     aliases = load_study_resources().aliases
@@ -160,7 +380,9 @@ def pages(start: date) -> list[Page]:
             title = f"{name}: {KIND_LABEL[kind].rstrip('s').lower()}"
             if kind == "family-tree":
                 title = f"{name}: family tree"
-            result.append(Page(f"{sid}-{kind}.html", title, kind, (sid,), fn(data)))
+            result.append(
+                Page(f"{sid}-{kind}.html", title, kind, (sid,), fn(data), kind_source(kind, data))
+            )
         result.append(
             Page(
                 f"{sid}-rubric.html",
@@ -178,6 +400,7 @@ def pages(start: date) -> list[Page]:
                     "vocabulary",
                     (sid,),
                     vocabulary.word_list_sheet(data),
+                    kind_source("vocabulary", data),
                 )
             )
             result.append(
@@ -187,6 +410,7 @@ def pages(start: date) -> list[Page]:
                     "vocab-test",
                     (sid,),
                     vocabulary.self_test_sheet(data),
+                    kind_source("vocab-test", data),
                 )
             )
         result.append(
@@ -196,6 +420,7 @@ def pages(start: date) -> list[Page]:
                 "confusables",
                 (sid,),
                 confusables.tell_apart_sheet(data),
+                kind_source("confusables", data),
             )
         )
         result.append(
@@ -205,6 +430,7 @@ def pages(start: date) -> list[Page]:
                 "minimal-pairs",
                 (sid,),
                 confusables.minimal_pairs_sheet(data),
+                kind_source("minimal-pairs", data),
             )
         )
         result.append(
@@ -214,6 +440,7 @@ def pages(start: date) -> list[Page]:
                 "confusables-review",
                 (sid,),
                 confusables.review_sheet(data, [], start),
+                kind_source("confusables-review", data),
             )
         )
         for paper_id in workbook.PAPERS:
@@ -230,7 +457,8 @@ def pages(start: date) -> list[Page]:
     rot = daily.rotation()
     for i in range(len(rot)):
         day = start + timedelta(days=i)
-        script = daily.pick(day, rot)["script"]
+        picked = daily.pick(day, rot)
+        script = picked["script"]
         result.append(
             Page(
                 f"daily-{day.isoformat()}.html",
@@ -238,6 +466,7 @@ def pages(start: date) -> list[Page]:
                 "daily",
                 (script["id"],),
                 daily.daily(day, 1),
+                picked["passage"]["text"],
             )
         )
 
@@ -250,6 +479,7 @@ def pages(start: date) -> list[Page]:
                 "glyph",
                 files_for_catalog(spec.id),
                 render_glyph_sheet(spec.id, catalog=cat),
+                "\n".join(g.glyph for g in spec.exemplars),
             )
         )
 
@@ -262,6 +492,7 @@ def pages(start: date) -> list[Page]:
                 "hand",
                 ("latin",),
                 hands.hand_sheet(hand),
+                "\n".join([*(x["letter"] for x in hand["letters"]), hand["copy"]["text"]]),
             )
         )
 
@@ -336,7 +567,101 @@ def pages(start: date) -> list[Page]:
             plan.render_plan(built),
         )
     )
+    result.extend(contents_pages(result, start))
     return result
+
+
+CONTENTS_CSS = """
+body { font: 10pt/1.35 "Noto Sans", FALLBACK_FONTS, sans-serif; color: #111;
+  background: #fff; margin: 0; }
+h1 { font-size: 16pt; margin: 0 0 2mm; }
+p.sub { margin: 0 0 4mm; color: #444; }
+table.contents { width: 100%; border-collapse: collapse; table-layout: fixed; }
+table.contents th, table.contents td { border-bottom: 0.3mm solid #bbb; padding: 1mm 1.5mm;
+  text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+table.contents th { border-bottom: 0.5mm solid #111; font-size: 9pt; }
+table.contents tr { break-inside: avoid; }
+table.contents thead { display: table-header-group; }
+col.n { width: 7%; } col.t { width: 33%; } col.e { width: 18%; } col.s { width: 17%; }
+col.l { width: 25%; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.file { display: block; color: #555; font-size: 8pt; }
+a { color: inherit; text-decoration: none; }
+.none { color: #777; }
+"""
+
+
+def contents_filename(group: str) -> str:
+    """The file name of a script's contents page."""
+    return f"contents-{group}.html"
+
+
+def _letters_text(letters: tuple[Letter, ...], group: str) -> tuple[str, bool]:
+    """The letters cell of a contents row: (text, whether it is in the script)."""
+    own = [letter for letter in letters if letter.script == group]
+    if not own:
+        return "none", False
+    total = len(inventory(group))
+    if len(own) == total:
+        return f"all {total} letters", False
+    return " ".join(letter.glyph for letter in own), True
+
+
+def render_contents(group: Group, listed: list[Page], start: date) -> str:
+    """A script's printable contents page: every page filed under it, once each."""
+    font = scripts.load(group.key)["font"] if group.key in scripts.available() else None
+    rows = []
+    for n, p in enumerate(listed, 1):
+        t = tags(p)
+        text, in_script = _letters_text(t.letters, group.key)
+        if in_script and font:
+            cell = f'<span style="font-family:{escape(font)}">{escape(text)}</span>'
+        else:
+            cell = f'<span class="none">{escape(text)}</span>' if text == "none" else escape(text)
+        stages = "; ".join(STAGE_LABEL[s] for s in t.stages)
+        rows.append(
+            f'<tr><td class="n">{n}</td><td><a href="{escape(p.filename)}">{escape(p.title)}</a>'
+            f'<span class="file">{escape(p.filename)}</span></td>'
+            f"<td>{escape(EXERCISE_LABEL[t.exercise])}</td><td>{escape(stages)}</td>"
+            f"<td>{cell}</td></tr>"
+        )
+    return (
+        "<!doctype html>\n"
+        '<html lang="en"><head><meta charset="utf-8">'
+        f"<title>{escape(group.name)}: contents</title>"
+        f"<style>{paper.get(paper.DEFAULT).page_rule()}\n{paper.page_css(CONTENTS_CSS)}</style>"
+        "</head><body>"
+        f"<h1>{escape(group.name)}: contents</h1>"
+        f'<p class="sub">{len(listed)} pages of the hand-script sheets for '
+        f"{escape(group.name)}, each listed once, in the order of the index. Daily pages "
+        f"and the plan start {start.isoformat()}. Stages are those of the 12-week plan.</p>"
+        '<table class="contents"><colgroup><col class="n"><col class="t"><col class="e">'
+        '<col class="s"><col class="l"></colgroup>'
+        "<thead><tr><th>#</th><th>Sheet (file)</th><th>Exercise</th><th>Stage</th>"
+        "<th>Letters</th></tr></thead>"
+        f"<tbody>{''.join(rows)}</tbody></table></body></html>\n"
+    )
+
+
+def contents_pages(sheet_pages: list[Page], start: date) -> list[Page]:
+    """One contents page per script group that has pages (cross-script pages have none)."""
+    out = []
+    for g in groups():
+        if g.key == CROSS:
+            continue
+        listed = [p for p in sheet_pages if g.key in p.groups]
+        if not listed:
+            continue
+        out.append(
+            Page(
+                contents_filename(g.key),
+                f"{g.name}: contents",
+                "contents",
+                (g.key,),
+                render_contents(g, listed, start),
+            )
+        )
+    return out
 
 
 INDEX_CSS = """
@@ -354,34 +679,89 @@ nav.toc a { margin-right: 12px; }
 ul { margin: 0; padding-left: 20px; }
 li { margin: 2px 0; }
 .kind { color: #666; font-size: 0.9em; }
+.facets { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px;
+  margin: 8px 0; }
+.facets label { display: block; font-size: 0.9em; color: #444; }
+.facets select, .facets input { width: 100%; box-sizing: border-box; font: inherit;
+  padding: 6px 8px; border: 1px solid #888; border-radius: 4px; background: #fff; }
+.tags { display: block; color: #555; font-size: 0.85em; }
+.tags .letters { color: #222; overflow-wrap: anywhere;
+  font-family: "Noto Sans", FALLBACK_FONTS, sans-serif; }
+#shown { color: #444; font-size: 0.9em; }
 .count { color: #666; font-weight: normal; font-size: 0.9em; }
 [hidden] { display: none !important; }
-@media print { .search, nav.toc { display: none; } }
+@media print { .search, .facets, nav.toc { display: none; } }
 """
 
 INDEX_JS = """
 (function () {
   var box = document.getElementById('q');
+  var facets = {
+    script: document.getElementById('f-script'),
+    letter: document.getElementById('f-letter'),
+    exercise: document.getElementById('f-exercise'),
+    stage: document.getElementById('f-stage')
+  };
   var items = Array.prototype.slice.call(document.querySelectorAll('[data-search]'));
   var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+  var listings = Array.prototype.slice.call(document.querySelectorAll('[data-listing]'));
   var empty = document.getElementById('none');
+  var count = document.getElementById('shown');
+  function fold(s) {
+    s = s.trim();
+    if (s.normalize) { s = s.normalize('NFC'); }
+    return s.toLowerCase();
+  }
+  function has(el, attr, value) {
+    return (' ' + (el.getAttribute(attr) || '') + ' ').indexOf(' ' + value + ' ') !== -1;
+  }
   function apply() {
-    var q = box.value.trim().toLowerCase();
+    var q = fold(box.value);
+    var f = {
+      script: facets.script.value,
+      letter: fold(facets.letter.value),
+      exercise: facets.exercise.value,
+      stage: facets.stage.value
+    };
+    var faceted = !!(f.script || f.letter || f.exercise || f.stage);
     var shown = 0;
+    var found = 0;
     items.forEach(function (el) {
       var hit = !q || el.getAttribute('data-search').indexOf(q) !== -1;
+      if (el.hasAttribute('data-file')) {
+        hit = hit && (!f.script || has(el, 'data-scripts', f.script));
+        hit = hit && (!f.letter || has(el, 'data-letters', f.letter));
+        hit = hit && (!f.exercise || el.getAttribute('data-exercise') === f.exercise);
+        hit = hit && (!f.stage || has(el, 'data-stages', f.stage));
+        if (hit) { found++; }
+      } else if (faceted) {
+        hit = false;
+      }
       el.hidden = !hit;
       if (hit) { shown++; }
     });
     sections.forEach(function (sec) {
       sec.hidden = !sec.querySelector('[data-search]:not([hidden])');
     });
+    listings.forEach(function (el) { el.hidden = faceted; });
+    count.textContent = found + (found === 1 ? ' sheet' : ' sheets');
     empty.hidden = shown > 0;
   }
-  box.addEventListener('input', apply);
-  if (location.hash.indexOf('#q=') === 0) {
-    box.value = decodeURIComponent(location.hash.slice(3));
+  if (location.hash.length > 1) {
+    var params = location.hash.slice(1).split('&');
+    params.forEach(function (pair) {
+      var i = pair.indexOf('=');
+      if (i < 0) { return; }
+      var key = pair.slice(0, i);
+      var value = decodeURIComponent(pair.slice(i + 1));
+      if (key === 'q') { box.value = value; }
+      if (facets[key]) { facets[key].value = value; }
+    });
   }
+  box.addEventListener('input', apply);
+  Object.keys(facets).forEach(function (k) {
+    facets[k].addEventListener(k === 'letter' ? 'input' : 'change', apply);
+  });
   apply();
 })();
 """
@@ -395,14 +775,66 @@ def _search_terms(page: Page, by_key: dict[str, Group]) -> str:
     return escape(" ".join(terms).lower())
 
 
+def _letter_tokens(letters: tuple[Letter, ...]) -> str:
+    return " ".join(dict.fromkeys(t for letter in letters for t in letter.tokens))
+
+
+def _catalog_entry(p: Page, by_key: dict[str, Group]) -> str:
+    """One row of the "find a sheet" list: the page with its tags as filter attributes."""
+    t = tags(p)
+    names = ", ".join(by_key[g].name for g in t.scripts)
+    stages = "; ".join(STAGE_LABEL[s] for s in t.stages)
+    letters_shown = ""
+    if t.letters:
+        parts = []
+        for g in t.scripts:
+            own = [letter for letter in t.letters if letter.script == g]
+            if not own:
+                continue
+            if len(own) == len(inventory(g)):
+                parts.append(f"{by_key[g].name}: all {len(own)} letters")
+            else:
+                parts.append(f"{by_key[g].name}: " + " ".join(letter.glyph for letter in own))
+        letters_shown = f' · <span class="letters">{escape(" | ".join(parts))}</span>'
+    return (
+        f'<li data-file data-search="{_search_terms(p, by_key)}" '
+        f'data-scripts="{escape(" ".join(t.scripts))}" '
+        f'data-letters="{escape(_letter_tokens(t.letters))}" '
+        f'data-exercise="{escape(t.exercise)}" data-stages="{escape(" ".join(t.stages))}">'
+        f'<a href="{escape(p.filename)}">{escape(p.title)}</a>'
+        f'<span class="tags">{escape(names)} · {escape(EXERCISE_LABEL[t.exercise])} · '
+        f"{escape(stages)}{letters_shown}</span></li>"
+    )
+
+
+def _options(label: str, pairs: list[tuple[str, str]]) -> str:
+    opts = "".join(f'<option value="{escape(k)}">{escape(v)}</option>' for k, v in pairs)
+    return f'<option value="">{escape(label)}</option>{opts}'
+
+
 def render_index(all_pages: list[Page], start: date) -> str:
-    """The index: every page listed by script and by kind, filterable by script name."""
+    """The index: every page once in a filterable list, then by script and by kind."""
     grps = groups()
     by_key = {g.key: g for g in grps}
     for p in all_pages:
         for g in p.groups:
             if g not in by_key:
                 raise ValueError(f"page {p.filename} lists unknown script group {g!r}")
+        tags(p)  # every kind has an exercise type and stages
+
+    catalog = "".join(_catalog_entry(p, by_key) for p in all_pages)
+    used = {g for p in all_pages for g in p.groups}
+    script_opts = [(g.key, g.name) for g in grps if g.key in used]
+    kinds_used = {p.kind for p in all_pages}
+    exercise_opts = [
+        (k, v) for k, v in EXERCISES if any(KIND_EXERCISE[kind] == k for kind in kinds_used)
+    ]
+    stage_opts = [(k, v) for k, v in STAGES if any(k in KIND_STAGES[kind] for kind in kinds_used)]
+    contents_links = " ".join(
+        f'<a href="{escape(p.filename)}">{escape(by_key[p.groups[0]].name)}</a>'
+        for p in all_pages
+        if p.kind == "contents"
+    )
 
     script_parts = []
     for g in grps:
@@ -439,20 +871,36 @@ def render_index(all_pages: list[Page], start: date) -> str:
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f"<title>hand-script sheets</title><style>{INDEX_CSS}</style></head><body>"
+        "<title>hand-script sheets</title>"
+        f"<style>{INDEX_CSS.replace('FALLBACK_FONTS', paper.FALLBACK_FONTS)}</style></head><body>"
         "<h1>hand-script sheets</h1>"
         f'<p class="lede">{len(all_pages)} printable pages, generated from the data files. '
         f"Daily pages and the plan start {start.isoformat()}. Open any page and use its "
         "<em>Print</em> button (top right; it is not printed). Workbooks print on the paper "
         "named in their title, scale 100%, headers and footers off.</p>"
-        '<div class="search"><label for="q">Search by script name</label> '
+        '<div class="search"><label for="q">Search by script name or title</label> '
         '<input id="q" type="search" placeholder="e.g. Greek, Devanagari, runes" '
         'autocomplete="off"></div>'
-        '<p id="none" hidden>No page matches that script name.</p>'
-        '<nav class="toc"><a href="#by-script">By script</a><a href="#by-kind">By kind of sheet</a>'
-        "</nav>"
-        f'<h2 id="by-script">By script</h2>{"".join(script_parts)}'
-        f'<h2 id="by-kind">By kind of sheet</h2>{"".join(kind_parts)}'
+        '<div class="facets">'
+        f'<div><label for="f-script">Script</label><select id="f-script">'
+        f"{_options('Any script', script_opts)}</select></div>"
+        '<div><label for="f-letter">Letter (type it, its name or transliteration)</label>'
+        '<input id="f-letter" type="search" placeholder="e.g. ж, alef, ka" autocomplete="off">'
+        "</div>"
+        f'<div><label for="f-exercise">Exercise type</label><select id="f-exercise">'
+        f"{_options('Any exercise', exercise_opts)}</select></div>"
+        f'<div><label for="f-stage">Study-plan stage</label><select id="f-stage">'
+        f"{_options('Any stage', stage_opts)}</select></div>"
+        "</div>"
+        '<p id="none" hidden>No page matches.</p>'
+        '<nav class="toc"><a href="#find">Find a sheet</a><a href="#by-script">By script</a>'
+        '<a href="#by-kind">By kind of sheet</a></nav>'
+        f'<p class="contents-links">Printable contents per script: {contents_links}</p>'
+        '<section id="find"><h2>Find a sheet <span class="count" id="shown">'
+        f"{len(all_pages)} sheets</span></h2>"
+        f'<ul id="catalog">{catalog}</ul></section>'
+        f'<div data-listing><h2 id="by-script">By script</h2>{"".join(script_parts)}</div>'
+        f'<div data-listing><h2 id="by-kind">By kind of sheet</h2>{"".join(kind_parts)}</div>'
         f"<script>{INDEX_JS}</script></body></html>\n"
     )
 
