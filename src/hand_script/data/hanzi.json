@@ -9,6 +9,7 @@
   "word_division": "none",
   "frequency_source": "Jun Da, Modern Chinese Character Frequency List (lingua.mtsu.edu/chinese-computing, data of 2004-03-30), modern corpus",
   "unihan_version": "15.1.0",
+  "stroke_source": "PRC standard stroke order: the State Language Commission's GB 13000.1 字符集汉字笔顺规范 (Stroke-order standard of the GB 13000.1 character set, 1997) and its list of common characters, 现代汉语通用字笔顺规范 (Stroke-order standard of commonly used characters of Modern Chinese, 1997); the paths are drawn for this repository, not copied from KanjiVG or any other path data",
   "letters": [
     {
       "upper": "",
@@ -38,6 +39,16 @@
       ],
       "name": "1 de",
       "sound": "of; possessive particle; 8 strokes; radical 106 白",
+      "stroke_paths": [
+        "M25 12 L21 23",
+        "M12 26 L12 90",
+        "M12 26 L34 26 L34 90",
+        "M12 56 L34 56",
+        "M12 85 L34 85",
+        "M65 8 Q61 30 47 46",
+        "M60 26 L90 26 L90 82 Q90 93 80 88",
+        "M65 48 L74 65"
+      ],
       "practice": [
         "的"
       ]
@@ -67,6 +78,9 @@
       ],
       "name": "2 yī",
       "sound": "one; 1 strokes; radical 1 一",
+      "stroke_paths": [
+        "M6 50 L94 50"
+      ],
       "practice": [
         "一"
       ]
@@ -120,6 +134,17 @@
       ],
       "name": "3 shì",
       "sound": "to be; this; right; 9 strokes; radical 72 日",
+      "stroke_paths": [
+        "M35 4 L35 40",
+        "M35 4 L65 4 L65 40",
+        "M35 22 L65 22",
+        "M35 38 L65 38",
+        "M6 52 L94 52",
+        "M50 52 L50 86",
+        "M50 70 L80 70",
+        "M30 62 Q26 84 6 96",
+        "M30 84 Q56 96 96 96"
+      ],
       "practice": [
         "是"
       ]
@@ -164,6 +189,12 @@
       ],
       "name": "4 bù",
       "sound": "not, no; 4 strokes; radical 1 一",
+      "stroke_paths": [
+        "M6 12 L94 12",
+        "M58 12 Q40 48 6 70",
+        "M48 38 L48 97",
+        "M58 48 L82 64"
+      ],
       "practice": [
         "不"
       ]
@@ -198,6 +229,10 @@
       ],
       "name": "5 le",
       "sound": "completed-action particle; to finish; 2 strokes; radical 6 亅",
+      "stroke_paths": [
+        "M14 10 L82 10 Q66 28 52 38",
+        "M52 38 L52 88 Q52 97 36 90"
+      ],
       "practice": [
         "了"
       ]
@@ -241,6 +276,14 @@
       ],
       "name": "6 zài",
       "sound": "at, in; to exist; 6 strokes; radical 32 土",
+      "stroke_paths": [
+        "M6 26 L94 26",
+        "M48 4 Q36 54 6 80",
+        "M30 52 L30 97",
+        "M50 62 L86 62",
+        "M68 45 L68 91",
+        "M43 91 L93 91"
+      ],
       "practice": [
         "在"
       ]
@@ -275,6 +318,10 @@
       ],
       "name": "7 rén",
       "sound": "person; 2 strokes; radical 9 人",
+      "stroke_paths": [
+        "M50 4 Q46 55 4 96",
+        "M50 34 Q62 76 96 96"
+      ],
       "practice": [
         "人"
       ]
@@ -313,6 +360,14 @@
       ],
       "name": "8 yǒu",
       "sound": "to have; there is; 6 strokes; radical 74 月",
+      "stroke_paths": [
+        "M6 26 L94 26",
+        "M50 4 Q34 54 6 80",
+        "M42 43 L42 76 Q42 90 33 96",
+        "M42 43 L75 43 L75 91 Q75 96 67 93",
+        "M42 60 L75 60",
+        "M42 77 L75 77"
+      ],
       "practice": [
         "有"
       ]
@@ -372,6 +427,15 @@
       ],
       "name": "9 wǒ",
       "sound": "I, me; 7 strokes; radical 62 戈",
+      "stroke_paths": [
+        "M44 4 Q30 14 8 20",
+        "M4 40 L96 40",
+        "M30 18 L30 86 Q30 96 16 90",
+        "M6 80 L50 60",
+        "M54 4 Q60 60 92 92 L94 74",
+        "M88 50 Q72 72 46 90",
+        "M70 8 L82 20"
+      ],
       "practice": [
         "我"
       ]
@@ -404,6 +468,13 @@
       ],
       "name": "10 tā",
       "sound": "he, him; 5 strokes; radical 9 人",
+      "stroke_paths": [
+        "M28 6 Q22 40 5 62",
+        "M18 37 L18 95",
+        "M44 45 L86 32 L85 60 Q84 69 76 63",
+        "M66 12 L66 74",
+        "M51 21 L51 79 Q51 90 62 90 L90 90 L92 74"
+      ],
       "practice": [
         "他"
       ]
@@ -436,6 +507,15 @@
       ],
       "name": "11 zhè",
       "sound": "this; 7 strokes; radical 162 辵",
+      "stroke_paths": [
+        "M61 5 L67 14",
+        "M37 22 L89 22",
+        "M77 22 Q68 53 37 69",
+        "M49 22 Q63 57 90 69",
+        "M14 14 L24 24",
+        "M6 38 L24 38 L10 60 L24 64 Q24 78 8 86",
+        "M10 84 Q32 96 96 95"
+      ],
       "practice": [
         "这"
       ]
@@ -469,6 +549,11 @@
       ],
       "name": "12 gè",
       "sound": "measure word; individual; 3 strokes; radical 2 丨",
+      "stroke_paths": [
+        "M50 4 Q36 30 4 52",
+        "M50 4 Q66 32 96 50",
+        "M50 40 L50 97"
+      ],
       "practice": [
         "个"
       ]
@@ -501,6 +586,13 @@
       ],
       "name": "13 men",
       "sound": "plural suffix for people; 5 strokes; radical 9 人",
+      "stroke_paths": [
+        "M28 6 Q22 40 5 62",
+        "M18 37 L18 95",
+        "M47 8 L53 20",
+        "M44 27 L44 95",
+        "M55 15 L88 15 L88 87 Q88 95 79 90"
+      ],
       "practice": [
         "们"
       ]
@@ -534,6 +626,12 @@
       ],
       "name": "14 zhōng",
       "sound": "middle; China; 4 strokes; radical 2 丨",
+      "stroke_paths": [
+        "M22 29 L22 68",
+        "M22 29 L78 29 L78 68",
+        "M22 65 L78 65",
+        "M50 4 L50 97"
+      ],
       "practice": [
         "中"
       ]
@@ -593,6 +691,15 @@
       ],
       "name": "15 lái",
       "sound": "to come; 7 strokes; radical 75 木",
+      "stroke_paths": [
+        "M14 14 L86 14",
+        "M28 22 L36 38",
+        "M72 22 L62 40",
+        "M4 46 L96 46",
+        "M50 3 L50 97",
+        "M46 50 Q32 74 6 88",
+        "M54 50 Q68 74 96 88"
+      ],
       "practice": [
         "来"
       ]
@@ -632,6 +739,11 @@
       ],
       "name": "16 shàng",
       "sound": "up, above; on; 3 strokes; radical 1 一",
+      "stroke_paths": [
+        "M44 8 L44 90",
+        "M44 46 L82 46",
+        "M4 92 L96 92"
+      ],
       "practice": [
         "上"
       ]
@@ -671,6 +783,11 @@
       ],
       "name": "17 dà",
       "sound": "big; 3 strokes; radical 37 大",
+      "stroke_paths": [
+        "M4 34 L96 34",
+        "M50 4 Q46 64 4 96",
+        "M52 40 Q64 78 96 96"
+      ],
       "practice": [
         "大"
       ]
@@ -715,6 +832,12 @@
       ],
       "name": "18 wèi",
       "sound": "for; to do, to be; 4 strokes; radical 3 丶",
+      "stroke_paths": [
+        "M22 8 L32 24",
+        "M66 2 Q60 52 8 96",
+        "M14 36 L84 36 L82 86 Q80 96 64 90",
+        "M46 56 L58 70"
+      ],
       "practice": [
         "为"
       ]
@@ -747,6 +870,16 @@
       ],
       "name": "19 hé",
       "sound": "and; harmony; 8 strokes; radical 30 口",
+      "stroke_paths": [
+        "M41 6 Q28 15 11 19",
+        "M6 37 L48 37",
+        "M27 16 L27 95",
+        "M26 40 Q19 65 5 79",
+        "M30 48 L43 63",
+        "M62 32 L62 78",
+        "M62 32 L90 32 L90 78",
+        "M62 74 L90 74"
+      ],
       "practice": [
         "和"
       ]
@@ -790,6 +923,16 @@
       ],
       "name": "20 guó",
       "sound": "country; 8 strokes; radical 31 囗",
+      "stroke_paths": [
+        "M8 4 L8 97",
+        "M8 4 L92 4 L92 97",
+        "M31 24 L69 24",
+        "M34 49 L66 49",
+        "M50 24 L50 76",
+        "M28 76 L72 76",
+        "M56 58 L64 67",
+        "M8 92 L92 92"
+      ],
       "practice": [
         "国"
       ]
@@ -822,6 +965,14 @@
       ],
       "name": "21 de, dì",
       "sound": "earth, ground; adverb particle (de); 6 strokes; radical 32 土",
+      "stroke_paths": [
+        "M7 37 L32 37",
+        "M19 10 L19 76",
+        "M4 89 L35 68",
+        "M44 45 L86 32 L85 60 Q84 69 76 63",
+        "M66 12 L66 74",
+        "M51 21 L51 79 Q51 90 62 90 L90 90 L92 74"
+      ],
       "practice": [
         "地"
       ]
@@ -854,6 +1005,16 @@
       ],
       "name": "22 dào",
       "sound": "to arrive; to, until; 8 strokes; radical 18 刀",
+      "stroke_paths": [
+        "M7 11 L55 11",
+        "M30 13 L14 46 L49 41",
+        "M40 28 L51 46",
+        "M13 63 L49 63",
+        "M31 44 L31 87",
+        "M6 93 L57 81",
+        "M71 19 L71 69",
+        "M90 5 L90 86 Q90 95 84 88"
+      ],
       "practice": [
         "到"
       ]
@@ -898,6 +1059,12 @@
       ],
       "name": "23 yǐ",
       "sound": "by means of; in order to; 4 strokes; radical 9 人",
+      "stroke_paths": [
+        "M20 14 L20 76 L46 60",
+        "M38 30 L48 46",
+        "M74 6 Q72 62 18 96",
+        "M68 72 L88 92"
+      ],
       "practice": [
         "以"
       ]
@@ -930,6 +1097,17 @@
       ],
       "name": "24 shuō",
       "sound": "to say, to speak; 9 strokes; radical 149 讠",
+      "stroke_paths": [
+        "M11 8 L16 23",
+        "M5 40 L14 40 L14 83 L21 70",
+        "M52 5 L58 17",
+        "M83 5 L74 18",
+        "M50 25 L50 52",
+        "M50 25 L84 25 L84 52",
+        "M50 48 L84 48",
+        "M61 52 Q60 81 40 95",
+        "M73 52 L73 85 Q73 92 81 92 L92 92 L94 79"
+      ],
       "practice": [
         "说"
       ]
@@ -962,6 +1140,15 @@
       ],
       "name": "25 shí",
       "sound": "time; 7 strokes; radical 72 日",
+      "stroke_paths": [
+        "M10 19 L10 77",
+        "M10 19 L30 19 L30 77",
+        "M10 48 L30 48",
+        "M10 74 L30 74",
+        "M43 32 L95 32",
+        "M79 9 L79 87 Q79 95 69 89",
+        "M55 49 L63 66"
+      ],
       "practice": [
         "时"
       ]
@@ -994,6 +1181,17 @@
       ],
       "name": "26 yào",
       "sound": "to want; must; important; 9 strokes; radical 146 襾",
+      "stroke_paths": [
+        "M15 5 L85 5",
+        "M25 10 L25 24",
+        "M25 10 L75 10 L75 24",
+        "M42 5 L42 22",
+        "M58 5 L58 22",
+        "M25 22 L75 22",
+        "M46 50 L24 76 Q56 83 83 96",
+        "M70 59 Q56 84 13 96",
+        "M8 68 L92 68"
+      ],
       "practice": [
         "要"
       ]
@@ -1026,6 +1224,20 @@
       ],
       "name": "27 jiù",
       "sound": "then, at once; just; 12 strokes; radical 43 尢",
+      "stroke_paths": [
+        "M25 4 L30 13",
+        "M5 18 L49 18",
+        "M13 28 L13 52",
+        "M13 28 L41 28 L41 52",
+        "M13 49 L41 49",
+        "M27 52 L27 88 Q27 95 21 90",
+        "M18 63 L8 85",
+        "M36 63 L46 85",
+        "M56 35 L93 35",
+        "M72 10 Q71 63 55 94",
+        "M78 35 L78 83 Q78 92 84 92 L93 92 L95 78",
+        "M82 13 L89 26"
+      ],
       "practice": [
         "就"
       ]
@@ -1075,6 +1287,13 @@
       ],
       "name": "28 chū",
       "sound": "to go out; 5 strokes; radical 17 凵",
+      "stroke_paths": [
+        "M18 12 L18 44 L82 44",
+        "M82 12 L82 44",
+        "M50 3 L50 97",
+        "M10 54 L10 94 L90 94",
+        "M90 54 L90 97"
+      ],
       "practice": [
         "出"
       ]
@@ -1107,6 +1326,14 @@
       ],
       "name": "29 huì",
       "sound": "can; to meet; meeting; 6 strokes; radical 9 人",
+      "stroke_paths": [
+        "M50 3 Q36 26 4 44",
+        "M50 3 Q66 26 96 42",
+        "M29 48 L71 48",
+        "M17 64 L83 64",
+        "M47 64 L27 91 L74 87",
+        "M62 77 L77 90"
+      ],
       "practice": [
         "会"
       ]
@@ -1145,6 +1372,13 @@
       ],
       "name": "30 kě",
       "sound": "can, may; 5 strokes; radical 30 口",
+      "stroke_paths": [
+        "M4 12 L96 12",
+        "M18 30 L18 70",
+        "M18 30 L60 30 L60 70",
+        "M18 64 L60 64",
+        "M80 12 L80 88 Q80 97 60 90"
+      ],
       "practice": [
         "可"
       ]
@@ -1184,6 +1418,11 @@
       ],
       "name": "31 yě",
       "sound": "also; 3 strokes; radical 5 乙",
+      "stroke_paths": [
+        "M10 44 L80 30 L78 60 Q76 69 64 63",
+        "M47 8 L47 74",
+        "M22 18 L22 80 Q22 92 40 92 L86 92 L90 74"
+      ],
       "practice": [
         "也"
       ]
@@ -1216,6 +1455,15 @@
       ],
       "name": "32 nǐ",
       "sound": "you; 7 strokes; radical 9 人",
+      "stroke_paths": [
+        "M28 6 Q22 40 5 62",
+        "M18 37 L18 95",
+        "M55 7 Q50 23 40 32",
+        "M50 25 L91 25 Q89 34 84 42",
+        "M67 30 L67 87 Q67 95 58 89",
+        "M56 55 L43 79",
+        "M78 55 L91 77"
+      ],
       "practice": [
         "你"
       ]
@@ -1248,6 +1496,13 @@
       ],
       "name": "33 duì",
       "sound": "correct; towards; 5 strokes; radical 41 寸",
+      "stroke_paths": [
+        "M6 23 L37 23 Q31 55 14 80",
+        "M15 45 L38 80",
+        "M47 32 L95 32",
+        "M81 9 L81 87 Q81 95 71 89",
+        "M58 49 L66 66"
+      ],
       "practice": [
         "对"
       ]
@@ -1297,6 +1552,13 @@
       ],
       "name": "34 shēng",
       "sound": "to be born; life; raw; 5 strokes; radical 100 生",
+      "stroke_paths": [
+        "M30 4 Q24 26 8 42",
+        "M22 28 L82 28",
+        "M16 58 L84 58",
+        "M50 8 L50 92",
+        "M4 92 L96 92"
+      ],
       "practice": [
         "生"
       ]
@@ -1337,6 +1599,18 @@
       ],
       "name": "35 néng",
       "sound": "can, to be able; 10 strokes; radical 130 肉",
+      "stroke_paths": [
+        "M23 3 L11 26 L39 23",
+        "M30 14 L40 30",
+        "M15 43 L15 96",
+        "M15 43 L38 43 L38 91 Q38 96 32 93",
+        "M15 60 L38 60",
+        "M15 77 L38 77",
+        "M86 9 L62 23",
+        "M65 5 L65 38 Q65 43 72 43 L93 43 L94 35",
+        "M86 58 L62 73",
+        "M65 53 L65 89 Q65 95 72 95 L93 95 L94 86"
+      ],
       "practice": [
         "能"
       ]
@@ -1391,6 +1665,14 @@
       ],
       "name": "36 ér",
       "sound": "and, yet; 6 strokes; radical 126 而",
+      "stroke_paths": [
+        "M4 8 L96 8",
+        "M52 8 Q46 22 34 30",
+        "M12 32 L12 97",
+        "M12 32 L88 32 L88 88 Q88 97 74 92",
+        "M38 32 L38 86",
+        "M62 32 L62 86"
+      ],
       "practice": [
         "而"
       ]
@@ -1430,6 +1712,11 @@
       ],
       "name": "37 zi",
       "sound": "child; noun suffix (zi); 3 strokes; radical 39 子",
+      "stroke_paths": [
+        "M18 8 L80 8 Q64 26 50 36",
+        "M50 36 L50 88 Q50 97 34 90",
+        "M4 52 L96 52"
+      ],
       "practice": [
         "子"
       ]
@@ -1478,6 +1765,14 @@
       ],
       "name": "38 nà",
       "sound": "that; 6 strokes; radical 163 邑",
+      "stroke_paths": [
+        "M8 17 L47 17 L47 83 Q47 92 37 87",
+        "M8 42 L47 42",
+        "M4 65 L47 65",
+        "M21 17 Q20 69 6 92",
+        "M69 8 L89 8 L78 37 Q91 48 88 69 Q86 79 79 71",
+        "M69 6 L69 95"
+      ],
       "practice": [
         "那"
       ]
@@ -1514,6 +1809,19 @@
       ],
       "name": "39 dé",
       "sound": "to get; complement particle (de); 11 strokes; radical 60 彳",
+      "stroke_paths": [
+        "M23 6 L9 37",
+        "M25 35 L4 71",
+        "M15 52 L15 95",
+        "M50 4 L50 29",
+        "M50 4 L82 4 L82 29",
+        "M50 16 L82 16",
+        "M50 28 L82 28",
+        "M42 42 L90 42",
+        "M37 62 L95 62",
+        "M78 49 L78 92 Q78 96 66 93",
+        "M51 71 L60 80"
+      ],
       "practice": [
         "得"
       ]
@@ -1553,6 +1861,11 @@
       ],
       "name": "40 yú",
       "sound": "at, in; 3 strokes; radical 7 二",
+      "stroke_paths": [
+        "M14 16 L86 16",
+        "M4 48 L96 48",
+        "M50 16 L50 88 Q50 97 34 90"
+      ],
       "practice": [
         "于"
       ]
@@ -1600,6 +1913,19 @@
       ],
       "name": "41 zhe",
       "sound": "continuous-aspect particle (zhe); 11 strokes; radical 109 目",
+      "stroke_paths": [
+        "M35 2 L41 4",
+        "M65 2 L58 4",
+        "M17 5 L83 5",
+        "M20 28 L80 28",
+        "M6 40 L94 40",
+        "M54 18 Q44 68 6 96",
+        "M44 52 L44 97",
+        "M44 52 L76 52 L76 97",
+        "M44 66 L76 66",
+        "M44 80 L76 80",
+        "M44 94 L76 94"
+      ],
       "practice": [
         "着"
       ]
@@ -1639,6 +1965,11 @@
       ],
       "name": "42 xià",
       "sound": "down, below; 3 strokes; radical 1 一",
+      "stroke_paths": [
+        "M4 12 L96 12",
+        "M46 12 L46 97",
+        "M54 38 L74 58"
+      ],
       "practice": [
         "下"
       ]
@@ -1672,6 +2003,14 @@
       ],
       "name": "43 zì",
       "sound": "self; from; 6 strokes; radical 132 自",
+      "stroke_paths": [
+        "M56 2 L44 14",
+        "M31 19 L31 96",
+        "M31 19 L69 19 L69 96",
+        "M31 44 L69 44",
+        "M31 68 L69 68",
+        "M31 91 L69 91"
+      ],
       "practice": [
         "自"
       ]
@@ -1711,6 +2050,11 @@
       ],
       "name": "44 zhī",
       "sound": "of (classical); it; 3 strokes; radical 4 丿",
+      "stroke_paths": [
+        "M46 2 L58 16",
+        "M18 32 L76 32 Q48 60 10 84",
+        "M10 84 Q40 92 96 95"
+      ],
       "practice": [
         "之"
       ]
@@ -1765,6 +2109,14 @@
       ],
       "name": "45 nián",
       "sound": "year; 6 strokes; radical 51 干",
+      "stroke_paths": [
+        "M34 3 Q28 20 8 36",
+        "M24 20 L86 20",
+        "M26 44 L78 44",
+        "M26 44 L26 70",
+        "M4 70 L96 70",
+        "M54 20 L54 97"
+      ],
       "practice": [
         "年"
       ]
@@ -1797,6 +2149,14 @@
       ],
       "name": "46 guò",
       "sound": "to pass; past-experience particle (guo); 6 strokes; radical 162 辵",
+      "stroke_paths": [
+        "M37 26 L91 26",
+        "M75 9 L75 66 Q75 72 64 67",
+        "M50 39 L58 51",
+        "M14 14 L24 24",
+        "M6 38 L24 38 L10 60 L24 64 Q24 78 8 86",
+        "M10 84 Q32 96 96 95"
+      ],
       "practice": [
         "过"
       ]
@@ -1846,6 +2206,13 @@
       ],
       "name": "47 fā",
       "sound": "to send out; to issue; 5 strokes; radical 29 又",
+      "stroke_paths": [
+        "M24 8 L20 32 L92 32",
+        "M50 4 Q42 70 6 96",
+        "M38 52 L80 52 Q62 82 30 96",
+        "M42 62 Q62 86 96 96",
+        "M68 6 L82 20"
+      ],
       "practice": [
         "发"
       ]
@@ -1865,8 +2232,13 @@
         "simplified": false,
         "residual_strokes": 3
       },
-      "stroke_order": "㇒ ㇐ ㇒ 口(3): the 厂-like top first, then 口.",
+      "stroke_order": "㇒ ㇒ ㇐ 口(3): the two left-falling strokes of the 厂-like top, then the horizontal, then 口.",
       "parts": [
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
         {
           "part": "㇒",
           "strokes": 1,
@@ -1878,17 +2250,20 @@
           "stroke": "horizontal"
         },
         {
-          "part": "㇒",
-          "strokes": 1,
-          "stroke": "left-falling"
-        },
-        {
           "part": "口",
           "strokes": 3
         }
       ],
       "name": "48 hòu",
       "sound": "after, behind; queen; 6 strokes; radical 30 口",
+      "stroke_paths": [
+        "M84 3 Q56 14 24 16",
+        "M24 16 Q24 70 4 96",
+        "M24 36 L94 36",
+        "M38 54 L38 96",
+        "M38 54 L86 54 L86 96",
+        "M38 90 L86 90"
+      ],
       "practice": [
         "后"
       ]
@@ -1921,6 +2296,15 @@
       ],
       "name": "49 zuò",
       "sound": "to do, to make; 7 strokes; radical 9 人",
+      "stroke_paths": [
+        "M28 6 Q22 40 5 62",
+        "M18 37 L18 95",
+        "M54 3 Q48 24 30 40",
+        "M46 22 L94 22",
+        "M54 22 L54 97",
+        "M54 48 L88 48",
+        "M54 74 L92 74"
+      ],
       "practice": [
         "作"
       ]
@@ -1964,6 +2348,15 @@
       ],
       "name": "50 lǐ",
       "sound": "inside; village; Chinese mile; 7 strokes; radical 166 里",
+      "stroke_paths": [
+        "M18 4 L18 56",
+        "M18 4 L82 4 L82 56",
+        "M18 30 L82 30",
+        "M18 54 L82 54",
+        "M50 4 L50 92",
+        "M14 73 L86 73",
+        "M4 94 L96 94"
+      ],
       "practice": [
         "里"
       ]
@@ -2013,6 +2406,13 @@
       ],
       "name": "51 yòng",
       "sound": "to use; 5 strokes; radical 101 用",
+      "stroke_paths": [
+        "M14 8 L14 70 Q12 88 4 97",
+        "M14 8 L86 8 L86 88 Q86 97 70 92",
+        "M14 36 L86 36",
+        "M14 62 L86 62",
+        "M50 8 L50 95"
+      ],
       "practice": [
         "用"
       ]
@@ -2045,6 +2445,20 @@
       ],
       "name": "52 dào",
       "sound": "way, road; to say; 12 strokes; radical 162 辵",
+      "stroke_paths": [
+        "M49 4 L54 12",
+        "M75 4 L70 12",
+        "M34 17 L90 17",
+        "M65 17 L58 26",
+        "M49 29 L49 76",
+        "M49 29 L75 29 L75 76",
+        "M49 44 L75 44",
+        "M49 59 L75 59",
+        "M49 74 L75 74",
+        "M14 14 L24 24",
+        "M6 38 L24 38 L10 60 L24 64 Q24 78 8 86",
+        "M10 84 Q32 96 96 95"
+      ],
       "practice": [
         "道"
       ]
@@ -2077,6 +2491,14 @@
       ],
       "name": "53 xíng",
       "sound": "to go; all right (xíng); row (háng); 6 strokes; radical 144 行",
+      "stroke_paths": [
+        "M24 6 L10 37",
+        "M26 35 L5 71",
+        "M16 52 L16 95",
+        "M49 17 L86 17",
+        "M40 45 L96 45",
+        "M75 45 L75 87 Q75 95 66 89"
+      ],
       "practice": [
         "行"
       ]
@@ -2109,6 +2531,16 @@
       ],
       "name": "54 suǒ",
       "sound": "place; that which; 8 strokes; radical 63 戶",
+      "stroke_paths": [
+        "M8 6 L44 6",
+        "M12 20 L42 20 L42 46",
+        "M12 46 L42 46",
+        "M12 20 Q12 74 2 96",
+        "M92 4 Q72 14 54 18",
+        "M54 18 Q54 72 42 96",
+        "M54 44 L96 44",
+        "M76 44 L76 97"
+      ],
       "practice": [
         "所"
       ]
@@ -2150,6 +2582,20 @@
       ],
       "name": "55 rán",
       "sound": "so, thus; -ly; 12 strokes; radical 86 火",
+      "stroke_paths": [
+        "M28 3 Q22 18 6 30",
+        "M22 14 L48 14 Q40 46 6 64",
+        "M20 28 L32 38",
+        "M18 44 L30 54",
+        "M46 28 L96 28",
+        "M72 4 Q68 46 44 66",
+        "M72 32 Q80 52 96 66",
+        "M80 6 L90 16",
+        "M16 78 L8 94",
+        "M36 80 L40 94",
+        "M58 80 L64 94",
+        "M78 78 L92 94"
+      ],
       "practice": [
         "然"
       ]
@@ -2182,6 +2628,18 @@
       ],
       "name": "56 jiā",
       "sound": "home, family; 10 strokes; radical 40 宀",
+      "stroke_paths": [
+        "M48 2 L56 11",
+        "M12 16 L10 30",
+        "M12 16 L88 16 Q86 23 80 30",
+        "M22 36 L78 36",
+        "M48 36 Q34 50 12 60",
+        "M44 46 Q66 62 56 88 Q52 97 40 90",
+        "M44 58 L14 76",
+        "M48 68 L10 94",
+        "M80 50 L60 64",
+        "M54 62 Q68 84 96 96"
+      ],
       "practice": [
         "家"
       ]
@@ -2214,6 +2672,17 @@
       ],
       "name": "57 zhǒng",
       "sound": "kind, type; seed; to plant (zhòng); 9 strokes; radical 115 禾",
+      "stroke_paths": [
+        "M39 6 Q27 15 11 19",
+        "M6 37 L46 37",
+        "M26 16 L26 95",
+        "M25 40 Q18 65 5 79",
+        "M29 48 L41 63",
+        "M62 30 L62 67",
+        "M62 30 L88 30 L88 67",
+        "M62 64 L88 64",
+        "M75 6 L75 95"
+      ],
       "practice": [
         "种"
       ]
@@ -2267,6 +2736,16 @@
       ],
       "name": "58 shì",
       "sound": "matter, affair; 8 strokes; radical 6 亅",
+      "stroke_paths": [
+        "M6 8 L94 8",
+        "M26 18 L26 36",
+        "M26 18 L74 18 L74 36",
+        "M26 33 L74 33",
+        "M20 48 L80 48 L80 74",
+        "M6 61 L94 61",
+        "M20 74 L80 74",
+        "M50 2 L50 88 Q50 97 36 90"
+      ],
       "practice": [
         "事"
       ]
@@ -2321,6 +2800,14 @@
       ],
       "name": "59 chéng",
       "sound": "to become; to accomplish; 6 strokes; radical 62 戈",
+      "stroke_paths": [
+        "M22 28 L92 26",
+        "M22 28 Q22 70 4 96",
+        "M22 50 L46 50 L43 78 Q41 86 32 80",
+        "M58 3 Q62 60 90 90 L93 72",
+        "M88 46 Q75 70 44 88",
+        "M74 5 L86 16"
+      ],
       "practice": [
         "成"
       ]
@@ -2365,6 +2852,12 @@
       ],
       "name": "60 fāng",
       "sound": "square; direction; place; 4 strokes; radical 70 方",
+      "stroke_paths": [
+        "M46 2 L56 15",
+        "M4 26 L96 26",
+        "M40 48 L80 48 L78 86 Q76 96 60 90",
+        "M40 26 Q38 72 6 96"
+      ],
       "practice": [
         "方"
       ]
@@ -2397,6 +2890,14 @@
       ],
       "name": "61 duō",
       "sound": "many, much; 6 strokes; radical 36 夕",
+      "stroke_paths": [
+        "M42 4 Q34 15 16 23",
+        "M34 12 L67 12 Q55 35 16 50",
+        "M35 24 L49 32",
+        "M52 44 Q42 57 21 66",
+        "M42 53 L81 53 Q66 79 21 96",
+        "M44 67 L60 76"
+      ],
       "practice": [
         "多"
       ]
@@ -2433,6 +2934,16 @@
       ],
       "name": "62 jīng",
       "sound": "to pass through; classic; 8 strokes; radical 120 纟",
+      "stroke_paths": [
+        "M23 5 L10 42 L23 38",
+        "M28 25 L8 77 L29 67",
+        "M7 94 L32 79",
+        "M49 8 L86 8 Q76 31 48 45",
+        "M58 20 Q70 37 91 45",
+        "M52 58 L90 58",
+        "M71 58 L71 92",
+        "M46 92 L96 92"
+      ],
       "practice": [
         "经"
       ]
@@ -2466,6 +2977,11 @@
       ],
       "name": "63 me",
       "sound": "question / suffix particle (me); 3 strokes; radical 4 丿",
+      "stroke_paths": [
+        "M46 3 Q36 24 12 40",
+        "M60 26 L22 86 L86 78",
+        "M66 56 L88 82"
+      ],
       "practice": [
         "么"
       ]
@@ -2498,6 +3014,13 @@
       ],
       "name": "64 qù",
       "sound": "to go; 5 strokes; radical 28 厶",
+      "stroke_paths": [
+        "M20 18 L80 18",
+        "M50 3 L50 50",
+        "M4 50 L96 50",
+        "M46 56 L18 92 L82 84",
+        "M66 68 L86 90"
+      ],
       "practice": [
         "去"
       ]
@@ -2530,6 +3053,16 @@
       ],
       "name": "65 fǎ",
       "sound": "law; method; 8 strokes; radical 85 水",
+      "stroke_paths": [
+        "M11 9 L17 24",
+        "M7 41 L14 56",
+        "M4 92 L18 63",
+        "M47 19 L85 19",
+        "M66 5 L66 50",
+        "M37 50 L95 50",
+        "M63 56 L46 90 L86 83",
+        "M76 67 L89 88"
+      ],
       "practice": [
         "法"
       ]
@@ -2577,6 +3110,16 @@
       ],
       "name": "66 xué",
       "sound": "to learn; 8 strokes; radical 39 子",
+      "stroke_paths": [
+        "M22 6 L30 20",
+        "M46 2 L52 16",
+        "M80 2 L66 20",
+        "M10 26 L10 42",
+        "M10 26 L90 26 Q88 34 80 42",
+        "M24 45 L74 45 Q61 55 50 61",
+        "M50 61 L50 91 Q50 96 37 92",
+        "M13 70 L87 70"
+      ],
       "practice": [
         "学"
       ]
@@ -2609,6 +3152,14 @@
       ],
       "name": "67 rú",
       "sound": "as, like; if; 6 strokes; radical 38 女",
+      "stroke_paths": [
+        "M27 7 L12 59 Q27 72 42 94",
+        "M37 27 Q28 70 8 90",
+        "M4 51 L48 40",
+        "M64 30 L64 77",
+        "M64 30 L90 30 L90 77",
+        "M64 74 L90 74"
+      ],
       "practice": [
         "如"
       ]
@@ -2641,6 +3192,18 @@
       ],
       "name": "68 dōu, dū",
       "sound": "all (dōu); capital city (dū); 10 strokes; radical 163 邑",
+      "stroke_paths": [
+        "M13 19 L45 19",
+        "M29 5 L29 38",
+        "M4 38 L57 38",
+        "M54 23 Q36 50 10 67",
+        "M19 58 L19 95",
+        "M19 58 L46 58 L46 95",
+        "M19 76 L46 76",
+        "M19 91 L46 91",
+        "M72 8 L89 8 L80 37 Q92 48 89 69 Q87 79 81 71",
+        "M72 6 L72 95"
+      ],
       "practice": [
         "都"
       ]
@@ -2678,6 +3241,14 @@
       ],
       "name": "69 tóng",
       "sound": "same; together; 6 strokes; radical 30 口",
+      "stroke_paths": [
+        "M10 4 L10 97",
+        "M10 4 L90 4 L90 88 Q90 97 76 92",
+        "M30 26 L70 26",
+        "M32 44 L32 74",
+        "M32 44 L68 44 L68 74",
+        "M32 69 L68 69"
+      ],
       "practice": [
         "同"
       ]
@@ -2710,6 +3281,16 @@
       ],
       "name": "70 xiàn",
       "sound": "to appear; present; 8 strokes; radical 96 玉",
+      "stroke_paths": [
+        "M6 18 L32 18",
+        "M7 50 L31 50",
+        "M19 18 L19 76",
+        "M4 89 L35 69",
+        "M53 9 L53 62",
+        "M53 9 L87 9 L87 62",
+        "M68 23 Q68 72 45 95",
+        "M77 27 L77 83 Q77 92 85 92 L94 92 L96 77"
+      ],
       "practice": [
         "现"
       ]
@@ -2753,6 +3334,14 @@
       ],
       "name": "71 dāng",
       "sound": "to act as; ought; when; 6 strokes; radical 58 彐",
+      "stroke_paths": [
+        "M50 2 L50 30",
+        "M22 8 L32 26",
+        "M78 6 L66 26",
+        "M14 40 L86 40 L86 95",
+        "M20 66 L86 66",
+        "M10 92 L86 92"
+      ],
       "practice": [
         "当"
       ]
@@ -2789,6 +3378,15 @@
       ],
       "name": "72 méi",
       "sound": "not have; not; 7 strokes; radical 85 水",
+      "stroke_paths": [
+        "M10 9 L16 24",
+        "M7 41 L13 56",
+        "M4 92 L17 63",
+        "M48 8 Q48 32 36 44",
+        "M48 8 L74 8 L74 28 Q74 36 92 36",
+        "M38 52 L84 52 Q66 82 34 96",
+        "M42 62 Q62 86 96 96"
+      ],
       "practice": [
         "没"
       ]
@@ -2821,6 +3419,14 @@
       ],
       "name": "73 dòng",
       "sound": "to move; 6 strokes; radical 19 力",
+      "stroke_paths": [
+        "M13 18 L41 18",
+        "M5 43 L49 43",
+        "M25 43 L12 82 L43 76",
+        "M35 61 L45 81",
+        "M56 31 L92 31 L92 86 Q91 95 82 88",
+        "M76 6 Q75 60 56 94"
+      ],
       "practice": [
         "动"
       ]
@@ -2890,6 +3496,17 @@
       ],
       "name": "74 miàn",
       "sound": "face; surface; side; 9 strokes; radical 176 面",
+      "stroke_paths": [
+        "M4 6 L96 6",
+        "M54 6 L42 22",
+        "M10 24 L10 97",
+        "M10 24 L90 24 L90 97",
+        "M38 24 L38 92",
+        "M62 24 L62 92",
+        "M38 48 L62 48",
+        "M38 70 L62 70",
+        "M10 92 L90 92"
+      ],
       "practice": [
         "面"
       ]
@@ -2922,6 +3539,18 @@
       ],
       "name": "75 qǐ",
       "sound": "to rise, to start; 10 strokes; radical 156 走",
+      "stroke_paths": [
+        "M12 18 L48 18",
+        "M30 3 L30 36",
+        "M4 36 L54 36",
+        "M28 48 L28 76",
+        "M28 58 L46 58",
+        "M18 52 Q14 70 4 80",
+        "M10 70 Q40 92 96 95",
+        "M56 24 L88 24 L88 50",
+        "M56 50 L88 50",
+        "M56 50 L56 70 Q56 80 70 80 L90 80 L94 66"
+      ],
       "practice": [
         "起"
       ]
@@ -2970,6 +3599,17 @@
       ],
       "name": "76 kàn",
       "sound": "to look, to see; 9 strokes; radical 109 目",
+      "stroke_paths": [
+        "M82 3 Q52 12 18 15",
+        "M24 26 L80 26",
+        "M6 40 L94 40",
+        "M46 15 Q36 62 4 92",
+        "M44 54 L44 97",
+        "M44 54 L74 54 L74 97",
+        "M44 68 L74 68",
+        "M44 81 L74 81",
+        "M44 94 L74 94"
+      ],
       "practice": [
         "看"
       ]
@@ -3023,6 +3663,16 @@
       ],
       "name": "77 dìng",
       "sound": "to fix, to decide; certain; 8 strokes; radical 40 宀",
+      "stroke_paths": [
+        "M48 2 L56 11",
+        "M12 16 L10 30",
+        "M12 16 L88 16 Q86 23 80 30",
+        "M24 42 L76 42",
+        "M48 42 L48 84",
+        "M48 62 L74 62",
+        "M30 56 Q28 82 8 92",
+        "M30 76 Q52 96 96 96"
+      ],
       "practice": [
         "定"
       ]
@@ -3067,6 +3717,12 @@
       ],
       "name": "78 tiān",
       "sound": "sky, heaven; day; 4 strokes; radical 37 大",
+      "stroke_paths": [
+        "M16 18 L84 18",
+        "M4 46 L96 46",
+        "M50 18 Q48 72 6 96",
+        "M52 54 Q64 82 96 96"
+      ],
       "practice": [
         "天"
       ]
@@ -3099,6 +3755,12 @@
       ],
       "name": "79 fēn",
       "sound": "to divide; minute; part; 4 strokes; radical 18 刀",
+      "stroke_paths": [
+        "M38 5 Q28 26 4 42",
+        "M60 5 Q72 28 96 42",
+        "M24 50 L80 50 L78 88 Q76 97 60 92",
+        "M48 50 Q45 80 14 96"
+      ],
       "practice": [
         "分"
       ]
@@ -3131,6 +3793,15 @@
       ],
       "name": "80 hái",
       "sound": "still, yet (hái); to return (huán); 7 strokes; radical 162 辵",
+      "stroke_paths": [
+        "M36 11 L90 11",
+        "M67 11 Q57 34 36 49",
+        "M63 28 L63 70",
+        "M68 35 L84 48",
+        "M14 14 L24 24",
+        "M6 38 L24 38 L10 60 L24 64 Q24 78 8 86",
+        "M10 84 Q32 96 96 95"
+      ],
       "practice": [
         "还"
       ]
@@ -3163,6 +3834,15 @@
       ],
       "name": "81 jìn",
       "sound": "to enter; to advance; 7 strokes; radical 162 辵",
+      "stroke_paths": [
+        "M38 24 L88 24",
+        "M34 45 L92 45",
+        "M53 9 Q53 53 38 69",
+        "M73 9 L73 70",
+        "M14 14 L24 24",
+        "M6 38 L24 38 L10 60 L24 64 Q24 78 8 86",
+        "M10 84 Q32 96 96 95"
+      ],
       "practice": [
         "进"
       ]
@@ -3195,6 +3875,14 @@
       ],
       "name": "82 hǎo",
       "sound": "good, well; 6 strokes; radical 38 女",
+      "stroke_paths": [
+        "M26 7 L12 59 Q26 72 40 94",
+        "M36 27 Q27 70 8 90",
+        "M4 51 L46 40",
+        "M57 12 L88 12 Q80 28 73 38",
+        "M73 38 L73 87 Q73 95 65 89",
+        "M50 57 L94 49"
+      ],
       "practice": [
         "好"
       ]
@@ -3234,6 +3922,11 @@
       ],
       "name": "83 xiǎo",
       "sound": "small; 3 strokes; radical 42 小",
+      "stroke_paths": [
+        "M50 3 L50 88 Q50 97 36 90",
+        "M28 34 Q22 60 6 76",
+        "M72 36 L86 64"
+      ],
       "practice": [
         "小"
       ]
@@ -3270,6 +3963,18 @@
       ],
       "name": "84 bù",
       "sound": "part, section; ministry; 10 strokes; radical 163 邑",
+      "stroke_paths": [
+        "M30 3 L36 13",
+        "M8 19 L60 19",
+        "M18 27 L26 43",
+        "M48 25 L38 45",
+        "M4 50 L62 48",
+        "M18 60 L18 95",
+        "M18 60 L48 60 L48 95",
+        "M18 92 L48 92",
+        "M72 8 L89 8 L80 37 Q92 48 89 69 Q87 79 81 71",
+        "M72 6 L72 95"
+      ],
       "practice": [
         "部"
       ]
@@ -3334,6 +4039,16 @@
       ],
       "name": "85 qí",
       "sound": "his, her, its, their; 8 strokes; radical 12 八",
+      "stroke_paths": [
+        "M8 20 L92 20",
+        "M30 4 L30 72",
+        "M70 4 L70 72",
+        "M30 38 L70 38",
+        "M30 55 L70 55",
+        "M4 72 L96 72",
+        "M38 80 Q28 90 14 96",
+        "M62 80 L84 96"
+      ],
       "practice": [
         "其"
       ]
@@ -3366,6 +4081,16 @@
       ],
       "name": "86 xiē",
       "sound": "some, a few; 8 strokes; radical 7 二",
+      "stroke_paths": [
+        "M30 3 L30 52",
+        "M30 25 L48 25",
+        "M12 22 L12 55",
+        "M8 58 L50 47",
+        "M90 18 L58 33",
+        "M60 3 L60 45 Q60 55 72 55 L92 55 L95 45",
+        "M20 70 L80 70",
+        "M4 93 L96 93"
+      ],
       "practice": [
         "些"
       ]
@@ -3399,6 +4124,13 @@
       ],
       "name": "87 zhǔ",
       "sound": "master, host; main; 5 strokes; radical 3 丶",
+      "stroke_paths": [
+        "M46 2 L58 14",
+        "M14 24 L86 24",
+        "M20 56 L80 56",
+        "M50 24 L50 92",
+        "M4 92 L96 92"
+      ],
       "practice": [
         "主"
       ]
@@ -3431,6 +4163,18 @@
       ],
       "name": "88 yàng",
       "sound": "kind, appearance; 10 strokes; radical 75 木",
+      "stroke_paths": [
+        "M4 29 L42 29",
+        "M23 5 L23 95",
+        "M22 33 Q15 62 4 77",
+        "M26 44 L36 58",
+        "M60 7 L65 19",
+        "M86 7 L79 20",
+        "M51 27 L93 27",
+        "M53 47 L91 47",
+        "M48 70 L96 70",
+        "M72 27 L72 95"
+      ],
       "practice": [
         "样"
       ]
@@ -3463,6 +4207,19 @@
       ],
       "name": "89 lǐ",
       "sound": "reason, principle; to manage; 11 strokes; radical 96 玉",
+      "stroke_paths": [
+        "M6 18 L31 18",
+        "M7 50 L29 50",
+        "M18 18 L18 76",
+        "M4 89 L33 69",
+        "M50 8 L50 57",
+        "M50 8 L88 8 L88 57",
+        "M50 32 L88 32",
+        "M50 55 L88 55",
+        "M69 8 L69 89",
+        "M48 73 L90 73",
+        "M42 94 L96 90"
+      ],
       "practice": [
         "理"
       ]
@@ -3507,6 +4264,12 @@
       ],
       "name": "90 xīn",
       "sound": "heart, mind; 4 strokes; radical 61 心",
+      "stroke_paths": [
+        "M14 44 L8 72",
+        "M28 28 Q30 96 86 84 L80 64",
+        "M46 14 L58 32",
+        "M78 30 L94 52"
+      ],
       "practice": [
         "心"
       ]
@@ -3539,6 +4302,14 @@
       ],
       "name": "91 tā",
       "sound": "she, her; 6 strokes; radical 38 女",
+      "stroke_paths": [
+        "M25 7 L11 59 Q25 72 39 94",
+        "M34 27 Q26 70 8 90",
+        "M4 51 L44 40",
+        "M49 45 L87 32 L86 60 Q85 69 79 63",
+        "M69 12 L69 74",
+        "M56 21 L56 79 Q56 90 66 90 L90 90 L93 74"
+      ],
       "practice": [
         "她"
       ]
@@ -3572,6 +4343,13 @@
       ],
       "name": "92 běn",
       "sound": "root, origin; measure word for books; 5 strokes; radical 75 木",
+      "stroke_paths": [
+        "M4 30 L96 30",
+        "M50 3 L50 97",
+        "M48 32 Q30 64 4 80",
+        "M52 32 Q70 64 96 80",
+        "M28 74 L72 74"
+      ],
       "practice": [
         "本"
       ]
@@ -3608,6 +4386,17 @@
       ],
       "name": "93 qián",
       "sound": "front, before; 9 strokes; radical 18 刀",
+      "stroke_paths": [
+        "M33 3 L40 5",
+        "M67 2 L58 5",
+        "M13 6 L87 6",
+        "M19 33 L19 96",
+        "M19 33 L46 33 L46 90 Q46 96 40 93",
+        "M19 54 L46 54",
+        "M19 73 L46 73",
+        "M68 42 L68 78",
+        "M87 32 L87 90 Q87 96 81 91"
+      ],
       "practice": [
         "前"
       ]
@@ -3652,6 +4441,12 @@
       ],
       "name": "94 kāi",
       "sound": "to open; 4 strokes; radical 55 廾",
+      "stroke_paths": [
+        "M14 18 L86 18",
+        "M4 50 L96 50",
+        "M34 18 Q34 72 8 96",
+        "M66 18 L66 97"
+      ],
       "practice": [
         "开"
       ]
@@ -3684,6 +4479,15 @@
       ],
       "name": "95 dàn",
       "sound": "but; 7 strokes; radical 9 人",
+      "stroke_paths": [
+        "M28 6 Q22 40 5 62",
+        "M18 37 L18 95",
+        "M52 10 L52 62",
+        "M52 10 L86 10 L86 62",
+        "M52 35 L86 35",
+        "M52 60 L86 60",
+        "M42 89 L96 89"
+      ],
       "practice": [
         "但"
       ]
@@ -3727,6 +4531,14 @@
       ],
       "name": "96 yīn",
       "sound": "cause; because; 6 strokes; radical 31 囗",
+      "stroke_paths": [
+        "M8 4 L8 97",
+        "M8 4 L92 4 L92 97",
+        "M24 40 L76 40",
+        "M50 18 Q46 64 24 80",
+        "M52 48 Q62 70 78 80",
+        "M8 92 L92 92"
+      ],
       "practice": [
         "因"
       ]
@@ -3759,6 +4571,13 @@
       ],
       "name": "97 zhǐ",
       "sound": "only (zhǐ); measure word (zhī); 5 strokes; radical 30 口",
+      "stroke_paths": [
+        "M22 5 L22 55",
+        "M22 5 L78 5 L78 55",
+        "M22 50 L78 50",
+        "M36 68 L10 95",
+        "M64 68 L90 95"
+      ],
       "practice": [
         "只"
       ]
@@ -3791,6 +4610,12 @@
       ],
       "name": "98 cóng",
       "sound": "from; to follow; 4 strokes; radical 9 人",
+      "stroke_paths": [
+        "M30 6 Q28 52 4 88",
+        "M28 46 L44 64",
+        "M70 4 Q66 54 44 92",
+        "M70 44 Q78 78 96 94"
+      ],
       "practice": [
         "从"
       ]
@@ -3823,6 +4648,21 @@
       ],
       "name": "99 xiǎng",
       "sound": "to think; to want; 13 strokes; radical 61 心",
+      "stroke_paths": [
+        "M4 19 L42 19",
+        "M23 4 L23 62",
+        "M22 22 Q15 40 4 50",
+        "M26 29 L36 38",
+        "M60 6 L60 58",
+        "M60 6 L84 6 L84 58",
+        "M60 23 L84 23",
+        "M60 39 L84 39",
+        "M60 56 L84 56",
+        "M21 79 L17 88",
+        "M33 74 Q35 97 81 93 L76 86",
+        "M48 69 L58 75",
+        "M74 74 L87 82"
+      ],
       "practice": [
         "想"
       ]
@@ -3855,6 +4695,16 @@
       ],
       "name": "100 shí",
       "sound": "real, true; 8 strokes; radical 40 宀",
+      "stroke_paths": [
+        "M48 2 L56 11",
+        "M12 16 L10 30",
+        "M12 16 L88 16 Q86 23 80 30",
+        "M30 36 L40 46",
+        "M28 52 L38 62",
+        "M4 70 L96 70",
+        "M60 30 Q56 76 8 97",
+        "M62 82 L82 96"
+      ],
       "practice": [
         "实"
       ]
@@ -3870,6 +4720,13 @@
         "sound": "question particle",
         "translit": "hū",
         "formation": "5 strokes: radical 4 丿 plus 4 more (Unihan kRSUnicode and kTotalStrokes, Unicode 14.0).",
+        "stroke_paths": [
+          "M82 3 Q56 12 24 16",
+          "M28 26 L38 40",
+          "M72 24 L62 40",
+          "M4 52 L96 52",
+          "M50 16 L50 88 Q50 97 36 90"
+        ],
         "practice": [
           "乎"
         ]
@@ -3881,6 +4738,11 @@
         "sound": "practise",
         "translit": "xí",
         "formation": "3 strokes: radical 5 乙 plus 2 more (Unihan kRSUnicode and kTotalStrokes, Unicode 14.0).",
+        "stroke_paths": [
+          "M14 10 L86 10 L86 88 Q86 97 70 92",
+          "M26 30 L46 46",
+          "M14 82 L74 56"
+        ],
         "practice": [
           "习"
         ]
@@ -3892,6 +4754,14 @@
         "sound": "also",
         "translit": "yì",
         "formation": "6 strokes: radical 8 亠 plus 4 more (Unihan kRSUnicode and kTotalStrokes, Unicode 14.0).",
+        "stroke_paths": [
+          "M46 2 L56 13",
+          "M4 22 L96 22",
+          "M36 32 Q36 60 22 76",
+          "M64 32 L64 88 Q64 97 50 90",
+          "M18 54 L6 78",
+          "M78 52 L94 76"
+        ],
         "practice": [
           "亦"
         ]
@@ -3903,6 +4773,16 @@
         "sound": "know",
         "translit": "zhī",
         "formation": "8 strokes: radical 111 矢 plus 3 more (Unihan kRSUnicode and kTotalStrokes, Unicode 14.0).",
+        "stroke_paths": [
+          "M26 3 Q20 18 8 28",
+          "M14 22 L48 22",
+          "M4 50 L50 46",
+          "M30 22 Q28 70 6 96",
+          "M32 60 L48 84",
+          "M61 28 L61 77",
+          "M61 28 L91 28 L91 77",
+          "M61 74 L91 74"
+        ],
         "practice": [
           "知"
         ]
@@ -3914,6 +4794,14 @@
         "sound": "name",
         "translit": "míng",
         "formation": "6 strokes: radical 30 口 plus 3 more (Unihan kRSUnicode and kTotalStrokes, Unicode 14.0).",
+        "stroke_paths": [
+          "M44 3 Q32 22 8 36",
+          "M34 16 L78 16 Q60 48 8 70",
+          "M36 36 L50 48",
+          "M38 57 L38 94",
+          "M38 57 L78 57 L78 94",
+          "M38 92 L78 92"
+        ],
         "practice": [
           "名"
         ]
@@ -3925,6 +4813,19 @@
         "sound": "constant, ordinary",
         "translit": "cháng",
         "formation": "11 strokes: radical 50 巾 plus 8 more (Unihan kRSUnicode and kTotalStrokes, Unicode 14.0).",
+        "stroke_paths": [
+          "M50 2 L50 18",
+          "M28 6 L36 18",
+          "M74 5 L64 18",
+          "M10 24 L10 38",
+          "M10 24 L90 24 Q88 31 82 38",
+          "M32 34 L32 52",
+          "M32 34 L68 34 L68 52",
+          "M32 49 L68 49",
+          "M22 60 L22 88",
+          "M22 60 L80 60 L80 86 Q80 94 68 90",
+          "M50 52 L50 97"
+        ],
         "practice": [
           "常"
         ]
@@ -3936,6 +4837,16 @@
         "sound": "not",
         "translit": "fēi",
         "formation": "8 strokes: radical 175 非 plus 0 more (Unihan kRSUnicode and kTotalStrokes, Unicode 14.0).",
+        "stroke_paths": [
+          "M36 4 L36 66 Q34 86 18 97",
+          "M8 26 L36 26",
+          "M8 48 L36 48",
+          "M4 80 L36 70",
+          "M64 4 L64 97",
+          "M64 26 L94 26",
+          "M64 48 L92 48",
+          "M64 72 L96 72"
+        ],
         "practice": [
           "非"
         ]
@@ -3992,7 +4903,7 @@
       "45 年 nián - 6 strokes, radical 51 干: ㇒ ㇐ ㇐ ㇑ ㇐ ㇑: top to bottom, the long vertical last.",
       "46 过 guò - 6 strokes, radical 162 辵: 寸(3) 辶(3): the walk enclosure 辶 last.",
       "47 发 fā - 5 strokes, radical 29 又: (bent stroke) ㇒ ㇇ ㇏ ㇔: the short bent stroke at the top left, the long left-falling stroke, 又 (horizontal-left-falling, right-falling), the dot last.",
-      "48 后 hòu - 6 strokes, radical 30 口: ㇒ ㇐ ㇒ 口(3): the 厂-like top first, then 口.",
+      "48 后 hòu - 6 strokes, radical 30 口: ㇒ ㇒ ㇐ 口(3): the two left-falling strokes of the 厂-like top, then the horizontal, then 口.",
       "49 作 zuò - 7 strokes, radical 9 人: 亻(2) 乍(5): left before right.",
       "50 里 lǐ - 7 strokes, radical 166 里: 日(4) ㇑ ㇐ ㇐: 日, then the vertical through it, then the two horizontals.",
       "51 用 yòng - 5 strokes, radical 101 用: ㇒ ㇆ ㇐ ㇐ ㇑: left-falling, hooked frame, horizontals, the centre vertical last.",
