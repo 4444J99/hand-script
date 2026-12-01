@@ -21,7 +21,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
 ### Repository Layout
 
 - `docs/perplexity/` — Verbatim preserved Space artifacts (`HS-M001-project-manifest.md`, `HS-M001-inventory.json`, `HS-F001-F002-preservation-report.md`) and `PROVENANCE.md` with verified SHA-256 digests.
-- `src/hand_script/data/` — Eleven structured JSON registries, plus twenty-six alphabet
+- `src/hand_script/data/` — Twelve structured JSON registries, plus twenty-six alphabet
   data files (`arabic.json`, `armenian.json`, `bengali.json`, `cherokee.json`,
   `coptic.json`, `cyrillic.json`, `devanagari.json`, `elder-futhark.json`,
   `ethiopic.json`, `georgian.json`, `greek.json`, `hangul.json`, `hanzi.json`,
@@ -84,6 +84,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
     copy passage: Virgil, Ecl. 10.69; John 1:1 and Genesis 1:1 in the Vulgate (Weber);
     Chaucer, General Prologue 1-2 (Riverside); and the Gettysburg Address.
   - `lookalikes.json` (`hand-script.lookalikes/1`): 192 cross-script look-alike letter pairs rated `high` / `medium` / `low`. Each of the 253 script pairs either lists its look-alikes or is marked clear.
+  - `confusables.json` (`hand-script.confusables/1`): letters of one script that a learner mixes up, for every alphabet data file. Each set gives its letters, what tells them apart and the cited teaching work whose letter table teaches them (22 works); where a data file's formation note records the distinguishing feature, the set's note agrees with it. Georgian and Cherokee have no set yet and say why.
   - `writing_conventions.json` (`hand-script.conventions/1`): numerals, punctuation and dates for every alphabet data file. It has 24 entries covering all 26 files: Japanese covers hiragana and katakana, and Chinese covers the Hanzi and the Kangxi radicals. Each entry gives:
     - the native numeral system or systems, with every sign and its value, how numbers are composed, and worked examples;
     - the punctuation marks, each with its Unicode character name, and the spacing conventions, with examples;
@@ -161,6 +162,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
     that text in each script outside Latin, Greek and Cyrillic is set in a stack naming a
     font that covers it. Every page body falls back through one Noto face per script.
   - `coverage.py`: Per-script coverage. For every alphabet data file (and each writing system with no file) it lists what is still missing of the seven things every script should have: formation notes, founding passages with a cited edition, a word-for-word gloss, joining data, numerals, a full weekly-packet entry and stroke diagrams. It generates the list in `docs/COVERAGE.md`, which also says which gaps were filled and from what standards, and why the rest stay open.
+  - `confusables.py`: Confusable letters within one script (`hand-script confusables`): the cited sets from `confusables.json`, plus sets computed from the stroke paths, from Unicode decomposition and from Ogham's stroke counts; the tell-apart sheet, the minimal-pairs sheet and the review pack weighted by the practice log's `confused` entries.
   - `answer_keys.py`: The answer key to every exercise the generators make, one
     `<id>-key.html` per script, written by `sheets` beside the exercises and on the same
     paper. It walks the same data in the same order as each exercise: the letter sheet
@@ -172,7 +174,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
     translation of every passage). Rows are numbered in each sheet's order.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
 - `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`, `typology-atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), the numerals, punctuation and dates sheet for every file (`<id>-conventions.html`), the joining sheet of each script written joined (`<id>-joining.html`), the answer key to every exercise of each file (`<id>-key.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), the joining data, word analysis and joining sheets (`test_joining.py`), the per-script vocabulary, its roots, sheets and packet drill (`test_vocabulary.py`), transliteration both ways: round trips of every drilled word and passage, standard values, grading, layout and print audit (`test_transliterate.py`), the per-script coverage list kept identical to `docs/COVERAGE.md` (`test_coverage.py`), the review pages: their mix, determinism, answers, key placement and print audit (`test_review.py`), the typology atlas: every registry script, its seven properties and worked examples (`test_typology_atlas.py`), and print quality: every generated page audited at A4 and US Letter, the audit's own fault cases, and `--paper` on every sheet command (`test_print_quality.py`), and the answer keys: every exercise type of every script has one, matching its sheet item for item, at both paper sizes (`test_answer_keys.py`).
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), the joining data, word analysis and joining sheets (`test_joining.py`), the per-script vocabulary, its roots, sheets and packet drill (`test_vocabulary.py`), transliteration both ways: round trips of every drilled word and passage, standard values, grading, layout and print audit (`test_transliterate.py`), the per-script coverage list kept identical to `docs/COVERAGE.md` (`test_coverage.py`), the review pages: their mix, determinism, answers, key placement and print audit (`test_review.py`), the typology atlas: every registry script, its seven properties and worked examples (`test_typology_atlas.py`), the confusable letters: registry, computed sets, minimal pairs, the log-weighted review pack, sheets and CLI (`test_confusables.py`, with the fixture log `tests/fixtures/confused-log.jsonl`), and print quality: every generated page audited at A4 and US Letter, the audit's own fault cases, and `--paper` on every sheet command (`test_print_quality.py`), and the answer keys: every exercise type of every script has one, matching its sheet item for item, at both paper sizes (`test_answer_keys.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -274,7 +276,7 @@ Each page carries its number and section name at the outer foot.
 
 Every command that writes a sheet takes `--paper a4` (the default) or `--paper letter`:
 `sheets`, `hand-sheet`, `glyph-sheet`, `practice-sheet`, `render-atlas`, `daily`,
-`translate`, `vocab`, `typology-atlas`, `plan`, `concept-sheet`, `do-not-confuse`, `packet`, `report`, `next` and
+`translate`, `vocab`, `confusables`, `typology-atlas`, `plan`, `concept-sheet`, `do-not-confuse`, `packet`, `report`, `next` and
 `site`. The workbook already comes in both sizes (`workbook --paper a4|letter|both`).
 
 ```bash
@@ -348,7 +350,7 @@ boxes to write it joined.
 ```
 
 `site` writes, flat into one folder, every page the other commands make from the data:
-the letter, line-copy, forms, family-tree, joining and numerals/punctuation/dates sheets of every alphabet data file, both
+the letter, line-copy, forms, family-tree, joining and numerals/punctuation/dates sheets of every alphabet data file, its vocabulary list and self-test, its confusable-letter tell-apart, minimal-pairs and (unweighted) review sheets, both
 workbooks (A4 and US Letter) of every file, one daily copy-and-translate page per file
 (the daily pages for the days from `--date` through one full rotation of the scripts),
 the exemplar glyph sheet of every writing system in `scripts.json`, the Latin hand
@@ -538,6 +540,61 @@ derived from it), and a word with no such link shows a dash. The self-test has t
 parts, word to meaning and meaning to word, with the answers in a right-hand column
 to fold under along the dashed line. Both sheets are in the static site
 (`<id>-vocabulary.html`, `<id>-vocab-test.html`).
+
+## Confusable letters
+
+```bash
+.venv/bin/hand-script confusables katakana                      # the sets, as text
+.venv/bin/hand-script confusables katakana --json
+.venv/bin/hand-script confusables arabic --sheet tell-apart -o arabic-confusables.html
+.venv/bin/hand-script confusables arabic --sheet minimal-pairs -o arabic-minimal-pairs.html
+# Log a mix-up as you practise, then print a review pack weighted by the log
+.venv/bin/hand-script log add katakana --minutes 10 --confused シ/ツ --confused ソ/ン
+.venv/bin/hand-script confusables katakana --sheet review --date 2026-12-01 --sets 6 -o review.html
+```
+
+A confusable set is two or more letters of one data file that a learner mixes up. The
+sets come from four places, and every sheet says which:
+
+- **Taught as look-alikes** (`confusables.json`): what tells the letters apart and the
+  cited work whose letter table teaches them (Pratico & Van Pelt for Hebrew, *Alif Baa*
+  for Arabic, Haas for Thai, Heisig for the kana ...). Where the data file's formation
+  note records the feature (the gap in ה, the notch in ต, the pointed bowl of ƿ, the dot
+  of ܕ / ܪ), the set's note agrees with it.
+- **Computed from the stroke paths** (kana, Hangul): every letter is resampled to 32
+  points spaced evenly along its strokes on the 100 x 100 grid, and two letters are a
+  pair when the symmetric chamfer distance between the point sets is at most 4 grid
+  units, or at most 1 after one is mirrored (ㅏ / ㅓ, ㅗ / ㅜ). Without being told, it
+  finds る / ろ, ぬ / め, は / ほ, ソ / ン and ク / タ, and adds pairs no book lists here (フ / ワ,
+  ㅐ / ㅒ).
+- **Computed from Unicode decomposition**: one letter is the other plus combining marks
+  (е / ё, и / й, ড / ড়, ا / أ).
+- **Computed from stroke counts**: Ogham letters of one aicme whose counts differ by one.
+
+A computed pair that a cited set already holds is not repeated; the set lists it as
+evidence. Georgian and Cherokee have no set yet: no stroke data, no letter differing by a
+mark, and no checked teaching table; their sheets say so.
+
+Three sheets per script, all in the static site:
+
+- **Tell apart** (`<id>-confusables.html`): each set with its letters large, name and
+  sound, what tells them apart and the source, then a practice row per letter.
+- **Minimal pairs** (`<id>-minimal-pairs.html`): A, every pair of letters in a set, to
+  circle the one named; B, words from the founding-text passages beside the same word
+  with one confusable letter swapped (Hangul letters are swapped inside the syllable
+  block), to pick the real word and copy it. Answers and sources on the last page.
+- **Review pack** (`<id>-confusables-review.html`): for each chosen set, a reading drill
+  (letters to name) and a writing drill (names to write), answers on the last page. Log
+  entries may carry `confused`, pairs such as `"シ/ツ"` from `log add --confused`; each
+  logged confusion up to `--date` adds to the weight of the set holding both letters
+  (twice if it is under 30 days old), the heaviest `--sets` sets (default 8) come first
+  with the longest drills, and a logged pair in no set becomes a set of its own. A log
+  entry counts when it names the file, or its alias when the alias has no file of its
+  own (`kana` for hiragana and katakana). The command only reads the log and refuses an
+  output path that is the log. The site's copy reads no log, so it is unweighted.
+
+The drill order comes from SHA-256 of the script, the date and the set, so the same log
+and date give the same pack.
 
 ## Daily copy-and-translate page
 
@@ -771,6 +828,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `glyph-sheet ID` | Render an exemplar glyph sheet | `--boxes N` (default 10), `-o/--output FILE` |
 | `practice-sheet` | Render the canonical opening-passage sheet | `--ref REF` (repeatable), `--rows N` (1–5, default 2), `-o/--output FILE` |
 | `render-atlas` | Render the standalone comparative atlas | `-o/--output FILE` |
+| `confusables ID` | Letters of one script a learner mixes up: list them, or write the tell-apart, minimal-pairs or log-weighted review sheet | `--sheet tell-apart\|minimal-pairs\|review`, `--file LOG`, `--date YYYY-MM-DD`, `--sets N` (default 8), `--json`, `-o/--output FILE` |
 | `typology-atlas` | Typology atlas: one-page matrix of every registry writing system, then a page per system with worked examples | `-o/--output FILE` |
 | `founding-texts` | Founding text, edition, public-domain status, and glossed passage per pathway | `--language ID`, `--unverified`, `--json` |
 | `concept [ID]` | List concept groups, or show one concept grouped by script | `--json` |
@@ -791,7 +849,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `translate ID` | Three-stage translation sheet per glossed passage: blank gloss, first-letter hints with a vocabulary box, interlinear answer key | `--passage N` (1-based; default all), `-o/--output FILE` |
 | `vocab ID` | Vocabulary of the file's founding-text passages: word list with glosses, roots and lines, or the fold-over self-test | `--test`, `--json`, `-o/--output FILE` |
 | `packet ID\|all` | Write weekly packet HTML | `--out DIR` (default `packets`), `--file LOG`, `--date YYYY-MM-DD` |
-| `log add ID` | Append one sitting to the practice log | `--minutes`, `--characters`, `--lines`, `--focus`, `--note`, `--date` |
+| `log add ID` | Append one sitting to the practice log | `--minutes`, `--characters`, `--lines`, `--focus`, `--note`, `--confused A/B` (repeatable), `--date` |
 | `log summary` | Show totals, per-script totals, and streaks | Use `log --file PATH` before `add` or `summary` |
 
 `sheets` and `packet` take alphabet-data IDs (the JSON files with a `letters`
