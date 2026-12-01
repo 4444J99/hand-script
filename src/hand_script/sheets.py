@@ -209,7 +209,8 @@ def sheet_kinds(script: dict) -> list[tuple[str, Callable[[dict], str]]]:
 
     Letters and copy always; forms and family tree when the data has them; the
     joining sheet when `joining.json` covers the script; the numerals, punctuation
-    and dates sheet when `writing_conventions.json` covers it.
+    and dates sheet when `writing_conventions.json` covers it. The answer key to all
+    of them (and to the translation practice) comes last, from `answer_keys`.
     """
     kinds: list[tuple[str, Callable[[dict], str]]] = [
         ("letters", letter_sheet),
@@ -226,6 +227,9 @@ def sheet_kinds(script: dict) -> list[tuple[str, Callable[[dict], str]]]:
 
     if conventions.for_script(script["id"]) is not None:
         kinds.append(("conventions", conventions.conventions_sheet))
+    from hand_script import answer_keys
+
+    kinds.append(("key", answer_keys.key_sheet))
     return kinds
 
 

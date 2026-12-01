@@ -129,7 +129,7 @@ def test_forms_sheet_rows_sections_and_direction() -> None:
         assert "forms sheet" in html
     assert "Wright" in sheets.forms_sheet(scripts.load("arabic"))
     kinds = [k for k, _ in sheets.sheet_kinds(scripts.load("greek"))]
-    assert kinds == ["letters", "copy", "conventions"]
+    assert kinds == ["letters", "copy", "conventions", "key"]
 
 
 def test_week_forms_advance_wrap_and_review() -> None:
