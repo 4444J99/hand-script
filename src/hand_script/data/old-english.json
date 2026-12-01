@@ -5,23 +5,99 @@
   "order": 6,
   "font": "'Junicode','Palatino Linotype','Times New Roman',serif",
   "reason": "Beowulf and Caedmon's Hymn in the insular hand: the Latin letters plus four that Latin lacks (æ, ð, þ, ƿ) and the insular g (ᵹ). Not Middle English; that stays in 4444J99/chaucer.",
+  "translit_system": "Editorial practice of modern editions (e.g. Mitchell and Robinson, A Guide to Old English, 8th ed., 2012): letters as written, with wynn printed w and insular g printed g",
+  "word_division": "space",
   "copy_lines": [
     {
       "source": "Beowulf 1",
       "text": "Hƿæt ƿe Gardena in geardagum",
       "gloss": "Listen! We have heard of the Spear-Danes in the days of old",
+      "words": [
+        {
+          "w": "Hƿæt",
+          "g": "listen! (literally: what)"
+        },
+        {
+          "w": "ƿe",
+          "g": "we"
+        },
+        {
+          "w": "Gardena",
+          "g": "of the Spear-Danes (genitive plural)"
+        },
+        {
+          "w": "in",
+          "g": "in"
+        },
+        {
+          "w": "geardagum",
+          "g": "days of old (dative plural)"
+        }
+      ],
       "translit": "Hwæt wē Gār-Dena in geār-dagum"
     },
     {
       "source": "Caedmon's Hymn 1",
       "text": "Nu sculon herigean heofonrices ƿeard",
       "gloss": "Now we must praise the guardian of the heavenly kingdom",
+      "words": [
+        {
+          "w": "Nu",
+          "g": "now"
+        },
+        {
+          "w": "sculon",
+          "g": "(we) must"
+        },
+        {
+          "w": "herigean",
+          "g": "praise"
+        },
+        {
+          "w": "heofonrices",
+          "g": "of the heaven-kingdom (genitive)"
+        },
+        {
+          "w": "ƿeard",
+          "g": "guardian"
+        }
+      ],
       "translit": "Nū sculon herigean heofonrīces weard"
     },
     {
       "source": "Lord's Prayer (West Saxon)",
       "text": "Fæder ure þu þe eart on heofonum",
       "gloss": "Our Father, you who are in heaven",
+      "words": [
+        {
+          "w": "Fæder",
+          "g": "father"
+        },
+        {
+          "w": "ure",
+          "g": "our"
+        },
+        {
+          "w": "þu",
+          "g": "you"
+        },
+        {
+          "w": "þe",
+          "g": "who (relative particle)"
+        },
+        {
+          "w": "eart",
+          "g": "are"
+        },
+        {
+          "w": "on",
+          "g": "in"
+        },
+        {
+          "w": "heofonum",
+          "g": "the heavens (dative plural)"
+        }
+      ],
       "translit": "Fæder ūre þū þe eart on heofonum"
     }
   ],
@@ -31,6 +107,8 @@
       "lower": "a",
       "name": "a",
       "sound": "/ɑ/ short, /ɑː/ long (ā)",
+      "translit": "a",
+      "formation": "Latin a in the insular minuscule of Anglo-Saxon scribes.",
       "practice": [
         "A",
         "a"
@@ -41,6 +119,8 @@
       "lower": "æ",
       "name": "æsc (ash)",
       "sound": "/æ/ as in cat",
+      "translit": "æ",
+      "formation": "Ligature of a and e written as one letter; named æsc after the rune ᚫ.",
       "practice": [
         "Æ",
         "æ"
@@ -51,6 +131,8 @@
       "lower": "b",
       "name": "b",
       "sound": "/b/",
+      "translit": "b",
+      "formation": "Latin b in insular minuscule: a tall stem with a bowl on the right.",
       "practice": [
         "B",
         "b"
@@ -61,6 +143,8 @@
       "lower": "c",
       "name": "c",
       "sound": "/k/, or /tʃ/ next to front vowels (cild = child)",
+      "translit": "c",
+      "formation": "Latin c in insular minuscule: a single open curve.",
       "practice": [
         "C",
         "c"
@@ -71,6 +155,8 @@
       "lower": "d",
       "name": "d",
       "sound": "/d/",
+      "translit": "d",
+      "formation": "Latin d in insular minuscule, usually round-backed: a bowl whose stem curves back to the left (ꝺ).",
       "practice": [
         "D",
         "d"
@@ -81,6 +167,8 @@
       "lower": "ð",
       "name": "eth",
       "sound": "/θ/ or /ð/ (th); same sound as thorn",
+      "translit": "ð",
+      "formation": "A round-backed d (ꝺ) with a stroke through its ascender; borrowed from Irish practice.",
       "practice": [
         "Ð",
         "ð"
@@ -91,6 +179,8 @@
       "lower": "e",
       "name": "e",
       "sound": "/e/",
+      "translit": "e",
+      "formation": "Latin e in insular minuscule: a curve closed by a small loop at the top.",
       "practice": [
         "E",
         "e"
@@ -101,6 +191,8 @@
       "lower": "f",
       "name": "f",
       "sound": "/f/, /v/ between vowels",
+      "translit": "f",
+      "formation": "Insular f (ꝼ): the stem descends below the line and the crossbar lies on the line.",
       "practice": [
         "F",
         "f"
@@ -111,6 +203,8 @@
       "lower": "g",
       "name": "g (Carolingian)",
       "sound": "/g/ before back vowels",
+      "translit": "g",
+      "formation": "Carolingian g, with a closed bowl above a looped tail; late Anglo-Saxon scribes used it for Latin and ᵹ for English.",
       "practice": [
         "G",
         "g"
@@ -121,6 +215,8 @@
       "lower": "ᵹ",
       "name": "g (insular, yogh-like)",
       "sound": "/g/, /j/, /ɣ/; the Old English scribe's usual g",
+      "translit": "g",
+      "formation": "Insular g: a flat top stroke over a hooked tail; Middle English yogh ȝ grew from it.",
       "practice": [
         "Ᵹ",
         "ᵹ"
@@ -131,6 +227,8 @@
       "lower": "h",
       "name": "h",
       "sound": "/h/, /x/ after a vowel",
+      "translit": "h",
+      "formation": "Latin h in insular minuscule: a tall stem with an arch on the right.",
       "practice": [
         "H",
         "h"
@@ -141,6 +239,8 @@
       "lower": "i",
       "name": "i",
       "sound": "/i/",
+      "translit": "i",
+      "formation": "Latin i in insular minuscule: a short minim, usually written without a dot.",
       "practice": [
         "I",
         "i"
@@ -151,6 +251,8 @@
       "lower": "l",
       "name": "l",
       "sound": "/l/",
+      "translit": "l",
+      "formation": "Latin l in insular minuscule: a single tall stem.",
       "practice": [
         "L",
         "l"
@@ -161,6 +263,8 @@
       "lower": "m",
       "name": "m",
       "sound": "/m/",
+      "translit": "m",
+      "formation": "Latin m in insular minuscule: three minims joined by arches.",
       "practice": [
         "M",
         "m"
@@ -171,6 +275,8 @@
       "lower": "n",
       "name": "n",
       "sound": "/n/",
+      "translit": "n",
+      "formation": "Latin n in insular minuscule: two minims joined by an arch.",
       "practice": [
         "N",
         "n"
@@ -181,6 +287,8 @@
       "lower": "o",
       "name": "o",
       "sound": "/o/",
+      "translit": "o",
+      "formation": "Latin o in insular minuscule: a round closed bowl.",
       "practice": [
         "O",
         "o"
@@ -191,6 +299,8 @@
       "lower": "p",
       "name": "p",
       "sound": "/p/",
+      "translit": "p",
+      "formation": "Latin p in insular minuscule: a descending stem with a round bowl (compare the pointed bowl of ƿ).",
       "practice": [
         "P",
         "p"
@@ -201,6 +311,8 @@
       "lower": "r",
       "name": "r",
       "sound": "/r/ (trilled)",
+      "translit": "r",
+      "formation": "Insular r (ꞃ): the stem descends below the line, with a shoulder on the right.",
       "practice": [
         "R",
         "r"
@@ -211,6 +323,8 @@
       "lower": "s",
       "name": "s",
       "sound": "/s/, /z/ between vowels",
+      "translit": "s",
+      "formation": "Insular s (ꞅ): a long form descending below the line, unlike the round s of print.",
       "practice": [
         "S",
         "s"
@@ -221,6 +335,8 @@
       "lower": "t",
       "name": "t",
       "sound": "/t/",
+      "translit": "t",
+      "formation": "Insular t (ꞇ): a crossbar over a short curved stem that does not rise above it.",
       "practice": [
         "T",
         "t"
@@ -231,6 +347,8 @@
       "lower": "þ",
       "name": "thorn",
       "sound": "/θ/ or /ð/ (th); runic in origin",
+      "translit": "þ",
+      "formation": "Borrowed from the rune thorn ᚦ: a stem rising above the line and descending below it, with a bowl on the right.",
       "practice": [
         "Þ",
         "þ"
@@ -241,6 +359,8 @@
       "lower": "u",
       "name": "u",
       "sound": "/u/",
+      "translit": "u",
+      "formation": "Latin u in insular minuscule: two minims joined at the foot.",
       "practice": [
         "U",
         "u"
@@ -251,6 +371,8 @@
       "lower": "ƿ",
       "name": "wynn",
       "sound": "/w/; runic in origin, looks like p",
+      "translit": "w",
+      "formation": "Borrowed from the rune wynn ᚹ: a descending stem with a pointed, triangular bowl (compare the round bowl of p).",
       "practice": [
         "Ƿ",
         "ƿ"
@@ -261,6 +383,8 @@
       "lower": "x",
       "name": "x",
       "sound": "/ks/",
+      "translit": "x",
+      "formation": "Latin x in insular minuscule: two crossing strokes, one often descending below the line.",
       "practice": [
         "X",
         "x"
@@ -271,6 +395,8 @@
       "lower": "y",
       "name": "y",
       "sound": "/y/ (rounded i, as French u)",
+      "translit": "y",
+      "formation": "Latin y in insular minuscule, often written with a dot above it.",
       "practice": [
         "Y",
         "y"

@@ -5,12 +5,16 @@
   "order": 21,
   "font": "'Noto Sans Cherokee','Plantagenet Cherokee','Euphemia UCAS',serif",
   "reason": "Sequoyah's syllabary (completed 1821): 85 signs, six vowels a e i o u v and consonant + vowel syllables, in the Unicode chart order (rows by consonant). Many shapes look like Latin, Greek or Cyrillic letters but carry unrelated values; names are the standard transliteration.",
+  "translit_system": "Romanization of the Cherokee syllabary as in the Unicode character names (Unicode 14.0, Cherokee block)",
+  "word_division": "space",
   "letters": [
     {
       "upper": "",
       "lower": "Ꭰ",
       "name": "a",
       "sound": "a",
+      "translit": "a",
+      "formation": "One sign for the vowel a; Sequoyah's signs (1821) are single shapes, not built from parts.",
       "practice": [
         "Ꭰ"
       ]
@@ -20,6 +24,8 @@
       "lower": "Ꭱ",
       "name": "e",
       "sound": "e",
+      "translit": "e",
+      "formation": "One sign for the vowel e; Sequoyah's signs (1821) are single shapes, not built from parts.",
       "practice": [
         "Ꭱ"
       ]
@@ -29,6 +35,8 @@
       "lower": "Ꭲ",
       "name": "i",
       "sound": "i",
+      "translit": "i",
+      "formation": "One sign for the vowel i; Sequoyah's signs (1821) are single shapes, not built from parts.",
       "practice": [
         "Ꭲ"
       ]
@@ -38,6 +46,8 @@
       "lower": "Ꭳ",
       "name": "o",
       "sound": "o",
+      "translit": "o",
+      "formation": "One sign for the vowel o; Sequoyah's signs (1821) are single shapes, not built from parts.",
       "practice": [
         "Ꭳ"
       ]
@@ -47,6 +57,8 @@
       "lower": "Ꭴ",
       "name": "u",
       "sound": "u",
+      "translit": "u",
+      "formation": "One sign for the vowel u; Sequoyah's signs (1821) are single shapes, not built from parts.",
       "practice": [
         "Ꭴ"
       ]
@@ -56,6 +68,8 @@
       "lower": "Ꭵ",
       "name": "v",
       "sound": "v (nasal ə̃)",
+      "translit": "v",
+      "formation": "One sign for the vowel v; Sequoyah's signs (1821) are single shapes, not built from parts.",
       "practice": [
         "Ꭵ"
       ]
@@ -65,6 +79,8 @@
       "lower": "Ꭶ",
       "name": "ga",
       "sound": "ga",
+      "translit": "ga",
+      "formation": "One sign for the whole syllable ga; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꭶ"
       ]
@@ -74,6 +90,8 @@
       "lower": "Ꭷ",
       "name": "ka",
       "sound": "ka",
+      "translit": "ka",
+      "formation": "One sign for the whole syllable ka; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꭷ"
       ]
@@ -83,6 +101,8 @@
       "lower": "Ꭸ",
       "name": "ge",
       "sound": "ge",
+      "translit": "ge",
+      "formation": "One sign for the whole syllable ge; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꭸ"
       ]
@@ -92,6 +112,8 @@
       "lower": "Ꭹ",
       "name": "gi",
       "sound": "gi",
+      "translit": "gi",
+      "formation": "One sign for the whole syllable gi; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꭹ"
       ]
@@ -101,6 +123,8 @@
       "lower": "Ꭺ",
       "name": "go",
       "sound": "go",
+      "translit": "go",
+      "formation": "One sign for the whole syllable go; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꭺ"
       ]
@@ -110,6 +134,8 @@
       "lower": "Ꭻ",
       "name": "gu",
       "sound": "gu",
+      "translit": "gu",
+      "formation": "One sign for the whole syllable gu; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꭻ"
       ]
@@ -119,6 +145,8 @@
       "lower": "Ꭼ",
       "name": "gv",
       "sound": "gv (nasal ə̃)",
+      "translit": "gv",
+      "formation": "One sign for the whole syllable gv; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꭼ"
       ]
@@ -128,6 +156,8 @@
       "lower": "Ꭽ",
       "name": "ha",
       "sound": "ha",
+      "translit": "ha",
+      "formation": "One sign for the whole syllable ha; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꭽ"
       ]
@@ -137,6 +167,8 @@
       "lower": "Ꭾ",
       "name": "he",
       "sound": "he",
+      "translit": "he",
+      "formation": "One sign for the whole syllable he; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꭾ"
       ]
@@ -146,6 +178,8 @@
       "lower": "Ꭿ",
       "name": "hi",
       "sound": "hi",
+      "translit": "hi",
+      "formation": "One sign for the whole syllable hi; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꭿ"
       ]
@@ -155,6 +189,8 @@
       "lower": "Ꮀ",
       "name": "ho",
       "sound": "ho",
+      "translit": "ho",
+      "formation": "One sign for the whole syllable ho; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮀ"
       ]
@@ -164,6 +200,8 @@
       "lower": "Ꮁ",
       "name": "hu",
       "sound": "hu",
+      "translit": "hu",
+      "formation": "One sign for the whole syllable hu; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮁ"
       ]
@@ -173,6 +211,8 @@
       "lower": "Ꮂ",
       "name": "hv",
       "sound": "hv (nasal ə̃)",
+      "translit": "hv",
+      "formation": "One sign for the whole syllable hv; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮂ"
       ]
@@ -182,6 +222,8 @@
       "lower": "Ꮃ",
       "name": "la",
       "sound": "la",
+      "translit": "la",
+      "formation": "One sign for the whole syllable la; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮃ"
       ]
@@ -191,6 +233,8 @@
       "lower": "Ꮄ",
       "name": "le",
       "sound": "le",
+      "translit": "le",
+      "formation": "One sign for the whole syllable le; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮄ"
       ]
@@ -200,6 +244,8 @@
       "lower": "Ꮅ",
       "name": "li",
       "sound": "li",
+      "translit": "li",
+      "formation": "One sign for the whole syllable li; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮅ"
       ]
@@ -209,6 +255,8 @@
       "lower": "Ꮆ",
       "name": "lo",
       "sound": "lo",
+      "translit": "lo",
+      "formation": "One sign for the whole syllable lo; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮆ"
       ]
@@ -218,6 +266,8 @@
       "lower": "Ꮇ",
       "name": "lu",
       "sound": "lu",
+      "translit": "lu",
+      "formation": "One sign for the whole syllable lu; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮇ"
       ]
@@ -227,6 +277,8 @@
       "lower": "Ꮈ",
       "name": "lv",
       "sound": "lv (nasal ə̃)",
+      "translit": "lv",
+      "formation": "One sign for the whole syllable lv; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮈ"
       ]
@@ -236,6 +288,8 @@
       "lower": "Ꮉ",
       "name": "ma",
       "sound": "ma",
+      "translit": "ma",
+      "formation": "One sign for the whole syllable ma; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮉ"
       ]
@@ -245,6 +299,8 @@
       "lower": "Ꮊ",
       "name": "me",
       "sound": "me",
+      "translit": "me",
+      "formation": "One sign for the whole syllable me; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮊ"
       ]
@@ -254,6 +310,8 @@
       "lower": "Ꮋ",
       "name": "mi",
       "sound": "mi",
+      "translit": "mi",
+      "formation": "One sign for the whole syllable mi; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮋ"
       ]
@@ -263,6 +321,8 @@
       "lower": "Ꮌ",
       "name": "mo",
       "sound": "mo",
+      "translit": "mo",
+      "formation": "One sign for the whole syllable mo; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮌ"
       ]
@@ -272,6 +332,8 @@
       "lower": "Ꮍ",
       "name": "mu",
       "sound": "mu",
+      "translit": "mu",
+      "formation": "One sign for the whole syllable mu; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮍ"
       ]
@@ -281,6 +343,8 @@
       "lower": "Ꮎ",
       "name": "na",
       "sound": "na",
+      "translit": "na",
+      "formation": "One sign for the whole syllable na; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮎ"
       ]
@@ -290,6 +354,8 @@
       "lower": "Ꮏ",
       "name": "hna",
       "sound": "hna (voiceless n)",
+      "translit": "hna",
+      "formation": "One sign for the whole syllable hna; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮏ"
       ]
@@ -299,6 +365,8 @@
       "lower": "Ꮐ",
       "name": "nah",
       "sound": "nah",
+      "translit": "nah",
+      "formation": "One sign for the whole syllable nah; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮐ"
       ]
@@ -308,6 +376,8 @@
       "lower": "Ꮑ",
       "name": "ne",
       "sound": "ne",
+      "translit": "ne",
+      "formation": "One sign for the whole syllable ne; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮑ"
       ]
@@ -317,6 +387,8 @@
       "lower": "Ꮒ",
       "name": "ni",
       "sound": "ni",
+      "translit": "ni",
+      "formation": "One sign for the whole syllable ni; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮒ"
       ]
@@ -326,6 +398,8 @@
       "lower": "Ꮓ",
       "name": "no",
       "sound": "no",
+      "translit": "no",
+      "formation": "One sign for the whole syllable no; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮓ"
       ]
@@ -335,6 +409,8 @@
       "lower": "Ꮔ",
       "name": "nu",
       "sound": "nu",
+      "translit": "nu",
+      "formation": "One sign for the whole syllable nu; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮔ"
       ]
@@ -344,6 +420,8 @@
       "lower": "Ꮕ",
       "name": "nv",
       "sound": "nv (nasal ə̃)",
+      "translit": "nv",
+      "formation": "One sign for the whole syllable nv; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮕ"
       ]
@@ -353,6 +431,8 @@
       "lower": "Ꮖ",
       "name": "qua",
       "sound": "qua (kw)",
+      "translit": "qua",
+      "formation": "One sign for the whole syllable qua; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮖ"
       ]
@@ -362,6 +442,8 @@
       "lower": "Ꮗ",
       "name": "que",
       "sound": "que (kw)",
+      "translit": "que",
+      "formation": "One sign for the whole syllable que; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮗ"
       ]
@@ -371,6 +453,8 @@
       "lower": "Ꮘ",
       "name": "qui",
       "sound": "qui (kw)",
+      "translit": "qui",
+      "formation": "One sign for the whole syllable qui; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮘ"
       ]
@@ -380,6 +464,8 @@
       "lower": "Ꮙ",
       "name": "quo",
       "sound": "quo (kw)",
+      "translit": "quo",
+      "formation": "One sign for the whole syllable quo; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮙ"
       ]
@@ -389,6 +475,8 @@
       "lower": "Ꮚ",
       "name": "quu",
       "sound": "quu (kw)",
+      "translit": "quu",
+      "formation": "One sign for the whole syllable quu; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮚ"
       ]
@@ -398,6 +486,8 @@
       "lower": "Ꮛ",
       "name": "quv",
       "sound": "quv (nasal ə̃) (kw)",
+      "translit": "quv",
+      "formation": "One sign for the whole syllable quv; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮛ"
       ]
@@ -407,6 +497,8 @@
       "lower": "Ꮜ",
       "name": "sa",
       "sound": "sa",
+      "translit": "sa",
+      "formation": "One sign for the whole syllable sa; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮜ"
       ]
@@ -416,6 +508,8 @@
       "lower": "Ꮝ",
       "name": "s",
       "sound": "s (consonant alone)",
+      "translit": "s",
+      "formation": "The one sign for a consonant alone (s); Sequoyah's signs (1821) are single shapes, not built from parts.",
       "practice": [
         "Ꮝ"
       ]
@@ -425,6 +519,8 @@
       "lower": "Ꮞ",
       "name": "se",
       "sound": "se",
+      "translit": "se",
+      "formation": "One sign for the whole syllable se; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮞ"
       ]
@@ -434,6 +530,8 @@
       "lower": "Ꮟ",
       "name": "si",
       "sound": "si",
+      "translit": "si",
+      "formation": "One sign for the whole syllable si; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮟ"
       ]
@@ -443,6 +541,8 @@
       "lower": "Ꮠ",
       "name": "so",
       "sound": "so",
+      "translit": "so",
+      "formation": "One sign for the whole syllable so; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮠ"
       ]
@@ -452,6 +552,8 @@
       "lower": "Ꮡ",
       "name": "su",
       "sound": "su",
+      "translit": "su",
+      "formation": "One sign for the whole syllable su; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮡ"
       ]
@@ -461,6 +563,8 @@
       "lower": "Ꮢ",
       "name": "sv",
       "sound": "sv (nasal ə̃)",
+      "translit": "sv",
+      "formation": "One sign for the whole syllable sv; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮢ"
       ]
@@ -470,6 +574,8 @@
       "lower": "Ꮣ",
       "name": "da",
       "sound": "da",
+      "translit": "da",
+      "formation": "One sign for the whole syllable da; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮣ"
       ]
@@ -479,6 +585,8 @@
       "lower": "Ꮤ",
       "name": "ta",
       "sound": "ta",
+      "translit": "ta",
+      "formation": "One sign for the whole syllable ta; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮤ"
       ]
@@ -488,6 +596,8 @@
       "lower": "Ꮥ",
       "name": "de",
       "sound": "de",
+      "translit": "de",
+      "formation": "One sign for the whole syllable de; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮥ"
       ]
@@ -497,6 +607,8 @@
       "lower": "Ꮦ",
       "name": "te",
       "sound": "te",
+      "translit": "te",
+      "formation": "One sign for the whole syllable te; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮦ"
       ]
@@ -506,6 +618,8 @@
       "lower": "Ꮧ",
       "name": "di",
       "sound": "di",
+      "translit": "di",
+      "formation": "One sign for the whole syllable di; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮧ"
       ]
@@ -515,6 +629,8 @@
       "lower": "Ꮨ",
       "name": "ti",
       "sound": "ti",
+      "translit": "ti",
+      "formation": "One sign for the whole syllable ti; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮨ"
       ]
@@ -524,6 +640,8 @@
       "lower": "Ꮩ",
       "name": "do",
       "sound": "do",
+      "translit": "do",
+      "formation": "One sign for the whole syllable do; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮩ"
       ]
@@ -533,6 +651,8 @@
       "lower": "Ꮪ",
       "name": "du",
       "sound": "du",
+      "translit": "du",
+      "formation": "One sign for the whole syllable du; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮪ"
       ]
@@ -542,6 +662,8 @@
       "lower": "Ꮫ",
       "name": "dv",
       "sound": "dv (nasal ə̃)",
+      "translit": "dv",
+      "formation": "One sign for the whole syllable dv; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮫ"
       ]
@@ -551,6 +673,8 @@
       "lower": "Ꮬ",
       "name": "dla",
       "sound": "dla (lateral affricate)",
+      "translit": "dla",
+      "formation": "One sign for the whole syllable dla; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮬ"
       ]
@@ -560,6 +684,8 @@
       "lower": "Ꮭ",
       "name": "tla",
       "sound": "tla (lateral affricate)",
+      "translit": "tla",
+      "formation": "One sign for the whole syllable tla; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮭ"
       ]
@@ -569,6 +695,8 @@
       "lower": "Ꮮ",
       "name": "tle",
       "sound": "tle (lateral affricate)",
+      "translit": "tle",
+      "formation": "One sign for the whole syllable tle; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮮ"
       ]
@@ -578,6 +706,8 @@
       "lower": "Ꮯ",
       "name": "tli",
       "sound": "tli (lateral affricate)",
+      "translit": "tli",
+      "formation": "One sign for the whole syllable tli; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮯ"
       ]
@@ -587,6 +717,8 @@
       "lower": "Ꮰ",
       "name": "tlo",
       "sound": "tlo (lateral affricate)",
+      "translit": "tlo",
+      "formation": "One sign for the whole syllable tlo; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮰ"
       ]
@@ -596,6 +728,8 @@
       "lower": "Ꮱ",
       "name": "tlu",
       "sound": "tlu (lateral affricate)",
+      "translit": "tlu",
+      "formation": "One sign for the whole syllable tlu; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮱ"
       ]
@@ -605,6 +739,8 @@
       "lower": "Ꮲ",
       "name": "tlv",
       "sound": "tlv (nasal ə̃) (lateral affricate)",
+      "translit": "tlv",
+      "formation": "One sign for the whole syllable tlv; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮲ"
       ]
@@ -614,6 +750,8 @@
       "lower": "Ꮳ",
       "name": "tsa",
       "sound": "tsa",
+      "translit": "tsa",
+      "formation": "One sign for the whole syllable tsa; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮳ"
       ]
@@ -623,6 +761,8 @@
       "lower": "Ꮴ",
       "name": "tse",
       "sound": "tse",
+      "translit": "tse",
+      "formation": "One sign for the whole syllable tse; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮴ"
       ]
@@ -632,6 +772,8 @@
       "lower": "Ꮵ",
       "name": "tsi",
       "sound": "tsi",
+      "translit": "tsi",
+      "formation": "One sign for the whole syllable tsi; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮵ"
       ]
@@ -641,6 +783,8 @@
       "lower": "Ꮶ",
       "name": "tso",
       "sound": "tso",
+      "translit": "tso",
+      "formation": "One sign for the whole syllable tso; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮶ"
       ]
@@ -650,6 +794,8 @@
       "lower": "Ꮷ",
       "name": "tsu",
       "sound": "tsu",
+      "translit": "tsu",
+      "formation": "One sign for the whole syllable tsu; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮷ"
       ]
@@ -659,6 +805,8 @@
       "lower": "Ꮸ",
       "name": "tsv",
       "sound": "tsv (nasal ə̃)",
+      "translit": "tsv",
+      "formation": "One sign for the whole syllable tsv; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮸ"
       ]
@@ -668,6 +816,8 @@
       "lower": "Ꮹ",
       "name": "wa",
       "sound": "wa",
+      "translit": "wa",
+      "formation": "One sign for the whole syllable wa; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮹ"
       ]
@@ -677,6 +827,8 @@
       "lower": "Ꮺ",
       "name": "we",
       "sound": "we",
+      "translit": "we",
+      "formation": "One sign for the whole syllable we; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮺ"
       ]
@@ -686,6 +838,8 @@
       "lower": "Ꮻ",
       "name": "wi",
       "sound": "wi",
+      "translit": "wi",
+      "formation": "One sign for the whole syllable wi; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮻ"
       ]
@@ -695,6 +849,8 @@
       "lower": "Ꮼ",
       "name": "wo",
       "sound": "wo",
+      "translit": "wo",
+      "formation": "One sign for the whole syllable wo; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮼ"
       ]
@@ -704,6 +860,8 @@
       "lower": "Ꮽ",
       "name": "wu",
       "sound": "wu",
+      "translit": "wu",
+      "formation": "One sign for the whole syllable wu; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮽ"
       ]
@@ -713,6 +871,8 @@
       "lower": "Ꮾ",
       "name": "wv",
       "sound": "wv (nasal ə̃)",
+      "translit": "wv",
+      "formation": "One sign for the whole syllable wv; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮾ"
       ]
@@ -722,6 +882,8 @@
       "lower": "Ꮿ",
       "name": "ya",
       "sound": "ya",
+      "translit": "ya",
+      "formation": "One sign for the whole syllable ya; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ꮿ"
       ]
@@ -731,6 +893,8 @@
       "lower": "Ᏸ",
       "name": "ye",
       "sound": "ye",
+      "translit": "ye",
+      "formation": "One sign for the whole syllable ye; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ᏸ"
       ]
@@ -740,6 +904,8 @@
       "lower": "Ᏹ",
       "name": "yi",
       "sound": "yi",
+      "translit": "yi",
+      "formation": "One sign for the whole syllable yi; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ᏹ"
       ]
@@ -749,6 +915,8 @@
       "lower": "Ᏺ",
       "name": "yo",
       "sound": "yo",
+      "translit": "yo",
+      "formation": "One sign for the whole syllable yo; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ᏺ"
       ]
@@ -758,6 +926,8 @@
       "lower": "Ᏻ",
       "name": "yu",
       "sound": "yu",
+      "translit": "yu",
+      "formation": "One sign for the whole syllable yu; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ᏻ"
       ]
@@ -767,6 +937,8 @@
       "lower": "Ᏼ",
       "name": "yv",
       "sound": "yv (nasal ə̃)",
+      "translit": "yv",
+      "formation": "One sign for the whole syllable yv; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element.",
       "practice": [
         "Ᏼ"
       ]
@@ -780,6 +952,8 @@
         "lower": "Ᏽ",
         "name": "mv",
         "sound": "mv (nasal ə̃); in Sequoyah's original set, no longer used",
+        "translit": "mv",
+        "formation": "One sign for the whole syllable mv; Sequoyah's signs (1821) are single shapes, not built from a consonant part and a vowel part, so signs of one row share no element. Dropped from the syllabary after its first form.",
         "practice": [
           "Ᏽ"
         ]

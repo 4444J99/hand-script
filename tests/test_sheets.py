@@ -175,7 +175,7 @@ class SheetTests(unittest.TestCase):
                 (by_n[n]["lower"], by_n[n]["meaning"], by_n[n]["strokes"]), (ch, meaning, k)
             )
         self.assertEqual(by_n[85]["variants"], ["氵"])
-        side = {r["lower"]: r["sound"] for r in d["supplement"]["letters"]}
+        side = {r["lower"]: r["sound"] for r in sheets.supplements(d)[0]["letters"]}
         self.assertEqual(side["氵"], "side form of 水")
         self.assertEqual(side["阝"], "side form of 邑 / 阜")
         self.assertTrue(all(r["meaning"] for r in rads))
@@ -187,7 +187,8 @@ class SheetTests(unittest.TestCase):
             "".join(x["lower"] for x in d["letters"]),
             "ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ",
         )
-        tense, blocks = sheets.supplements(d)
+        tense, blocks, old = sheets.supplements(d)
+        self.assertEqual("".join(x["lower"] for x in old["letters"]), "ㆍㆎㆁㄼㅄ")
         self.assertEqual(
             "".join(x["lower"] for x in tense["letters"]), "ㄲㄸㅃㅆㅉㅐㅒㅔㅖㅘㅙㅚㅝㅞㅟㅢ"
         )
@@ -211,7 +212,7 @@ class SheetTests(unittest.TestCase):
         html = sheets.letter_sheet(d)
         self.assertIn("Syllable blocks", html)
         self.assertIn("Building syllable blocks", html)
-        self.assertEqual(html.count('class="row"'), 24 + 16 + len(d["blocks"]))
+        self.assertEqual(html.count('class="row"'), 24 + 16 + len(d["blocks"]) + 5)
         self.assertIn("U+AC00", html)
 
     def test_georgian_mkhedruli_33_in_unicode_order(self):
@@ -312,7 +313,9 @@ class SheetTests(unittest.TestCase):
         self.assertIn("辶(3)", by["这"]["stroke_order"])
         self.assertIn("学而时习之 不亦说乎", [c["text"] for c in d["copy_lines"]])
         html = sheets.letter_sheet(d)
-        self.assertEqual(html.count('class="row"'), 100)
+        extra = sheets.supplements(d)[0]["letters"]
+        self.assertEqual("".join(x["lower"] for x in extra), "乎习亦知名常非")
+        self.assertEqual(html.count('class="row"'), 100 + len(extra))
         self.assertEqual(html.count("<li>"), 100)
 
     def test_new_scripts_cite_editions_and_gloss_word_for_word(self):

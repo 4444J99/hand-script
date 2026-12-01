@@ -5,12 +5,26 @@
   "order": 17,
   "font": "'Noto Serif Bengali','Kohinoor Bangla','Vrinda',serif",
   "reason": "Bengali-Assamese script for Bengali: 11 independent vowels and 32 consonants in the Indic phonetic grid, hung from a head-line (matra) like Devanagari. Letter names follow Standard Colloquial Bengali; sounds give the spoken value with the ISO 15919 transliteration.",
+  "translit_system": "ISO 15919:2001, Transliteration of Devanagari and related Indic scripts into Latin characters",
+  "word_division": "space",
+  "punctuation": [
+    {
+      "char": ",",
+      "name": "comma"
+    },
+    {
+      "char": "।",
+      "name": "dari (danda): full stop"
+    }
+  ],
   "letters": [
     {
       "upper": "",
       "lower": "অ",
       "name": "a (shôre ô)",
       "sound": "ô /ɔ/ (ISO 15919 a); also the inherent vowel",
+      "translit": "a",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is not written, since every consonant letter carries it. The letter is written with a full headline (matra).",
       "practice": [
         "অ"
       ]
@@ -20,6 +34,8 @@
       "lower": "আ",
       "name": "ā (shôre a)",
       "sound": "a /a/ (ISO ā)",
+      "translit": "ā",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign া (কা). The letter is written with a full headline (matra).",
       "practice": [
         "আ"
       ]
@@ -29,6 +45,8 @@
       "lower": "ই",
       "name": "i (hrôshsho i)",
       "sound": "i /i/ (short i)",
+      "translit": "i",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ি (কি). The letter is written with a full headline (matra).",
       "practice": [
         "ই"
       ]
@@ -38,6 +56,8 @@
       "lower": "ঈ",
       "name": "ī (dirgho i)",
       "sound": "i /i/ (long ī, said like short i)",
+      "translit": "ī",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ী (কী). The letter is written with a full headline (matra).",
       "practice": [
         "ঈ"
       ]
@@ -47,6 +67,8 @@
       "lower": "উ",
       "name": "u (hrôshsho u)",
       "sound": "u /u/ (short u)",
+      "translit": "u",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ু (কু). The letter is written with a full headline (matra).",
       "practice": [
         "উ"
       ]
@@ -56,6 +78,8 @@
       "lower": "ঊ",
       "name": "ū (dirgho u)",
       "sound": "u /u/ (long ū, said like short u)",
+      "translit": "ū",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ূ (কূ). The letter is written with a full headline (matra).",
       "practice": [
         "ঊ"
       ]
@@ -65,6 +89,8 @@
       "lower": "ঋ",
       "name": "r̥ (ri)",
       "sound": "ri /ri/ (ISO r̥)",
+      "translit": "r̥",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ৃ (কৃ). The letter is written with a half headline (matra).",
       "practice": [
         "ঋ"
       ]
@@ -74,6 +100,8 @@
       "lower": "এ",
       "name": "e",
       "sound": "e /e/ or /æ/",
+      "translit": "e",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ে (কে). The letter is written without the headline (matra).",
       "practice": [
         "এ"
       ]
@@ -83,6 +111,8 @@
       "lower": "ঐ",
       "name": "ai (oi)",
       "sound": "oi /oi/ (ISO ai)",
+      "translit": "ai",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ৈ (কৈ). The letter is written without the headline (matra).",
       "practice": [
         "ঐ"
       ]
@@ -92,6 +122,8 @@
       "lower": "ও",
       "name": "o",
       "sound": "o /o/",
+      "translit": "o",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ো (কো). The letter is written without the headline (matra).",
       "practice": [
         "ও"
       ]
@@ -101,6 +133,8 @@
       "lower": "ঔ",
       "name": "au (ou)",
       "sound": "ou /ou/ (ISO au)",
+      "translit": "au",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ৌ (কৌ). The letter is written without the headline (matra).",
       "practice": [
         "ঔ"
       ]
@@ -110,6 +144,8 @@
       "lower": "ক",
       "name": "ka",
       "sound": "k",
+      "translit": "ka",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "ক"
       ]
@@ -119,6 +155,8 @@
       "lower": "খ",
       "name": "kha",
       "sound": "kh (aspirated)",
+      "translit": "kha",
+      "formation": "Consonant carrying the inherent vowel ô, written with a half headline (matra).",
       "practice": [
         "খ"
       ]
@@ -128,6 +166,8 @@
       "lower": "গ",
       "name": "ga",
       "sound": "g",
+      "translit": "ga",
+      "formation": "Consonant carrying the inherent vowel ô, written with a half headline (matra).",
       "practice": [
         "গ"
       ]
@@ -137,6 +177,8 @@
       "lower": "ঘ",
       "name": "gha",
       "sound": "gh (breathy)",
+      "translit": "gha",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "ঘ"
       ]
@@ -146,6 +188,8 @@
       "lower": "ঙ",
       "name": "ṅa (umô)",
       "sound": "ng /ŋ/",
+      "translit": "ṅa",
+      "formation": "Consonant carrying the inherent vowel ô, written without the headline (matra).",
       "practice": [
         "ঙ"
       ]
@@ -155,6 +199,8 @@
       "lower": "চ",
       "name": "ca",
       "sound": "ch /tʃ/ (ISO c)",
+      "translit": "ca",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "চ"
       ]
@@ -164,6 +210,8 @@
       "lower": "ছ",
       "name": "cha",
       "sound": "chh /tʃʰ/ (ISO ch)",
+      "translit": "cha",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "ছ"
       ]
@@ -173,6 +221,8 @@
       "lower": "জ",
       "name": "ja (bôrgiyo jô)",
       "sound": "j /dʒ/",
+      "translit": "ja",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "জ"
       ]
@@ -182,6 +232,8 @@
       "lower": "ঝ",
       "name": "jha",
       "sound": "jh /dʒʱ/",
+      "translit": "jha",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "ঝ"
       ]
@@ -191,6 +243,8 @@
       "lower": "ঞ",
       "name": "ña (iyô)",
       "sound": "n (ISO ñ)",
+      "translit": "ña",
+      "formation": "Consonant carrying the inherent vowel ô, written without the headline (matra).",
       "practice": [
         "ঞ"
       ]
@@ -200,6 +254,8 @@
       "lower": "ট",
       "name": "ṭa",
       "sound": "ṭ (retroflex)",
+      "translit": "ṭa",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "ট"
       ]
@@ -209,6 +265,8 @@
       "lower": "ঠ",
       "name": "ṭha",
       "sound": "ṭh (retroflex, aspirated)",
+      "translit": "ṭha",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "ঠ"
       ]
@@ -218,6 +276,8 @@
       "lower": "ড",
       "name": "ḍa",
       "sound": "ḍ (retroflex)",
+      "translit": "ḍa",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "ড"
       ]
@@ -227,6 +287,8 @@
       "lower": "ঢ",
       "name": "ḍha",
       "sound": "ḍh (retroflex, breathy)",
+      "translit": "ḍha",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "ঢ"
       ]
@@ -236,6 +298,8 @@
       "lower": "ণ",
       "name": "ṇa (murdhonno nô)",
       "sound": "n (ISO ṇ; said like ন)",
+      "translit": "ṇa",
+      "formation": "Consonant carrying the inherent vowel ô, written with a half headline (matra).",
       "practice": [
         "ণ"
       ]
@@ -245,6 +309,8 @@
       "lower": "ত",
       "name": "ta",
       "sound": "t (dental)",
+      "translit": "ta",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "ত"
       ]
@@ -254,6 +320,8 @@
       "lower": "থ",
       "name": "tha",
       "sound": "th (dental, aspirated)",
+      "translit": "tha",
+      "formation": "Consonant carrying the inherent vowel ô, written with a half headline (matra).",
       "practice": [
         "থ"
       ]
@@ -263,6 +331,8 @@
       "lower": "দ",
       "name": "da",
       "sound": "d (dental)",
+      "translit": "da",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "দ"
       ]
@@ -272,6 +342,8 @@
       "lower": "ধ",
       "name": "dha",
       "sound": "dh (dental, breathy)",
+      "translit": "dha",
+      "formation": "Consonant carrying the inherent vowel ô, written with a half headline (matra).",
       "practice": [
         "ধ"
       ]
@@ -281,6 +353,8 @@
       "lower": "ন",
       "name": "na (dontto nô)",
       "sound": "n",
+      "translit": "na",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "ন"
       ]
@@ -290,6 +364,8 @@
       "lower": "প",
       "name": "pa",
       "sound": "p",
+      "translit": "pa",
+      "formation": "Consonant carrying the inherent vowel ô, written with a half headline (matra).",
       "practice": [
         "প"
       ]
@@ -299,6 +375,8 @@
       "lower": "ফ",
       "name": "pha",
       "sound": "ph / f",
+      "translit": "pha",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "ফ"
       ]
@@ -308,6 +386,8 @@
       "lower": "ব",
       "name": "ba",
       "sound": "b",
+      "translit": "ba",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "ব"
       ]
@@ -317,6 +397,8 @@
       "lower": "ভ",
       "name": "bha",
       "sound": "bh / v",
+      "translit": "bha",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "ভ"
       ]
@@ -326,6 +408,8 @@
       "lower": "ম",
       "name": "ma",
       "sound": "m",
+      "translit": "ma",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "ম"
       ]
@@ -335,6 +419,8 @@
       "lower": "য",
       "name": "ya (ôntostho jô)",
       "sound": "j /dʒ/ (ISO y)",
+      "translit": "ya",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "য"
       ]
@@ -344,6 +430,8 @@
       "lower": "র",
       "name": "ra",
       "sound": "r",
+      "translit": "ra",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "র"
       ]
@@ -353,6 +441,8 @@
       "lower": "ল",
       "name": "la",
       "sound": "l",
+      "translit": "la",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "ল"
       ]
@@ -362,6 +452,8 @@
       "lower": "শ",
       "name": "śa (talobbo shô)",
       "sound": "sh /ʃ/ (ISO ś)",
+      "translit": "śa",
+      "formation": "Consonant carrying the inherent vowel ô, written with a half headline (matra).",
       "practice": [
         "শ"
       ]
@@ -371,6 +463,8 @@
       "lower": "ষ",
       "name": "ṣa (murdhonno shô)",
       "sound": "sh /ʃ/ (ISO ṣ)",
+      "translit": "ṣa",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "ষ"
       ]
@@ -380,6 +474,8 @@
       "lower": "স",
       "name": "sa (dontto sô)",
       "sound": "sh /ʃ/, s before t th n r l (ISO s)",
+      "translit": "sa",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "স"
       ]
@@ -389,6 +485,8 @@
       "lower": "হ",
       "name": "ha",
       "sound": "h",
+      "translit": "ha",
+      "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
       "practice": [
         "হ"
       ]
@@ -402,6 +500,8 @@
         "lower": "ড়",
         "name": "ṛa (ḍ + nukta)",
         "sound": "ṛ /ɽ/ (retroflex flap)",
+        "translit": "ṛa",
+        "formation": "ড with a dot (nukta) below, for the flap ṛ. It is written with a full headline (matra).",
         "practice": [
           "ড়"
         ]
@@ -411,6 +511,8 @@
         "lower": "ঢ়",
         "name": "ṛha (ḍh + nukta)",
         "sound": "ṛ /ɽ/ (ISO ṛh)",
+        "translit": "ṛha",
+        "formation": "ঢ with a dot (nukta) below, for the aspirated flap ṛh. It is written with a full headline (matra).",
         "practice": [
           "ঢ়"
         ]
@@ -420,6 +522,8 @@
         "lower": "য়",
         "name": "ẏa (ôntostho ô)",
         "sound": "y / glide (ISO ẏ)",
+        "translit": "ẏa",
+        "formation": "য with a dot (nukta) below, for the glide y. It is written with a full headline (matra).",
         "practice": [
           "য়"
         ]
@@ -429,6 +533,8 @@
         "lower": "ৎ",
         "name": "khôndo tô",
         "sound": "t (final t, no inherent vowel)",
+        "translit": "t",
+        "formation": "Khanda ta: t with no inherent vowel, written as a letter of its own instead of ত্. It is written without the headline (matra).",
         "practice": [
           "ৎ"
         ]
@@ -438,6 +544,8 @@
         "lower": "ং",
         "name": "anusvāra (onushshar)",
         "sound": "ng /ŋ/ (ISO ṁ)",
+        "translit": "ṁ",
+        "formation": "Anusvara, written after the letter it follows. It is written without the headline (matra).",
         "practice": [
           "ং"
         ]
@@ -447,6 +555,8 @@
         "lower": "ঃ",
         "name": "visarga (bishorgo)",
         "sound": "ḥ: doubles the next consonant or a final h",
+        "translit": "ḥ",
+        "formation": "Visarga: two small loops one above the other, written after the syllable. It is written without the headline (matra).",
         "practice": [
           "ঃ"
         ]
@@ -456,6 +566,8 @@
         "lower": "ঁ",
         "name": "candrabindu (chôndrobindu)",
         "sound": "nasalizes the vowel (ISO m̐)",
+        "translit": "m̐",
+        "formation": "Candrabindu: a crescent with a dot, written above the letter whose vowel it nasalizes. It is written without the headline (matra).",
         "practice": [
           "ঁ"
         ]
@@ -735,8 +847,12 @@
           "g": "bowed"
         },
         {
-          "w": "করে দাও",
-          "g": "make (it), do for me"
+          "w": "করে",
+          "g": "having done (with দাও: do for me)"
+        },
+        {
+          "w": "দাও",
+          "g": "give (imperative); here: please"
         },
         {
           "w": "হে",

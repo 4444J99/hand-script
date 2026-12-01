@@ -5,12 +5,16 @@
   "order": 17,
   "font": "'Noto Sans Phoenician','Segoe UI Historic',serif",
   "reason": "The 22-letter consonantal alphabet of Byblos, Tyre and Sidon, written right to left; the ancestor of the Greek, Latin, Hebrew, Syriac and Arabic letters. Names are the standard reconstructions; each letter row records which letters descend from it.",
+  "translit_system": "Standard Semitist transliteration of the 22 consonants, as in P. T. Daniels and W. Bright (eds.), The World's Writing Systems (Oxford, 1996)",
+  "word_division": "space",
   "letters": [
     {
       "upper": "",
       "lower": "𐤀",
       "name": "ʾālep (ox)",
       "sound": "ʾ (glottal stop)",
+      "translit": "ʾ",
+      "formation": "Acrophonic: the name ʾālep ('ox') begins with the letter's sound, and the linear sign is traced to a Proto-Sinaitic pictogram of that meaning. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER ALF",
       "practice": [
         "𐤀"
@@ -38,6 +42,8 @@
       "lower": "𐤁",
       "name": "bēt (house)",
       "sound": "b",
+      "translit": "b",
+      "formation": "Acrophonic: the name bēt ('house') begins with the letter's sound, and the linear sign is traced to a Proto-Sinaitic pictogram of that meaning. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER BET",
       "practice": [
         "𐤁"
@@ -65,6 +71,8 @@
       "lower": "𐤂",
       "name": "gīml",
       "sound": "g",
+      "translit": "g",
+      "formation": "Acrophonic: the name gīml begins with the letter's sound; the meaning of the name, and so the picture the sign began as, is uncertain. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER GAML",
       "practice": [
         "𐤂"
@@ -93,6 +101,8 @@
       "lower": "𐤃",
       "name": "dālet (door)",
       "sound": "d",
+      "translit": "d",
+      "formation": "Acrophonic: the name dālet ('door') begins with the letter's sound, and the linear sign is traced to a Proto-Sinaitic pictogram of that meaning. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER DELT",
       "practice": [
         "𐤃"
@@ -121,6 +131,8 @@
       "lower": "𐤄",
       "name": "hē",
       "sound": "h",
+      "translit": "h",
+      "formation": "Acrophonic: the name hē begins with the letter's sound; the meaning of the name, and so the picture the sign began as, is uncertain. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER HE",
       "practice": [
         "𐤄"
@@ -148,6 +160,8 @@
       "lower": "𐤅",
       "name": "wāw (hook)",
       "sound": "w",
+      "translit": "w",
+      "formation": "Acrophonic: the name wāw ('hook') begins with the letter's sound, and the linear sign is traced to a Proto-Sinaitic pictogram of that meaning. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER WAU",
       "practice": [
         "𐤅"
@@ -180,6 +194,8 @@
       "lower": "𐤆",
       "name": "zayin",
       "sound": "z",
+      "translit": "z",
+      "formation": "Acrophonic: the name zayin begins with the letter's sound; the meaning of the name, and so the picture the sign began as, is uncertain. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER ZAI",
       "practice": [
         "𐤆"
@@ -207,6 +223,8 @@
       "lower": "𐤇",
       "name": "ḥēt",
       "sound": "ḥ (pharyngeal h)",
+      "translit": "ḥ",
+      "formation": "Acrophonic: the name ḥēt begins with the letter's sound; the meaning of the name, and so the picture the sign began as, is uncertain. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER HET",
       "practice": [
         "𐤇"
@@ -235,6 +253,8 @@
       "lower": "𐤈",
       "name": "ṭēt",
       "sound": "ṭ (emphatic t)",
+      "translit": "ṭ",
+      "formation": "Acrophonic: the name ṭēt begins with the letter's sound; the meaning of the name, and so the picture the sign began as, is uncertain. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER TET",
       "practice": [
         "𐤈"
@@ -261,6 +281,8 @@
       "lower": "𐤉",
       "name": "yōd (hand)",
       "sound": "y",
+      "translit": "y",
+      "formation": "Acrophonic: the name yōd ('hand') begins with the letter's sound, and the linear sign is traced to a Proto-Sinaitic pictogram of that meaning. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER YOD",
       "practice": [
         "𐤉"
@@ -289,6 +311,8 @@
       "lower": "𐤊",
       "name": "kap (palm of the hand)",
       "sound": "k",
+      "translit": "k",
+      "formation": "Acrophonic: the name kap ('palm of the hand') begins with the letter's sound, and the linear sign is traced to a Proto-Sinaitic pictogram of that meaning. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER KAF",
       "practice": [
         "𐤊"
@@ -316,6 +340,8 @@
       "lower": "𐤋",
       "name": "lāmed (ox-goad)",
       "sound": "l",
+      "translit": "l",
+      "formation": "Acrophonic: the name lāmed ('ox-goad') begins with the letter's sound, and the linear sign is traced to a Proto-Sinaitic pictogram of that meaning. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER LAMD",
       "practice": [
         "𐤋"
@@ -343,6 +369,8 @@
       "lower": "𐤌",
       "name": "mēm (water)",
       "sound": "m",
+      "translit": "m",
+      "formation": "Acrophonic: the name mēm ('water') begins with the letter's sound, and the linear sign is traced to a Proto-Sinaitic pictogram of that meaning. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER MEM",
       "practice": [
         "𐤌"
@@ -370,6 +398,8 @@
       "lower": "𐤍",
       "name": "nūn",
       "sound": "n",
+      "translit": "n",
+      "formation": "Acrophonic: the name nūn begins with the letter's sound; the meaning of the name, and so the picture the sign began as, is uncertain. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER NUN",
       "practice": [
         "𐤍"
@@ -397,6 +427,8 @@
       "lower": "𐤎",
       "name": "sāmek",
       "sound": "s",
+      "translit": "s",
+      "formation": "Acrophonic: the name sāmek begins with the letter's sound; the meaning of the name, and so the picture the sign began as, is uncertain. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER SEMK",
       "practice": [
         "𐤎"
@@ -420,6 +452,8 @@
       "lower": "𐤏",
       "name": "ʿayin (eye)",
       "sound": "ʿ (voiced pharyngeal)",
+      "translit": "ʿ",
+      "formation": "Acrophonic: the name ʿayin ('eye') begins with the letter's sound, and the linear sign is traced to a Proto-Sinaitic pictogram of that meaning. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER AIN",
       "practice": [
         "𐤏"
@@ -448,6 +482,8 @@
       "lower": "𐤐",
       "name": "pē (mouth)",
       "sound": "p",
+      "translit": "p",
+      "formation": "Acrophonic: the name pē ('mouth') begins with the letter's sound, and the linear sign is traced to a Proto-Sinaitic pictogram of that meaning. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER PE",
       "practice": [
         "𐤐"
@@ -475,6 +511,8 @@
       "lower": "𐤑",
       "name": "ṣādē",
       "sound": "ṣ (emphatic s)",
+      "translit": "ṣ",
+      "formation": "Acrophonic: the name ṣādē begins with the letter's sound; the meaning of the name, and so the picture the sign began as, is uncertain. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER SADE",
       "practice": [
         "𐤑"
@@ -501,6 +539,8 @@
       "lower": "𐤒",
       "name": "qōp",
       "sound": "q",
+      "translit": "q",
+      "formation": "Acrophonic: the name qōp begins with the letter's sound; the meaning of the name, and so the picture the sign began as, is uncertain. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER QOF",
       "practice": [
         "𐤒"
@@ -528,6 +568,8 @@
       "lower": "𐤓",
       "name": "rēš (head)",
       "sound": "r",
+      "translit": "r",
+      "formation": "Acrophonic: the name rēš ('head') begins with the letter's sound, and the linear sign is traced to a Proto-Sinaitic pictogram of that meaning. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER ROSH",
       "practice": [
         "𐤓"
@@ -555,6 +597,8 @@
       "lower": "𐤔",
       "name": "šīn (tooth)",
       "sound": "š (sh)",
+      "translit": "š",
+      "formation": "Acrophonic: the name šīn ('tooth') begins with the letter's sound, and the linear sign is traced to a Proto-Sinaitic pictogram of that meaning. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER SHIN",
       "practice": [
         "𐤔"
@@ -583,6 +627,8 @@
       "lower": "𐤕",
       "name": "tāw (mark)",
       "sound": "t",
+      "translit": "t",
+      "formation": "Acrophonic: the name tāw ('mark') begins with the letter's sound, and the linear sign is traced to a Proto-Sinaitic pictogram of that meaning. Written right to left with a few straight strokes.",
       "unicode": "PHOENICIAN LETTER TAU",
       "practice": [
         "𐤕"

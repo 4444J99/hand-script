@@ -5,12 +5,16 @@
   "order": 19,
   "font": "'Noto Serif Thai','Thonburi','Tahoma',serif",
   "reason": "Thai script: 44 consonants in traditional order, each named by an acrophonic word (ko kai, 'chicken'), and sorted into mid, high and low classes that, with the tone marks, fix each syllable's tone. Sounds are initial values in RTGS spelling, with the class.",
+  "translit_system": "Royal Thai General System of Transcription (RTGS), Royal Institute of Thailand, 1999: value as an initial consonant",
+  "word_division": "none",
   "letters": [
     {
       "upper": "",
       "lower": "ก",
       "name": "ko kai (chicken)",
       "sound": "k (mid class)",
+      "translit": "k",
+      "formation": "Consonant of the mid class, written between the baseline and the x-height.",
       "practice": [
         "ก"
       ]
@@ -20,6 +24,8 @@
       "lower": "ข",
       "name": "kho khai (egg)",
       "sound": "kh (high class)",
+      "translit": "kh",
+      "formation": "Consonant of the high class, written between the baseline and the x-height.",
       "practice": [
         "ข"
       ]
@@ -29,6 +35,8 @@
       "lower": "ฃ",
       "name": "kho khuat (bottle), obsolete",
       "sound": "kh (high class)",
+      "translit": "kh",
+      "formation": "Consonant of the high class. Written as ข with a notch in the top.",
       "practice": [
         "ฃ"
       ]
@@ -38,6 +46,8 @@
       "lower": "ค",
       "name": "kho khwai (buffalo)",
       "sound": "kh (low class)",
+      "translit": "kh",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "ค"
       ]
@@ -47,6 +57,8 @@
       "lower": "ฅ",
       "name": "kho khon (person), obsolete",
       "sound": "kh (low class)",
+      "translit": "kh",
+      "formation": "Consonant of the low class. Written as ค with a notch in the top.",
       "practice": [
         "ฅ"
       ]
@@ -56,6 +68,8 @@
       "lower": "ฆ",
       "name": "kho rakhang (bell)",
       "sound": "kh (low class)",
+      "translit": "kh",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "ฆ"
       ]
@@ -65,6 +79,8 @@
       "lower": "ง",
       "name": "ngo ngu (snake)",
       "sound": "ng (low class)",
+      "translit": "ng",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "ง"
       ]
@@ -74,6 +90,8 @@
       "lower": "จ",
       "name": "cho chan (plate)",
       "sound": "ch (unaspirated) (mid class)",
+      "translit": "ch",
+      "formation": "Consonant of the mid class, written between the baseline and the x-height.",
       "practice": [
         "จ"
       ]
@@ -83,6 +101,8 @@
       "lower": "ฉ",
       "name": "cho ching (cymbals)",
       "sound": "ch (high class)",
+      "translit": "ch",
+      "formation": "Consonant of the high class, written between the baseline and the x-height.",
       "practice": [
         "ฉ"
       ]
@@ -92,6 +112,8 @@
       "lower": "ช",
       "name": "cho chang (elephant)",
       "sound": "ch (low class)",
+      "translit": "ch",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "ช"
       ]
@@ -101,6 +123,8 @@
       "lower": "ซ",
       "name": "so so (chain)",
       "sound": "s (low class)",
+      "translit": "s",
+      "formation": "Consonant of the low class. Written as ช with a notch in the top.",
       "practice": [
         "ซ"
       ]
@@ -110,6 +134,8 @@
       "lower": "ฌ",
       "name": "cho choe (tree)",
       "sound": "ch (low class)",
+      "translit": "ch",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "ฌ"
       ]
@@ -119,6 +145,8 @@
       "lower": "ญ",
       "name": "yo ying (woman)",
       "sound": "y; final n (low class)",
+      "translit": "y",
+      "formation": "Consonant of the low class. A tail descends below the baseline; it is dropped when a vowel is written below.",
       "practice": [
         "ญ"
       ]
@@ -128,6 +156,8 @@
       "lower": "ฎ",
       "name": "do chada (headdress)",
       "sound": "d (mid class)",
+      "translit": "d",
+      "formation": "Consonant of the mid class. A tail descends below the baseline.",
       "practice": [
         "ฎ"
       ]
@@ -137,6 +167,8 @@
       "lower": "ฏ",
       "name": "to patak (goad)",
       "sound": "t (unaspirated) (mid class)",
+      "translit": "t",
+      "formation": "Consonant of the mid class. Written as ฎ with a notch in the top; like ฎ it has a tail below the baseline.",
       "practice": [
         "ฏ"
       ]
@@ -146,6 +178,8 @@
       "lower": "ฐ",
       "name": "tho than (pedestal)",
       "sound": "th (high class)",
+      "translit": "th",
+      "formation": "Consonant of the high class. A tail descends below the baseline; it is dropped when a vowel is written below.",
       "practice": [
         "ฐ"
       ]
@@ -155,6 +189,8 @@
       "lower": "ฑ",
       "name": "tho montho (Montho)",
       "sound": "th / d (low class)",
+      "translit": "th",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "ฑ"
       ]
@@ -164,6 +200,8 @@
       "lower": "ฒ",
       "name": "tho phuthao (elder)",
       "sound": "th (low class)",
+      "translit": "th",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "ฒ"
       ]
@@ -173,6 +211,8 @@
       "lower": "ณ",
       "name": "no nen (novice monk)",
       "sound": "n (low class)",
+      "translit": "n",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "ณ"
       ]
@@ -182,6 +222,8 @@
       "lower": "ด",
       "name": "do dek (child)",
       "sound": "d (mid class)",
+      "translit": "d",
+      "formation": "Consonant of the mid class, written between the baseline and the x-height.",
       "practice": [
         "ด"
       ]
@@ -191,6 +233,8 @@
       "lower": "ต",
       "name": "to tao (turtle)",
       "sound": "t (unaspirated) (mid class)",
+      "translit": "t",
+      "formation": "Consonant of the mid class. Written as ด with a notch in the top.",
       "practice": [
         "ต"
       ]
@@ -200,6 +244,8 @@
       "lower": "ถ",
       "name": "tho thung (sack)",
       "sound": "th (high class)",
+      "translit": "th",
+      "formation": "Consonant of the high class, written between the baseline and the x-height.",
       "practice": [
         "ถ"
       ]
@@ -209,6 +255,8 @@
       "lower": "ท",
       "name": "tho thahan (soldier)",
       "sound": "th (low class)",
+      "translit": "th",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "ท"
       ]
@@ -218,6 +266,8 @@
       "lower": "ธ",
       "name": "tho thong (flag)",
       "sound": "th (low class)",
+      "translit": "th",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "ธ"
       ]
@@ -227,6 +277,8 @@
       "lower": "น",
       "name": "no nu (mouse)",
       "sound": "n (low class)",
+      "translit": "n",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "น"
       ]
@@ -236,6 +288,8 @@
       "lower": "บ",
       "name": "bo baimai (leaf)",
       "sound": "b (mid class)",
+      "translit": "b",
+      "formation": "Consonant of the mid class, written between the baseline and the x-height.",
       "practice": [
         "บ"
       ]
@@ -245,6 +299,8 @@
       "lower": "ป",
       "name": "po pla (fish)",
       "sound": "p (unaspirated) (mid class)",
+      "translit": "p",
+      "formation": "Consonant of the mid class. Written as บ with its stem rising above the x-height.",
       "practice": [
         "ป"
       ]
@@ -254,6 +310,8 @@
       "lower": "ผ",
       "name": "pho phueng (bee)",
       "sound": "ph (high class)",
+      "translit": "ph",
+      "formation": "Consonant of the high class, written between the baseline and the x-height.",
       "practice": [
         "ผ"
       ]
@@ -263,6 +321,8 @@
       "lower": "ฝ",
       "name": "fo fa (lid)",
       "sound": "f (high class)",
+      "translit": "f",
+      "formation": "Consonant of the high class. Written as ผ with its stem rising above the x-height.",
       "practice": [
         "ฝ"
       ]
@@ -272,6 +332,8 @@
       "lower": "พ",
       "name": "pho phan (tray)",
       "sound": "ph (low class)",
+      "translit": "ph",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "พ"
       ]
@@ -281,6 +343,8 @@
       "lower": "ฟ",
       "name": "fo fan (teeth)",
       "sound": "f (low class)",
+      "translit": "f",
+      "formation": "Consonant of the low class. Written as พ with its stem rising above the x-height.",
       "practice": [
         "ฟ"
       ]
@@ -290,6 +354,8 @@
       "lower": "ภ",
       "name": "pho samphao (junk boat)",
       "sound": "ph (low class)",
+      "translit": "ph",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "ภ"
       ]
@@ -299,6 +365,8 @@
       "lower": "ม",
       "name": "mo ma (horse)",
       "sound": "m (low class)",
+      "translit": "m",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "ม"
       ]
@@ -308,6 +376,8 @@
       "lower": "ย",
       "name": "yo yak (giant)",
       "sound": "y (low class)",
+      "translit": "y",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "ย"
       ]
@@ -317,6 +387,8 @@
       "lower": "ร",
       "name": "ro ruea (boat)",
       "sound": "r (low class)",
+      "translit": "r",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "ร"
       ]
@@ -326,6 +398,8 @@
       "lower": "ล",
       "name": "lo ling (monkey)",
       "sound": "l (low class)",
+      "translit": "l",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "ล"
       ]
@@ -335,6 +409,8 @@
       "lower": "ว",
       "name": "wo waen (ring)",
       "sound": "w (low class)",
+      "translit": "w",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "ว"
       ]
@@ -344,6 +420,8 @@
       "lower": "ศ",
       "name": "so sala (pavilion)",
       "sound": "s (high class)",
+      "translit": "s",
+      "formation": "Consonant of the high class, written between the baseline and the x-height.",
       "practice": [
         "ศ"
       ]
@@ -353,6 +431,8 @@
       "lower": "ษ",
       "name": "so ruesi (hermit)",
       "sound": "s (high class)",
+      "translit": "s",
+      "formation": "Consonant of the high class, written between the baseline and the x-height.",
       "practice": [
         "ษ"
       ]
@@ -362,6 +442,8 @@
       "lower": "ส",
       "name": "so suea (tiger)",
       "sound": "s (high class)",
+      "translit": "s",
+      "formation": "Consonant of the high class, written between the baseline and the x-height.",
       "practice": [
         "ส"
       ]
@@ -371,6 +453,8 @@
       "lower": "ห",
       "name": "ho hip (chest)",
       "sound": "h (high class)",
+      "translit": "h",
+      "formation": "Consonant of the high class, written between the baseline and the x-height.",
       "practice": [
         "ห"
       ]
@@ -380,6 +464,8 @@
       "lower": "ฬ",
       "name": "lo chula (kite)",
       "sound": "l (low class)",
+      "translit": "l",
+      "formation": "Consonant of the low class. Its stem rises above the x-height.",
       "practice": [
         "ฬ"
       ]
@@ -389,6 +475,8 @@
       "lower": "อ",
       "name": "o ang (basin)",
       "sound": "glottal stop / vowel carrier (mid class)",
+      "translit": "(none: a silent initial; RTGS writes only the vowel)",
+      "formation": "Consonant of the mid class, written between the baseline and the x-height.",
       "practice": [
         "อ"
       ]
@@ -398,6 +486,8 @@
       "lower": "ฮ",
       "name": "ho nokhuk (owl)",
       "sound": "h (low class)",
+      "translit": "h",
+      "formation": "Consonant of the low class, written between the baseline and the x-height.",
       "practice": [
         "ฮ"
       ]
@@ -664,12 +754,28 @@
           "g": "mother"
         },
         {
+          "w": "กู",
+          "g": "I, my (old familiar pronoun)"
+        },
+        {
+          "w": "ชื่อ",
+          "g": "is named"
+        },
+        {
           "w": "นางเสือง",
           "g": "Lady Sueang"
         },
         {
           "w": "พี่",
           "g": "elder sibling"
+        },
+        {
+          "w": "กู",
+          "g": "I, my (old familiar pronoun)"
+        },
+        {
+          "w": "ชื่อ",
+          "g": "is named"
         },
         {
           "w": "บานเมือง",
@@ -718,8 +824,16 @@
           "g": "fish"
         },
         {
+          "w": "ใน",
+          "g": "in"
+        },
+        {
           "w": "นา",
           "g": "rice field"
+        },
+        {
+          "w": "มี",
+          "g": "there is, have"
         },
         {
           "w": "ข้าว",

@@ -5,12 +5,46 @@
  "order": 1,
  "font": "'Palatino Linotype','Times New Roman',serif",
  "reason": "Homer (Iliad, Odyssey): names, epithets, repeated phrases",
+ "translit_system": "ALA-LC Romanization Tables: Greek (ancient and medieval), Library of Congress",
+ "word_division": "space",
+ "marks": [
+  {
+   "char": "̓",
+   "name": "psili: smooth breathing (no h), on an initial vowel"
+  },
+  {
+   "char": "̔",
+   "name": "dasia: rough breathing (h), on an initial vowel or ρ"
+  },
+  {
+   "char": "́",
+   "name": "oxia (tonos): acute accent"
+  },
+  {
+   "char": "̀",
+   "name": "varia: grave accent"
+  },
+  {
+   "char": "͂",
+   "name": "perispomeni: circumflex accent"
+  },
+  {
+   "char": "̈",
+   "name": "dialytika: diaeresis, the vowel is said apart from the one before it"
+  },
+  {
+   "char": "ͅ",
+   "name": "ypogegrammeni: iota subscript"
+  }
+ ],
  "letters": [
   {
    "upper": "Α",
    "lower": "α",
    "name": "alpha",
    "sound": "a",
+   "translit": "a",
+   "formation": "From Phoenician 𐤀 ʾālep; the consonant sign was reused for the vowel a.",
    "practice": [
     "Α",
     "α"
@@ -21,6 +55,8 @@
    "lower": "β",
    "name": "beta",
    "sound": "b",
+   "translit": "b",
+   "formation": "From Phoenician 𐤁 bēt.",
    "practice": [
     "Β",
     "β"
@@ -31,6 +67,8 @@
    "lower": "γ",
    "name": "gamma",
    "sound": "g",
+   "translit": "g",
+   "formation": "From Phoenician 𐤂 gīml.",
    "practice": [
     "Γ",
     "γ"
@@ -41,6 +79,8 @@
    "lower": "δ",
    "name": "delta",
    "sound": "d",
+   "translit": "d",
+   "formation": "From Phoenician 𐤃 dālet.",
    "practice": [
     "Δ",
     "δ"
@@ -51,6 +91,8 @@
    "lower": "ε",
    "name": "epsilon",
    "sound": "e (short)",
+   "translit": "e",
+   "formation": "From Phoenician 𐤄 hē; the consonant sign was reused for the vowel e.",
    "practice": [
     "Ε",
     "ε"
@@ -61,6 +103,8 @@
    "lower": "ζ",
    "name": "zeta",
    "sound": "z / zd",
+   "translit": "z",
+   "formation": "From Phoenician 𐤆 zayin.",
    "practice": [
     "Ζ",
     "ζ"
@@ -71,6 +115,8 @@
    "lower": "η",
    "name": "eta",
    "sound": "e (long)",
+   "translit": "ē",
+   "formation": "From Phoenician 𐤇 ḥēt; in Ionic the sign was reused for long ē.",
    "practice": [
     "Η",
     "η"
@@ -81,6 +127,8 @@
    "lower": "θ",
    "name": "theta",
    "sound": "th",
+   "translit": "th",
+   "formation": "From Phoenician 𐤈 ṭēt.",
    "practice": [
     "Θ",
     "θ"
@@ -91,6 +139,8 @@
    "lower": "ι",
    "name": "iota",
    "sound": "i",
+   "translit": "i",
+   "formation": "From Phoenician 𐤉 yōd; the consonant sign was reused for the vowel i.",
    "practice": [
     "Ι",
     "ι"
@@ -101,6 +151,8 @@
    "lower": "κ",
    "name": "kappa",
    "sound": "k",
+   "translit": "k",
+   "formation": "From Phoenician 𐤊 kap.",
    "practice": [
     "Κ",
     "κ"
@@ -111,6 +163,8 @@
    "lower": "λ",
    "name": "lambda",
    "sound": "l",
+   "translit": "l",
+   "formation": "From Phoenician 𐤋 lāmed.",
    "practice": [
     "Λ",
     "λ"
@@ -121,6 +175,8 @@
    "lower": "μ",
    "name": "mu",
    "sound": "m",
+   "translit": "m",
+   "formation": "From Phoenician 𐤌 mēm.",
    "practice": [
     "Μ",
     "μ"
@@ -131,6 +187,8 @@
    "lower": "ν",
    "name": "nu",
    "sound": "n",
+   "translit": "n",
+   "formation": "From Phoenician 𐤍 nūn.",
    "practice": [
     "Ν",
     "ν"
@@ -141,6 +199,8 @@
    "lower": "ξ",
    "name": "xi",
    "sound": "x",
+   "translit": "x",
+   "formation": "From Phoenician 𐤎 sāmek, taken for the cluster ks.",
    "practice": [
     "Ξ",
     "ξ"
@@ -151,6 +211,8 @@
    "lower": "ο",
    "name": "omicron",
    "sound": "o (short)",
+   "translit": "o",
+   "formation": "From Phoenician 𐤏 ʿayin; the consonant sign was reused for the vowel o.",
    "practice": [
     "Ο",
     "ο"
@@ -161,6 +223,8 @@
    "lower": "π",
    "name": "pi",
    "sound": "p",
+   "translit": "p",
+   "formation": "From Phoenician 𐤐 pē.",
    "practice": [
     "Π",
     "π"
@@ -171,6 +235,8 @@
    "lower": "ρ",
    "name": "rho",
    "sound": "r",
+   "translit": "r (rh at the start of a word)",
+   "formation": "From Phoenician 𐤓 rēš.",
    "practice": [
     "Ρ",
     "ρ"
@@ -181,6 +247,8 @@
    "lower": "σ",
    "name": "sigma",
    "sound": "s (ς at word end)",
+   "translit": "s",
+   "formation": "From Phoenician 𐤔 šīn.",
    "practice": [
     "Σ",
     "σ",
@@ -192,6 +260,8 @@
    "lower": "τ",
    "name": "tau",
    "sound": "t",
+   "translit": "t",
+   "formation": "From Phoenician 𐤕 tāw.",
    "practice": [
     "Τ",
     "τ"
@@ -202,6 +272,8 @@
    "lower": "υ",
    "name": "upsilon",
    "sound": "u / y",
+   "translit": "y (u in diphthongs)",
+   "formation": "From Phoenician 𐤅 wāw, a Greek development of the same letter as the obsolete digamma Ϝ.",
    "practice": [
     "Υ",
     "υ"
@@ -212,6 +284,8 @@
    "lower": "φ",
    "name": "phi",
    "sound": "ph",
+   "translit": "ph",
+   "formation": "A Greek addition with no Phoenician model (origin disputed), placed after Υ.",
    "practice": [
     "Φ",
     "φ"
@@ -222,6 +296,8 @@
    "lower": "χ",
    "name": "chi",
    "sound": "kh",
+   "translit": "ch",
+   "formation": "A Greek addition with no Phoenician model (origin disputed), placed after Φ.",
    "practice": [
     "Χ",
     "χ"
@@ -232,6 +308,8 @@
    "lower": "ψ",
    "name": "psi",
    "sound": "ps",
+   "translit": "ps",
+   "formation": "A Greek addition with no Phoenician model (origin disputed), placed after Χ.",
    "practice": [
     "Ψ",
     "ψ"
@@ -242,6 +320,8 @@
    "lower": "ω",
    "name": "omega",
    "sound": "o (long)",
+   "translit": "ō",
+   "formation": "An Ionic addition: O opened at the bottom, for long ō; it closes the alphabet.",
    "practice": [
     "Ω",
     "ω"
@@ -253,18 +333,96 @@
    "source": "Iliad 1.1",
    "text": "μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος",
    "gloss": "Sing, goddess, the wrath of Achilles son of Peleus",
+   "words": [
+    {
+     "w": "μῆνιν",
+     "g": "wrath (accusative)"
+    },
+    {
+     "w": "ἄειδε",
+     "g": "sing (imperative)"
+    },
+    {
+     "w": "θεὰ",
+     "g": "goddess (vocative)"
+    },
+    {
+     "w": "Πηληϊάδεω",
+     "g": "of the son of Peleus (genitive)"
+    },
+    {
+     "w": "Ἀχιλῆος",
+     "g": "of Achilles (genitive)"
+    }
+   ],
    "translit": "mênin áeide theà Pēlēïádeō Akhilêos"
   },
   {
    "source": "Iliad 1.1 (plain)",
    "text": "μηνιν αειδε θεα Πηληιαδεω Αχιληος",
    "gloss": "same line without diacritics, for first passes",
+   "words": [
+    {
+     "w": "μηνιν",
+     "g": "wrath"
+    },
+    {
+     "w": "αειδε",
+     "g": "sing"
+    },
+    {
+     "w": "θεα",
+     "g": "goddess"
+    },
+    {
+     "w": "Πηληιαδεω",
+     "g": "of the son of Peleus"
+    },
+    {
+     "w": "Αχιληος",
+     "g": "of Achilles"
+    }
+   ],
    "translit": "mēnin aeide thea Pēlēiadeō Akhilēos"
   },
   {
    "source": "Odyssey 1.1 (opening)",
    "text": "ἄνδρα μοι ἔννεπε Μοῦσα πολύτροπον ὃς μάλα πολλὰ",
    "gloss": "Tell me, Muse, of the man of many turns",
+   "words": [
+    {
+     "w": "ἄνδρα",
+     "g": "the man (accusative)"
+    },
+    {
+     "w": "μοι",
+     "g": "to me"
+    },
+    {
+     "w": "ἔννεπε",
+     "g": "tell (imperative)"
+    },
+    {
+     "w": "Μοῦσα",
+     "g": "Muse (vocative)"
+    },
+    {
+     "w": "πολύτροπον",
+     "g": "of many turns (accusative)"
+    },
+    {
+     "w": "ὃς",
+     "g": "who"
+    },
+    {
+     "w": "μάλα",
+     "g": "very"
+    },
+    {
+     "w": "πολλὰ",
+     "g": "much, far (literally: many things)"
+    }
+   ],
    "translit": "ándra moi énnepe Moûsa polýtropon hòs mála pollà"
   }
  ]

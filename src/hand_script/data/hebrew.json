@@ -5,12 +5,16 @@
  "order": 4,
  "font": "'Times New Roman','Arial Hebrew',serif",
  "reason": "Torah, Psalms, prophetic diction",
+ "translit_system": "SBL Handbook of Style, 2nd ed. (Atlanta: SBL Press, 2014): Hebrew, academic style",
+ "word_division": "space",
  "letters": [
   {
    "upper": "",
    "lower": "א",
    "name": "alef",
    "sound": "silent / glottal",
+   "translit": "ʾ",
+   "formation": "A diagonal stroke with an arm rising on the upper right and a leg on the lower left. A square-script letter from Aramaic, ultimately Phoenician 𐤀 ʾālep.",
    "practice": [
     "א"
    ]
@@ -20,6 +24,8 @@
    "lower": "ב",
    "name": "bet",
    "sound": "b / v",
+   "translit": "b",
+   "formation": "A roof, an upright on the right and a base that projects past the upright; the square corner tells it from כ. A square-script letter from Aramaic, ultimately Phoenician 𐤁 bēt.",
    "practice": [
     "ב"
    ]
@@ -29,6 +35,8 @@
    "lower": "ג",
    "name": "gimel",
    "sound": "g",
+   "translit": "g",
+   "formation": "An upright with a short foot to the lower left. A square-script letter from Aramaic, ultimately Phoenician 𐤂 gīml.",
    "practice": [
     "ג"
    ]
@@ -38,6 +46,8 @@
    "lower": "ד",
    "name": "dalet",
    "sound": "d",
+   "translit": "d",
+   "formation": "A roof that projects to the right past the upright; the sharp corner tells it from ר. A square-script letter from Aramaic, ultimately Phoenician 𐤃 dālet.",
    "practice": [
     "ד"
    ]
@@ -47,6 +57,8 @@
    "lower": "ה",
    "name": "he",
    "sound": "h",
+   "translit": "h",
+   "formation": "A roof and right upright, with a short left leg that does not touch the roof; the gap tells it from ח. A square-script letter from Aramaic, ultimately Phoenician 𐤄 hē.",
    "practice": [
     "ה"
    ]
@@ -56,6 +68,8 @@
    "lower": "ו",
    "name": "vav",
    "sound": "v / o / u",
+   "translit": "w",
+   "formation": "A single upright with a small head to the left. A square-script letter from Aramaic, ultimately Phoenician 𐤅 wāw.",
    "practice": [
     "ו"
    ]
@@ -65,6 +79,8 @@
    "lower": "ז",
    "name": "zayin",
    "sound": "z",
+   "translit": "z",
+   "formation": "An upright with a head bar across its top; the bar tells it from ו. A square-script letter from Aramaic, ultimately Phoenician 𐤆 zayin.",
    "practice": [
     "ז"
    ]
@@ -74,6 +90,8 @@
    "lower": "ח",
    "name": "chet",
    "sound": "kh (guttural)",
+   "translit": "ḥ",
+   "formation": "A roof joined to two uprights, closed at the top (compare ה). A square-script letter from Aramaic, ultimately Phoenician 𐤇 ḥēt.",
    "practice": [
     "ח"
    ]
@@ -83,6 +101,8 @@
    "lower": "ט",
    "name": "tet",
    "sound": "t",
+   "translit": "ṭ",
+   "formation": "A round body open at the top, one arm curling inward. A square-script letter from Aramaic, ultimately Phoenician 𐤈 ṭēt.",
    "practice": [
     "ט"
    ]
@@ -92,6 +112,8 @@
    "lower": "י",
    "name": "yod",
    "sound": "y / i",
+   "translit": "y",
+   "formation": "A small hanging stroke at the top of the line; the smallest letter. A square-script letter from Aramaic, ultimately Phoenician 𐤉 yōd.",
    "practice": [
     "י"
    ]
@@ -101,6 +123,8 @@
    "lower": "כ",
    "name": "kaf",
    "sound": "k / kh",
+   "translit": "k",
+   "formation": "A roof, a rounded back and a base, open on the left; the rounded corner tells it from ב. Final form ך descends below the line. A square-script letter from Aramaic, ultimately Phoenician 𐤊 kap.",
    "practice": [
     "כ",
     "ך"
@@ -111,6 +135,8 @@
    "lower": "ל",
    "name": "lamed",
    "sound": "l",
+   "translit": "l",
+   "formation": "A stroke rising above the line into a mast, then a body that turns down; the only letter with an ascender. A square-script letter from Aramaic, ultimately Phoenician 𐤋 lāmed.",
    "practice": [
     "ל"
    ]
@@ -120,6 +146,8 @@
    "lower": "מ",
    "name": "mem",
    "sound": "m",
+   "translit": "m",
+   "formation": "A body open at the lower left with a small gap. Final form ם is a closed square. A square-script letter from Aramaic, ultimately Phoenician 𐤌 mēm.",
    "practice": [
     "מ",
     "ם"
@@ -130,6 +158,8 @@
    "lower": "נ",
    "name": "nun",
    "sound": "n",
+   "translit": "n",
+   "formation": "A narrow upright with a short base. Final form ן is a long upright descending below the line. A square-script letter from Aramaic, ultimately Phoenician 𐤍 nūn.",
    "practice": [
     "נ",
     "ן"
@@ -140,6 +170,8 @@
    "lower": "ס",
    "name": "samekh",
    "sound": "s",
+   "translit": "s",
+   "formation": "A closed body, rounded at the bottom (compare the square final ם). A square-script letter from Aramaic, ultimately Phoenician 𐤎 sāmek.",
    "practice": [
     "ס"
    ]
@@ -149,6 +181,8 @@
    "lower": "ע",
    "name": "ayin",
    "sound": "silent / pharyngeal",
+   "translit": "ʿ",
+   "formation": "Two arms joined at the bottom, with a tail running down to the left. A square-script letter from Aramaic, ultimately Phoenician 𐤏 ʿayin.",
    "practice": [
     "ע"
    ]
@@ -158,6 +192,8 @@
    "lower": "פ",
    "name": "pe",
    "sound": "p / f",
+   "translit": "p",
+   "formation": "The shape of כ with a small inward hook at the top left. Final form ף descends below the line. A square-script letter from Aramaic, ultimately Phoenician 𐤐 pē.",
    "practice": [
     "פ",
     "ף"
@@ -168,6 +204,8 @@
    "lower": "צ",
    "name": "tsadi",
    "sound": "ts",
+   "translit": "ṣ",
+   "formation": "An arm and a slanted body on a base. Final form ץ descends below the line. A square-script letter from Aramaic, ultimately Phoenician 𐤑 ṣādē.",
    "practice": [
     "צ",
     "ץ"
@@ -178,6 +216,8 @@
    "lower": "ק",
    "name": "qof",
    "sound": "q (k)",
+   "translit": "q",
+   "formation": "A roof and right side, with a left leg descending below the line. A square-script letter from Aramaic, ultimately Phoenician 𐤒 qōp.",
    "practice": [
     "ק"
    ]
@@ -187,6 +227,8 @@
    "lower": "ר",
    "name": "resh",
    "sound": "r",
+   "translit": "r",
+   "formation": "A roof with a rounded corner over a right upright (compare the sharp corner of ד). A square-script letter from Aramaic, ultimately Phoenician 𐤓 rēš.",
    "practice": [
     "ר"
    ]
@@ -196,6 +238,8 @@
    "lower": "ש",
    "name": "shin",
    "sound": "sh / s",
+   "translit": "š / ś",
+   "formation": "Three arms on one base; a dot on the right arm marks shin (š), on the left sin (ś). A square-script letter from Aramaic, ultimately Phoenician 𐤔 šīn.",
    "practice": [
     "ש"
    ]
@@ -205,6 +249,8 @@
    "lower": "ת",
    "name": "tav",
    "sound": "t",
+   "translit": "t",
+   "formation": "A roof on two uprights, the left one ending in a foot. A square-script letter from Aramaic, ultimately Phoenician 𐤕 tāw.",
    "practice": [
     "ת"
    ]
@@ -215,6 +261,36 @@
    "source": "Genesis 1:1",
    "text": "בראשית ברא אלהים את השמים ואת הארץ",
    "gloss": "In the beginning God created the heavens and the earth",
+   "words": [
+    {
+     "w": "בראשית",
+     "g": "in the beginning"
+    },
+    {
+     "w": "ברא",
+     "g": "created"
+    },
+    {
+     "w": "אלהים",
+     "g": "God"
+    },
+    {
+     "w": "את",
+     "g": "(marks the definite object)"
+    },
+    {
+     "w": "השמים",
+     "g": "the heavens"
+    },
+    {
+     "w": "ואת",
+     "g": "and (marks the definite object)"
+    },
+    {
+     "w": "הארץ",
+     "g": "the earth"
+    }
+   ],
    "translit": "bərēšīt bārā ʾĕlōhīm ʾēt haššāmayim wəʾēt hāʾāreṣ"
   }
  ],
