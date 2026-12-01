@@ -11,6 +11,17 @@ The other checks here go beyond the shape of the data:
   (its letters, forms, marks) or listed as punctuation.
 - `word_problems`: every copy line's word-for-word gloss (`words`) has one entry per
   word of the line, and the entries spell out the line in order.
+- `inventory_problems`: the letter count of the main table (and of all tables, where
+  the standard counts the supplements too) equals the cited standard inventory in
+  `data/inventory_standards.json`.
+- `stroke_problems`: every letter of a file with a cited stroke order (`stroke_source`)
+  has its `stroke_paths`; every letter of every file has a formation note.
+- `name_sound_problems`: every letter, form, mark and punctuation entry has a real name
+  (and a letter or form a sound), not a placeholder, and no table names two letters alike.
+- `punctuation_problems`: every punctuation character a file lists or its copy lines use
+  is described in the file's entry of `writing_conventions.json`.
+- `numeral_problems`: the signs of every numeral system in `writing_conventions.json`
+  cover exactly the values of its cited standard.
 
 Block ranges are those of the Unicode Character Database, Blocks.txt (Unicode 14.0,
 the version of Python 3.11's `unicodedata`); none of them has changed since.
@@ -18,8 +29,12 @@ the version of Python 3.11's `unicodedata`); none of them has changed since.
 
 from __future__ import annotations
 
+import json
+import re
 import unicodedata
 from collections.abc import Iterator
+from functools import cache
+from importlib import resources
 
 from hand_script import strokes
 from hand_script.scripts import load_script_catalog
@@ -308,11 +323,17 @@ def codepoint_problems(doc: dict) -> list[str]:
 
 
 def duplicate_codepoints(doc: dict) -> list[str]:
-    """Letter forms (upper or lower) given to more than one letter of the file."""
+    """Letter forms given to more than one letter of the file.
+
+    A letter's forms are its `upper`, its `lower` and its Ethiopic vowel `orders`,
+    compared in Unicode NFC, so a precomposed letter and the same letter spelt as a base
+    and a combining mark count as one form.
+    """
     owner: dict[str, str] = {}
     problems = []
     for table, letter in letter_entries(doc):
-        forms = {letter.get("upper", ""), letter.get("lower", "")} - {""}
+        raw = [letter.get("upper", ""), letter.get("lower", ""), *letter.get("orders", [])]
+        forms = {unicodedata.normalize("NFC", f) for f in raw} - {""}
         for form in sorted(forms):
             who = f"{table} {letter.get('name')!r}"
             if form in owner:
@@ -410,4 +431,181 @@ def word_problems(doc: dict) -> list[str]:
                 for token, word in zip(tokens, words, strict=True):
                     if _strip(token) != _strip(word["w"]):
                         problems.append(f"{label}: word {word['w']!r} is not {token!r}")
+    return problems
+
+
+# --- the cited standards: letter counts and numeral values ----------------------
+
+STANDARDS_SCHEMA = "hand-script.inventory-standards/1"
+PLACEHOLDERS = frozenset({"?", "-", "—", "–", "tbd", "todo", "unknown", "n/a", "none", "xxx"})
+
+
+@cache
+def load_standards() -> dict:
+    """`data/inventory_standards.json`: the cited inventory of every file and numeral system."""
+    text = resources.files("hand_script.data").joinpath("inventory_standards.json")
+    doc = json.loads(text.read_text(encoding="utf-8"))
+    if doc.get("schema") != STANDARDS_SCHEMA:
+        raise ValueError(f"inventory_standards.json: schema must be '{STANDARDS_SCHEMA}'")
+    return doc
+
+
+def inventory_problems(doc: dict, standards: dict | None = None) -> list[str]:
+    """Where a file's letter count departs from its cited standard inventory.
+
+    The standard gives `letters`, the count of the main table, and may give `total`, the
+    count of all tables when the standard counts the supplement letters too, and
+    `forms_of`, main-table letters the standard counts as a form of another letter.
+    """
+    std = (standards or load_standards()["alphabets"]).get(doc["id"])
+    if std is None:
+        return [f"{doc['id']}: no standard inventory in inventory_standards.json"]
+    problems = []
+    for key in ("standard", "source"):
+        if not str(std.get(key, "")).strip():
+            problems.append(f"{doc['id']}: the standard inventory has no '{key}'")
+    main = [letter.get("lower") for letter in doc.get("letters", [])]
+    forms_of = std.get("forms_of", {})
+    for form, base in sorted(forms_of.items()):
+        if form not in main or base not in main:
+            problems.append(f"{doc['id']}: forms_of {form!r} -> {base!r} is not in the main table")
+    counted = len(main) - len(forms_of)
+    if counted != std["letters"]:
+        problems.append(
+            f"{doc['id']}: {counted} letters in the main table, the standard has {std['letters']}"
+        )
+    if "total" in std:
+        total = sum(1 for _ in letter_entries(doc)) - len(forms_of)
+        if total != std["total"]:
+            problems.append(
+                f"{doc['id']}: {total} letters in all tables, the standard has {std['total']}"
+            )
+    return problems
+
+
+def stroke_problems(doc: dict) -> list[str]:
+    """Letters without stroke data.
+
+    Every letter needs a formation note (how it is formed, stroke by stroke where the
+    script has a stroke order). A file that cites a standard stroke order
+    (`stroke_source`) or draws any letter must draw every letter (`stroke_paths`).
+    """
+    problems = []
+    entries = list(letter_entries(doc))
+    drawn = bool(doc.get("stroke_source")) or any(x.get("stroke_paths") for _, x in entries)
+    for table, letter in entries:
+        label = f"{doc['id']} {table} {letter.get('lower')!r}"
+        if not formation_of(letter).strip():
+            problems.append(f"{label}: no formation note")
+        if drawn and not letter.get("stroke_paths"):
+            problems.append(f"{label}: no stroke_paths although the file cites a stroke order")
+    return problems
+
+
+def _placeholder(value: object) -> bool:
+    return not isinstance(value, str) or value.strip().lower() in PLACEHOLDERS | {""}
+
+
+def name_sound_problems(doc: dict) -> list[str]:
+    """Names and sounds that are missing, placeholders, or repeated within a table."""
+    problems = []
+    tables = [("letters", doc.get("letters", []))]
+    tables += [
+        (f"supplement '{t.get('title', '')}'", t.get("letters", [])) for t in supplements(doc)
+    ]
+    for table, letters in tables:
+        seen: dict[str, str] = {}
+        for letter in letters:
+            label = f"{doc['id']} {table} {letter.get('lower')!r}"
+            for key in ("name", "sound"):
+                if _placeholder(letter.get(key)):
+                    problems.append(f"{label}: no real {key}")
+            name = str(letter.get("name", "")).strip()
+            if name in seen:
+                problems.append(f"{label}: name {name!r} is also {seen[name]!r}")
+            seen.setdefault(name, letter.get("lower", ""))
+    for sec in (doc.get("forms") or {}).get("sections", []):
+        for item in sec.get("items", []):
+            for key in ("name", "sound"):
+                if _placeholder(item.get(key)):
+                    problems.append(f"{doc['id']} forms {item.get('form')!r}: no real {key}")
+    for kind in ("marks", "punctuation"):
+        for item in doc.get(kind, []):
+            if _placeholder(item.get("name")):
+                problems.append(f"{doc['id']} {kind} {item.get('char')!r}: no real name")
+    return problems
+
+
+def punctuation_problems(doc: dict, conventions_entry: dict | None) -> list[str]:
+    """Punctuation the file lists or its copy lines use that its conventions entry omits.
+
+    A copy-line character counts as punctuation if it is not in the file's inventory and
+    is listed punctuation or a Unicode punctuation, separator or format character other
+    than the ordinary space.
+    """
+    if conventions_entry is None:
+        return [f"{doc['id']}: no entry in writing_conventions.json"]
+    described = {c for m in conventions_entry["punctuation"]["marks"] for c in m["mark"]}
+    listed = punctuation(doc)
+    inv = inventory(doc)
+    used = set(listed)
+    for line in doc.get("copy_lines", []):
+        for ch in line["text"]:
+            if ch == " " or ch in inv:
+                continue
+            if ch in listed or unicodedata.category(ch)[0] in "PZC":
+                used.add(ch)
+    where = f"writing_conventions.json ({conventions_entry['id']})"
+    problems = []
+    for ch in sorted(used - described):
+        name = unicodedata.name(ch, f"U+{ord(ch):04X}")
+        problems.append(f"{doc['id']}: {ch!r} ({name}) is not described in {where}")
+    return problems
+
+
+def standard_values(spec: str) -> set[int]:
+    """The values of a spec such as '1-9, 10-90, 100-400' or '1, 5, 10'.
+
+    A range `a-b` steps by the place value of `a` (1-9 by ones, 10-90 by tens, 1-19 by
+    ones), so a ciphered system's units, tens and hundreds are written as three ranges.
+    """
+    values: set[int] = set()
+    for part in (p.strip() for p in spec.split(",")):
+        m = re.fullmatch(r"(\d+)(?:-(\d+))?", part)
+        if not m:
+            raise ValueError(f"bad value spec {part!r} in {spec!r}")
+        lo = int(m.group(1))
+        hi = int(m.group(2) or lo)
+        step = 10 ** (len(str(lo)) - 1) if lo else 1
+        if hi < lo or (hi - lo) % step:
+            raise ValueError(f"bad range {part!r} in {spec!r}")
+        values.update(range(lo, hi + 1, step))
+    return values
+
+
+def numeral_problems(conventions: dict, standards: dict | None = None) -> list[str]:
+    """Numeral systems whose signs do not cover exactly the values of their standard."""
+    std = standards if standards is not None else load_standards()["numerals"]
+    problems = []
+    for entry in conventions["systems"]:
+        sid = entry["id"]
+        if sid not in std:
+            problems.append(f"{sid}: no numeral standard in inventory_standards.json")
+            continue
+        expected = {s["system"]: s for s in std[sid]}
+        actual = {ns["system"]: ns for ns in entry["numerals"]}
+        for name in sorted(set(expected) ^ set(actual)):
+            where = "the standards" if name in actual else "writing_conventions.json"
+            problems.append(f"{sid}: numeral system {name!r} is missing from {where}")
+        for name in sorted(set(expected) & set(actual)):
+            if not str(expected[name].get("source", "")).strip():
+                problems.append(f"{sid} {name!r}: the standard cites no source")
+            want = standard_values(expected[name]["values"])
+            have = {s["value"] for s in actual[name]["signs"]}
+            for v in sorted(want - have):
+                problems.append(f"{sid} {name!r}: no sign for {v}")
+            for v in sorted(have - want):
+                problems.append(f"{sid} {name!r}: sign for {v} is outside the standard")
+    for sid in sorted(set(std) - {e["id"] for e in conventions["systems"]}):
+        problems.append(f"{sid}: numeral standard for a system with no conventions entry")
     return problems

@@ -71,16 +71,18 @@ class StrokeDataTests(unittest.TestCase):
         for ch, n in KATAKANA_COUNTS.items():
             with self.subTest(letter=ch):
                 self.assertEqual(len(letters[ch]["stroke_paths"]), n)
-        for ch in "ヰヱ":
-            self.assertNotIn("stroke_paths", letters[ch], "outside the modern set: not drawn")
+        # Outside the modern set, drawn in the stroke order of KanjiVG (issue #87).
+        self.assertEqual(len(letters["ヰ"]["stroke_paths"]), 4)
+        self.assertEqual(len(letters["ヱ"]["stroke_paths"]), 3)
 
     def test_hiragana_counts_follow_the_standard_order(self):
         letters = _letters("hiragana")
         for ch, n in HIRAGANA_COUNTS.items():
             with self.subTest(letter=ch):
                 self.assertEqual(len(letters[ch]["stroke_paths"]), n)
-        for ch in "ゐゑ":
-            self.assertNotIn("stroke_paths", letters[ch], "outside the modern set: not drawn")
+        # Outside the modern set, drawn in the stroke order of KanjiVG (issue #87).
+        self.assertEqual(len(letters["ゐ"]["stroke_paths"]), 1)
+        self.assertEqual(len(letters["ゑ"]["stroke_paths"]), 1)
 
     def test_hangul_counts_follow_the_standard_order(self):
         letters = _letters("hangul")
@@ -91,8 +93,13 @@ class StrokeDataTests(unittest.TestCase):
         for ch, parts in JAMO_PARTS.items():
             with self.subTest(letter=ch):
                 self.assertEqual(len(letters[ch]["stroke_paths"]), sum(counts[p] for p in parts))
-        for ch in ["ㆁ", *(b["block"] for b in scripts.load("hangul")["blocks"])]:
-            self.assertNotIn("stroke_paths", letters[ch], ch)
+        # ㆁ is ㅇ with its top stroke first; a block is its jamo in order (issue #87).
+        self.assertEqual(len(letters["ㆁ"]["stroke_paths"]), 2)
+        counts["ㄺ"] = counts["ㄹ"] + counts["ㄱ"]
+        for block in scripts.load("hangul")["blocks"]:
+            with self.subTest(block=block["block"]):
+                want = sum(counts.get(j) or len(letters[j]["stroke_paths"]) for j in block["jamo"])
+                self.assertEqual(len(letters[block["block"]]["stroke_paths"]), want)
 
     def test_stroke_directions_follow_the_basic_rules(self):
         # Straight horizontal strokes run left to right; vertical ones run top to bottom.
@@ -190,8 +197,8 @@ class SheetTests(unittest.TestCase):
     def test_letter_sheet_puts_each_diagram_above_its_practice_rows(self):
         doc = scripts.load("katakana")
         html = sheets.letter_sheet(doc)
-        self.assertEqual(html.count('<div class="diagram">'), 46)
-        self.assertEqual(html.count('<div class="diagram none">'), 2)
+        self.assertEqual(html.count('<div class="diagram">'), 48)
+        self.assertEqual(html.count('<div class="diagram none">'), 0)
         first = html.index('<div class="diagram">')
         self.assertLess(first, html.index('<div class="row">'))
         self.assertIn("Source: standard school stroke order for katakana", html)

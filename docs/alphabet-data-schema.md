@@ -96,6 +96,27 @@ that its diagrams are not yet drawn.
 - **One glossed word per word.** The `words` entries, joined, spell the line exactly
   (ignoring spaces and punctuation), and where `word_division` is `space` there is one
   entry per space-separated word, in order.
+- **Letter counts against a cited standard.** `data/inventory_standards.json`
+  (`hand-script.inventory-standards/1`) gives every file's standard inventory: `letters`,
+  the count of the main table; `total`, the count of all tables where the standard
+  counts the supplement letters too (Bengali 50, Cherokee 86, Coptic 31, the kana 48,
+  Ogham 26); `forms_of`, main-table letters the standard counts as a form of another
+  (Old English ᵹ, a form of g); and the `standard` and its `source`. No file may lack one.
+- **Duplicate code points, strictly.** A letter's forms include its Ethiopic `orders`,
+  and forms are compared in Unicode NFC, so a precomposed letter and the same letter
+  spelt with a combining mark are one form.
+- **Stroke data for every letter.** Every letter has a formation note. A file that
+  cites a stroke order (`stroke_source`) draws every letter, supplements included.
+- **Names and sounds.** Every letter and `forms` item has a name and a sound, every
+  mark and punctuation entry a name, none of them a placeholder (`?`, `-`, `TODO`,
+  `unknown`, ...), and no table names two letters alike.
+- **Punctuation complete.** Every character a file lists as `punctuation`, and every
+  punctuation, separator or format character its copy lines use, is described in the
+  file's entry of `writing_conventions.json`, so the conventions sheet teaches it.
+- **Numerals complete.** The signs of every numeral system in `writing_conventions.json`
+  cover exactly the values its standard in `inventory_standards.json` lists (`0-9`;
+  `1-9, 10-90, 100-400`; ...: a range steps by the place value of its start), and each
+  standard cites its source.
 
 ## Unicode blocks
 
@@ -198,3 +219,16 @@ data, from the source named.
 | `hangul.json` | The Middle Korean letters ㆍ ㆎ ㆁ and the final clusters ㄼ ㅄ of the copy lines were not in the inventory. | Supplement of those letters. | Unicode Hangul Compatibility Jamo chart; Hunminjeongeum Haerye (1446) |
 | `armenian.json`, `bengali.json`, `cyrillic.json`, `latin.json`, `ogham.json`, `persian.json` | Punctuation in the copy lines (comma, full stop, dari, Ogham feather marks, zero-width non-joiner) was not listed. | `punctuation` lists added. | The copy lines |
 | all 26 files | No letter recorded a transliteration or a formation note. | `translit` and `formation` added to every letter, under the standards above. | The standards above; Hunminjeongeum Haerye (Hangul); man'yōgana tables (kana); Naveh, *Early History of the Alphabet* (1982) via `phoenician.json` (descents); `hands.json` (Latin ductus); Unicode character names (Georgian, Tibetan) |
+
+## Corrections made in the second pass (issue #87)
+
+The tightened checks found the faults below. Each was fixed from the source named.
+
+| File | Fault | Fix | Source |
+| --- | --- | --- | --- |
+| `writing_conventions.json` | Coptic numerals stopped at 800: no sign for 900. | Sampi (ⳁ U+2CC1) for 900, with a worked example (ⳁⲓⲇ, 914). | Layton, *A Coptic Grammar* (2011); Unicode Coptic block (sampi, the numeral 900) |
+| `writing_conventions.json` | The runic golden numbers listed only 17-19 (ᛮ ᛯ ᛰ), though the entry says 1-16 are the sixteen younger-futhark runes. | The sixteen runes, ᚠ to ᛦ in their long-branch forms, for 1-16. | Barnes, *Runes: A Handbook* (2012); Unicode Runic block |
+| `writing_conventions.json` | The Sino-Korean numerals had no zero. | 영 (0). | 표준국어대사전, National Institute of Korean Language |
+| `writing_conventions.json` | Punctuation of the copy lines not described: the Armenian comma (Proverbs 1:2), the Bengali comma (Amar Shonar Bangla), the Russian full stop and exclamation mark (John 1:1, Matthew 6:9). | Marks added to the three entries. | The copy lines; Thomson (1975); Правила русской орфографии и пунктуации (1956) |
+| `hiragana.json`, `katakana.json` | ゐ ゑ ヰ ヱ had no stroke diagrams although the files cite a stroke order. | Drawn: ゐ and ゑ in one stroke, ヰ in four, ヱ in three. | Stroke counts and order of KanjiVG (U. Apel) |
+| `hangul.json` | ㆁ and the ten syllable blocks had no stroke diagrams. | ㆁ drawn as ㅇ with its top stroke first (as ㅎ); each block drawn as its jamo in writing order, each in its slot (the double final ㄺ as ㄹ then ㄱ). | Hunminjeongeum Haerye (1446); the file's jamo stroke order |

@@ -7,7 +7,7 @@
  "reason": "Kana: the basic 46 syllables, then Japanese reading",
  "translit_system": "Modified Hepburn romanization (Kenkyusha's New Japanese-English Dictionary, 3rd ed., 1954)",
  "word_division": "none",
- "stroke_source": "standard school stroke order for hiragana (Japanese Ministry of Education primary-school teaching); ゐ and ゑ, outside the modern set, are not drawn",
+ "stroke_source": "standard school stroke order for hiragana (Japanese Ministry of Education primary-school teaching); ゐ and ゑ (one stroke each), outside the modern set, follow the stroke order of KanjiVG (U. Apel, kanjivg.tagaini.net)",
  "letters": [
   {
    "upper": "",
@@ -820,6 +820,9 @@
     "sound": "i (historically wi)",
     "translit": "i",
     "formation": "Cursive simplification (sōgana) of the man'yōgana 為, the kanji once written for this syllable.",
+    "stroke_paths": [
+     "M30 22 L52 18 Q56 18 54 24 L36 70 Q16 92 24 62 Q50 28 76 56 Q84 84 56 82 Q46 70 66 74"
+    ],
     "practice": [
      "ゐ"
     ]
@@ -831,6 +834,9 @@
     "sound": "e (historically we)",
     "translit": "e",
     "formation": "Cursive simplification (sōgana) of the man'yōgana 恵, the kanji once written for this syllable.",
+    "stroke_paths": [
+     "M36 20 L58 16 L36 46 Q60 32 68 48 Q60 66 44 56 Q46 46 52 54 L22 80 Q34 70 42 78 Q50 86 60 76 Q74 64 84 80"
+    ],
     "practice": [
      "ゑ"
     ]

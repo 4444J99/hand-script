@@ -1,0 +1,219 @@
+{
+  "schema": "hand-script.inventory-standards/1",
+  "scope": "The cited standard inventory of every alphabet data file (how many letters its main table holds, and with its supplements where the standard counts them too) and of every numeral system in writing_conventions.json (the values its signs must cover). tests/test_data_quality.py checks the data against these counts and values.",
+  "alphabets": {
+    "arabic": {
+      "letters": 28,
+      "standard": "The 28 letters of the Arabic alphabet, alif to yāʾ; hamza is a sign written on or beside a seat, not one of the 28.",
+      "source": "W. Wright, A Grammar of the Arabic Language, 3rd ed., rev. W. Robertson Smith and M. J. de Goeje (Cambridge: Cambridge University Press, 1896-98), vol. 1, the letters"
+    },
+    "armenian": {
+      "letters": 38,
+      "standard": "The 36 letters of Mesrop Mashtots (c. AD 405) and the two added in the Middle Ages, օ and ֆ; ու is a digraph and և a ligature, not letters of the 38.",
+      "source": "Robert W. Thomson, An Introduction to Classical Armenian (Delmar, NY: Caravan Books, 1975); P. T. Daniels and W. Bright (eds.), The World's Writing Systems (Oxford: Oxford University Press, 1996), Armenian"
+    },
+    "bengali": {
+      "letters": 43,
+      "total": 50,
+      "standard": "The Bengali alphabet of 11 vowels and 39 consonants (50 letters). The main table holds the 11 vowels and the 32 consonants of the Indic grid; the supplement holds the other seven consonant signs (ড় ঢ় য় ৎ ং ঃ ঁ).",
+      "source": "Bangla Academy, Promito Bangla Banan-er Niyom (Rules of Standard Bengali Spelling), rev. ed. (Dhaka: Bangla Academy, 2012); ISO 15919:2001 for the values"
+    },
+    "cherokee": {
+      "letters": 85,
+      "total": 86,
+      "standard": "Sequoyah's syllabary of 86 characters, 85 in use since the obsolete Ᏽ (mv) was dropped.",
+      "source": "The Unicode Standard, Version 14.0 (Mountain View, CA: The Unicode Consortium, 2021), Cherokee block U+13A0-U+13F5; Durbin Feeling, Cherokee-English Dictionary (Tahlequah: Cherokee Nation of Oklahoma, 1975)"
+    },
+    "coptic": {
+      "letters": 30,
+      "total": 31,
+      "standard": "Sahidic Coptic: the 24 letters of the Greek alphabet and 6 from Demotic (ϣ ϥ ϩ ϫ ϭ ϯ); Bohairic adds ϧ.",
+      "source": "Bentley Layton, A Coptic Grammar, 3rd ed. (Wiesbaden: Harrassowitz, 2011), the alphabet"
+    },
+    "cyrillic": {
+      "letters": 33,
+      "standard": "The 33 letters of the Russian alphabet (а to я, with ё); the Church Slavonic letters of the supplement are outside it.",
+      "source": "Правила русской орфографии и пунктуации (Moscow: Uchpedgiz, 1956)"
+    },
+    "devanagari": {
+      "letters": 44,
+      "standard": "The Hindi varṇamālā: 11 vowels (अ to औ) and 33 consonants (क to ह).",
+      "source": "Central Hindi Directorate, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (Standardization of Devanagari Script and Hindi Spelling) (New Delhi: Ministry of Education, 2016)"
+    },
+    "elder-futhark": {
+      "letters": 24,
+      "standard": "The 24 runes of the older fuþark, in three ættir of eight.",
+      "source": "Michael P. Barnes, Runes: A Handbook (Woodbridge: Boydell, 2012)"
+    },
+    "ethiopic": {
+      "letters": 26,
+      "standard": "The 26 consonants of the Ge'ez abugida, ሀ to ፐ, each written in seven vowel orders.",
+      "source": "Thomas O. Lambdin, Introduction to Classical Ethiopic (Ge'ez) (Missoula, MT: Scholars Press, 1978), the script"
+    },
+    "georgian": {
+      "letters": 33,
+      "standard": "The 33 letters of the modern Georgian (Mkhedruli) alphabet; the five letters of the supplement belong to Old Georgian only.",
+      "source": "Howard I. Aronson, Georgian: A Reading Grammar (Columbus, OH: Slavica, 1990), the alphabet"
+    },
+    "greek": {
+      "letters": 24,
+      "standard": "The 24 letters of the Ionic alphabet, alpha to omega (final ς is a form of σ).",
+      "source": "Herbert Weir Smyth, Greek Grammar, rev. Gordon M. Messing (Cambridge, MA: Harvard University Press, 1956), §1"
+    },
+    "hangul": {
+      "letters": 24,
+      "standard": "The 24 letters of Hangul: 14 consonants (ㄱ to ㅎ) and 10 vowels (ㅏ to ㅣ).",
+      "source": "한글 맞춤법 (Hangeul Orthography), Ministry of Education notice 88-1 (1988), Article 4"
+    },
+    "hanzi": {
+      "letters": 100,
+      "standard": "The 100 most frequent characters of the frequency list named in the file's frequency_source.",
+      "source": "Jun Da, Modern Chinese Character Frequency List (lingua.mtsu.edu/chinese-computing, data of 2004-03-30), modern corpus"
+    },
+    "hebrew": {
+      "letters": 22,
+      "standard": "The 22 letters of the Hebrew alphabet, alef to tav (the five final forms are forms of their letters).",
+      "source": "Gesenius' Hebrew Grammar, ed. E. Kautzsch, trans. A. E. Cowley, 2nd English ed. (Oxford: Clarendon Press, 1910), §5"
+    },
+    "hiragana": {
+      "letters": 46,
+      "total": 48,
+      "standard": "The 46 kana of modern use (the gojūon with ん). With the archaic ゐ and ゑ they are the 47 kana of the Iroha and ん.",
+      "source": "現代仮名遣い (Modern Kana Usage), Cabinet Notice No. 1 of 1986; the Iroha poem (11th century)"
+    },
+    "kangxi-radicals": {
+      "letters": 214,
+      "standard": "The 214 radicals of the Kangxi Dictionary.",
+      "source": "康熙字典 (Kangxi Dictionary, 1716); The Unicode Standard, Version 14.0, Kangxi Radicals block U+2F00-U+2FD5"
+    },
+    "katakana": {
+      "letters": 46,
+      "total": 48,
+      "standard": "The 46 kana of modern use (the gojūon with ン). With the archaic ヰ and ヱ they are the 47 kana of the Iroha and ン.",
+      "source": "現代仮名遣い (Modern Kana Usage), Cabinet Notice No. 1 of 1986; the Iroha poem (11th century)"
+    },
+    "latin": {
+      "letters": 26,
+      "standard": "The 26 letters of the basic Latin alphabet, a to z. Classical Latin wrote 23 of them; j, u and w are medieval additions, kept here as the italic hand writes them.",
+      "source": "ISO/IEC 646:1991, Information technology: ISO 7-bit coded character set for information interchange; Allen and Greenough's New Latin Grammar (Boston: Ginn & Company, 1903), §1"
+    },
+    "ogham": {
+      "letters": 20,
+      "total": 26,
+      "standard": "The 20 letters of the four aicmí of five (beithe, húath, muin, ailm); the manuscript tradition adds the forfeda, six in Unicode.",
+      "source": "Damian McManus, A Guide to Ogam (Maynooth: An Sagart, 1991); The Unicode Standard, Version 14.0, Ogham block U+1681-U+169A"
+    },
+    "old-english": {
+      "letters": 24,
+      "forms_of": {"ᵹ": "g"},
+      "standard": "The 24 letters of Old English manuscripts: a æ b c d ð e f g h i l m n o p r s t þ u ƿ x y (k, q and z are rare). The insular ᵹ is the English scribe's form of g, taught beside the Carolingian g.",
+      "source": "Bruce Mitchell and Fred C. Robinson, A Guide to Old English, 8th ed. (Chichester: Wiley-Blackwell, 2012), spelling and pronunciation"
+    },
+    "persian": {
+      "letters": 32,
+      "standard": "The 32 letters of the Persian alphabet: the 28 Arabic letters and پ چ ژ گ.",
+      "source": "ALA-LC Romanization Tables: Persian (Washington: Library of Congress, 2012)"
+    },
+    "phoenician": {
+      "letters": 22,
+      "standard": "The 22 consonant letters of the Phoenician alphabet, ʾālep to tāw.",
+      "source": "Joseph Naveh, Early History of the Alphabet (Jerusalem: Magnes Press, 1982); P. T. Daniels and W. Bright (eds.), The World's Writing Systems (Oxford: Oxford University Press, 1996)"
+    },
+    "syriac": {
+      "letters": 22,
+      "standard": "The 22 letters of the Syriac alphabet, ʾālap to taw.",
+      "source": "Theodor Nöldeke, Compendious Syriac Grammar, trans. James A. Crichton (London: Williams & Norgate, 1904), §1"
+    },
+    "tamil": {
+      "letters": 30,
+      "standard": "The 30 primary letters (mutal eḻuttu): 12 vowels (uyir) and 18 consonants (mey). The āytam is a dependent letter (cārpu eḻuttu), in the supplement with the Grantha letters.",
+      "source": "Tolkāppiyam, Eḻuttatikāram, nūl marapu 1-2"
+    },
+    "thai": {
+      "letters": 44,
+      "standard": "The 44 consonant letters of the Thai alphabet, ก to ฮ (vowels and tone marks are signs written round them).",
+      "source": "พจนานุกรม ฉบับราชบัณฑิตยสถาน พ.ศ. ๒๕๔๒ (Royal Institute Dictionary, 1999)"
+    },
+    "tibetan": {
+      "letters": 30,
+      "standard": "The 30 consonants (gsal byed sum cu), ཀ to ཨ (the four vowel signs are written on them).",
+      "source": "Sum cu pa, attributed to Thon mi Sambhoṭa; Stephan V. Beyer, The Classical Tibetan Language (Albany: State University of New York Press, 1992), the script"
+    }
+  },
+  "numerals": {
+    "latin": [
+      {"system": "Roman numerals", "values": "1, 5, 10, 50, 100, 500, 1000", "source": "Allen and Greenough's New Latin Grammar (Boston: Ginn & Company, 1903), numerals"}
+    ],
+    "old-english": [
+      {"system": "Roman numerals in insular minuscule", "values": "1, 5, 10, 50, 100, 500, 1000", "source": "Bruce Mitchell and Fred C. Robinson, A Guide to Old English, 8th ed. (Chichester: Wiley-Blackwell, 2012)"}
+    ],
+    "greek": [
+      {"system": "Alphabetic (Ionic, Milesian) numerals", "values": "1-9, 10-90, 100-900", "source": "Herbert Weir Smyth, Greek Grammar, rev. Gordon M. Messing (Cambridge, MA: Harvard University Press, 1956), §347"}
+    ],
+    "cyrillic": [
+      {"system": "Cyrillic alphabetic numerals (Church Slavonic)", "values": "1-9, 10-90, 100-900", "source": "Horace G. Lunt, Old Church Slavonic Grammar, 7th ed. (Berlin: Mouton de Gruyter, 2001), numerals"}
+    ],
+    "hebrew": [
+      {"system": "Hebrew alphabetic numerals", "values": "1-9, 10-90, 100-400", "source": "Gesenius' Hebrew Grammar, ed. E. Kautzsch, trans. A. E. Cowley (Oxford: Clarendon Press, 1910), §5: the letters as numerals, 500-900 composed with tav"}
+    ],
+    "arabic": [
+      {"system": "Arabic-Indic digits", "values": "0-9", "source": "The Unicode Standard, Version 15.0, Arabic: digits U+0660-U+0669"},
+      {"system": "Abjad numerals (Eastern order)", "values": "1-9, 10-90, 100-900, 1000", "source": "W. Wright, A Grammar of the Arabic Language, 3rd ed. (Cambridge: Cambridge University Press, 1896-98), the abjad numerals"}
+    ],
+    "persian": [
+      {"system": "Extended Arabic-Indic (Persian) digits", "values": "0-9", "source": "The Unicode Standard, Version 15.0, Arabic: digits U+06F0-U+06F9"}
+    ],
+    "syriac": [
+      {"system": "Syriac alphabetic numerals", "values": "1-9, 10-90, 100-400", "source": "Theodor Nöldeke, Compendious Syriac Grammar (London: Williams & Norgate, 1904): the letters as numerals"}
+    ],
+    "coptic": [
+      {"system": "Coptic alphabetic numerals", "values": "1-9, 10-90, 100-900", "source": "Bentley Layton, A Coptic Grammar, 3rd ed. (Wiesbaden: Harrassowitz, 2011), numerals; The Unicode Standard, Version 15.0, Coptic: U+2CC0/U+2CC1 sampi, the numeral 900"}
+    ],
+    "phoenician": [
+      {"system": "Phoenician numerals", "values": "1-3, 10, 20, 100", "source": "The Unicode Standard, Version 15.0, Phoenician: the number signs U+10916-U+1091B"}
+    ],
+    "elder-futhark": [
+      {"system": "Golden numbers of the medieval runic calendars", "values": "1-19", "source": "Michael P. Barnes, Runes: A Handbook (Woodbridge: Boydell, 2012), the younger fuþark; The Unicode Standard, Version 15.0, Runic: the golden-number runes U+16EE-U+16F0 (17-19)"}
+    ],
+    "ogham": [],
+    "devanagari": [
+      {"system": "Devanagari digits", "values": "0-9", "source": "The Unicode Standard, Version 15.0, Devanagari: digits U+0966-U+096F"}
+    ],
+    "bengali": [
+      {"system": "Bengali digits", "values": "0-9", "source": "The Unicode Standard, Version 15.0, Bengali: digits U+09E6-U+09EF"}
+    ],
+    "tamil": [
+      {"system": "Traditional Tamil numerals", "values": "1-9, 10, 100, 1000", "source": "The Unicode Standard, Version 15.0, Tamil: U+0BE7-U+0BF2 (the traditional system had no zero)"},
+      {"system": "Tamil digits (positional)", "values": "0-9", "source": "The Unicode Standard, Version 15.0, Tamil: digits U+0BE6-U+0BEF"}
+    ],
+    "thai": [
+      {"system": "Thai digits", "values": "0-9", "source": "The Unicode Standard, Version 15.0, Thai: digits U+0E50-U+0E59"}
+    ],
+    "tibetan": [
+      {"system": "Tibetan digits", "values": "0-9", "source": "The Unicode Standard, Version 15.0, Tibetan: digits U+0F20-U+0F29"}
+    ],
+    "hangul": [
+      {"system": "Sino-Korean numbers", "values": "0-9, 10, 100, 1000, 10000", "source": "표준국어대사전 (Standard Korean Language Dictionary), National Institute of Korean Language: the Sino-Korean numerals 영 (zero) to 만 (ten thousand)"},
+      {"system": "Native Korean numbers (1-10)", "values": "1-10", "source": "표준국어대사전 (Standard Korean Language Dictionary), National Institute of Korean Language: 하나 to 열"}
+    ],
+    "japanese": [
+      {"system": "Kanji numerals", "values": "0-9, 10, 100, 1000, 10000", "source": "The Unicode Standard, Version 15.0: 〇 U+3007 and the CJK numerals 一 to 万"}
+    ],
+    "chinese": [
+      {"system": "Chinese numerals", "values": "0-9, 10, 100, 1000, 10000", "source": "GB/T 15835-2011 出版物上数字用法 (Use of numbers in publications)"},
+      {"system": "Financial numerals (大写, simplified)", "values": "0-9, 10, 100, 1000", "source": "GB/T 15835-2011 出版物上数字用法 (Use of numbers in publications)"}
+    ],
+    "georgian": [
+      {"system": "Georgian alphabetic numerals", "values": "1-9, 10-90, 100-900, 1000-9000, 10000", "source": "Howard I. Aronson, Georgian: A Reading Grammar (Columbus, OH: Slavica, 1990), numerals"}
+    ],
+    "armenian": [
+      {"system": "Armenian alphabetic numerals", "values": "1-9, 10-90, 100-900, 1000-9000", "source": "Robert W. Thomson, An Introduction to Classical Armenian (Delmar, NY: Caravan Books, 1975), numerals"}
+    ],
+    "ethiopic": [
+      {"system": "Ge'ez numerals", "values": "1-9, 10-90, 100, 10000", "source": "Thomas O. Lambdin, Introduction to Classical Ethiopic (Ge'ez) (Missoula, MT: Scholars Press, 1978), numerals (no zero; 1000 is written ፲፻)"}
+    ],
+    "cherokee": [
+      {"system": "Cherokee number words (1-10)", "values": "1-10", "source": "Durbin Feeling, Cherokee-English Dictionary (Tahlequah: Cherokee Nation of Oklahoma, 1975)"}
+    ]
+  }
+}
