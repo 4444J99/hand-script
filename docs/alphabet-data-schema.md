@@ -1,7 +1,7 @@
 # Alphabet data schema
 
 Every file in `src/hand_script/data/` that has a `letters` table is an *alphabet data
-file*: one writing system's letters, copy lines and printing details. All 27 follow the
+file*: one writing system's letters, copy lines and printing details. All 28 follow the
 one schema below. `hand_script.alphabet_schema.validate` enforces it, and
 `tests/test_data_quality.py` runs it and the data-quality checks over every file.
 
@@ -52,7 +52,8 @@ as `stroke_order`; the validator accepts either key of each pair.
 
 Optional, by script: `reading`, `stroke_order`, `gloss`, `rank`, `radical` and `parts`
 (Hanzi); `number`, `strokes`, `meaning` and `variants` (Kangxi radicals); `unicode`, the
-Unicode character name of `lower`, which the validator checks (ancient scripts);
+Unicode character name of `lower`, which the validator checks (ancient scripts and
+Tifinagh; a letter of two characters, Tifinagh ⴳⵯ and ⴽⵯ, lists both names);
 `from_demotic` (Coptic); `consonant`, `orders` and `labels` (Ethiopic vowel orders);
 `aett` (runes); `aicme` and `strokes` (Ogham); `joins_left` (Syriac); `descent`
 (Phoenician).

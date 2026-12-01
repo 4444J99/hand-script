@@ -4814,6 +4814,136 @@
         "Durbin Feeling, Cherokee-English Dictionary (Tahlequah: Cherokee Nation of Oklahoma, 1975)",
         "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Cherokee (U+13A0-U+13FF)"
       ]
+    },
+    {
+      "id": "tifinagh",
+      "title": "Tifinagh (Tamazight)",
+      "scripts": [
+        "tifinagh"
+      ],
+      "numerals": [
+        {
+          "system": "Western Arabic digits",
+          "kind": "positional",
+          "signs": [
+            {
+              "glyph": "0",
+              "value": 0,
+              "name": "digit zero"
+            },
+            {
+              "glyph": "1",
+              "value": 1,
+              "name": "digit one"
+            },
+            {
+              "glyph": "2",
+              "value": 2,
+              "name": "digit two"
+            },
+            {
+              "glyph": "3",
+              "value": 3,
+              "name": "digit three"
+            },
+            {
+              "glyph": "4",
+              "value": 4,
+              "name": "digit four"
+            },
+            {
+              "glyph": "5",
+              "value": 5,
+              "name": "digit five"
+            },
+            {
+              "glyph": "6",
+              "value": 6,
+              "name": "digit six"
+            },
+            {
+              "glyph": "7",
+              "value": 7,
+              "name": "digit seven"
+            },
+            {
+              "glyph": "8",
+              "value": 8,
+              "name": "digit eight"
+            },
+            {
+              "glyph": "9",
+              "value": 9,
+              "name": "digit nine"
+            }
+          ],
+          "composition": "Decimal place value with zero, most significant digit first, as in English. Tifinagh has no digits of its own: the Unicode Tifinagh block encodes none, and texts in Tifinagh write numbers with the Western Arabic digits 0-9.",
+          "examples": [
+            {
+              "written": "1",
+              "value": 1,
+              "how": "Article 1 of the Declaration: ⴰⵎⴰⴳⵔⴰⴷ 1"
+            },
+            {
+              "written": "30",
+              "value": 30,
+              "how": "3 tens, 0 units: the last article, ⴰⵎⴰⴳⵔⴰⴷ 30"
+            },
+            {
+              "written": "1948",
+              "value": 1948,
+              "how": "1 thousand, 9 hundreds, 4 tens, 8 units: the year of the Declaration"
+            }
+          ],
+          "modern": "There are no Tifinagh digits: the digits are the ones English uses."
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": ",",
+            "unicode": [
+              "COMMA"
+            ],
+            "use": "Comma, as in English: it divides the three clauses of Article 1."
+          },
+          {
+            "mark": ".",
+            "unicode": [
+              "FULL STOP"
+            ],
+            "use": "Full stop at the end of a sentence."
+          },
+          {
+            "mark": ";",
+            "unicode": [
+              "SEMICOLON"
+            ],
+            "use": "Semicolon, between the clauses of the preamble."
+          }
+        ],
+        "spacing": "Words are separated by spaces and the punctuation is Western, set as in English: no space before a comma or full stop, one after.",
+        "examples": [
+          {
+            "text": "ⴰⵔ ⴷ ⵜⵜⵍⴰⵍⴰⵏ ⵎⵉⴷⴷⵏ ⴳⴰⵏ ⵉⵍⴻⵍⵍⵉⵜⵏ ⵎⴳⴰⴷⴷⴰⵏ ⵖ ⵡⴰⴷⴷⵓⵔ ⴷ ⵉⵣⵔⴼⴰⵏ, ⵢⵉⵍⵉ ⴰⴽⵯ ⴷⴰⵔⵙⵏ ⵓⵏⵍⵍⵉ ⴷ ⵓⴼⵔⴰⴽ,",
+            "gloss": "Article 1 of the Declaration, its first two clauses, each closed by a comma"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Day in digits, the month written out in Tifinagh, the year in digits, in that order.",
+        "examples": [
+          {
+            "written": "10 ⴷⵓⵊⴰⵏⴱⵉⵔ 1948",
+            "reading": "10 dujanbir 1948",
+            "gloss": "10 December 1948, the date of the Declaration"
+          }
+        ]
+      },
+      "sources": [
+        "Office of the United Nations High Commissioner for Human Rights, Universal Declaration of Human Rights Translation Project: Tamazight (Standard Moroccan), translation by Azetta Amazigh, in the Unicode text of the UDHR in XML project (E. Muller), file data/udhr/udhr_zgh.xml, github.com/eric-muller/udhr, commit e6a1b6f8: the article numbers, the date of the Declaration and the punctuation of Article 1 and the preamble",
+        "The Unicode Standard, Version 14.0 (Mountain View, CA: The Unicode Consortium, 2021), §19.3 Tifinagh: words separated by spaces, Western punctuation; the Tifinagh block U+2D30-U+2D7F encodes no digits"
+      ]
     }
   ]
 }

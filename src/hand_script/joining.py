@@ -13,6 +13,9 @@ whose script is written joined. Each entry names its joining `model`:
   and the letters whose headline is broken.
 - ``cursive`` (the Latin and Cyrillic cursive hands): each lowercase letter's entry,
   exit, pen lift (dots and bars added after the word) and cursive shape, where known.
+- ``separate`` (the insular minuscule of Old English): a set hand whose letters are
+  written apart. Each letter lists the ligatures it enters (`joins_in`), the only places
+  where the cited source records it written together with a neighbour.
 
 Every entry also lists the common ligatures and word-length copy drills, each word
 taken from one of the file's own copy lines. `audit` checks all of it: coverage of
@@ -32,13 +35,14 @@ from html import escape
 from importlib import resources
 
 EXPECTED_SCHEMA = "hand-script.joining/1"
-MODELS = frozenset({"positional", "headline", "cursive"})
+MODELS = frozenset({"positional", "headline", "cursive", "separate"})
 JOINS = frozenset({"dual", "right", "none"})
 HALF_KINDS = frozenset({"stem", "hook", "none", "ra"})
 ENTRIES = frozenset({"upstroke", "overcurve", "oval", "hook"})
 EXITS = frozenset({"baseline", "waistline"})
-# The alphabet data files whose script is written joined: each must have an entry.
-REQUIRED = ("arabic", "persian", "syriac", "devanagari", "latin", "cyrillic")
+# The alphabet data files that must have an entry: the scripts written joined, and Old
+# English, whose insular hand is written apart but joins in its ligatures.
+REQUIRED = ("arabic", "persian", "syriac", "devanagari", "latin", "cyrillic", "old-english")
 
 TATWEEL = "ـ"
 ZWJ = "‍"
@@ -106,6 +110,8 @@ def _validate_letter(model: str, letter: dict, ctx: str) -> None:
             _member(letter.get("half"), HALF_KINDS),
             f"{ctx}: half must be one of {sorted(HALF_KINDS)}",
         )
+    elif model == "separate":
+        _strs(letter, "joins_in", ctx, empty_ok=True)
     else:
         if "entry" in letter:
             _require(
@@ -160,6 +166,19 @@ def validate(data: dict) -> dict:
             _strs(lig, "parts", lctx)
             if "unicode" in lig:
                 _str(lig, "unicode", lctx)
+        if model == "separate":
+            forms = {lig["form"] for lig in ligs}
+            for letter in letters:
+                for form in letter["joins_in"]:
+                    _require(
+                        form in forms,
+                        f"{ctx}: {letter['letter']} joins in {form}, which is not a ligature",
+                    )
+                    lig = next(x for x in ligs if x["form"] == form)
+                    _require(
+                        letter["letter"] in lig["parts"],
+                        f"{ctx}: {letter['letter']} is not a part of the ligature {form}",
+                    )
         drills = entry.get("drills")
         _require(isinstance(drills, list) and bool(drills), f"{ctx}: 'drills' must be a list")
         for j, d in enumerate(drills):
@@ -405,12 +424,43 @@ def cursive_notes(word: str, entry: dict) -> list[str]:
     return notes
 
 
+# --- set hands written apart (Old English insular minuscule) --------------------------
+
+
+def word_ligatures(word: str, entry: dict) -> list[dict]:
+    """The listed ligatures a word gives occasion for, in list order.
+
+    A ligature applies where the word has its form (æ) or its parts in a row
+    (st, ti), compared in lowercase.
+    """
+    low = word.lower()
+    return [
+        lig
+        for lig in entry["ligatures"]
+        if lig["form"].lower() in low or "".join(lig["parts"]).lower() in low
+    ]
+
+
+def separate_notes(word: str, entry: dict) -> list[str]:
+    """What to notice in a word of a hand written apart: the pen lifts between letters,
+    except in the ligatures the word gives occasion for."""
+    ligs = word_ligatures(word, entry)
+    if not ligs:
+        return ["every letter written apart: lift the pen after each"]
+    return [
+        "letters written apart, except the ligatures",
+        "ligatures: " + ", ".join(f"{lig['form']} ({lig['name']})" for lig in ligs),
+    ]
+
+
 def drill_notes(word: str, entry: dict) -> list[str]:
     """The joining notes for a drill word under its entry's model."""
     if entry["model"] == "positional":
         return positional_notes(word, entry)
     if entry["model"] == "headline":
         return headline_notes(word, entry)
+    if entry["model"] == "separate":
+        return separate_notes(word, entry)
     return cursive_notes(word, entry)
 
 
@@ -420,6 +470,10 @@ def letter_label(letter: dict, model: str) -> str:
         return JOIN_LABEL[letter["joins"]]
     if model == "headline":
         return HALF_LABEL[letter["half"]]
+    if model == "separate":
+        if not letter["joins_in"]:
+            return "written apart"
+        return "written apart, except in the ligatures " + " ".join(letter["joins_in"])
     parts = []
     if "entry" in letter:
         parts.append(ENTRY_LABEL[letter["entry"]])
@@ -451,6 +505,8 @@ def not_joining(entry: dict) -> list[str]:
         return [x["letter"] for x in entry["letters"] if x["joins"] != "dual"]
     if entry["model"] == "headline":
         return [x["letter"] for x in entry["letters"] if x["half"] == "none"]
+    if entry["model"] == "separate":
+        return [x["letter"] for x in entry["letters"] if not x["joins_in"]]
     return [x["letter"] for x in entry["letters"] if "lift" in x]
 
 
@@ -503,7 +559,7 @@ def audit(data: dict | None = None) -> list[str]:
     present = {e["script"] for e in data["scripts"]}
     for sid in REQUIRED:
         if sid not in present:
-            problems.append(f"{sid}: written joined but has no joining entry")
+            problems.append(f"{sid}: has no joining entry")
     for entry in data["scripts"]:
         sid, model = entry["script"], entry["model"]
         if sid not in available:
@@ -627,6 +683,7 @@ NOT_JOINING_HEADINGS = {
     "positional": "Letters that do not join the next letter",
     "headline": "Consonants with no half form, and broken headlines",
     "cursive": "Pen lifts: finished after the word",
+    "separate": "Letters that never join a neighbour",
 }
 
 
@@ -701,6 +758,7 @@ def joining_sheet(script: dict) -> str:
         "positional": "After these the pen lifts; the next letter starts a new piece.",
         "headline": "These are stacked over the next consonant or written with the virama.",
         "cursive": "Write the whole word first, then go back for these marks.",
+        "separate": "The source records no ligature for these: lift the pen after each.",
     }[model]
     parts.append(f'<h2 class="supp">{heading}</h2><p class="lead">{escape(lead)}</p>')
     parts.append(
@@ -731,10 +789,15 @@ def joining_sheet(script: dict) -> str:
             f'<div class="cells{cdir}">{"".join(cells)}</div></div>'
         )
 
+    how = (
+        "letter by letter, lifting the pen after each letter except inside the ligatures "
+        "the notes name"
+        if model == "separate"
+        else "joined, without lifting the pen except where the notes say"
+    )
     parts.append(
         '<h2 class="supp">Word drills</h2><p class="lead">Words from the copy lines: copy the '
-        "dark model, trace the light one, then write the word twice joined, without "
-        "lifting the pen except where the notes say.</p>"
+        f"dark model, trace the light one, then write the word twice {how}.</p>"
     )
     for drill in entry["drills"]:
         w = drill["word"]
@@ -771,6 +834,7 @@ def format_entry(entry: dict) -> str:
         "positional": "do not join the next letter",
         "headline": "no half form",
         "cursive": "pen lifts after the word",
+        "separate": "never joined",
     }[model]
     lines.append(f"  {label}: {' '.join(stop) if stop else '(none)'}")
     for b in entry.get("headline_breaks", []):

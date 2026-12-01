@@ -1,0 +1,507 @@
+{
+  "id": "tifinagh",
+  "name": "Tifinagh (Neo-Tifinagh)",
+  "direction": "ltr",
+  "order": 22,
+  "font": "'Noto Sans Tifinagh','Ebrima','Noto Sans',sans-serif",
+  "reason": "The 33 letters of the IRCAM standard (2003), the Neo-Tifinagh alphabet in which Tamazight is taught in Moroccan schools, in the IRCAM order the Unicode Tifinagh block follows. The forms are geometric (circles, bars, crosses, dots) and many are rotations or mirror images of one another. Names are the IRCAM letter names, as in the Unicode character names; letter shapes as in the reference glyphs of the Unicode code chart for Tifinagh (U+2D30-U+2D7F) and Noto Sans Tifinagh.",
+  "translit_system": "IRCAM Latin transcription, as in M. Ameur, A. Bouhjar, F. Boukhris et al., Initiation à la langue amazighe (Rabat: Institut Royal de la Culture Amazighe, 2004); letter names and order as in The Unicode Standard, Version 14.0, §19.3 Tifinagh, IRCAM basic set",
+  "word_division": "space",
+  "letters": [
+    {
+      "upper": "",
+      "lower": "ⴰ",
+      "name": "ya",
+      "sound": "/a/",
+      "translit": "a",
+      "formation": "A small circle, about half the height of the other letters, standing on the line. Do not confuse it with the full-height circle ⵔ (r).",
+      "unicode": "TIFINAGH LETTER YA",
+      "practice": [
+        "ⴰ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⴱ",
+      "name": "yab",
+      "sound": "/b/",
+      "translit": "b",
+      "formation": "A full-height circle crossed by a horizontal bar through its middle: draw the circle, then the bar.",
+      "unicode": "TIFINAGH LETTER YAB",
+      "practice": [
+        "ⴱ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⴳ",
+      "name": "yag",
+      "sound": "/ɡ/",
+      "translit": "g",
+      "formation": "Two strokes crossing like an X, closed at the top by a horizontal bar joining their upper ends: the bar first, then the two slanting strokes.",
+      "unicode": "TIFINAGH LETTER YAG",
+      "practice": [
+        "ⴳ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⴳⵯ",
+      "name": "yagʷ",
+      "sound": "/ɡʷ/ (labialized g)",
+      "translit": "gʷ",
+      "formation": "Yag (ⴳ) followed by the labialization mark ⵯ, a small raised open box written high at the right of the letter.",
+      "unicode": "TIFINAGH LETTER YAG, TIFINAGH MODIFIER LETTER LABIALIZATION MARK",
+      "practice": [
+        "ⴳⵯ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⴷ",
+      "name": "yad",
+      "sound": "/d/",
+      "translit": "d",
+      "formation": "An inverted V (Λ): two strokes meeting at a point at the top.",
+      "unicode": "TIFINAGH LETTER YAD",
+      "practice": [
+        "ⴷ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⴹ",
+      "name": "yaḍ",
+      "sound": "/dˤ/ (emphatic d)",
+      "translit": "ḍ",
+      "formation": "Like a capital E: an upright stroke with three bars to the right, at the top, middle and foot.",
+      "unicode": "TIFINAGH LETTER YADD",
+      "practice": [
+        "ⴹ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⴻ",
+      "name": "yey",
+      "sound": "/ə/ (the neutral vowel)",
+      "translit": "e",
+      "formation": "Two small circles one above the other, with a horizontal bar between them.",
+      "unicode": "TIFINAGH LETTER YEY",
+      "practice": [
+        "ⴻ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⴼ",
+      "name": "yaf",
+      "sound": "/f/",
+      "translit": "f",
+      "formation": "Two upright strokes joined by a bar across the middle, like H, each with short bars at its top and foot turned outward.",
+      "unicode": "TIFINAGH LETTER YAF",
+      "practice": [
+        "ⴼ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⴽ",
+      "name": "yak",
+      "sound": "/k/",
+      "translit": "k",
+      "formation": "An upright stroke with a bar from its top to the right; a slanting stroke runs from the end of that bar back to the middle of the upright, and a leg runs from there down to the right.",
+      "unicode": "TIFINAGH LETTER YAK",
+      "practice": [
+        "ⴽ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⴽⵯ",
+      "name": "yakʷ",
+      "sound": "/kʷ/ (labialized k)",
+      "translit": "kʷ",
+      "formation": "Yak (ⴽ) followed by the labialization mark ⵯ, a small raised open box written high at the right of the letter.",
+      "unicode": "TIFINAGH LETTER YAK, TIFINAGH MODIFIER LETTER LABIALIZATION MARK",
+      "practice": [
+        "ⴽⵯ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵀ",
+      "name": "yah",
+      "sound": "/h/",
+      "translit": "h",
+      "formation": "A full-height circle with an upright stroke through its middle from top to bottom.",
+      "unicode": "TIFINAGH LETTER YAH",
+      "practice": [
+        "ⵀ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵃ",
+      "name": "yaḥ",
+      "sound": "/ħ/ (pharyngeal h)",
+      "translit": "ḥ",
+      "formation": "A long stroke slanting from the upper right down to the lower left, with a shorter leg from its middle down to the right.",
+      "unicode": "TIFINAGH LETTER YAHH",
+      "practice": [
+        "ⵃ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵄ",
+      "name": "yaɛ",
+      "sound": "/ʕ/ (pharyngeal)",
+      "translit": "ɛ",
+      "formation": "An upside-down U made of straight strokes (two uprights joined by a bar at the top), with a short upright rising from the middle of the bar.",
+      "unicode": "TIFINAGH LETTER YAA",
+      "practice": [
+        "ⵄ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵅ",
+      "name": "yax",
+      "sound": "/χ/ (as in Scottish loch, further back)",
+      "translit": "x",
+      "formation": "An X with a short upright stroke rising from its crossing point between the two upper arms.",
+      "unicode": "TIFINAGH LETTER YAKH",
+      "practice": [
+        "ⵅ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵇ",
+      "name": "yaq",
+      "sound": "/q/",
+      "translit": "q",
+      "formation": "A box open on the right, a bar at the top, an upright on the left and a bar at the foot, with a diagonal from the right end of the top bar down to the lower left corner.",
+      "unicode": "TIFINAGH LETTER YAQ",
+      "practice": [
+        "ⵇ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵉ",
+      "name": "yi",
+      "sound": "/i/",
+      "translit": "i",
+      "formation": "A zigzag of four short slanting strokes from top to bottom, turning left, right and left again, like a Greek Σ drawn without its bars.",
+      "unicode": "TIFINAGH LETTER YI",
+      "practice": [
+        "ⵉ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵊ",
+      "name": "yaj",
+      "sound": "/ʒ/ (as s in measure)",
+      "translit": "j",
+      "formation": "Like a capital I with serifs: an upright stroke with a bar across its top and its foot.",
+      "unicode": "TIFINAGH LETTER YAZH",
+      "practice": [
+        "ⵊ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵍ",
+      "name": "yal",
+      "sound": "/l/",
+      "translit": "l",
+      "formation": "Two upright strokes joined by a slanting stroke from near the top of the right one down to near the foot of the left one, like Cyrillic И.",
+      "unicode": "TIFINAGH LETTER YAL",
+      "practice": [
+        "ⵍ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵎ",
+      "name": "yam",
+      "sound": "/m/",
+      "translit": "m",
+      "formation": "A square bracket open to the right: a bar at the top, an upright on the left and a bar at the foot.",
+      "unicode": "TIFINAGH LETTER YAM",
+      "practice": [
+        "ⵎ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵏ",
+      "name": "yan",
+      "sound": "/n/",
+      "translit": "n",
+      "formation": "A single upright stroke.",
+      "unicode": "TIFINAGH LETTER YAN",
+      "practice": [
+        "ⵏ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵓ",
+      "name": "yu",
+      "sound": "/u/",
+      "translit": "u",
+      "formation": "Two small circles one above the other, with no bar between them.",
+      "unicode": "TIFINAGH LETTER YU",
+      "practice": [
+        "ⵓ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵔ",
+      "name": "yar",
+      "sound": "/r/",
+      "translit": "r",
+      "formation": "A full-height circle.",
+      "unicode": "TIFINAGH LETTER YAR",
+      "practice": [
+        "ⵔ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵕ",
+      "name": "yaṛ",
+      "sound": "/rˤ/ (emphatic r)",
+      "translit": "ṛ",
+      "formation": "A full-height circle with a short tail slanting out through its lower right, like Q.",
+      "unicode": "TIFINAGH LETTER YARR",
+      "practice": [
+        "ⵕ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵖ",
+      "name": "yaɣ",
+      "sound": "/ʁ/ (a throaty r, as in French Paris)",
+      "translit": "ɣ",
+      "formation": "A square cup on a stem: two short uprights joined by a bar, with a stem going down from the middle of the bar.",
+      "unicode": "TIFINAGH LETTER YAGH",
+      "practice": [
+        "ⵖ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵙ",
+      "name": "yas",
+      "sound": "/s/",
+      "translit": "s",
+      "formation": "A full-height circle with a dot in its centre.",
+      "unicode": "TIFINAGH LETTER YAS",
+      "practice": [
+        "ⵙ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵚ",
+      "name": "yaṣ",
+      "sound": "/sˤ/ (emphatic s)",
+      "translit": "ṣ",
+      "formation": "A full-height circle with a short stroke from its centre out through its upper right.",
+      "unicode": "TIFINAGH LETTER YASS",
+      "practice": [
+        "ⵚ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵛ",
+      "name": "yac",
+      "sound": "/ʃ/ (as sh in ship)",
+      "translit": "c",
+      "formation": "A large curve open to the right, like C, with two small circles one above the other in its opening.",
+      "unicode": "TIFINAGH LETTER YASH",
+      "practice": [
+        "ⵛ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵜ",
+      "name": "yat",
+      "sound": "/t/",
+      "translit": "t",
+      "formation": "A plus sign: an upright stroke crossed by a bar at its middle.",
+      "unicode": "TIFINAGH LETTER YAT",
+      "practice": [
+        "ⵜ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵟ",
+      "name": "yaṭ",
+      "sound": "/tˤ/ (emphatic t)",
+      "translit": "ṭ",
+      "formation": "Like ⴹ (an E with bars at the top, middle and foot), with a short upright through the middle bar, so that it is crossed like ⵜ.",
+      "unicode": "TIFINAGH LETTER YATT",
+      "practice": [
+        "ⵟ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵡ",
+      "name": "yaw",
+      "sound": "/w/",
+      "translit": "w",
+      "formation": "A square cup open at the top: two uprights joined by a bar at the foot.",
+      "unicode": "TIFINAGH LETTER YAW",
+      "practice": [
+        "ⵡ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵢ",
+      "name": "yay",
+      "sound": "/j/ (as y in yes)",
+      "translit": "y",
+      "formation": "A short stroke from the upper right to the left, a slant back down to the right, and a long stroke from there down to the lower left.",
+      "unicode": "TIFINAGH LETTER YAY",
+      "practice": [
+        "ⵢ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵣ",
+      "name": "yaz",
+      "sound": "/z/",
+      "translit": "z",
+      "formation": "An upright stroke crossed by a cup-shaped curve in its upper half and an arch in its lower half.",
+      "unicode": "TIFINAGH LETTER YAZ",
+      "practice": [
+        "ⵣ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ⵥ",
+      "name": "yaẓ",
+      "sound": "/zˤ/ (emphatic z)",
+      "translit": "ẓ",
+      "formation": "Yaz (ⵣ) with a horizontal bar across its middle, between the cup and the arch.",
+      "unicode": "TIFINAGH LETTER YAZZ",
+      "practice": [
+        "ⵥ"
+      ]
+    }
+  ],
+  "notes": {
+    "title": "Writing Tifinagh",
+    "items": [
+      "Tifinagh is written left to right, with spaces between words and Western punctuation (The Unicode Standard, Version 14.0, §19.3). Ancient Libyco-Berber inscriptions ran in any direction, and often from bottom to top.",
+      "Every letter has the same height except ⴰ (a), a small circle; ⵔ (r) is the full-height circle. Keep the circles round and the bars square.",
+      "Many letters are one shape turned or marked: ⵎ m and ⵡ w are the same bracket turned; ⴷ d is an inverted V; ⵔ r, ⵕ ṛ, ⴱ b, ⵀ h, ⵙ s and ⵚ ṣ are all circles told apart by the mark inside or the tail.",
+      "The emphatic consonants are marked by an added stroke: ⵟ ṭ is ⴹ with a cross, ⵥ ẓ is ⵣ with a bar, ⵕ ṛ is ⵔ with a tail.",
+      "The labialization mark ⵯ is written high after ⴳ and ⴽ to make gʷ and kʷ, the two letters of the 33 written with two signs.",
+      "In Morocco ⵍ (l) is two bars linked by a slanting stroke, so that it is not read as two ⵏ (n) (The Unicode Standard, §19.3)."
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "Universal Declaration of Human Rights, Article 1, first clause",
+      "edition": "Office of the United Nations High Commissioner for Human Rights, Universal Declaration of Human Rights Translation Project: Tamazight (Standard Moroccan), translation by Azetta Amazigh, in the Unicode text of the UDHR in XML project (E. Muller), file data/udhr/udhr_zgh.xml, github.com/eric-muller/udhr, commit e6a1b6f8; Article 1, letter for letter, up to the first comma",
+      "text": "ⴰⵔ ⴷ ⵜⵜⵍⴰⵍⴰⵏ ⵎⵉⴷⴷⵏ ⴳⴰⵏ ⵉⵍⴻⵍⵍⵉⵜⵏ ⵎⴳⴰⴷⴷⴰⵏ ⵖ ⵡⴰⴷⴷⵓⵔ ⴷ ⵉⵣⵔⴼⴰⵏ",
+      "translit": "ar d ttlalan middn gan ilellitn mgaddan ɣ waddur d izrfan",
+      "gloss": "People are born free and equal in dignity and rights",
+      "words": [
+        {
+          "w": "ⴰⵔ",
+          "g": "(particle of continuing or habitual action)"
+        },
+        {
+          "w": "ⴷ",
+          "g": "hither (directional particle)"
+        },
+        {
+          "w": "ⵜⵜⵍⴰⵍⴰⵏ",
+          "g": "are born"
+        },
+        {
+          "w": "ⵎⵉⴷⴷⵏ",
+          "g": "people"
+        },
+        {
+          "w": "ⴳⴰⵏ",
+          "g": "they are"
+        },
+        {
+          "w": "ⵉⵍⴻⵍⵍⵉⵜⵏ",
+          "g": "free"
+        },
+        {
+          "w": "ⵎⴳⴰⴷⴷⴰⵏ",
+          "g": "equal"
+        },
+        {
+          "w": "ⵖ",
+          "g": "in"
+        },
+        {
+          "w": "ⵡⴰⴷⴷⵓⵔ",
+          "g": "dignity"
+        },
+        {
+          "w": "ⴷ",
+          "g": "and"
+        },
+        {
+          "w": "ⵉⵣⵔⴼⴰⵏ",
+          "g": "rights"
+        }
+      ]
+    },
+    {
+      "source": "Universal Declaration of Human Rights, Article 1, second clause",
+      "edition": "Office of the United Nations High Commissioner for Human Rights, Universal Declaration of Human Rights Translation Project: Tamazight (Standard Moroccan), translation by Azetta Amazigh, in the Unicode text of the UDHR in XML project (E. Muller), file data/udhr/udhr_zgh.xml, github.com/eric-muller/udhr, commit e6a1b6f8; Article 1, letter for letter, between the first and second commas",
+      "text": "ⵢⵉⵍⵉ ⴰⴽⵯ ⴷⴰⵔⵙⵏ ⵓⵏⵍⵍⵉ ⴷ ⵓⴼⵔⴰⴽ",
+      "translit": "yili akʷ darsn unlli d ufrak",
+      "gloss": "They are all endowed with reason and conscience (literally: there is with them all reason and conscience)",
+      "words": [
+        {
+          "w": "ⵢⵉⵍⵉ",
+          "g": "there is, it is"
+        },
+        {
+          "w": "ⴰⴽⵯ",
+          "g": "all"
+        },
+        {
+          "w": "ⴷⴰⵔⵙⵏ",
+          "g": "with them"
+        },
+        {
+          "w": "ⵓⵏⵍⵍⵉ",
+          "g": "reason"
+        },
+        {
+          "w": "ⴷ",
+          "g": "and"
+        },
+        {
+          "w": "ⵓⴼⵔⴰⴽ",
+          "g": "conscience"
+        }
+      ]
+    }
+  ]
+}

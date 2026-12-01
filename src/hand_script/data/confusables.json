@@ -23,7 +23,8 @@
     "naveh": "Joseph Naveh, Early History of the Alphabet: An Introduction to West Semitic Epigraphy and Palaeography. Jerusalem: Magnes Press, Hebrew University, 1982.",
     "heisig-kana": "James W. Heisig, Remembering the Kana: A Guide to Reading and Writing the Japanese Syllabaries in 3 Hours Each. Honolulu: University of Hawai'i Press, 2007.",
     "kim-renaud": "Young-Key Kim-Renaud (ed.), The Korean Alphabet: Its History and Structure. Honolulu: University of Hawai'i Press, 1997.",
-    "hadamitzky-spahn": "Wolfgang Hadamitzky and Mark Spahn, Kanji & Kana: A Handbook of the Japanese Writing System. Rutland, VT and Tokyo: Charles E. Tuttle, 1981."
+    "hadamitzky-spahn": "Wolfgang Hadamitzky and Mark Spahn, Kanji & Kana: A Handbook of the Japanese Writing System. Rutland, VT and Tokyo: Charles E. Tuttle, 1981.",
+    "unicode-tifinagh": "The Unicode Standard, Version 14.0, §19.3 Tifinagh, on yal and yan. Mountain View, CA: The Unicode Consortium, 2021."
   },
   "scripts": {
     "arabic": {
@@ -265,6 +266,12 @@
       "source": "",
       "sets": [],
       "gap": "No set recorded yet: the file has no stroke data, no sign differs from another by a mark, and no cited teaching table naming confusable syllabary signs has been checked. The signs that look like Latin, Greek and Cyrillic letters are on the do-not-confuse sheet."
+    },
+    "tifinagh": {
+      "source": "unicode-tifinagh",
+      "sets": [
+        {"letters": ["ⵍ", "ⵏ"], "tell": "ⵏ is a single upright stroke; ⵍ is two uprights linked by a slanting stroke, so that it is not read as two ⵏ side by side."}
+      ]
     }
   }
 }

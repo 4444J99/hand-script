@@ -21,7 +21,7 @@ Each day has `ITEMS_PER_DAY` prompts:
 - `LETTER_ITEMS` letters to write from their name and sound. The alphabet data
   files are taken in a seeded order, `LETTER_ITEMS` a day, advancing with the
   calendar, so every file comes up in any ``ceil(files / LETTER_ITEMS)``
-  consecutive days (seven days for the 26 files).
+  consecutive days (seven days for the 28 files).
 
 Everything is deterministic from the seed and the date: a day draws from
 ``random.Random(f"{seed}:{date}")`` and its letter files from the date's ordinal,
@@ -209,6 +209,7 @@ def joining_pool(sid: str) -> tuple[Item, ...]:
                 rtl,
             )
         )
+    verb = "copy it in the hand" if model == "separate" else "copy it joined"
     for drill in entry["drills"]:
         gloss = joining.drill_gloss(entry, drill)
         meaning = f" '{gloss}'" if gloss else ""
@@ -216,7 +217,7 @@ def joining_pool(sid: str) -> tuple[Item, ...]:
             Item(
                 "joining",
                 name,
-                f"copy it joined: {drill['word']}{meaning} ({drill['source']})",
+                f"{verb}: {drill['word']}{meaning} ({drill['source']})",
                 drill["word"],
                 "; ".join(joining.drill_notes(drill["word"], entry)),
                 rtl,

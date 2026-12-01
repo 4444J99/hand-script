@@ -43,8 +43,19 @@ class CoverageTests(unittest.TestCase):
         for sid in ("hebrew", "arabic", "persian", "syriac"):
             self.assertNotIn("stroke diagram", coverage.gaps(sid), sid)
 
+    def test_non_stroke_gaps_closed_by_issue_96(self):
+        # Old English joining, the Masnavi edition and the Tifinagh file: only stroke
+        # diagrams are left for these three.
+        for sid in ("old-english", "persian", "tifinagh"):
+            self.assertLessEqual(set(coverage.gaps(sid)), {"stroke diagram"}, sid)
+        masnavi = next(
+            c for c in scripts.load("persian")["copy_lines"] if c["source"].startswith("Masnavi")
+        )
+        self.assertIn("Nicholson", masnavi["edition"])
+        self.assertIn("tifinagh", scripts.available())
+
     def test_unfiled_systems(self):
-        self.assertEqual(coverage.unfiled_systems(), ["tifinagh"])
+        self.assertEqual(coverage.unfiled_systems(), [])
 
 
 if __name__ == "__main__":

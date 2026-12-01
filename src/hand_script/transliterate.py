@@ -216,6 +216,13 @@ STANDARDS: dict[str, Standard] = {
         "1959), as in each copy line's transliteration",
         note="Syllable by syllable, as the copy line gives it.",
     ),
+    "tifinagh": Standard(
+        "table",
+        "IRCAM Latin transcription (M. Ameur, A. Bouhjar, F. Boukhris et al., Initiation à la "
+        "langue amazighe, Rabat: IRCAM, 2004)",
+        note="One Latin letter for each Tifinagh letter; ⴳⵯ and ⴽⵯ, written with the "
+        "labialization mark, are gʷ and kʷ.",
+    ),
 }
 
 # --- per-script tables ------------------------------------------------------------------

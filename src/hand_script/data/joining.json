@@ -1,6 +1,6 @@
 {
   "schema": "hand-script.joining/1",
-  "scope": "How letters join in the scripts that are written joined: Arabic, Persian and Syriac (positional forms), Devanagari (the headline and conjunct consonants), and the Latin and Cyrillic cursive hands. For each: every letter's connected forms, the letters that do not join or are finished after the word, the common ligatures, and word-length copy drills built only from words of the file's own founding-text passages. Joining classes are checked against the Unicode Arabic presentation forms and the Syriac letter table; the Latin entries are checked against the modern cursive hand in hands.json.",
+  "scope": "How letters join in the scripts that are written joined: Arabic, Persian and Syriac (positional forms), Devanagari (the headline and conjunct consonants), the Latin and Cyrillic cursive hands, and the Old English insular minuscule, a hand written apart whose letters join only in its ligatures. For each: every letter's connected forms, the letters that do not join or are finished after the word, the common ligatures, and word-length copy drills built only from words of the file's own founding-text passages. Joining classes are checked against the Unicode Arabic presentation forms and the Syriac letter table; the Latin entries are checked against the modern cursive hand in hands.json.",
   "scripts": [
     {
       "script": "arabic",
@@ -1395,6 +1395,335 @@
         {
           "word": "правил",
           "source": "Eugene Onegin 1.1 (Pushkin)"
+        }
+      ]
+    },
+    {
+      "script": "old-english",
+      "model": "separate",
+      "hand": "Insular minuscule of the Anglo-Saxon scribes (the vernacular hand)",
+      "sources": [
+        "Wolfgang Keller, Angelsächsische Palaeographie: Die Schrift der Angelsachsen mit besonderer Rücksicht auf die Denkmäler in der Volkssprache, vol. 1 (Palaestra 43; Berlin: Mayer & Müller, 1906), pp. 29 and 49"
+      ],
+      "notes": [
+        "The source records joins in this hand only as ligatures: outside the ligatures below, each letter is written apart, with the pen lifted before the next.",
+        "Ligatures are frequent above all in the 8th and 9th centuries: i is drawn together with the letter before it in one stroke and usually lengthened below the line (ti, ci, hi, li, ni, gi; also tio and tis) (p. 49).",
+        "For English only the ligature of a and e matters, because it writes one sound. In the older period the two letters were mostly written apart; e with a small hook (ę) occurs throughout; the ligature æ is characteristic of the insular hand and gradually displaced the other forms (p. 49).",
+        "The vowel written oe is written without a ligature (p. 49).",
+        "In English texts the long s (ſ) is used in the combinations st, sw, sp and sc (p. 29).",
+        "English and is written with the Tironian note for et, while the Caroline minuscule of Latin texts knows only the ligature & (p. 29)."
+      ],
+      "letters": [
+        {
+          "letter": "a",
+          "joins_in": [
+            "æ",
+            "ę"
+          ]
+        },
+        {
+          "letter": "æ",
+          "joins_in": []
+        },
+        {
+          "letter": "b",
+          "joins_in": []
+        },
+        {
+          "letter": "c",
+          "joins_in": [
+            "ci",
+            "ſc"
+          ]
+        },
+        {
+          "letter": "d",
+          "joins_in": []
+        },
+        {
+          "letter": "ð",
+          "joins_in": []
+        },
+        {
+          "letter": "e",
+          "joins_in": [
+            "æ",
+            "ę"
+          ]
+        },
+        {
+          "letter": "f",
+          "joins_in": []
+        },
+        {
+          "letter": "g",
+          "joins_in": [
+            "gi"
+          ]
+        },
+        {
+          "letter": "ᵹ",
+          "joins_in": []
+        },
+        {
+          "letter": "h",
+          "joins_in": [
+            "hi"
+          ]
+        },
+        {
+          "letter": "i",
+          "joins_in": [
+            "ti",
+            "ci",
+            "hi",
+            "li",
+            "ni",
+            "gi"
+          ]
+        },
+        {
+          "letter": "l",
+          "joins_in": [
+            "li"
+          ]
+        },
+        {
+          "letter": "m",
+          "joins_in": []
+        },
+        {
+          "letter": "n",
+          "joins_in": [
+            "ni"
+          ]
+        },
+        {
+          "letter": "o",
+          "joins_in": [
+            "or"
+          ]
+        },
+        {
+          "letter": "p",
+          "joins_in": [
+            "ſp"
+          ]
+        },
+        {
+          "letter": "r",
+          "joins_in": [
+            "or"
+          ]
+        },
+        {
+          "letter": "s",
+          "joins_in": [
+            "ſt",
+            "ſƿ",
+            "ſp",
+            "ſc"
+          ]
+        },
+        {
+          "letter": "t",
+          "joins_in": [
+            "ti",
+            "ſt"
+          ]
+        },
+        {
+          "letter": "þ",
+          "joins_in": []
+        },
+        {
+          "letter": "u",
+          "joins_in": []
+        },
+        {
+          "letter": "ƿ",
+          "joins_in": [
+            "ſƿ"
+          ]
+        },
+        {
+          "letter": "x",
+          "joins_in": []
+        },
+        {
+          "letter": "y",
+          "joins_in": []
+        }
+      ],
+      "ligatures": [
+        {
+          "form": "æ",
+          "parts": [
+            "a",
+            "e"
+          ],
+          "name": "ash (ae)",
+          "unicode": "LATIN SMALL LETTER AE",
+          "note": "Characteristic of the insular hand; it wrote one sound and gradually displaced the other ways of writing a + e (Keller, p. 49)."
+        },
+        {
+          "form": "ę",
+          "parts": [
+            "a",
+            "e"
+          ],
+          "name": "e with a hook (e caudata) for ae",
+          "unicode": "LATIN SMALL LETTER E WITH OGONEK",
+          "note": "Taken over from uncial: e with a small hook in place of the a. It occurs through the whole Anglo-Saxon period (Keller, p. 49)."
+        },
+        {
+          "form": "ti",
+          "parts": [
+            "t",
+            "i"
+          ],
+          "name": "t + i",
+          "note": "i drawn together with the t before it in one stroke, usually lengthened below the line; frequent in the 8th and 9th centuries (Keller, p. 49)."
+        },
+        {
+          "form": "ci",
+          "parts": [
+            "c",
+            "i"
+          ],
+          "name": "c + i",
+          "note": "i drawn together with the c before it in one stroke, usually lengthened below the line; frequent in the 8th and 9th centuries (Keller, p. 49)."
+        },
+        {
+          "form": "hi",
+          "parts": [
+            "h",
+            "i"
+          ],
+          "name": "h + i",
+          "note": "i drawn together with the h before it in one stroke, usually lengthened below the line; frequent in the 8th and 9th centuries (Keller, p. 49)."
+        },
+        {
+          "form": "li",
+          "parts": [
+            "l",
+            "i"
+          ],
+          "name": "l + i",
+          "note": "i drawn together with the l before it in one stroke, usually lengthened below the line; frequent in the 8th and 9th centuries (Keller, p. 49)."
+        },
+        {
+          "form": "ni",
+          "parts": [
+            "n",
+            "i"
+          ],
+          "name": "n + i",
+          "note": "i drawn together with the n before it in one stroke, usually lengthened below the line; frequent in the 8th and 9th centuries (Keller, p. 49)."
+        },
+        {
+          "form": "gi",
+          "parts": [
+            "g",
+            "i"
+          ],
+          "name": "g + i",
+          "note": "i drawn together with the g before it in one stroke, usually lengthened below the line; frequent in the 8th and 9th centuries (Keller, p. 49)."
+        },
+        {
+          "form": "or",
+          "parts": [
+            "o",
+            "r"
+          ],
+          "name": "o + r",
+          "note": "Usual in later minuscule, but in Anglo-Saxon writing found only a few times, in charters of about the middle of the 10th century (Keller, p. 49)."
+        },
+        {
+          "form": "ſt",
+          "parts": [
+            "s",
+            "t"
+          ],
+          "name": "long s + t",
+          "note": "In English texts the long s (ſ) is used in the combination st (Keller, p. 29)."
+        },
+        {
+          "form": "ſƿ",
+          "parts": [
+            "s",
+            "ƿ"
+          ],
+          "name": "long s + ƿ",
+          "note": "In English texts the long s (ſ) is used in the combination sw (Keller, p. 29). Keller writes sw; Old English manuscripts write the w as wynn."
+        },
+        {
+          "form": "ſp",
+          "parts": [
+            "s",
+            "p"
+          ],
+          "name": "long s + p",
+          "note": "In English texts the long s (ſ) is used in the combination sp (Keller, p. 29)."
+        },
+        {
+          "form": "ſc",
+          "parts": [
+            "s",
+            "c"
+          ],
+          "name": "long s + c",
+          "note": "In English texts the long s (ſ) is used in the combination sc (Keller, p. 29)."
+        }
+      ],
+      "drills": [
+        {
+          "word": "Hƿæt",
+          "source": "Beowulf 1"
+        },
+        {
+          "word": "ƿe",
+          "source": "Beowulf 1"
+        },
+        {
+          "word": "Gardena",
+          "source": "Beowulf 1"
+        },
+        {
+          "word": "geardagum",
+          "source": "Beowulf 1"
+        },
+        {
+          "word": "sculon",
+          "source": "Caedmon's Hymn 1"
+        },
+        {
+          "word": "herigean",
+          "source": "Caedmon's Hymn 1"
+        },
+        {
+          "word": "heofonrices",
+          "source": "Caedmon's Hymn 1"
+        },
+        {
+          "word": "ƿeard",
+          "source": "Caedmon's Hymn 1"
+        },
+        {
+          "word": "Fæder",
+          "source": "Lord's Prayer (West Saxon)"
+        },
+        {
+          "word": "þu",
+          "source": "Lord's Prayer (West Saxon)"
+        },
+        {
+          "word": "eart",
+          "source": "Lord's Prayer (West Saxon)"
+        },
+        {
+          "word": "heofonum",
+          "source": "Lord's Prayer (West Saxon)"
         }
       ]
     }
