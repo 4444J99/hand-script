@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from hand_script import cli, confusables, log, paper, scripts, site, vocabulary
+from hand_script import cli, confusables, log, paper, scripts, site, strokes, vocabulary
 
 ROOT = Path(__file__).resolve().parents[1]
 LOG = ROOT / "tests" / "fixtures" / "confused-log.jsonl"
@@ -131,7 +131,10 @@ def test_stroke_pairs_find_the_textbook_pairs() -> None:
     assert found["hangul"][frozenset(("ㅗ", "ㅜ"))] == "mirror image (top-bottom)"
     for _a, _b, d, _ in confusables.stroke_pairs(scripts.load("hangul")):
         assert d <= confusables.SHAPE_LIMIT
-    assert confusables.stroke_pairs(scripts.load("greek")) == ()
+    # Greek is drawn, but its small letters are outside the calibrated set: no shape pairs.
+    assert strokes.has_strokes(scripts.load("greek"))
+    for sid in ("greek", "latin", "cyrillic", "old-english"):
+        assert confusables.stroke_pairs(scripts.load(sid)) == ()
 
 
 def test_mark_pairs_from_unicode_decomposition() -> None:

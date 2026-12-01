@@ -1175,7 +1175,7 @@ Run the same checks locally before changing code:
 .venv/bin/pytest
 ```
 
-Last verified locally on one interpreter (1162 passed, 3 skipped, without the Noto faces of `hand-script fonts --fetch`: the two checks against the font files are skipped then, as is the triage suite). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+Last verified locally on one interpreter (1170 passed, 3 skipped, without the Noto faces of `hand-script fonts --fetch`: the two checks against the font files are skipped then, as is the triage suite). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public
