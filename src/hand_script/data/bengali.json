@@ -7,6 +7,7 @@
   "reason": "Bengali-Assamese script for Bengali: 11 independent vowels and 32 consonants in the Indic phonetic grid, hung from a head-line (matra) like Devanagari. Letter names follow Standard Colloquial Bengali; sounds give the spoken value with the ISO 15919 transliteration.",
   "translit_system": "ISO 15919:2001, Transliteration of Devanagari and related Indic scripts into Latin characters",
   "word_division": "space",
+  "stroke_source": "Bengali school order of the primer Adarsha Lipi (Sitanath Basak, Calcutta), taught in the same order as Devanagari (R. Snell, Beginner's Hindi Script, 2000): the body from its first point, then the vertical where there is one, and the headline (matra) last, over the full or half length the letter's formation note gives and left out where it says the letter has none; a mark above the headline (ই ঈ উ ঊ ট ঠ) and the nukta dot (র ড় ঢ় য়) follow it. Letter shapes after the Noto Sans Bengali outlines (fonts.json)",
   "punctuation": [
     {
       "char": ",",
@@ -25,6 +26,12 @@
       "sound": "ô /ɔ/ (ISO 15919 a); also the inherent vowel",
       "translit": "a",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is not written, since every consonant letter carries it. The letter is written with a full headline (matra).",
+      "stroke_paths": [
+        "M22 36 Q36 28 44 36 Q48 46 34 50 Q50 52 50 64 Q46 78 26 74",
+        "M44 52 L66 46",
+        "M68 25 L68 80",
+        "M16 25 L76 25"
+      ],
       "practice": [
         "অ"
       ]
@@ -36,6 +43,13 @@
       "sound": "a /a/ (ISO ā)",
       "translit": "ā",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign া (কা). The letter is written with a full headline (matra).",
+      "stroke_paths": [
+        "M22 36 Q36 28 44 36 Q48 46 34 50 Q50 52 50 64 Q46 78 26 74",
+        "M44 52 L60 46",
+        "M62 25 L62 80",
+        "M80 25 L80 80",
+        "M14 25 L88 25"
+      ],
       "practice": [
         "আ"
       ]
@@ -47,6 +61,11 @@
       "sound": "i /i/ (short i)",
       "translit": "i",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ি (কি). The letter is written with a full headline (matra).",
+      "stroke_paths": [
+        "M40 30 Q28 40 40 44 Q60 46 60 60 Q58 74 42 72 Q56 78 66 88",
+        "M22 25 L72 25",
+        "M38 25 Q30 10 44 8"
+      ],
       "practice": [
         "ই"
       ]
@@ -58,6 +77,11 @@
       "sound": "i /i/ (long ī, said like short i)",
       "translit": "ī",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ী (কী). The letter is written with a full headline (matra).",
+      "stroke_paths": [
+        "M36 32 Q26 44 38 48 Q58 50 58 62 Q56 76 40 74 Q54 78 64 88",
+        "M22 25 L72 25",
+        "M36 25 Q30 10 44 10 Q54 12 58 6"
+      ],
       "practice": [
         "ঈ"
       ]
@@ -69,6 +93,11 @@
       "sound": "u /u/ (short u)",
       "translit": "u",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ু (কু). The letter is written with a full headline (matra).",
+      "stroke_paths": [
+        "M28 36 Q48 30 50 42 Q48 52 36 54 Q64 56 64 70 Q58 82 38 78 Q28 74 30 66",
+        "M22 25 L72 25",
+        "M48 25 Q52 10 66 12"
+      ],
       "practice": [
         "উ"
       ]
@@ -80,6 +109,12 @@
       "sound": "u /u/ (long ū, said like short u)",
       "translit": "ū",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ূ (কূ). The letter is written with a full headline (matra).",
+      "stroke_paths": [
+        "M28 36 Q48 30 50 42 Q48 52 36 54 Q64 56 64 70 Q58 82 38 78 Q28 74 30 66",
+        "M60 62 Q80 56 84 68 Q82 80 70 78",
+        "M18 25 L82 25",
+        "M44 25 Q48 10 62 12"
+      ],
       "practice": [
         "ঊ"
       ]
@@ -91,6 +126,12 @@
       "sound": "ri /ri/ (ISO r̥)",
       "translit": "r̥",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ৃ (কৃ). The letter is written with a half headline (matra).",
+      "stroke_paths": [
+        "M24 34 Q20 50 34 52 Q46 52 44 38",
+        "M38 52 Q32 66 44 74 L58 84",
+        "M64 25 L64 80",
+        "M40 25 L72 25"
+      ],
       "practice": [
         "ঋ"
       ]
@@ -102,6 +143,10 @@
       "sound": "e /e/ or /æ/",
       "translit": "e",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ে (কে). The letter is written without the headline (matra).",
+      "stroke_paths": [
+        "M56 28 Q28 44 26 66 L78 66",
+        "M56 28 Q66 42 58 54"
+      ],
       "practice": [
         "এ"
       ]
@@ -113,6 +158,11 @@
       "sound": "oi /oi/ (ISO ai)",
       "translit": "ai",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ৈ (কৈ). The letter is written without the headline (matra).",
+      "stroke_paths": [
+        "M56 32 Q28 46 26 68 L78 68",
+        "M56 32 Q66 46 58 58",
+        "M46 26 Q40 10 54 10 Q64 12 62 24"
+      ],
       "practice": [
         "ঐ"
       ]
@@ -124,6 +174,10 @@
       "sound": "o /o/",
       "translit": "o",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ো (কো). The letter is written without the headline (matra).",
+      "stroke_paths": [
+        "M26 42 Q34 26 50 30 Q60 40 44 48 Q66 50 64 66 Q58 80 40 78 Q24 74 26 62",
+        "M50 30 Q60 18 72 22"
+      ],
       "practice": [
         "ও"
       ]
@@ -135,6 +189,11 @@
       "sound": "ou /ou/ (ISO au)",
       "translit": "au",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ৌ (কৌ). The letter is written without the headline (matra).",
+      "stroke_paths": [
+        "M24 44 Q32 28 48 32 Q58 42 42 50 Q64 52 62 68 Q56 82 38 80 Q22 76 24 64",
+        "M48 32 Q46 14 60 12 Q72 12 72 24",
+        "M62 64 Q76 62 80 50"
+      ],
       "practice": [
         "ঔ"
       ]
@@ -146,6 +205,11 @@
       "sound": "k",
       "translit": "ka",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M50 46 Q28 36 24 50 Q26 62 50 56 Q72 46 76 60 Q76 74 62 78",
+        "M50 25 L50 80",
+        "M20 25 L78 25"
+      ],
       "practice": [
         "ক"
       ]
@@ -157,6 +221,11 @@
       "sound": "kh (aspirated)",
       "translit": "kha",
       "formation": "Consonant carrying the inherent vowel ô, written with a half headline (matra).",
+      "stroke_paths": [
+        "M24 32 Q38 40 32 52 Q26 64 40 64 Q58 66 60 52 Q58 42 48 46 Q44 56 62 60",
+        "M70 25 L70 80",
+        "M46 25 L78 25"
+      ],
       "practice": [
         "খ"
       ]
@@ -168,6 +237,11 @@
       "sound": "g",
       "translit": "ga",
       "formation": "Consonant carrying the inherent vowel ô, written with a half headline (matra).",
+      "stroke_paths": [
+        "M40 32 Q26 32 28 46 Q30 58 44 54 L60 50",
+        "M64 25 L64 80",
+        "M44 25 L74 25"
+      ],
       "practice": [
         "গ"
       ]
@@ -179,6 +253,11 @@
       "sound": "gh (breathy)",
       "translit": "gha",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M30 25 Q26 44 34 52 Q46 60 56 48 Q60 40 52 38 Q46 44 50 56 L66 62",
+        "M68 25 L68 80",
+        "M22 25 L76 25"
+      ],
       "practice": [
         "ঘ"
       ]
@@ -190,6 +269,10 @@
       "sound": "ng /ŋ/",
       "translit": "ṅa",
       "formation": "Consonant carrying the inherent vowel ô, written without the headline (matra).",
+      "stroke_paths": [
+        "M30 36 Q48 26 52 38 Q50 50 36 52 Q62 54 62 68 Q58 82 38 78 Q28 74 32 64",
+        "M54 32 Q62 22 72 30"
+      ],
       "practice": [
         "ঙ"
       ]
@@ -201,6 +284,11 @@
       "sound": "ch /tʃ/ (ISO c)",
       "translit": "ca",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M60 40 Q30 34 28 56 Q30 72 48 70 Q60 66 62 56",
+        "M62 25 L62 68",
+        "M20 25 L74 25"
+      ],
       "practice": [
         "চ"
       ]
@@ -212,6 +300,11 @@
       "sound": "chh /tʃʰ/ (ISO ch)",
       "translit": "cha",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M28 34 Q24 50 38 52 Q52 52 50 40",
+        "M38 54 Q64 54 64 70 Q60 82 40 78 Q54 84 72 90",
+        "M20 25 L76 25"
+      ],
       "practice": [
         "ছ"
       ]
@@ -223,6 +316,11 @@
       "sound": "j /dʒ/",
       "translit": "ja",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M30 34 Q46 30 46 44 Q44 54 30 56 Q30 70 46 72 Q60 70 68 60",
+        "M70 25 L70 80",
+        "M20 25 L78 25"
+      ],
       "practice": [
         "জ"
       ]
@@ -234,6 +332,13 @@
       "sound": "jh /dʒʱ/",
       "translit": "jha",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M24 34 Q20 50 34 52 Q46 52 44 38",
+        "M40 52 Q34 66 46 74 L58 84",
+        "M46 52 L68 46",
+        "M70 25 L70 80",
+        "M18 25 L78 25"
+      ],
       "practice": [
         "ঝ"
       ]
@@ -245,6 +350,11 @@
       "sound": "n (ISO ñ)",
       "translit": "ña",
       "formation": "Consonant carrying the inherent vowel ô, written without the headline (matra).",
+      "stroke_paths": [
+        "M24 40 Q30 26 44 32 Q50 44 36 50 Q20 58 30 68 Q42 76 52 64",
+        "M52 64 Q56 50 68 52 Q80 56 78 68 Q74 80 62 76",
+        "M48 30 Q56 22 64 30"
+      ],
       "practice": [
         "ঞ"
       ]
@@ -256,6 +366,11 @@
       "sound": "ṭ (retroflex)",
       "translit": "ṭa",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M34 36 Q60 32 60 48 Q56 60 40 60 Q36 72 52 76",
+        "M22 25 L76 25",
+        "M40 25 Q34 12 46 8"
+      ],
       "practice": [
         "ট"
       ]
@@ -267,6 +382,11 @@
       "sound": "ṭh (retroflex, aspirated)",
       "translit": "ṭha",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M50 32 Q28 40 30 58 Q34 76 52 76 Q68 72 66 56 Q62 44 50 46",
+        "M24 25 L74 25",
+        "M50 25 Q42 10 54 6"
+      ],
       "practice": [
         "ঠ"
       ]
@@ -278,6 +398,10 @@
       "sound": "ḍ (retroflex)",
       "translit": "ḍa",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M30 32 Q26 70 50 72 Q70 70 68 52 Q62 42 54 48",
+        "M22 25 L76 25"
+      ],
       "practice": [
         "ড"
       ]
@@ -289,6 +413,11 @@
       "sound": "ḍh (retroflex, breathy)",
       "translit": "ḍha",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M28 32 Q26 62 44 66 Q56 66 62 56",
+        "M64 25 L64 70",
+        "M20 25 L72 25"
+      ],
       "practice": [
         "ঢ"
       ]
@@ -300,6 +429,11 @@
       "sound": "n (ISO ṇ; said like ন)",
       "translit": "ṇa",
       "formation": "Consonant carrying the inherent vowel ô, written with a half headline (matra).",
+      "stroke_paths": [
+        "M28 40 Q28 30 38 32 Q46 36 42 44 Q32 54 42 66 L54 56",
+        "M64 25 L64 80",
+        "M44 25 L72 25"
+      ],
       "practice": [
         "ণ"
       ]
@@ -311,6 +445,10 @@
       "sound": "t (dental)",
       "translit": "ta",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M30 34 Q50 28 54 40 Q54 52 38 54 Q24 58 30 70 Q42 80 58 74 Q72 66 68 52",
+        "M20 25 L78 25"
+      ],
       "practice": [
         "ত"
       ]
@@ -322,6 +460,11 @@
       "sound": "th (dental, aspirated)",
       "translit": "tha",
       "formation": "Consonant carrying the inherent vowel ô, written with a half headline (matra).",
+      "stroke_paths": [
+        "M30 30 Q22 50 34 54 Q46 56 48 44 Q48 34 40 36 Q34 50 42 60 Q54 66 66 58",
+        "M68 25 L68 80",
+        "M48 25 L76 25"
+      ],
       "practice": [
         "থ"
       ]
@@ -333,6 +476,10 @@
       "sound": "d (dental)",
       "translit": "da",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M32 25 Q32 46 48 48 Q62 50 62 66 L60 86",
+        "M18 25 L78 25"
+      ],
       "practice": [
         "দ"
       ]
@@ -344,6 +491,11 @@
       "sound": "dh (dental, breathy)",
       "translit": "dha",
       "formation": "Consonant carrying the inherent vowel ô, written with a half headline (matra).",
+      "stroke_paths": [
+        "M26 36 Q36 30 42 40 Q46 52 34 54 Q48 58 66 54",
+        "M68 25 L68 80",
+        "M48 25 L76 25"
+      ],
       "practice": [
         "ধ"
       ]
@@ -355,6 +507,11 @@
       "sound": "n",
       "translit": "na",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M28 50 Q30 40 38 42 Q46 48 42 58 L66 50",
+        "M68 25 L68 80",
+        "M20 25 L76 25"
+      ],
       "practice": [
         "ন"
       ]
@@ -366,6 +523,11 @@
       "sound": "p",
       "translit": "pa",
       "formation": "Consonant carrying the inherent vowel ô, written with a half headline (matra).",
+      "stroke_paths": [
+        "M32 40 Q34 30 44 32 Q50 40 42 46 Q36 54 46 62 L66 56",
+        "M68 25 L68 80",
+        "M50 25 L76 25"
+      ],
       "practice": [
         "প"
       ]
@@ -377,6 +539,12 @@
       "sound": "ph / f",
       "translit": "pha",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M32 40 Q34 30 44 32 Q50 40 42 46 Q36 54 46 62 L54 56",
+        "M54 56 Q76 44 78 60 Q78 72 66 74",
+        "M54 25 L54 80",
+        "M20 25 L82 25"
+      ],
       "practice": [
         "ফ"
       ]
@@ -388,6 +556,11 @@
       "sound": "b",
       "translit": "ba",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M28 28 Q36 50 56 64 L68 64",
+        "M68 25 L68 80",
+        "M22 25 L76 25"
+      ],
       "practice": [
         "ব"
       ]
@@ -399,6 +572,10 @@
       "sound": "bh / v",
       "translit": "bha",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M30 34 Q24 50 34 56 Q50 64 62 52 Q66 40 54 40 Q48 52 60 62 Q70 68 74 56",
+        "M20 25 L80 25"
+      ],
       "practice": [
         "ভ"
       ]
@@ -410,6 +587,11 @@
       "sound": "m",
       "translit": "ma",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M30 25 L30 44 Q30 54 40 52 Q48 48 42 42 Q34 42 34 52 Q38 62 66 56",
+        "M68 25 L68 80",
+        "M20 25 L76 25"
+      ],
       "practice": [
         "ম"
       ]
@@ -421,6 +603,11 @@
       "sound": "j /dʒ/ (ISO y)",
       "translit": "ya",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M28 30 Q44 40 36 52 Q28 62 46 64 L68 62",
+        "M70 25 L70 80",
+        "M20 25 L78 25"
+      ],
       "practice": [
         "য"
       ]
@@ -432,6 +619,12 @@
       "sound": "r",
       "translit": "ra",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M28 28 Q36 50 56 64 L68 64",
+        "M68 25 L68 80",
+        "M22 25 L76 25",
+        "M46 86 L48 88"
+      ],
       "practice": [
         "র"
       ]
@@ -443,6 +636,11 @@
       "sound": "l",
       "translit": "la",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M44 36 Q26 34 26 48 Q26 60 40 58 Q50 52 40 46 Q30 52 40 66 Q52 72 54 54 Q56 44 72 54",
+        "M72 25 L72 80",
+        "M20 25 L80 25"
+      ],
       "practice": [
         "ল"
       ]
@@ -454,6 +652,11 @@
       "sound": "sh /ʃ/ (ISO ś)",
       "translit": "śa",
       "formation": "Consonant carrying the inherent vowel ô, written with a half headline (matra).",
+      "stroke_paths": [
+        "M30 34 Q40 40 32 48 Q26 56 40 58 Q50 58 50 50 Q48 42 42 46 Q40 54 52 60 L66 56",
+        "M68 25 L68 80",
+        "M48 25 L76 25"
+      ],
       "practice": [
         "শ"
       ]
@@ -465,6 +668,12 @@
       "sound": "sh /ʃ/ (ISO ṣ)",
       "translit": "ṣa",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M30 25 L30 50 Q32 62 46 60 L66 54",
+        "M38 34 L50 58",
+        "M68 25 L68 80",
+        "M20 25 L76 25"
+      ],
       "practice": [
         "ষ"
       ]
@@ -476,6 +685,12 @@
       "sound": "sh /ʃ/, s before t th n r l (ISO s)",
       "translit": "sa",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M28 30 Q22 46 32 50 Q42 52 44 42 Q44 32 36 36",
+        "M40 48 Q42 58 56 56 L66 54",
+        "M68 25 L68 80",
+        "M18 25 L76 25"
+      ],
       "practice": [
         "স"
       ]
@@ -487,6 +702,10 @@
       "sound": "h",
       "translit": "ha",
       "formation": "Consonant carrying the inherent vowel ô, written with a full headline (matra).",
+      "stroke_paths": [
+        "M30 34 Q54 30 52 44 Q48 52 36 54 Q56 56 52 66 Q48 72 40 70 Q56 74 58 88",
+        "M24 25 L74 25"
+      ],
       "practice": [
         "হ"
       ]
@@ -502,6 +721,11 @@
         "sound": "ṛ /ɽ/ (retroflex flap)",
         "translit": "ṛa",
         "formation": "ড with a dot (nukta) below, for the flap ṛ. It is written with a full headline (matra).",
+        "stroke_paths": [
+          "M30 32 Q26 70 50 72 Q70 70 68 52 Q62 42 54 48",
+          "M22 25 L76 25",
+          "M48 84 L50 86"
+        ],
         "practice": [
           "ড়"
         ]
@@ -513,6 +737,12 @@
         "sound": "ṛ /ɽ/ (ISO ṛh)",
         "translit": "ṛha",
         "formation": "ঢ with a dot (nukta) below, for the aspirated flap ṛh. It is written with a full headline (matra).",
+        "stroke_paths": [
+          "M28 32 Q26 62 44 66 Q56 66 62 56",
+          "M64 25 L64 70",
+          "M20 25 L72 25",
+          "M44 82 L46 84"
+        ],
         "practice": [
           "ঢ়"
         ]
@@ -524,6 +754,12 @@
         "sound": "y / glide (ISO ẏ)",
         "translit": "ẏa",
         "formation": "য with a dot (nukta) below, for the glide y. It is written with a full headline (matra).",
+        "stroke_paths": [
+          "M28 30 Q44 40 36 52 Q28 62 46 64 L68 62",
+          "M70 25 L70 80",
+          "M20 25 L78 25",
+          "M48 84 L50 86"
+        ],
         "practice": [
           "য়"
         ]
@@ -535,6 +771,10 @@
         "sound": "t (final t, no inherent vowel)",
         "translit": "t",
         "formation": "Khanda ta: t with no inherent vowel, written as a letter of its own instead of ত্. It is written without the headline (matra).",
+        "stroke_paths": [
+          "M28 44 Q40 28 56 36 Q64 46 52 54 Q40 62 50 72 Q62 80 72 66",
+          "M60 30 Q72 22 80 34"
+        ],
         "practice": [
           "ৎ"
         ]
@@ -546,6 +786,9 @@
         "sound": "ng /ŋ/ (ISO ṁ)",
         "translit": "ṁ",
         "formation": "Anusvara, written after the letter it follows. It is written without the headline (matra).",
+        "stroke_paths": [
+          "M58 36 Q38 30 34 48 Q36 64 52 62 Q62 58 58 50 Q50 46 48 56 Q56 74 74 84"
+        ],
         "practice": [
           "ং"
         ]
@@ -557,6 +800,10 @@
         "sound": "ḥ: doubles the next consonant or a final h",
         "translit": "ḥ",
         "formation": "Visarga: two small loops one above the other, written after the syllable. It is written without the headline (matra).",
+        "stroke_paths": [
+          "M50 30 Q40 30 40 38 Q42 46 50 44 Q58 42 56 34 Q54 28 48 30",
+          "M50 58 Q40 58 40 66 Q42 74 50 72 Q58 70 56 62 Q54 56 48 58"
+        ],
         "practice": [
           "ঃ"
         ]
@@ -568,6 +815,10 @@
         "sound": "nasalizes the vowel (ISO m̐)",
         "translit": "m̐",
         "formation": "Candrabindu: a crescent with a dot, written above the letter whose vowel it nasalizes. It is written without the headline (matra).",
+        "stroke_paths": [
+          "M28 40 Q50 72 72 40",
+          "M49 30 L51 32"
+        ],
         "practice": [
           "ঁ"
         ]

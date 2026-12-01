@@ -267,9 +267,11 @@ runs. They are drawn from `stroke_paths` in the data file (one path per stroke o
 100 x 100 grid; see `docs/alphabet-data-schema.md`), only where the standard order is
 well established: so far the 46 katakana and the 46 hiragana (Japanese school order) and
 the Hangul jamo, double consonants, compound vowels and final clusters (Korean school
-order: top to bottom, left to right). Letters of those files without a recorded order
-(ヰ ヱ, ゐ ゑ, ㆁ, the syllable blocks) are marked *not yet drawn*, and the sheets of every other script say
-that their diagrams are not yet drawn.
+order: top to bottom, left to right), and every letter of Devanagari (R. Snell, *Beginner's
+Hindi Script*: body, then vertical, then the headstroke last), Bengali (*Adarsha Lipi*, in
+the same order, the matra full, half or absent as each letter's formation note says) and
+Tamil (the first-standard Tamil reader: one continuous stroke, lifting the pen only for a
+separate part). The sheets of every other script say that their diagrams are not yet drawn.
 
 ## Printable workbook
 
