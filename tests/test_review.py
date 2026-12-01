@@ -1,0 +1,142 @@
+"""Mixed-script review pages (`review.py`, `hand-script review`)."""
+
+from __future__ import annotations
+
+import math
+import re
+from collections import Counter
+from datetime import date, timedelta
+
+import pytest
+
+from hand_script import alphabet_schema as A
+from hand_script import cli, joining, paper, review, scripts
+from hand_script.lookalikes import load_lookalikes
+
+START = date(2026, 12, 1)
+
+
+def test_each_day_has_the_weighted_mix() -> None:
+    for d in review.build(START, 7):
+        kinds = Counter(it.kind for it in d.items)
+        assert kinds == {
+            "lookalike": review.LOOKALIKE_ITEMS,
+            "joining": review.JOINING_ITEMS,
+            "letter": review.LETTER_ITEMS,
+        }
+        assert len(d.items) == review.ITEMS_PER_DAY
+        # weighted toward look-alikes and joining: more than half the page
+        assert kinds["lookalike"] + kinds["joining"] > review.ITEMS_PER_DAY / 2
+        looks = [it.prompt for it in d.items if it.kind == "lookalike"]
+        assert len(set(looks)) == len(looks), "no pair twice in a day"
+        joined = [it.script for it in d.items if it.kind == "joining"]
+        assert len(set(joined)) == len(joined), "each joining prompt from another script"
+
+
+def test_deterministic_from_seed_and_date() -> None:
+    assert review.review(START, 3, seed=5) == review.review(START, 3, seed=5)
+    assert review.review(START, 3, seed=5) != review.review(START, 3, seed=6)
+    # a date's page does not depend on where the pack starts or how long it is
+    long = review.build(START, 5, seed=2)
+    short = review.build(START + timedelta(days=2), 2, seed=2)
+    assert long[2:4] == short
+
+
+def test_every_script_with_data_comes_up_within_a_week() -> None:
+    n = math.ceil(len(scripts.available()) / review.LETTER_ITEMS)
+    for start in (START, START + timedelta(days=3)):
+        names = {it.script for d in review.build(start, n) for it in d.items if it.kind == "letter"}
+        assert names == {scripts.load(s)["name"] for s in scripts.available()}
+
+
+def test_lookalikes_are_risk_weighted() -> None:
+    pool = review.lookalike_pool()
+    drawn = [it for d in review.build(START, 31) for it in d.items if it.kind == "lookalike"]
+    w = review.RISK_WEIGHTS
+    pool_mean = sum(w[it.risk] for it in pool) / len(pool)
+    drawn_mean = sum(w[it.risk] for it in drawn) / len(drawn)
+    assert drawn_mean > pool_mean
+
+
+def test_lookalike_answers_come_from_the_registry() -> None:
+    pairs = {(p.a.glyph, p.b.glyph): p for p in load_lookalikes().pairs}
+    pool = review.lookalike_pool()
+    assert pool, "pairs among scripts with data"
+    for it in pool:
+        a, b = it.answer.split("  ")
+        p = pairs[(a, b)]
+        assert it.risk == p.risk and p.note in it.note
+        assert "tifinagh" not in (p.a.script, p.b.script), "no data file for Tifinagh"
+    kata = next(it for it in pool if "コ" in it.answer)
+    assert "Katakana" in kata.prompt and "Hiragana" not in kata.prompt
+    rho = next(it for it in pool if it.answer == "P  Ρ")
+    assert rho.prompt.startswith("Latin capital /p/, then Greek capital rho")
+
+
+def test_joining_answers_follow_the_joining_data() -> None:
+    for sid in joining.covered():
+        entry = joining.for_script(sid)
+        pool = review.joining_pool(sid)
+        assert pool, sid
+        table = {x["letter"]: x for x in entry["letters"]}
+        for it in pool:
+            m = re.match(r"the (initial|medial|final) form of ", it.prompt)
+            if m:
+                base = it.answer.replace(joining.TATWEEL, "")
+                assert (m.group(1), it.answer) in joining.connected_forms(
+                    base, table[base]["joins"]
+                )
+    arabic = review.joining_pool("arabic")
+    assert any(it.answer == "ـبـ" and it.prompt.startswith("the medial form of") for it in arabic)
+    # a right-joining letter has no initial or medial form
+    dal = [it for it in arabic if it.answer.replace(joining.TATWEEL, "") == "د"]
+    assert [it.prompt.split(" form")[0] for it in dal] == ["the final"]
+    deva = review.joining_pool("devanagari")
+    assert any(it.answer == "क्ष" for it in deva)
+    assert review.joining_pool("greek") == ()
+
+
+def test_letter_answers_are_letters_of_the_file() -> None:
+    for sid in scripts.available():
+        doc = scripts.load(sid)
+        forms = {" ".join(x["practice"]) for _, x in A.letter_entries(doc)}
+        for it in review.letter_pool(sid):
+            assert it.answer in forms
+            assert it.script == doc["name"]
+
+
+def test_answer_key_is_on_its_own_pages_after_the_days() -> None:
+    html = review.review(START, 2)
+    assert html.count('<section class="day">') == 2
+    key = html.index('<section class="key">')
+    assert key > html.rindex('<section class="day">')
+    assert "section.day, section.key { break-before: page" in html
+    days = html[:key]
+    for d in review.build(START, 2):
+        for it in d.items:
+            if it.kind == "joining" and it.prompt.startswith("copy it joined"):
+                continue  # the word to copy is shown by design
+            assert f">{it.answer}<" not in days, it
+            assert it.answer.replace("&", "&amp;") in html[key:]
+
+
+@pytest.mark.parametrize("paper_id", list(paper.PAPERS))
+def test_pages_pass_the_print_audit(paper_id: str) -> None:
+    html = paper.apply(review.review(START, 7), paper_id)
+    assert paper.audit(html, paper_id) == []
+
+
+def test_days_are_bounded() -> None:
+    for bad in (0, review.MAX_DAYS + 1):
+        with pytest.raises(ValueError):
+            review.build(START, bad)
+
+
+def test_cli_writes_the_pack(tmp_path) -> None:
+    out = tmp_path / "review.html"
+    args = ["review", "--days", "3", "--date", "2026-12-01", "--seed", "4", "-o", str(out)]
+    assert cli.main([*args, "--paper", "letter"]) == 0
+    html = out.read_text(encoding="utf-8")
+    assert "size: letter" in html
+    assert html == paper.apply(review.review(START, 3, seed=4), "letter")
+    assert cli.main(["review", "--days", "0", "-o", str(out)]) == 2

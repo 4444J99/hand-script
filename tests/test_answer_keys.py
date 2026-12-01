@@ -20,6 +20,7 @@ from hand_script import (
     joining,
     packet,
     paper,
+    review,
     scripts,
     sheets,
     translate,
@@ -274,3 +275,27 @@ def test_generators_with_built_in_keys_still_carry_them() -> None:
     assert "Answer key" in packet.packet(data, [], date(2026, 12, 1))
     assert "answer key" in workbook.workbook(data, "a4")
     assert translate.STAGE_TITLES[3] in translate.translate_sheet(data)
+
+
+@pytest.mark.parametrize("paper_id", list(paper.PAPERS))
+def test_spaced_review_key_matches_its_days_item_for_item(paper_id: str) -> None:
+    """`hand-script review` prints its key after the days; it must answer every prompt."""
+    start, n = date(2026, 12, 1), 7
+    html = paper.apply(review.review(start, n), paper_id)
+    assert paper.audit(html, paper_id) == []
+    days_html, key_html = html.split('<section class="key">', 1)
+    day_sections = days_html.split('<section class="day">')[1:]
+    key_days = key_html.split("<h2>")[1:]
+    built = review.build(start, n)
+    assert len(day_sections) == len(key_days) == len(built) == n
+    for d, page, key in zip(built, day_sections, key_days, strict=True):
+        prompts = re.findall(
+            r'<div class="item"><div class="n">(\d+)</div>.*?<bdi[^>]*>(.*?)</bdi>', page
+        )
+        answers = re.findall(
+            r'<div class="a"><div class="n">(\d+)</div><div class="g"><bdi[^>]*>(.*?)</bdi>', key
+        )
+        numbers = [str(i) for i in range(1, len(d.items) + 1)]
+        assert [k for k, _ in prompts] == [k for k, _ in answers] == numbers
+        assert [_u(p) for _, p in prompts] == [it.prompt for it in d.items]
+        assert [_u(a) for _, a in answers] == [it.answer for it in d.items]
