@@ -1,0 +1,309 @@
+{
+  "schema": "hand-script.marks-rendering/1",
+  "method": "hand_script.fontcheck: the combination shaped with the face's GSUB default features and GPOS mark attachment, its ink measured from the glyph outlines and placed in a 14 mm writing cell at the sheet's print size",
+  "fonts": {
+    "Noto Naskh Arabic": {
+      "file": "NotoNaskhArabic-Regular.ttf",
+      "version": "2.021",
+      "sha256": "6f0a92031367b2f5a2078fe9d24f3433122b61a0bad57c423aad8f3c39aa2e6e",
+      "url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/7a35fe3411ec512a8a0ed9f9e7ace74a24ea3444/fonts/NotoNaskhArabic/hinted/ttf/NotoNaskhArabic-Regular.ttf"
+    },
+    "Noto Sans Coptic": {
+      "file": "NotoSansCoptic-Regular.ttf",
+      "version": "2.004",
+      "sha256": "e70bd535d7e6cdf2346eab36ea76441059b18ee14d3243e85240b5e65eb0ad45",
+      "url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/7a35fe3411ec512a8a0ed9f9e7ace74a24ea3444/fonts/NotoSansCoptic/hinted/ttf/NotoSansCoptic-Regular.ttf"
+    },
+    "Noto Sans Syriac": {
+      "file": "NotoSansSyriac-Regular.ttf",
+      "version": "3.000",
+      "sha256": "4440929bf1a47bb50179e8d8495641d208c63d607355e451f29ea2d3e5343290",
+      "url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/7a35fe3411ec512a8a0ed9f9e7ace74a24ea3444/fonts/NotoSansSyriac/hinted/ttf/NotoSansSyriac-Regular.ttf"
+    },
+    "Noto Serif": {
+      "file": "NotoSerif-Regular.ttf",
+      "version": "2.015",
+      "sha256": "19e72cd8d595fae5bd74a5206f5d938512e1183d4fed7abb1ec1be1d7efa5f88",
+      "url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/7a35fe3411ec512a8a0ed9f9e7ace74a24ea3444/fonts/NotoSerif/hinted/ttf/NotoSerif-Regular.ttf"
+    },
+    "Noto Serif Bengali": {
+      "file": "NotoSerifBengali-Regular.ttf",
+      "version": "3.000",
+      "sha256": "c1743dce480147e4563e479ddc31d5ff6544372437428622a54c7c867c50f55b",
+      "url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/7a35fe3411ec512a8a0ed9f9e7ace74a24ea3444/fonts/NotoSerifBengali/hinted/ttf/NotoSerifBengali-Regular.ttf"
+    },
+    "Noto Serif Devanagari": {
+      "file": "NotoSerifDevanagari-Regular.ttf",
+      "version": "2.006",
+      "sha256": "e272d11d271c61a8d5d0f65764fd368ae53b9f9dabcce244a8941aa8f32ccc70",
+      "url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/7a35fe3411ec512a8a0ed9f9e7ace74a24ea3444/fonts/NotoSerifDevanagari/hinted/ttf/NotoSerifDevanagari-Regular.ttf"
+    },
+    "Noto Serif Hebrew": {
+      "file": "NotoSerifHebrew-Regular.ttf",
+      "version": "2.004",
+      "sha256": "dfd5a6aefe97a99f68fe43388342913d50bb9fbf6d3afc4d2c7725661bc4a2b1",
+      "url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/7a35fe3411ec512a8a0ed9f9e7ace74a24ea3444/fonts/NotoSerifHebrew/hinted/ttf/NotoSerifHebrew-Regular.ttf"
+    },
+    "Noto Serif JP": {
+      "file": "NotoSerifJP-Regular.otf",
+      "version": "2.003",
+      "sha256": "2c9a12dbd4f2408c4610c7ee84a108b62d7236c3775baed618c64d9cb44b2f04",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Serif/SubsetOTF/JP/NotoSerifJP-Regular.otf"
+    },
+    "Noto Serif Tamil": {
+      "file": "NotoSerifTamil-Regular.ttf",
+      "version": "2.004",
+      "sha256": "8a8cb015a3afec2998e01aabcb42fb365994132d95dbc2150208b4fefd8dc2e4",
+      "url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/7a35fe3411ec512a8a0ed9f9e7ace74a24ea3444/fonts/NotoSerifTamil/hinted/ttf/NotoSerifTamil-Regular.ttf"
+    },
+    "Noto Serif Thai": {
+      "file": "NotoSerifThai-Regular.ttf",
+      "version": "2.002",
+      "sha256": "747b5bb1fdd329850ddd3218d872a3d2a96ab0dd544f51e5300c6d1b12071b62",
+      "url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/7a35fe3411ec512a8a0ed9f9e7ace74a24ea3444/fonts/NotoSerifThai/hinted/ttf/NotoSerifThai-Regular.ttf"
+    },
+    "Noto Serif Tibetan": {
+      "file": "NotoSerifTibetan-Regular.ttf",
+      "version": "2.103",
+      "sha256": "ee97bf3dc56e813651db734c9f35f8f1d41e7e31acf5f7d893e64ad22b292446",
+      "url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/7a35fe3411ec512a8a0ed9f9e7ace74a24ea3444/fonts/NotoSerifTibetan/hinted/ttf/NotoSerifTibetan-Regular.ttf"
+    }
+  },
+  "scripts": {
+    "hebrew": {
+      "font": "Noto Serif Hebrew",
+      "size_pt": 30,
+      "cell_mm": 14.0,
+      "combinations": 211,
+      "digest": "ef5ba69bd1477c398310ae8d4fd08898e6b6e54f187125dfab36d9c9c1cf8cdf",
+      "methods": {
+        "anchored": 211
+      },
+      "measured": "outlines",
+      "highest_mm": -0.97,
+      "lowest_mm": -0.87,
+      "problems": []
+    },
+    "arabic": {
+      "font": "Noto Naskh Arabic",
+      "size_pt": 22,
+      "cell_mm": 14.0,
+      "combinations": 224,
+      "digest": "c4291665b0505cabaf18451baa183cb90769d75e2b053339e9bf8905bae54097",
+      "methods": {
+        "anchored": 219,
+        "precomposed": 5
+      },
+      "measured": "outlines",
+      "highest_mm": -1.45,
+      "lowest_mm": -0.38,
+      "problems": []
+    },
+    "persian": {
+      "font": "Noto Naskh Arabic",
+      "size_pt": 26,
+      "cell_mm": 14.0,
+      "combinations": 161,
+      "digest": "2425b3223c5a62567973fe5647d33f27857117e9a7badaa08091d3953250f1ee",
+      "methods": {
+        "anchored": 158,
+        "precomposed": 3
+      },
+      "measured": "outlines",
+      "highest_mm": -0.52,
+      "lowest_mm": -0.74,
+      "problems": []
+    },
+    "syriac": {
+      "font": "Noto Sans Syriac",
+      "size_pt": 22,
+      "cell_mm": 14.0,
+      "combinations": 144,
+      "digest": "79a2b11e2027ef73a90353bce3450ea8b11c696d540592c661bb0c2b6074514d",
+      "methods": {
+        "anchored": 143,
+        "ligature": 1
+      },
+      "measured": "outlines",
+      "highest_mm": -0.7,
+      "lowest_mm": -2.34,
+      "problems": []
+    },
+    "devanagari": {
+      "font": "Noto Serif Devanagari",
+      "size_pt": 24,
+      "cell_mm": 14.0,
+      "combinations": 468,
+      "digest": "ff7a2e9d1ea24ed1eaf3149292a0108e14b776f0ff9e5b947f9be1ac5f692b16",
+      "methods": {
+        "anchored": 254,
+        "ligature": 16,
+        "spacing": 198
+      },
+      "measured": "outlines",
+      "highest_mm": -0.7,
+      "lowest_mm": -2.59,
+      "problems": []
+    },
+    "bengali": {
+      "font": "Noto Serif Bengali",
+      "size_pt": 26,
+      "cell_mm": 14.0,
+      "combinations": 450,
+      "digest": "7840465cc246a5daaf7d995cbb4931d8e635396cf153b877719026feb2ae95a7",
+      "methods": {
+        "anchored": 153,
+        "ligature": 10,
+        "spacing": 287
+      },
+      "measured": "outlines",
+      "highest_mm": -0.63,
+      "lowest_mm": -1.63,
+      "problems": []
+    },
+    "tamil": {
+      "font": "Noto Serif Tamil",
+      "size_pt": 28,
+      "cell_mm": 14.0,
+      "combinations": 264,
+      "digest": "bdef52eefe2c2db70e005f2cb5dc9b311f5c94e0636262d80588dd95b0e17930",
+      "methods": {
+        "anchored": 22,
+        "ligature": 61,
+        "spacing": 181
+      },
+      "measured": "outlines",
+      "highest_mm": -1.14,
+      "lowest_mm": -0.33,
+      "problems": []
+    },
+    "thai": {
+      "font": "Noto Serif Thai",
+      "size_pt": 24,
+      "cell_mm": 14.0,
+      "combinations": 530,
+      "digest": "270dbcd03315f0329f0eac2ea8015c9e7f94677c1b4b2f3efc850a6f069c204a",
+      "methods": {
+        "anchored": 530
+      },
+      "measured": "outlines",
+      "highest_mm": -0.3,
+      "lowest_mm": -0.76,
+      "problems": []
+    },
+    "tibetan": {
+      "font": "Noto Serif Tibetan",
+      "size_pt": 16,
+      "cell_mm": 14.0,
+      "combinations": 160,
+      "digest": "270646aaaf4ae5a8e0a7d9600ceece192ce768c6bb48fb272aaf310d07563fd8",
+      "methods": {
+        "anchored": 90,
+        "ligature": 70
+      },
+      "measured": "outlines",
+      "highest_mm": -0.77,
+      "lowest_mm": -3.99,
+      "problems": []
+    },
+    "greek": {
+      "font": "Noto Serif",
+      "size_pt": 30,
+      "cell_mm": 14.0,
+      "combinations": 93,
+      "digest": "05f4d207b91c9463adc945c06eab3051fb46647283fbb6faf18801d7995748ca",
+      "methods": {
+        "precomposed": 93
+      },
+      "measured": "outlines",
+      "highest_mm": -0.97,
+      "lowest_mm": -0.35,
+      "problems": []
+    },
+    "cyrillic": {
+      "font": "Noto Serif",
+      "size_pt": 28,
+      "cell_mm": 14.0,
+      "combinations": 13,
+      "digest": "d895a0ab83812598033865ab3c3fff1e304be3b34727aa54424814906e7ab35a",
+      "methods": {
+        "anchored": 9,
+        "precomposed": 4
+      },
+      "measured": "outlines",
+      "highest_mm": -1.78,
+      "lowest_mm": -0.7,
+      "problems": []
+    },
+    "coptic": {
+      "font": "Noto Sans Coptic",
+      "size_pt": 30,
+      "cell_mm": 14.0,
+      "combinations": 5,
+      "digest": "aaa305b6fe31f8ad2aab2302e49b3f3b0c429c664d485464e0d1e8262f08c38f",
+      "methods": {
+        "anchored": 5
+      },
+      "measured": "outlines",
+      "highest_mm": -3.75,
+      "lowest_mm": -0.35,
+      "problems": []
+    },
+    "latin": {
+      "font": "Noto Serif",
+      "size_pt": 30,
+      "cell_mm": 14.0,
+      "combinations": 12,
+      "digest": "0af19e50089f31dad3e83b9f1b1dcdf97b91aaacac2b2ddd11086839f5fc185c",
+      "methods": {
+        "precomposed": 12
+      },
+      "measured": "outlines",
+      "highest_mm": -2.11,
+      "lowest_mm": -0.35,
+      "problems": []
+    },
+    "old-english": {
+      "font": "Noto Serif",
+      "size_pt": 30,
+      "cell_mm": 14.0,
+      "combinations": 18,
+      "digest": "2c835113391fa44bbeda875cd0e034bcc2f49b5aed758deebc07744a81f2a2ea",
+      "methods": {
+        "precomposed": 18
+      },
+      "measured": "outlines",
+      "highest_mm": -1.32,
+      "lowest_mm": -0.35,
+      "problems": []
+    },
+    "hiragana": {
+      "font": "Noto Serif JP",
+      "size_pt": 30,
+      "cell_mm": 14.0,
+      "combinations": 26,
+      "digest": "789861f08b90ac61142b1e3dbea95943311db590c0f9dd3745a1e0e6f9b016c6",
+      "methods": {
+        "precomposed": 26
+      },
+      "measured": "em box",
+      "highest_mm": -2.26,
+      "lowest_mm": -1.15,
+      "problems": []
+    },
+    "katakana": {
+      "font": "Noto Serif JP",
+      "size_pt": 30,
+      "cell_mm": 14.0,
+      "combinations": 30,
+      "digest": "baa39949aec5655eefa294b9d1ff2fe3932005703f0d632e1fad8898be7897ec",
+      "methods": {
+        "precomposed": 30
+      },
+      "measured": "em box",
+      "highest_mm": -2.26,
+      "lowest_mm": -1.15,
+      "problems": []
+    }
+  }
+}

@@ -32,3 +32,6 @@ site/
 
 # Generated transliteration drills (hand-script transliterate all)
 transliteration/
+
+# Noto faces for the marks font check (hand-script marks --fetch-fonts)
+fonts/
