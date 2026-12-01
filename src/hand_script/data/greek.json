@@ -331,6 +331,7 @@
  "copy_lines": [
   {
    "source": "Iliad 1.1",
+   "edition": "D. B. Monro and T. W. Allen (eds.), Homeri Opera I-II: Ilias, 3rd ed. (Oxford Classical Texts, Oxford, 1920)",
    "text": "μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος",
    "gloss": "Sing, goddess, the wrath of Achilles son of Peleus",
    "words": [
@@ -359,6 +360,7 @@
   },
   {
    "source": "Iliad 1.1 (plain)",
+   "edition": "D. B. Monro and T. W. Allen (eds.), Homeri Opera I-II: Ilias, 3rd ed. (Oxford Classical Texts, Oxford, 1920), with breathings, accents and diaeresis removed",
    "text": "μηνιν αειδε θεα Πηληιαδεω Αχιληος",
    "gloss": "same line without diacritics, for first passes",
    "words": [
@@ -387,6 +389,7 @@
   },
   {
    "source": "Odyssey 1.1 (opening)",
+   "edition": "T. W. Allen (ed.), Homeri Opera III-IV: Odyssea, 2nd ed. (Oxford Classical Texts, Oxford, 1917-1919), punctuation omitted",
    "text": "ἄνδρα μοι ἔννεπε Μοῦσα πολύτροπον ὃς μάλα πολλὰ",
    "gloss": "Tell me, Muse, of the man of many turns",
    "words": [

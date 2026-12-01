@@ -19,6 +19,17 @@ KATAKANA_COUNTS = dict(
         strict=True,
     )
 )
+# Hiragana as taught in Japanese primary schools.
+HIRAGANA_COUNTS = dict(
+    zip(
+        "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん",
+        [
+            *(3, 2, 2, 2, 3, 3, 4, 1, 3, 2, 3, 1, 2, 3, 1, 4, 2, 1, 1, 2, 4, 3, 2, 2, 1),
+            *(3, 1, 4, 1, 4, 3, 2, 3, 2, 3, 3, 2, 2, 2, 2, 1, 2, 1, 2, 3, 1),
+        ],
+        strict=True,
+    )
+)
 JAMO_COUNTS = dict(
     zip(
         "ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ",
@@ -63,6 +74,14 @@ class StrokeDataTests(unittest.TestCase):
         for ch in "ヰヱ":
             self.assertNotIn("stroke_paths", letters[ch], "outside the modern set: not drawn")
 
+    def test_hiragana_counts_follow_the_standard_order(self):
+        letters = _letters("hiragana")
+        for ch, n in HIRAGANA_COUNTS.items():
+            with self.subTest(letter=ch):
+                self.assertEqual(len(letters[ch]["stroke_paths"]), n)
+        for ch in "ゐゑ":
+            self.assertNotIn("stroke_paths", letters[ch], "outside the modern set: not drawn")
+
     def test_hangul_counts_follow_the_standard_order(self):
         letters = _letters("hangul")
         for ch, n in JAMO_COUNTS.items():
@@ -78,7 +97,7 @@ class StrokeDataTests(unittest.TestCase):
     def test_stroke_directions_follow_the_basic_rules(self):
         # Straight horizontal strokes run left to right; vertical ones run top to bottom.
         # (A circle, ㅇ, starts at the top and runs anticlockwise.)
-        for sid in ("katakana", "hangul"):
+        for sid in ("katakana", "hiragana", "hangul"):
             for ch, letter in _letters(sid).items():
                 for path in letter.get("stroke_paths", []):
                     segs = strokes.parse(path)
@@ -100,7 +119,7 @@ class StrokeDataTests(unittest.TestCase):
                 self.assertEqual(carries, strokes.has_strokes(doc))
         self.assertEqual(
             sorted(s for s in scripts.available() if strokes.has_strokes(scripts.load(s))),
-            ["hangul", "katakana"],
+            ["hangul", "hiragana", "katakana"],
         )
 
 
@@ -148,7 +167,7 @@ class DiagramTests(unittest.TestCase):
         self.assertEqual(root.find(ns + "title").text, "ネ: 4 strokes")
 
     def test_diagram_is_deterministic(self):
-        for sid in ("katakana", "hangul"):
+        for sid in ("katakana", "hiragana", "hangul"):
             for letter in _letters(sid).values():
                 if letter.get("stroke_paths"):
                     self.assertEqual(
@@ -157,7 +176,7 @@ class DiagramTests(unittest.TestCase):
                     )
 
     def test_every_diagram_is_well_formed_svg(self):
-        for sid in ("katakana", "hangul"):
+        for sid in ("katakana", "hiragana", "hangul"):
             for ch, letter in _letters(sid).items():
                 html = strokes.letter_diagram_html(letter)
                 with self.subTest(letter=ch):
@@ -178,7 +197,7 @@ class SheetTests(unittest.TestCase):
         self.assertIn("Source: standard school stroke order for katakana", html)
 
     def test_every_letter_of_a_drawn_script_gets_a_diagram_or_a_mark(self):
-        for sid in ("katakana", "hangul"):
+        for sid in ("katakana", "hiragana", "hangul"):
             doc = scripts.load(sid)
             html = sheets.letter_sheet(doc)
             n = sum(1 for _ in A.letter_entries(doc))

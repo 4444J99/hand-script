@@ -1,0 +1,46 @@
+"""Per-script coverage (`coverage.py`) and the generated list in docs/COVERAGE.md."""
+
+import unittest
+from pathlib import Path
+
+from hand_script import coverage, scripts
+
+DOC = Path(__file__).resolve().parents[1] / "docs" / "COVERAGE.md"
+
+
+class CoverageTests(unittest.TestCase):
+    def test_doc_matches_the_data(self):
+        text = DOC.read_text(encoding="utf-8")
+        start, end = text.index(coverage.START), text.index(coverage.END) + len(coverage.END)
+        self.assertEqual(text[start:end], coverage.render_block())
+
+    def test_one_line_per_script(self):
+        lines = coverage.lines()
+        self.assertEqual(len(lines), len(scripts.available()) + len(coverage.unfiled_systems()))
+        for sid in scripts.available():
+            self.assertEqual(sum(1 for x in lines if x.startswith(f"- **{sid}**:")), 1, sid)
+
+    def test_gaps_name_only_known_categories(self):
+        for sid in scripts.available():
+            with self.subTest(file=sid):
+                self.assertLessEqual(set(coverage.gaps(sid)), set(coverage.CATEGORIES))
+
+    def test_filled_gaps_stay_filled(self):
+        # Formation notes, glosses, numerals and packet drills are complete for every file.
+        for sid in scripts.available():
+            g = coverage.gaps(sid)
+            with self.subTest(file=sid):
+                for cat in ("formation notes", "gloss", "numerals", "weekly-packet entry"):
+                    self.assertNotIn(cat, g)
+        for sid in ("greek", "hebrew", "latin", "old-english"):
+            self.assertNotIn("founding passage", coverage.gaps(sid), sid)
+        self.assertEqual(
+            coverage.gaps("hiragana")["stroke diagram"], "46 of 48 drawn; not drawn: ゐ ゑ"
+        )
+
+    def test_unfiled_systems(self):
+        self.assertEqual(coverage.unfiled_systems(), ["tifinagh"])
+
+
+if __name__ == "__main__":
+    unittest.main()

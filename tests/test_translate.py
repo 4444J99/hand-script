@@ -52,7 +52,14 @@ class TranslateTests(unittest.TestCase):
         self.assertIn("Vocabulary", stage2)
         self.assertIn(escape(line["translit"]), stage2)
         self.assertIn(escape(greek["translit_system"]), stage3)
-        self.assertIn(translate.NO_EDITION, stage3)  # greek copy lines record no edition
+        self.assertIn(escape(line["edition"]), stage3)
+        bare = {
+            **greek,
+            "copy_lines": [
+                {k: v for k, v in c.items() if k != "edition"} for c in greek["copy_lines"]
+            ],
+        }
+        self.assertIn(translate.NO_EDITION, translate.translate_sheet(bare, passage=1))
         arabic = scripts.load("arabic")
         a_html = translate.translate_sheet(arabic, passage=1)
         self.assertIn(escape(translate.glossed_lines(arabic)[0]["edition"]), a_html)

@@ -181,8 +181,17 @@ class StructureTests(unittest.TestCase):
         html = workbook.workbook(scripts.load("arabic"), "a4")
         for item in scripts.load("arabic")["copy_lines"]:
             self.assertIn(escape(f"Edition: {item['edition']}"), html)
-        greek = workbook.workbook(scripts.load("greek"), "a4")
-        self.assertIn("Edition: not recorded in this data file.", greek)
+        doc = scripts.load("greek")
+        greek = workbook.workbook(doc, "a4")
+        for item in doc["copy_lines"]:
+            self.assertIn(escape(f"Edition: {item['edition']}"), greek)
+        bare = {
+            **doc,
+            "copy_lines": [
+                {k: v for k, v in c.items() if k != "edition"} for c in doc["copy_lines"]
+            ],
+        }
+        self.assertIn("Edition: not recorded in this data file.", workbook.workbook(bare, "a4"))
         self.assertIn("ISO 216", greek)
         self.assertIn("ANSI/ASME Y14.1", greek)
 

@@ -7,6 +7,7 @@
  "reason": "Kana: the basic 46 syllables, then Japanese reading",
  "translit_system": "Modified Hepburn romanization (Kenkyusha's New Japanese-English Dictionary, 3rd ed., 1954)",
  "word_division": "none",
+ "stroke_source": "standard school stroke order for hiragana (Japanese Ministry of Education primary-school teaching); ゐ and ゑ, outside the modern set, are not drawn",
  "letters": [
   {
    "upper": "",
@@ -15,6 +16,11 @@
    "sound": "a",
    "translit": "a",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 安, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M22 28 L76 24",
+    "M46 10 Q44 50 52 88",
+    "M68 42 Q50 80 28 78 Q14 70 34 56 Q60 44 78 58 Q88 74 62 90"
+   ],
    "practice": [
     "あ"
    ]
@@ -26,6 +32,10 @@
    "sound": "i",
    "translit": "i",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 以, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M24 22 Q22 72 40 78",
+    "M70 30 Q80 50 78 66"
+   ],
    "practice": [
     "い"
    ]
@@ -37,6 +47,10 @@
    "sound": "u",
    "translit": "u",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 宇, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M38 12 L62 20",
+    "M30 40 Q60 28 70 50 Q74 75 42 92"
+   ],
    "practice": [
     "う"
    ]
@@ -48,6 +62,10 @@
    "sound": "e",
    "translit": "e",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 衣, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M40 12 L60 20",
+    "M26 40 L66 40 L28 86 Q44 62 54 72 Q60 86 82 84"
+   ],
    "practice": [
     "え"
    ]
@@ -59,6 +77,11 @@
    "sound": "o",
    "translit": "o",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 於, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M18 32 L60 32",
+    "M38 12 L38 78 Q20 84 22 70 Q34 52 64 56 Q82 64 64 86",
+    "M72 22 L84 32"
+   ],
    "practice": [
     "お"
    ]
@@ -70,6 +93,11 @@
    "sound": "ka",
    "translit": "ka",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 加, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M14 40 L56 36 Q60 70 46 82",
+    "M38 14 Q34 56 18 84",
+    "M72 30 Q84 44 86 58"
+   ],
    "practice": [
     "か"
    ]
@@ -81,6 +109,12 @@
    "sound": "ki",
    "translit": "ki",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 幾, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M28 26 L70 22",
+    "M24 44 L76 40",
+    "M40 10 L64 66",
+    "M36 70 Q30 84 44 88 L70 88"
+   ],
    "practice": [
     "き"
    ]
@@ -92,6 +126,9 @@
    "sound": "ku",
    "translit": "ku",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 久, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M66 12 L30 50 L66 88"
+   ],
    "practice": [
     "く"
    ]
@@ -103,6 +140,11 @@
    "sound": "ke",
    "translit": "ke",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 計, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M22 16 Q18 60 28 84",
+    "M46 38 L86 36",
+    "M70 14 Q72 70 46 92"
+   ],
    "practice": [
     "け"
    ]
@@ -114,6 +156,10 @@
    "sound": "ko",
    "translit": "ko",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 己, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M28 26 L70 24 Q64 34 58 36",
+    "M24 70 Q30 82 74 78"
+   ],
    "practice": [
     "こ"
    ]
@@ -125,6 +171,11 @@
    "sound": "sa",
    "translit": "sa",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 左, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M24 34 L74 28",
+    "M44 12 L64 60",
+    "M36 66 Q30 84 44 86 L68 86"
+   ],
    "practice": [
     "さ"
    ]
@@ -136,6 +187,9 @@
    "sound": "shi",
    "translit": "shi",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 之, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M34 14 L34 66 Q38 90 76 74"
+   ],
    "practice": [
     "し"
    ]
@@ -147,6 +201,10 @@
    "sound": "su",
    "translit": "su",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 寸, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M14 34 L86 32",
+    "M52 12 L52 54 Q36 62 40 48 Q52 44 52 60 Q52 78 40 92"
+   ],
    "practice": [
     "す"
    ]
@@ -158,6 +216,11 @@
    "sound": "se",
    "translit": "se",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 世, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M14 42 L86 38",
+    "M64 18 L64 56 L56 52",
+    "M34 18 L34 70 Q36 84 72 84"
+   ],
    "practice": [
     "せ"
    ]
@@ -169,6 +232,9 @@
    "sound": "so",
    "translit": "so",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 曽, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M30 22 L62 16 L20 52 L82 46 Q50 62 56 90"
+   ],
    "practice": [
     "そ"
    ]
@@ -180,6 +246,12 @@
    "sound": "ta",
    "translit": "ta",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 太, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M14 36 L54 34",
+    "M38 12 Q34 50 20 86",
+    "M58 54 L84 52",
+    "M58 74 Q60 86 84 84"
+   ],
    "practice": [
     "た"
    ]
@@ -191,6 +263,10 @@
    "sound": "chi",
    "translit": "chi",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 知, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M20 32 L74 28",
+    "M44 12 L36 60 Q62 46 74 62 Q78 84 44 90"
+   ],
    "practice": [
     "ち"
    ]
@@ -202,6 +278,9 @@
    "sound": "tsu",
    "translit": "tsu",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 川, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M14 44 Q60 26 80 44 Q86 70 44 84"
+   ],
    "practice": [
     "つ"
    ]
@@ -213,6 +292,9 @@
    "sound": "te",
    "translit": "te",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 天, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M14 28 L86 24 Q46 40 48 66 Q52 86 76 86"
+   ],
    "practice": [
     "て"
    ]
@@ -224,6 +306,10 @@
    "sound": "to",
    "translit": "to",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 止, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M36 18 L48 44",
+    "M70 30 Q30 48 30 70 Q32 86 78 84"
+   ],
    "practice": [
     "と"
    ]
@@ -235,6 +321,12 @@
    "sound": "na",
    "translit": "na",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 奈, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M14 34 L50 32",
+    "M34 12 Q30 46 16 70",
+    "M64 26 L80 36",
+    "M60 48 L60 80 Q40 92 36 80 Q40 68 70 76 L84 86"
+   ],
    "practice": [
     "な"
    ]
@@ -246,6 +338,11 @@
    "sound": "ni",
    "translit": "ni",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 仁, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M20 18 Q16 60 26 86",
+    "M44 34 Q60 30 74 32",
+    "M44 70 Q48 82 78 78"
+   ],
    "practice": [
     "に"
    ]
@@ -257,6 +354,10 @@
    "sound": "nu",
    "translit": "nu",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 奴, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M24 30 Q30 60 40 80",
+    "M50 14 Q44 60 22 84 Q20 50 56 40 Q82 40 82 68 Q80 90 58 82 Q56 72 72 76 L88 86"
+   ],
    "practice": [
     "ぬ"
    ]
@@ -268,6 +369,10 @@
    "sound": "ne",
    "translit": "ne",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 祢, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M30 10 L30 92",
+    "M14 36 L44 32 L18 80 Q50 36 70 46 Q86 62 70 86 Q56 90 58 76 Q66 70 88 86"
+   ],
    "practice": [
     "ね"
    ]
@@ -279,6 +384,9 @@
    "sound": "no",
    "translit": "no",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 乃, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M50 30 Q44 70 26 80 Q10 70 22 44 Q40 22 66 28 Q90 40 82 66 Q74 84 54 88"
+   ],
    "practice": [
     "の"
    ]
@@ -290,6 +398,11 @@
    "sound": "ha",
    "translit": "ha",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 波, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M22 16 Q18 60 26 86",
+    "M42 38 L84 36",
+    "M64 14 L64 74 Q44 92 40 78 Q48 66 70 76 L86 88"
+   ],
    "practice": [
     "は"
    ]
@@ -301,6 +414,9 @@
    "sound": "hi",
    "translit": "hi",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 比, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M18 26 L42 22 Q24 60 34 78 Q52 92 68 64 Q74 40 70 20 Q80 34 90 42"
+   ],
    "practice": [
     "ひ"
    ]
@@ -312,6 +428,12 @@
    "sound": "fu",
    "translit": "fu",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 不, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M46 14 L56 26",
+    "M54 32 Q40 52 46 64 Q56 80 40 84",
+    "M20 60 L12 82",
+    "M72 58 L88 76"
+   ],
    "practice": [
     "ふ"
    ]
@@ -323,6 +445,9 @@
    "sound": "he",
    "translit": "he",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 部, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M12 60 L36 34 L88 74"
+   ],
    "practice": [
     "へ"
    ]
@@ -334,6 +459,12 @@
    "sound": "ho",
    "translit": "ho",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 保, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M20 16 Q16 60 26 86",
+    "M44 24 L84 22",
+    "M44 46 L84 44",
+    "M64 24 L64 76 Q44 92 40 80 Q48 66 70 76 L86 88"
+   ],
    "practice": [
     "ほ"
    ]
@@ -345,6 +476,11 @@
    "sound": "ma",
    "translit": "ma",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 末, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M22 26 L78 24",
+    "M22 46 L78 44",
+    "M50 10 L50 74 Q28 90 26 78 Q32 66 56 74 L76 88"
+   ],
    "practice": [
     "ま"
    ]
@@ -356,6 +492,10 @@
    "sound": "mi",
    "translit": "mi",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 美, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M24 24 L52 22 L30 72 Q22 84 16 74 Q24 54 58 60 Q82 66 84 88",
+    "M70 36 Q68 66 46 90"
+   ],
    "practice": [
     "み"
    ]
@@ -367,6 +507,11 @@
    "sound": "mu",
    "translit": "mu",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 武, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M16 32 L56 30",
+    "M36 12 L36 66 Q20 70 22 56 Q30 50 38 62 Q36 84 56 84 Q72 84 72 60",
+    "M74 26 L86 38"
+   ],
    "practice": [
     "む"
    ]
@@ -378,6 +523,10 @@
    "sound": "me",
    "translit": "me",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 女, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M26 30 Q32 58 40 76",
+    "M56 14 Q46 60 22 84 Q16 50 56 40 Q84 42 82 68 Q76 88 52 86"
+   ],
    "practice": [
     "め"
    ]
@@ -389,6 +538,11 @@
    "sound": "mo",
    "translit": "mo",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 毛, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M46 10 L36 66 Q40 90 64 86 Q78 80 74 56",
+    "M24 32 L68 30",
+    "M22 52 L66 50"
+   ],
    "practice": [
     "も"
    ]
@@ -400,6 +554,11 @@
    "sound": "ya",
    "translit": "ya",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 也, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M18 38 Q60 24 82 38 Q86 56 62 60",
+    "M44 16 L52 30",
+    "M30 12 L60 90"
+   ],
    "practice": [
     "や"
    ]
@@ -411,6 +570,10 @@
    "sound": "yu",
    "translit": "yu",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 由, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M24 22 Q14 60 26 80 Q34 40 60 36 Q86 40 82 62 Q76 76 56 72",
+    "M50 14 Q60 50 40 92"
+   ],
    "practice": [
     "ゆ"
    ]
@@ -422,6 +585,10 @@
    "sound": "yo",
    "translit": "yo",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 与, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M50 32 L76 30",
+    "M46 12 L46 76 Q26 90 24 78 Q30 66 56 74 L78 88"
+   ],
    "practice": [
     "よ"
    ]
@@ -433,6 +600,10 @@
    "sound": "ra",
    "translit": "ra",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 良, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M38 12 L50 22",
+    "M28 30 Q24 52 30 60 Q56 46 70 58 Q76 82 38 88"
+   ],
    "practice": [
     "ら"
    ]
@@ -444,6 +615,10 @@
    "sound": "ri",
    "translit": "ri",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 利, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M30 18 Q24 44 32 60 L40 50",
+    "M66 14 Q72 60 42 90"
+   ],
    "practice": [
     "り"
    ]
@@ -455,6 +630,9 @@
    "sound": "ru",
    "translit": "ru",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 留, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M24 22 L70 20 L22 66 Q60 44 76 62 Q80 84 50 86 Q38 80 46 72 Q58 70 62 82"
+   ],
    "practice": [
     "る"
    ]
@@ -466,6 +644,10 @@
    "sound": "re",
    "translit": "re",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 礼, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M30 10 L30 92",
+    "M14 36 L44 32 L18 80 Q46 40 62 44 Q62 76 66 86 L88 76"
+   ],
    "practice": [
     "れ"
    ]
@@ -477,6 +659,9 @@
    "sound": "ro",
    "translit": "ro",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 呂, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M24 22 L70 20 L22 66 Q60 44 76 62 Q80 86 42 88"
+   ],
    "practice": [
     "ろ"
    ]
@@ -488,6 +673,10 @@
    "sound": "wa",
    "translit": "wa",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 和, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M30 10 L30 92",
+    "M14 36 L44 32 L18 80 Q50 36 70 46 Q86 62 70 82 L56 86"
+   ],
    "practice": [
     "わ"
    ]
@@ -499,6 +688,11 @@
    "sound": "wo",
    "translit": "o",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 遠, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M24 26 L66 22",
+    "M44 10 L22 50 Q50 34 60 44",
+    "M72 42 Q36 56 44 76 Q48 88 82 86"
+   ],
    "practice": [
     "を"
    ]
@@ -510,6 +704,9 @@
    "sound": "n",
    "translit": "n",
    "formation": "Cursive simplification (sōgana) of the man'yōgana 无, the kanji once written for this syllable.",
+   "stroke_paths": [
+    "M50 12 L18 86 Q36 54 50 56 Q54 74 60 82 Q72 86 86 66"
+   ],
    "practice": [
     "ん"
    ]
