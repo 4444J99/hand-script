@@ -113,6 +113,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
   - `plan.py`: Dated 12-week study plan (`hand-script plan`). It is deterministic from the start date. It schedules a sequencing track's scripts by week under the interference rules, sets what to copy each day, pairs the stage's canon readings with weeks, and sets a checkpoint every seventh day. It renders a one-page wall chart and one detail page per week.
   - `sequencing.py`: What to learn next, read-only over the practice log and the sequencing tracks: the next script (or letter group) to start under the same interference test as `plan.py`, the scripts due for spaced review, and the look-alike pairs among the scripts in play.
   - `translate.py`: Gloss-it-yourself translation sheets, three A4 pages per glossed copy line: the passage word by word over blank gloss lines; the same with a first-letter hint per gloss word, an alphabetical vocabulary box and the transliteration; and the full interlinear gloss with translation, source, cited edition and the file's transliteration standard as the answer key.
+  - `vocabulary.py`: Per-script vocabulary from the founding-text passages (`hand-script vocab`): every distinct glossed word of the file's `copy_lines` (forms compared after Unicode NFC and full case folding), its gloss(es), its root where `lexical_network.json` links the same form to a `root` node by a `cognate` edge (or to a base by `word_formation`), and each passage line it occurs in. It renders a printable word list and a fold-over self-test, and supplies the packet's word-recall drill.
   - `daily.py`: Daily copy-and-translate page, deterministic from the date: one founding-text passage in one script (rotating through every alphabet data file), ruled copy lines, three recall prompts from 1, 3 and 7 days earlier, and a fold-under answer side with the transliteration, gloss and recall answers.
   - `site.py`: Static offline site (`hand-script site`): every generated sheet,
     workbook, daily page and reference chart in one folder, with an index by script and
@@ -158,7 +159,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
     font that covers it. Every page body falls back through one Noto face per script.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
 - `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), the numerals, punctuation and dates sheet for every file (`<id>-conventions.html`), the joining sheet of each script written joined (`<id>-joining.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), the joining data, word analysis and joining sheets (`test_joining.py`), and print quality: every generated page audited at A4 and US Letter, the audit's own fault cases, and `--paper` on every sheet command (`test_print_quality.py`).
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), the joining data, word analysis and joining sheets (`test_joining.py`), the per-script vocabulary, its roots, sheets and packet drill (`test_vocabulary.py`), and print quality: every generated page audited at A4 and US Letter, the audit's own fault cases, and `--paper` on every sheet command (`test_print_quality.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -189,6 +190,9 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
 # Scripts with a `forms` table (arabic, devanagari, hebrew) also get a forms
 # recall drill each day: 3 entries by name and sound, blank cells, day 7 reviews
 # all 18, with the answers on the key page; the table advances week by week.
+# From day 2 on, every script also gets a words-already-met drill: 3 words from
+# the passage lines the packet has shown on earlier days (every line it uses,
+# after the first week), each written from its meaning, answered on the key page.
 .venv/bin/hand-script packet greek --out packets
 .venv/bin/hand-script packet all --date 2026-11-18
 ```
@@ -257,7 +261,7 @@ Each page carries its number and section name at the outer foot.
 
 Every command that writes a sheet takes `--paper a4` (the default) or `--paper letter`:
 `sheets`, `hand-sheet`, `glyph-sheet`, `practice-sheet`, `render-atlas`, `daily`,
-`translate`, `plan`, `concept-sheet`, `do-not-confuse`, `packet`, `report`, `next` and
+`translate`, `vocab`, `plan`, `concept-sheet`, `do-not-confuse`, `packet`, `report`, `next` and
 `site`. The workbook already comes in both sizes (`workbook --paper a4|letter|both`).
 
 ```bash
@@ -415,6 +419,32 @@ cited edition (or a note that the file records none) and the file's
 transliteration standard (`translit_system`). Right-to-left scripts run their
 interlinear right to left. Nothing is added to the data: every form and reading
 comes from the alphabet data file. `--passage` counts the glossed lines from 1.
+
+## Vocabulary from the founding texts
+
+```bash
+# Word list, fold-over self-test, or the vocabulary as JSON
+.venv/bin/hand-script vocab greek -o greek-vocabulary.html
+.venv/bin/hand-script vocab hebrew --test -o hebrew-vocab-test.html
+.venv/bin/hand-script vocab cyrillic --json
+```
+
+The words are the word-for-word glosses (`words`) of the file's `copy_lines`; nothing
+is added. Two forms are one word when they are equal after Unicode Normalization Form
+C (UAX #15) and full case folding (Unicode Standard §3.13), so `Μῆνιν` and `μῆνιν`
+are one word and the unaccented `μηνιν` is another. The word list gives each word in
+order of first use with every gloss it carries, its root and the passage lines it
+occurs in (`(x2)` when it occurs twice in a line), then the lines themselves with
+transliteration, translation and cited edition, the file's transliteration standard
+and the normalization used. A root is printed only where `lexical_network.json` has
+the same form, in the script and language the file is mapped to
+(`vocabulary.LEXICAL_SOURCES`), linked to a `root` node by a `cognate` edge (or to a
+base by a `word_formation` edge): Russian `имя` → `*h₁nómn̥`, Old English `Fæder` →
+`*ph₂tḗr`. A `comparison` edge is not a root (`知` is compared with `*ǵneh₃-`, not
+derived from it), and a word with no such link shows a dash. The self-test has two
+parts, word to meaning and meaning to word, with the answers in a right-hand column
+to fold under along the dashed line. Both sheets are in the static site
+(`<id>-vocabulary.html`, `<id>-vocab-test.html`).
 
 ## Daily copy-and-translate page
 
@@ -604,6 +634,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `plan` | Dated 12-week study plan: one-page wall chart plus one page per week | `--start YYYY-MM-DD` (default today), `--track ID`, `--stage undergraduate\|graduate\|doctoral\|all`, `--cap N` (default 2), `-o/--output FILE`, `--json` |
 | `daily` | Daily copy-and-translate page(s), one A4 page per day | `--date YYYY-MM-DD` (default today), `--days N` (1–366, default 1), `-o/--output FILE` |
 | `translate ID` | Three-stage translation sheet per glossed passage: blank gloss, first-letter hints with a vocabulary box, interlinear answer key | `--passage N` (1-based; default all), `-o/--output FILE` |
+| `vocab ID` | Vocabulary of the file's founding-text passages: word list with glosses, roots and lines, or the fold-over self-test | `--test`, `--json`, `-o/--output FILE` |
 | `packet ID\|all` | Write weekly packet HTML | `--out DIR` (default `packets`), `--file LOG`, `--date YYYY-MM-DD` |
 | `log add ID` | Append one sitting to the practice log | `--minutes`, `--characters`, `--lines`, `--focus`, `--note`, `--date` |
 | `log summary` | Show totals, per-script totals, and streaks | Use `log --file PATH` before `add` or `summary` |

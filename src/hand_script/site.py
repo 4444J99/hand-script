@@ -3,6 +3,7 @@
 `build_site(out, start)` writes, flat into `out`, every page the other commands
 generate from the committed data (the letter, copy, forms, family-tree and
 numerals/punctuation/dates sheets,
+the vocabulary list and fold-over vocabulary self-test,
 both workbooks per script, one daily page per script, the exemplar glyph sheets,
 the Latin hand sheets, the concept sheets, the look-alike sheet, the atlas, the
 opening-passages sheet and the 12-week plan), and an `index.html` listing them by
@@ -25,7 +26,7 @@ from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 
-from hand_script import daily, hands, paper, plan, scripts, sheets, workbook
+from hand_script import daily, hands, paper, plan, scripts, sheets, vocabulary, workbook
 from hand_script.atlas import render_atlas
 from hand_script.concepts import concept_view, render_concept_sheet
 from hand_script.etymology import load_lexical_network
@@ -44,6 +45,8 @@ KINDS: tuple[tuple[str, str], ...] = (
     ("family-tree", "Family tree"),
     ("joining", "Joining sheets"),
     ("conventions", "Numerals, punctuation and dates sheets"),
+    ("vocabulary", "Vocabulary lists"),
+    ("vocab-test", "Vocabulary self-tests"),
     ("workbook-a4", "Workbooks, A4"),
     ("workbook-letter", "Workbooks, US Letter"),
     ("daily", "Daily copy-and-translate pages"),
@@ -136,6 +139,25 @@ def pages(start: date) -> list[Page]:
             if kind == "family-tree":
                 title = f"{name}: family tree"
             result.append(Page(f"{sid}-{kind}.html", title, kind, (sid,), fn(data)))
+        if vocabulary.vocabulary(data):
+            result.append(
+                Page(
+                    f"{sid}-vocabulary.html",
+                    f"{name}: vocabulary list",
+                    "vocabulary",
+                    (sid,),
+                    vocabulary.word_list_sheet(data),
+                )
+            )
+            result.append(
+                Page(
+                    f"{sid}-vocab-test.html",
+                    f"{name}: vocabulary self-test",
+                    "vocab-test",
+                    (sid,),
+                    vocabulary.self_test_sheet(data),
+                )
+            )
         for paper_id in workbook.PAPERS:
             result.append(
                 Page(

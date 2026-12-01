@@ -26,6 +26,7 @@ from hand_script import (
     sheets,
     site,
     translate,
+    vocabulary,
     workbook,
 )
 from hand_script.atlas import render_atlas
@@ -201,6 +202,19 @@ def cmd_translate(args: argparse.Namespace) -> int:
     """Write the three-stage gloss-it-yourself sheet for one script's glossed passages."""
     html = translate.translate_sheet(scripts.load(args.script), args.passage)
     _write_output(_sheet(html, args), args.output)
+    if args.output is not None:
+        print(args.output)
+    return 0
+
+
+def cmd_vocab(args: argparse.Namespace) -> int:
+    """Write a script's vocabulary word list, its fold-over self-test, or print it as JSON."""
+    data = scripts.load(args.script)
+    if args.json:
+        print(json.dumps(vocabulary.to_dict(data), ensure_ascii=False, indent=2))
+        return 0
+    fn = vocabulary.self_test_sheet if args.test else vocabulary.word_list_sheet
+    _write_output(_sheet(fn(data), args), args.output)
     if args.output is not None:
         print(args.output)
     return 0
@@ -580,6 +594,16 @@ def build_parser() -> argparse.ArgumentParser:
     tr.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
     _add_paper(tr)
     tr.set_defaults(fn=cmd_translate)
+    vc = sub.add_parser(
+        "vocab",
+        help="vocabulary of a script's founding-text passages: word list or fold-over self-test",
+    )
+    vc.add_argument("script", help="alphabet data id, e.g. greek")
+    vc.add_argument("--test", action="store_true", help="the fold-over self-test sheet instead")
+    vc.add_argument("--json", action="store_true", help="print the vocabulary as JSON")
+    vc.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    _add_paper(vc)
+    vc.set_defaults(fn=cmd_vocab)
     pl = sub.add_parser(
         "plan",
         help="dated 12-week study plan: scripts by week, daily copy work, readings, checkpoints",
