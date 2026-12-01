@@ -20,6 +20,7 @@ from hand_script import (
     report,
     scripts,
     sheets,
+    site,
     workbook,
 )
 from hand_script.atlas import render_atlas
@@ -79,6 +80,15 @@ def cmd_workbook(args: argparse.Namespace) -> int:
             path = out / workbook.filename(sid, paper)
             path.write_text(workbook.workbook(data, paper), encoding="utf-8")
             print(path)
+    return 0
+
+
+def cmd_site(args: argparse.Namespace) -> int:
+    """Write the static offline site: every sheet plus a searchable index.html."""
+    start = date.fromisoformat(args.date) if args.date else date.today()
+    written = site.build_site(Path(args.out), start)
+    print(f"{len(written) - 1} pages")
+    print(written[-1])
     return 0
 
 
@@ -441,6 +451,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     wb.add_argument("--out", default="workbooks")
     wb.set_defaults(fn=cmd_workbook)
+    st = sub.add_parser(
+        "site", help="static offline site of every sheet with a searchable index (HTML)"
+    )
+    st.add_argument("--out", default="site", help="output directory (default: site)")
+    st.add_argument("--date", help="YYYY-MM-DD: first daily page and plan start (default: today)")
+    st.set_defaults(fn=cmd_site)
     pk = sub.add_parser("packet", help="weekly packet: progress summary + graded daily drills")
     pk.add_argument("script", help="script id or 'all'")
     pk.add_argument("--out", default="packets")
