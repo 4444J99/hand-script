@@ -108,7 +108,6 @@ COPY_EM_BY_SCRIPT = {
     "elder-futhark": 0.66,
     "hangul": 0.64,
 }
-LATIN_HAND = "italic"  # the hand whose ductus is printed for the `latin` workbook
 SECTIONS = (
     "Letter chart",
     "Stroke order",
@@ -250,7 +249,7 @@ def context(script: dict) -> dict:
     for t in load_founding_texts().texts:
         if t.passage is not None:
             founding[t.passage.text.strip().casefold()] = t
-    hand = hands.get_hand(LATIN_HAND) if script["id"] == "latin" else None
+    hand = hands.for_script(script["id"])  # whose ductus the workbook prints, if any
     return {"spec": spec, "resources": res, "founding": founding, "hand": hand}
 
 
@@ -371,9 +370,9 @@ def stroke_entries(script: dict, ctx: dict) -> list[tuple[str, str]]:
     """`(model glyph, stroke-order text)` per letter, from what the data records.
 
     Hanzi carry a stroke-order description, Kangxi radicals a stroke count, Ogham
-    letters a stroke count within their aicme, and the Latin workbook takes the
-    ductus of the italic hand from `hands.json`. Other scripts record no per-letter
-    stroke order, and return an empty list.
+    letters a stroke count within their aicme, and a file that `hands.json` links to a
+    hand (Latin and Italian, the italic hand) takes that hand's ductus. Other scripts
+    record no per-letter stroke order, and return an empty list.
     """
     sid = script["id"]
     out: list[tuple[str, str]] = []

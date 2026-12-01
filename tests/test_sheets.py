@@ -3,6 +3,7 @@ import unicodedata
 import unittest
 from pathlib import Path
 
+from hand_script import alphabet_schema as A
 from hand_script import cli, scripts, sheets
 
 
@@ -87,6 +88,33 @@ class SheetTests(unittest.TestCase):
         for ch in "æðþƿ":
             self.assertIn(ch, html)
         self.assertIn("Hƿæt", sheets.copy_sheet(d))
+
+    def test_italian_has_its_letters_loan_letters_and_accented_vowels(self):
+        d = scripts.load("italian")
+        self.assertEqual((d["direction"], d["order"]), ("ltr", 3))
+        self.assertEqual("".join(x["lower"] for x in d["letters"]), "abcdefghilmnopqrstuvz")
+        loans, accents = d["supplement"]
+        self.assertEqual("".join(x["lower"] for x in loans["letters"]), "jkwxy")
+        self.assertEqual("".join(x["lower"] for x in accents["letters"]), "àèéìòù")
+        self.assertEqual("".join(x["upper"] for x in accents["letters"]), "ÀÈÉÌÒÙ")
+        names = {x["lower"]: x["name"] for _, x in A.letter_entries(d)}
+        self.assertEqual((names["h"], names["q"], names["z"]), ("acca", "cu", "zeta"))
+        self.assertIn("acuto", names["é"])
+        self.assertIn("grave", names["è"])
+        for x in accents["letters"]:
+            self.assertIn("accent", x["formation"])
+        self.assertIn("rising", accents["letters"][2]["formation"])  # é: the acute
+        forms = [f for _, x in A.letter_entries(d) for f in x["practice"]]
+        self.assertEqual(len(forms), 64)
+        self.assertEqual(len(forms), len(set(forms)), "italian duplicate forms")
+        texts = " ".join(c["text"] for c in d["copy_lines"])
+        self.assertTrue({"à", "ù"} <= set(texts))
+        for item in d["copy_lines"]:
+            self.assertTrue(item["source"] and item["gloss"] and item["edition"])
+        html = sheets.letter_sheet(d)
+        for ch in "àèéìòùjkwxy":
+            self.assertIn(ch, html)
+        self.assertIn("città", sheets.copy_sheet(d))
 
     def test_persian_adds_four_letters_and_persian_forms(self):
         d = scripts.load("persian")
@@ -402,6 +430,7 @@ class SheetTests(unittest.TestCase):
                             "kangxi-radicals",
                             "katakana",
                             "latin",
+                            "italian",
                             "old-english",
                             "persian",
                             "hangul",

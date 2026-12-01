@@ -3,6 +3,7 @@
   "scope": "One established digital exemplar and one paper source for every writing system in scripts.json. Only works and sites known to exist are listed; nothing is padded.",
   "aliases": {
     "old-english": "latin",
+    "italian": "latin",
     "persian": "arabic",
     "hiragana": "kana",
     "katakana": "kana",

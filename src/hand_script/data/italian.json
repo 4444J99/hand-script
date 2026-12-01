@@ -1,0 +1,621 @@
+{
+  "id": "italian",
+  "name": "Italian",
+  "direction": "ltr",
+  "order": 3,
+  "font": "'Palatino Linotype','Times New Roman','Noto Serif',serif",
+  "reason": "Dante, Petrarch, Manzoni: the Latin alphabet as Italian writes it, with 21 letters, five loan letters (j k w x y) and the accented vowels à è é ì ò ù. The letters are Latin's, so the new work is the accents and the hand: the Italian chancery hand (italic) of Arrighi's La Operina.",
+  "translit_system": "Italian letters stand for themselves; the sound column gives standard Italian pronunciation in IPA after L. Canepari, Dizionario di pronuncia italiana (Bologna: Zanichelli, 1999), and the letter names follow L. Serianni, Grammatica italiana (Turin: UTET, 1988), chapter I",
+  "word_division": "space",
+  "punctuation": [
+    {
+      "char": ",",
+      "name": "comma"
+    },
+    {
+      "char": "'",
+      "name": "apostrophe (elision)"
+    }
+  ],
+  "copy_lines": [
+    {
+      "source": "Inferno 1.1",
+      "edition": "Dante Alighieri, La Divina Commedia, ed. G. Vandelli, in Le opere di Dante: testo critico della Società Dantesca Italiana, ed. M. Barbi et al. (Florence: R. Bemporad & Figlio, 1921)",
+      "text": "Nel mezzo del cammin di nostra vita",
+      "translit": "Nel mezzo del cammin di nostra vita",
+      "gloss": "Midway along the road of our life",
+      "words": [
+        {
+          "w": "Nel",
+          "g": "in the (in + il)"
+        },
+        {
+          "w": "mezzo",
+          "g": "middle"
+        },
+        {
+          "w": "del",
+          "g": "of the (di + il)"
+        },
+        {
+          "w": "cammin",
+          "g": "road, journey (cammino, its final o dropped)"
+        },
+        {
+          "w": "di",
+          "g": "of"
+        },
+        {
+          "w": "nostra",
+          "g": "our"
+        },
+        {
+          "w": "vita",
+          "g": "life"
+        }
+      ]
+    },
+    {
+      "source": "Inferno 3.1",
+      "edition": "Dante Alighieri, La Divina Commedia, ed. G. Vandelli, in Le opere di Dante: testo critico della Società Dantesca Italiana, ed. M. Barbi et al. (Florence: R. Bemporad & Figlio, 1921)",
+      "text": "Per me si va ne la città dolente",
+      "translit": "Per me si va ne la città dolente",
+      "gloss": "Through me the way into the city of grief",
+      "words": [
+        {
+          "w": "Per",
+          "g": "through"
+        },
+        {
+          "w": "me",
+          "g": "me"
+        },
+        {
+          "w": "si",
+          "g": "one (impersonal: si va, one goes)"
+        },
+        {
+          "w": "va",
+          "g": "goes"
+        },
+        {
+          "w": "ne",
+          "g": "in (ne la: into the, modern nella)"
+        },
+        {
+          "w": "la",
+          "g": "the (feminine)"
+        },
+        {
+          "w": "città",
+          "g": "city"
+        },
+        {
+          "w": "dolente",
+          "g": "grieving, of sorrow"
+        }
+      ]
+    },
+    {
+      "source": "Paradiso 1.3",
+      "edition": "Dante Alighieri, La Divina Commedia, ed. G. Vandelli, in Le opere di Dante: testo critico della Società Dantesca Italiana, ed. M. Barbi et al. (Florence: R. Bemporad & Figlio, 1921)",
+      "text": "in una parte più e meno altrove",
+      "translit": "in una parte più e meno altrove",
+      "gloss": "(shines) more in one part and less elsewhere",
+      "words": [
+        {
+          "w": "in",
+          "g": "in"
+        },
+        {
+          "w": "una",
+          "g": "one, a (feminine)"
+        },
+        {
+          "w": "parte",
+          "g": "part"
+        },
+        {
+          "w": "più",
+          "g": "more"
+        },
+        {
+          "w": "e",
+          "g": "and"
+        },
+        {
+          "w": "meno",
+          "g": "less"
+        },
+        {
+          "w": "altrove",
+          "g": "elsewhere"
+        }
+      ]
+    },
+    {
+      "source": "Petrarch, Canzoniere 1.1",
+      "edition": "Francesco Petrarca, Le rime, ed. G. Carducci and S. Ferrari (Florence: G. C. Sansoni, 1899), sonnet 1, line 1",
+      "text": "Voi ch'ascoltate in rime sparse il suono",
+      "translit": "Voi ch'ascoltate in rime sparse il suono",
+      "gloss": "You who hear in scattered rhymes the sound",
+      "words": [
+        {
+          "w": "Voi",
+          "g": "you (plural)"
+        },
+        {
+          "w": "ch'ascoltate",
+          "g": "who listen to (che + ascoltate, the e elided)"
+        },
+        {
+          "w": "in",
+          "g": "in"
+        },
+        {
+          "w": "rime",
+          "g": "rhymes, verses"
+        },
+        {
+          "w": "sparse",
+          "g": "scattered"
+        },
+        {
+          "w": "il",
+          "g": "the (masculine)"
+        },
+        {
+          "w": "suono",
+          "g": "sound"
+        }
+      ]
+    },
+    {
+      "source": "Manzoni, I promessi sposi 1",
+      "edition": "Alessandro Manzoni, I promessi sposi: storia milanese del secolo XVII (Milan: Guglielmini e Redaelli, 1840), chapter 1, opening",
+      "text": "Quel ramo del lago di Como, che volge a mezzogiorno",
+      "translit": "Quel ramo del lago di Como, che volge a mezzogiorno",
+      "gloss": "That arm of the lake of Como which turns towards the south",
+      "words": [
+        {
+          "w": "Quel",
+          "g": "that"
+        },
+        {
+          "w": "ramo",
+          "g": "branch, arm"
+        },
+        {
+          "w": "del",
+          "g": "of the (di + il)"
+        },
+        {
+          "w": "lago",
+          "g": "lake"
+        },
+        {
+          "w": "di",
+          "g": "of"
+        },
+        {
+          "w": "Como",
+          "g": "Como (the town)"
+        },
+        {
+          "w": "che",
+          "g": "which"
+        },
+        {
+          "w": "volge",
+          "g": "turns"
+        },
+        {
+          "w": "a",
+          "g": "to, towards"
+        },
+        {
+          "w": "mezzogiorno",
+          "g": "the south (literally midday)"
+        }
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "upper": "A",
+      "lower": "a",
+      "name": "a",
+      "sound": "/a/ (casa)",
+      "translit": "a",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): narrow, pointed oval bowl joined to a straight stem; the model for the a-family (d g q u y); 2 strokes, as numbered on the italic hand sheet.",
+      "practice": [
+        "A",
+        "a"
+      ]
+    },
+    {
+      "upper": "B",
+      "lower": "b",
+      "name": "bi",
+      "sound": "/b/",
+      "translit": "b",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): ascender stem with a bowl branching from low on the stem; 2 strokes, as numbered on the italic hand sheet.",
+      "practice": [
+        "B",
+        "b"
+      ]
+    },
+    {
+      "upper": "C",
+      "lower": "c",
+      "name": "ci",
+      "sound": "/k/ (casa); /tʃ/ before e and i (cena, cielo)",
+      "translit": "c",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the left half of o, with a short flat top; 1 stroke, as numbered on the italic hand sheet.",
+      "practice": [
+        "C",
+        "c"
+      ]
+    },
+    {
+      "upper": "D",
+      "lower": "d",
+      "name": "di",
+      "sound": "/d/",
+      "translit": "d",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the a-bowl with an ascender stem; 2 strokes, as numbered on the italic hand sheet.",
+      "practice": [
+        "D",
+        "d"
+      ]
+    },
+    {
+      "upper": "E",
+      "lower": "e",
+      "name": "e",
+      "sound": "/e/ closed (sera) or /ɛ/ open (bello)",
+      "translit": "e",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): small closed eye in the upper half; the bowl follows the oval of o; 1 stroke, as numbered on the italic hand sheet.",
+      "practice": [
+        "E",
+        "e"
+      ]
+    },
+    {
+      "upper": "F",
+      "lower": "f",
+      "name": "effe",
+      "sound": "/f/",
+      "translit": "f",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): chancery f: a single stem from near the ascender line to the descender line, with an arched head; 2 strokes, as numbered on the italic hand sheet.",
+      "practice": [
+        "F",
+        "f"
+      ]
+    },
+    {
+      "upper": "G",
+      "lower": "g",
+      "name": "gi",
+      "sound": "/ɡ/ (gatto); /dʒ/ before e and i (gelo, giorno)",
+      "translit": "g",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the a-bowl with a descending stem turning left; 2 strokes, as numbered on the italic hand sheet.",
+      "practice": [
+        "G",
+        "g"
+      ]
+    },
+    {
+      "upper": "H",
+      "lower": "h",
+      "name": "acca",
+      "sound": "silent: keeps c and g hard before e and i (che, ghiro) and begins ho, hai, ha, hanno (forms of avere)",
+      "translit": "h",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): ascender stem with an arch branching from low on the stem; 2 strokes, as numbered on the italic hand sheet.",
+      "practice": [
+        "H",
+        "h"
+      ]
+    },
+    {
+      "upper": "I",
+      "lower": "i",
+      "name": "i",
+      "sound": "/i/ (vita); /j/ before another vowel (ieri)",
+      "translit": "i",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): a single minim with a dot; 2 strokes, as numbered on the italic hand sheet.",
+      "practice": [
+        "I",
+        "i"
+      ]
+    },
+    {
+      "upper": "L",
+      "lower": "l",
+      "name": "elle",
+      "sound": "/l/",
+      "translit": "l",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): a single ascender stem; 1 stroke, as numbered on the italic hand sheet.",
+      "practice": [
+        "L",
+        "l"
+      ]
+    },
+    {
+      "upper": "M",
+      "lower": "m",
+      "name": "emme",
+      "sound": "/m/",
+      "translit": "m",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): two arches branching from the stems, written without a pen lift; 1 stroke, as numbered on the italic hand sheet.",
+      "practice": [
+        "M",
+        "m"
+      ]
+    },
+    {
+      "upper": "N",
+      "lower": "n",
+      "name": "enne",
+      "sound": "/n/",
+      "translit": "n",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): one arch branching from the stem; 1 stroke, as numbered on the italic hand sheet.",
+      "practice": [
+        "N",
+        "n"
+      ]
+    },
+    {
+      "upper": "O",
+      "lower": "o",
+      "name": "o",
+      "sound": "/o/ closed (sole) or /ɔ/ open (rosa)",
+      "translit": "o",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): narrow oval, the same width as the bowl of a; 1 stroke, as numbered on the italic hand sheet.",
+      "practice": [
+        "O",
+        "o"
+      ]
+    },
+    {
+      "upper": "P",
+      "lower": "p",
+      "name": "pi",
+      "sound": "/p/",
+      "translit": "p",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): descending stem with a bowl closing at the baseline; 2 strokes, as numbered on the italic hand sheet.",
+      "practice": [
+        "P",
+        "p"
+      ]
+    },
+    {
+      "upper": "Q",
+      "lower": "q",
+      "name": "cu",
+      "sound": "/k/, always followed by u: qu says /kw/ (quando)",
+      "translit": "q",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the a-bowl with a straight descending stem; 2 strokes, as numbered on the italic hand sheet.",
+      "practice": [
+        "Q",
+        "q"
+      ]
+    },
+    {
+      "upper": "R",
+      "lower": "r",
+      "name": "erre",
+      "sound": "/r/ trilled with the tip of the tongue",
+      "translit": "r",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): a minim with a short branching shoulder; 1 stroke, as numbered on the italic hand sheet.",
+      "practice": [
+        "R",
+        "r"
+      ]
+    },
+    {
+      "upper": "S",
+      "lower": "s",
+      "name": "esse",
+      "sound": "/s/ (sole); /z/ before a voiced consonant (sbaglio), and between vowels in the north",
+      "translit": "s",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): narrow s with a diagonal spine; 1 stroke, as numbered on the italic hand sheet.",
+      "practice": [
+        "S",
+        "s"
+      ]
+    },
+    {
+      "upper": "T",
+      "lower": "t",
+      "name": "ti",
+      "sound": "/t/",
+      "translit": "t",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): short stem rising a little above the waistline, with a crossbar; 2 strokes, as numbered on the italic hand sheet.",
+      "practice": [
+        "T",
+        "t"
+      ]
+    },
+    {
+      "upper": "U",
+      "lower": "u",
+      "name": "u",
+      "sound": "/u/ (luna); /w/ before another vowel (uomo, quando)",
+      "translit": "u",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the inverted n: a minim turning into a stem; 2 strokes, as numbered on the italic hand sheet.",
+      "practice": [
+        "U",
+        "u"
+      ]
+    },
+    {
+      "upper": "V",
+      "lower": "v",
+      "name": "vu (or vi)",
+      "sound": "/v/",
+      "translit": "v",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): two diagonals meeting in a point on the baseline; 1 stroke, as numbered on the italic hand sheet.",
+      "practice": [
+        "V",
+        "v"
+      ]
+    },
+    {
+      "upper": "Z",
+      "lower": "z",
+      "name": "zeta",
+      "sound": "/ts/ (zio, grazie) or /dz/ (zero)",
+      "translit": "z",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): flat top, diagonal, flat base; 1 stroke, as numbered on the italic hand sheet.",
+      "practice": [
+        "Z",
+        "z"
+      ]
+    }
+  ],
+  "supplement": [
+    {
+      "title": "Loan letters (lettere straniere): j k w x y",
+      "letters": [
+        {
+          "upper": "J",
+          "lower": "j",
+          "name": "i lunga",
+          "sound": "/j/ in older spellings (Jacopo, ajuto); in loanwords as in the lending language (jeans /dʒ/)",
+          "translit": "j",
+          "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): a minim continued below the baseline, with a dot; 2 strokes, as numbered on the italic hand sheet.",
+          "practice": [
+            "J",
+            "j"
+          ]
+        },
+        {
+          "upper": "K",
+          "lower": "k",
+          "name": "cappa",
+          "sound": "/k/, in loanwords only (kiwi)",
+          "translit": "k",
+          "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): ascender stem with a small looped bowl and a leg; 2 strokes, as numbered on the italic hand sheet.",
+          "practice": [
+            "K",
+            "k"
+          ]
+        },
+        {
+          "upper": "W",
+          "lower": "w",
+          "name": "doppia vu",
+          "sound": "/w/ in English loans (whisky), /v/ in German ones (Wagner)",
+          "translit": "w",
+          "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): two v shapes; 1 stroke, as numbered on the italic hand sheet.",
+          "practice": [
+            "W",
+            "w"
+          ]
+        },
+        {
+          "upper": "X",
+          "lower": "x",
+          "name": "ics",
+          "sound": "/ks/, in loanwords and learned words (taxi, xilofono)",
+          "translit": "x",
+          "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): two crossing diagonals; 2 strokes, as numbered on the italic hand sheet.",
+          "practice": [
+            "X",
+            "x"
+          ]
+        },
+        {
+          "upper": "Y",
+          "lower": "y",
+          "name": "ipsilon (i greca)",
+          "sound": "/i/ or /j/, in loanwords only (yogurt)",
+          "translit": "y",
+          "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the u shape with a descending stem turning left; 2 strokes, as numbered on the italic hand sheet.",
+          "practice": [
+            "Y",
+            "y"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Accented vowels (vocali accentate)",
+      "letters": [
+        {
+          "upper": "À",
+          "lower": "à",
+          "name": "a con accento grave",
+          "sound": "/a/, stressed at the end of the word (città, però)",
+          "translit": "à",
+          "formation": "The italic-hand a (Arrighi, La Operina, 1522), then the grave accent: a short stroke above the letter, from upper left down to the right, written after the letter. The capital takes the same accent; at the start of a sentence È is the common one.",
+          "practice": [
+            "À",
+            "à"
+          ]
+        },
+        {
+          "upper": "È",
+          "lower": "è",
+          "name": "e con accento grave (e aperta)",
+          "sound": "/ɛ/, open e, stressed (è 'is', caffè)",
+          "translit": "è",
+          "formation": "The italic-hand e (Arrighi, La Operina, 1522), then the grave accent: a short stroke above the letter, from upper left down to the right, written after the letter. The capital takes the same accent; at the start of a sentence È is the common one.",
+          "practice": [
+            "È",
+            "è"
+          ]
+        },
+        {
+          "upper": "É",
+          "lower": "é",
+          "name": "e con accento acuto (e chiusa)",
+          "sound": "/e/, closed e, stressed (perché, né)",
+          "translit": "é",
+          "formation": "The italic-hand e (Arrighi, La Operina, 1522), then the acute accent: a short stroke above the letter, rising from lower left up to the right, written after the letter. The capital takes the same accent; at the start of a sentence È is the common one.",
+          "practice": [
+            "É",
+            "é"
+          ]
+        },
+        {
+          "upper": "Ì",
+          "lower": "ì",
+          "name": "i con accento grave",
+          "sound": "/i/, stressed at the end of the word (così)",
+          "translit": "ì",
+          "formation": "The italic-hand i (Arrighi, La Operina, 1522), then the grave accent: a short stroke above the letter, from upper left down to the right, written after the letter. The capital takes the same accent; at the start of a sentence È is the common one.",
+          "practice": [
+            "Ì",
+            "ì"
+          ]
+        },
+        {
+          "upper": "Ò",
+          "lower": "ò",
+          "name": "o con accento grave",
+          "sound": "/ɔ/, open o, stressed at the end of the word (però, può)",
+          "translit": "ò",
+          "formation": "The italic-hand o (Arrighi, La Operina, 1522), then the grave accent: a short stroke above the letter, from upper left down to the right, written after the letter. The capital takes the same accent; at the start of a sentence È is the common one.",
+          "practice": [
+            "Ò",
+            "ò"
+          ]
+        },
+        {
+          "upper": "Ù",
+          "lower": "ù",
+          "name": "u con accento grave",
+          "sound": "/u/, stressed at the end of the word (più, virtù)",
+          "translit": "ù",
+          "formation": "The italic-hand u (Arrighi, La Operina, 1522), then the grave accent: a short stroke above the letter, from upper left down to the right, written after the letter. The capital takes the same accent; at the start of a sentence È is the common one.",
+          "practice": [
+            "Ù",
+            "ù"
+          ]
+        }
+      ]
+    }
+  ]
+}

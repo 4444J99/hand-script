@@ -1423,6 +1423,135 @@
         ]
       }
     ],
+    "italian": [
+      {
+        "source": "Inferno 1.2",
+        "edition": "Dante Alighieri, La Divina Commedia, ed. G. Vandelli, in Le opere di Dante: testo critico della Società Dantesca Italiana, ed. M. Barbi et al. (Florence: R. Bemporad & Figlio, 1921)",
+        "public_domain": "public-domain",
+        "public_domain_note": "Text of the early fourteenth century; Vandelli's 1921 edition is out of copyright (Vandelli died in 1937).",
+        "text": "mi ritrovai per una selva oscura",
+        "translit": "mi ritrovai per una selva oscura",
+        "translation": "I found myself in a dark wood",
+        "words": [
+          {
+            "w": "mi",
+            "g": "myself (reflexive)",
+            "new": true
+          },
+          {
+            "w": "ritrovai",
+            "g": "I found (again)",
+            "new": true
+          },
+          {
+            "w": "per",
+            "g": "through, in"
+          },
+          {
+            "w": "una",
+            "g": "a (feminine)"
+          },
+          {
+            "w": "selva",
+            "g": "wood, forest",
+            "new": true
+          },
+          {
+            "w": "oscura",
+            "g": "dark",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Paradiso 1.1",
+        "edition": "Dante Alighieri, La Divina Commedia, ed. G. Vandelli, in Le opere di Dante: testo critico della Società Dantesca Italiana, ed. M. Barbi et al. (Florence: R. Bemporad & Figlio, 1921)",
+        "public_domain": "public-domain",
+        "public_domain_note": "Text of the early fourteenth century; Vandelli's 1921 edition is out of copyright (Vandelli died in 1937).",
+        "text": "La gloria di colui che tutto move",
+        "translit": "La gloria di colui che tutto move",
+        "translation": "The glory of him who moves all things",
+        "words": [
+          {
+            "w": "La",
+            "g": "the (feminine)"
+          },
+          {
+            "w": "gloria",
+            "g": "glory",
+            "new": true
+          },
+          {
+            "w": "di",
+            "g": "of"
+          },
+          {
+            "w": "colui",
+            "g": "him (colui che: him who)",
+            "new": true
+          },
+          {
+            "w": "che",
+            "g": "who"
+          },
+          {
+            "w": "tutto",
+            "g": "everything, all things",
+            "new": true
+          },
+          {
+            "w": "move",
+            "g": "moves (modern muove)",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Manzoni, I promessi sposi 1, continued",
+        "edition": "Alessandro Manzoni, I promessi sposi: storia milanese del secolo XVII (Milan: Guglielmini e Redaelli, 1840), chapter 1, opening",
+        "public_domain": "public-domain",
+        "public_domain_note": "Published in 1840; Manzoni died in 1873, and the text is out of copyright.",
+        "text": "tra due catene non interrotte di monti",
+        "translit": "tra due catene non interrotte di monti",
+        "translation": "between two unbroken chains of mountains",
+        "words": [
+          {
+            "w": "tra",
+            "g": "between",
+            "new": true
+          },
+          {
+            "w": "due",
+            "g": "two",
+            "new": true
+          },
+          {
+            "w": "catene",
+            "g": "chains, ranges",
+            "new": true
+          },
+          {
+            "w": "non",
+            "g": "not",
+            "new": true
+          },
+          {
+            "w": "interrotte",
+            "g": "broken (non interrotte: unbroken)",
+            "new": true
+          },
+          {
+            "w": "di",
+            "g": "of"
+          },
+          {
+            "w": "monti",
+            "g": "mountains",
+            "new": true
+          }
+        ]
+      }
+    ],
     "kangxi-radicals": [
       {
         "source": "Daodejing 1 (Laozi), the name",

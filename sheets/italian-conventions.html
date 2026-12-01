@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Italian numerals, punctuation and dates</title><style>
+@page { size: A4; margin: 12mm; }
+* { box-sizing: border-box; }
+body { font-family: Helvetica, Arial, 'Noto Serif','Noto Naskh Arabic','Noto Serif Hebrew','Noto Sans Syriac','Noto Serif Devanagari','Noto Serif Bengali','Noto Serif Tamil','Noto Serif Thai','Noto Serif Tibetan','Noto Serif Ethiopic','Noto Serif Georgian','Noto Serif Armenian','Noto Sans Cherokee','Noto Sans Phoenician','Noto Sans Runic','Noto Sans Ogham','Noto Sans Coptic','Noto Serif CJK JP','Noto Serif CJK SC','Noto Serif CJK KR','Noto Serif JP','Noto Serif SC','Noto Serif KR','Noto Sans Symbols 2','Noto Sans Tifinagh', sans-serif; color: #222; margin: 0; }
+h1 { font-size: 16pt; margin: 0 0 2mm; }
+.sub { font-size: 9pt; color: #666; margin-bottom: 4mm; }
+.row { display: flex; align-items: center; border-bottom: 0.2mm solid #ddd;
+       page-break-inside: avoid; }
+.meta { width: 26mm; font-size: 8pt; line-height: 1.2; flex: none; }
+.meta b { font-size: 10pt; }
+.cells { display: flex; flex: 1; }
+.cells.rtl { flex-direction: row-reverse; }
+.cell { position: relative; width: 14mm; height: 14mm; flex: none;
+        border-left: 0.2mm solid #ccc; text-align: center;
+        font-size: 30pt; line-height: 14mm; }
+.cell i { position: absolute; left: 0; right: 0; height: 0;
+          border-top: 0.2mm solid #9bd; }
+.cell i.base { border-top: 0.35mm solid #47a; top: 10.5mm; }
+.cell i.mid { top: 6mm; border-top-style: dashed; }
+.cell i.top { top: 2mm; }
+.cell span { position: relative; color: #bbb; z-index: 1; }
+.cell.model span { color: #555; }
+.cell.blank span { color: transparent; }
+.copy { margin-bottom: 3mm; page-break-inside: avoid; }
+.copy .src { font-size: 8pt; color: #666; }
+.copy .gloss { font-size: 8pt; color: #888; font-style: italic; }
+.copy .ed { font-size: 7pt; color: #999; }
+.words { font-size: 8pt; color: #666; margin: 1mm 0 0; }
+.words span { display: inline-block; margin: 0 3mm 1mm 0; }
+.words b { font-weight: normal; color: #333; }
+h2.supp { font-size: 11pt; margin: 4mm 0 1mm; }
+ol.notes { font-size: 9pt; line-height: 1.35; margin: 1mm 0 0 5mm; padding: 0; }
+ol.notes li { margin-bottom: 1mm; page-break-inside: avoid; }
+.line { position: relative; height: 16mm; border-bottom: 0.35mm solid #47a;
+        break-inside: avoid; page-break-inside: avoid; }
+.line::before { content: ""; position: absolute; left: 0; right: 0; top: 6mm;
+                border-top: 0.2mm dashed #9bd; }
+.line.model { font-size: 26pt; line-height: 16mm; color: #bbb;
+               white-space: nowrap; overflow: hidden; }
+.line.model.dark { color: #555; }
+
+code, kbd, samp, pre, tt { font-family: "SFMono-Regular", Consolas, "Liberation Mono", "Noto Sans Mono", monospace; }
+
+.cell, .line.model { font-family: 'Palatino Linotype','Times New Roman','Noto Serif',serif; }
+table.conv { border-collapse: collapse; width: 100%; margin: 1mm 0 2mm; }
+table.conv th { font-size: 8pt; font-weight: normal; color: #666; text-align: left;
+                border-bottom: 0.3mm solid #47a; padding: 0.5mm 1.5mm; }
+table.conv td { border-bottom: 0.2mm solid #ddd; padding: 0.6mm 1.5mm; font-size: 8.5pt;
+                vertical-align: middle; page-break-inside: avoid; }
+table.conv td.g { font-size: 18pt; text-align: center; width: 22mm; white-space: nowrap; }
+table.conv td.v { width: 16mm; font-weight: bold; }
+table.conv td.w { width: 22mm; border-left: 0.2mm solid #ccc; }
+.signs { display: flex; flex-wrap: wrap; gap: 0; margin: 1mm 0 2mm; }
+.sign { width: 15mm; border: 0.2mm solid #ccc; margin: 0 -0.2mm -0.2mm 0; text-align: center;
+        page-break-inside: avoid; }
+.sign .g { font-size: 18pt; line-height: 11mm; height: 11mm; overflow: hidden; }
+.sign .v { font-size: 7.5pt; color: #444; }
+.sign .n { font-size: 6.5pt; color: #888; height: 3mm; overflow: hidden; }
+.sign .w { height: 11mm; border-top: 0.2mm dashed #9bd; }
+.ex { margin-bottom: 1.5mm; page-break-inside: avoid; }
+.ex .line { height: 13mm; }
+.ex .line.model { font-size: 20pt; line-height: 13mm; }
+.ex .how { font-size: 8pt; color: #666; }
+p.rule { font-size: 9pt; line-height: 1.35; margin: 0 0 1.5mm; }
+
+.sign .g, table.conv td.g { font-family: 'Palatino Linotype','Times New Roman','Noto Serif',serif; }</style></head><body dir="ltr"><h1>Italian: numerals, punctuation and dates</h1><div class="sub">Italian. Copy each sign in the cell under it, then each worked example on the ruled line, and say its value aloud.</div><h2 class="supp">Numerals</h2><h2 class="supp">Western digits</h2><p class="rule">Decimal place value, most significant digit first. Italian writes the decimal separator as a comma and groups thousands with a full stop (3,14; 1.000.000). Handwritten 1 often has a long upstroke, and 7 is crossed so it cannot be read as 1.</p><div class="signs"><div class="sign"><div class="g"><span dir="ltr">0</span></div><div class="v">0</div><div class="n">digit zero</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">1</span></div><div class="v">1</div><div class="n">digit one</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">2</span></div><div class="v">2</div><div class="n">digit two</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">3</span></div><div class="v">3</div><div class="n">digit three</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">4</span></div><div class="v">4</div><div class="n">digit four</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">5</span></div><div class="v">5</div><div class="n">digit five</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">6</span></div><div class="v">6</div><div class="n">digit six</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">7</span></div><div class="v">7</div><div class="n">digit seven</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">8</span></div><div class="v">8</div><div class="n">digit eight</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">9</span></div><div class="v">9</div><div class="n">digit nine</div><div class="w"></div></div></div><div class="ex"><div class="line model dark">14</div><div class="line"></div><div class="how"><b>14</b> = 1 ten, 4 units</div></div><div class="ex"><div class="line model dark">1321</div><div class="line"></div><div class="how"><b>1,321</b> = the year Dante died: one thousand, three hundreds, two tens, one unit</div></div><div class="ex"><div class="line model dark">2026</div><div class="line"></div><div class="how"><b>2,026</b> = two thousands, no hundreds, two tens, six units</div></div><p class="rule"><i>Today:</i> The everyday numerals of Italian.</p><h2 class="supp">Roman numerals</h2><p class="rule">As in Latin: additive from largest to smallest, with I, X and C subtracted from the next two larger signs (IV 4, IX 9, XL 40, XC 90, CD 400, CM 900). Italian reads a Roman numeral after a noun as an ordinal: canto III is il terzo canto.</p><div class="signs"><div class="sign"><div class="g"><span dir="ltr">I</span></div><div class="v">1</div><div class="n">one</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">V</span></div><div class="v">5</div><div class="n">five</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">X</span></div><div class="v">10</div><div class="n">ten</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">L</span></div><div class="v">50</div><div class="n">fifty</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">C</span></div><div class="v">100</div><div class="n">hundred</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">D</span></div><div class="v">500</div><div class="n">five hundred</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">M</span></div><div class="v">1,000</div><div class="n">thousand</div><div class="w"></div></div></div><div class="ex"><div class="line model dark">XIV</div><div class="line"></div><div class="how"><b>14</b> = X 10 + IV 4: il XIV secolo, the 14th century (the Trecento)</div></div><div class="ex"><div class="line model dark">XXXIV</div><div class="line"></div><div class="how"><b>34</b> = XXX 30 + IV 4: Inferno XXXIV, the last canto of the Inferno</div></div><div class="ex"><div class="line model dark">MCCC</div><div class="line"></div><div class="how"><b>1,300</b> = M 1000 + CCC 300: the year in which the Commedia is set</div></div><p class="rule"><i>Today:</i> Centuries (il XIX secolo), cantos and chapters, rulers and popes (Vittorio Emanuele II, Pio IX).</p><h2 class="supp">Punctuation and spacing</h2><table class="conv"><tr><th>Mark</th><th>Unicode name</th><th>Use</th><th>Write</th></tr><tr><td class="g"><span dir="ltr">,</span></td><td>COMMA</td><td>Virgola: the comma, also the decimal separator (3,14).</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">.</span></td><td>FULL STOP</td><td>Punto: the full stop, also the thousands separator (1.000) and the separator in numeric dates (1.12.2026).</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">;</span></td><td>SEMICOLON</td><td>Punto e virgola: a pause longer than the comma.</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">:</span></td><td>COLON</td><td>Due punti: introduces a list, an explanation or direct speech.</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">?</span></td><td>QUESTION MARK</td><td>Punto interrogativo, with no space before it.</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">!</span></td><td>EXCLAMATION MARK</td><td>Punto esclamativo, with no space before it.</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">&#x27;</span></td><td>APOSTROPHE</td><td>Apostrofo: marks an elided vowel, written with no space after it (l&#x27;amore, un&#x27;ora, ch&#x27;ascoltate); also a truncated imperative (da&#x27;, fa&#x27;).</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">’</span></td><td>RIGHT SINGLE QUOTATION MARK</td><td>The typeset form of the apostrophe, the shape it takes in print.</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">«</span></td><td>LEFT-POINTING DOUBLE ANGLE QUOTATION MARK</td><td>Caporale (opening guillemet): opens a quotation or direct speech.</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">»</span></td><td>RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK</td><td>Caporale (closing guillemet): closes it.</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">—</span></td><td>EM DASH</td><td>Lineetta: introduces dialogue in much narrative prose, in place of guillemets.</td><td class="w"></td></tr></table><p class="rule">Words are separated by spaces. An elided word is joined to the next by the apostrophe with no space (l&#x27;anima). The written accent sits only on the final stressed vowel of a word of two or more syllables (città, perché) and on a few one-syllable words to tell them apart (è &#x27;is&#x27; and e &#x27;and&#x27;, là &#x27;there&#x27; and la &#x27;the&#x27;).</p><div class="ex"><div class="line model dark">l&#x27;anima, un&#x27;ora, ch&#x27;ascoltate</div><div class="line"></div><div class="how">the soul, an hour, who listen: elision with the apostrophe</div></div><div class="ex"><div class="line model dark">«Che fai?» disse.</div><div class="line"></div><div class="how">&quot;What are you doing?&quot; he said: speech in guillemets</div></div><div class="ex"><div class="line model dark">è, e; là, la</div><div class="line"></div><div class="how">is, and; there, the: the accent tells the one-syllable words apart</div></div><h2 class="supp">Dates</h2><p class="rule">Day, month, year. The first day of the month is the ordinal primo, written 1°; the others are cardinal numbers. Month and weekday names take a small initial. Numeric dates run day/month/year, with slashes or full stops. The centuries from the 13th on are also named by their hundreds: il Duecento, il Trecento (the 1300s), il Quattrocento.</p><div class="ex"><div class="line model dark">1° dicembre 2026</div><div class="line"></div><div class="how">1 December 2026 &middot; primo dicembre duemilaventisei</div></div><div class="ex"><div class="line model dark">martedì 1° dicembre 2026</div><div class="line"></div><div class="how">Tuesday 1 December 2026 &middot; martedì primo dicembre duemilaventisei</div></div><div class="ex"><div class="line model dark">25/12/2026</div><div class="line"></div><div class="how">25 December 2026 &middot; venticinque dicembre duemilaventisei</div></div><div class="ex"><div class="line model dark">il Trecento</div><div class="line"></div><div class="how">the 14th century (the 1300s) &middot; il Trecento</div></div><div class="copy"><div class="ed">Sources: Luca Serianni, Grammatica italiana: italiano comune e lingua letteraria (Turin: UTET, 1988): numerals, punctuation, the apostrophe and the accent; Dizionario d&#x27;ortografia e di pronunzia (DOP), ed. B. Migliorini, C. Tagliavini and P. Fiorelli (Turin: ERI, 1969): the written accent; The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Basic Latin (U+0000-U+007F), Latin-1 Supplement (U+0080-U+00FF) and General Punctuation (U+2000-U+206F).</div></div></body></html>

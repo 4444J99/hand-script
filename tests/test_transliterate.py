@@ -112,6 +112,8 @@ def test_output_matches_the_copy_lines_own_transliteration(sid: str) -> None:
         ("cyrillic", "Слово", "Slovo"),
         ("cyrillic", "Въ", "Vʺ"),
         ("old-english", "Hƿæt", "Hwæt"),
+        ("italian", "città", "città"),
+        ("italian", "Perché", "Perché"),
     ],
 )
 def test_standard_values_both_ways(sid: str, word: str, latin: str) -> None:
