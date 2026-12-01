@@ -79,6 +79,13 @@ and deterministic printable A4 HTML handwriting sheets.
     copy passage: Virgil, Ecl. 10.69; John 1:1 and Genesis 1:1 in the Vulgate (Weber);
     Chaucer, General Prologue 1-2 (Riverside); and the Gettysburg Address.
   - `lookalikes.json` (`hand-script.lookalikes/1`): 192 cross-script look-alike letter pairs rated `high` / `medium` / `low`. Each of the 253 script pairs either lists its look-alikes or is marked clear.
+  - `writing_conventions.json` (`hand-script.conventions/1`): numerals, punctuation and dates for every alphabet data file. It has 24 entries covering all 26 files: Japanese covers hiragana and katakana, and Chinese covers the Hanzi and the Kangxi radicals. Each entry gives:
+    - the native numeral system or systems, with every sign and its value, how numbers are composed, and worked examples;
+    - the punctuation marks, each with its Unicode character name, and the spacing conventions, with examples;
+    - how a date is written, with examples;
+    - the grammars, standards and editions it rests on.
+
+    The numeral systems are Roman (Latin, Old English), alphabetic (Greek, Church Slavonic, Hebrew, Syriac, Coptic, Georgian, Armenian, Arabic abjad), positional digits (Arabic-Indic, Persian, Devanagari, Bengali, Tamil, Thai, Tibetan) and multiplicative (Chinese, Japanese, Sino-Korean, Ge'ez, traditional Tamil). The others are Phoenician number signs, the runic golden numbers, and Cherokee number words; Ogham has no numerals.
   - `linguistics_canon.json` (`hand-script.linguistics-canon/1`): 28 recurring foundational works staged across `undergraduate`, `graduate`, and `doctoral` study and 11 subfields, each with its cited edition (`edition`: publisher and place, or journal, and the English translation for Saussure, Trubetzkoy and Benveniste). The 2021 writing-systems article is Sproat & Gutkin's in *Computational Linguistics* 47(3); the archive (HS-T006) had attributed it to Pimentel et al.
 - `src/hand_script/` — Core library and `hand-script` CLI:
   - `manifest.py`: Schema, UUID, and SHA-256 provenance verifier.
@@ -86,6 +93,7 @@ and deterministic printable A4 HTML handwriting sheets.
   - `log.py`: Append-only JSONL practice log (`make_entry` / `append` / `read` / `summarize`), streaks, and daily-minimum tracking.
   - `packet.py`: Weekly practice packet builder (progress summary from the log plus 7 days of drills graded by minutes logged).
   - `report.py`: Read-only progress report from the practice log. It covers streaks, minutes and estimated pages per script, scripts not practised in the last 14 days, and a suggested next week built from the least-practised scripts. It reads the log through `log.read` only and refuses to write its page over the log.
+  - `conventions.py`: Loads and validates `writing_conventions.json`. `number_value` recomputes every worked numeral example from its signs: positional, additive (with the Greek and Cyrillic thousands signs), Roman subtractive, and multiplicative (十, 百, 千, 万; ፻, ፼; ௰, ௱, ௲). `audit` checks coverage of every data file, every example's value, the Unicode numeric value of every sign, and the Unicode name of every punctuation mark. It also renders the `<id>-conventions.html` sheet and supplies the packet's recall prompts.
   - `plan.py`: Dated 12-week study plan (`hand-script plan`). It is deterministic from the start date. It schedules a sequencing track's scripts by week under the interference rules, sets what to copy each day, pairs the stage's canon readings with weeks, and sets a checkpoint every seventh day. It renders a one-page wall chart and one detail page per week.
   - `daily.py`: Daily copy-and-translate page, deterministic from the date: one founding-text passage in one script (rotating through every alphabet data file), ruled copy lines, three recall prompts from 1, 3 and 7 days earlier, and a fold-under answer side with the transliteration, gloss and recall answers.
   - `site.py`: Static offline site (`hand-script site`): every generated sheet,
@@ -107,8 +115,8 @@ and deterministic printable A4 HTML handwriting sheets.
   - `hands.py`: Loads and validates `hands.json`. Renders the ruled exemplar sheet for a hand, with guide lines, slant guides, pen-angle marks and a nib-width ladder drawn to the hand's proportions.
   - `study_resources.py`: Digital-exemplar and paper-source registry with citation formatting and coverage check.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
-- `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), and the static site's index completeness, links and determinism (`test_site.py`).
+- `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), the numerals, punctuation and dates sheet for every file (`<id>-conventions.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), and the static site's index completeness, links and determinism (`test_site.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -133,6 +141,9 @@ and deterministic printable A4 HTML handwriting sheets.
 # minutes logged (under 60 min trace, under 180 copy, then recall; day 7 reviews),
 # a copy line and a translate line each day, and a final answer key page (the
 # week's letters by name, each copy line's translation and word-for-word gloss).
+# Every script also gets a numbers, punctuation and dates drill each day: two
+# prompts (write 2026 in Ge'ez numerals, write the date 1 December 2026, write
+# the Armenian question mark ...), answered on the key page; day 7 reviews them.
 # Scripts with a `forms` table (arabic, devanagari, hebrew) also get a forms
 # recall drill each day: 3 entries by name and sound, blank cells, day 7 reviews
 # all 18, with the answers on the key page; the table advances week by week.
@@ -199,7 +210,7 @@ Each page carries its number and section name at the outer foot.
 ```
 
 `site` writes, flat into one folder, every page the other commands make from the data:
-the letter, line-copy, forms and family-tree sheets of every alphabet data file, both
+the letter, line-copy, forms, family-tree and numerals/punctuation/dates sheets of every alphabet data file, both
 workbooks (A4 and US Letter) of every file, one daily copy-and-translate page per file
 (the daily pages for the days from `--date` through one full rotation of the scripts),
 the exemplar glyph sheet of every writing system in `scripts.json`, the Latin hand
@@ -217,6 +228,22 @@ open `site/index.html` in a browser (double-click it, or `open site/index.html` 
 `xdg-open site/index.html` on Linux). The output depends only on the data and `--date`
 (default today), so two builds with the same date are byte-identical. The repository
 does not deploy GitHub Pages, so no Pages workflow is included.
+## Numerals, punctuation and dates
+
+```bash
+.venv/bin/hand-script conventions hebrew          # signs, composition, worked examples, marks, dates
+.venv/bin/hand-script conventions --json          # the whole registry
+.venv/bin/hand-script sheets hebrew --out sheets  # includes sheets/hebrew-conventions.html
+```
+
+The `<id>-conventions.html` sheet prints each numeral system's signs, with their values and a
+cell to copy each one, then the rule for composing numbers and the worked examples
+(ט״ו = 9 + 6 = 15, ፳፻፳፮ = 20 × 100 + 26 = 2026), each on a ruled line. After that come
+the punctuation marks with their Unicode names and uses, the spacing conventions, and the
+date conventions with examples (1 декабря 2026 г.; 令和8年12月1日; ๑ ธันวาคม ๒๕๖๙). The
+sources close the sheet. Only forms the cited grammars and standards confirm are listed.
+Where a manuscript convention varies, the sheet says so rather than guess: for example,
+where the Church Slavonic titlo sits, or Coptic 900.
 
 ## Progress report
 
@@ -417,6 +444,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `founding-texts` | Founding text, edition, public-domain status, and glossed passage per pathway | `--language ID`, `--unverified`, `--json` |
 | `concept [ID]` | List concept groups, or show one concept grouped by script | `--json` |
 | `concept-sheet ID` | Render one concept across every script with each script's ruling | `-o/--output FILE` |
+| `conventions [ID]` | Numerals, punctuation and dates for an alphabet data file (all if omitted) | `--json` |
 | `resources [ID]` | Digital exemplar and paper source per script (aliases accepted) | `--json` |
 | `lookalikes [ID...]` | Cross-script look-alike letters among the scripts (all if none) | `--risk high\|medium\|low`, `--json` |
 | `do-not-confuse [ID...]` | Render the printable look-alike sheet (all scripts if none) | `-o/--output FILE` |
@@ -424,7 +452,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `hand-sheet ID\|all` | Write the ruled exemplar sheet(s) for a Latin hand, drawn to its proportions | `--out DIR` (default `sheets`), `--rows N` (default 6) |
 | `workbook [ID]` | Write the print-ready workbook (one HTML book per script and paper size) | `--all`, `--paper a4\|letter\|both` (default both), `--out DIR` (default `workbooks`) |
 | `site` | Write every sheet, workbook, daily page and reference chart into one folder with a searchable `index.html` | `--out DIR` (default `site`), `--date YYYY-MM-DD` (default today: first daily page and plan start) |
-| `sheets ID\|all` | Write letter, line-copy and (where a `forms` table exists) forms HTML sheets, plus the family-tree sheet for a file with a `descent` table | `--out DIR` (default `sheets`) |
+| `sheets ID\|all` | Write letter, line-copy, numerals/punctuation/dates and (where a `forms` table exists) forms HTML sheets, plus the family-tree sheet for a file with a `descent` table | `--out DIR` (default `sheets`) |
 | `report` | Read-only progress report: prints it and writes a printable page | `--file LOG`, `--date YYYY-MM-DD`, `-o/--output FILE` (default `reports/practice-report-DATE.html`), `--focus N` (default 2), `--json` |
 | `plan` | Dated 12-week study plan: one-page wall chart plus one page per week | `--start YYYY-MM-DD` (default today), `--track ID`, `--stage undergraduate\|graduate\|doctoral\|all`, `--cap N` (default 2), `-o/--output FILE`, `--json` |
 | `daily` | Daily copy-and-translate page(s), one A4 page per day | `--date YYYY-MM-DD` (default today), `--days N` (1–366, default 1), `-o/--output FILE` |

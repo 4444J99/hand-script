@@ -417,7 +417,7 @@ class SheetTests(unittest.TestCase):
                             "coptic",
                             "syriac",
                         ]
-                        for k in ("copy", "letters")
+                        for k in ("copy", "letters", "conventions")
                     ]
                     + [
                         f"{i}-forms.html"

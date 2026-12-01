@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Elder Futhark (runes) numerals, punctuation and dates</title><style>
+@page { size: A4; margin: 12mm; }
+* { box-sizing: border-box; }
+body { font-family: Helvetica, Arial, sans-serif; color: #222; margin: 0; }
+h1 { font-size: 16pt; margin: 0 0 2mm; }
+.sub { font-size: 9pt; color: #666; margin-bottom: 4mm; }
+.row { display: flex; align-items: center; border-bottom: 0.2mm solid #ddd;
+       page-break-inside: avoid; }
+.meta { width: 26mm; font-size: 8pt; line-height: 1.2; flex: none; }
+.meta b { font-size: 10pt; }
+.cells { display: flex; flex: 1; }
+.cells.rtl { flex-direction: row-reverse; }
+.cell { position: relative; width: 14mm; height: 14mm; flex: none;
+        border-left: 0.2mm solid #ccc; text-align: center;
+        font-size: 30pt; line-height: 14mm; }
+.cell i { position: absolute; left: 0; right: 0; height: 0;
+          border-top: 0.2mm solid #9bd; }
+.cell i.base { border-top: 0.35mm solid #47a; top: 10.5mm; }
+.cell i.mid { top: 6mm; border-top-style: dashed; }
+.cell i.top { top: 2mm; }
+.cell span { position: relative; color: #bbb; z-index: 1; }
+.cell.model span { color: #555; }
+.cell.blank span { color: transparent; }
+.copy { margin-bottom: 3mm; page-break-inside: avoid; }
+.copy .src { font-size: 8pt; color: #666; }
+.copy .gloss { font-size: 8pt; color: #888; font-style: italic; }
+.copy .ed { font-size: 7pt; color: #999; }
+.words { font-size: 8pt; color: #666; margin: 1mm 0 0; }
+.words span { display: inline-block; margin: 0 3mm 1mm 0; }
+.words b { font-weight: normal; color: #333; }
+h2.supp { font-size: 11pt; margin: 4mm 0 1mm; }
+ol.notes { font-size: 9pt; line-height: 1.35; margin: 1mm 0 0 5mm; padding: 0; }
+ol.notes li { margin-bottom: 1mm; page-break-inside: avoid; }
+.line { position: relative; height: 16mm; border-bottom: 0.35mm solid #47a; }
+.line::before { content: ""; position: absolute; left: 0; right: 0; top: 6mm;
+                border-top: 0.2mm dashed #9bd; }
+.line.model { font-size: 26pt; line-height: 16mm; color: #bbb;
+               white-space: nowrap; overflow: hidden; }
+.line.model.dark { color: #555; }
+
+.cell, .line.model { font-family: 'Noto Sans Runic','Segoe UI Historic',serif; }
+table.conv { border-collapse: collapse; width: 100%; margin: 1mm 0 2mm; }
+table.conv th { font-size: 8pt; font-weight: normal; color: #666; text-align: left;
+                border-bottom: 0.3mm solid #47a; padding: 0.5mm 1.5mm; }
+table.conv td { border-bottom: 0.2mm solid #ddd; padding: 0.6mm 1.5mm; font-size: 8.5pt;
+                vertical-align: middle; page-break-inside: avoid; }
+table.conv td.g { font-size: 18pt; text-align: center; width: 22mm; white-space: nowrap; }
+table.conv td.v { width: 16mm; font-weight: bold; }
+table.conv td.w { width: 22mm; border-left: 0.2mm solid #ccc; }
+.signs { display: flex; flex-wrap: wrap; gap: 0; margin: 1mm 0 2mm; }
+.sign { width: 15mm; border: 0.2mm solid #ccc; margin: 0 -0.2mm -0.2mm 0; text-align: center;
+        page-break-inside: avoid; }
+.sign .g { font-size: 18pt; line-height: 11mm; height: 11mm; overflow: hidden; }
+.sign .v { font-size: 7.5pt; color: #444; }
+.sign .n { font-size: 6.5pt; color: #888; height: 3mm; overflow: hidden; }
+.sign .w { height: 11mm; border-top: 0.2mm dashed #9bd; }
+.ex { margin-bottom: 1.5mm; page-break-inside: avoid; }
+.ex .line { height: 13mm; }
+.ex .line.model { font-size: 20pt; line-height: 13mm; }
+.ex .how { font-size: 8pt; color: #666; }
+p.rule { font-size: 9pt; line-height: 1.35; margin: 0 0 1.5mm; }
+
+.sign .g, table.conv td.g { font-family: 'Noto Sans Runic','Segoe UI Historic',serif; }</style></head><body dir="ltr"><h1>Elder Futhark (runes): numerals, punctuation and dates</h1><div class="sub">Runic (Elder Futhark). Copy each sign in the cell under it, then each worked example on the ruled line, and say its value aloud.</div><h2 class="supp">Numerals</h2><h2 class="supp">Golden numbers of the medieval runic calendars</h2><p class="rule">Elder Futhark inscriptions have no numeral signs: numbers are spelled out. Medieval Scandinavian runic calendars (Younger Futhark era) mark the 19-year lunar cycle with golden numbers. 1-16 are the sixteen Younger Futhark runes in order, and three extra symbols stand for 17, 18 and 19.</p><div class="signs"><div class="sign"><div class="g"><span dir="ltr">ᛮ</span></div><div class="v">17</div><div class="n">arlaug</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ᛯ</span></div><div class="v">18</div><div class="n">tvimadur</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ᛰ</span></div><div class="v">19</div><div class="n">belgthor</div><div class="w"></div></div></div><div class="ex"><div class="line model dark">ᛮ</div><div class="line"></div><div class="how"><b>17</b> = arlaug, the seventeenth golden number</div></div><div class="ex"><div class="line model dark">ᛰ</div><div class="line"></div><div class="how"><b>19</b> = belgthor, the nineteenth</div></div><h2 class="supp">Punctuation and spacing</h2><table class="conv"><tr><th>Mark</th><th>Unicode name</th><th>Use</th><th>Write</th></tr><tr><td class="g"><span dir="ltr">᛫</span></td><td>RUNIC SINGLE PUNCTUATION</td><td>One point between words.</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">᛬</span></td><td>RUNIC MULTIPLE PUNCTUATION</td><td>Two or more stacked points between words.</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">᛭</span></td><td>RUNIC CROSS PUNCTUATION</td><td>A cross between words or sections.</td><td class="w"></td></tr></table><p class="rule">Words are run together or divided by points; there are no spaces.</p><div class="ex"><div class="line model dark">ᛖᚲ᛬ᚺᛚᛖᚹᚨᚷᚨᛊᛏᛁᛉ᛬ᚺᛟᛚᛏᛁᛃᚨᛉ᛬ᚺᛟᚱᚾᚨ᛬ᛏᚨᚹᛁᛞᛟ</div><div class="line"></div><div class="how">ek hlewagastiz holtijaz horna tawido: I, Hlewagastiz son of Holt, made the horn (Gallehus horn, c. AD 400)</div></div><h2 class="supp">Dates</h2><p class="rule">Elder Futhark inscriptions carry no dates; they are dated by archaeology and by the forms of the runes.</p><div class="ex"><div class="line model dark">c. AD 400</div><div class="line"></div><div class="how">the Gallehus horns, found in 1639 and 1734, stolen and melted down in 1802 &middot; archaeological date</div></div><div class="copy"><div class="ed">Sources: Tineke Looijenga, Texts and Contexts of the Oldest Runic Inscriptions (Leiden: Brill, 2003); The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Runic (U+16A0-U+16FF).</div></div></body></html>

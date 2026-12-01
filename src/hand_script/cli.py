@@ -12,6 +12,7 @@ from pathlib import Path
 
 from hand_script import (
     __version__,
+    conventions,
     daily,
     hands,
     log,
@@ -246,6 +247,25 @@ def cmd_resources(args: argparse.Namespace) -> int:
             lines.append(f"  digital: {e.digital.citation()}")
             lines.append(f"  paper:   {e.paper.citation()}")
         _write_output("\n".join(lines), None)
+    return 0
+
+
+def cmd_conventions(args: argparse.Namespace) -> int:
+    """Show numerals, punctuation and dates for one alphabet data file, or for all."""
+    if args.script:
+        entry = conventions.for_script(args.script)
+        if entry is None:
+            raise KeyError(
+                f"no numerals/punctuation/dates entry for '{args.script}' "
+                f"(alphabet data files: {', '.join(scripts.available())})"
+            )
+        entries = [entry]
+    else:
+        entries = conventions.load()["systems"]
+    if args.json:
+        _write_output(json.dumps(entries, indent=2, ensure_ascii=False), None)
+    else:
+        _write_output("\n".join(conventions.format_entry(e) for e in entries), None)
     return 0
 
 
@@ -542,6 +562,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_res.add_argument("script", nargs="?", default=None, help="Script ID or alphabet alias")
     p_res.add_argument("--json", action="store_true", help="Emit JSON output")
     p_res.set_defaults(fn=cmd_resources)
+    p_cv = sub.add_parser(
+        "conventions", help="numerals, punctuation and dates for an alphabet data file"
+    )
+    p_cv.add_argument("script", nargs="?", default=None, help="alphabet data id (all if omitted)")
+    p_cv.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_cv.set_defaults(fn=cmd_conventions)
     p_lk = sub.add_parser("lookalikes", help="cross-script look-alike letters")
     p_lk.add_argument("script_ids", nargs="*", help="Script IDs (default: all)")
     p_lk.add_argument(

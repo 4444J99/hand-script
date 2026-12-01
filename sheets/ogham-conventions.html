@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ogham numerals, punctuation and dates</title><style>
+@page { size: A4; margin: 12mm; }
+* { box-sizing: border-box; }
+body { font-family: Helvetica, Arial, sans-serif; color: #222; margin: 0; }
+h1 { font-size: 16pt; margin: 0 0 2mm; }
+.sub { font-size: 9pt; color: #666; margin-bottom: 4mm; }
+.row { display: flex; align-items: center; border-bottom: 0.2mm solid #ddd;
+       page-break-inside: avoid; }
+.meta { width: 26mm; font-size: 8pt; line-height: 1.2; flex: none; }
+.meta b { font-size: 10pt; }
+.cells { display: flex; flex: 1; }
+.cells.rtl { flex-direction: row-reverse; }
+.cell { position: relative; width: 14mm; height: 14mm; flex: none;
+        border-left: 0.2mm solid #ccc; text-align: center;
+        font-size: 30pt; line-height: 14mm; }
+.cell i { position: absolute; left: 0; right: 0; height: 0;
+          border-top: 0.2mm solid #9bd; }
+.cell i.base { border-top: 0.35mm solid #47a; top: 10.5mm; }
+.cell i.mid { top: 6mm; border-top-style: dashed; }
+.cell i.top { top: 2mm; }
+.cell span { position: relative; color: #bbb; z-index: 1; }
+.cell.model span { color: #555; }
+.cell.blank span { color: transparent; }
+.copy { margin-bottom: 3mm; page-break-inside: avoid; }
+.copy .src { font-size: 8pt; color: #666; }
+.copy .gloss { font-size: 8pt; color: #888; font-style: italic; }
+.copy .ed { font-size: 7pt; color: #999; }
+.words { font-size: 8pt; color: #666; margin: 1mm 0 0; }
+.words span { display: inline-block; margin: 0 3mm 1mm 0; }
+.words b { font-weight: normal; color: #333; }
+h2.supp { font-size: 11pt; margin: 4mm 0 1mm; }
+ol.notes { font-size: 9pt; line-height: 1.35; margin: 1mm 0 0 5mm; padding: 0; }
+ol.notes li { margin-bottom: 1mm; page-break-inside: avoid; }
+.line { position: relative; height: 16mm; border-bottom: 0.35mm solid #47a; }
+.line::before { content: ""; position: absolute; left: 0; right: 0; top: 6mm;
+                border-top: 0.2mm dashed #9bd; }
+.line.model { font-size: 26pt; line-height: 16mm; color: #bbb;
+               white-space: nowrap; overflow: hidden; }
+.line.model.dark { color: #555; }
+
+.cell, .line.model { font-family: 'Noto Sans Ogham','Segoe UI Historic',serif; }
+table.conv { border-collapse: collapse; width: 100%; margin: 1mm 0 2mm; }
+table.conv th { font-size: 8pt; font-weight: normal; color: #666; text-align: left;
+                border-bottom: 0.3mm solid #47a; padding: 0.5mm 1.5mm; }
+table.conv td { border-bottom: 0.2mm solid #ddd; padding: 0.6mm 1.5mm; font-size: 8.5pt;
+                vertical-align: middle; page-break-inside: avoid; }
+table.conv td.g { font-size: 18pt; text-align: center; width: 22mm; white-space: nowrap; }
+table.conv td.v { width: 16mm; font-weight: bold; }
+table.conv td.w { width: 22mm; border-left: 0.2mm solid #ccc; }
+.signs { display: flex; flex-wrap: wrap; gap: 0; margin: 1mm 0 2mm; }
+.sign { width: 15mm; border: 0.2mm solid #ccc; margin: 0 -0.2mm -0.2mm 0; text-align: center;
+        page-break-inside: avoid; }
+.sign .g { font-size: 18pt; line-height: 11mm; height: 11mm; overflow: hidden; }
+.sign .v { font-size: 7.5pt; color: #444; }
+.sign .n { font-size: 6.5pt; color: #888; height: 3mm; overflow: hidden; }
+.sign .w { height: 11mm; border-top: 0.2mm dashed #9bd; }
+.ex { margin-bottom: 1.5mm; page-break-inside: avoid; }
+.ex .line { height: 13mm; }
+.ex .line.model { font-size: 20pt; line-height: 13mm; }
+.ex .how { font-size: 8pt; color: #666; }
+p.rule { font-size: 9pt; line-height: 1.35; margin: 0 0 1.5mm; }
+
+.sign .g, table.conv td.g { font-family: 'Noto Sans Ogham','Segoe UI Historic',serif; }</style></head><body dir="ltr"><h1>Ogham: numerals, punctuation and dates</h1><div class="sub">Ogham. Copy each sign in the cell under it, then each worked example on the ruled line, and say its value aloud.</div><h2 class="supp">Numerals</h2><p class="rule">Ogham has no numeral signs, and the inscriptions record no numbers. They are almost all memorial names.</p><h2 class="supp">Punctuation and spacing</h2><table class="conv"><tr><th>Mark</th><th>Unicode name</th><th>Use</th><th>Write</th></tr><tr><td class="g"><span dir="ltr">᚛</span></td><td>OGHAM FEATHER MARK</td><td>Opens an inscription in the manuscript tradition and in Unicode text.</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">᚜</span></td><td>OGHAM REVERSED FEATHER MARK</td><td>Closes it.</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">stemline</span></td><td>OGHAM SPACE MARK</td><td>The stemline itself, used as the space between words.</td><td class="w"></td></tr></table><p class="rule">Stone inscriptions run up the edge of the stone, words unseparated; written ogham divides words with the stemline space mark.</p><div class="ex"><div class="line model dark">᚛ᚋᚐᚊᚔ᚜</div><div class="line"></div><div class="how">MAQI, (of the) son, the commonest word in the inscriptions, between feather marks</div></div><h2 class="supp">Dates</h2><p class="rule">Ogham stones are undated. They are dated (about the 4th to 7th centuries) by their language and letter forms.</p><div class="ex"><div class="line model dark">X MAQI Y</div><div class="line"></div><div class="how">the memorial formula that stands in place of any date &middot; X son of Y</div></div><div class="copy"><div class="ed">Sources: Damian McManus, A Guide to Ogam (Maynooth: An Sagart, 1991); The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Ogham (U+1680-U+169F).</div></div></body></html>

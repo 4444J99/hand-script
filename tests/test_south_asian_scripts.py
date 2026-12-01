@@ -178,7 +178,8 @@ def test_new_scripts_in_sheets_packets_and_atlas() -> None:
     for sid in NEW:
         d = scripts.load(sid)
         kinds = [k for k, _ in sheets.sheet_kinds(d)]
-        assert kinds == (["letters", "copy"] if sid == "cherokee" else ["letters", "copy", "forms"])
+        base = ["letters", "copy"] if sid == "cherokee" else ["letters", "copy", "forms"]
+        assert kinds == [*base, "conventions"]
         html = packet.packet(d, [], today)
         assert html.count("<section") == 8, sid  # seven days and the answer key
         assert d["copy_lines"][0]["gloss"].split()[0] in html
