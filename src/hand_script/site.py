@@ -572,7 +572,7 @@ def pages(start: date) -> list[Page]:
 
 
 CONTENTS_CSS = """
-body { font: 10pt/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; color: #111;
+body { font: 10pt/1.35 "Noto Sans", FALLBACK_FONTS, sans-serif; color: #111;
   background: #fff; margin: 0; }
 h1 { font-size: 16pt; margin: 0 0 2mm; }
 p.sub { margin: 0 0 4mm; color: #444; }
@@ -629,7 +629,8 @@ def render_contents(group: Group, listed: list[Page], start: date) -> str:
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
         f"<title>{escape(group.name)}: contents</title>"
-        f"<style>{paper.get(paper.DEFAULT).page_rule()}\n{CONTENTS_CSS}</style></head><body>"
+        f"<style>{paper.get(paper.DEFAULT).page_rule()}\n{paper.page_css(CONTENTS_CSS)}</style>"
+        "</head><body>"
         f"<h1>{escape(group.name)}: contents</h1>"
         f'<p class="sub">{len(listed)} pages of the hand-script sheets for '
         f"{escape(group.name)}, each listed once, in the order of the index. Daily pages "
@@ -684,7 +685,8 @@ li { margin: 2px 0; }
 .facets select, .facets input { width: 100%; box-sizing: border-box; font: inherit;
   padding: 6px 8px; border: 1px solid #888; border-radius: 4px; background: #fff; }
 .tags { display: block; color: #555; font-size: 0.85em; }
-.tags .letters { color: #222; overflow-wrap: anywhere; }
+.tags .letters { color: #222; overflow-wrap: anywhere;
+  font-family: "Noto Sans", FALLBACK_FONTS, sans-serif; }
 #shown { color: #444; font-size: 0.9em; }
 .count { color: #666; font-weight: normal; font-size: 0.9em; }
 [hidden] { display: none !important; }
@@ -869,7 +871,8 @@ def render_index(all_pages: list[Page], start: date) -> str:
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f"<title>hand-script sheets</title><style>{INDEX_CSS}</style></head><body>"
+        "<title>hand-script sheets</title>"
+        f"<style>{INDEX_CSS.replace('FALLBACK_FONTS', paper.FALLBACK_FONTS)}</style></head><body>"
         "<h1>hand-script sheets</h1>"
         f'<p class="lede">{len(all_pages)} printable pages, generated from the data files. '
         f"Daily pages and the plan start {start.isoformat()}. Open any page and use its "
