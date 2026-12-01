@@ -32,6 +32,7 @@ from hand_script import (
     assess,
     confusables,
     daily,
+    family_history,
     hands,
     paper,
     plan,
@@ -303,6 +304,17 @@ def pages(start: date) -> list[Page]:
             typology_atlas.render(),
         )
     )
+    for fam in family_history.families():
+        files = [g for cid in family_history.members(fam) for g in files_for_catalog(cid)]
+        result.append(
+            Page(
+                family_history.page_name(fam),
+                f"History: {fam.name}",
+                "reference",
+                (CROSS, *files),
+                family_history.render(fam),
+            )
+        )
     result.append(
         Page(
             "opening-passages.html",

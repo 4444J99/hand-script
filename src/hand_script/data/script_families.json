@@ -1,0 +1,356 @@
+{
+  "schema": "hand-script.script-families/1",
+  "scope": "One sourced history page per script family: origin, dates, parent and daughter scripts, direction of writing and the family tree. Every claim names its source by id; the direction of each script in the repo is read from Unicode's Bidi_Class of its letters.",
+  "sources": {
+    "dandb": "Peter T. Daniels and William Bright (eds.), The World's Writing Systems (New York: Oxford University Press, 1996)",
+    "naveh": "Joseph Naveh, Early History of the Alphabet: An Introduction to West Semitic Epigraphy and Palaeography (Jerusalem: Magnes Press, 1982)",
+    "salomon": "Richard Salomon, Indian Epigraphy: A Guide to the Study of Inscriptions in Sanskrit, Prakrit, and the Other Indo-Aryan Languages (New York: Oxford University Press, 1998)",
+    "mcmanus": "Damian McManus, A Guide to Ogam (Maynooth: An Sagart, 1991)",
+    "haerye": "Hunminjeongeum Haerye (woodblock print, 1446; Kansong Art Museum, Seoul)",
+    "unicode": "The Unicode Standard, Version 14.0 (Unicode Consortium, 2021): the Tifinagh block, and the Bidi_Class of each script's letters (L: left to right; R, AL: right to left)"
+  },
+  "families": [
+    {
+      "id": "phoenician",
+      "name": "The alphabet: Phoenician and its descendants",
+      "origin": {
+        "text": "The 22-letter Phoenician consonant alphabet, attested from about 1050 BC, is the source of the Greek and Aramaic alphabets and, through them, of the Latin, Cyrillic, Hebrew, Syriac and Arabic scripts.",
+        "source": "naveh"
+      },
+      "direction": [
+        {
+          "text": "Phoenician and Aramaic were written right to left. The earliest Greek inscriptions run right to left or boustrophedon; Greek settled on left to right in the classical period, and its daughters (Latin, Coptic, Cyrillic) followed.",
+          "source": "naveh"
+        }
+      ],
+      "tree_from": "phoenician"
+    },
+    {
+      "id": "brahmic",
+      "name": "The Brahmic scripts",
+      "origin": {
+        "text": "Brahmi, first securely attested in the inscriptions of the emperor Ashoka in the 3rd c. BC, is the ancestor of the scripts of South and Southeast Asia and of Tibetan.",
+        "source": "salomon"
+      },
+      "direction": [
+        {
+          "text": "Brahmi and its descendants are written left to right.",
+          "source": "salomon"
+        }
+      ],
+      "tree": {
+        "name": "Brahmi",
+        "script": null,
+        "date": "3rd c. BC",
+        "note": "The script of the Ashokan edicts.",
+        "source": "salomon",
+        "children": [
+          {
+            "name": "Gupta",
+            "script": null,
+            "date": "4th-6th c. AD",
+            "note": "The northern Brahmi of the Gupta period.",
+            "source": "salomon",
+            "children": [
+              {
+                "name": "Devanagari",
+                "script": "devanagari",
+                "date": "10th c. AD",
+                "note": "A North Indian descendant of Brahmi through the Gupta script; in its present form from about the 10th c. AD.",
+                "source": "dandb"
+              },
+              {
+                "name": "Bengali-Assamese",
+                "script": "bengali",
+                "date": null,
+                "note": "An eastern descendant of Brahmi through the Gupta script.",
+                "source": "dandb"
+              },
+              {
+                "name": "Tibetan",
+                "script": "tibetan",
+                "date": "7th c. AD",
+                "note": "Made from a North Indian Gupta-period script in the 7th c. AD.",
+                "source": "dandb"
+              }
+            ]
+          },
+          {
+            "name": "Pallava (Grantha)",
+            "script": null,
+            "date": null,
+            "note": "The southern Brahmi of the Pallava inscriptions, from which Grantha also comes.",
+            "source": "dandb",
+            "children": [
+              {
+                "name": "Tamil",
+                "script": "tamil",
+                "date": null,
+                "note": "From the southern Brahmi of the Pallava inscriptions; Grantha still supplies its letters for loanwords.",
+                "source": "dandb"
+              },
+              {
+                "name": "Old Khmer",
+                "script": null,
+                "date": null,
+                "note": "The Pallava letters as written in Cambodia.",
+                "source": "dandb",
+                "children": [
+                  {
+                    "name": "Thai",
+                    "script": "thai",
+                    "date": "13th c. AD",
+                    "note": "Adapted from Old Khmer at Sukhothai in the 13th c. AD, with tone marks added.",
+                    "source": "dandb"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "chinese",
+      "name": "Chinese characters and the Japanese kana",
+      "origin": {
+        "text": "Chinese characters are attested from the Shang oracle-bone inscriptions of about 1200 BC. Japanese took them over, and from characters used only for their sounds (man'yōgana) made the two kana syllabaries.",
+        "source": "dandb"
+      },
+      "direction": [
+        {
+          "text": "Chinese and Japanese were traditionally written in vertical columns, top to bottom, the columns running right to left; horizontal writing, left to right, is now usual as well.",
+          "source": "dandb"
+        }
+      ],
+      "tree": {
+        "name": "Shang oracle-bone inscriptions",
+        "script": null,
+        "date": "c. 1200 BC",
+        "note": "The earliest attested Chinese writing.",
+        "source": "dandb",
+        "children": [
+          {
+            "name": "Seal script",
+            "script": null,
+            "date": null,
+            "note": "The bronze and seal forms, standardized as the small seal script.",
+            "source": "dandb",
+            "children": [
+              {
+                "name": "Clerical script",
+                "script": null,
+                "date": null,
+                "note": "The flattened, squared script of the clerks.",
+                "source": "dandb",
+                "children": [
+                  {
+                    "name": "Regular script (kaishu)",
+                    "script": "kanji",
+                    "date": "3rd-4th c. AD",
+                    "note": "The standard form of the characters since about the 3rd-4th c. AD.",
+                    "source": "dandb",
+                    "children": [
+                      {
+                        "name": "Man'yōgana",
+                        "script": null,
+                        "date": null,
+                        "note": "Chinese characters used in Japan for their sounds.",
+                        "source": "dandb",
+                        "children": [
+                          {
+                            "name": "Hiragana and katakana",
+                            "script": "kana",
+                            "date": "9th c. AD",
+                            "note": "Man'yōgana written cursively (hiragana) or cut to a part (katakana), 9th c. AD.",
+                            "source": "dandb"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "south-arabian",
+      "name": "Ethiopic and the South Arabian script",
+      "origin": {
+        "text": "The Ethiopic script was taken from the Ancient South Arabian script; the vowel marks on its consonants were added in the 4th c. AD.",
+        "source": "dandb"
+      },
+      "direction": [],
+      "tree": {
+        "name": "Ancient South Arabian",
+        "script": null,
+        "date": null,
+        "note": "The consonant script of the South Arabian kingdoms; it shares Phoenician's ancestor.",
+        "source": "naveh",
+        "children": [
+          {
+            "name": "Ge'ez consonant script",
+            "script": null,
+            "date": null,
+            "note": "The South Arabian letters as first written for Ge'ez.",
+            "source": "dandb",
+            "children": [
+              {
+                "name": "Ethiopic fidel",
+                "script": "ethiopic",
+                "date": "4th c. AD",
+                "note": "Vowel marks added to the consonants in the 4th c. AD.",
+                "source": "dandb"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "libyco-berber",
+      "name": "Tifinagh and the Libyco-Berber script",
+      "origin": {
+        "text": "The ancient Libyco-Berber consonant script of North Africa survived among the Tuareg as Tifinagh.",
+        "source": "dandb"
+      },
+      "direction": [],
+      "tree": {
+        "name": "Libyco-Berber",
+        "script": null,
+        "date": null,
+        "note": "The ancient consonant script of North Africa.",
+        "source": "dandb",
+        "children": [
+          {
+            "name": "Tuareg Tifinagh",
+            "script": null,
+            "date": null,
+            "note": "The script as kept by the Tuareg.",
+            "source": "dandb",
+            "children": [
+              {
+                "name": "Neo-Tifinagh",
+                "script": "tifinagh",
+                "date": null,
+                "note": "The modern Tifinagh alphabet, encoded in Unicode's Tifinagh block (U+2D30-U+2D7F).",
+                "source": "unicode"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hangul",
+      "name": "Hangul",
+      "origin": {
+        "text": "Hangul was devised under King Sejong and promulgated in the Hunminjeongeum of 1446; its consonant shapes are drawn from the speech organs, not from an older script.",
+        "source": "haerye"
+      },
+      "direction": [
+        {
+          "text": "The Hunminjeongeum Haerye is printed in vertical columns, top to bottom, the columns running right to left.",
+          "source": "haerye"
+        }
+      ],
+      "tree": {
+        "name": "Hangul",
+        "script": "hangul",
+        "date": "1446",
+        "note": "Devised under King Sejong; promulgated in the Hunminjeongeum.",
+        "source": "haerye"
+      }
+    },
+    {
+      "id": "armenian",
+      "name": "Armenian",
+      "origin": {
+        "text": "The Armenian alphabet was devised by Mesrop Mashtots about 405 AD with 36 letters; օ and ֆ were added in the Middle Ages.",
+        "source": "dandb"
+      },
+      "direction": [],
+      "tree": {
+        "name": "Armenian",
+        "script": "armenian",
+        "date": "c. 405 AD",
+        "note": "36 letters devised by Mesrop Mashtots; օ and ֆ added in the Middle Ages.",
+        "source": "dandb"
+      }
+    },
+    {
+      "id": "georgian",
+      "name": "Georgian",
+      "origin": {
+        "text": "Georgian has had three successive alphabets with the same letters: the capital Asomtavruli (5th c. AD), the minuscule Nuskhuri and the secular Mkhedruli, now the everyday script. The source of Asomtavruli is debated.",
+        "source": "dandb"
+      },
+      "direction": [],
+      "tree": {
+        "name": "Asomtavruli",
+        "script": null,
+        "date": "5th c. AD",
+        "note": "The capital alphabet; its source is debated.",
+        "source": "dandb",
+        "children": [
+          {
+            "name": "Nuskhuri",
+            "script": null,
+            "date": null,
+            "note": "The minuscule alphabet.",
+            "source": "dandb",
+            "children": [
+              {
+                "name": "Mkhedruli",
+                "script": "georgian",
+                "date": null,
+                "note": "The secular alphabet, now the everyday script.",
+                "source": "dandb"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cherokee",
+      "name": "The Cherokee syllabary",
+      "origin": {
+        "text": "Sequoyah completed the Cherokee syllabary in 1821; many of its shapes were taken from Latin print but given new syllable values.",
+        "source": "dandb"
+      },
+      "direction": [],
+      "tree": {
+        "name": "Cherokee syllabary",
+        "script": "cherokee",
+        "date": "1821",
+        "note": "Devised by Sequoyah; shapes partly from Latin print, with new values.",
+        "source": "dandb"
+      }
+    },
+    {
+      "id": "ogham",
+      "name": "Ogham",
+      "origin": {
+        "text": "Ogham was devised for Primitive Irish; its inscriptions date from the 4th c. AD, and its letter groups are usually explained as modelled on the Latin grammarians' classes of letters. The origin is debated.",
+        "source": "mcmanus"
+      },
+      "direction": [
+        {
+          "text": "The stone inscriptions are cut along an edge of the stone, which serves as the stem line, and are read upwards from the bottom.",
+          "source": "mcmanus"
+        }
+      ],
+      "tree": {
+        "name": "Ogham",
+        "script": "ogham",
+        "date": "4th c. AD",
+        "note": "Strokes and notches on a stem line, devised by people who knew the Latin alphabet.",
+        "source": "mcmanus"
+      }
+    }
+  ]
+}
