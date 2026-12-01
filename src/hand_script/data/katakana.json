@@ -7,7 +7,7 @@
   "reason": "Kana: the basic 46 angular syllables, used for loanwords and emphasis, and in older texts for glosses and reading marks. Same sounds as hiragana.",
   "translit_system": "Modified Hepburn romanization (Kenkyusha's New Japanese-English Dictionary, 3rd ed., 1954)",
   "word_division": "none",
-  "stroke_source": "standard school stroke order for katakana (Japanese Ministry of Education primary-school teaching); ヰ and ヱ, outside the modern set, are not drawn",
+  "stroke_source": "standard school stroke order for katakana (Japanese Ministry of Education primary-school teaching); ヰ (four strokes) and ヱ (three), outside the modern set, follow the stroke order of KanjiVG (U. Apel, kanjivg.tagaini.net)",
   "letters": [
     {
       "upper": "",
@@ -726,6 +726,12 @@
         "sound": "i (historically wi)",
         "translit": "i",
         "formation": "Abbreviated from the man'yōgana 井, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+        "stroke_paths": [
+          "M24 32 L80 28",
+          "M36 34 L35 58",
+          "M16 62 L88 56",
+          "M60 12 L60 90"
+        ],
         "practice": [
           "ヰ"
         ]
@@ -737,6 +743,11 @@
         "sound": "e (historically we)",
         "translit": "e",
         "formation": "Abbreviated from the man'yōgana 恵, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+        "stroke_paths": [
+          "M28 26 L70 24 L52 46",
+          "M50 44 L50 68",
+          "M14 72 L88 70"
+        ],
         "practice": [
           "ヱ"
         ]

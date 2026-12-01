@@ -7,7 +7,7 @@
   "reason": "Korean featural alphabet promulgated by King Sejong (Hunminjeongeum, 1446): 14 basic consonants and 10 basic vowels, built into square syllable blocks. Letter names are the South Korean ones.",
   "translit_system": "Revised Romanization of Korean (Ministry of Culture and Tourism, Republic of Korea, 2000)",
   "word_division": "space",
-  "stroke_source": "standard stroke order for Hangul jamo (top to bottom, left to right, as taught in Korean primary schools); compound letters are drawn as their parts in order; the syllable blocks and ㆁ are not drawn",
+  "stroke_source": "standard stroke order for Hangul jamo (top to bottom, left to right, as taught in Korean primary schools); compound letters are drawn as their parts in order; ㆁ is ㅇ with the stroke on top written first, as in ㅎ; a syllable block is drawn as its jamo in writing order (initial, vowel, final; a double final left part first), each placed in its slot of the block",
   "letters": [
     {
       "upper": "",
@@ -664,6 +664,11 @@
           "sound": "ㅇ + ㅏ",
           "translit": "a",
           "formation": "Syllable block of ㅇ + ㅏ; vowel-initial syllable: silent ㅇ holds the initial slot.",
+          "stroke_paths": [
+            "M31 22 Q9 22 9 50 Q9 78 31 78 Q53 78 53 50 Q53 22 31 22",
+            "M63 8 L63 92",
+            "M63 48 L84 48"
+          ],
           "practice": [
             "아"
           ]
@@ -675,6 +680,11 @@
           "sound": "ㄱ + ㅏ",
           "translit": "ga",
           "formation": "Syllable block of ㄱ + ㅏ; vertical vowel: to the right of the initial.",
+          "stroke_paths": [
+            "M11 28 L48 28 Q48 58 34 78",
+            "M63 8 L63 92",
+            "M63 48 L84 48"
+          ],
           "practice": [
             "가"
           ]
@@ -686,6 +696,11 @@
           "sound": "ㄱ + ㅗ",
           "translit": "go",
           "formation": "Syllable block of ㄱ + ㅗ; horizontal vowel: below the initial.",
+          "stroke_paths": [
+            "M24 12 L72 12 Q72 33 54 47",
+            "M50 51 L50 73",
+            "M10 73 L90 73"
+          ],
           "practice": [
             "고"
           ]
@@ -697,6 +712,13 @@
           "sound": "ㄱ + ㅘ",
           "translit": "gwa",
           "formation": "Syllable block of ㄱ + ㅘ; compound vowel: horizontal part below, vertical part right.",
+          "stroke_paths": [
+            "M11 10 L41 10 Q41 28 30 39",
+            "M32 45 L32 70",
+            "M6 70 L58 70",
+            "M67 28 L67 94",
+            "M67 59 L86 59"
+          ],
           "practice": [
             "과"
           ]
@@ -708,6 +730,12 @@
           "sound": "ㄱ + ㅏ + ㄱ",
           "translit": "gak",
           "formation": "Syllable block of ㄱ + ㅏ + ㄱ; final consonant (batchim) across the bottom.",
+          "stroke_paths": [
+            "M10 16 L45 16 Q45 38 32 52",
+            "M64 5 L64 61",
+            "M64 32 L85 32",
+            "M27 69 L70 69 Q70 84 54 94"
+          ],
           "practice": [
             "각"
           ]
@@ -719,6 +747,12 @@
           "sound": "ㄱ + ㅗ + ㄱ",
           "translit": "gok",
           "formation": "Syllable block of ㄱ + ㅗ + ㄱ; horizontal vowel stacked between initial and final.",
+          "stroke_paths": [
+            "M26 9 L71 9 Q71 24 54 34",
+            "M50 33 L50 46",
+            "M10 46 L90 46",
+            "M27 63 L70 63 Q70 81 54 93"
+          ],
           "practice": [
             "곡"
           ]
@@ -730,6 +764,14 @@
           "sound": "ㅎ + ㅏ + ㄴ",
           "translit": "han",
           "formation": "Syllable block of ㅎ + ㅏ + ㄴ; initial, vertical vowel, final.",
+          "stroke_paths": [
+            "M29 2 L29 10",
+            "M10 16 L48 16",
+            "M29 24 Q14 24 14 38 Q14 53 29 53 Q44 53 44 38 Q44 24 29 24",
+            "M64 5 L64 61",
+            "M64 32 L85 32",
+            "M30 66 L30 92 L75 92"
+          ],
           "practice": [
             "한"
           ]
@@ -741,6 +783,13 @@
           "sound": "ㄱ + ㅡ + ㄹ",
           "translit": "geul",
           "formation": "Syllable block of ㄱ + ㅡ + ㄹ; three stacked rows.",
+          "stroke_paths": [
+            "M26 7 L71 7 Q71 20 54 29",
+            "M10 35 L90 35",
+            "M27 56 L72 56 L72 73",
+            "M27 73 L72 73",
+            "M27 73 L27 92 L75 92"
+          ],
           "practice": [
             "글"
           ]
@@ -752,6 +801,16 @@
           "sound": "ㄷ + ㅏ + ㄺ",
           "translit": "dak",
           "formation": "Syllable block of ㄷ + ㅏ + ㄺ; double final consonant: both letters share the bottom.",
+          "stroke_paths": [
+            "M12 15 L48 15",
+            "M12 15 L12 49 L49 49",
+            "M64 5 L64 61",
+            "M64 32 L85 32",
+            "M13 66 L42 66 L42 79",
+            "M13 79 L42 79",
+            "M13 79 L13 94 L45 94",
+            "M58 69 L86 69 Q86 84 75 94"
+          ],
           "practice": [
             "닭"
           ]
@@ -763,6 +822,15 @@
           "sound": "ㄱ + ㅙ + ㄴ",
           "translit": "gwaen",
           "formation": "Syllable block of ㄱ + ㅙ + ㄴ; wrapping compound vowel with a final.",
+          "stroke_paths": [
+            "M10 9 L36 9 Q36 24 26 34",
+            "M28 34 L28 53",
+            "M6 53 L50 53",
+            "M48 21 L48 71",
+            "M48 45 L64 45",
+            "M75 21 L75 71",
+            "M30 74 L30 94 L75 94"
+          ],
           "practice": [
             "괜"
           ]
@@ -809,6 +877,10 @@
           "sound": "ng (Middle Korean)",
           "translit": "ng",
           "formation": "ㅇ with a short stroke on top: in 1446 the letter for ng, kept apart from the silent ㅇ.",
+          "stroke_paths": [
+            "M50 4 L50 18",
+            "M50 26 Q20 26 20 56 Q20 86 50 86 Q80 86 80 56 Q80 26 50 26"
+          ],
           "practice": [
             "ㆁ"
           ]

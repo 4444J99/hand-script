@@ -733,6 +733,20 @@
               "COMMA"
             ],
             "use": "Comma, required before subordinate clauses (что, который)."
+          },
+          {
+            "mark": ".",
+            "unicode": [
+              "FULL STOP"
+            ],
+            "use": "Full stop (точка)."
+          },
+          {
+            "mark": "!",
+            "unicode": [
+              "EXCLAMATION MARK"
+            ],
+            "use": "Exclamation mark (восклицательный знак): after an exclamation or a vocative, as in Отче наш, сущий на небесах!"
           }
         ],
         "spacing": "Words spaced as in Latin script. The dash has a space on both sides; guillemets take no inner space.",
@@ -1786,9 +1800,14 @@
               "glyph": "ⲱ",
               "value": 800,
               "name": "ō (oou)"
+            },
+            {
+              "glyph": "ⳁ",
+              "value": 900,
+              "name": "sampi"
             }
           ],
-          "composition": "The Greek system: units, tens and hundreds by letter, with sou (ⲋ) for 6 and fai (ϥ) for 90. Largest first, added. Manuscripts draw a stroke over the number. Here it is left off so the letters are plain to read.",
+          "composition": "The Greek system: units, tens and hundreds by letter, with sou (ⲋ) for 6, fai (ϥ) for 90 and sampi (ⳁ) for 900. Largest first, added. Manuscripts draw a stroke over the number. Here it is left off so the letters are plain to read.",
           "examples": [
             {
               "written": "ⲓⲇ",
@@ -1804,6 +1823,11 @@
               "written": "ϥⲋ",
               "value": 96,
               "how": "ϥ 90 + ⲋ 6"
+            },
+            {
+              "written": "ⳁⲓⲇ",
+              "value": 914,
+              "how": "ⳁ 900 + ⲓ 10 + ⲇ 4"
             }
           ]
         }
@@ -1963,6 +1987,86 @@
           "kind": "additive",
           "signs": [
             {
+              "glyph": "ᚠ",
+              "value": 1,
+              "name": "fé"
+            },
+            {
+              "glyph": "ᚢ",
+              "value": 2,
+              "name": "úr"
+            },
+            {
+              "glyph": "ᚦ",
+              "value": 3,
+              "name": "þurs"
+            },
+            {
+              "glyph": "ᚬ",
+              "value": 4,
+              "name": "óss"
+            },
+            {
+              "glyph": "ᚱ",
+              "value": 5,
+              "name": "reið"
+            },
+            {
+              "glyph": "ᚴ",
+              "value": 6,
+              "name": "kaun"
+            },
+            {
+              "glyph": "ᚼ",
+              "value": 7,
+              "name": "hagall"
+            },
+            {
+              "glyph": "ᚾ",
+              "value": 8,
+              "name": "nauðr"
+            },
+            {
+              "glyph": "ᛁ",
+              "value": 9,
+              "name": "íss"
+            },
+            {
+              "glyph": "ᛅ",
+              "value": 10,
+              "name": "ár"
+            },
+            {
+              "glyph": "ᛋ",
+              "value": 11,
+              "name": "sól"
+            },
+            {
+              "glyph": "ᛏ",
+              "value": 12,
+              "name": "týr"
+            },
+            {
+              "glyph": "ᛒ",
+              "value": 13,
+              "name": "bjarkan"
+            },
+            {
+              "glyph": "ᛘ",
+              "value": 14,
+              "name": "maðr"
+            },
+            {
+              "glyph": "ᛚ",
+              "value": 15,
+              "name": "lögr"
+            },
+            {
+              "glyph": "ᛦ",
+              "value": 16,
+              "name": "ýr"
+            },
+            {
               "glyph": "ᛮ",
               "value": 17,
               "name": "arlaug"
@@ -1978,8 +2082,13 @@
               "name": "belgthor"
             }
           ],
-          "composition": "Elder Futhark inscriptions have no numeral signs: numbers are spelled out. Medieval Scandinavian runic calendars (Younger Futhark era) mark the 19-year lunar cycle with golden numbers. 1-16 are the sixteen Younger Futhark runes in order, and three extra symbols stand for 17, 18 and 19.",
+          "composition": "Elder Futhark inscriptions have no numeral signs: numbers are spelled out. Medieval Scandinavian runic calendars (Younger Futhark era) mark the 19-year lunar cycle with golden numbers. 1-16 are the sixteen Younger Futhark runes in order (listed here in their long-branch forms), and three extra symbols stand for 17, 18 and 19.",
           "examples": [
+            {
+              "written": "ᛏ",
+              "value": 12,
+              "how": "týr, the twelfth rune of the younger futhark"
+            },
             {
               "written": "ᛮ",
               "value": 17,
@@ -2037,6 +2146,7 @@
       },
       "sources": [
         "Tineke Looijenga, Texts and Contexts of the Oldest Runic Inscriptions (Leiden: Brill, 2003)",
+        "Michael P. Barnes, Runes: A Handbook (Woodbridge: Boydell, 2012): the sixteen runes of the younger fuþark, in order",
         "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Runic (U+16A0-U+16FF)"
       ]
     },
@@ -2324,6 +2434,13 @@
               "DEVANAGARI DANDA"
             ],
             "use": "Dari: the full stop (Bengali uses the shared danda)."
+          },
+          {
+            "mark": ",",
+            "unicode": [
+              "COMMA"
+            ],
+            "use": "Comma (kôma): the Latin comma, used inside the sentence that the dari ends."
           },
           {
             "mark": "৳",
@@ -2852,6 +2969,11 @@
           "kind": "multiplicative",
           "signs": [
             {
+              "glyph": "영",
+              "value": 0,
+              "name": "yeong"
+            },
+            {
               "glyph": "일",
               "value": 1,
               "name": "il"
@@ -2921,7 +3043,7 @@
               "multiplier": true
             }
           ],
-          "composition": "Number words from Chinese, built like the Chinese numerals: a digit before 십, 백, 천 or 만 multiplies it, and the parts are added. A bare 십/백/천 means one of it. Used for dates, money, minutes and counting in general; figures are written with Western digits.",
+          "composition": "Number words from Chinese, built like the Chinese numerals: a digit before 십, 백, 천 or 만 multiplies it, and the parts are added. A bare 십/백/천 means one of it, and 영 is zero. Used for dates, money, minutes and counting in general; figures are written with Western digits.",
           "examples": [
             {
               "written": "십이",
@@ -3054,6 +3176,7 @@
       },
       "sources": [
         "한글 맞춤법 (Hangeul Orthography), Ministry of Education notice 88-1 (1988), with its appendix on punctuation",
+        "표준국어대사전 (Standard Korean Language Dictionary), National Institute of Korean Language: 영 (零), the Sino-Korean numeral zero",
         "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Hangul Syllables (U+AC00-U+D7AF)"
       ]
     },
@@ -4032,6 +4155,13 @@
               "ARMENIAN COMMA"
             ],
             "use": "But (but'): a short pause, set high after the word."
+          },
+          {
+            "mark": ",",
+            "unicode": [
+              "COMMA"
+            ],
+            "use": "Storaket: the comma, written low on the line like the Latin comma (the high but ՝ is a separate mark)."
           },
           {
             "mark": "՞",

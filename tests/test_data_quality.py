@@ -5,6 +5,11 @@ Every file is checked against the schema in `docs/alphabet-data-schema.md`
 note on every letter; no code point given to two letters; every code point assigned
 and inside the writing system's Unicode blocks; every copy-line character in the
 file's inventory or listed as punctuation; and one glossed word per word of each line.
+
+Then against the cited standards of `data/inventory_standards.json`: every file's letter
+count, and the values of every numeral system; and for completeness: stroke data for
+every letter, real names and sounds, and every punctuation mark described in the
+file's writing conventions.
 """
 
 import copy
@@ -13,7 +18,7 @@ import unittest
 from pathlib import Path
 
 from hand_script import alphabet_schema as A
-from hand_script import scripts
+from hand_script import conventions, scripts
 
 DOC = Path(__file__).resolve().parents[1] / "docs" / "alphabet-data-schema.md"
 FILES = {sid: scripts.load(sid) for sid in scripts.available()}
@@ -63,6 +68,77 @@ class EveryFileTests(unittest.TestCase):
                 with self.subTest(file=sid, char=item["char"]):
                     self.assertNotIn(item["char"], letters)
                     self.assertTrue(item["name"].strip())
+
+    def test_letter_counts_match_the_cited_standard_inventory(self):
+        for sid, doc in FILES.items():
+            with self.subTest(file=sid):
+                self.assertEqual(A.inventory_problems(doc), [])
+
+    def test_every_letter_has_stroke_data(self):
+        for sid, doc in FILES.items():
+            with self.subTest(file=sid):
+                self.assertEqual(A.stroke_problems(doc), [])
+
+    def test_names_and_sounds_are_present(self):
+        for sid, doc in FILES.items():
+            with self.subTest(file=sid):
+                self.assertEqual(A.name_sound_problems(doc), [])
+
+    def test_every_punctuation_mark_is_described_in_the_conventions(self):
+        for sid, doc in FILES.items():
+            with self.subTest(file=sid):
+                self.assertEqual(A.punctuation_problems(doc, conventions.for_script(sid)), [])
+
+    def test_numeral_systems_cover_their_standard_values(self):
+        self.assertEqual(A.numeral_problems(conventions.load()), [])
+
+
+class StandardsTests(unittest.TestCase):
+    """The cited standards themselves."""
+
+    def test_every_file_and_no_other_has_a_standard(self):
+        self.assertEqual(sorted(A.load_standards()["alphabets"]), sorted(FILES))
+
+    def test_every_standard_cites_a_source(self):
+        std = A.load_standards()
+        for sid, entry in std["alphabets"].items():
+            with self.subTest(file=sid):
+                self.assertGreater(len(entry["source"]), 10)
+                self.assertGreater(len(entry["standard"]), 10)
+                self.assertIsInstance(entry["letters"], int)
+        for sid, systems in std["numerals"].items():
+            for ns in systems:
+                with self.subTest(system=sid, numerals=ns["system"]):
+                    self.assertGreater(len(ns["source"]), 10)
+
+    def test_value_specs(self):
+        self.assertEqual(A.standard_values("0-9"), set(range(10)))
+        self.assertEqual(A.standard_values("1-19"), set(range(1, 20)))
+        self.assertEqual(
+            A.standard_values("1-9, 10-90, 100-400"),
+            set(range(1, 10)) | set(range(10, 100, 10)) | {100, 200, 300, 400},
+        )
+        self.assertEqual(A.standard_values("1, 5, 10"), {1, 5, 10})
+        for bad in ("1-", "a", "10-95", "9-1"):
+            with self.subTest(spec=bad), self.assertRaises(ValueError):
+                A.standard_values(bad)
+
+    def test_hangul_blocks_are_drawn_as_their_jamo_in_order(self):
+        doc = FILES["hangul"]
+        paths = {x["lower"]: x.get("stroke_paths", []) for _, x in A.letter_entries(doc)}
+        for block in doc["blocks"]:
+            parts = [p for j in block["jamo"] for p in (["ㄹ", "ㄱ"] if j == "ㄺ" else [j])]
+            with self.subTest(block=block["block"]):
+                self.assertEqual(len(paths[block["block"]]), sum(len(paths[j]) for j in parts))
+
+    def test_ciphered_numerals_are_complete(self):
+        # Coptic 900 is sampi; the golden numbers 1-16 are the younger futhark runes.
+        coptic = {
+            s["value"]: s["glyph"] for s in conventions.for_script("coptic")["numerals"][0]["signs"]
+        }
+        self.assertEqual(coptic[900], "ⳁ")
+        golden = conventions.for_script("elder-futhark")["numerals"][0]["signs"]
+        self.assertEqual([s["value"] for s in golden], list(range(1, 20)))
 
 
 class TransliterationTests(unittest.TestCase):
@@ -147,6 +223,95 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(A.passage_gaps(self.greek), [])
         self.greek["marks"] = [m for m in self.greek["marks"] if m["char"] != "̓"]
         self.assertIn(("Iliad 1.1", "ἄ"), A.passage_gaps(self.greek))
+
+    def test_rejects_a_letter_count_off_the_standard(self):
+        del self.greek["letters"][-1]
+        problems = A.inventory_problems(self.greek)
+        self.assertEqual(problems, ["greek: 23 letters in the main table, the standard has 24"])
+
+    def test_rejects_a_total_off_the_standard_and_a_bad_form(self):
+        std = {
+            "greek": {"letters": 23, "total": 30, "forms_of": {"ω": "ο", "ϝ": "ε"}},
+        }
+        problems = A.inventory_problems(self.greek, std)
+        self.assertIn("greek: the standard inventory has no 'source'", problems)
+        self.assertIn("greek: forms_of 'ϝ' -> 'ε' is not in the main table", problems)
+        self.assertIn("greek: 22 letters in the main table, the standard has 23", problems)
+        self.assertIn("greek: 22 letters in all tables, the standard has 30", problems)
+        self.assertEqual(
+            A.inventory_problems({"id": "x", "letters": []}, {}),
+            ["x: no standard inventory in inventory_standards.json"],
+        )
+
+    def test_rejects_a_duplicate_order_and_a_decomposed_duplicate(self):
+        ethiopic = copy.deepcopy(FILES["ethiopic"])
+        ethiopic["letters"][1]["orders"][0] = ethiopic["letters"][0]["orders"][0]
+        self.assertEqual(len(A.duplicate_codepoints(ethiopic)), 1)
+        self.greek["letters"].append(dict(self.greek["letters"][0], upper="", lower="ά"))
+        self.greek["letters"].append(dict(self.greek["letters"][0], upper="", lower="ά"))
+        self.assertEqual(len(A.duplicate_codepoints(self.greek)), 1)
+
+    def test_rejects_an_undrawn_letter_in_a_drawn_file(self):
+        hiragana = copy.deepcopy(FILES["hiragana"])
+        del hiragana["letters"][0]["stroke_paths"]
+        self.assertEqual(len(A.stroke_problems(hiragana)), 1)
+        self.greek["letters"][0]["stroke_paths"] = ["M10 10 L90 90"]
+        self.assertEqual(len(A.stroke_problems(self.greek)), 23)
+        del self.greek["letters"][0]["stroke_paths"]
+        self.greek["letters"][0]["formation"] = ""
+        self.assertEqual(len(A.stroke_problems(self.greek)), 1)
+
+    def test_rejects_placeholder_and_repeated_names(self):
+        self.greek["letters"][0]["sound"] = "?"
+        self.greek["letters"][1]["name"] = self.greek["letters"][2]["name"]
+        self.greek["marks"][0]["name"] = "TODO"
+        problems = A.name_sound_problems(self.greek)
+        self.assertEqual(len(problems), 3)
+        self.assertTrue(any("no real sound" in p for p in problems))
+        self.assertTrue(any("is also" in p for p in problems))
+        self.assertTrue(any("marks" in p and "no real name" in p for p in problems))
+
+    def test_rejects_punctuation_the_conventions_omit(self):
+        entry = copy.deepcopy(conventions.for_script("cyrillic"))
+        cyrillic = FILES["cyrillic"]
+        self.assertEqual(A.punctuation_problems(cyrillic, entry), [])
+        entry["punctuation"]["marks"] = [
+            m for m in entry["punctuation"]["marks"] if m["mark"] != "!"
+        ]
+        self.assertEqual(
+            A.punctuation_problems(cyrillic, entry),
+            [
+                "cyrillic: '!' (EXCLAMATION MARK) is not described in writing_conventions.json"
+                " (cyrillic)"
+            ],
+        )
+        self.assertEqual(
+            A.punctuation_problems(cyrillic, None),
+            ["cyrillic: no entry in writing_conventions.json"],
+        )
+
+    def test_rejects_a_missing_or_extra_numeral_sign(self):
+        conv = copy.deepcopy(conventions.load())
+        coptic = next(e for e in conv["systems"] if e["id"] == "coptic")
+        signs = coptic["numerals"][0]["signs"]
+        signs[:] = [s for s in signs if s["value"] != 900] + [{"glyph": "x", "value": 1000}]
+        self.assertEqual(
+            A.numeral_problems(conv),
+            [
+                "coptic 'Coptic alphabetic numerals': no sign for 900",
+                "coptic 'Coptic alphabetic numerals': sign for 1000 is outside the standard",
+            ],
+        )
+        coptic["numerals"][0]["system"] = "Coptic numerals"
+        problems = A.numeral_problems(conv)
+        self.assertIn(
+            "coptic: numeral system 'Coptic numerals' is missing from the standards", problems
+        )
+        self.assertIn(
+            "coptic: numeral system 'Coptic alphabetic numerals' is missing from"
+            " writing_conventions.json",
+            problems,
+        )
 
     def test_hangul_syllables_match_compatibility_jamo(self):
         hangul = copy.deepcopy(FILES["hangul"])

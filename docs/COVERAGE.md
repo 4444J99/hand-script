@@ -38,12 +38,12 @@ writing_conventions.json").
 - **ethiopic**: stroke diagram: none drawn (0 of 34 letters)
 - **georgian**: stroke diagram: none drawn (0 of 38 letters)
 - **greek**: stroke diagram: none drawn (0 of 24 letters)
-- **hangul**: stroke diagram: 44 of 55 drawn; not drawn: 아 가 고 과 각 곡 한 글 닭 괜 ㆁ
+- **hangul**: complete
 - **hanzi**: stroke diagram: none drawn (0 of 107 letters)
 - **hebrew**: stroke diagram: none drawn (0 of 22 letters)
-- **hiragana**: stroke diagram: 46 of 48 drawn; not drawn: ゐ ゑ
+- **hiragana**: complete
 - **kangxi-radicals**: stroke diagram: none drawn (0 of 245 letters)
-- **katakana**: stroke diagram: 46 of 48 drawn; not drawn: ヰ ヱ
+- **katakana**: complete
 - **latin**: stroke diagram: none drawn (0 of 26 letters)
 - **ogham**: stroke diagram: none drawn (0 of 26 letters)
 - **old-english**: joining data: neither joining.json nor the scripts.json entry 'latin' records how its letters join; stroke diagram: none drawn (0 of 25 letters)
@@ -82,8 +82,13 @@ writing_conventions.json").
   modern hiragana. They follow the standard school stroke order, as taught in Japanese
   primary schools under the Ministry of Education, the same source the katakana cite.
   Each letter has its school stroke count, which `tests/test_strokes.py` checks: あ 3,
-  き 4, さ 3, そ 1, ふ 4, ほ 4, り 2, and so on. ゐ and ゑ are outside the modern set and
-  stay undrawn, as ヰ and ヱ do.
+  き 4, さ 3, そ 1, ふ 4, ほ 4, り 2, and so on.
+- **Archaic kana, ㆁ and the Hangul syllable blocks (issue #87).** The second data-quality
+  pass requires every letter of a file that cites a stroke order to be drawn. ゐ and ゑ
+  (one stroke each), ヰ (four) and ヱ (three) follow the stroke order of KanjiVG
+  (U. Apel). ㆁ is ㅇ with its top stroke written first, as in ㅎ. Each of the ten
+  syllable blocks is drawn as its jamo in writing order, each placed in its slot, and
+  `tests/test_data_quality.py` checks that a block has exactly the strokes of its jamo.
 
 ## Left open, and why
 
@@ -110,5 +115,3 @@ writing_conventions.json").
     rest) have stroke orders that vary by country, school and hand. They stay undrawn
     until a single cited standard is chosen for each one.
   - The Latin italic ductus is already numbered in `hands.json`.
-  - The Hangul syllable blocks (and ㆁ) are left undrawn by design. A block is written
-    as its jamo in reading order, and each of those jamo is drawn.
