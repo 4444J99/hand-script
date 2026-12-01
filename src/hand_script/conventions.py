@@ -158,7 +158,8 @@ def number_value(ns: dict, written: str) -> int:
     - ``additive``: the sum of the signs.
     - ``roman``: additive, but a smaller sign before a larger one is subtracted.
     - ``multiplicative``: a sign flagged ``multiplier`` multiplies the count before it
-      (one when there is none); 10,000 and above close a group (万, ፼).
+      (one when there is none); 10,000 and above close a group (万, ፼). A run of
+      single digits (0-9) with no multiplier (二〇二六) is read by place value.
     - ``words``: the written form is one whole sign.
 
     Raises:
@@ -196,6 +197,12 @@ def number_value(ns: dict, written: str) -> int:
         total = 0
         for i, (v, _) in enumerate(seq):
             total += -v if i + 1 < len(seq) and seq[i + 1][0] > v else v
+        return total
+    if len(seq) > 1 and all(v <= 9 and not mult for v, mult in seq):
+        # Digit-by-digit notation (二〇二六): only single digits, so read by place value.
+        total = 0
+        for v, _ in seq:
+            total = total * 10 + v
         return total
     total = section = current = 0
     for v, mult in seq:
@@ -467,7 +474,9 @@ def format_entry(entry: dict) -> str:
         out.append(f"  Numerals: {entry['numerals_note']}")
     for ns in entry["numerals"]:
         out.append(f"  Numerals - {ns['system']} [{ns['kind']}]")
+        out.append(f"    {ns['composition']}")
         out.append("    " + "  ".join(f"{s['glyph']}={s['value']}" for s in ns["signs"]))
+        out.extend(f"    {m['glyph']}  {m['name']}: {m['use']}" for m in ns.get("marks", []))
         out.extend(f"    {ex['written']} = {ex['value']}: {ex['how']}" for ex in ns["examples"])
     out.append("  Punctuation")
     out.extend(

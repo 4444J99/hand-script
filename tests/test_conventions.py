@@ -50,6 +50,8 @@ def test_every_entry_has_numerals_punctuation_dates_and_sources():
         ("tamil", "௨௲௨௰௬", 2026),
         ("japanese", "二千二十六", 2026),
         ("chinese", "二千零二十六", 2026),
+        ("chinese", "二〇二六", 2026),
+        ("japanese", "二〇二六", 2026),
         ("hangul", "이천이십육", 2026),
         ("phoenician", "𐤘𐤗𐤛", 33),
     ],
@@ -156,9 +158,18 @@ def test_cli_conventions():
     with redirect_stdout(buf):
         assert cli.main(["conventions", "hebrew"]) == 0
     assert "ט״ו = 15" in buf.getvalue()
+    assert "thousands" in buf.getvalue()  # the composition rule is printed
+    assert "HEBREW PUNCTUATION GERSHAYIM: Before the last letter" in buf.getvalue()
     buf = io.StringIO()
     with redirect_stdout(buf):
         assert cli.main(["conventions", "--json"]) == 0
     assert len(json.loads(buf.getvalue())) == len(conventions.load()["systems"])
     with redirect_stdout(io.StringIO()):
         assert cli.main(["conventions", "nope"]) == 2
+
+
+def test_coptic_era_offsets_match_the_example():
+    dates = conventions.for_script("coptic")["dates"]
+    assert "AD - 283 from 1 Thout" in dates["conventions"]
+    assert "AD - 284 before that" in dates["conventions"]
+    assert dates["examples"][0]["written"] == "AM 1743"  # 2026 - 283, from 11 Sept 2026

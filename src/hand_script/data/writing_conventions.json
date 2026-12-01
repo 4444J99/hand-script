@@ -1841,7 +1841,7 @@
         ]
       },
       "dates": {
-        "conventions": "The Era of the Martyrs (Anno Martyrum, AM) counts from AD 284: year AM = AD - 284 from 1 Thout (11 September, or 12 September before a Gregorian leap year) to 31 December, AD - 283 before that.",
+        "conventions": "The Era of the Martyrs (Anno Martyrum, AM) counts from AD 284: year AM = AD - 283 from 1 Thout (11 September, or 12 September before a Gregorian leap year) to 31 December, AD - 284 before that.",
         "examples": [
           {
             "written": "AM 1743",
@@ -3165,6 +3165,11 @@
               "written": "一万",
               "value": 10000,
               "how": "one 万"
+            },
+            {
+              "written": "二〇二六",
+              "value": 2026,
+              "how": "digit by digit with 〇, as a year is often written"
             }
           ],
           "modern": "Western digits in horizontal text; kanji numerals in vertical text, names and set phrases."
@@ -3278,6 +3283,11 @@
               "name": "líng (zero, in running numbers)"
             },
             {
+              "glyph": "〇",
+              "value": 0,
+              "name": "líng (zero in digit-by-digit years)"
+            },
+            {
               "glyph": "一",
               "value": 1,
               "name": "yī / ichi"
@@ -3347,7 +3357,7 @@
               "multiplier": true
             }
           ],
-          "composition": "A digit before 十, 百, 千 or 万 multiplies it, and the parts are added; a bare 十 at the start means ten. A gap inside a number is spoken and written 零 (líng) once: 二千零二十六. Large numbers group by 万 (10,000) and 亿 (100,000,000).",
+          "composition": "A digit before 十, 百, 千 or 万 multiplies it, and the parts are added; a bare 十 at the start means ten. A gap inside a number is spoken and written 零 (líng) once: 二千零二十六. Large numbers group by 万 (10,000) and 亿 (100,000,000). Years are written digit by digit, with 〇 for zero: 二〇二六.",
           "examples": [
             {
               "written": "十二",
@@ -3363,6 +3373,11 @@
               "written": "二千零二十六",
               "value": 2026,
               "how": "二×千 2000 + 零 (no hundreds) + 二×十 20 + 六 6"
+            },
+            {
+              "written": "二〇二六",
+              "value": 2026,
+              "how": "digit by digit with 〇, as a year is written"
             }
           ]
         },
