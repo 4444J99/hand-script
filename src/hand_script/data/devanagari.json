@@ -496,5 +496,261 @@
     }
    ]
   }
- ]
+ ],
+ "forms": {
+  "title": "Vowel signs and conjunct consonants",
+  "edition": "Michael Coulson, Sanskrit: An Introduction to the Classical Language (Teach Yourself Books, 1976), ch. 1 (script and conjuncts); The Unicode Standard, Version 15.0, ch. 12 (Devanagari: dependent vowel signs, virama, conjuncts)",
+  "sections": [
+   {
+    "title": "Vowel signs (mātrā) on ka",
+    "items": [
+     {
+      "form": "का",
+      "name": "ka + ā-sign",
+      "sound": "kā"
+     },
+     {
+      "form": "कि",
+      "name": "ka + i-sign (written before the consonant)",
+      "sound": "ki"
+     },
+     {
+      "form": "की",
+      "name": "ka + ī-sign",
+      "sound": "kī"
+     },
+     {
+      "form": "कु",
+      "name": "ka + u-sign",
+      "sound": "ku"
+     },
+     {
+      "form": "कू",
+      "name": "ka + ū-sign",
+      "sound": "kū"
+     },
+     {
+      "form": "कृ",
+      "name": "ka + ṛ-sign",
+      "sound": "kṛ"
+     },
+     {
+      "form": "के",
+      "name": "ka + e-sign",
+      "sound": "ke"
+     },
+     {
+      "form": "कै",
+      "name": "ka + ai-sign",
+      "sound": "kai"
+     },
+     {
+      "form": "को",
+      "name": "ka + o-sign",
+      "sound": "ko"
+     },
+     {
+      "form": "कौ",
+      "name": "ka + au-sign",
+      "sound": "kau"
+     },
+     {
+      "form": "कं",
+      "name": "ka + anusvāra (dot above)",
+      "sound": "kaṃ"
+     },
+     {
+      "form": "कः",
+      "name": "ka + visarga",
+      "sound": "kaḥ"
+     },
+     {
+      "form": "क्",
+      "name": "ka + virāma (halant): bare consonant",
+      "sound": "k"
+     },
+     {
+      "form": "रु",
+      "name": "ra + u-sign (irregular: sign at the side)",
+      "sound": "ru"
+     },
+     {
+      "form": "रू",
+      "name": "ra + ū-sign (irregular: sign at the side)",
+      "sound": "rū"
+     }
+    ]
+   },
+   {
+    "title": "Common conjunct consonants",
+    "items": [
+     {
+      "form": "क्ष",
+      "name": "k + ṣ (fused, often listed as a letter)",
+      "sound": "kṣa"
+     },
+     {
+      "form": "ज्ञ",
+      "name": "j + ñ (fused, often listed as a letter)",
+      "sound": "jña"
+     },
+     {
+      "form": "त्र",
+      "name": "t + r",
+      "sound": "tra"
+     },
+     {
+      "form": "श्र",
+      "name": "ś + r",
+      "sound": "śra"
+     },
+     {
+      "form": "क्र",
+      "name": "k + r",
+      "sound": "kra"
+     },
+     {
+      "form": "प्र",
+      "name": "p + r",
+      "sound": "pra"
+     },
+     {
+      "form": "द्र",
+      "name": "d + r",
+      "sound": "dra"
+     },
+     {
+      "form": "ट्र",
+      "name": "ṭ + r (r as a wedge below)",
+      "sound": "ṭra"
+     },
+     {
+      "form": "र्म",
+      "name": "r + m (repha: r as a hook above)",
+      "sound": "rma"
+     },
+     {
+      "form": "र्क",
+      "name": "r + k (repha)",
+      "sound": "rka"
+     },
+     {
+      "form": "क्त",
+      "name": "k + t",
+      "sound": "kta"
+     },
+     {
+      "form": "क्य",
+      "name": "k + y",
+      "sound": "kya"
+     },
+     {
+      "form": "ग्न",
+      "name": "g + n (as in अग्नि)",
+      "sound": "gna"
+     },
+     {
+      "form": "त्त",
+      "name": "t + t",
+      "sound": "tta"
+     },
+     {
+      "form": "त्व",
+      "name": "t + v (as in ऋत्विज्)",
+      "sound": "tva"
+     },
+     {
+      "form": "त्म",
+      "name": "t + m",
+      "sound": "tma"
+     },
+     {
+      "form": "द्ध",
+      "name": "d + dh",
+      "sound": "ddha"
+     },
+     {
+      "form": "द्य",
+      "name": "d + y",
+      "sound": "dya"
+     },
+     {
+      "form": "द्व",
+      "name": "d + v",
+      "sound": "dva"
+     },
+     {
+      "form": "न्त",
+      "name": "n + t",
+      "sound": "nta"
+     },
+     {
+      "form": "न्न",
+      "name": "n + n",
+      "sound": "nna"
+     },
+     {
+      "form": "ङ्ग",
+      "name": "ṅ + g",
+      "sound": "ṅga"
+     },
+     {
+      "form": "ञ्च",
+      "name": "ñ + c",
+      "sound": "ñca"
+     },
+     {
+      "form": "ण्ड",
+      "name": "ṇ + ḍ",
+      "sound": "ṇḍa"
+     },
+     {
+      "form": "म्ब",
+      "name": "m + b",
+      "sound": "mba"
+     },
+     {
+      "form": "ल्ल",
+      "name": "l + l",
+      "sound": "lla"
+     },
+     {
+      "form": "श्च",
+      "name": "ś + c",
+      "sound": "śca"
+     },
+     {
+      "form": "ष्ट",
+      "name": "ṣ + ṭ",
+      "sound": "ṣṭa"
+     },
+     {
+      "form": "स्त",
+      "name": "s + t",
+      "sound": "sta"
+     },
+     {
+      "form": "स्य",
+      "name": "s + y (as in यज्ञस्य)",
+      "sound": "sya"
+     },
+     {
+      "form": "स्व",
+      "name": "s + v",
+      "sound": "sva"
+     },
+     {
+      "form": "ह्म",
+      "name": "h + m",
+      "sound": "hma"
+     },
+     {
+      "form": "ह्य",
+      "name": "h + y",
+      "sound": "hya"
+     }
+    ]
+   }
+  ]
+ }
 }

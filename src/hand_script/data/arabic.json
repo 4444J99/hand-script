@@ -448,5 +448,556 @@
     }
    ]
   }
- ]
+ ],
+ "forms": {
+  "title": "Positional forms and ligatures",
+  "edition": "W. Wright, A Grammar of the Arabic Language, 3rd ed., rev. W. Robertson Smith and M. J. de Goeje (Cambridge University Press, 1896-98), vol. 1, § 1 (table of letter forms); The Unicode Standard, Version 15.0, ch. 9 (Arabic cursive joining). The tatweel (ـ) marks the side that joins.",
+  "sections": [
+   {
+    "title": "Isolated, initial, medial and final forms",
+    "items": [
+     {
+      "form": "ا",
+      "name": "alif, isolated (joins on the right only)",
+      "sound": "long a / glottal carrier"
+     },
+     {
+      "form": "ـا",
+      "name": "alif, final (also used medially)",
+      "sound": "long a / glottal carrier"
+     },
+     {
+      "form": "ب",
+      "name": "ba, isolated",
+      "sound": "b"
+     },
+     {
+      "form": "بـ",
+      "name": "ba, initial",
+      "sound": "b"
+     },
+     {
+      "form": "ـبـ",
+      "name": "ba, medial",
+      "sound": "b"
+     },
+     {
+      "form": "ـب",
+      "name": "ba, final",
+      "sound": "b"
+     },
+     {
+      "form": "ت",
+      "name": "ta, isolated",
+      "sound": "t"
+     },
+     {
+      "form": "تـ",
+      "name": "ta, initial",
+      "sound": "t"
+     },
+     {
+      "form": "ـتـ",
+      "name": "ta, medial",
+      "sound": "t"
+     },
+     {
+      "form": "ـت",
+      "name": "ta, final",
+      "sound": "t"
+     },
+     {
+      "form": "ث",
+      "name": "tha, isolated",
+      "sound": "th (think)"
+     },
+     {
+      "form": "ثـ",
+      "name": "tha, initial",
+      "sound": "th (think)"
+     },
+     {
+      "form": "ـثـ",
+      "name": "tha, medial",
+      "sound": "th (think)"
+     },
+     {
+      "form": "ـث",
+      "name": "tha, final",
+      "sound": "th (think)"
+     },
+     {
+      "form": "ج",
+      "name": "jim, isolated",
+      "sound": "j"
+     },
+     {
+      "form": "جـ",
+      "name": "jim, initial",
+      "sound": "j"
+     },
+     {
+      "form": "ـجـ",
+      "name": "jim, medial",
+      "sound": "j"
+     },
+     {
+      "form": "ـج",
+      "name": "jim, final",
+      "sound": "j"
+     },
+     {
+      "form": "ح",
+      "name": "haa (pharyngeal), isolated",
+      "sound": "ḥ (breathy h, pharyngeal)"
+     },
+     {
+      "form": "حـ",
+      "name": "haa (pharyngeal), initial",
+      "sound": "ḥ (breathy h, pharyngeal)"
+     },
+     {
+      "form": "ـحـ",
+      "name": "haa (pharyngeal), medial",
+      "sound": "ḥ (breathy h, pharyngeal)"
+     },
+     {
+      "form": "ـح",
+      "name": "haa (pharyngeal), final",
+      "sound": "ḥ (breathy h, pharyngeal)"
+     },
+     {
+      "form": "خ",
+      "name": "kha, isolated",
+      "sound": "kh (as in Bach)"
+     },
+     {
+      "form": "خـ",
+      "name": "kha, initial",
+      "sound": "kh (as in Bach)"
+     },
+     {
+      "form": "ـخـ",
+      "name": "kha, medial",
+      "sound": "kh (as in Bach)"
+     },
+     {
+      "form": "ـخ",
+      "name": "kha, final",
+      "sound": "kh (as in Bach)"
+     },
+     {
+      "form": "د",
+      "name": "dal, isolated (joins on the right only)",
+      "sound": "d"
+     },
+     {
+      "form": "ـد",
+      "name": "dal, final (also used medially)",
+      "sound": "d"
+     },
+     {
+      "form": "ذ",
+      "name": "dhal, isolated (joins on the right only)",
+      "sound": "dh (this)"
+     },
+     {
+      "form": "ـذ",
+      "name": "dhal, final (also used medially)",
+      "sound": "dh (this)"
+     },
+     {
+      "form": "ر",
+      "name": "ra, isolated (joins on the right only)",
+      "sound": "r (rolled)"
+     },
+     {
+      "form": "ـر",
+      "name": "ra, final (also used medially)",
+      "sound": "r (rolled)"
+     },
+     {
+      "form": "ز",
+      "name": "zayn, isolated (joins on the right only)",
+      "sound": "z"
+     },
+     {
+      "form": "ـز",
+      "name": "zayn, final (also used medially)",
+      "sound": "z"
+     },
+     {
+      "form": "س",
+      "name": "sin, isolated",
+      "sound": "s"
+     },
+     {
+      "form": "سـ",
+      "name": "sin, initial",
+      "sound": "s"
+     },
+     {
+      "form": "ـسـ",
+      "name": "sin, medial",
+      "sound": "s"
+     },
+     {
+      "form": "ـس",
+      "name": "sin, final",
+      "sound": "s"
+     },
+     {
+      "form": "ش",
+      "name": "shin, isolated",
+      "sound": "sh"
+     },
+     {
+      "form": "شـ",
+      "name": "shin, initial",
+      "sound": "sh"
+     },
+     {
+      "form": "ـشـ",
+      "name": "shin, medial",
+      "sound": "sh"
+     },
+     {
+      "form": "ـش",
+      "name": "shin, final",
+      "sound": "sh"
+     },
+     {
+      "form": "ص",
+      "name": "sad, isolated",
+      "sound": "ṣ (emphatic s)"
+     },
+     {
+      "form": "صـ",
+      "name": "sad, initial",
+      "sound": "ṣ (emphatic s)"
+     },
+     {
+      "form": "ـصـ",
+      "name": "sad, medial",
+      "sound": "ṣ (emphatic s)"
+     },
+     {
+      "form": "ـص",
+      "name": "sad, final",
+      "sound": "ṣ (emphatic s)"
+     },
+     {
+      "form": "ض",
+      "name": "dad, isolated",
+      "sound": "ḍ (emphatic d)"
+     },
+     {
+      "form": "ضـ",
+      "name": "dad, initial",
+      "sound": "ḍ (emphatic d)"
+     },
+     {
+      "form": "ـضـ",
+      "name": "dad, medial",
+      "sound": "ḍ (emphatic d)"
+     },
+     {
+      "form": "ـض",
+      "name": "dad, final",
+      "sound": "ḍ (emphatic d)"
+     },
+     {
+      "form": "ط",
+      "name": "ta (emphatic), isolated",
+      "sound": "ṭ (emphatic t)"
+     },
+     {
+      "form": "طـ",
+      "name": "ta (emphatic), initial",
+      "sound": "ṭ (emphatic t)"
+     },
+     {
+      "form": "ـطـ",
+      "name": "ta (emphatic), medial",
+      "sound": "ṭ (emphatic t)"
+     },
+     {
+      "form": "ـط",
+      "name": "ta (emphatic), final",
+      "sound": "ṭ (emphatic t)"
+     },
+     {
+      "form": "ظ",
+      "name": "za (emphatic), isolated",
+      "sound": "ẓ (emphatic dh)"
+     },
+     {
+      "form": "ظـ",
+      "name": "za (emphatic), initial",
+      "sound": "ẓ (emphatic dh)"
+     },
+     {
+      "form": "ـظـ",
+      "name": "za (emphatic), medial",
+      "sound": "ẓ (emphatic dh)"
+     },
+     {
+      "form": "ـظ",
+      "name": "za (emphatic), final",
+      "sound": "ẓ (emphatic dh)"
+     },
+     {
+      "form": "ع",
+      "name": "ayn, isolated",
+      "sound": "ʿ (pharyngeal)"
+     },
+     {
+      "form": "عـ",
+      "name": "ayn, initial",
+      "sound": "ʿ (pharyngeal)"
+     },
+     {
+      "form": "ـعـ",
+      "name": "ayn, medial",
+      "sound": "ʿ (pharyngeal)"
+     },
+     {
+      "form": "ـع",
+      "name": "ayn, final",
+      "sound": "ʿ (pharyngeal)"
+     },
+     {
+      "form": "غ",
+      "name": "ghayn, isolated",
+      "sound": "gh (gargled r)"
+     },
+     {
+      "form": "غـ",
+      "name": "ghayn, initial",
+      "sound": "gh (gargled r)"
+     },
+     {
+      "form": "ـغـ",
+      "name": "ghayn, medial",
+      "sound": "gh (gargled r)"
+     },
+     {
+      "form": "ـغ",
+      "name": "ghayn, final",
+      "sound": "gh (gargled r)"
+     },
+     {
+      "form": "ف",
+      "name": "fa, isolated",
+      "sound": "f"
+     },
+     {
+      "form": "فـ",
+      "name": "fa, initial",
+      "sound": "f"
+     },
+     {
+      "form": "ـفـ",
+      "name": "fa, medial",
+      "sound": "f"
+     },
+     {
+      "form": "ـف",
+      "name": "fa, final",
+      "sound": "f"
+     },
+     {
+      "form": "ق",
+      "name": "qaf, isolated",
+      "sound": "q (back k)"
+     },
+     {
+      "form": "قـ",
+      "name": "qaf, initial",
+      "sound": "q (back k)"
+     },
+     {
+      "form": "ـقـ",
+      "name": "qaf, medial",
+      "sound": "q (back k)"
+     },
+     {
+      "form": "ـق",
+      "name": "qaf, final",
+      "sound": "q (back k)"
+     },
+     {
+      "form": "ك",
+      "name": "kaf, isolated",
+      "sound": "k"
+     },
+     {
+      "form": "كـ",
+      "name": "kaf, initial",
+      "sound": "k"
+     },
+     {
+      "form": "ـكـ",
+      "name": "kaf, medial",
+      "sound": "k"
+     },
+     {
+      "form": "ـك",
+      "name": "kaf, final",
+      "sound": "k"
+     },
+     {
+      "form": "ل",
+      "name": "lam, isolated",
+      "sound": "l"
+     },
+     {
+      "form": "لـ",
+      "name": "lam, initial",
+      "sound": "l"
+     },
+     {
+      "form": "ـلـ",
+      "name": "lam, medial",
+      "sound": "l"
+     },
+     {
+      "form": "ـل",
+      "name": "lam, final",
+      "sound": "l"
+     },
+     {
+      "form": "م",
+      "name": "mim, isolated",
+      "sound": "m"
+     },
+     {
+      "form": "مـ",
+      "name": "mim, initial",
+      "sound": "m"
+     },
+     {
+      "form": "ـمـ",
+      "name": "mim, medial",
+      "sound": "m"
+     },
+     {
+      "form": "ـم",
+      "name": "mim, final",
+      "sound": "m"
+     },
+     {
+      "form": "ن",
+      "name": "nun, isolated",
+      "sound": "n"
+     },
+     {
+      "form": "نـ",
+      "name": "nun, initial",
+      "sound": "n"
+     },
+     {
+      "form": "ـنـ",
+      "name": "nun, medial",
+      "sound": "n"
+     },
+     {
+      "form": "ـن",
+      "name": "nun, final",
+      "sound": "n"
+     },
+     {
+      "form": "ه",
+      "name": "ha, isolated",
+      "sound": "h"
+     },
+     {
+      "form": "هـ",
+      "name": "ha, initial",
+      "sound": "h"
+     },
+     {
+      "form": "ـهـ",
+      "name": "ha, medial",
+      "sound": "h"
+     },
+     {
+      "form": "ـه",
+      "name": "ha, final",
+      "sound": "h"
+     },
+     {
+      "form": "و",
+      "name": "waw, isolated (joins on the right only)",
+      "sound": "w / long u"
+     },
+     {
+      "form": "ـو",
+      "name": "waw, final (also used medially)",
+      "sound": "w / long u"
+     },
+     {
+      "form": "ي",
+      "name": "ya, isolated",
+      "sound": "y / long i"
+     },
+     {
+      "form": "يـ",
+      "name": "ya, initial",
+      "sound": "y / long i"
+     },
+     {
+      "form": "ـيـ",
+      "name": "ya, medial",
+      "sound": "y / long i"
+     },
+     {
+      "form": "ـي",
+      "name": "ya, final",
+      "sound": "y / long i"
+     }
+    ]
+   },
+   {
+    "title": "Tāʾ marbūṭa, alif maqṣūra and ligatures",
+    "items": [
+     {
+      "form": "ة",
+      "name": "tāʾ marbūṭa, isolated",
+      "sound": "-a / -at (feminine ending)"
+     },
+     {
+      "form": "ـة",
+      "name": "tāʾ marbūṭa, final",
+      "sound": "-a / -at (feminine ending)"
+     },
+     {
+      "form": "ى",
+      "name": "alif maqṣūra, isolated",
+      "sound": "ā (word-final, written without dots)"
+     },
+     {
+      "form": "ـى",
+      "name": "alif maqṣūra, final",
+      "sound": "ā (word-final, written without dots)"
+     },
+     {
+      "form": "لا",
+      "name": "lām-alif ligature, isolated (obligatory)",
+      "sound": "lā"
+     },
+     {
+      "form": "ـلا",
+      "name": "lām-alif ligature, final (obligatory)",
+      "sound": "lā"
+     },
+     {
+      "form": "الله",
+      "name": "Allāh: alif, lām, lām, hāʾ written as one ligature",
+      "sound": "allāh"
+     }
+    ]
+   }
+  ]
+ }
 }

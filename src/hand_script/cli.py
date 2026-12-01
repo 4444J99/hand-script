@@ -41,13 +41,13 @@ def _write_output(content: str, output_path: Path | None) -> None:
 
 
 def cmd_sheets(args: argparse.Namespace) -> int:
-    """Write a letter sheet and a line-copy sheet per script into `args.out`."""
+    """Write a letter sheet, a line-copy sheet and (if any) a forms sheet per script."""
     ids = scripts.available() if args.script == "all" else [args.script]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     for sid in ids:
         data = scripts.load(sid)
-        for kind, fn in (("letters", sheets.letter_sheet), ("copy", sheets.copy_sheet)):
+        for kind, fn in sheets.sheet_kinds(data):
             path = out / f"{sid}-{kind}.html"
             path.write_text(fn(data), encoding="utf-8")
             print(path)

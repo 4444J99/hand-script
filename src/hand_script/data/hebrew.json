@@ -217,5 +217,161 @@
    "gloss": "In the beginning God created the heavens and the earth",
    "translit": "bərēšīt bārā ʾĕlōhīm ʾēt haššāmayim wəʾēt hāʾāreṣ"
   }
- ]
+ ],
+ "forms": {
+  "title": "Vowel points (niqqud) and final forms",
+  "edition": "Thomas O. Lambdin, Introduction to Biblical Hebrew (Charles Scribner's Sons, 1971), Introduction (alphabet, vowel signs, dagesh, final forms); Gesenius' Hebrew Grammar, ed. E. Kautzsch, trans. A. E. Cowley, 2nd English ed. (Oxford: Clarendon Press, 1910). Vowels are shown on bet; Tiberian names and values.",
+  "sections": [
+   {
+    "title": "Vowel points on bet",
+    "items": [
+     {
+      "form": "בַ",
+      "name": "bet + pataḥ",
+      "sound": "a"
+     },
+     {
+      "form": "בָ",
+      "name": "bet + qameṣ",
+      "sound": "ā (o as qameṣ ḥaṭuf)"
+     },
+     {
+      "form": "בֵ",
+      "name": "bet + ṣere",
+      "sound": "ē"
+     },
+     {
+      "form": "בֶ",
+      "name": "bet + segol",
+      "sound": "e"
+     },
+     {
+      "form": "בִ",
+      "name": "bet + ḥireq",
+      "sound": "i"
+     },
+     {
+      "form": "בִי",
+      "name": "bet + ḥireq male (with yod)",
+      "sound": "ī"
+     },
+     {
+      "form": "בֹ",
+      "name": "bet + ḥolem",
+      "sound": "ō"
+     },
+     {
+      "form": "בוֹ",
+      "name": "bet + ḥolem male (vav with dot above)",
+      "sound": "ō"
+     },
+     {
+      "form": "בֻ",
+      "name": "bet + qibbuṣ",
+      "sound": "u"
+     },
+     {
+      "form": "בוּ",
+      "name": "bet + shureq (vav with dot inside)",
+      "sound": "ū"
+     },
+     {
+      "form": "בְ",
+      "name": "bet + shewa",
+      "sound": "ə, or silent"
+     },
+     {
+      "form": "בֲ",
+      "name": "bet + ḥaṭef pataḥ",
+      "sound": "ă"
+     },
+     {
+      "form": "בֱ",
+      "name": "bet + ḥaṭef segol",
+      "sound": "ĕ"
+     },
+     {
+      "form": "בֳ",
+      "name": "bet + ḥaṭef qameṣ",
+      "sound": "ŏ"
+     }
+    ]
+   },
+   {
+    "title": "Dagesh and the shin/sin dot",
+    "items": [
+     {
+      "form": "בּ",
+      "name": "bet with dagesh",
+      "sound": "b"
+     },
+     {
+      "form": "ב",
+      "name": "vet (no dagesh)",
+      "sound": "v"
+     },
+     {
+      "form": "כּ",
+      "name": "kaf with dagesh",
+      "sound": "k"
+     },
+     {
+      "form": "כ",
+      "name": "khaf (no dagesh)",
+      "sound": "kh"
+     },
+     {
+      "form": "פּ",
+      "name": "pe with dagesh",
+      "sound": "p"
+     },
+     {
+      "form": "פ",
+      "name": "fe (no dagesh)",
+      "sound": "f"
+     },
+     {
+      "form": "שׁ",
+      "name": "shin (dot over the right arm)",
+      "sound": "sh"
+     },
+     {
+      "form": "שׂ",
+      "name": "sin (dot over the left arm)",
+      "sound": "s"
+     }
+    ]
+   },
+   {
+    "title": "Final forms (sofit)",
+    "items": [
+     {
+      "form": "ך",
+      "name": "kaf sofit (final kaf)",
+      "sound": "kh, word-final; regular form כ"
+     },
+     {
+      "form": "ם",
+      "name": "mem sofit (final mem)",
+      "sound": "m, word-final; regular form מ"
+     },
+     {
+      "form": "ן",
+      "name": "nun sofit (final nun)",
+      "sound": "n, word-final; regular form נ"
+     },
+     {
+      "form": "ף",
+      "name": "pe sofit (final pe)",
+      "sound": "f, word-final; regular form פ"
+     },
+     {
+      "form": "ץ",
+      "name": "tsadi sofit (final tsadi)",
+      "sound": "ts, word-final; regular form צ"
+     }
+    ]
+   }
+  ]
+ }
 }
