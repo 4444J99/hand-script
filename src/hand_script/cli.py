@@ -10,7 +10,7 @@ from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 
-from hand_script import __version__, daily, log, packet, report, scripts, sheets
+from hand_script import __version__, daily, hands, log, packet, report, scripts, sheets
 from hand_script.atlas import render_atlas
 from hand_script.concepts import concept_view, format_concept_view, render_concept_sheet
 from hand_script.curriculum import load_language_map, load_linguistics_canon
@@ -51,6 +51,33 @@ def cmd_sheets(args: argparse.Namespace) -> int:
             path = out / f"{sid}-{kind}.html"
             path.write_text(fn(data), encoding="utf-8")
             print(path)
+    return 0
+
+
+def cmd_hands(args: argparse.Namespace) -> int:
+    """List the Latin hands, or show one with the ductus of every letter."""
+    doc = hands.load_hands()
+    chosen = [hands.get_hand(args.hand, doc)] if args.hand else doc["hands"]
+    if args.json:
+        _write_output(json.dumps(chosen, indent=2, ensure_ascii=False), None)
+    else:
+        text = "\n\n".join(hands.format_hand(h, ductus=bool(args.hand)) for h in chosen)
+        _write_output(text, None)
+    return 0
+
+
+def cmd_hand_sheet(args: argparse.Namespace) -> int:
+    """Write the ruled exemplar sheet for one hand, or for every hand."""
+    doc = hands.load_hands()
+    ids = [h["id"] for h in doc["hands"]] if args.hand == "all" else [args.hand]
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    for hid in ids:
+        path = out / f"hand-{hid}.html"
+        path.write_text(
+            hands.hand_sheet(hands.get_hand(hid, doc), rows=args.rows), encoding="utf-8"
+        )
+        print(path)
     return 0
 
 
@@ -347,6 +374,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_atlas.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
 
     # Practice sheets / log / weekly packet (from main's sheets-log-packet layer).
+    p_hands = sub.add_parser(
+        "hands", help="Latin hands: pen angle, proportions and ductus (all, or one in full)"
+    )
+    p_hands.add_argument("hand", nargs="?", help="hand id, e.g. italic")
+    p_hands.add_argument("--json", action="store_true", help="Emit JSON instead of text")
+    p_hands.set_defaults(fn=cmd_hands)
+    p_hs = sub.add_parser("hand-sheet", help="ruled exemplar sheet(s) for a Latin hand (HTML)")
+    p_hs.add_argument("hand", help="hand id or 'all'")
+    p_hs.add_argument("--out", default="sheets")
+    p_hs.add_argument("--rows", type=int, default=6, help="blank practice rows (default 6)")
+    p_hs.set_defaults(fn=cmd_hand_sheet)
     s = sub.add_parser("sheets", help="write printable practice sheets (HTML)")
     s.add_argument("script", help="script id or 'all'")
     s.add_argument("--out", default="sheets")

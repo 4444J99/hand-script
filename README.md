@@ -21,7 +21,7 @@ and deterministic printable A4 HTML handwriting sheets.
 ### Repository Layout
 
 - `docs/perplexity/` — Verbatim preserved Space artifacts (`HS-M001-project-manifest.md`, `HS-M001-inventory.json`, `HS-F001-F002-preservation-report.md`) and `PROVENANCE.md` with verified SHA-256 digests.
-- `src/hand_script/data/` — Eight structured JSON registries, plus twenty-six alphabet
+- `src/hand_script/data/` — Nine structured JSON registries, plus twenty-six alphabet
   data files (`arabic.json`, `armenian.json`, `bengali.json`, `cherokee.json`,
   `coptic.json`, `cyrillic.json`, `devanagari.json`, `elder-futhark.json`,
   `ethiopic.json`, `georgian.json`, `greek.json`, `hangul.json`, `hanzi.json`,
@@ -70,6 +70,14 @@ and deterministic printable A4 HTML handwriting sheets.
   - `lexical_network.json` (`hand-script.lexical-network/1`): 25 concept clusters (the 5 archive clusters plus 20 cross-script concepts such as *mother*, *name*, *water*, *king*, *seven*), 339 nodes, 313 relationship-labeled edges (`cognate`, `word_formation`, `borrowing`, `translation`, `interpretation`, `comparison`), and 8 canonical opening passages for handwriting copying.
   - `founding_texts.json` (`hand-script.founding-texts/1`): one founding text for each of the 21 language pathways in `languages.json`, with a cited edition, public-domain status, and an opening (or representative) passage with transliteration, translation, and word-by-word gloss. Entries are `certain` or `needs-verification`, and every unverified entry says what to check.
   - `study_resources.json` (`hand-script.study-resources/1`): one established digital exemplar (Unicode code chart or KanjiVG) and one fully cited paper source for each of the 23 writing systems, plus aliases for alphabet files (`persian` → `arabic`, `hiragana` → `kana`, `elder-futhark` → `runic`, ...).
+  - `hands.json` (`hand-script.hands/1`): five hands for the Latin alphabet: italic
+    (chancery cursive), uncial, Carolingian minuscule, English secretary hand and modern
+    cursive. Each gives the pen angle, the x-height, ascender and descender (in nib widths,
+    or in x-heights for monoline cursive), and the slant. Each value is a nominal figure
+    plus the range the cited manuals allow. Every letter has a form description and its
+    ductus: numbered strokes, each with its start and direction. Every hand has a cited
+    copy passage: Virgil, Ecl. 10.69; John 1:1 and Genesis 1:1 in the Vulgate (Weber);
+    Chaucer, General Prologue 1-2 (Riverside); and the Gettysburg Address.
   - `lookalikes.json` (`hand-script.lookalikes/1`): 192 cross-script look-alike letter pairs rated `high` / `medium` / `low`. Each of the 253 script pairs either lists its look-alikes or is marked clear.
   - `linguistics_canon.json` (`hand-script.linguistics-canon/1`): 28 recurring foundational works staged across `undergraduate`, `graduate`, and `doctoral` study and 11 subfields.
 - `src/hand_script/` — Core library and `hand-script` CLI:
@@ -89,9 +97,10 @@ and deterministic printable A4 HTML handwriting sheets.
   - `atlas.py`: Self-contained HTML comparative script, root, and canon atlas, with a table of every alphabet data file (inventory, founding texts, links to its sheets).
   - `founding.py`: Founding-text registry validator. It checks that every pathway is covered, that each glossed surface form occurs in its passage, and that every passage character belongs to the declared Unicode script.
   - `concepts.py`: One concept across every script. `concept_view` groups a cluster's forms by script and keeps the relation that ties each form to its root. `render_concept_sheet` prints the concept with each script's own ruling.
+  - `hands.py`: Loads and validates `hands.json`. Renders the ruled exemplar sheet for a hand, with guide lines, slant guides, pen-angle marks and a nib-width ladder drawn to the hand's proportions.
   - `study_resources.py`: Digital-exemplar and paper-source registry with citation formatting and coverage check.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
-- `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`.
+- `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
 - `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), and the ancient scripts and the family tree (`test_ancient_scripts.py`).
 
 ## Archive Audits & Design Guardrails
@@ -286,6 +295,8 @@ commands also accept `--json`; the render commands write to stdout when
 | `resources [ID]` | Digital exemplar and paper source per script (aliases accepted) | `--json` |
 | `lookalikes [ID...]` | Cross-script look-alike letters among the scripts (all if none) | `--risk high\|medium\|low`, `--json` |
 | `do-not-confuse [ID...]` | Render the printable look-alike sheet (all scripts if none) | `-o/--output FILE` |
+| `hands [ID]` | List the Latin hands, or show one with pen angle, proportions and the ductus of every letter | `--json` |
+| `hand-sheet ID\|all` | Write the ruled exemplar sheet(s) for a Latin hand, drawn to its proportions | `--out DIR` (default `sheets`), `--rows N` (default 6) |
 | `sheets ID\|all` | Write letter, line-copy and (where a `forms` table exists) forms HTML sheets, plus the family-tree sheet for a file with a `descent` table | `--out DIR` (default `sheets`) |
 | `report` | Read-only progress report: prints it and writes a printable page | `--file LOG`, `--date YYYY-MM-DD`, `-o/--output FILE` (default `reports/practice-report-DATE.html`), `--focus N` (default 2), `--json` |
 | `daily` | Daily copy-and-translate page(s), one A4 page per day | `--date YYYY-MM-DD` (default today), `--days N` (1–366, default 1), `-o/--output FILE` |
@@ -319,10 +330,10 @@ Run the same checks locally before changing code:
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
-.venv/bin/pytest  # 125 tests
+.venv/bin/pytest  # 133 tests
 ```
 
-Last verified locally on one interpreter (124 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+Last verified locally on one interpreter (132 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public
