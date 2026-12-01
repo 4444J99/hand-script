@@ -37,6 +37,8 @@ JOINS = frozenset({"dual", "right", "none"})
 HALF_KINDS = frozenset({"stem", "hook", "none", "ra"})
 ENTRIES = frozenset({"upstroke", "overcurve", "oval", "hook"})
 EXITS = frozenset({"baseline", "waistline"})
+# The alphabet data files whose script is written joined: each must have an entry.
+REQUIRED = ("arabic", "persian", "syriac", "devanagari", "latin", "cyrillic")
 
 TATWEEL = "ـ"
 ZWJ = "‍"
@@ -492,6 +494,10 @@ def audit(data: dict | None = None) -> list[str]:
     problems: list[str] = []
     available = set(scripts.available())
     pres = _presentation_positions()
+    present = {e["script"] for e in data["scripts"]}
+    for sid in REQUIRED:
+        if sid not in present:
+            problems.append(f"{sid}: written joined but has no joining entry")
     for entry in data["scripts"]:
         sid, model = entry["script"], entry["model"]
         if sid not in available:

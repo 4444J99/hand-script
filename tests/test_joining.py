@@ -359,3 +359,9 @@ def test_audit_review_fixes() -> None:
     doc["scripts"][0]["letters"][0]["joins"] = ["dual"]
     with pytest.raises(joining.JoiningError, match="joins"):
         joining.validate(doc)
+
+
+def test_audit_reports_missing_required_script() -> None:
+    doc = copy.deepcopy(joining.load())
+    doc["scripts"] = [e for e in doc["scripts"] if e["script"] != "latin"]
+    assert "latin: written joined but has no joining entry" in joining.audit(doc)
