@@ -1,0 +1,498 @@
+{
+  "id": "armenian",
+  "name": "Armenian",
+  "direction": "ltr",
+  "order": 14,
+  "font": "'Noto Serif Armenian','Sylfaen','DejaVu Serif',serif",
+  "reason": "Mesrop Mashtots' alphabet (c. 405): 36 original letters plus օ and ֆ added in the Middle Ages, bicameral. Sound values are Eastern Armenian; Western Armenian swaps the voiced and voiceless stops.",
+  "letters": [
+    {
+      "upper": "Ա",
+      "lower": "ա",
+      "name": "ayb",
+      "sound": "a",
+      "practice": [
+        "Ա",
+        "ա"
+      ]
+    },
+    {
+      "upper": "Բ",
+      "lower": "բ",
+      "name": "ben",
+      "sound": "b",
+      "practice": [
+        "Բ",
+        "բ"
+      ]
+    },
+    {
+      "upper": "Գ",
+      "lower": "գ",
+      "name": "gim",
+      "sound": "g",
+      "practice": [
+        "Գ",
+        "գ"
+      ]
+    },
+    {
+      "upper": "Դ",
+      "lower": "դ",
+      "name": "da",
+      "sound": "d",
+      "practice": [
+        "Դ",
+        "դ"
+      ]
+    },
+    {
+      "upper": "Ե",
+      "lower": "ե",
+      "name": "ech",
+      "sound": "e / ye",
+      "practice": [
+        "Ե",
+        "ե"
+      ]
+    },
+    {
+      "upper": "Զ",
+      "lower": "զ",
+      "name": "za",
+      "sound": "z",
+      "practice": [
+        "Զ",
+        "զ"
+      ]
+    },
+    {
+      "upper": "Է",
+      "lower": "է",
+      "name": "e",
+      "sound": "e",
+      "practice": [
+        "Է",
+        "է"
+      ]
+    },
+    {
+      "upper": "Ը",
+      "lower": "ը",
+      "name": "et",
+      "sound": "ə (schwa)",
+      "practice": [
+        "Ը",
+        "ը"
+      ]
+    },
+    {
+      "upper": "Թ",
+      "lower": "թ",
+      "name": "to",
+      "sound": "t (aspirated)",
+      "practice": [
+        "Թ",
+        "թ"
+      ]
+    },
+    {
+      "upper": "Ժ",
+      "lower": "ժ",
+      "name": "zhe",
+      "sound": "zh",
+      "practice": [
+        "Ժ",
+        "ժ"
+      ]
+    },
+    {
+      "upper": "Ի",
+      "lower": "ի",
+      "name": "ini",
+      "sound": "i",
+      "practice": [
+        "Ի",
+        "ի"
+      ]
+    },
+    {
+      "upper": "Լ",
+      "lower": "լ",
+      "name": "liwn",
+      "sound": "l",
+      "practice": [
+        "Լ",
+        "լ"
+      ]
+    },
+    {
+      "upper": "Խ",
+      "lower": "խ",
+      "name": "khe",
+      "sound": "kh",
+      "practice": [
+        "Խ",
+        "խ"
+      ]
+    },
+    {
+      "upper": "Ծ",
+      "lower": "ծ",
+      "name": "tsa",
+      "sound": "ts",
+      "practice": [
+        "Ծ",
+        "ծ"
+      ]
+    },
+    {
+      "upper": "Կ",
+      "lower": "կ",
+      "name": "ken",
+      "sound": "k",
+      "practice": [
+        "Կ",
+        "կ"
+      ]
+    },
+    {
+      "upper": "Հ",
+      "lower": "հ",
+      "name": "ho",
+      "sound": "h",
+      "practice": [
+        "Հ",
+        "հ"
+      ]
+    },
+    {
+      "upper": "Ձ",
+      "lower": "ձ",
+      "name": "dza",
+      "sound": "dz",
+      "practice": [
+        "Ձ",
+        "ձ"
+      ]
+    },
+    {
+      "upper": "Ղ",
+      "lower": "ղ",
+      "name": "ghat",
+      "sound": "gh",
+      "practice": [
+        "Ղ",
+        "ղ"
+      ]
+    },
+    {
+      "upper": "Ճ",
+      "lower": "ճ",
+      "name": "che",
+      "sound": "ch",
+      "practice": [
+        "Ճ",
+        "ճ"
+      ]
+    },
+    {
+      "upper": "Մ",
+      "lower": "մ",
+      "name": "men",
+      "sound": "m",
+      "practice": [
+        "Մ",
+        "մ"
+      ]
+    },
+    {
+      "upper": "Յ",
+      "lower": "յ",
+      "name": "yi",
+      "sound": "y / h",
+      "practice": [
+        "Յ",
+        "յ"
+      ]
+    },
+    {
+      "upper": "Ն",
+      "lower": "ն",
+      "name": "now",
+      "sound": "n",
+      "practice": [
+        "Ն",
+        "ն"
+      ]
+    },
+    {
+      "upper": "Շ",
+      "lower": "շ",
+      "name": "sha",
+      "sound": "sh",
+      "practice": [
+        "Շ",
+        "շ"
+      ]
+    },
+    {
+      "upper": "Ո",
+      "lower": "ո",
+      "name": "vo",
+      "sound": "vo / o",
+      "practice": [
+        "Ո",
+        "ո"
+      ]
+    },
+    {
+      "upper": "Չ",
+      "lower": "չ",
+      "name": "cha",
+      "sound": "ch (aspirated)",
+      "practice": [
+        "Չ",
+        "չ"
+      ]
+    },
+    {
+      "upper": "Պ",
+      "lower": "պ",
+      "name": "pe",
+      "sound": "p",
+      "practice": [
+        "Պ",
+        "պ"
+      ]
+    },
+    {
+      "upper": "Ջ",
+      "lower": "ջ",
+      "name": "je",
+      "sound": "j",
+      "practice": [
+        "Ջ",
+        "ջ"
+      ]
+    },
+    {
+      "upper": "Ռ",
+      "lower": "ռ",
+      "name": "ra",
+      "sound": "rr (trilled)",
+      "practice": [
+        "Ռ",
+        "ռ"
+      ]
+    },
+    {
+      "upper": "Ս",
+      "lower": "ս",
+      "name": "se",
+      "sound": "s",
+      "practice": [
+        "Ս",
+        "ս"
+      ]
+    },
+    {
+      "upper": "Վ",
+      "lower": "վ",
+      "name": "vew",
+      "sound": "v",
+      "practice": [
+        "Վ",
+        "վ"
+      ]
+    },
+    {
+      "upper": "Տ",
+      "lower": "տ",
+      "name": "tiwn",
+      "sound": "t",
+      "practice": [
+        "Տ",
+        "տ"
+      ]
+    },
+    {
+      "upper": "Ր",
+      "lower": "ր",
+      "name": "re",
+      "sound": "r (flap)",
+      "practice": [
+        "Ր",
+        "ր"
+      ]
+    },
+    {
+      "upper": "Ց",
+      "lower": "ց",
+      "name": "tso",
+      "sound": "ts (aspirated)",
+      "practice": [
+        "Ց",
+        "ց"
+      ]
+    },
+    {
+      "upper": "Ւ",
+      "lower": "ւ",
+      "name": "hiwn",
+      "sound": "w (in ու = u)",
+      "practice": [
+        "Ւ",
+        "ւ"
+      ]
+    },
+    {
+      "upper": "Փ",
+      "lower": "փ",
+      "name": "pyur",
+      "sound": "p (aspirated)",
+      "practice": [
+        "Փ",
+        "փ"
+      ]
+    },
+    {
+      "upper": "Ք",
+      "lower": "ք",
+      "name": "ke",
+      "sound": "k (aspirated)",
+      "practice": [
+        "Ք",
+        "ք"
+      ]
+    },
+    {
+      "upper": "Օ",
+      "lower": "օ",
+      "name": "o",
+      "sound": "o",
+      "practice": [
+        "Օ",
+        "օ"
+      ]
+    },
+    {
+      "upper": "Ֆ",
+      "lower": "ֆ",
+      "name": "fe",
+      "sound": "f",
+      "practice": [
+        "Ֆ",
+        "ֆ"
+      ]
+    }
+  ],
+  "supplement": {
+    "title": "Digraph and ligature",
+    "letters": [
+      {
+        "upper": "Ու",
+        "lower": "ու",
+        "name": "u (digraph)",
+        "sound": "u: vo + hiwn",
+        "practice": [
+          "Ու",
+          "ու"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "և",
+        "name": "ev (ligature)",
+        "sound": "ev / yev: ech + hiwn",
+        "practice": [
+          "և"
+        ]
+      }
+    ]
+  },
+  "notes": {
+    "title": "Writing Armenian",
+    "items": [
+      "Lower-case letters sit on the baseline with many descenders (փ ք ր ...); keep the bowls round and the stems vertical.",
+      "The sound u is always written with two letters, ու; the ligature և (ev) is used inside words.",
+      "Classical spelling, as in the lines below, keeps letters such as իւ (iw) and final -ոյ that the Soviet reform of 1922 changed."
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "Proverbs 1:2 (the first sentence written in the Armenian alphabet)",
+      "edition": "Classical Armenian Bible (Grabar), ed. Yovhannēs Zōhrapean (Venice, 1805)",
+      "text": "Ճանաչել զիմաստութիւն եւ զխրատ, իմանալ զբանս հանճարոյ",
+      "translit": "Čanačʻel zimastutʻiwn ew zxrat, imanal zbans hančaroy",
+      "gloss": "To know wisdom and instruction, to perceive the words of understanding.",
+      "words": [
+        {
+          "w": "Ճանաչել",
+          "g": "to know"
+        },
+        {
+          "w": "զիմաստութիւն",
+          "g": "wisdom (z- marks the object)"
+        },
+        {
+          "w": "եւ",
+          "g": "and"
+        },
+        {
+          "w": "զխրատ",
+          "g": "instruction"
+        },
+        {
+          "w": "իմանալ",
+          "g": "to perceive"
+        },
+        {
+          "w": "զբանս",
+          "g": "the words"
+        },
+        {
+          "w": "հանճարոյ",
+          "g": "of understanding"
+        }
+      ]
+    },
+    {
+      "source": "Genesis 1:1",
+      "edition": "Classical Armenian Bible (Grabar), ed. Yovhannēs Zōhrapean (Venice, 1805)",
+      "text": "Ի սկզբանէ արար Աստուած զերկինս եւ զերկիր",
+      "translit": "I skzbanē arar Astuac zerkins ew zerkir",
+      "gloss": "In the beginning God made the heavens and the earth.",
+      "words": [
+        {
+          "w": "Ի",
+          "g": "in, from"
+        },
+        {
+          "w": "սկզբանէ",
+          "g": "the beginning"
+        },
+        {
+          "w": "արար",
+          "g": "made"
+        },
+        {
+          "w": "Աստուած",
+          "g": "God"
+        },
+        {
+          "w": "զերկինս",
+          "g": "the heavens"
+        },
+        {
+          "w": "եւ",
+          "g": "and"
+        },
+        {
+          "w": "զերկիր",
+          "g": "the earth"
+        }
+      ]
+    }
+  ]
+}

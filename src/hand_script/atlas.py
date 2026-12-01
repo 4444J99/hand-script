@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 
+from hand_script import scripts as alphabet_data
 from hand_script.curriculum import (
     LanguageMap,
     LinguisticsCanon,
@@ -13,6 +14,17 @@ from hand_script.curriculum import (
 from hand_script.etymology import LexicalNetwork, load_lexical_network
 from hand_script.manifest import ProjectManifest, load_manifest
 from hand_script.scripts import ScriptCatalog, load_script_catalog
+from hand_script.sheets import supplements
+
+# Alphabet data file id -> writing-system id in scripts.json, where they differ.
+PRACTICE_TO_CATALOG = {
+    "hiragana": "kana",
+    "katakana": "kana",
+    "kangxi-radicals": "kanji",
+    "hanzi": "kanji",
+    "old-english": "latin",
+    "persian": "arabic",
+}
 
 _ATLAS_CSS = """\
 * { box-sizing: border-box; }
@@ -83,6 +95,37 @@ th { background: #f1efe9; font-weight: 700; }
   main { max-width: none; border: none; padding: 0; }
 }
 """
+
+
+def practice_rows(catalog: ScriptCatalog) -> list[str]:
+    """One atlas table row per alphabet data file: inventory, founding texts, sheets."""
+    names = {sc.id: sc.name for sc in catalog.scripts}
+    rows = []
+    for sid in alphabet_data.available():
+        data = alphabet_data.load(sid)
+        cat_id = PRACTICE_TO_CATALOG.get(sid, sid)
+        extra = sum(len(s["letters"]) for s in supplements(data))
+        forms = sum(len(letter["practice"]) for letter in data["letters"])
+        inventory = f"{len(data['letters'])} letters, {forms} forms"
+        if extra:
+            inventory += f" + {extra} supplementary"
+        sources = "; ".join(html.escape(c["source"]) for c in data.get("copy_lines", []))
+        sheets = (
+            f'<a href="{html.escape(sid)}-letters.html">letters</a> · '
+            f'<a href="{html.escape(sid)}-copy.html">copy</a>'
+        )
+        rows.append(
+            "<tr>"
+            f"<td><strong>{html.escape(data['name'])}</strong><br>"
+            f'<span class="tag">{html.escape(sid)}</span></td>'
+            f"<td>{html.escape(names.get(cat_id, cat_id))}</td>"
+            f"<td>{html.escape(data['direction'])}</td>"
+            f"<td>{inventory}</td>"
+            f"<td>{sources}</td>"
+            f"<td>{sheets}</td>"
+            "</tr>"
+        )
+    return rows
 
 
 def render_atlas(
@@ -235,6 +278,15 @@ def render_atlas(
         "<th>Stage</th><th>Subfield</th><th>Author (Year)</th>"
         "<th>Work</th><th>Core Contribution</th>"
         f"</tr></thead><tbody>{''.join(canon_rows)}</tbody></table>\n"
+        "  <h2>6. Practice Sheets &amp; Founding-Text Copy Lines</h2>\n"
+        "  <p>Every alphabet data file prints a letter sheet and a line-copy sheet "
+        "(<code>hand-script sheets all</code>), joins the weekly packet and the daily "
+        "copy-and-translate rotation. Copy lines carry a translation, a word-for-word "
+        "gloss and the cited edition.</p>\n"
+        "  <table><thead><tr>"
+        "<th>Data file</th><th>Writing System</th><th>Direction</th>"
+        "<th>Inventory</th><th>Founding Texts</th><th>Sheets</th>"
+        f"</tr></thead><tbody>{''.join(practice_rows(cat))}</tbody></table>\n"
         "</main>\n"
         "</body>\n"
         "</html>\n"

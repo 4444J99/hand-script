@@ -6,7 +6,8 @@
     "persian": "arabic",
     "hiragana": "kana",
     "katakana": "kana",
-    "kangxi-radicals": "kanji"
+    "kangxi-radicals": "kanji",
+    "hanzi": "kanji"
   },
   "resources": [
     {
