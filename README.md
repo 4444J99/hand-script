@@ -79,13 +79,14 @@ and deterministic printable A4 HTML handwriting sheets.
     copy passage: Virgil, Ecl. 10.69; John 1:1 and Genesis 1:1 in the Vulgate (Weber);
     Chaucer, General Prologue 1-2 (Riverside); and the Gettysburg Address.
   - `lookalikes.json` (`hand-script.lookalikes/1`): 192 cross-script look-alike letter pairs rated `high` / `medium` / `low`. Each of the 253 script pairs either lists its look-alikes or is marked clear.
-  - `linguistics_canon.json` (`hand-script.linguistics-canon/1`): 28 recurring foundational works staged across `undergraduate`, `graduate`, and `doctoral` study and 11 subfields.
+  - `linguistics_canon.json` (`hand-script.linguistics-canon/1`): 28 recurring foundational works staged across `undergraduate`, `graduate`, and `doctoral` study and 11 subfields, each with its cited edition (`edition`: publisher and place, or journal, and the English translation for Saussure, Trubetzkoy and Benveniste). The 2021 writing-systems article is Sproat & Gutkin's in *Computational Linguistics* 47(3); the archive (HS-T006) had attributed it to Pimentel et al.
 - `src/hand_script/` — Core library and `hand-script` CLI:
   - `manifest.py`: Schema, UUID, and SHA-256 provenance verifier.
   - `scripts.py`: Writing-system catalog and `check_interference` analyzer (flags concurrent lookalike bicameral scripts, concurrent initial RTL abjads, and concurrency-cap overruns while marking numerical thresholds heuristic); also the alphabet-data loader (`available()` / `load()`) for the sheets, log, and packet commands.
   - `log.py`: Append-only JSONL practice log (`make_entry` / `append` / `read` / `summarize`), streaks, and daily-minimum tracking.
   - `packet.py`: Weekly practice packet builder (progress summary from the log plus 7 days of drills graded by minutes logged).
   - `report.py`: Read-only progress report from the practice log. It covers streaks, minutes and estimated pages per script, scripts not practised in the last 14 days, and a suggested next week built from the least-practised scripts. It reads the log through `log.read` only and refuses to write its page over the log.
+  - `plan.py`: Dated 12-week study plan (`hand-script plan`). It is deterministic from the start date. It schedules a sequencing track's scripts by week under the interference rules, sets what to copy each day, pairs the stage's canon readings with weeks, and sets a checkpoint every seventh day. It renders a one-page wall chart and one detail page per week.
   - `daily.py`: Daily copy-and-translate page, deterministic from the date: one founding-text passage in one script (rotating through every alphabet data file), ruled copy lines, three recall prompts from 1, 3 and 7 days earlier, and a fold-under answer side with the transliteration, gloss and recall answers.
   - `sheets.py`: Printable HTML practice sheets — letter sheets and line-copy sheets per alphabet file, a forms sheet (`<id>-forms.html`) for each file with a `forms` table, and the family-tree sheet (`<id>-family-tree.html`) generated from a `descent` table.
   - `unicode_inspect.py`: Pure-stdlib `unicodedata` grapheme cluster and combining-mark inspector (Greek polytonic diacritics, Hebrew niqqud, Arabic harakat, Devanagari matras/virama).
@@ -101,7 +102,7 @@ and deterministic printable A4 HTML handwriting sheets.
   - `study_resources.py`: Digital-exemplar and paper-source registry with citation formatting and coverage check.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
 - `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), and the ancient scripts and the family tree (`test_ancient_scripts.py`).
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), and the 12-week plan (`test_plan.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -190,6 +191,46 @@ automatically. An optional `forms` table (`{"title", "edition", "sections":
 packet's forms recall drill. Note the two log tools differ by design: `log add` / `log summary`
 is the append-only sitting log above, while `check-log` validates a JSONL log in
 the Notebook Practice Protocol format (`notebook.py`).
+
+## 12-week study plan
+
+```bash
+# Wall chart + 12 weekly pages (13 A4 pages), and a one-line-per-week summary
+.venv/bin/hand-script plan --start 2027-01-04 -o plan.html
+.venv/bin/hand-script plan --start 2027-01-04 --track kanji-first-stack --stage graduate -o plan.html
+.venv/bin/hand-script plan --start 2027-01-04 --stage all --json
+```
+
+Everything follows from the start date, the track (`--track`, default
+`greek-first-protocol`), the reading stage (`--stage`, default `undergraduate`, or
+`all`) and the concurrency cap (`--cap`, default 2):
+
+- **Scripts.** The track's scripts are taken in order. Latin is the baseline the
+  learner already writes. A track script with no alphabet data file (Tifinagh)
+  is listed but not scheduled. Kana uses `hiragana.json`, kanji uses
+  `kangxi-radicals.json` and runic uses `elder-futhark.json`. A script is active for 4
+  weeks: weeks 1-3 copy its letters a third at a time, and week 4 copies its
+  passages and recalls the whole inventory. After that it moves to review. A script
+  starts at the head of a week only when `check-interference` passes for it with the
+  scripts still active: no shared look-alike group, no two RTL abjads, and no more
+  than the cap. Otherwise it waits, and the scripts behind it wait too, so the track
+  order is kept. The page prints the warning that held it back. `brahmic-branch` runs
+  one script at a time, as its track description says. Scripts not reached by
+  week 12 are listed as next.
+- **Days.** Days 1-6 are copy days. The active scripts take turns, 15 minutes
+  each, and once a script is in review it gets a 5-minute copy line. Day 7 is the
+  checkpoint: write the week's letters from memory, or in a script's last active
+  week its whole inventory. The checkpoint also runs `check-interference` before the
+  next script starts, asks for a paragraph on each reading as it finishes, and
+  runs `hand-script report` in weeks 4, 8 and 12.
+- **Readings.** The stage's canon works, writing-systems works first (then
+  foundations, historical, typology, phonology, morphology, syntax, semantics,
+  pragmatics, sociolinguistics, cognitive), are spread evenly over the 12 weeks.
+  Each is cited with its edition. Each week page also cites the passage editions
+  and, for each script, the Unicode code chart and paper exemplar from
+  `study_resources.json`.
+
+The plan never reads or writes the practice log.
 
 ## Cross-script layer: founding texts, roots, resources, look-alikes
 
@@ -299,6 +340,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `hand-sheet ID\|all` | Write the ruled exemplar sheet(s) for a Latin hand, drawn to its proportions | `--out DIR` (default `sheets`), `--rows N` (default 6) |
 | `sheets ID\|all` | Write letter, line-copy and (where a `forms` table exists) forms HTML sheets, plus the family-tree sheet for a file with a `descent` table | `--out DIR` (default `sheets`) |
 | `report` | Read-only progress report: prints it and writes a printable page | `--file LOG`, `--date YYYY-MM-DD`, `-o/--output FILE` (default `reports/practice-report-DATE.html`), `--focus N` (default 2), `--json` |
+| `plan` | Dated 12-week study plan: one-page wall chart plus one page per week | `--start YYYY-MM-DD` (default today), `--track ID`, `--stage undergraduate\|graduate\|doctoral\|all`, `--cap N` (default 2), `-o/--output FILE`, `--json` |
 | `daily` | Daily copy-and-translate page(s), one A4 page per day | `--date YYYY-MM-DD` (default today), `--days N` (1–366, default 1), `-o/--output FILE` |
 | `packet ID\|all` | Write weekly packet HTML | `--out DIR` (default `packets`), `--file LOG`, `--date YYYY-MM-DD` |
 | `log add ID` | Append one sitting to the practice log | `--minutes`, `--characters`, `--lines`, `--focus`, `--note`, `--date` |
@@ -330,10 +372,10 @@ Run the same checks locally before changing code:
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
-.venv/bin/pytest  # 133 tests
+.venv/bin/pytest  # 146 tests
 ```
 
-Last verified locally on one interpreter (132 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+Last verified locally on one interpreter (145 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public
