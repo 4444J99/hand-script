@@ -3,7 +3,7 @@
   "name": "Old English (insular)",
   "direction": "ltr",
   "order": 6,
-  "font": "'Junicode','Palatino Linotype','Times New Roman',serif",
+  "font": "'Junicode','Palatino Linotype','Times New Roman','Noto Serif',serif",
   "reason": "Beowulf and Caedmon's Hymn in the insular hand: the Latin letters plus four that Latin lacks (æ, ð, þ, ƿ) and the insular g (ᵹ). Not Middle English; that stays in 4444J99/chaucer.",
   "translit_system": "Editorial practice of modern editions (e.g. Mitchell and Robinson, A Guide to Old English, 8th ed., 2012): letters as written, with wynn printed w and insular g printed g",
   "word_division": "space",

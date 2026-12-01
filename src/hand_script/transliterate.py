@@ -1111,7 +1111,7 @@ section.part:first-of-type { break-before: auto; page-break-before: auto; }
 .key .a .n { width: 9mm; color: #777; font-size: 8pt; }
 .key .a .t { flex: 1; font-size: 11pt; }
 """
-_CSS = _CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
+_CSS = paper.page_css(_CSS)
 
 
 def _s(text: str, font: str, rtl: bool) -> str:

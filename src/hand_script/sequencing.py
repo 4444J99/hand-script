@@ -360,7 +360,7 @@ td.g { font-size: 18pt; text-align: center; width: 12mm; }
 .box { display: inline-block; width: 4mm; height: 4mm; border: 0.3mm solid #555; }
 .held { color: #8a2b2b; font-size: 9pt; }
 """
-_CSS = _CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
+_CSS = paper.page_css(_CSS)
 
 
 def render_next(n: NextStep) -> str:

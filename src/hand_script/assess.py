@@ -549,7 +549,7 @@ td.sc { width: 14mm; text-align: center; }
 .tally td { height: 7mm; }
 .tally td.d { width: 26mm; }
 """
-_CSS = _CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
+_CSS = paper.page_css(_CSS)
 
 
 def _criterion_row(script: dict, criterion: str) -> str:

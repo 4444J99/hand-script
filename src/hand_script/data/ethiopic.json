@@ -3,7 +3,7 @@
   "name": "Ge'ez (Ethiopic)",
   "direction": "ltr",
   "order": 15,
-  "font": "'Noto Serif Ethiopic','Abyssinica SIL','Nyala',serif",
+  "font": "'Noto Serif Ethiopic','Abyssinica SIL','Nyala','Noto Serif',serif",
   "reason": "Fidel, the Ethiopic abugida: 26 Ge'ez consonants in the traditional hoy-läwe order, each written in seven vowel orders (ä u i a e ə o). One row per consonant, all seven orders; names and values are the Ge'ez ones.",
   "translit_system": "Transliteration of the Encyclopaedia Aethiopica (S. Uhlig, ed., Wiesbaden, 2003-2014): first order ä, sixth order ə",
   "word_division": "space",

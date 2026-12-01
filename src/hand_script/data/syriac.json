@@ -3,7 +3,7 @@
   "name": "Syriac (Estrangela)",
   "direction": "rtl",
   "order": 21,
-  "font": "'Noto Sans Syriac Estrangela','Estrangelo Edessa','Noto Sans Syriac',serif",
+  "font": "'Noto Sans Syriac Estrangela','Estrangelo Edessa','Noto Sans Syriac','Noto Serif',serif",
   "reason": "The Aramaic script of Edessa in its oldest book hand, Estrangela: 22 consonant letters in the Phoenician order, written right to left and joined. Names and transliteration follow the standard Semitist convention; Unicode names are recorded with each letter.",
   "translit_system": "SBL Handbook of Style, 2nd ed. (Atlanta: SBL Press, 2014): Syriac, academic style",
   "word_division": "space",

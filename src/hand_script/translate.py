@@ -135,7 +135,7 @@ CSS_EXTRA = (
     ".iw .g{font-size:9pt;color:#333;min-height:9mm;padding-top:1mm;direction:ltr;"
     "text-align:left}"
     ".iw .g.blank{border-bottom:0.35mm solid #47a}"
-    ".iw .g.hint{font-family:Courier,monospace;letter-spacing:0.5pt;"
+    ".iw .g.hint{font-family:Courier,'Noto Sans Mono',monospace;letter-spacing:0.5pt;"
     "border-bottom:0.35mm solid #47a}"
     ".vocab{margin-top:5mm;border:0.3mm solid #999;padding:2mm 3mm;font-size:9pt;"
     "display:inline-block;max-width:100%}"

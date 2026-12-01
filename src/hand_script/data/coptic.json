@@ -3,7 +3,7 @@
   "name": "Coptic (Sahidic)",
   "direction": "ltr",
   "order": 20,
-  "font": "'Noto Sans Coptic','Antinoou','Segoe UI Historic',serif",
+  "font": "'Noto Sans Coptic','Antinoou','Segoe UI Historic','Noto Serif',serif",
   "reason": "The last stage of Egyptian written in Greek letters plus six letters taken from Demotic (ϣ ϥ ϩ ϫ ϭ ϯ): 30 letters in the Sahidic dialect, bicameral in print. Names follow the common Greek names, with the Unicode name in brackets where it differs.",
   "translit_system": "Egyptological convention for Coptic: the Greek letters by their Greek values, the letters from Demotic as ϣ š, ϥ f, ϧ x, ϩ h, ϫ j, ϭ č, ϯ ti",
   "word_division": "space",

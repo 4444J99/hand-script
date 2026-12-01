@@ -3,7 +3,7 @@
   "name": "Persian",
   "direction": "rtl",
   "order": 10,
-  "font": "'Geeza Pro','Al Bayan','Noto Naskh Arabic',serif",
+  "font": "'Geeza Pro','Al Bayan','Noto Naskh Arabic','Noto Serif',serif",
   "reason": "Persian (Farsi): the 32 letters of the Arabic-derived script, with پ چ ژ گ and Persian ک ی",
   "translit_system": "ALA-LC Romanization Tables: Persian (Library of Congress, 2012)",
   "word_division": "space",

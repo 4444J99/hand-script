@@ -3,7 +3,7 @@
   "name": "Tamil",
   "direction": "ltr",
   "order": 18,
-  "font": "'Noto Serif Tamil','Tamil Sangam MN','Latha',serif",
+  "font": "'Noto Serif Tamil','Tamil Sangam MN','Latha','Noto Serif',serif",
   "reason": "Tamil script: 12 vowels (uyir), 18 consonants (mey) and the āytam, round-bodied letters with no head-line. One letter covers voiced and voiceless sounds by position. Names follow the Tamil grammatical tradition (hard, soft and medium consonants); sounds use ISO 15919 transliteration.",
   "translit_system": "ISO 15919:2001, Transliteration of Devanagari and related Indic scripts into Latin characters",
   "word_division": "space",

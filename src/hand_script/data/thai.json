@@ -3,7 +3,7 @@
   "name": "Thai",
   "direction": "ltr",
   "order": 19,
-  "font": "'Noto Serif Thai','Thonburi','Tahoma',serif",
+  "font": "'Noto Serif Thai','Thonburi','Tahoma','Noto Serif',serif",
   "reason": "Thai script: 44 consonants in traditional order, each named by an acrophonic word (ko kai, 'chicken'), and sorted into mid, high and low classes that, with the tone marks, fix each syllable's tone. Sounds are initial values in RTGS spelling, with the class.",
   "translit_system": "Royal Thai General System of Transcription (RTGS), Royal Institute of Thailand, 1999: value as an initial consonant",
   "word_division": "none",

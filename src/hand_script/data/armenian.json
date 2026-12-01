@@ -3,7 +3,7 @@
   "name": "Armenian",
   "direction": "ltr",
   "order": 14,
-  "font": "'Noto Serif Armenian','Sylfaen','DejaVu Serif',serif",
+  "font": "'Noto Serif Armenian','Sylfaen','DejaVu Serif','Noto Serif',serif",
   "reason": "Mesrop Mashtots' alphabet (c. 405): 36 original letters plus օ and ֆ added in the Middle Ages, bicameral. Sound values are Eastern Armenian; Western Armenian swaps the voiced and voiceless stops.",
   "translit_system": "Hübschmann-Meillet-Benveniste transliteration, as in R. Schmitt, Grammatik des Klassisch-Armenischen (Innsbruck, 1981)",
   "word_division": "space",

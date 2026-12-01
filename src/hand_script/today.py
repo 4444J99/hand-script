@@ -380,7 +380,7 @@ h2 { font-size: 11.5pt; margin: 3mm 0 1mm; }
 .words b { font-weight: normal; color: #222; }
 .ed { font-size: 7.5pt; color: #888; }
 """
-_CSS = _CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
+_CSS = paper.page_css(_CSS)
 
 
 def _style(file_id: str) -> str:

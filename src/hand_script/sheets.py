@@ -48,7 +48,7 @@ ol.notes li { margin-bottom: 1mm; page-break-inside: avoid; }
                white-space: nowrap; overflow: hidden; }
 .line.model.dark { color: #555; }
 """
-CSS = CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
+CSS = paper.page_css(CSS)
 
 DIAGRAM_CSS = """
 .diagram { display: flex; align-items: center; gap: 3mm; padding: 1.5mm 0 0;

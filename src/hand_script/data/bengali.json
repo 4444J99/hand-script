@@ -3,7 +3,7 @@
   "name": "Bengali (Bangla)",
   "direction": "ltr",
   "order": 17,
-  "font": "'Noto Serif Bengali','Kohinoor Bangla','Vrinda',serif",
+  "font": "'Noto Serif Bengali','Kohinoor Bangla','Vrinda','Noto Serif',serif",
   "reason": "Bengali-Assamese script for Bengali: 11 independent vowels and 32 consonants in the Indic phonetic grid, hung from a head-line (matra) like Devanagari. Letter names follow Standard Colloquial Bengali; sounds give the spoken value with the ISO 15919 transliteration.",
   "translit_system": "ISO 15919:2001, Transliteration of Devanagari and related Indic scripts into Latin characters",
   "word_division": "space",

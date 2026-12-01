@@ -3,7 +3,7 @@
   "name": "Cyrillic (Russian)",
   "direction": "ltr",
   "order": 11,
-  "font": "'Palatino Linotype','Times New Roman',serif",
+  "font": "'Palatino Linotype','Times New Roman','Noto Serif',serif",
   "reason": "Russian civil script: the 33 letters of modern Russian, with the Church Slavonic letters that the 1708 civil script and the 1918 reform dropped listed as a supplement for reading the Slavonic Bible.",
   "translit_system": "ISO 9:1995, Transliteration of Cyrillic characters into Latin characters",
   "word_division": "space",

@@ -81,8 +81,9 @@ KIND_LABEL = dict(KINDS)
 
 BAR_CSS = (
     "<style>.hs-site-bar{position:fixed;top:6px;right:6px;z-index:1000;display:flex;gap:6px;"
-    "font:13px/1.2 system-ui,sans-serif}.hs-site-bar a,.hs-site-bar button{background:#fff;"
-    "color:#111;border:1px solid #888;border-radius:4px;padding:4px 8px;text-decoration:none;"
+    "font:13px/1.2 system-ui,'Noto Sans',sans-serif}"
+    ".hs-site-bar a,.hs-site-bar button{background:#fff;color:#111;border:1px solid #888;"
+    "border-radius:4px;padding:4px 8px;text-decoration:none;"
     "cursor:pointer;font:inherit}@media print{.hs-site-bar{display:none!important}}</style>"
 )
 BAR = (
@@ -340,8 +341,8 @@ def pages(start: date) -> list[Page]:
 
 INDEX_CSS = """
 :root { color-scheme: light; }
-body { font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 auto;
-  max-width: 980px; padding: 16px; color: #111; background: #fff; }
+body { font: 15px/1.45 system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+  margin: 0 auto; max-width: 980px; padding: 16px; color: #111; background: #fff; }
 h1 { font-size: 1.6rem; margin: 0 0 4px; }
 h2 { font-size: 1.25rem; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-top: 28px; }
 h3 { font-size: 1.05rem; margin: 18px 0 4px; }

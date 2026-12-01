@@ -77,7 +77,7 @@ th, td {
 th { background: #f1efe9; font-weight: 700; }
 .tag {
   display: inline-block;
-  font-family: "SFMono-Regular", Consolas, monospace;
+  font-family: "SFMono-Regular", Consolas, "Noto Sans Mono", monospace;
   font-size: 8pt;
   background: #ece9e0;
   padding: 1px 6px;
@@ -98,7 +98,7 @@ th { background: #f1efe9; font-weight: 700; }
   main { max-width: none; border: none; padding: 0; }
 }
 """
-_ATLAS_CSS = _ATLAS_CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
+_ATLAS_CSS = paper.page_css(_ATLAS_CSS)
 
 
 def practice_rows(catalog: ScriptCatalog) -> list[str]:

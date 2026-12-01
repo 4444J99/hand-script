@@ -264,7 +264,7 @@ td.weak { color: #8a2b2b; font-weight: bold; }
 .bar { height: 2.5mm; background: #47a; break-inside: avoid; }
 .box { display: inline-block; width: 4mm; height: 4mm; border: 0.3mm solid #555; }
 """
-_CSS = _CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
+_CSS = paper.page_css(_CSS)
 
 
 def render_report(r: Report) -> str:
