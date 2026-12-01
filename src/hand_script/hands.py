@@ -4,9 +4,10 @@
 minuscule, English secretary hand and modern cursive. Each hand gives its pen angle,
 its x-height, ascender and descender (in nib widths for broad-pen hands, in
 x-heights for monoline cursive), its slant, and the ductus of every letter: numbered
-strokes, each saying where the pen starts and which way it moves. `hand_sheet`
-renders a printable A4 exemplar sheet whose guide lines are drawn to those
-proportions.
+strokes, each saying where the pen starts and which way it moves. A hand may list
+the alphabet data files written in it (`scripts`: the italic hand writes `latin` and
+`italian`), which `for_script` looks up. `hand_sheet` renders a printable A4
+exemplar sheet whose guide lines are drawn to those proportions.
 """
 
 from __future__ import annotations
@@ -44,8 +45,8 @@ def validate(raw: dict) -> dict:
 
     Raises:
         HandError: On a wrong schema, duplicate ids or letters, a nominal value
-            outside its range, a broad-pen hand without a pen angle, or a letter
-            without strokes.
+            outside its range, a broad-pen hand without a pen angle, a letter
+            without strokes, or an alphabet data file linked to two hands.
     """
     if raw.get("schema") != EXPECTED_SCHEMA:
         raise HandError(f"hands: unsupported schema {raw.get('schema')!r}")
@@ -53,6 +54,7 @@ def validate(raw: dict) -> dict:
     if not isinstance(hands, list) or not hands:
         raise HandError("hands.hands must be a non-empty list")
     seen: set[str] = set()
+    linked: dict[str, str] = {}  # alphabet data file id -> the hand it is written in
     for hand in hands:
         hid = hand.get("id")
         ctx = f"hands[{hid}]"
@@ -77,6 +79,13 @@ def validate(raw: dict) -> dict:
             raise HandError(f"{ctx}: a monoline hand has no pen angle")
         if not hand.get("sources"):
             raise HandError(f"{ctx}: cite at least one source")
+        written = hand.get("scripts", [])
+        if not isinstance(written, list) or not all(isinstance(s, str) and s for s in written):
+            raise HandError(f"{ctx}: scripts must be a list of alphabet data file ids")
+        for sid in written:
+            if sid in linked:
+                raise HandError(f"{ctx}: script {sid!r} is already written in {linked[sid]!r}")
+            linked[sid] = hid
         if not isinstance(hand.get("scale_mm"), int | float) or hand["scale_mm"] <= 0:
             raise HandError(f"{ctx}: scale_mm must be positive")
         letters = hand.get("letters") or []
@@ -115,6 +124,18 @@ def get_hand(hand_id: str, doc: dict | None = None) -> dict:
             return hand
     ids = ", ".join(h["id"] for h in doc["hands"])
     raise KeyError(f"unknown hand {hand_id!r}; available: {ids}")
+
+
+def for_script(script_id: str, doc: dict | None = None) -> dict | None:
+    """The hand an alphabet data file is written in (its id in a hand's `scripts`), or None.
+
+    The italic (chancery) hand writes both `latin` and `italian`; other files have none.
+    """
+    doc = doc or load_hands()
+    for hand in doc["hands"]:
+        if script_id in hand.get("scripts", []):
+            return hand
+    return None
 
 
 def line_offsets(hand: dict) -> dict[str, float]:
