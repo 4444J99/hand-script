@@ -21,7 +21,7 @@ and deterministic printable A4 HTML handwriting sheets.
 ### Repository Layout
 
 - `docs/perplexity/` — Verbatim preserved Space artifacts (`HS-M001-project-manifest.md`, `HS-M001-inventory.json`, `HS-F001-F002-preservation-report.md`) and `PROVENANCE.md` with verified SHA-256 digests.
-- `src/hand_script/data/` — Nine structured JSON registries, plus twenty-six alphabet
+- `src/hand_script/data/` — Eleven structured JSON registries, plus twenty-six alphabet
   data files (`arabic.json`, `armenian.json`, `bengali.json`, `cherokee.json`,
   `coptic.json`, `cyrillic.json`, `devanagari.json`, `elder-futhark.json`,
   `ethiopic.json`, `georgian.json`, `greek.json`, `hangul.json`, `hanzi.json`,
@@ -91,6 +91,17 @@ and deterministic printable A4 HTML handwriting sheets.
     - the grammars, standards and editions it rests on.
 
     The numeral systems are Roman (Latin, Old English), alphabetic (Greek, Church Slavonic, Hebrew, Syriac, Coptic, Georgian, Armenian, Arabic abjad), positional digits (Arabic-Indic, Persian, Devanagari, Bengali, Tamil, Thai, Tibetan) and multiplicative (Chinese, Japanese, Sino-Korean, Ge'ez, traditional Tamil). The others are Phoenician number signs, the runic golden numbers, and Cherokee number words; Ogham has no numerals.
+  - `joining.json` (`hand-script.joining/1`): how letters join in the six scripts written
+    joined. Arabic, Persian and Syriac give every letter's joining class (both sides, the
+    letter before only, or neither), from which its isolated, initial, medial and final
+    forms are drawn. Devanagari gives how each consonant joins the next under the headline:
+    half form, shortened curl (क फ), stacked (ङ छ ट ठ ड ढ द ह) or reph and rakar (र), and
+    the letters with a broken headline (ध, भ). The Latin modern cursive and Russian cursive
+    give each lowercase letter's entry, exit, pen lifts and cursive shape where the cited
+    manual records one. Each script also lists its common ligatures (lām-alif, الله; क्ष ज्ञ
+    त्र श्र; æ œ &; ꙋ ѿ) and 10-20 word-length drills, every word taken from the file's own
+    copy lines. Only what the cited sources establish is recorded: Syriac lists no ligature,
+    Cyrillic records no exit heights.
   - `linguistics_canon.json` (`hand-script.linguistics-canon/1`): 28 recurring foundational works staged across `undergraduate`, `graduate`, and `doctoral` study and 11 subfields, each with its cited edition (`edition`: publisher and place, or journal, and the English translation for Saussure, Trubetzkoy and Benveniste). The 2021 writing-systems article is Sproat & Gutkin's in *Computational Linguistics* 47(3); the archive (HS-T006) had attributed it to Pimentel et al.
 - `src/hand_script/` — Core library and `hand-script` CLI:
   - `manifest.py`: Schema, UUID, and SHA-256 provenance verifier.
@@ -128,9 +139,17 @@ and deterministic printable A4 HTML handwriting sheets.
   - `concepts.py`: One concept across every script. `concept_view` groups a cluster's forms by script and keeps the relation that ties each form to its root. `render_concept_sheet` prints the concept with each script's own ruling.
   - `hands.py`: Loads and validates `hands.json`. Renders the ruled exemplar sheet for a hand, with guide lines, slant guides, pen-angle marks and a nib-width ladder drawn to the hand's proportions.
   - `study_resources.py`: Digital-exemplar and paper-source registry with citation formatting and coverage check.
+  - `joining.py`: Loads, validates and audits `joining.json`, and renders the joining sheet
+    (`<id>-joining.html`). `pieces` splits an Arabic, Persian or Syriac word into its joined
+    pieces and gives each letter's positional form (a zero width non-joiner breaks the join);
+    `conjuncts` names each Devanagari conjunct (half form, ligature, reph, rakar, stacked);
+    `cursive_notes` gives a Latin or Cyrillic word's waistline joins, hook starts and pen
+    lifts. `audit` checks every joining class against the Unicode Arabic presentation forms
+    and Syriac's `joins_left`, the Latin entries against the modern cursive hand in
+    `hands.json`, every ligature's Unicode name, and that every drill word is in its passage.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
-- `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), the numerals, punctuation and dates sheet for every file (`<id>-conventions.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), and the stroke-order diagrams and their data (`test_strokes.py`).
+- `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), the numerals, punctuation and dates sheet for every file (`<id>-conventions.html`), the joining sheet of each script written joined (`<id>-joining.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), and the joining data, word analysis and joining sheets (`test_joining.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -225,6 +244,26 @@ is byte-deterministic (`workbooks/` is git-ignored). Sections, in order:
 
 Each page carries its number and section name at the outer foot.
 
+## Joining sheets
+
+```bash
+.venv/bin/hand-script joining              # every joined script, as text
+.venv/bin/hand-script joining persian      # one script: non-joiners, ligatures, word drills
+.venv/bin/hand-script joining --audit      # check the data against Unicode and the copy lines
+.venv/bin/hand-script sheets persian --out sheets   # writes persian-joining.html among the rest
+```
+
+`sheets` writes `<id>-joining.html` for Arabic, Persian, Syriac, Devanagari, Latin and
+Cyrillic, and the committed copies in `sheets/` are kept identical to it by the tests. Each
+sheet has the rules for how the script joins, with its sources; one row per letter with
+its connected forms (each model beside a blank cell to write it in); the letters that do
+not join the next letter, the consonants with no half form or the pen lifts; the ligatures;
+and word drills. Each drill word comes from one of the file's copy lines with its gloss and
+what to notice: its joined pieces and the form of every letter (الرحمن: ا · لر · حمن), its
+conjuncts (धर्मक्षेत्रे: र्म reph, क्ष and त्र ligatures), or its waistline joins and pen lifts
+(oris: or; dot of i). The word is printed as a dark model and a light copy, then two blank
+boxes to write it joined.
+
 ## Static site of every sheet
 
 ```bash
@@ -234,7 +273,7 @@ Each page carries its number and section name at the outer foot.
 ```
 
 `site` writes, flat into one folder, every page the other commands make from the data:
-the letter, line-copy, forms, family-tree and numerals/punctuation/dates sheets of every alphabet data file, both
+the letter, line-copy, forms, family-tree, joining and numerals/punctuation/dates sheets of every alphabet data file, both
 workbooks (A4 and US Letter) of every file, one daily copy-and-translate page per file
 (the daily pages for the days from `--date` through one full rotation of the scripts),
 the exemplar glyph sheet of every writing system in `scripts.json`, the Latin hand
