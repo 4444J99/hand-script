@@ -279,7 +279,7 @@ def positional_notes(word: str, entry: dict) -> list[str]:
         "forms: " + " | ".join(" ".join(_shown(c, pos) for c, pos in p) for p in ps),
     ]
     bases = ["".join(c[0] for c, _ in p) for p in ps]
-    if bases == ["ا", "لله"]:
+    if bases == ["ا", "لله"] and ZWNJ not in word:
         notes.append("written as the ligature الله")
     elif any(a == "ل" and b in ALIFS for base in bases for a, b in itertools.pairwise(base)):
         notes.append("lām-alif written as the ligature لا")

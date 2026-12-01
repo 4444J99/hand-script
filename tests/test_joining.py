@@ -371,3 +371,9 @@ def test_precomposed_nukta_uses_base_letter_class() -> None:
     dev = entry("devanagari")
     assert joining.conjuncts("ड़्य", dev) == [("ड़्य", "stacked")]
     assert joining.conjuncts("ढ़्य", dev) == [("ढ़्य", "stacked")]
+
+
+def test_zwnj_blocks_the_allah_ligature_note() -> None:
+    ar = entry("arabic")
+    assert "written as the ligature الله" in joining.positional_notes("الله", ar)
+    assert not any("الله" in n for n in joining.positional_notes("ا‌لله", ar)[2:])
