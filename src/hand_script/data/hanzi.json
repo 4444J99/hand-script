@@ -5,6 +5,8 @@
   "order": 16,
   "font": "'Noto Serif SC','Songti SC','SimSun','Noto Serif CJK SC',serif",
   "reason": "The 100 most frequent Chinese characters (simplified), ranked by Jun Da's Modern Chinese Character Frequency List (2004). Readings, stroke counts and radicals from the Unicode Unihan database 15.1 (kMandarin, kTotalStrokes, kRSUnicode); each radical links to its entry in the Kangxi radicals sheet.",
+  "translit_system": "Hanyu Pinyin (ISO 7098:2015); readings from Unihan kMandarin",
+  "word_division": "none",
   "frequency_source": "Jun Da, Modern Chinese Character Frequency List (lingua.mtsu.edu/chinese-computing, data of 2004-03-30), modern corpus",
   "unihan_version": "15.1.0",
   "letters": [
@@ -3858,6 +3860,88 @@
       ]
     }
   ],
+  "supplement": {
+    "title": "Characters of the copy lines outside the top 100",
+    "letters": [
+      {
+        "upper": "",
+        "lower": "乎",
+        "name": "hū",
+        "sound": "question particle",
+        "translit": "hū",
+        "formation": "5 strokes: radical 4 丿 plus 4 more (Unihan kRSUnicode and kTotalStrokes, Unicode 14.0).",
+        "practice": [
+          "乎"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "习",
+        "name": "xí",
+        "sound": "practise",
+        "translit": "xí",
+        "formation": "3 strokes: radical 5 乙 plus 2 more (Unihan kRSUnicode and kTotalStrokes, Unicode 14.0).",
+        "practice": [
+          "习"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "亦",
+        "name": "yì",
+        "sound": "also",
+        "translit": "yì",
+        "formation": "6 strokes: radical 8 亠 plus 4 more (Unihan kRSUnicode and kTotalStrokes, Unicode 14.0).",
+        "practice": [
+          "亦"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "知",
+        "name": "zhī",
+        "sound": "know",
+        "translit": "zhī",
+        "formation": "8 strokes: radical 111 矢 plus 3 more (Unihan kRSUnicode and kTotalStrokes, Unicode 14.0).",
+        "practice": [
+          "知"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "名",
+        "name": "míng",
+        "sound": "name",
+        "translit": "míng",
+        "formation": "6 strokes: radical 30 口 plus 3 more (Unihan kRSUnicode and kTotalStrokes, Unicode 14.0).",
+        "practice": [
+          "名"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "常",
+        "name": "cháng",
+        "sound": "constant, ordinary",
+        "translit": "cháng",
+        "formation": "11 strokes: radical 50 巾 plus 8 more (Unihan kRSUnicode and kTotalStrokes, Unicode 14.0).",
+        "practice": [
+          "常"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "非",
+        "name": "fēi",
+        "sound": "not",
+        "translit": "fēi",
+        "formation": "8 strokes: radical 175 非 plus 0 more (Unihan kRSUnicode and kTotalStrokes, Unicode 14.0).",
+        "practice": [
+          "非"
+        ]
+      }
+    ]
+  },
   "notes": {
     "title": "Stroke order (component or stroke, in writing order)",
     "items": [

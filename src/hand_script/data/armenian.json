@@ -5,12 +5,22 @@
   "order": 14,
   "font": "'Noto Serif Armenian','Sylfaen','DejaVu Serif',serif",
   "reason": "Mesrop Mashtots' alphabet (c. 405): 36 original letters plus օ and ֆ added in the Middle Ages, bicameral. Sound values are Eastern Armenian; Western Armenian swaps the voiced and voiceless stops.",
+  "translit_system": "Hübschmann-Meillet-Benveniste transliteration, as in R. Schmitt, Grammatik des Klassisch-Armenischen (Innsbruck, 1981)",
+  "word_division": "space",
+  "punctuation": [
+    {
+      "char": ",",
+      "name": "comma (storaket)"
+    }
+  ],
   "letters": [
     {
       "upper": "Ա",
       "lower": "ա",
       "name": "ayb",
       "sound": "a",
+      "translit": "a",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ա",
         "ա"
@@ -21,6 +31,8 @@
       "lower": "բ",
       "name": "ben",
       "sound": "b",
+      "translit": "b",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Բ",
         "բ"
@@ -31,6 +43,8 @@
       "lower": "գ",
       "name": "gim",
       "sound": "g",
+      "translit": "g",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Գ",
         "գ"
@@ -41,6 +55,8 @@
       "lower": "դ",
       "name": "da",
       "sound": "d",
+      "translit": "d",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Դ",
         "դ"
@@ -51,6 +67,8 @@
       "lower": "ե",
       "name": "ech",
       "sound": "e / ye",
+      "translit": "e",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ե",
         "ե"
@@ -61,6 +79,8 @@
       "lower": "զ",
       "name": "za",
       "sound": "z",
+      "translit": "z",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Զ",
         "զ"
@@ -71,6 +91,8 @@
       "lower": "է",
       "name": "e",
       "sound": "e",
+      "translit": "ē",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Է",
         "է"
@@ -81,6 +103,8 @@
       "lower": "ը",
       "name": "et",
       "sound": "ə (schwa)",
+      "translit": "ə",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ը",
         "ը"
@@ -91,6 +115,8 @@
       "lower": "թ",
       "name": "to",
       "sound": "t (aspirated)",
+      "translit": "tʿ",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Թ",
         "թ"
@@ -101,6 +127,8 @@
       "lower": "ժ",
       "name": "zhe",
       "sound": "zh",
+      "translit": "ž",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ժ",
         "ժ"
@@ -111,6 +139,8 @@
       "lower": "ի",
       "name": "ini",
       "sound": "i",
+      "translit": "i",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ի",
         "ի"
@@ -121,6 +151,8 @@
       "lower": "լ",
       "name": "liwn",
       "sound": "l",
+      "translit": "l",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Լ",
         "լ"
@@ -131,6 +163,8 @@
       "lower": "խ",
       "name": "khe",
       "sound": "kh",
+      "translit": "x",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Խ",
         "խ"
@@ -141,6 +175,8 @@
       "lower": "ծ",
       "name": "tsa",
       "sound": "ts",
+      "translit": "c",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ծ",
         "ծ"
@@ -151,6 +187,8 @@
       "lower": "կ",
       "name": "ken",
       "sound": "k",
+      "translit": "k",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Կ",
         "կ"
@@ -161,6 +199,8 @@
       "lower": "հ",
       "name": "ho",
       "sound": "h",
+      "translit": "h",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Հ",
         "հ"
@@ -171,6 +211,8 @@
       "lower": "ձ",
       "name": "dza",
       "sound": "dz",
+      "translit": "j",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ձ",
         "ձ"
@@ -181,6 +223,8 @@
       "lower": "ղ",
       "name": "ghat",
       "sound": "gh",
+      "translit": "ł",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ղ",
         "ղ"
@@ -191,6 +235,8 @@
       "lower": "ճ",
       "name": "che",
       "sound": "ch",
+      "translit": "č",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ճ",
         "ճ"
@@ -201,6 +247,8 @@
       "lower": "մ",
       "name": "men",
       "sound": "m",
+      "translit": "m",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Մ",
         "մ"
@@ -211,6 +259,8 @@
       "lower": "յ",
       "name": "yi",
       "sound": "y / h",
+      "translit": "y",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Յ",
         "յ"
@@ -221,6 +271,8 @@
       "lower": "ն",
       "name": "now",
       "sound": "n",
+      "translit": "n",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ն",
         "ն"
@@ -231,6 +283,8 @@
       "lower": "շ",
       "name": "sha",
       "sound": "sh",
+      "translit": "š",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Շ",
         "շ"
@@ -241,6 +295,8 @@
       "lower": "ո",
       "name": "vo",
       "sound": "vo / o",
+      "translit": "o",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ո",
         "ո"
@@ -251,6 +307,8 @@
       "lower": "չ",
       "name": "cha",
       "sound": "ch (aspirated)",
+      "translit": "čʿ",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Չ",
         "չ"
@@ -261,6 +319,8 @@
       "lower": "պ",
       "name": "pe",
       "sound": "p",
+      "translit": "p",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Պ",
         "պ"
@@ -271,6 +331,8 @@
       "lower": "ջ",
       "name": "je",
       "sound": "j",
+      "translit": "ǰ",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ջ",
         "ջ"
@@ -281,6 +343,8 @@
       "lower": "ռ",
       "name": "ra",
       "sound": "rr (trilled)",
+      "translit": "ṙ",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ռ",
         "ռ"
@@ -291,6 +355,8 @@
       "lower": "ս",
       "name": "se",
       "sound": "s",
+      "translit": "s",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ս",
         "ս"
@@ -301,6 +367,8 @@
       "lower": "վ",
       "name": "vew",
       "sound": "v",
+      "translit": "v",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Վ",
         "վ"
@@ -311,6 +379,8 @@
       "lower": "տ",
       "name": "tiwn",
       "sound": "t",
+      "translit": "t",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Տ",
         "տ"
@@ -321,6 +391,8 @@
       "lower": "ր",
       "name": "re",
       "sound": "r (flap)",
+      "translit": "r",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ր",
         "ր"
@@ -331,6 +403,8 @@
       "lower": "ց",
       "name": "tso",
       "sound": "ts (aspirated)",
+      "translit": "cʿ",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ց",
         "ց"
@@ -341,6 +415,8 @@
       "lower": "ւ",
       "name": "hiwn",
       "sound": "w (in ու = u)",
+      "translit": "w",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ւ",
         "ւ"
@@ -351,6 +427,8 @@
       "lower": "փ",
       "name": "pyur",
       "sound": "p (aspirated)",
+      "translit": "pʿ",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Փ",
         "փ"
@@ -361,6 +439,8 @@
       "lower": "ք",
       "name": "ke",
       "sound": "k (aspirated)",
+      "translit": "kʿ",
+      "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "practice": [
         "Ք",
         "ք"
@@ -371,6 +451,8 @@
       "lower": "օ",
       "name": "o",
       "sound": "o",
+      "translit": "ō",
+      "formation": "Added to Mashtots's alphabet in the Middle Ages, for the vowel o. The small letter is the minuscule form of the capital.",
       "practice": [
         "Օ",
         "օ"
@@ -381,6 +463,8 @@
       "lower": "ֆ",
       "name": "fe",
       "sound": "f",
+      "translit": "f",
+      "formation": "Added to Mashtots's alphabet in the Middle Ages, for f in foreign words. The small letter is the minuscule form of the capital.",
       "practice": [
         "Ֆ",
         "ֆ"
@@ -395,6 +479,8 @@
         "lower": "ու",
         "name": "u (digraph)",
         "sound": "u: vo + hiwn",
+        "translit": "u",
+        "formation": "Digraph of ո and ւ, written for the vowel u; Armenian has no single letter for u.",
         "practice": [
           "Ու",
           "ու"
@@ -405,6 +491,8 @@
         "lower": "և",
         "name": "ev (ligature)",
         "sound": "ev / yev: ech + hiwn",
+        "translit": "ew",
+        "formation": "Ligature of ե and ւ (ew), counted as a letter in modern Armenian spelling.",
         "practice": [
           "և"
         ]

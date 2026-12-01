@@ -5,12 +5,16 @@
   "order": 18,
   "font": "'Noto Serif Tamil','Tamil Sangam MN','Latha',serif",
   "reason": "Tamil script: 12 vowels (uyir), 18 consonants (mey) and the āytam, round-bodied letters with no head-line. One letter covers voiced and voiceless sounds by position. Names follow the Tamil grammatical tradition (hard, soft and medium consonants); sounds use ISO 15919 transliteration.",
+  "translit_system": "ISO 15919:2001, Transliteration of Devanagari and related Indic scripts into Latin characters",
+  "word_division": "space",
   "letters": [
     {
       "upper": "",
       "lower": "அ",
       "name": "a (uyir)",
       "sound": "a",
+      "translit": "a",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is not written, since every consonant letter carries it.",
       "practice": [
         "அ"
       ]
@@ -20,6 +24,8 @@
       "lower": "ஆ",
       "name": "ā (uyir)",
       "sound": "ā (long)",
+      "translit": "ā",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ா (கா).",
       "practice": [
         "ஆ"
       ]
@@ -29,6 +35,8 @@
       "lower": "இ",
       "name": "i (uyir)",
       "sound": "i",
+      "translit": "i",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ி (கி).",
       "practice": [
         "இ"
       ]
@@ -38,6 +46,8 @@
       "lower": "ஈ",
       "name": "ī (uyir)",
       "sound": "ī (long)",
+      "translit": "ī",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ீ (கீ).",
       "practice": [
         "ஈ"
       ]
@@ -47,6 +57,8 @@
       "lower": "உ",
       "name": "u (uyir)",
       "sound": "u",
+      "translit": "u",
+      "formation": "Independent vowel (uyir), written only at the start of a word; after a consonant it fuses with the consonant in a shape particular to each one (see the forms sheet).",
       "practice": [
         "உ"
       ]
@@ -56,6 +68,8 @@
       "lower": "ஊ",
       "name": "ū (uyir)",
       "sound": "ū (long)",
+      "translit": "ū",
+      "formation": "Independent vowel (uyir), written only at the start of a word; after a consonant it fuses with the consonant in a shape particular to each one (see the forms sheet).",
       "practice": [
         "ஊ"
       ]
@@ -65,6 +79,8 @@
       "lower": "எ",
       "name": "e (uyir)",
       "sound": "e (short)",
+      "translit": "e",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ெ (கெ).",
       "practice": [
         "எ"
       ]
@@ -74,6 +90,8 @@
       "lower": "ஏ",
       "name": "ē (uyir)",
       "sound": "ē (long)",
+      "translit": "ē",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ே (கே).",
       "practice": [
         "ஏ"
       ]
@@ -83,6 +101,8 @@
       "lower": "ஐ",
       "name": "ai (uyir)",
       "sound": "ai",
+      "translit": "ai",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ை (கை).",
       "practice": [
         "ஐ"
       ]
@@ -92,6 +112,8 @@
       "lower": "ஒ",
       "name": "o (uyir)",
       "sound": "o (short)",
+      "translit": "o",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ொ (கொ).",
       "practice": [
         "ஒ"
       ]
@@ -101,6 +123,8 @@
       "lower": "ஓ",
       "name": "ō (uyir)",
       "sound": "ō (long)",
+      "translit": "ō",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ோ (கோ).",
       "practice": [
         "ஓ"
       ]
@@ -110,6 +134,8 @@
       "lower": "ஔ",
       "name": "au (uyir)",
       "sound": "au",
+      "translit": "au",
+      "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ௌ (கௌ). The letter itself is ஒ followed by the au length mark ௗ.",
       "practice": [
         "ஔ"
       ]
@@ -119,6 +145,8 @@
       "lower": "க",
       "name": "ka (vallinam, hard)",
       "sound": "k; g between vowels; h-like in speech",
+      "translit": "ka",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, க் is the bare consonant (mey).",
       "practice": [
         "க"
       ]
@@ -128,6 +156,8 @@
       "lower": "ங",
       "name": "ṅa (mellinam, soft)",
       "sound": "ng /ŋ/ (mostly before க)",
+      "translit": "ṅa",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ங் is the bare consonant (mey).",
       "practice": [
         "ங"
       ]
@@ -137,6 +167,8 @@
       "lower": "ச",
       "name": "ca (vallinam)",
       "sound": "c /tʃ/; s between vowels and initially",
+      "translit": "ca",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ச் is the bare consonant (mey).",
       "practice": [
         "ச"
       ]
@@ -146,6 +178,8 @@
       "lower": "ஞ",
       "name": "ña (mellinam)",
       "sound": "ñ /ɲ/",
+      "translit": "ña",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ஞ் is the bare consonant (mey).",
       "practice": [
         "ஞ"
       ]
@@ -155,6 +189,8 @@
       "lower": "ட",
       "name": "ṭa (vallinam)",
       "sound": "ṭ; ḍ between vowels (retroflex)",
+      "translit": "ṭa",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ட் is the bare consonant (mey).",
       "practice": [
         "ட"
       ]
@@ -164,6 +200,8 @@
       "lower": "ண",
       "name": "ṇa (mellinam)",
       "sound": "ṇ (retroflex nasal)",
+      "translit": "ṇa",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ண் is the bare consonant (mey).",
       "practice": [
         "ண"
       ]
@@ -173,6 +211,8 @@
       "lower": "த",
       "name": "ta (vallinam)",
       "sound": "t; d between vowels (dental)",
+      "translit": "ta",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, த் is the bare consonant (mey).",
       "practice": [
         "த"
       ]
@@ -182,6 +222,8 @@
       "lower": "ந",
       "name": "na (mellinam)",
       "sound": "n (dental; mostly word-initial)",
+      "translit": "na",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ந் is the bare consonant (mey).",
       "practice": [
         "ந"
       ]
@@ -191,6 +233,8 @@
       "lower": "ப",
       "name": "pa (vallinam)",
       "sound": "p; b between vowels",
+      "translit": "pa",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ப் is the bare consonant (mey).",
       "practice": [
         "ப"
       ]
@@ -200,6 +244,8 @@
       "lower": "ம",
       "name": "ma (mellinam)",
       "sound": "m",
+      "translit": "ma",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ம் is the bare consonant (mey).",
       "practice": [
         "ம"
       ]
@@ -209,6 +255,8 @@
       "lower": "ய",
       "name": "ya (idaiyinam, medium)",
       "sound": "y",
+      "translit": "ya",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ய் is the bare consonant (mey).",
       "practice": [
         "ய"
       ]
@@ -218,6 +266,8 @@
       "lower": "ர",
       "name": "ra (idaiyinam)",
       "sound": "r (tap)",
+      "translit": "ra",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ர் is the bare consonant (mey).",
       "practice": [
         "ர"
       ]
@@ -227,6 +277,8 @@
       "lower": "ல",
       "name": "la (idaiyinam)",
       "sound": "l (dental/alveolar)",
+      "translit": "la",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ல் is the bare consonant (mey).",
       "practice": [
         "ல"
       ]
@@ -236,6 +288,8 @@
       "lower": "வ",
       "name": "va (idaiyinam)",
       "sound": "v / w",
+      "translit": "va",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, வ் is the bare consonant (mey).",
       "practice": [
         "வ"
       ]
@@ -245,6 +299,8 @@
       "lower": "ழ",
       "name": "ḻa (idaiyinam)",
       "sound": "ḻ (retroflex approximant, 'zh')",
+      "translit": "ḻa",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ழ் is the bare consonant (mey).",
       "practice": [
         "ழ"
       ]
@@ -254,6 +310,8 @@
       "lower": "ள",
       "name": "ḷa (idaiyinam)",
       "sound": "ḷ (retroflex lateral)",
+      "translit": "ḷa",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ள் is the bare consonant (mey).",
       "practice": [
         "ள"
       ]
@@ -263,6 +321,8 @@
       "lower": "ற",
       "name": "ṟa (vallinam)",
       "sound": "ṟ (alveolar trill); ṟṟ is said tt",
+      "translit": "ṟa",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ற் is the bare consonant (mey).",
       "practice": [
         "ற"
       ]
@@ -272,6 +332,8 @@
       "lower": "ன",
       "name": "ṉa (mellinam)",
       "sound": "ṉ (alveolar nasal; mostly not word-initial)",
+      "translit": "ṉa",
+      "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ன் is the bare consonant (mey).",
       "practice": [
         "ன"
       ]
@@ -285,6 +347,8 @@
         "lower": "ஃ",
         "name": "āytam (aḵku)",
         "sound": "ḵ: before ப it marks f (ஃப), otherwise a spirant",
+        "translit": "ḵ",
+        "formation": "Āytam: three dots in a triangle, written before a consonant.",
         "practice": [
           "ஃ"
         ]
@@ -294,6 +358,8 @@
         "lower": "ஜ",
         "name": "ja (Grantha)",
         "sound": "j (loanwords)",
+        "translit": "ja",
+        "formation": "Letter borrowed from the Grantha script for Sanskrit sounds; with the dot (pulli) above, ஜ் is the bare consonant.",
         "practice": [
           "ஜ"
         ]
@@ -303,6 +369,8 @@
         "lower": "ஷ",
         "name": "ṣa (Grantha)",
         "sound": "ṣ (loanwords)",
+        "translit": "ṣa",
+        "formation": "Letter borrowed from the Grantha script for Sanskrit sounds; with the dot (pulli) above, ஷ் is the bare consonant.",
         "practice": [
           "ஷ"
         ]
@@ -312,6 +380,8 @@
         "lower": "ஸ",
         "name": "sa (Grantha)",
         "sound": "s (loanwords)",
+        "translit": "sa",
+        "formation": "Letter borrowed from the Grantha script for Sanskrit sounds; with the dot (pulli) above, ஸ் is the bare consonant.",
         "practice": [
           "ஸ"
         ]
@@ -321,6 +391,8 @@
         "lower": "ஹ",
         "name": "ha (Grantha)",
         "sound": "h (loanwords)",
+        "translit": "ha",
+        "formation": "Letter borrowed from the Grantha script for Sanskrit sounds; with the dot (pulli) above, ஹ் is the bare consonant.",
         "practice": [
           "ஹ"
         ]
@@ -330,6 +402,8 @@
         "lower": "க்ஷ",
         "name": "kṣa (Grantha)",
         "sound": "kṣ (loanwords)",
+        "translit": "kṣa",
+        "formation": "Grantha conjunct of க் and ஷ, written as one letter.",
         "practice": [
           "க்ஷ"
         ]
@@ -339,6 +413,8 @@
         "lower": "ஸ்ரீ",
         "name": "śrī (Grantha ligature)",
         "sound": "srī (honorific 'Sri')",
+        "translit": "srī",
+        "formation": "Grantha ligature of ஸ், ர and the ī-sign ீ, written as one sign.",
         "practice": [
           "ஸ்ரீ"
         ]

@@ -5,12 +5,16 @@
   "order": 15,
   "font": "'Noto Serif Ethiopic','Abyssinica SIL','Nyala',serif",
   "reason": "Fidel, the Ethiopic abugida: 26 Ge'ez consonants in the traditional hoy-läwe order, each written in seven vowel orders (ä u i a e ə o). One row per consonant, all seven orders; names and values are the Ge'ez ones.",
+  "translit_system": "Transliteration of the Encyclopaedia Aethiopica (S. Uhlig, ed., Wiesbaden, 2003-2014): first order ä, sixth order ə",
+  "word_division": "space",
   "letters": [
     {
       "upper": "",
       "lower": "ሀ",
       "name": "hoy",
       "sound": "hä hu hi ha he hə ho",
+      "translit": "hä hu hi ha he hə ho",
+      "formation": "The first-order form ሀ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ሁ ሂ ሃ ሄ ህ ሆ.",
       "consonant": "h",
       "orders": [
         "ሀ",
@@ -45,6 +49,8 @@
       "lower": "ለ",
       "name": "läwe",
       "sound": "lä lu li la le lə lo",
+      "translit": "lä lu li la le lə lo",
+      "formation": "The first-order form ለ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ሉ ሊ ላ ሌ ል ሎ.",
       "consonant": "l",
       "orders": [
         "ለ",
@@ -79,6 +85,8 @@
       "lower": "ሐ",
       "name": "ḥawt",
       "sound": "ḥä ḥu ḥi ḥa ḥe ḥə ḥo",
+      "translit": "ḥä ḥu ḥi ḥa ḥe ḥə ḥo",
+      "formation": "The first-order form ሐ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ሑ ሒ ሓ ሔ ሕ ሖ.",
       "consonant": "ḥ",
       "orders": [
         "ሐ",
@@ -113,6 +121,8 @@
       "lower": "መ",
       "name": "may",
       "sound": "mä mu mi ma me mə mo",
+      "translit": "mä mu mi ma me mə mo",
+      "formation": "The first-order form መ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ሙ ሚ ማ ሜ ም ሞ.",
       "consonant": "m",
       "orders": [
         "መ",
@@ -147,6 +157,8 @@
       "lower": "ሠ",
       "name": "śawt",
       "sound": "śä śu śi śa śe śə śo",
+      "translit": "śä śu śi śa śe śə śo",
+      "formation": "The first-order form ሠ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ሡ ሢ ሣ ሤ ሥ ሦ.",
       "consonant": "ś",
       "orders": [
         "ሠ",
@@ -181,6 +193,8 @@
       "lower": "ረ",
       "name": "rəʾs",
       "sound": "rä ru ri ra re rə ro",
+      "translit": "rä ru ri ra re rə ro",
+      "formation": "The first-order form ረ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ሩ ሪ ራ ሬ ር ሮ.",
       "consonant": "r",
       "orders": [
         "ረ",
@@ -215,6 +229,8 @@
       "lower": "ሰ",
       "name": "sat",
       "sound": "sä su si sa se sə so",
+      "translit": "sä su si sa se sə so",
+      "formation": "The first-order form ሰ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ሱ ሲ ሳ ሴ ስ ሶ.",
       "consonant": "s",
       "orders": [
         "ሰ",
@@ -249,6 +265,8 @@
       "lower": "ቀ",
       "name": "qaf",
       "sound": "qä qu qi qa qe qə qo",
+      "translit": "qä qu qi qa qe qə qo",
+      "formation": "The first-order form ቀ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ቁ ቂ ቃ ቄ ቅ ቆ.",
       "consonant": "q",
       "orders": [
         "ቀ",
@@ -283,6 +301,8 @@
       "lower": "በ",
       "name": "bet",
       "sound": "bä bu bi ba be bə bo",
+      "translit": "bä bu bi ba be bə bo",
+      "formation": "The first-order form በ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ቡ ቢ ባ ቤ ብ ቦ.",
       "consonant": "b",
       "orders": [
         "በ",
@@ -317,6 +337,8 @@
       "lower": "ተ",
       "name": "täwe",
       "sound": "tä tu ti ta te tə to",
+      "translit": "tä tu ti ta te tə to",
+      "formation": "The first-order form ተ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ቱ ቲ ታ ቴ ት ቶ.",
       "consonant": "t",
       "orders": [
         "ተ",
@@ -351,6 +373,8 @@
       "lower": "ኀ",
       "name": "ḫarm",
       "sound": "ḫä ḫu ḫi ḫa ḫe ḫə ḫo",
+      "translit": "ḫä ḫu ḫi ḫa ḫe ḫə ḫo",
+      "formation": "The first-order form ኀ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ኁ ኂ ኃ ኄ ኅ ኆ.",
       "consonant": "ḫ",
       "orders": [
         "ኀ",
@@ -385,6 +409,8 @@
       "lower": "ነ",
       "name": "nähas",
       "sound": "nä nu ni na ne nə no",
+      "translit": "nä nu ni na ne nə no",
+      "formation": "The first-order form ነ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ኑ ኒ ና ኔ ን ኖ.",
       "consonant": "n",
       "orders": [
         "ነ",
@@ -419,6 +445,8 @@
       "lower": "አ",
       "name": "ʾälf",
       "sound": "ʾä ʾu ʾi ʾa ʾe ʾə ʾo",
+      "translit": "ʾä ʾu ʾi ʾa ʾe ʾə ʾo",
+      "formation": "The first-order form አ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ኡ ኢ ኣ ኤ እ ኦ.",
       "consonant": "ʾ",
       "orders": [
         "አ",
@@ -453,6 +481,8 @@
       "lower": "ከ",
       "name": "kaf",
       "sound": "kä ku ki ka ke kə ko",
+      "translit": "kä ku ki ka ke kə ko",
+      "formation": "The first-order form ከ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ኩ ኪ ካ ኬ ክ ኮ.",
       "consonant": "k",
       "orders": [
         "ከ",
@@ -487,6 +517,8 @@
       "lower": "ወ",
       "name": "wäwe",
       "sound": "wä wu wi wa we wə wo",
+      "translit": "wä wu wi wa we wə wo",
+      "formation": "The first-order form ወ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ዉ ዊ ዋ ዌ ው ዎ.",
       "consonant": "w",
       "orders": [
         "ወ",
@@ -521,6 +553,8 @@
       "lower": "ዐ",
       "name": "ʿäyn",
       "sound": "ʿä ʿu ʿi ʿa ʿe ʿə ʿo",
+      "translit": "ʿä ʿu ʿi ʿa ʿe ʿə ʿo",
+      "formation": "The first-order form ዐ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ዑ ዒ ዓ ዔ ዕ ዖ.",
       "consonant": "ʿ",
       "orders": [
         "ዐ",
@@ -555,6 +589,8 @@
       "lower": "ዘ",
       "name": "zäy",
       "sound": "zä zu zi za ze zə zo",
+      "translit": "zä zu zi za ze zə zo",
+      "formation": "The first-order form ዘ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ዙ ዚ ዛ ዜ ዝ ዞ.",
       "consonant": "z",
       "orders": [
         "ዘ",
@@ -589,6 +625,8 @@
       "lower": "የ",
       "name": "yämän",
       "sound": "yä yu yi ya ye yə yo",
+      "translit": "yä yu yi ya ye yə yo",
+      "formation": "The first-order form የ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ዩ ዪ ያ ዬ ይ ዮ.",
       "consonant": "y",
       "orders": [
         "የ",
@@ -623,6 +661,8 @@
       "lower": "ደ",
       "name": "dänt",
       "sound": "dä du di da de də do",
+      "translit": "dä du di da de də do",
+      "formation": "The first-order form ደ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ዱ ዲ ዳ ዴ ድ ዶ.",
       "consonant": "d",
       "orders": [
         "ደ",
@@ -657,6 +697,8 @@
       "lower": "ገ",
       "name": "gäml",
       "sound": "gä gu gi ga ge gə go",
+      "translit": "gä gu gi ga ge gə go",
+      "formation": "The first-order form ገ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ጉ ጊ ጋ ጌ ግ ጎ.",
       "consonant": "g",
       "orders": [
         "ገ",
@@ -691,6 +733,8 @@
       "lower": "ጠ",
       "name": "ṭäyt",
       "sound": "ṭä ṭu ṭi ṭa ṭe ṭə ṭo",
+      "translit": "ṭä ṭu ṭi ṭa ṭe ṭə ṭo",
+      "formation": "The first-order form ጠ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ጡ ጢ ጣ ጤ ጥ ጦ.",
       "consonant": "ṭ",
       "orders": [
         "ጠ",
@@ -725,6 +769,8 @@
       "lower": "ጰ",
       "name": "p̣äyt",
       "sound": "p̣ä p̣u p̣i p̣a p̣e p̣ə p̣o",
+      "translit": "p̣ä p̣u p̣i p̣a p̣e p̣ə p̣o",
+      "formation": "The first-order form ጰ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ጱ ጲ ጳ ጴ ጵ ጶ.",
       "consonant": "p̣",
       "orders": [
         "ጰ",
@@ -759,6 +805,8 @@
       "lower": "ጸ",
       "name": "ṣädäy",
       "sound": "ṣä ṣu ṣi ṣa ṣe ṣə ṣo",
+      "translit": "ṣä ṣu ṣi ṣa ṣe ṣə ṣo",
+      "formation": "The first-order form ጸ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ጹ ጺ ጻ ጼ ጽ ጾ.",
       "consonant": "ṣ",
       "orders": [
         "ጸ",
@@ -793,6 +841,8 @@
       "lower": "ፀ",
       "name": "ṣ́äppä",
       "sound": "ṣ́ä ṣ́u ṣ́i ṣ́a ṣ́e ṣ́ə ṣ́o",
+      "translit": "ṣ́ä ṣ́u ṣ́i ṣ́a ṣ́e ṣ́ə ṣ́o",
+      "formation": "The first-order form ፀ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ፁ ፂ ፃ ፄ ፅ ፆ.",
       "consonant": "ṣ́",
       "orders": [
         "ፀ",
@@ -827,6 +877,8 @@
       "lower": "ፈ",
       "name": "äf",
       "sound": "fä fu fi fa fe fə fo",
+      "translit": "fä fu fi fa fe fə fo",
+      "formation": "The first-order form ፈ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ፉ ፊ ፋ ፌ ፍ ፎ.",
       "consonant": "f",
       "orders": [
         "ፈ",
@@ -861,6 +913,8 @@
       "lower": "ፐ",
       "name": "psa",
       "sound": "pä pu pi pa pe pə po",
+      "translit": "pä pu pi pa pe pə po",
+      "formation": "The first-order form ፐ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ፑ ፒ ፓ ፔ ፕ ፖ.",
       "consonant": "p",
       "orders": [
         "ፐ",
@@ -899,6 +953,8 @@
         "lower": "ሸ",
         "name": "šä",
         "sound": "šä šu ši ša še šə šo",
+        "translit": "šä šu ši ša še šə šo",
+        "formation": "The first-order form ሸ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ሹ ሺ ሻ ሼ ሽ ሾ.",
         "consonant": "š",
         "orders": [
           "ሸ",
@@ -933,6 +989,8 @@
         "lower": "ቸ",
         "name": "čä",
         "sound": "čä ču či ča če čə čo",
+        "translit": "čä ču či ča če čə čo",
+        "formation": "The first-order form ቸ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ቹ ቺ ቻ ቼ ች ቾ.",
         "consonant": "č",
         "orders": [
           "ቸ",
@@ -967,6 +1025,8 @@
         "lower": "ኘ",
         "name": "ñä",
         "sound": "ñä ñu ñi ña ñe ñə ño",
+        "translit": "ñä ñu ñi ña ñe ñə ño",
+        "formation": "The first-order form ኘ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ኙ ኚ ኛ ኜ ኝ ኞ.",
         "consonant": "ñ",
         "orders": [
           "ኘ",
@@ -1001,6 +1061,8 @@
         "lower": "ኸ",
         "name": "xä",
         "sound": "xä xu xi xa xe xə xo",
+        "translit": "xä xu xi xa xe xə xo",
+        "formation": "The first-order form ኸ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ኹ ኺ ኻ ኼ ኽ ኾ.",
         "consonant": "x",
         "orders": [
           "ኸ",
@@ -1035,6 +1097,8 @@
         "lower": "ዠ",
         "name": "žä",
         "sound": "žä žu ži ža že žə žo",
+        "translit": "žä žu ži ža že žə žo",
+        "formation": "The first-order form ዠ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ዡ ዢ ዣ ዤ ዥ ዦ.",
         "consonant": "ž",
         "orders": [
           "ዠ",
@@ -1069,6 +1133,8 @@
         "lower": "ጀ",
         "name": "ǧä",
         "sound": "ǧä ǧu ǧi ǧa ǧe ǧə ǧo",
+        "translit": "ǧä ǧu ǧi ǧa ǧe ǧə ǧo",
+        "formation": "The first-order form ጀ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ጁ ጂ ጃ ጄ ጅ ጆ.",
         "consonant": "ǧ",
         "orders": [
           "ጀ",
@@ -1103,6 +1169,8 @@
         "lower": "ጨ",
         "name": "č̣ä",
         "sound": "č̣ä č̣u č̣i č̣a č̣e č̣ə č̣o",
+        "translit": "č̣ä č̣u č̣i č̣a č̣e č̣ə č̣o",
+        "formation": "The first-order form ጨ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ጩ ጪ ጫ ጬ ጭ ጮ.",
         "consonant": "č̣",
         "orders": [
           "ጨ",
@@ -1137,6 +1205,8 @@
         "lower": "ቨ",
         "name": "vä",
         "sound": "vä vu vi va ve və vo",
+        "translit": "vä vu vi va ve və vo",
+        "formation": "The first-order form ቨ is the consonant with ä; the other six orders mark the vowel on it, mostly by a stroke, ring or bend on a leg: ቩ ቪ ቫ ቬ ቭ ቮ.",
         "consonant": "v",
         "orders": [
           "ቨ",

@@ -5,12 +5,22 @@
   "order": 10,
   "font": "'Geeza Pro','Al Bayan','Noto Naskh Arabic',serif",
   "reason": "Persian (Farsi): the 32 letters of the Arabic-derived script, with پ چ ژ گ and Persian ک ی",
+  "translit_system": "ALA-LC Romanization Tables: Persian (Library of Congress, 2012)",
+  "word_division": "space",
+  "punctuation": [
+    {
+      "char": "‌",
+      "name": "zero-width non-joiner: keeps a prefix such as می unjoined to its verb"
+    }
+  ],
   "letters": [
     {
       "upper": "",
       "lower": "ا",
       "name": "alef",
       "sound": "ā / glottal carrier",
+      "translit": "ā / ʼ",
+      "formation": "A single upright stroke, written top to bottom; it joins only to the letter before it (on its right). Descends, through Aramaic and Nabataean, from Phoenician 𐤀 ʾālep.",
       "practice": [
         "ا"
       ]
@@ -20,6 +30,8 @@
       "lower": "ب",
       "name": "be",
       "sound": "b",
+      "translit": "b",
+      "formation": "A boat-shaped bowl on the baseline (the shape shared by ب ت ث) with one dot below. Descends, through Aramaic and Nabataean, from Phoenician 𐤁 bēt.",
       "practice": [
         "ب"
       ]
@@ -29,6 +41,8 @@
       "lower": "پ",
       "name": "pe",
       "sound": "p (Persian addition: ب + 3 dots)",
+      "translit": "p",
+      "formation": "The bowl of ب with three dots below: a Persian addition to the Arabic letters.",
       "practice": [
         "پ"
       ]
@@ -38,6 +52,8 @@
       "lower": "ت",
       "name": "te",
       "sound": "t",
+      "translit": "t",
+      "formation": "The bowl of ب with two dots above. Descends, through Aramaic and Nabataean, from Phoenician 𐤕 tāw.",
       "practice": [
         "ت"
       ]
@@ -47,6 +63,8 @@
       "lower": "ث",
       "name": "se",
       "sound": "s (from Arabic th)",
+      "translit": "s̲",
+      "formation": "The bowl of ب with three dots above. Descends, through Aramaic and Nabataean, from Phoenician 𐤕 tāw.",
       "practice": [
         "ث"
       ]
@@ -56,6 +74,8 @@
       "lower": "ج",
       "name": "jim",
       "sound": "j",
+      "translit": "j",
+      "formation": "A slanting head stroke over a deep bowl that drops below the baseline (the shape shared by ج ح خ), with one dot in the bowl. Descends, through Aramaic and Nabataean, from Phoenician 𐤂 gīml.",
       "practice": [
         "ج"
       ]
@@ -65,6 +85,8 @@
       "lower": "چ",
       "name": "che",
       "sound": "ch (Persian addition: ج + 3 dots)",
+      "translit": "ch",
+      "formation": "The shape of ج with three dots in the bowl: a Persian addition to the Arabic letters.",
       "practice": [
         "چ"
       ]
@@ -74,6 +96,8 @@
       "lower": "ح",
       "name": "he (jimi)",
       "sound": "h (light, from Arabic ḥ)",
+      "translit": "ḥ",
+      "formation": "The shape of ج without a dot. Descends, through Aramaic and Nabataean, from Phoenician 𐤇 ḥēt.",
       "practice": [
         "ح"
       ]
@@ -83,6 +107,8 @@
       "lower": "خ",
       "name": "khe",
       "sound": "kh (as in Bach)",
+      "translit": "kh",
+      "formation": "The shape of ح with one dot above. Descends, through Aramaic and Nabataean, from Phoenician 𐤇 ḥēt.",
       "practice": [
         "خ"
       ]
@@ -92,6 +118,8 @@
       "lower": "د",
       "name": "dal",
       "sound": "d",
+      "translit": "d",
+      "formation": "A small angle open to the left, sitting on the baseline; it joins only to the letter before it. Descends, through Aramaic and Nabataean, from Phoenician 𐤃 dālet.",
       "practice": [
         "د"
       ]
@@ -101,6 +129,8 @@
       "lower": "ذ",
       "name": "zal",
       "sound": "z (from Arabic dh)",
+      "translit": "z̲",
+      "formation": "The angle of د with one dot above. Descends, through Aramaic and Nabataean, from Phoenician 𐤃 dālet.",
       "practice": [
         "ذ"
       ]
@@ -110,6 +140,8 @@
       "lower": "ر",
       "name": "re",
       "sound": "r (tapped)",
+      "translit": "r",
+      "formation": "A short curved stroke that drops below the baseline; it joins only to the letter before it. Descends, through Aramaic and Nabataean, from Phoenician 𐤓 rēš.",
       "practice": [
         "ر"
       ]
@@ -119,6 +151,8 @@
       "lower": "ز",
       "name": "ze",
       "sound": "z",
+      "translit": "z",
+      "formation": "The stroke of ر with one dot above. Descends, through Aramaic and Nabataean, from Phoenician 𐤆 zayin.",
       "practice": [
         "ز"
       ]
@@ -128,6 +162,8 @@
       "lower": "ژ",
       "name": "zhe",
       "sound": "zh (measure; Persian addition: ز + 3 dots)",
+      "translit": "zh",
+      "formation": "The stroke of ر with three dots above: a Persian addition to the Arabic letters.",
       "practice": [
         "ژ"
       ]
@@ -137,6 +173,8 @@
       "lower": "س",
       "name": "sin",
       "sound": "s",
+      "translit": "s",
+      "formation": "Three small teeth followed by a deep round bowl below the baseline. Descends, through Aramaic and Nabataean, from Phoenician 𐤔 šīn.",
       "practice": [
         "س"
       ]
@@ -146,6 +184,8 @@
       "lower": "ش",
       "name": "shin",
       "sound": "sh",
+      "translit": "sh",
+      "formation": "The shape of س with three dots above. Descends, through Aramaic and Nabataean, from Phoenician 𐤔 šīn.",
       "practice": [
         "ش"
       ]
@@ -155,6 +195,8 @@
       "lower": "ص",
       "name": "sad",
       "sound": "s (from Arabic ṣ)",
+      "translit": "ṣ",
+      "formation": "A closed oval loop with a small tooth, followed by a deep round bowl. Descends, through Aramaic and Nabataean, from Phoenician 𐤑 ṣādē.",
       "practice": [
         "ص"
       ]
@@ -164,6 +206,8 @@
       "lower": "ض",
       "name": "zad",
       "sound": "z (from Arabic ḍ)",
+      "translit": "ż",
+      "formation": "The shape of ص with one dot above. Descends, through Aramaic and Nabataean, from Phoenician 𐤑 ṣādē.",
       "practice": [
         "ض"
       ]
@@ -173,6 +217,8 @@
       "lower": "ط",
       "name": "ta",
       "sound": "t (from Arabic ṭ)",
+      "translit": "ṭ",
+      "formation": "A closed loop on the baseline with an upright stroke rising from it; the upright is written last. Descends, through Aramaic and Nabataean, from Phoenician 𐤈 ṭēt.",
       "practice": [
         "ط"
       ]
@@ -182,6 +228,8 @@
       "lower": "ظ",
       "name": "za",
       "sound": "z (from Arabic ẓ)",
+      "translit": "ẓ",
+      "formation": "The shape of ط with one dot above. Descends, through Aramaic and Nabataean, from Phoenician 𐤈 ṭēt.",
       "practice": [
         "ظ"
       ]
@@ -191,6 +239,8 @@
       "lower": "ع",
       "name": "ayn",
       "sound": "ʔ / ʕ (glottal in Persian)",
+      "translit": "ʻ",
+      "formation": "A small open cup (the head) over a deep bowl below the baseline. Descends, through Aramaic and Nabataean, from Phoenician 𐤏 ʿayin.",
       "practice": [
         "ع"
       ]
@@ -200,6 +250,8 @@
       "lower": "غ",
       "name": "ghayn",
       "sound": "gh (voiced uvular)",
+      "translit": "gh",
+      "formation": "The shape of ع with one dot above. Descends, through Aramaic and Nabataean, from Phoenician 𐤏 ʿayin.",
       "practice": [
         "غ"
       ]
@@ -209,6 +261,8 @@
       "lower": "ف",
       "name": "fe",
       "sound": "f",
+      "translit": "f",
+      "formation": "A small round loop on a flat stroke, with one dot above (one dot below in the Maghribi tradition). Descends, through Aramaic and Nabataean, from Phoenician 𐤐 pē.",
       "practice": [
         "ف"
       ]
@@ -218,6 +272,8 @@
       "lower": "ق",
       "name": "qaf",
       "sound": "q (voiced uvular stop)",
+      "translit": "q",
+      "formation": "A small round loop on a deep bowl, with two dots above (one dot above in the Maghribi tradition). Descends, through Aramaic and Nabataean, from Phoenician 𐤒 qōp.",
       "practice": [
         "ق"
       ]
@@ -227,6 +283,8 @@
       "lower": "ک",
       "name": "kaf",
       "sound": "k (Persian form, no hamza-like top stroke)",
+      "translit": "k",
+      "formation": "Persian kāf: an upright stroke on a flat base with a slanting stroke on top, without the hamza-like mark of Arabic ك. Descends, through Aramaic and Nabataean, from Phoenician 𐤊 kap.",
       "practice": [
         "ک"
       ]
@@ -236,6 +294,8 @@
       "lower": "گ",
       "name": "gaf",
       "sound": "g (Persian addition: ک + extra stroke)",
+      "translit": "g",
+      "formation": "The shape of ک with a second slanting stroke on top: a Persian addition to the Arabic letters.",
       "practice": [
         "گ"
       ]
@@ -245,6 +305,8 @@
       "lower": "ل",
       "name": "lam",
       "sound": "l",
+      "translit": "l",
+      "formation": "A tall upright stroke curving into a deep bowl below the baseline. Descends, through Aramaic and Nabataean, from Phoenician 𐤋 lāmed.",
       "practice": [
         "ل"
       ]
@@ -254,6 +316,8 @@
       "lower": "م",
       "name": "mim",
       "sound": "m",
+      "translit": "m",
+      "formation": "A small round loop; in isolated and final forms a tail drops below the baseline. Descends, through Aramaic and Nabataean, from Phoenician 𐤌 mēm.",
       "practice": [
         "م"
       ]
@@ -263,6 +327,8 @@
       "lower": "ن",
       "name": "nun",
       "sound": "n",
+      "translit": "n",
+      "formation": "A deep round bowl below the baseline with one dot above. Descends, through Aramaic and Nabataean, from Phoenician 𐤍 nūn.",
       "practice": [
         "ن"
       ]
@@ -272,6 +338,8 @@
       "lower": "و",
       "name": "vav",
       "sound": "v / ū / ow",
+      "translit": "v",
+      "formation": "A small round loop with a tail curving below the baseline; it joins only to the letter before it. Descends, through Aramaic and Nabataean, from Phoenician 𐤅 wāw.",
       "practice": [
         "و"
       ]
@@ -281,6 +349,8 @@
       "lower": "ه",
       "name": "he",
       "sound": "h",
+      "translit": "h",
+      "formation": "A small round loop; its initial and medial forms look very different from the isolated one (the medial has two small loops). Descends, through Aramaic and Nabataean, from Phoenician 𐤄 hē.",
       "practice": [
         "ه"
       ]
@@ -290,28 +360,176 @@
       "lower": "ی",
       "name": "ye",
       "sound": "y / ī (Persian form, dotless in final position)",
+      "translit": "y",
+      "formation": "Persian ye: a wide S-shaped tail below the baseline, written without dots in isolated and final forms; two dots below in initial and medial forms. Descends, through Aramaic and Nabataean, from Phoenician 𐤉 yōd.",
       "practice": [
         "ی"
       ]
     }
   ],
+  "supplement": {
+    "title": "Hamze and alef-e madde",
+    "letters": [
+      {
+        "upper": "",
+        "lower": "ء",
+        "name": "hamze",
+        "sound": "glottal stop",
+        "translit": "ʼ",
+        "formation": "A small free-standing mark like the head of ع, written on the line when the glottal stop has no seat.",
+        "practice": [
+          "ء"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "آ",
+        "name": "alef-e madde",
+        "sound": "ā at the start of a syllable",
+        "translit": "ā",
+        "formation": "ا with the wavy madda sign written above it.",
+        "practice": [
+          "آ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "أ",
+        "name": "alef with hamze",
+        "sound": "glottal stop (Arabic words)",
+        "translit": "ʼ",
+        "formation": "ا with hamze written above it.",
+        "practice": [
+          "أ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ؤ",
+        "name": "vav with hamze",
+        "sound": "glottal stop (Arabic words)",
+        "translit": "ʼ",
+        "formation": "و with hamze written above it.",
+        "practice": [
+          "ؤ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ئ",
+        "name": "ye with hamze",
+        "sound": "glottal stop",
+        "translit": "ʼ",
+        "formation": "The body of ی without dots, with hamze written above it.",
+        "practice": [
+          "ئ"
+        ]
+      }
+    ]
+  },
   "copy_lines": [
     {
       "source": "Shahnameh, opening (Ferdowsi)",
       "text": "به نام خداوند جان و خرد",
       "gloss": "In the name of the Lord of soul and wisdom",
+      "words": [
+        {
+          "w": "به",
+          "g": "in, by"
+        },
+        {
+          "w": "نام",
+          "g": "the name (of)"
+        },
+        {
+          "w": "خداوند",
+          "g": "the Lord (of)"
+        },
+        {
+          "w": "جان",
+          "g": "soul"
+        },
+        {
+          "w": "و",
+          "g": "and"
+        },
+        {
+          "w": "خرد",
+          "g": "wisdom"
+        }
+      ],
       "translit": "be nām-e xodāvand-e jān o xerad"
     },
     {
       "source": "Masnavi 1.1 (Rumi)",
       "text": "بشنو از نی چون حکایت می‌کند",
       "gloss": "Listen to the reed, how it tells a tale",
+      "words": [
+        {
+          "w": "بشنو",
+          "g": "listen (imperative)"
+        },
+        {
+          "w": "از",
+          "g": "to (literally: from)"
+        },
+        {
+          "w": "نی",
+          "g": "the reed"
+        },
+        {
+          "w": "چون",
+          "g": "how"
+        },
+        {
+          "w": "حکایت",
+          "g": "a tale"
+        },
+        {
+          "w": "می‌کند",
+          "g": "it tells (literally: makes)"
+        }
+      ],
       "translit": "bešno az ney čun hekāyat mikonad"
     },
     {
       "source": "Divan of Hafez, ghazal 1",
       "text": "الا یا ایها الساقی ادر کأسا و ناولها",
       "gloss": "O cupbearer, pass the cup and offer it",
+      "words": [
+        {
+          "w": "الا",
+          "g": "lo (Arabic)"
+        },
+        {
+          "w": "یا",
+          "g": "O (vocative)"
+        },
+        {
+          "w": "ایها",
+          "g": "you (vocative)"
+        },
+        {
+          "w": "الساقی",
+          "g": "the cupbearer"
+        },
+        {
+          "w": "ادر",
+          "g": "pass round (imperative)"
+        },
+        {
+          "w": "کأسا",
+          "g": "a cup"
+        },
+        {
+          "w": "و",
+          "g": "and"
+        },
+        {
+          "w": "ناولها",
+          "g": "hand it (to me)"
+        }
+      ],
       "translit": "alā yā ayyuha s-sāqī adir kaʾsan wa-nāwilhā"
     }
   ]

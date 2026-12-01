@@ -5,12 +5,16 @@
   "order": 13,
   "font": "'Noto Serif Georgian','Sylfaen','DejaVu Sans',serif",
   "reason": "Mkhedruli, the everyday Georgian alphabet: 33 unicameral letters in the traditional order, one letter per sound, written on four lines with tall ascenders and descenders. Names are given in Latin and Georgian.",
+  "translit_system": "National system for the romanization of Georgian (Georgia, 2002)",
+  "word_division": "space",
   "letters": [
     {
       "upper": "",
       "lower": "ა",
       "name": "ani ანი",
       "sound": "a",
+      "translit": "a",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴀ through the Nuskhuri minuscule ⴀ.",
       "practice": [
         "ა"
       ]
@@ -20,6 +24,8 @@
       "lower": "ბ",
       "name": "bani ბანი",
       "sound": "b",
+      "translit": "b",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴁ through the Nuskhuri minuscule ⴁ.",
       "practice": [
         "ბ"
       ]
@@ -29,6 +35,8 @@
       "lower": "გ",
       "name": "gani განი",
       "sound": "g",
+      "translit": "g",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴂ through the Nuskhuri minuscule ⴂ.",
       "practice": [
         "გ"
       ]
@@ -38,6 +46,8 @@
       "lower": "დ",
       "name": "doni დონი",
       "sound": "d",
+      "translit": "d",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴃ through the Nuskhuri minuscule ⴃ.",
       "practice": [
         "დ"
       ]
@@ -47,6 +57,8 @@
       "lower": "ე",
       "name": "eni ენი",
       "sound": "e",
+      "translit": "e",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴄ through the Nuskhuri minuscule ⴄ.",
       "practice": [
         "ე"
       ]
@@ -56,6 +68,8 @@
       "lower": "ვ",
       "name": "vini ვინი",
       "sound": "v",
+      "translit": "v",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴅ through the Nuskhuri minuscule ⴅ.",
       "practice": [
         "ვ"
       ]
@@ -65,6 +79,8 @@
       "lower": "ზ",
       "name": "zeni ზენი",
       "sound": "z",
+      "translit": "z",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴆ through the Nuskhuri minuscule ⴆ.",
       "practice": [
         "ზ"
       ]
@@ -74,6 +90,8 @@
       "lower": "თ",
       "name": "tani თანი",
       "sound": "t (aspirated)",
+      "translit": "t",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴇ through the Nuskhuri minuscule ⴇ.",
       "practice": [
         "თ"
       ]
@@ -83,6 +101,8 @@
       "lower": "ი",
       "name": "ini ინი",
       "sound": "i",
+      "translit": "i",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴈ through the Nuskhuri minuscule ⴈ.",
       "practice": [
         "ი"
       ]
@@ -92,6 +112,8 @@
       "lower": "კ",
       "name": "k'ani კანი",
       "sound": "k' (ejective)",
+      "translit": "k'",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴉ through the Nuskhuri minuscule ⴉ.",
       "practice": [
         "კ"
       ]
@@ -101,6 +123,8 @@
       "lower": "ლ",
       "name": "lasi ლასი",
       "sound": "l",
+      "translit": "l",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴊ through the Nuskhuri minuscule ⴊ.",
       "practice": [
         "ლ"
       ]
@@ -110,6 +134,8 @@
       "lower": "მ",
       "name": "mani მანი",
       "sound": "m",
+      "translit": "m",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴋ through the Nuskhuri minuscule ⴋ.",
       "practice": [
         "მ"
       ]
@@ -119,6 +145,8 @@
       "lower": "ნ",
       "name": "nari ნარი",
       "sound": "n",
+      "translit": "n",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴌ through the Nuskhuri minuscule ⴌ.",
       "practice": [
         "ნ"
       ]
@@ -128,6 +156,8 @@
       "lower": "ო",
       "name": "oni ონი",
       "sound": "o",
+      "translit": "o",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴍ through the Nuskhuri minuscule ⴍ.",
       "practice": [
         "ო"
       ]
@@ -137,6 +167,8 @@
       "lower": "პ",
       "name": "p'ari პარი",
       "sound": "p' (ejective)",
+      "translit": "p'",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴎ through the Nuskhuri minuscule ⴎ.",
       "practice": [
         "პ"
       ]
@@ -146,6 +178,8 @@
       "lower": "ჟ",
       "name": "zhani ჟანი",
       "sound": "zh",
+      "translit": "zh",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴏ through the Nuskhuri minuscule ⴏ.",
       "practice": [
         "ჟ"
       ]
@@ -155,6 +189,8 @@
       "lower": "რ",
       "name": "rae რაე",
       "sound": "r",
+      "translit": "r",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴐ through the Nuskhuri minuscule ⴐ.",
       "practice": [
         "რ"
       ]
@@ -164,6 +200,8 @@
       "lower": "ს",
       "name": "sani სანი",
       "sound": "s",
+      "translit": "s",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴑ through the Nuskhuri minuscule ⴑ.",
       "practice": [
         "ს"
       ]
@@ -173,6 +211,8 @@
       "lower": "ტ",
       "name": "t'ari ტარი",
       "sound": "t' (ejective)",
+      "translit": "t'",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴒ through the Nuskhuri minuscule ⴒ.",
       "practice": [
         "ტ"
       ]
@@ -182,6 +222,8 @@
       "lower": "უ",
       "name": "uni უნი",
       "sound": "u",
+      "translit": "u",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴓ through the Nuskhuri minuscule ⴓ.",
       "practice": [
         "უ"
       ]
@@ -191,6 +233,8 @@
       "lower": "ფ",
       "name": "pari ფარი",
       "sound": "p (aspirated)",
+      "translit": "p",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴔ through the Nuskhuri minuscule ⴔ.",
       "practice": [
         "ფ"
       ]
@@ -200,6 +244,8 @@
       "lower": "ქ",
       "name": "kani ქანი",
       "sound": "k (aspirated)",
+      "translit": "k",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴕ through the Nuskhuri minuscule ⴕ.",
       "practice": [
         "ქ"
       ]
@@ -209,6 +255,8 @@
       "lower": "ღ",
       "name": "ghani ღანი",
       "sound": "gh",
+      "translit": "gh",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴖ through the Nuskhuri minuscule ⴖ.",
       "practice": [
         "ღ"
       ]
@@ -218,6 +266,8 @@
       "lower": "ყ",
       "name": "q'ari ყარი",
       "sound": "q' (uvular ejective)",
+      "translit": "q'",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴗ through the Nuskhuri minuscule ⴗ.",
       "practice": [
         "ყ"
       ]
@@ -227,6 +277,8 @@
       "lower": "შ",
       "name": "shini შინი",
       "sound": "sh",
+      "translit": "sh",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴘ through the Nuskhuri minuscule ⴘ.",
       "practice": [
         "შ"
       ]
@@ -236,6 +288,8 @@
       "lower": "ჩ",
       "name": "chini ჩინი",
       "sound": "ch (aspirated)",
+      "translit": "ch",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴙ through the Nuskhuri minuscule ⴙ.",
       "practice": [
         "ჩ"
       ]
@@ -245,6 +299,8 @@
       "lower": "ც",
       "name": "tsani ცანი",
       "sound": "ts (aspirated)",
+      "translit": "ts",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴚ through the Nuskhuri minuscule ⴚ.",
       "practice": [
         "ც"
       ]
@@ -254,6 +310,8 @@
       "lower": "ძ",
       "name": "dzili ძილი",
       "sound": "dz",
+      "translit": "dz",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴛ through the Nuskhuri minuscule ⴛ.",
       "practice": [
         "ძ"
       ]
@@ -263,6 +321,8 @@
       "lower": "წ",
       "name": "ts'ili წილი",
       "sound": "ts' (ejective)",
+      "translit": "ts'",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴜ through the Nuskhuri minuscule ⴜ.",
       "practice": [
         "წ"
       ]
@@ -272,6 +332,8 @@
       "lower": "ჭ",
       "name": "ch'ari ჭარი",
       "sound": "ch' (ejective)",
+      "translit": "ch'",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴝ through the Nuskhuri minuscule ⴝ.",
       "practice": [
         "ჭ"
       ]
@@ -281,6 +343,8 @@
       "lower": "ხ",
       "name": "khani ხანი",
       "sound": "kh",
+      "translit": "kh",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴞ through the Nuskhuri minuscule ⴞ.",
       "practice": [
         "ხ"
       ]
@@ -290,6 +354,8 @@
       "lower": "ჯ",
       "name": "jani ჯანი",
       "sound": "j",
+      "translit": "j",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴟ through the Nuskhuri minuscule ⴟ.",
       "practice": [
         "ჯ"
       ]
@@ -299,6 +365,8 @@
       "lower": "ჰ",
       "name": "hae ჰაე",
       "sound": "h",
+      "translit": "h",
+      "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴠ through the Nuskhuri minuscule ⴠ.",
       "practice": [
         "ჰ"
       ]
@@ -306,12 +374,15 @@
   ],
   "supplement": {
     "title": "Obsolete letters (Old Georgian)",
+    "translit_system": "Not covered by the 2002 national system; conventional values of Old Georgian studies",
     "letters": [
       {
         "upper": "",
         "lower": "ჱ",
         "name": "he",
         "sound": "ey (ē)",
+        "translit": "ē",
+        "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴡ through the Nuskhuri minuscule ⴡ. No longer used in modern Georgian spelling.",
         "practice": [
           "ჱ"
         ]
@@ -321,6 +392,8 @@
         "lower": "ჲ",
         "name": "hie",
         "sound": "y",
+        "translit": "y",
+        "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴢ through the Nuskhuri minuscule ⴢ. No longer used in modern Georgian spelling.",
         "practice": [
           "ჲ"
         ]
@@ -330,6 +403,8 @@
         "lower": "ჳ",
         "name": "vie",
         "sound": "wi",
+        "translit": "wi",
+        "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴣ through the Nuskhuri minuscule ⴣ. No longer used in modern Georgian spelling.",
         "practice": [
           "ჳ"
         ]
@@ -339,6 +414,8 @@
         "lower": "ჴ",
         "name": "qar",
         "sound": "q (uvular)",
+        "translit": "q",
+        "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴤ through the Nuskhuri minuscule ⴤ. No longer used in modern Georgian spelling.",
         "practice": [
           "ჴ"
         ]
@@ -348,6 +425,8 @@
         "lower": "ჵ",
         "name": "hoe",
         "sound": "ō",
+        "translit": "ō",
+        "formation": "Mkhedruli letter, descended from the Asomtavruli capital Ⴥ through the Nuskhuri minuscule ⴥ. No longer used in modern Georgian spelling.",
         "practice": [
           "ჵ"
         ]

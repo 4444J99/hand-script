@@ -5,12 +5,16 @@
  "order": 7,
  "font": "'Devanagari MT','Kohinoor Devanagari',serif",
  "reason": "Sanskrit and Hindi: vowels and consonants",
+ "translit_system": "IAST (International Alphabet of Sanskrit Transliteration, Geneva 1894); ISO 15919:2001 differs only for ṛ (r̥)",
+ "word_division": "space",
  "letters": [
   {
    "upper": "",
    "lower": "अ",
    "name": "vowel a",
    "sound": "a",
+   "translit": "a",
+   "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is not written, since every consonant letter carries it.",
    "practice": [
     "अ"
    ]
@@ -20,6 +24,8 @@
    "lower": "आ",
    "name": "vowel ā",
    "sound": "ā",
+   "translit": "ā",
+   "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ा (का).",
    "practice": [
     "आ"
    ]
@@ -29,6 +35,8 @@
    "lower": "इ",
    "name": "vowel i",
    "sound": "i",
+   "translit": "i",
+   "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ि (कि).",
    "practice": [
     "इ"
    ]
@@ -38,6 +46,8 @@
    "lower": "ई",
    "name": "vowel ī",
    "sound": "ī",
+   "translit": "ī",
+   "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ी (की).",
    "practice": [
     "ई"
    ]
@@ -47,6 +57,8 @@
    "lower": "उ",
    "name": "vowel u",
    "sound": "u",
+   "translit": "u",
+   "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ु (कु).",
    "practice": [
     "उ"
    ]
@@ -56,6 +68,8 @@
    "lower": "ऊ",
    "name": "vowel ū",
    "sound": "ū",
+   "translit": "ū",
+   "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ू (कू).",
    "practice": [
     "ऊ"
    ]
@@ -65,6 +79,8 @@
    "lower": "ऋ",
    "name": "vowel ṛ",
    "sound": "ṛ",
+   "translit": "ṛ",
+   "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ृ (कृ).",
    "practice": [
     "ऋ"
    ]
@@ -74,6 +90,8 @@
    "lower": "ए",
    "name": "vowel e",
    "sound": "e",
+   "translit": "e",
+   "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign े (के).",
    "practice": [
     "ए"
    ]
@@ -83,6 +101,8 @@
    "lower": "ऐ",
    "name": "vowel ai",
    "sound": "ai",
+   "translit": "ai",
+   "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ै (कै).",
    "practice": [
     "ऐ"
    ]
@@ -92,6 +112,8 @@
    "lower": "ओ",
    "name": "vowel o",
    "sound": "o",
+   "translit": "o",
+   "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ो (को).",
    "practice": [
     "ओ"
    ]
@@ -101,6 +123,8 @@
    "lower": "औ",
    "name": "vowel au",
    "sound": "au",
+   "translit": "au",
+   "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ौ (कौ).",
    "practice": [
     "औ"
    ]
@@ -110,6 +134,8 @@
    "lower": "क",
    "name": "ka",
    "sound": "ka",
+   "translit": "ka",
+   "formation": "Written with its vertical stroke through the middle of the body, then the headline (shirorekha).",
    "practice": [
     "क"
    ]
@@ -119,6 +145,8 @@
    "lower": "ख",
    "name": "kha",
    "sound": "kha",
+   "translit": "kha",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "ख"
    ]
@@ -128,6 +156,8 @@
    "lower": "ग",
    "name": "ga",
    "sound": "ga",
+   "translit": "ga",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "ग"
    ]
@@ -137,6 +167,8 @@
    "lower": "घ",
    "name": "gha",
    "sound": "gha",
+   "translit": "gha",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "घ"
    ]
@@ -146,6 +178,8 @@
    "lower": "ङ",
    "name": "ṅa",
    "sound": "ṅa",
+   "translit": "ṅa",
+   "formation": "Written with no vertical stroke: the body hangs from the headline (shirorekha); in a conjunct it takes the virama or is stacked.",
    "practice": [
     "ङ"
    ]
@@ -155,6 +189,8 @@
    "lower": "च",
    "name": "ca",
    "sound": "ca",
+   "translit": "ca",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "च"
    ]
@@ -164,6 +200,8 @@
    "lower": "छ",
    "name": "cha",
    "sound": "cha",
+   "translit": "cha",
+   "formation": "Written with no vertical stroke: the body hangs from the headline (shirorekha); in a conjunct it takes the virama or is stacked.",
    "practice": [
     "छ"
    ]
@@ -173,6 +211,8 @@
    "lower": "ज",
    "name": "ja",
    "sound": "ja",
+   "translit": "ja",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "ज"
    ]
@@ -182,6 +222,8 @@
    "lower": "झ",
    "name": "jha",
    "sound": "jha",
+   "translit": "jha",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "झ"
    ]
@@ -191,6 +233,8 @@
    "lower": "ञ",
    "name": "ña",
    "sound": "ña",
+   "translit": "ña",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "ञ"
    ]
@@ -200,6 +244,8 @@
    "lower": "ट",
    "name": "ṭa",
    "sound": "ṭa",
+   "translit": "ṭa",
+   "formation": "Written with no vertical stroke: the body hangs from the headline (shirorekha); in a conjunct it takes the virama or is stacked.",
    "practice": [
     "ट"
    ]
@@ -209,6 +255,8 @@
    "lower": "ठ",
    "name": "ṭha",
    "sound": "ṭha",
+   "translit": "ṭha",
+   "formation": "Written with no vertical stroke: the body hangs from the headline (shirorekha); in a conjunct it takes the virama or is stacked.",
    "practice": [
     "ठ"
    ]
@@ -218,6 +266,8 @@
    "lower": "ड",
    "name": "ḍa",
    "sound": "ḍa",
+   "translit": "ḍa",
+   "formation": "Written with no vertical stroke: the body hangs from the headline (shirorekha); in a conjunct it takes the virama or is stacked.",
    "practice": [
     "ड"
    ]
@@ -227,6 +277,8 @@
    "lower": "ढ",
    "name": "ḍha",
    "sound": "ḍha",
+   "translit": "ḍha",
+   "formation": "Written with no vertical stroke: the body hangs from the headline (shirorekha); in a conjunct it takes the virama or is stacked.",
    "practice": [
     "ढ"
    ]
@@ -236,6 +288,8 @@
    "lower": "ण",
    "name": "ṇa",
    "sound": "ṇa",
+   "translit": "ṇa",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "ण"
    ]
@@ -245,6 +299,8 @@
    "lower": "त",
    "name": "ta",
    "sound": "ta",
+   "translit": "ta",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "त"
    ]
@@ -254,6 +310,8 @@
    "lower": "थ",
    "name": "tha",
    "sound": "tha",
+   "translit": "tha",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "थ"
    ]
@@ -263,6 +321,8 @@
    "lower": "द",
    "name": "da",
    "sound": "da",
+   "translit": "da",
+   "formation": "Written with no vertical stroke: the body hangs from the headline (shirorekha); in a conjunct it takes the virama or is stacked.",
    "practice": [
     "द"
    ]
@@ -272,6 +332,8 @@
    "lower": "ध",
    "name": "dha",
    "sound": "dha",
+   "translit": "dha",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "ध"
    ]
@@ -281,6 +343,8 @@
    "lower": "न",
    "name": "na",
    "sound": "na",
+   "translit": "na",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "न"
    ]
@@ -290,6 +354,8 @@
    "lower": "प",
    "name": "pa",
    "sound": "pa",
+   "translit": "pa",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "प"
    ]
@@ -299,6 +365,8 @@
    "lower": "फ",
    "name": "pha",
    "sound": "pha",
+   "translit": "pha",
+   "formation": "Written with its vertical stroke through the middle of the body, then the headline (shirorekha).",
    "practice": [
     "फ"
    ]
@@ -308,6 +376,8 @@
    "lower": "ब",
    "name": "ba",
    "sound": "ba",
+   "translit": "ba",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "ब"
    ]
@@ -317,6 +387,8 @@
    "lower": "भ",
    "name": "bha",
    "sound": "bha",
+   "translit": "bha",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "भ"
    ]
@@ -326,6 +398,8 @@
    "lower": "म",
    "name": "ma",
    "sound": "ma",
+   "translit": "ma",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "म"
    ]
@@ -335,6 +409,8 @@
    "lower": "य",
    "name": "ya",
    "sound": "ya",
+   "translit": "ya",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "य"
    ]
@@ -344,6 +420,8 @@
    "lower": "र",
    "name": "ra",
    "sound": "ra",
+   "translit": "ra",
+   "formation": "Written with no vertical stroke: the body hangs from the headline (shirorekha); in a conjunct it takes the virama or is stacked.",
    "practice": [
     "र"
    ]
@@ -353,6 +431,8 @@
    "lower": "ल",
    "name": "la",
    "sound": "la",
+   "translit": "la",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "ल"
    ]
@@ -362,6 +442,8 @@
    "lower": "व",
    "name": "va",
    "sound": "va",
+   "translit": "va",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "व"
    ]
@@ -371,6 +453,8 @@
    "lower": "श",
    "name": "śa",
    "sound": "śa",
+   "translit": "śa",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "श"
    ]
@@ -380,6 +464,8 @@
    "lower": "ष",
    "name": "ṣa",
    "sound": "ṣa",
+   "translit": "ṣa",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "ष"
    ]
@@ -389,6 +475,8 @@
    "lower": "स",
    "name": "sa",
    "sound": "sa",
+   "translit": "sa",
+   "formation": "Written body first, then the full-height vertical stroke on the right, then the headline (shirorekha); in a conjunct its half form drops the vertical stroke.",
    "practice": [
     "स"
    ]
@@ -398,11 +486,29 @@
    "lower": "ह",
    "name": "ha",
    "sound": "ha",
+   "translit": "ha",
+   "formation": "Written with no vertical stroke: the body hangs from the headline (shirorekha); in a conjunct it takes the virama or is stacked.",
    "practice": [
     "ह"
    ]
   }
  ],
+ "supplement": {
+  "title": "Vedic letter",
+  "letters": [
+   {
+    "upper": "",
+    "lower": "ळ",
+    "name": "ḷa",
+    "sound": "ḷ (retroflex lateral)",
+    "translit": "ḷa",
+    "formation": "Written below the headline (shirorekha) like the other consonants; the Rigveda writes it for ḍ between vowels (agním īḷe), and Marathi keeps it as a letter.",
+    "practice": [
+     "ळ"
+    ]
+   }
+  ]
+ },
  "copy_lines": [
   {
    "source": "Rigveda 1.1.1 (padas a-b)",

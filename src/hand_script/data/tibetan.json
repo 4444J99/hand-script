@@ -5,12 +5,16 @@
   "order": 20,
   "font": "'Noto Serif Tibetan','Jomolhari','Microsoft Himalaya',serif",
   "reason": "Tibetan U-chen ('headed') script: 30 consonants in four-letter rows, each with the inherent vowel a, hung from a head-line. Syllables are built as vertical stacks and separated by the tsheg dot. Names and sounds use Wylie transliteration of Classical Tibetan spelling.",
+  "translit_system": "Extended Wylie transliteration (Tibetan and Himalayan Library), after T. Wylie, Harvard Journal of Asiatic Studies 22 (1959)",
+  "word_division": "none",
   "letters": [
     {
       "upper": "",
       "lower": "ཀ",
       "name": "ka",
       "sound": "k (unaspirated)",
+      "translit": "ka",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྐ.",
       "practice": [
         "ཀ"
       ]
@@ -20,6 +24,8 @@
       "lower": "ཁ",
       "name": "kha",
       "sound": "kh (aspirated)",
+      "translit": "kha",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྑ.",
       "practice": [
         "ཁ"
       ]
@@ -29,6 +35,8 @@
       "lower": "ག",
       "name": "ga",
       "sound": "g",
+      "translit": "ga",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྒ.",
       "practice": [
         "ག"
       ]
@@ -38,6 +46,8 @@
       "lower": "ང",
       "name": "nga",
       "sound": "ng /ŋ/",
+      "translit": "nga",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྔ.",
       "practice": [
         "ང"
       ]
@@ -47,6 +57,8 @@
       "lower": "ཅ",
       "name": "ca",
       "sound": "c (unaspirated ch)",
+      "translit": "ca",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྕ.",
       "practice": [
         "ཅ"
       ]
@@ -56,6 +68,8 @@
       "lower": "ཆ",
       "name": "cha",
       "sound": "ch (aspirated)",
+      "translit": "cha",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྖ.",
       "practice": [
         "ཆ"
       ]
@@ -65,6 +79,8 @@
       "lower": "ཇ",
       "name": "ja",
       "sound": "j",
+      "translit": "ja",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྗ.",
       "practice": [
         "ཇ"
       ]
@@ -74,6 +90,8 @@
       "lower": "ཉ",
       "name": "nya",
       "sound": "ny /ɲ/",
+      "translit": "nya",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྙ.",
       "practice": [
         "ཉ"
       ]
@@ -83,6 +101,8 @@
       "lower": "ཏ",
       "name": "ta",
       "sound": "t (unaspirated)",
+      "translit": "ta",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྟ.",
       "practice": [
         "ཏ"
       ]
@@ -92,6 +112,8 @@
       "lower": "ཐ",
       "name": "tha",
       "sound": "th (aspirated)",
+      "translit": "tha",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྠ.",
       "practice": [
         "ཐ"
       ]
@@ -101,6 +123,8 @@
       "lower": "ད",
       "name": "da",
       "sound": "d",
+      "translit": "da",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྡ.",
       "practice": [
         "ད"
       ]
@@ -110,6 +134,8 @@
       "lower": "ན",
       "name": "na",
       "sound": "n",
+      "translit": "na",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྣ.",
       "practice": [
         "ན"
       ]
@@ -119,6 +145,8 @@
       "lower": "པ",
       "name": "pa",
       "sound": "p (unaspirated)",
+      "translit": "pa",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྤ.",
       "practice": [
         "པ"
       ]
@@ -128,6 +156,8 @@
       "lower": "ཕ",
       "name": "pha",
       "sound": "ph (aspirated)",
+      "translit": "pha",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྥ.",
       "practice": [
         "ཕ"
       ]
@@ -137,6 +167,8 @@
       "lower": "བ",
       "name": "ba",
       "sound": "b",
+      "translit": "ba",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྦ.",
       "practice": [
         "བ"
       ]
@@ -146,6 +178,8 @@
       "lower": "མ",
       "name": "ma",
       "sound": "m",
+      "translit": "ma",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྨ.",
       "practice": [
         "མ"
       ]
@@ -155,6 +189,8 @@
       "lower": "ཙ",
       "name": "tsa",
       "sound": "ts (unaspirated)",
+      "translit": "tsa",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྩ.",
       "practice": [
         "ཙ"
       ]
@@ -164,6 +200,8 @@
       "lower": "ཚ",
       "name": "tsha",
       "sound": "tsh (aspirated)",
+      "translit": "tsha",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྪ.",
       "practice": [
         "ཚ"
       ]
@@ -173,6 +211,8 @@
       "lower": "ཛ",
       "name": "dza",
       "sound": "dz",
+      "translit": "dza",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྫ.",
       "practice": [
         "ཛ"
       ]
@@ -182,6 +222,8 @@
       "lower": "ཝ",
       "name": "wa",
       "sound": "w",
+      "translit": "wa",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྭ (wa-zur).",
       "practice": [
         "ཝ"
       ]
@@ -191,6 +233,8 @@
       "lower": "ཞ",
       "name": "zha",
       "sound": "zh /ʑ/",
+      "translit": "zha",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྮ.",
       "practice": [
         "ཞ"
       ]
@@ -200,6 +244,8 @@
       "lower": "ཟ",
       "name": "za",
       "sound": "z",
+      "translit": "za",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྯ.",
       "practice": [
         "ཟ"
       ]
@@ -209,6 +255,8 @@
       "lower": "འ",
       "name": "'a (a-chung)",
       "sound": "vowel carrier, no consonant (Wylie ')",
+      "translit": "'a",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྰ.",
       "practice": [
         "འ"
       ]
@@ -218,6 +266,8 @@
       "lower": "ཡ",
       "name": "ya",
       "sound": "y",
+      "translit": "ya",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྱ (ya-btags).",
       "practice": [
         "ཡ"
       ]
@@ -227,6 +277,8 @@
       "lower": "ར",
       "name": "ra",
       "sound": "r",
+      "translit": "ra",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྲ (ra-btags).",
       "practice": [
         "ར"
       ]
@@ -236,6 +288,8 @@
       "lower": "ལ",
       "name": "la",
       "sound": "l",
+      "translit": "la",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ླ (la-btags).",
       "practice": [
         "ལ"
       ]
@@ -245,6 +299,8 @@
       "lower": "ཤ",
       "name": "sha",
       "sound": "sh /ɕ/",
+      "translit": "sha",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྴ.",
       "practice": [
         "ཤ"
       ]
@@ -254,6 +310,8 @@
       "lower": "ས",
       "name": "sa",
       "sound": "s",
+      "translit": "sa",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྶ.",
       "practice": [
         "ས"
       ]
@@ -263,6 +321,8 @@
       "lower": "ཧ",
       "name": "ha",
       "sound": "h",
+      "translit": "ha",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྷ.",
       "practice": [
         "ཧ"
       ]
@@ -272,6 +332,8 @@
       "lower": "ཨ",
       "name": "a",
       "sound": "vowel carrier, glottal onset",
+      "translit": "a",
+      "formation": "U-chen letter hanging from the head line; written under a superscribed or head letter it takes its subjoined form ྸ.",
       "practice": [
         "ཨ"
       ]

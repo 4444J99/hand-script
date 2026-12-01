@@ -5,12 +5,16 @@
   "order": 12,
   "font": "'Noto Serif CJK KR','Noto Serif KR','Nanum Myeongjo','Batang','Apple SD Gothic Neo',serif",
   "reason": "Korean featural alphabet promulgated by King Sejong (Hunminjeongeum, 1446): 14 basic consonants and 10 basic vowels, built into square syllable blocks. Letter names are the South Korean ones.",
+  "translit_system": "Revised Romanization of Korean (Ministry of Culture and Tourism, Republic of Korea, 2000)",
+  "word_division": "space",
   "letters": [
     {
       "upper": "",
       "lower": "ㄱ",
       "name": "giyeok",
       "sound": "g / k",
+      "translit": "g / k",
+      "formation": "Basic consonant: the root of the tongue closing the throat (Hunminjeongeum Haerye, 1446).",
       "practice": [
         "ㄱ"
       ]
@@ -20,6 +24,8 @@
       "lower": "ㄴ",
       "name": "nieun",
       "sound": "n",
+      "translit": "n",
+      "formation": "Basic consonant: the tongue touching the ridge behind the upper teeth (Haerye, 1446).",
       "practice": [
         "ㄴ"
       ]
@@ -29,6 +35,8 @@
       "lower": "ㄷ",
       "name": "digeut",
       "sound": "d / t",
+      "translit": "d / t",
+      "formation": "ㄴ with a stroke added on top, for a stronger sound (Haerye, 1446).",
       "practice": [
         "ㄷ"
       ]
@@ -38,6 +46,8 @@
       "lower": "ㄹ",
       "name": "rieul",
       "sound": "r / l",
+      "translit": "r / l",
+      "formation": "A shape of its own, not made by adding strokes, for the flap of the tongue (Haerye, 1446).",
       "practice": [
         "ㄹ"
       ]
@@ -47,6 +57,8 @@
       "lower": "ㅁ",
       "name": "mieum",
       "sound": "m",
+      "translit": "m",
+      "formation": "Basic consonant: the shape of the mouth (Haerye, 1446).",
       "practice": [
         "ㅁ"
       ]
@@ -56,6 +68,8 @@
       "lower": "ㅂ",
       "name": "bieup",
       "sound": "b / p",
+      "translit": "b / p",
+      "formation": "ㅁ with strokes added, for a stronger sound (Haerye, 1446).",
       "practice": [
         "ㅂ"
       ]
@@ -65,6 +79,8 @@
       "lower": "ㅅ",
       "name": "siot",
       "sound": "s",
+      "translit": "s",
+      "formation": "Basic consonant: the shape of a tooth (Haerye, 1446).",
       "practice": [
         "ㅅ"
       ]
@@ -74,6 +90,8 @@
       "lower": "ㅇ",
       "name": "ieung",
       "sound": "silent as initial; ng as final",
+      "translit": "(none as an initial) / ng",
+      "formation": "Basic consonant: the shape of the throat (Haerye, 1446).",
       "practice": [
         "ㅇ"
       ]
@@ -83,6 +101,8 @@
       "lower": "ㅈ",
       "name": "jieut",
       "sound": "j",
+      "translit": "j",
+      "formation": "ㅅ with a stroke added on top (Haerye, 1446).",
       "practice": [
         "ㅈ"
       ]
@@ -92,6 +112,8 @@
       "lower": "ㅊ",
       "name": "chieut",
       "sound": "ch",
+      "translit": "ch",
+      "formation": "ㅈ with a further stroke on top, for the aspirated sound (Haerye, 1446).",
       "practice": [
         "ㅊ"
       ]
@@ -101,6 +123,8 @@
       "lower": "ㅋ",
       "name": "kieuk",
       "sound": "k (aspirated)",
+      "translit": "k",
+      "formation": "ㄱ with a stroke added, for the aspirated sound (Haerye, 1446).",
       "practice": [
         "ㅋ"
       ]
@@ -110,6 +134,8 @@
       "lower": "ㅌ",
       "name": "tieut",
       "sound": "t (aspirated)",
+      "translit": "t",
+      "formation": "ㄷ with a stroke added, for the aspirated sound (Haerye, 1446).",
       "practice": [
         "ㅌ"
       ]
@@ -119,6 +145,8 @@
       "lower": "ㅍ",
       "name": "pieup",
       "sound": "p (aspirated)",
+      "translit": "p",
+      "formation": "ㅂ reshaped with added strokes, for the aspirated sound (Haerye, 1446).",
       "practice": [
         "ㅍ"
       ]
@@ -128,6 +156,8 @@
       "lower": "ㅎ",
       "name": "hieut",
       "sound": "h",
+      "translit": "h",
+      "formation": "ㅇ with strokes added on top, by way of the obsolete ㆆ (Haerye, 1446).",
       "practice": [
         "ㅎ"
       ]
@@ -137,6 +167,8 @@
       "lower": "ㅏ",
       "name": "a",
       "sound": "a",
+      "translit": "a",
+      "formation": "ㅣ with the dot of heaven (now a short stroke) on its right (Haerye, 1446).",
       "practice": [
         "ㅏ"
       ]
@@ -146,6 +178,8 @@
       "lower": "ㅑ",
       "name": "ya",
       "sound": "ya",
+      "translit": "ya",
+      "formation": "ㅣ with two dots (now short strokes) on its right (Haerye, 1446).",
       "practice": [
         "ㅑ"
       ]
@@ -155,6 +189,8 @@
       "lower": "ㅓ",
       "name": "eo",
       "sound": "eo (open o, as in 'cot')",
+      "translit": "eo",
+      "formation": "ㅣ with the dot (now a short stroke) on its left (Haerye, 1446).",
       "practice": [
         "ㅓ"
       ]
@@ -164,6 +200,8 @@
       "lower": "ㅕ",
       "name": "yeo",
       "sound": "yeo",
+      "translit": "yeo",
+      "formation": "ㅣ with two dots (now short strokes) on its left (Haerye, 1446).",
       "practice": [
         "ㅕ"
       ]
@@ -173,6 +211,8 @@
       "lower": "ㅗ",
       "name": "o",
       "sound": "o",
+      "translit": "o",
+      "formation": "ㅡ with the dot (now a short stroke) above it (Haerye, 1446).",
       "practice": [
         "ㅗ"
       ]
@@ -182,6 +222,8 @@
       "lower": "ㅛ",
       "name": "yo",
       "sound": "yo",
+      "translit": "yo",
+      "formation": "ㅡ with two dots (now short strokes) above it (Haerye, 1446).",
       "practice": [
         "ㅛ"
       ]
@@ -191,6 +233,8 @@
       "lower": "ㅜ",
       "name": "u",
       "sound": "u",
+      "translit": "u",
+      "formation": "ㅡ with the dot (now a short stroke) below it (Haerye, 1446).",
       "practice": [
         "ㅜ"
       ]
@@ -200,6 +244,8 @@
       "lower": "ㅠ",
       "name": "yu",
       "sound": "yu",
+      "translit": "yu",
+      "formation": "ㅡ with two dots (now short strokes) below it (Haerye, 1446).",
       "practice": [
         "ㅠ"
       ]
@@ -209,6 +255,8 @@
       "lower": "ㅡ",
       "name": "eu",
       "sound": "eu (unrounded u)",
+      "translit": "eu",
+      "formation": "Basic vowel: a flat stroke, for earth (Haerye, 1446).",
       "practice": [
         "ㅡ"
       ]
@@ -218,6 +266,8 @@
       "lower": "ㅣ",
       "name": "i",
       "sound": "i",
+      "translit": "i",
+      "formation": "Basic vowel: an upright stroke, for man (Haerye, 1446).",
       "practice": [
         "ㅣ"
       ]
@@ -232,6 +282,8 @@
           "lower": "ㄲ",
           "name": "ssang-giyeok",
           "sound": "kk (tense)",
+          "translit": "kk",
+          "formation": "ㄱ written twice side by side, for the tense sound.",
           "practice": [
             "ㄲ"
           ]
@@ -241,6 +293,8 @@
           "lower": "ㄸ",
           "name": "ssang-digeut",
           "sound": "tt (tense)",
+          "translit": "tt",
+          "formation": "ㄷ written twice side by side, for the tense sound.",
           "practice": [
             "ㄸ"
           ]
@@ -250,6 +304,8 @@
           "lower": "ㅃ",
           "name": "ssang-bieup",
           "sound": "pp (tense)",
+          "translit": "pp",
+          "formation": "ㅂ written twice side by side, for the tense sound.",
           "practice": [
             "ㅃ"
           ]
@@ -259,6 +315,8 @@
           "lower": "ㅆ",
           "name": "ssang-siot",
           "sound": "ss (tense)",
+          "translit": "ss",
+          "formation": "ㅅ written twice side by side, for the tense sound.",
           "practice": [
             "ㅆ"
           ]
@@ -268,6 +326,8 @@
           "lower": "ㅉ",
           "name": "ssang-jieut",
           "sound": "jj (tense)",
+          "translit": "jj",
+          "formation": "ㅈ written twice side by side, for the tense sound.",
           "practice": [
             "ㅉ"
           ]
@@ -277,6 +337,8 @@
           "lower": "ㅐ",
           "name": "ae",
           "sound": "ae = ㅏ + ㅣ",
+          "translit": "ae",
+          "formation": "Compound vowel: ㅏ + ㅣ written as one vowel.",
           "practice": [
             "ㅐ"
           ]
@@ -286,6 +348,8 @@
           "lower": "ㅒ",
           "name": "yae",
           "sound": "yae = ㅑ + ㅣ",
+          "translit": "yae",
+          "formation": "Compound vowel: ㅑ + ㅣ written as one vowel.",
           "practice": [
             "ㅒ"
           ]
@@ -295,6 +359,8 @@
           "lower": "ㅔ",
           "name": "e",
           "sound": "e = ㅓ + ㅣ",
+          "translit": "e",
+          "formation": "Compound vowel: ㅓ + ㅣ written as one vowel.",
           "practice": [
             "ㅔ"
           ]
@@ -304,6 +370,8 @@
           "lower": "ㅖ",
           "name": "ye",
           "sound": "ye = ㅕ + ㅣ",
+          "translit": "ye",
+          "formation": "Compound vowel: ㅕ + ㅣ written as one vowel.",
           "practice": [
             "ㅖ"
           ]
@@ -313,6 +381,8 @@
           "lower": "ㅘ",
           "name": "wa",
           "sound": "wa = ㅗ + ㅏ",
+          "translit": "wa",
+          "formation": "Compound vowel: ㅗ + ㅏ written as one vowel.",
           "practice": [
             "ㅘ"
           ]
@@ -322,6 +392,8 @@
           "lower": "ㅙ",
           "name": "wae",
           "sound": "wae = ㅗ + ㅐ",
+          "translit": "wae",
+          "formation": "Compound vowel: ㅗ + ㅐ written as one vowel.",
           "practice": [
             "ㅙ"
           ]
@@ -331,6 +403,8 @@
           "lower": "ㅚ",
           "name": "oe",
           "sound": "oe = ㅗ + ㅣ",
+          "translit": "oe",
+          "formation": "Compound vowel: ㅗ + ㅣ written as one vowel.",
           "practice": [
             "ㅚ"
           ]
@@ -340,6 +414,8 @@
           "lower": "ㅝ",
           "name": "wo",
           "sound": "wo = ㅜ + ㅓ",
+          "translit": "wo",
+          "formation": "Compound vowel: ㅜ + ㅓ written as one vowel.",
           "practice": [
             "ㅝ"
           ]
@@ -349,6 +425,8 @@
           "lower": "ㅞ",
           "name": "we",
           "sound": "we = ㅜ + ㅔ",
+          "translit": "we",
+          "formation": "Compound vowel: ㅜ + ㅔ written as one vowel.",
           "practice": [
             "ㅞ"
           ]
@@ -358,6 +436,8 @@
           "lower": "ㅟ",
           "name": "wi",
           "sound": "wi = ㅜ + ㅣ",
+          "translit": "wi",
+          "formation": "Compound vowel: ㅜ + ㅣ written as one vowel.",
           "practice": [
             "ㅟ"
           ]
@@ -367,6 +447,8 @@
           "lower": "ㅢ",
           "name": "ui",
           "sound": "ui = ㅡ + ㅣ",
+          "translit": "ui",
+          "formation": "Compound vowel: ㅡ + ㅣ written as one vowel.",
           "practice": [
             "ㅢ"
           ]
@@ -381,6 +463,8 @@
           "lower": "아",
           "name": "아",
           "sound": "ㅇ + ㅏ",
+          "translit": "a",
+          "formation": "Syllable block of ㅇ + ㅏ; vowel-initial syllable: silent ㅇ holds the initial slot.",
           "practice": [
             "아"
           ]
@@ -390,6 +474,8 @@
           "lower": "가",
           "name": "가",
           "sound": "ㄱ + ㅏ",
+          "translit": "ga",
+          "formation": "Syllable block of ㄱ + ㅏ; vertical vowel: to the right of the initial.",
           "practice": [
             "가"
           ]
@@ -399,6 +485,8 @@
           "lower": "고",
           "name": "고",
           "sound": "ㄱ + ㅗ",
+          "translit": "go",
+          "formation": "Syllable block of ㄱ + ㅗ; horizontal vowel: below the initial.",
           "practice": [
             "고"
           ]
@@ -408,6 +496,8 @@
           "lower": "과",
           "name": "과",
           "sound": "ㄱ + ㅘ",
+          "translit": "gwa",
+          "formation": "Syllable block of ㄱ + ㅘ; compound vowel: horizontal part below, vertical part right.",
           "practice": [
             "과"
           ]
@@ -417,6 +507,8 @@
           "lower": "각",
           "name": "각",
           "sound": "ㄱ + ㅏ + ㄱ",
+          "translit": "gak",
+          "formation": "Syllable block of ㄱ + ㅏ + ㄱ; final consonant (batchim) across the bottom.",
           "practice": [
             "각"
           ]
@@ -426,6 +518,8 @@
           "lower": "곡",
           "name": "곡",
           "sound": "ㄱ + ㅗ + ㄱ",
+          "translit": "gok",
+          "formation": "Syllable block of ㄱ + ㅗ + ㄱ; horizontal vowel stacked between initial and final.",
           "practice": [
             "곡"
           ]
@@ -435,6 +529,8 @@
           "lower": "한",
           "name": "한",
           "sound": "ㅎ + ㅏ + ㄴ",
+          "translit": "han",
+          "formation": "Syllable block of ㅎ + ㅏ + ㄴ; initial, vertical vowel, final.",
           "practice": [
             "한"
           ]
@@ -444,6 +540,8 @@
           "lower": "글",
           "name": "글",
           "sound": "ㄱ + ㅡ + ㄹ",
+          "translit": "geul",
+          "formation": "Syllable block of ㄱ + ㅡ + ㄹ; three stacked rows.",
           "practice": [
             "글"
           ]
@@ -453,6 +551,8 @@
           "lower": "닭",
           "name": "닭",
           "sound": "ㄷ + ㅏ + ㄺ",
+          "translit": "dak",
+          "formation": "Syllable block of ㄷ + ㅏ + ㄺ; double final consonant: both letters share the bottom.",
           "practice": [
             "닭"
           ]
@@ -462,8 +562,71 @@
           "lower": "괜",
           "name": "괜",
           "sound": "ㄱ + ㅙ + ㄴ",
+          "translit": "gwaen",
+          "formation": "Syllable block of ㄱ + ㅙ + ㄴ; wrapping compound vowel with a final.",
           "practice": [
             "괜"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Middle Korean letters of the copy lines, and final clusters",
+      "translit_system": "Yale romanization of Middle Korean (S. E. Martin, A Reference Grammar of Korean, 1992) for ㆍ ㆎ ㆁ; Revised Romanization for ㄼ",
+      "letters": [
+        {
+          "upper": "",
+          "lower": "ㆍ",
+          "name": "arae-a",
+          "sound": "a vowel of Middle Korean, probably /ʌ/; lost from the language",
+          "translit": "o",
+          "formation": "Basic vowel: a dot, for heaven; the dot in ㅏ ㅓ ㅗ ㅜ is the same sign (Haerye, 1446). Dropped from spelling in 1933.",
+          "practice": [
+            "ㆍ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㆎ",
+          "name": "arae-ae",
+          "sound": "ㆍ followed by i, in Middle Korean",
+          "translit": "oy",
+          "formation": "ㆍ followed by ㅣ, written as one vowel.",
+          "practice": [
+            "ㆎ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㆁ",
+          "name": "yet-ieung",
+          "sound": "ng (Middle Korean)",
+          "translit": "ng",
+          "formation": "ㅇ with a short stroke on top: in 1446 the letter for ng, kept apart from the silent ㅇ.",
+          "practice": [
+            "ㆁ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㄼ",
+          "name": "rieul-bieup",
+          "sound": "final l (or p), as in 여덟 'eight'",
+          "translit": "lb (written; pronounced l, as in 여덟 yeodeol)",
+          "formation": "ㄹ and ㅂ written side by side as one final consonant.",
+          "practice": [
+            "ㄼ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㅄ",
+          "name": "bieup-siot",
+          "sound": "final p, as in 없다 'not exist'",
+          "translit": "ps (written; pronounced p, as in 없다 eopda)",
+          "formation": "ㅂ and ㅅ written side by side as one final consonant.",
+          "practice": [
+            "ㅄ"
           ]
         }
       ]

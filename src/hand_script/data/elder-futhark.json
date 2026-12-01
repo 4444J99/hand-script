@@ -5,12 +5,16 @@
   "order": 18,
   "font": "'Noto Sans Runic','Segoe UI Historic',serif",
   "reason": "The 24 runes of the oldest Germanic inscriptions (2nd-8th c. AD), in three groups (ættir) of eight, named for the first six: f u þ a r k. Names are the reconstructed Proto-Germanic forms.",
+  "translit_system": "Standard runological transliteration, as in M. P. Barnes, Runes: A Handbook (Woodbridge, 2012)",
+  "word_division": "space",
   "letters": [
     {
       "upper": "",
       "lower": "ᚠ",
       "name": "fehu (wealth, cattle)",
       "sound": "f",
+      "translit": "f",
+      "formation": "A stave with two twigs rising to the right from its upper half. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 1,
       "unicode": "RUNIC LETTER FEHU FEOH FE F",
       "practice": [
@@ -22,6 +26,8 @@
       "lower": "ᚢ",
       "name": "ūruz (aurochs)",
       "sound": "u",
+      "translit": "u",
+      "formation": "A stave with a branch slanting from its top down to the right, nearly to the foot of the line. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 1,
       "unicode": "RUNIC LETTER URUZ UR U",
       "practice": [
@@ -33,6 +39,8 @@
       "lower": "ᚦ",
       "name": "þurisaz (giant)",
       "sound": "þ (th)",
+      "translit": "þ",
+      "formation": "A stave with a pointed bump (a triangle) on its right side at mid-height. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 1,
       "unicode": "RUNIC LETTER THURISAZ THURS THORN",
       "practice": [
@@ -44,6 +52,8 @@
       "lower": "ᚨ",
       "name": "ansuz (a god)",
       "sound": "a",
+      "translit": "a",
+      "formation": "A stave with two twigs slanting down to the right from its upper half. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 1,
       "unicode": "RUNIC LETTER ANSUZ A",
       "practice": [
@@ -55,6 +65,8 @@
       "lower": "ᚱ",
       "name": "raidō (riding)",
       "sound": "r",
+      "translit": "r",
+      "formation": "A stave with a pointed bowl at its upper right and a leg slanting from the bowl down to the right. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 1,
       "unicode": "RUNIC LETTER RAIDO RAD REID R",
       "practice": [
@@ -66,6 +78,8 @@
       "lower": "ᚲ",
       "name": "kaunan",
       "sound": "k",
+      "translit": "k",
+      "formation": "A small angle open to the right, set in the upper half of the line; it has no stave. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 1,
       "unicode": "RUNIC LETTER KAUNA",
       "practice": [
@@ -77,6 +91,8 @@
       "lower": "ᚷ",
       "name": "gebō (gift)",
       "sound": "g",
+      "translit": "g",
+      "formation": "Two diagonal strokes crossing (X); it has no stave. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 1,
       "unicode": "RUNIC LETTER GEBO GYFU G",
       "practice": [
@@ -88,6 +104,8 @@
       "lower": "ᚹ",
       "name": "wunjō (joy)",
       "sound": "w",
+      "translit": "w",
+      "formation": "A stave with a pointed flag (a triangle) at its upper right. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 1,
       "unicode": "RUNIC LETTER WUNJO WYNN W",
       "practice": [
@@ -99,6 +117,8 @@
       "lower": "ᚺ",
       "name": "hagalaz (hail)",
       "sound": "h",
+      "translit": "h",
+      "formation": "Two staves joined by a diagonal crossbar. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 2,
       "unicode": "RUNIC LETTER HAGLAZ H",
       "practice": [
@@ -110,6 +130,8 @@
       "lower": "ᚾ",
       "name": "naudiz (need)",
       "sound": "n",
+      "translit": "n",
+      "formation": "A stave crossed by a short diagonal twig at mid-height. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 2,
       "unicode": "RUNIC LETTER NAUDIZ NYD NAUD N",
       "practice": [
@@ -121,6 +143,8 @@
       "lower": "ᛁ",
       "name": "īsaz (ice)",
       "sound": "i",
+      "translit": "i",
+      "formation": "A single stave. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 2,
       "unicode": "RUNIC LETTER ISAZ IS ISS I",
       "practice": [
@@ -132,6 +156,8 @@
       "lower": "ᛃ",
       "name": "jēra (year)",
       "sound": "j",
+      "translit": "j",
+      "formation": "Two angles set against each other, offset one above the other; it has no stave. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 2,
       "unicode": "RUNIC LETTER JERAN J",
       "practice": [
@@ -143,6 +169,8 @@
       "lower": "ᛇ",
       "name": "īhwaz (yew)",
       "sound": "ï (value uncertain)",
+      "translit": "ï",
+      "formation": "A stave with a twig slanting down from its top on the right and up from its foot on the left. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 2,
       "unicode": "RUNIC LETTER IWAZ EOH",
       "practice": [
@@ -154,6 +182,8 @@
       "lower": "ᛈ",
       "name": "perþ-",
       "sound": "p",
+      "translit": "p",
+      "formation": "A stave with two twigs opening to the right at top and foot, bent in like a cup on its side. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 2,
       "unicode": "RUNIC LETTER PERTHO PEORTH P",
       "practice": [
@@ -165,6 +195,8 @@
       "lower": "ᛉ",
       "name": "algiz",
       "sound": "z (later R)",
+      "translit": "z",
+      "formation": "A stave with two twigs rising from its middle to left and right. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 2,
       "unicode": "RUNIC LETTER ALGIZ EOLHX",
       "practice": [
@@ -176,6 +208,8 @@
       "lower": "ᛊ",
       "name": "sōwilō (sun)",
       "sound": "s",
+      "translit": "s",
+      "formation": "A zigzag of three or more strokes, like lightning; it has no full stave. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 2,
       "unicode": "RUNIC LETTER SOWILO S",
       "practice": [
@@ -187,6 +221,8 @@
       "lower": "ᛏ",
       "name": "tīwaz (the god Tyr)",
       "sound": "t",
+      "translit": "t",
+      "formation": "A stave with two twigs slanting down from its top, like an arrowhead. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 3,
       "unicode": "RUNIC LETTER TIWAZ TIR TYR T",
       "practice": [
@@ -198,6 +234,8 @@
       "lower": "ᛒ",
       "name": "berkanan (birch)",
       "sound": "b",
+      "translit": "b",
+      "formation": "A stave with two pointed bowls on its right, like a B. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 3,
       "unicode": "RUNIC LETTER BERKANAN BEORC BJARKAN B",
       "practice": [
@@ -209,6 +247,8 @@
       "lower": "ᛖ",
       "name": "ehwaz (horse)",
       "sound": "e",
+      "translit": "e",
+      "formation": "Two staves joined at their tops by a V (like M). Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 3,
       "unicode": "RUNIC LETTER EHWAZ EH E",
       "practice": [
@@ -220,6 +260,8 @@
       "lower": "ᛗ",
       "name": "mannaz (man)",
       "sound": "m",
+      "translit": "m",
+      "formation": "Two staves joined by two diagonals crossing in their upper half. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 3,
       "unicode": "RUNIC LETTER MANNAZ MAN M",
       "practice": [
@@ -231,6 +273,8 @@
       "lower": "ᛚ",
       "name": "laguz (water)",
       "sound": "l",
+      "translit": "l",
+      "formation": "A stave with one twig slanting down to the right from its top. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 3,
       "unicode": "RUNIC LETTER LAUKAZ LAGU LOGR L",
       "practice": [
@@ -242,6 +286,8 @@
       "lower": "ᛜ",
       "name": "ingwaz (the god Ing)",
       "sound": "ŋ (ng)",
+      "translit": "ŋ",
+      "formation": "A small diamond set in the upper part of the line; it has no stave. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 3,
       "unicode": "RUNIC LETTER INGWAZ",
       "practice": [
@@ -253,6 +299,8 @@
       "lower": "ᛞ",
       "name": "dagaz (day)",
       "sound": "d",
+      "translit": "d",
+      "formation": "Two staves joined by two diagonals crossing between them. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 3,
       "unicode": "RUNIC LETTER DAGAZ DAEG D",
       "practice": [
@@ -264,6 +312,8 @@
       "lower": "ᛟ",
       "name": "ōþalan (inherited land)",
       "sound": "o",
+      "translit": "o",
+      "formation": "A diamond standing on two legs that cross below it. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 3,
       "unicode": "RUNIC LETTER OTHALAN ETHEL O",
       "practice": [

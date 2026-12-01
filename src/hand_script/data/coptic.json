@@ -5,12 +5,16 @@
   "order": 20,
   "font": "'Noto Sans Coptic','Antinoou','Segoe UI Historic',serif",
   "reason": "The last stage of Egyptian written in Greek letters plus six letters taken from Demotic (ϣ ϥ ϩ ϫ ϭ ϯ): 30 letters in the Sahidic dialect, bicameral in print. Names follow the common Greek names, with the Unicode name in brackets where it differs.",
+  "translit_system": "Egyptological convention for Coptic: the Greek letters by their Greek values, the letters from Demotic as ϣ š, ϥ f, ϧ x, ϩ h, ϫ j, ϭ č, ϯ ti",
+  "word_division": "space",
   "letters": [
     {
       "upper": "Ⲁ",
       "lower": "ⲁ",
       "name": "alpha",
       "sound": "a",
+      "translit": "a",
+      "formation": "From the Greek uncial Α.",
       "unicode": "COPTIC SMALL LETTER ALFA",
       "from_demotic": false,
       "practice": [
@@ -23,6 +27,8 @@
       "lower": "ⲃ",
       "name": "beta (vida)",
       "sound": "b, v",
+      "translit": "b",
+      "formation": "From the Greek uncial Β.",
       "unicode": "COPTIC SMALL LETTER VIDA",
       "from_demotic": false,
       "practice": [
@@ -35,6 +41,8 @@
       "lower": "ⲅ",
       "name": "gamma",
       "sound": "g (k after n)",
+      "translit": "g",
+      "formation": "From the Greek uncial Γ.",
       "unicode": "COPTIC SMALL LETTER GAMMA",
       "from_demotic": false,
       "practice": [
@@ -47,6 +55,8 @@
       "lower": "ⲇ",
       "name": "delta (dalda)",
       "sound": "d",
+      "translit": "d",
+      "formation": "From the Greek uncial Δ.",
       "unicode": "COPTIC SMALL LETTER DALDA",
       "from_demotic": false,
       "practice": [
@@ -59,6 +69,8 @@
       "lower": "ⲉ",
       "name": "ei",
       "sound": "e",
+      "translit": "e",
+      "formation": "From the Greek uncial Ε.",
       "unicode": "COPTIC SMALL LETTER EIE",
       "from_demotic": false,
       "practice": [
@@ -71,6 +83,8 @@
       "lower": "ⲍ",
       "name": "zeta (zata)",
       "sound": "z",
+      "translit": "z",
+      "formation": "From the Greek uncial Ζ.",
       "unicode": "COPTIC SMALL LETTER ZATA",
       "from_demotic": false,
       "practice": [
@@ -83,6 +97,8 @@
       "lower": "ⲏ",
       "name": "eta (hate)",
       "sound": "ē (long e)",
+      "translit": "ē",
+      "formation": "From the Greek uncial Η.",
       "unicode": "COPTIC SMALL LETTER HATE",
       "from_demotic": false,
       "practice": [
@@ -95,6 +111,8 @@
       "lower": "ⲑ",
       "name": "theta (thethe)",
       "sound": "th (t + h)",
+      "translit": "th",
+      "formation": "From the Greek uncial Θ.",
       "unicode": "COPTIC SMALL LETTER THETHE",
       "from_demotic": false,
       "practice": [
@@ -107,6 +125,8 @@
       "lower": "ⲓ",
       "name": "iota (iauda)",
       "sound": "i",
+      "translit": "i",
+      "formation": "From the Greek uncial Ι.",
       "unicode": "COPTIC SMALL LETTER IAUDA",
       "from_demotic": false,
       "practice": [
@@ -119,6 +139,8 @@
       "lower": "ⲕ",
       "name": "kappa",
       "sound": "k",
+      "translit": "k",
+      "formation": "From the Greek uncial Κ.",
       "unicode": "COPTIC SMALL LETTER KAPA",
       "from_demotic": false,
       "practice": [
@@ -131,6 +153,8 @@
       "lower": "ⲗ",
       "name": "lambda (laula)",
       "sound": "l",
+      "translit": "l",
+      "formation": "From the Greek uncial Λ.",
       "unicode": "COPTIC SMALL LETTER LAULA",
       "from_demotic": false,
       "practice": [
@@ -143,6 +167,8 @@
       "lower": "ⲙ",
       "name": "mi",
       "sound": "m",
+      "translit": "m",
+      "formation": "From the Greek uncial Μ.",
       "unicode": "COPTIC SMALL LETTER MI",
       "from_demotic": false,
       "practice": [
@@ -155,6 +181,8 @@
       "lower": "ⲛ",
       "name": "ni",
       "sound": "n",
+      "translit": "n",
+      "formation": "From the Greek uncial Ν.",
       "unicode": "COPTIC SMALL LETTER NI",
       "from_demotic": false,
       "practice": [
@@ -167,6 +195,8 @@
       "lower": "ⲝ",
       "name": "ksi",
       "sound": "ks",
+      "translit": "ks",
+      "formation": "From the Greek uncial Ξ.",
       "unicode": "COPTIC SMALL LETTER KSI",
       "from_demotic": false,
       "practice": [
@@ -179,6 +209,8 @@
       "lower": "ⲟ",
       "name": "o",
       "sound": "o",
+      "translit": "o",
+      "formation": "From the Greek uncial Ο.",
       "unicode": "COPTIC SMALL LETTER O",
       "from_demotic": false,
       "practice": [
@@ -191,6 +223,8 @@
       "lower": "ⲡ",
       "name": "pi",
       "sound": "p",
+      "translit": "p",
+      "formation": "From the Greek uncial Π.",
       "unicode": "COPTIC SMALL LETTER PI",
       "from_demotic": false,
       "practice": [
@@ -203,6 +237,8 @@
       "lower": "ⲣ",
       "name": "ro",
       "sound": "r",
+      "translit": "r",
+      "formation": "From the Greek uncial Ρ.",
       "unicode": "COPTIC SMALL LETTER RO",
       "from_demotic": false,
       "practice": [
@@ -215,6 +251,8 @@
       "lower": "ⲥ",
       "name": "sima",
       "sound": "s",
+      "translit": "s",
+      "formation": "From the Greek uncial Σ.",
       "unicode": "COPTIC SMALL LETTER SIMA",
       "from_demotic": false,
       "practice": [
@@ -227,6 +265,8 @@
       "lower": "ⲧ",
       "name": "tau",
       "sound": "t",
+      "translit": "t",
+      "formation": "From the Greek uncial Τ.",
       "unicode": "COPTIC SMALL LETTER TAU",
       "from_demotic": false,
       "practice": [
@@ -239,6 +279,8 @@
       "lower": "ⲩ",
       "name": "upsilon (he, ua)",
       "sound": "u (in ⲟⲩ), w",
+      "translit": "u",
+      "formation": "From the Greek uncial Υ.",
       "unicode": "COPTIC SMALL LETTER UA",
       "from_demotic": false,
       "practice": [
@@ -251,6 +293,8 @@
       "lower": "ⲫ",
       "name": "phi",
       "sound": "ph (p + h)",
+      "translit": "ph",
+      "formation": "From the Greek uncial Φ.",
       "unicode": "COPTIC SMALL LETTER FI",
       "from_demotic": false,
       "practice": [
@@ -263,6 +307,8 @@
       "lower": "ⲭ",
       "name": "khi",
       "sound": "kh (k + h)",
+      "translit": "kh",
+      "formation": "From the Greek uncial Χ.",
       "unicode": "COPTIC SMALL LETTER KHI",
       "from_demotic": false,
       "practice": [
@@ -275,6 +321,8 @@
       "lower": "ⲯ",
       "name": "psi",
       "sound": "ps",
+      "translit": "ps",
+      "formation": "From the Greek uncial Ψ.",
       "unicode": "COPTIC SMALL LETTER PSI",
       "from_demotic": false,
       "practice": [
@@ -287,6 +335,8 @@
       "lower": "ⲱ",
       "name": "ō (oou)",
       "sound": "ō (long o)",
+      "translit": "ō",
+      "formation": "From the Greek uncial Ω.",
       "unicode": "COPTIC SMALL LETTER OOU",
       "from_demotic": false,
       "practice": [
@@ -299,6 +349,8 @@
       "lower": "ϣ",
       "name": "shai",
       "sound": "š (sh)",
+      "translit": "š",
+      "formation": "One of the letters taken from Demotic, the cursive of Egyptian, for the sound š that Greek lacks.",
       "unicode": "COPTIC SMALL LETTER SHEI",
       "from_demotic": true,
       "practice": [
@@ -311,6 +363,8 @@
       "lower": "ϥ",
       "name": "fai",
       "sound": "f",
+      "translit": "f",
+      "formation": "One of the letters taken from Demotic, the cursive of Egyptian, for the sound f that Greek lacks.",
       "unicode": "COPTIC SMALL LETTER FEI",
       "from_demotic": true,
       "practice": [
@@ -323,6 +377,8 @@
       "lower": "ϩ",
       "name": "hori",
       "sound": "h",
+      "translit": "h",
+      "formation": "One of the letters taken from Demotic, the cursive of Egyptian, for the sound h that Greek lacks.",
       "unicode": "COPTIC SMALL LETTER HORI",
       "from_demotic": true,
       "practice": [
@@ -335,6 +391,8 @@
       "lower": "ϫ",
       "name": "janja",
       "sound": "j (palatal, like dy)",
+      "translit": "j",
+      "formation": "One of the letters taken from Demotic, the cursive of Egyptian, for the sound j that Greek lacks.",
       "unicode": "COPTIC SMALL LETTER GANGIA",
       "from_demotic": true,
       "practice": [
@@ -347,6 +405,8 @@
       "lower": "ϭ",
       "name": "chima (kyima)",
       "sound": "č (palatal k, like ky)",
+      "translit": "č",
+      "formation": "One of the letters taken from Demotic, the cursive of Egyptian, for the sound č that Greek lacks.",
       "unicode": "COPTIC SMALL LETTER SHIMA",
       "from_demotic": true,
       "practice": [
@@ -359,6 +419,8 @@
       "lower": "ϯ",
       "name": "ti",
       "sound": "ti",
+      "translit": "ti",
+      "formation": "One of the letters taken from Demotic, the cursive of Egyptian, for the sound ti that Greek lacks.",
       "unicode": "COPTIC SMALL LETTER DEI",
       "from_demotic": true,
       "practice": [
@@ -375,6 +437,8 @@
         "lower": "ϧ",
         "name": "khai",
         "sound": "x (kh, as in Bach): Bohairic only",
+        "translit": "x",
+        "formation": "One of the letters taken from Demotic, the cursive of Egyptian, for the sound x that Greek lacks.",
         "unicode": "COPTIC SMALL LETTER KHEI",
         "from_demotic": true,
         "practice": [

@@ -5,12 +5,22 @@
   "order": 2,
   "font": "'Palatino Linotype','Times New Roman',serif",
   "reason": "Virgil, Cicero, the Vulgate: 26 bicameral letters. The Italian hand writes the same letters sloped and joined — one alphabet, two hands (roman print and italic cursive).",
+  "translit_system": "Latin letters stand for themselves; the sound column gives the restored classical pronunciation",
+  "word_division": "space",
+  "punctuation": [
+    {
+      "char": ",",
+      "name": "comma"
+    }
+  ],
   "letters": [
     {
       "upper": "A",
       "lower": "a",
       "name": "a",
       "sound": "/a/",
+      "translit": "a",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): narrow, pointed oval bowl joined to a straight stem; the model for the a-family (d g q u y); 2 strokes, as numbered on the italic hand sheet.",
       "practice": ["A", "a"]
     },
     {
@@ -18,6 +28,8 @@
       "lower": "b",
       "name": "b",
       "sound": "/b/",
+      "translit": "b",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): ascender stem with a bowl branching from low on the stem; 2 strokes, as numbered on the italic hand sheet.",
       "practice": ["B", "b"]
     },
     {
@@ -25,6 +37,8 @@
       "lower": "c",
       "name": "c",
       "sound": "/k/ (always hard, as in cat)",
+      "translit": "c",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the left half of o, with a short flat top; 1 stroke, as numbered on the italic hand sheet.",
       "practice": ["C", "c"]
     },
     {
@@ -32,6 +46,8 @@
       "lower": "d",
       "name": "d",
       "sound": "/d/",
+      "translit": "d",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the a-bowl with an ascender stem; 2 strokes, as numbered on the italic hand sheet.",
       "practice": ["D", "d"]
     },
     {
@@ -39,6 +55,8 @@
       "lower": "e",
       "name": "e",
       "sound": "/e/",
+      "translit": "e",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): small closed eye in the upper half; the bowl follows the oval of o; 1 stroke, as numbered on the italic hand sheet.",
       "practice": ["E", "e"]
     },
     {
@@ -46,6 +64,8 @@
       "lower": "f",
       "name": "f",
       "sound": "/f/",
+      "translit": "f",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): chancery f: a single stem from near the ascender line to the descender line, with an arched head; 2 strokes, as numbered on the italic hand sheet.",
       "practice": ["F", "f"]
     },
     {
@@ -53,6 +73,8 @@
       "lower": "g",
       "name": "g",
       "sound": "/ɡ/ (always hard, as in go)",
+      "translit": "g",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the a-bowl with a descending stem turning left; 2 strokes, as numbered on the italic hand sheet.",
       "practice": ["G", "g"]
     },
     {
@@ -60,6 +82,8 @@
       "lower": "h",
       "name": "h",
       "sound": "/h/",
+      "translit": "h",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): ascender stem with an arch branching from low on the stem; 2 strokes, as numbered on the italic hand sheet.",
       "practice": ["H", "h"]
     },
     {
@@ -67,6 +91,8 @@
       "lower": "i",
       "name": "i",
       "sound": "/iː/ (vowel); consonant /j/ as in yam",
+      "translit": "i",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): a single minim with a dot; 2 strokes, as numbered on the italic hand sheet.",
       "practice": ["I", "i"]
     },
     {
@@ -74,6 +100,8 @@
       "lower": "j",
       "name": "j",
       "sound": "/j/ (consonantal i; medieval letter)",
+      "translit": "j",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): a minim continued below the baseline, with a dot; 2 strokes, as numbered on the italic hand sheet.",
       "practice": ["J", "j"]
     },
     {
@@ -81,6 +109,8 @@
       "lower": "k",
       "name": "k",
       "sound": "/k/ (rare; mostly in Kalendae)",
+      "translit": "k",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): ascender stem with a small looped bowl and a leg; 2 strokes, as numbered on the italic hand sheet.",
       "practice": ["K", "k"]
     },
     {
@@ -88,6 +118,8 @@
       "lower": "l",
       "name": "l",
       "sound": "/l/",
+      "translit": "l",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): a single ascender stem; 1 stroke, as numbered on the italic hand sheet.",
       "practice": ["L", "l"]
     },
     {
@@ -95,6 +127,8 @@
       "lower": "m",
       "name": "m",
       "sound": "/m/",
+      "translit": "m",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): two arches branching from the stems, written without a pen lift; 1 stroke, as numbered on the italic hand sheet.",
       "practice": ["M", "m"]
     },
     {
@@ -102,6 +136,8 @@
       "lower": "n",
       "name": "n",
       "sound": "/n/",
+      "translit": "n",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): one arch branching from the stem; 1 stroke, as numbered on the italic hand sheet.",
       "practice": ["N", "n"]
     },
     {
@@ -109,6 +145,8 @@
       "lower": "o",
       "name": "o",
       "sound": "/o/",
+      "translit": "o",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): narrow oval, the same width as the bowl of a; 1 stroke, as numbered on the italic hand sheet.",
       "practice": ["O", "o"]
     },
     {
@@ -116,6 +154,8 @@
       "lower": "p",
       "name": "p",
       "sound": "/p/",
+      "translit": "p",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): descending stem with a bowl closing at the baseline; 2 strokes, as numbered on the italic hand sheet.",
       "practice": ["P", "p"]
     },
     {
@@ -123,6 +163,8 @@
       "lower": "q",
       "name": "q",
       "sound": "/k/ (always before u)",
+      "translit": "q",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the a-bowl with a straight descending stem; 2 strokes, as numbered on the italic hand sheet.",
       "practice": ["Q", "q"]
     },
     {
@@ -130,6 +172,8 @@
       "lower": "r",
       "name": "r",
       "sound": "/r/ (tapped)",
+      "translit": "r",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): a minim with a short branching shoulder; 1 stroke, as numbered on the italic hand sheet.",
       "practice": ["R", "r"]
     },
     {
@@ -137,6 +181,8 @@
       "lower": "s",
       "name": "s",
       "sound": "/s/",
+      "translit": "s",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): narrow s with a diagonal spine; 1 stroke, as numbered on the italic hand sheet.",
       "practice": ["S", "s"]
     },
     {
@@ -144,6 +190,8 @@
       "lower": "t",
       "name": "t",
       "sound": "/t/",
+      "translit": "t",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): short stem rising a little above the waistline, with a crossbar; 2 strokes, as numbered on the italic hand sheet.",
       "practice": ["T", "t"]
     },
     {
@@ -151,6 +199,8 @@
       "lower": "u",
       "name": "u",
       "sound": "/uː/ (vowel); consonant /w/ as in wine",
+      "translit": "u",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the inverted n: a minim turning into a stem; 2 strokes, as numbered on the italic hand sheet.",
       "practice": ["U", "u"]
     },
     {
@@ -158,6 +208,8 @@
       "lower": "v",
       "name": "v",
       "sound": "/w/ in classical Latin; /v/ in later pronunciation",
+      "translit": "v",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): two diagonals meeting in a point on the baseline; 1 stroke, as numbered on the italic hand sheet.",
       "practice": ["V", "v"]
     },
     {
@@ -165,6 +217,8 @@
       "lower": "w",
       "name": "w",
       "sound": "/w/ (double-u, medieval letter)",
+      "translit": "w",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): two v shapes; 1 stroke, as numbered on the italic hand sheet.",
       "practice": ["W", "w"]
     },
     {
@@ -172,6 +226,8 @@
       "lower": "x",
       "name": "x",
       "sound": "/ks/",
+      "translit": "x",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): two crossing diagonals; 2 strokes, as numbered on the italic hand sheet.",
       "practice": ["X", "x"]
     },
     {
@@ -179,6 +235,8 @@
       "lower": "y",
       "name": "y",
       "sound": "/y/ (Greek loans)",
+      "translit": "y",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the u shape with a descending stem turning left; 2 strokes, as numbered on the italic hand sheet.",
       "practice": ["Y", "y"]
     },
     {
@@ -186,6 +244,8 @@
       "lower": "z",
       "name": "z",
       "sound": "/z/ (Greek loans)",
+      "translit": "z",
+      "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): flat top, diagonal, flat base; 1 stroke, as numbered on the italic hand sheet.",
       "practice": ["Z", "z"]
     }
   ],
@@ -194,12 +254,76 @@
       "source": "Aeneid 1.1",
       "text": "Arma virumque cano, Troiae qui primus ab oris",
       "gloss": "I sing of arms and the man who first came from the shores of Troy",
+      "words": [
+        {
+          "w": "Arma",
+          "g": "arms"
+        },
+        {
+          "w": "virumque",
+          "g": "and the man (virum + -que)"
+        },
+        {
+          "w": "cano",
+          "g": "I sing"
+        },
+        {
+          "w": "Troiae",
+          "g": "of Troy"
+        },
+        {
+          "w": "qui",
+          "g": "who"
+        },
+        {
+          "w": "primus",
+          "g": "first"
+        },
+        {
+          "w": "ab",
+          "g": "from"
+        },
+        {
+          "w": "oris",
+          "g": "the shores"
+        }
+      ],
       "translit": "Arma virumque canō, Trōiae quī prīmus ab ōrīs"
     },
     {
       "source": "Gallic War 1.1",
       "text": "Gallia est omnis divisa in partes tres",
       "gloss": "All Gaul is divided into three parts",
+      "words": [
+        {
+          "w": "Gallia",
+          "g": "Gaul"
+        },
+        {
+          "w": "est",
+          "g": "is"
+        },
+        {
+          "w": "omnis",
+          "g": "all, as a whole"
+        },
+        {
+          "w": "divisa",
+          "g": "divided"
+        },
+        {
+          "w": "in",
+          "g": "into"
+        },
+        {
+          "w": "partes",
+          "g": "parts"
+        },
+        {
+          "w": "tres",
+          "g": "three"
+        }
+      ],
       "translit": "Gallia est omnis dīvīsa in partēs trēs"
     }
   ]

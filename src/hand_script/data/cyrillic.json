@@ -5,12 +5,30 @@
   "order": 11,
   "font": "'Palatino Linotype','Times New Roman',serif",
   "reason": "Russian civil script: the 33 letters of modern Russian, with the Church Slavonic letters that the 1708 civil script and the 1918 reform dropped listed as a supplement for reading the Slavonic Bible.",
+  "translit_system": "ISO 9:1995, Transliteration of Cyrillic characters into Latin characters",
+  "word_division": "space",
+  "punctuation": [
+    {
+      "char": ",",
+      "name": "comma"
+    },
+    {
+      "char": ".",
+      "name": "full stop"
+    },
+    {
+      "char": "!",
+      "name": "exclamation mark"
+    }
+  ],
   "letters": [
     {
       "upper": "А",
       "lower": "а",
       "name": "a",
       "sound": "a",
+      "translit": "a",
+      "formation": "From Greek Α.",
       "practice": [
         "А",
         "а"
@@ -21,6 +39,8 @@
       "lower": "б",
       "name": "be",
       "sound": "b",
+      "translit": "b",
+      "formation": "From Greek Β, given a new shape for b once В had taken the Greek letter's value v.",
       "practice": [
         "Б",
         "б"
@@ -31,6 +51,8 @@
       "lower": "в",
       "name": "ve",
       "sound": "v",
+      "translit": "v",
+      "formation": "From Greek Β, read v as in Byzantine Greek.",
       "practice": [
         "В",
         "в"
@@ -41,6 +63,8 @@
       "lower": "г",
       "name": "ge",
       "sound": "g",
+      "translit": "g",
+      "formation": "From Greek Γ.",
       "practice": [
         "Г",
         "г"
@@ -51,6 +75,8 @@
       "lower": "д",
       "name": "de",
       "sound": "d",
+      "translit": "d",
+      "formation": "From Greek Δ, with feet added below the line.",
       "practice": [
         "Д",
         "д"
@@ -61,6 +87,8 @@
       "lower": "е",
       "name": "ye",
       "sound": "ye / e",
+      "translit": "e",
+      "formation": "From Greek Ε.",
       "practice": [
         "Е",
         "е"
@@ -71,6 +99,8 @@
       "lower": "ё",
       "name": "yo",
       "sound": "yo",
+      "translit": "ë",
+      "formation": "Е with a diaeresis for the sound yo, proposed in 1783.",
       "practice": [
         "Ё",
         "ё"
@@ -81,6 +111,8 @@
       "lower": "ж",
       "name": "zhe",
       "sound": "zh",
+      "translit": "ž",
+      "formation": "From the Glagolitic letter Ⰶ; Greek had no letter for zh.",
       "practice": [
         "Ж",
         "ж"
@@ -91,6 +123,8 @@
       "lower": "з",
       "name": "ze",
       "sound": "z",
+      "translit": "z",
+      "formation": "From Greek Ζ.",
       "practice": [
         "З",
         "з"
@@ -101,6 +135,8 @@
       "lower": "и",
       "name": "i",
       "sound": "i",
+      "translit": "i",
+      "formation": "From Greek Η, read i as in Byzantine Greek.",
       "practice": [
         "И",
         "и"
@@ -111,6 +147,8 @@
       "lower": "й",
       "name": "i kratkoye (short i)",
       "sound": "y (as in boy)",
+      "translit": "j",
+      "formation": "И with a breve (short i).",
       "practice": [
         "Й",
         "й"
@@ -121,6 +159,8 @@
       "lower": "к",
       "name": "ka",
       "sound": "k",
+      "translit": "k",
+      "formation": "From Greek Κ.",
       "practice": [
         "К",
         "к"
@@ -131,6 +171,8 @@
       "lower": "л",
       "name": "el",
       "sound": "l",
+      "translit": "l",
+      "formation": "From Greek Λ.",
       "practice": [
         "Л",
         "л"
@@ -141,6 +183,8 @@
       "lower": "м",
       "name": "em",
       "sound": "m",
+      "translit": "m",
+      "formation": "From Greek Μ.",
       "practice": [
         "М",
         "м"
@@ -151,6 +195,8 @@
       "lower": "н",
       "name": "en",
       "sound": "n",
+      "translit": "n",
+      "formation": "From Greek Ν, its slanting stroke made level.",
       "practice": [
         "Н",
         "н"
@@ -161,6 +207,8 @@
       "lower": "о",
       "name": "o",
       "sound": "o",
+      "translit": "o",
+      "formation": "From Greek Ο.",
       "practice": [
         "О",
         "о"
@@ -171,6 +219,8 @@
       "lower": "п",
       "name": "pe",
       "sound": "p",
+      "translit": "p",
+      "formation": "From Greek Π.",
       "practice": [
         "П",
         "п"
@@ -181,6 +231,8 @@
       "lower": "р",
       "name": "er",
       "sound": "r (trilled)",
+      "translit": "r",
+      "formation": "From Greek Ρ.",
       "practice": [
         "Р",
         "р"
@@ -191,6 +243,8 @@
       "lower": "с",
       "name": "es",
       "sound": "s",
+      "translit": "s",
+      "formation": "From the lunate Greek sigma Ϲ.",
       "practice": [
         "С",
         "с"
@@ -201,6 +255,8 @@
       "lower": "т",
       "name": "te",
       "sound": "t",
+      "translit": "t",
+      "formation": "From Greek Τ.",
       "practice": [
         "Т",
         "т"
@@ -211,6 +267,8 @@
       "lower": "у",
       "name": "u",
       "sound": "u",
+      "translit": "u",
+      "formation": "From the ligature of Greek ο and υ (ОУ, Ꙋ), reduced to its second part.",
       "practice": [
         "У",
         "у"
@@ -221,6 +279,8 @@
       "lower": "ф",
       "name": "ef",
       "sound": "f",
+      "translit": "f",
+      "formation": "From Greek Φ.",
       "practice": [
         "Ф",
         "ф"
@@ -231,6 +291,8 @@
       "lower": "х",
       "name": "kha",
       "sound": "kh",
+      "translit": "h",
+      "formation": "From Greek Χ.",
       "practice": [
         "Х",
         "х"
@@ -241,6 +303,8 @@
       "lower": "ц",
       "name": "tse",
       "sound": "ts",
+      "translit": "c",
+      "formation": "From the Glagolitic letter Ⱌ; Greek had no letter for ts.",
       "practice": [
         "Ц",
         "ц"
@@ -251,6 +315,8 @@
       "lower": "ч",
       "name": "che",
       "sound": "ch",
+      "translit": "č",
+      "formation": "From the Glagolitic letter Ⱍ; Greek had no letter for ch.",
       "practice": [
         "Ч",
         "ч"
@@ -261,6 +327,8 @@
       "lower": "ш",
       "name": "sha",
       "sound": "sh",
+      "translit": "š",
+      "formation": "From the Glagolitic letter Ⱎ; Greek had no letter for sh.",
       "practice": [
         "Ш",
         "ш"
@@ -271,6 +339,8 @@
       "lower": "щ",
       "name": "shcha",
       "sound": "shch (long soft sh)",
+      "translit": "ŝ",
+      "formation": "From the Glagolitic letter Ⱋ: ш with a tail below the line.",
       "practice": [
         "Щ",
         "щ"
@@ -281,6 +351,8 @@
       "lower": "ъ",
       "name": "tvyordy znak (hard sign)",
       "sound": "no sound; separates",
+      "translit": "ʺ",
+      "formation": "From the Glagolitic letter Ⱏ (yer).",
       "practice": [
         "Ъ",
         "ъ"
@@ -291,6 +363,8 @@
       "lower": "ы",
       "name": "y",
       "sound": "y (close central i)",
+      "translit": "y",
+      "formation": "Ligature of ъ and і (ЪІ), written as one letter.",
       "practice": [
         "Ы",
         "ы"
@@ -301,6 +375,8 @@
       "lower": "ь",
       "name": "myagky znak (soft sign)",
       "sound": "no sound; softens",
+      "translit": "ʹ",
+      "formation": "From the Glagolitic letter Ⱐ (yer).",
       "practice": [
         "Ь",
         "ь"
@@ -311,6 +387,8 @@
       "lower": "э",
       "name": "e",
       "sound": "e",
+      "translit": "è",
+      "formation": "A reversed Є, adopted in the civil type of 1708.",
       "practice": [
         "Э",
         "э"
@@ -321,6 +399,8 @@
       "lower": "ю",
       "name": "yu",
       "sound": "yu",
+      "translit": "û",
+      "formation": "Ligature of і and the ОУ ligature (ІОУ), written as one letter.",
       "practice": [
         "Ю",
         "ю"
@@ -331,6 +411,8 @@
       "lower": "я",
       "name": "ya",
       "sound": "ya",
+      "translit": "â",
+      "formation": "From the cursive form of ѧ, adopted in the civil type of 1708.",
       "practice": [
         "Я",
         "я"
@@ -339,12 +421,15 @@
   ],
   "supplement": {
     "title": "Church Slavonic letters (not in modern Russian)",
+    "translit_system": "ISO 9:1995 for ѣ і ѳ ѵ ѕ; ѡ ѯ ѱ ꙋ ѧ, which ISO 9 does not cover, by their conventional Slavistic values",
     "letters": [
       {
         "upper": "Ѣ",
         "lower": "ѣ",
         "name": "yat (ять)",
         "sound": "e; merged with е in the 1918 reform",
+        "translit": "ě",
+        "formation": "From the Glagolitic letter Ⱑ (yat).",
         "practice": [
           "Ѣ",
           "ѣ"
@@ -355,6 +440,8 @@
         "lower": "і",
         "name": "decimal i (і десятеричное)",
         "sound": "i; before vowels in pre-1918 spelling",
+        "translit": "ì",
+        "formation": "From Greek Ι.",
         "practice": [
           "І",
           "і"
@@ -365,6 +452,8 @@
         "lower": "ѳ",
         "name": "fita (фита)",
         "sound": "f; from Greek theta",
+        "translit": "f̀",
+        "formation": "From Greek Θ, kept for Greek words.",
         "practice": [
           "Ѳ",
           "ѳ"
@@ -375,6 +464,8 @@
         "lower": "ѵ",
         "name": "izhitsa (ижица)",
         "sound": "i / v; from Greek upsilon",
+        "translit": "ỳ",
+        "formation": "From Greek Υ, kept for Greek words.",
         "practice": [
           "Ѵ",
           "ѵ"
@@ -385,6 +476,8 @@
         "lower": "ѡ",
         "name": "omega (омега)",
         "sound": "o",
+        "translit": "ō",
+        "formation": "From Greek ω.",
         "practice": [
           "Ѡ",
           "ѡ"
@@ -395,6 +488,8 @@
         "lower": "ѯ",
         "name": "ksi (кси)",
         "sound": "ks",
+        "translit": "ks",
+        "formation": "From Greek Ξ, kept for Greek words.",
         "practice": [
           "Ѯ",
           "ѯ"
@@ -405,6 +500,8 @@
         "lower": "ѱ",
         "name": "psi (пси)",
         "sound": "ps",
+        "translit": "ps",
+        "formation": "From Greek Ψ, kept for Greek words.",
         "practice": [
           "Ѱ",
           "ѱ"
@@ -415,6 +512,8 @@
         "lower": "ѕ",
         "name": "zelo (зело)",
         "sound": "z (earlier dz)",
+        "translit": "ẑ",
+        "formation": "From the Greek numeral sign stigma Ϛ (value 6).",
         "practice": [
           "Ѕ",
           "ѕ"
@@ -425,6 +524,8 @@
         "lower": "ꙋ",
         "name": "uk (ук)",
         "sound": "u",
+        "translit": "u",
+        "formation": "The ОУ ligature written with у under о, as one letter.",
         "practice": [
           "Ꙋ",
           "ꙋ"
@@ -435,6 +536,8 @@
         "lower": "ѧ",
         "name": "little yus (юс малый)",
         "sound": "ya in Church Slavonic",
+        "translit": "ę",
+        "formation": "From the Glagolitic letter Ⱔ (little yus).",
         "practice": [
           "Ѧ",
           "ѧ"

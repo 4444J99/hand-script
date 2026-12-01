@@ -5,12 +5,16 @@
  "order": 9,
  "font": "'Hiragino Mincho ProN','Hiragino Sans',serif",
  "reason": "Kana: the basic 46 syllables, then Japanese reading",
+ "translit_system": "Modified Hepburn romanization (Kenkyusha's New Japanese-English Dictionary, 3rd ed., 1954)",
+ "word_division": "none",
  "letters": [
   {
    "upper": "",
    "lower": "あ",
    "name": "a",
    "sound": "a",
+   "translit": "a",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 安, the kanji once written for this syllable.",
    "practice": [
     "あ"
    ]
@@ -20,6 +24,8 @@
    "lower": "い",
    "name": "i",
    "sound": "i",
+   "translit": "i",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 以, the kanji once written for this syllable.",
    "practice": [
     "い"
    ]
@@ -29,6 +35,8 @@
    "lower": "う",
    "name": "u",
    "sound": "u",
+   "translit": "u",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 宇, the kanji once written for this syllable.",
    "practice": [
     "う"
    ]
@@ -38,6 +46,8 @@
    "lower": "え",
    "name": "e",
    "sound": "e",
+   "translit": "e",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 衣, the kanji once written for this syllable.",
    "practice": [
     "え"
    ]
@@ -47,6 +57,8 @@
    "lower": "お",
    "name": "o",
    "sound": "o",
+   "translit": "o",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 於, the kanji once written for this syllable.",
    "practice": [
     "お"
    ]
@@ -56,6 +68,8 @@
    "lower": "か",
    "name": "ka",
    "sound": "ka",
+   "translit": "ka",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 加, the kanji once written for this syllable.",
    "practice": [
     "か"
    ]
@@ -65,6 +79,8 @@
    "lower": "き",
    "name": "ki",
    "sound": "ki",
+   "translit": "ki",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 幾, the kanji once written for this syllable.",
    "practice": [
     "き"
    ]
@@ -74,6 +90,8 @@
    "lower": "く",
    "name": "ku",
    "sound": "ku",
+   "translit": "ku",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 久, the kanji once written for this syllable.",
    "practice": [
     "く"
    ]
@@ -83,6 +101,8 @@
    "lower": "け",
    "name": "ke",
    "sound": "ke",
+   "translit": "ke",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 計, the kanji once written for this syllable.",
    "practice": [
     "け"
    ]
@@ -92,6 +112,8 @@
    "lower": "こ",
    "name": "ko",
    "sound": "ko",
+   "translit": "ko",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 己, the kanji once written for this syllable.",
    "practice": [
     "こ"
    ]
@@ -101,6 +123,8 @@
    "lower": "さ",
    "name": "sa",
    "sound": "sa",
+   "translit": "sa",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 左, the kanji once written for this syllable.",
    "practice": [
     "さ"
    ]
@@ -110,6 +134,8 @@
    "lower": "し",
    "name": "shi",
    "sound": "shi",
+   "translit": "shi",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 之, the kanji once written for this syllable.",
    "practice": [
     "し"
    ]
@@ -119,6 +145,8 @@
    "lower": "す",
    "name": "su",
    "sound": "su",
+   "translit": "su",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 寸, the kanji once written for this syllable.",
    "practice": [
     "す"
    ]
@@ -128,6 +156,8 @@
    "lower": "せ",
    "name": "se",
    "sound": "se",
+   "translit": "se",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 世, the kanji once written for this syllable.",
    "practice": [
     "せ"
    ]
@@ -137,6 +167,8 @@
    "lower": "そ",
    "name": "so",
    "sound": "so",
+   "translit": "so",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 曽, the kanji once written for this syllable.",
    "practice": [
     "そ"
    ]
@@ -146,6 +178,8 @@
    "lower": "た",
    "name": "ta",
    "sound": "ta",
+   "translit": "ta",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 太, the kanji once written for this syllable.",
    "practice": [
     "た"
    ]
@@ -155,6 +189,8 @@
    "lower": "ち",
    "name": "chi",
    "sound": "chi",
+   "translit": "chi",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 知, the kanji once written for this syllable.",
    "practice": [
     "ち"
    ]
@@ -164,6 +200,8 @@
    "lower": "つ",
    "name": "tsu",
    "sound": "tsu",
+   "translit": "tsu",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 川, the kanji once written for this syllable.",
    "practice": [
     "つ"
    ]
@@ -173,6 +211,8 @@
    "lower": "て",
    "name": "te",
    "sound": "te",
+   "translit": "te",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 天, the kanji once written for this syllable.",
    "practice": [
     "て"
    ]
@@ -182,6 +222,8 @@
    "lower": "と",
    "name": "to",
    "sound": "to",
+   "translit": "to",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 止, the kanji once written for this syllable.",
    "practice": [
     "と"
    ]
@@ -191,6 +233,8 @@
    "lower": "な",
    "name": "na",
    "sound": "na",
+   "translit": "na",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 奈, the kanji once written for this syllable.",
    "practice": [
     "な"
    ]
@@ -200,6 +244,8 @@
    "lower": "に",
    "name": "ni",
    "sound": "ni",
+   "translit": "ni",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 仁, the kanji once written for this syllable.",
    "practice": [
     "に"
    ]
@@ -209,6 +255,8 @@
    "lower": "ぬ",
    "name": "nu",
    "sound": "nu",
+   "translit": "nu",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 奴, the kanji once written for this syllable.",
    "practice": [
     "ぬ"
    ]
@@ -218,6 +266,8 @@
    "lower": "ね",
    "name": "ne",
    "sound": "ne",
+   "translit": "ne",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 祢, the kanji once written for this syllable.",
    "practice": [
     "ね"
    ]
@@ -227,6 +277,8 @@
    "lower": "の",
    "name": "no",
    "sound": "no",
+   "translit": "no",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 乃, the kanji once written for this syllable.",
    "practice": [
     "の"
    ]
@@ -236,6 +288,8 @@
    "lower": "は",
    "name": "ha",
    "sound": "ha",
+   "translit": "ha",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 波, the kanji once written for this syllable.",
    "practice": [
     "は"
    ]
@@ -245,6 +299,8 @@
    "lower": "ひ",
    "name": "hi",
    "sound": "hi",
+   "translit": "hi",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 比, the kanji once written for this syllable.",
    "practice": [
     "ひ"
    ]
@@ -254,6 +310,8 @@
    "lower": "ふ",
    "name": "fu",
    "sound": "fu",
+   "translit": "fu",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 不, the kanji once written for this syllable.",
    "practice": [
     "ふ"
    ]
@@ -263,6 +321,8 @@
    "lower": "へ",
    "name": "he",
    "sound": "he",
+   "translit": "he",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 部, the kanji once written for this syllable.",
    "practice": [
     "へ"
    ]
@@ -272,6 +332,8 @@
    "lower": "ほ",
    "name": "ho",
    "sound": "ho",
+   "translit": "ho",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 保, the kanji once written for this syllable.",
    "practice": [
     "ほ"
    ]
@@ -281,6 +343,8 @@
    "lower": "ま",
    "name": "ma",
    "sound": "ma",
+   "translit": "ma",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 末, the kanji once written for this syllable.",
    "practice": [
     "ま"
    ]
@@ -290,6 +354,8 @@
    "lower": "み",
    "name": "mi",
    "sound": "mi",
+   "translit": "mi",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 美, the kanji once written for this syllable.",
    "practice": [
     "み"
    ]
@@ -299,6 +365,8 @@
    "lower": "む",
    "name": "mu",
    "sound": "mu",
+   "translit": "mu",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 武, the kanji once written for this syllable.",
    "practice": [
     "む"
    ]
@@ -308,6 +376,8 @@
    "lower": "め",
    "name": "me",
    "sound": "me",
+   "translit": "me",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 女, the kanji once written for this syllable.",
    "practice": [
     "め"
    ]
@@ -317,6 +387,8 @@
    "lower": "も",
    "name": "mo",
    "sound": "mo",
+   "translit": "mo",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 毛, the kanji once written for this syllable.",
    "practice": [
     "も"
    ]
@@ -326,6 +398,8 @@
    "lower": "や",
    "name": "ya",
    "sound": "ya",
+   "translit": "ya",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 也, the kanji once written for this syllable.",
    "practice": [
     "や"
    ]
@@ -335,6 +409,8 @@
    "lower": "ゆ",
    "name": "yu",
    "sound": "yu",
+   "translit": "yu",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 由, the kanji once written for this syllable.",
    "practice": [
     "ゆ"
    ]
@@ -344,6 +420,8 @@
    "lower": "よ",
    "name": "yo",
    "sound": "yo",
+   "translit": "yo",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 与, the kanji once written for this syllable.",
    "practice": [
     "よ"
    ]
@@ -353,6 +431,8 @@
    "lower": "ら",
    "name": "ra",
    "sound": "ra",
+   "translit": "ra",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 良, the kanji once written for this syllable.",
    "practice": [
     "ら"
    ]
@@ -362,6 +442,8 @@
    "lower": "り",
    "name": "ri",
    "sound": "ri",
+   "translit": "ri",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 利, the kanji once written for this syllable.",
    "practice": [
     "り"
    ]
@@ -371,6 +453,8 @@
    "lower": "る",
    "name": "ru",
    "sound": "ru",
+   "translit": "ru",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 留, the kanji once written for this syllable.",
    "practice": [
     "る"
    ]
@@ -380,6 +464,8 @@
    "lower": "れ",
    "name": "re",
    "sound": "re",
+   "translit": "re",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 礼, the kanji once written for this syllable.",
    "practice": [
     "れ"
    ]
@@ -389,6 +475,8 @@
    "lower": "ろ",
    "name": "ro",
    "sound": "ro",
+   "translit": "ro",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 呂, the kanji once written for this syllable.",
    "practice": [
     "ろ"
    ]
@@ -398,6 +486,8 @@
    "lower": "わ",
    "name": "wa",
    "sound": "wa",
+   "translit": "wa",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 和, the kanji once written for this syllable.",
    "practice": [
     "わ"
    ]
@@ -407,6 +497,8 @@
    "lower": "を",
    "name": "wo",
    "sound": "wo",
+   "translit": "o",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 遠, the kanji once written for this syllable.",
    "practice": [
     "を"
    ]
@@ -416,6 +508,8 @@
    "lower": "ん",
    "name": "n",
    "sound": "n",
+   "translit": "n",
+   "formation": "Cursive simplification (sōgana) of the man'yōgana 无, the kanji once written for this syllable.",
    "practice": [
     "ん"
    ]
@@ -527,6 +621,8 @@
     "lower": "ゐ",
     "name": "wi",
     "sound": "i (historically wi)",
+    "translit": "i",
+    "formation": "Cursive simplification (sōgana) of the man'yōgana 為, the kanji once written for this syllable.",
     "practice": [
      "ゐ"
     ]
@@ -536,6 +632,8 @@
     "lower": "ゑ",
     "name": "we",
     "sound": "e (historically we)",
+    "translit": "e",
+    "formation": "Cursive simplification (sōgana) of the man'yōgana 恵, the kanji once written for this syllable.",
     "practice": [
      "ゑ"
     ]

@@ -60,6 +60,11 @@ and deterministic printable A4 HTML handwriting sheets.
   three ættir; `ogham.json` the 20 letters in four aicmí (with stroke counts) plus the
   forfeda; `coptic.json` the 30 Sahidic letters (24 Greek, 6 from Demotic) plus
   Bohairic ϧ; `syriac.json` the 22 Estrangela letters with their joining behaviour.
+  Every letter records its transliteration (`translit`, under the standard the file
+  names in `translit_system`) and a formation note (`formation`: its strokes, the parts it
+  is built from, or the letter it was formed from). All 26 files follow one schema,
+  documented in `docs/alphabet-data-schema.md` with the data-quality checks and the
+  corrections they led to.
   A file may carry a list of
   `supplement` tables and a `notes` block, both printed on the letter sheet. Copy
   lines are founding-text passages with a translation,
@@ -102,6 +107,10 @@ and deterministic printable A4 HTML handwriting sheets.
   - `workbook.py`: Print-ready workbook, one bound document per script and paper size
     (A4, US Letter): cover with contents, letter chart, stroke order, practice pages,
     founding texts with the gloss facing the copy page, recall test, answer key, page numbers.
+  - `alphabet_schema.py`: The alphabet data schema (`validate`) and the data-quality
+    checks: Unicode code points assigned and inside the script's blocks, no duplicate
+    letters, copy lines written only with the file's inventory and listed punctuation,
+    and one glossed word per word of each line.
   - `sheets.py`: Printable HTML practice sheets — letter sheets and line-copy sheets per alphabet file, a forms sheet (`<id>-forms.html`) for each file with a `forms` table, and the family-tree sheet (`<id>-family-tree.html`) generated from a `descent` table.
   - `unicode_inspect.py`: Pure-stdlib `unicodedata` grapheme cluster and combining-mark inspector (Greek polytonic diacritics, Hebrew niqqud, Arabic harakat, Devanagari matras/virama).
   - `curriculum.py`: Comparative language map and staged linguistics meta-canon queries.
@@ -116,7 +125,7 @@ and deterministic printable A4 HTML handwriting sheets.
   - `study_resources.py`: Digital-exemplar and paper-source registry with citation formatting and coverage check.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
 - `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), the numerals, punctuation and dates sheet for every file (`<id>-conventions.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), and the static site's index completeness, links and determinism (`test_site.py`).
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), and the data quality of every alphabet file (`test_data_quality.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -294,9 +303,11 @@ today's transliteration and gloss and the three recall answers. Every
 `copy_lines` entry carries a `translit` field for this; a new data file without
 one still renders, with a note in place of the transliteration.
 
-New script = new JSON file in `src/hand_script/data/` (a `letters` table with a
-`direction` of `ltr` / `rtl`, `copy_lines`, and optionally a `supplement` table
-printed under its own heading); it is picked up by `sheets all` / `packet all`
+New script = new JSON file in `src/hand_script/data/` following
+`docs/alphabet-data-schema.md` (a `letters` table whose letters each carry a
+`translit` and a `formation` note, a `direction` of `ltr` / `rtl`, a
+`translit_system`, a `word_division`, `copy_lines` with word-for-word `words`, and
+optionally a `supplement` table printed under its own heading); it is picked up by `sheets all` / `packet all`
 automatically. An optional `forms` table (`{"title", "edition", "sections":
 [{"title", "items": [{"form", "name", "sound"}]}]}`) adds a forms sheet and the
 packet's forms recall drill. Note the two log tools differ by design: `log add` / `log summary`
@@ -486,10 +497,10 @@ Run the same checks locally before changing code:
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
-.venv/bin/pytest  # 206 tests
+.venv/bin/pytest  # 230 tests
 ```
 
-Last verified locally on one interpreter (205 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+Last verified locally on one interpreter (229 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public

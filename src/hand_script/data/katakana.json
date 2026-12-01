@@ -5,12 +5,16 @@
   "order": 9,
   "font": "'Hiragino Mincho ProN','Hiragino Sans',serif",
   "reason": "Kana: the basic 46 angular syllables, used for loanwords and emphasis, and in older texts for glosses and reading marks. Same sounds as hiragana.",
+  "translit_system": "Modified Hepburn romanization (Kenkyusha's New Japanese-English Dictionary, 3rd ed., 1954)",
+  "word_division": "none",
   "letters": [
     {
       "upper": "",
       "lower": "ア",
       "name": "a",
       "sound": "a",
+      "translit": "a",
+      "formation": "Abbreviated from the man'yōgana 阿, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ア"
       ]
@@ -20,6 +24,8 @@
       "lower": "イ",
       "name": "i",
       "sound": "i",
+      "translit": "i",
+      "formation": "Abbreviated from the man'yōgana 伊, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "イ"
       ]
@@ -29,6 +35,8 @@
       "lower": "ウ",
       "name": "u",
       "sound": "u",
+      "translit": "u",
+      "formation": "Abbreviated from the man'yōgana 宇, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ウ"
       ]
@@ -38,6 +46,8 @@
       "lower": "エ",
       "name": "e",
       "sound": "e",
+      "translit": "e",
+      "formation": "Abbreviated from the man'yōgana 江, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "エ"
       ]
@@ -47,6 +57,8 @@
       "lower": "オ",
       "name": "o",
       "sound": "o",
+      "translit": "o",
+      "formation": "Abbreviated from the man'yōgana 於, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "オ"
       ]
@@ -56,6 +68,8 @@
       "lower": "カ",
       "name": "ka",
       "sound": "ka",
+      "translit": "ka",
+      "formation": "Abbreviated from the man'yōgana 加, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "カ"
       ]
@@ -65,6 +79,8 @@
       "lower": "キ",
       "name": "ki",
       "sound": "ki",
+      "translit": "ki",
+      "formation": "Abbreviated from the man'yōgana 幾, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "キ"
       ]
@@ -74,6 +90,8 @@
       "lower": "ク",
       "name": "ku",
       "sound": "ku",
+      "translit": "ku",
+      "formation": "Abbreviated from the man'yōgana 久, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ク"
       ]
@@ -83,6 +101,8 @@
       "lower": "ケ",
       "name": "ke",
       "sound": "ke",
+      "translit": "ke",
+      "formation": "Abbreviated from the man'yōgana 介, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ケ"
       ]
@@ -92,6 +112,8 @@
       "lower": "コ",
       "name": "ko",
       "sound": "ko",
+      "translit": "ko",
+      "formation": "Abbreviated from the man'yōgana 己, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "コ"
       ]
@@ -101,6 +123,8 @@
       "lower": "サ",
       "name": "sa",
       "sound": "sa",
+      "translit": "sa",
+      "formation": "Abbreviated from the man'yōgana 散, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "サ"
       ]
@@ -110,6 +134,8 @@
       "lower": "シ",
       "name": "shi",
       "sound": "shi",
+      "translit": "shi",
+      "formation": "Abbreviated from the man'yōgana 之, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "シ"
       ]
@@ -119,6 +145,8 @@
       "lower": "ス",
       "name": "su",
       "sound": "su",
+      "translit": "su",
+      "formation": "Abbreviated from the man'yōgana 須, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ス"
       ]
@@ -128,6 +156,8 @@
       "lower": "セ",
       "name": "se",
       "sound": "se",
+      "translit": "se",
+      "formation": "Abbreviated from the man'yōgana 世, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "セ"
       ]
@@ -137,6 +167,8 @@
       "lower": "ソ",
       "name": "so",
       "sound": "so",
+      "translit": "so",
+      "formation": "Abbreviated from the man'yōgana 曽, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ソ"
       ]
@@ -146,6 +178,8 @@
       "lower": "タ",
       "name": "ta",
       "sound": "ta",
+      "translit": "ta",
+      "formation": "Abbreviated from the man'yōgana 多, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "タ"
       ]
@@ -155,6 +189,8 @@
       "lower": "チ",
       "name": "chi",
       "sound": "chi",
+      "translit": "chi",
+      "formation": "Abbreviated from the man'yōgana 千, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "チ"
       ]
@@ -164,6 +200,8 @@
       "lower": "ツ",
       "name": "tsu",
       "sound": "tsu",
+      "translit": "tsu",
+      "formation": "Abbreviated from the man'yōgana 川, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ツ"
       ]
@@ -173,6 +211,8 @@
       "lower": "テ",
       "name": "te",
       "sound": "te",
+      "translit": "te",
+      "formation": "Abbreviated from the man'yōgana 天, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "テ"
       ]
@@ -182,6 +222,8 @@
       "lower": "ト",
       "name": "to",
       "sound": "to",
+      "translit": "to",
+      "formation": "Abbreviated from the man'yōgana 止, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ト"
       ]
@@ -191,6 +233,8 @@
       "lower": "ナ",
       "name": "na",
       "sound": "na",
+      "translit": "na",
+      "formation": "Abbreviated from the man'yōgana 奈, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ナ"
       ]
@@ -200,6 +244,8 @@
       "lower": "ニ",
       "name": "ni",
       "sound": "ni",
+      "translit": "ni",
+      "formation": "Abbreviated from the man'yōgana 二, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ニ"
       ]
@@ -209,6 +255,8 @@
       "lower": "ヌ",
       "name": "nu",
       "sound": "nu",
+      "translit": "nu",
+      "formation": "Abbreviated from the man'yōgana 奴, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ヌ"
       ]
@@ -218,6 +266,8 @@
       "lower": "ネ",
       "name": "ne",
       "sound": "ne",
+      "translit": "ne",
+      "formation": "Abbreviated from the man'yōgana 祢, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ネ"
       ]
@@ -227,6 +277,8 @@
       "lower": "ノ",
       "name": "no",
       "sound": "no",
+      "translit": "no",
+      "formation": "Abbreviated from the man'yōgana 乃, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ノ"
       ]
@@ -236,6 +288,8 @@
       "lower": "ハ",
       "name": "ha",
       "sound": "ha",
+      "translit": "ha",
+      "formation": "Abbreviated from the man'yōgana 八, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ハ"
       ]
@@ -245,6 +299,8 @@
       "lower": "ヒ",
       "name": "hi",
       "sound": "hi",
+      "translit": "hi",
+      "formation": "Abbreviated from the man'yōgana 比, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ヒ"
       ]
@@ -254,6 +310,8 @@
       "lower": "フ",
       "name": "fu",
       "sound": "fu",
+      "translit": "fu",
+      "formation": "Abbreviated from the man'yōgana 不, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "フ"
       ]
@@ -263,6 +321,8 @@
       "lower": "ヘ",
       "name": "he",
       "sound": "he",
+      "translit": "he",
+      "formation": "Abbreviated from the man'yōgana 部, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ヘ"
       ]
@@ -272,6 +332,8 @@
       "lower": "ホ",
       "name": "ho",
       "sound": "ho",
+      "translit": "ho",
+      "formation": "Abbreviated from the man'yōgana 保, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ホ"
       ]
@@ -281,6 +343,8 @@
       "lower": "マ",
       "name": "ma",
       "sound": "ma",
+      "translit": "ma",
+      "formation": "Abbreviated from the man'yōgana 末, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "マ"
       ]
@@ -290,6 +354,8 @@
       "lower": "ミ",
       "name": "mi",
       "sound": "mi",
+      "translit": "mi",
+      "formation": "Abbreviated from the man'yōgana 三, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ミ"
       ]
@@ -299,6 +365,8 @@
       "lower": "ム",
       "name": "mu",
       "sound": "mu",
+      "translit": "mu",
+      "formation": "Abbreviated from the man'yōgana 牟, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ム"
       ]
@@ -308,6 +376,8 @@
       "lower": "メ",
       "name": "me",
       "sound": "me",
+      "translit": "me",
+      "formation": "Abbreviated from the man'yōgana 女, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "メ"
       ]
@@ -317,6 +387,8 @@
       "lower": "モ",
       "name": "mo",
       "sound": "mo",
+      "translit": "mo",
+      "formation": "Abbreviated from the man'yōgana 毛, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "モ"
       ]
@@ -326,6 +398,8 @@
       "lower": "ヤ",
       "name": "ya",
       "sound": "ya",
+      "translit": "ya",
+      "formation": "Abbreviated from the man'yōgana 也, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ヤ"
       ]
@@ -335,6 +409,8 @@
       "lower": "ユ",
       "name": "yu",
       "sound": "yu",
+      "translit": "yu",
+      "formation": "Abbreviated from the man'yōgana 由, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ユ"
       ]
@@ -344,6 +420,8 @@
       "lower": "ヨ",
       "name": "yo",
       "sound": "yo",
+      "translit": "yo",
+      "formation": "Abbreviated from the man'yōgana 与, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ヨ"
       ]
@@ -353,6 +431,8 @@
       "lower": "ラ",
       "name": "ra",
       "sound": "ra",
+      "translit": "ra",
+      "formation": "Abbreviated from the man'yōgana 良, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ラ"
       ]
@@ -362,6 +442,8 @@
       "lower": "リ",
       "name": "ri",
       "sound": "ri",
+      "translit": "ri",
+      "formation": "Abbreviated from the man'yōgana 利, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "リ"
       ]
@@ -371,6 +453,8 @@
       "lower": "ル",
       "name": "ru",
       "sound": "ru",
+      "translit": "ru",
+      "formation": "Abbreviated from the man'yōgana 流, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ル"
       ]
@@ -380,6 +464,8 @@
       "lower": "レ",
       "name": "re",
       "sound": "re",
+      "translit": "re",
+      "formation": "Abbreviated from the man'yōgana 礼, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "レ"
       ]
@@ -389,6 +475,8 @@
       "lower": "ロ",
       "name": "ro",
       "sound": "ro",
+      "translit": "ro",
+      "formation": "Abbreviated from the man'yōgana 呂, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ロ"
       ]
@@ -398,6 +486,8 @@
       "lower": "ワ",
       "name": "wa",
       "sound": "wa",
+      "translit": "wa",
+      "formation": "Abbreviated from the man'yōgana 和, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ワ"
       ]
@@ -407,6 +497,8 @@
       "lower": "ヲ",
       "name": "wo",
       "sound": "wo",
+      "translit": "o",
+      "formation": "Abbreviated from the man'yōgana 乎, the kanji once written for this syllable: a part of it, or the whole character pared down.",
       "practice": [
         "ヲ"
       ]
@@ -416,6 +508,8 @@
       "lower": "ン",
       "name": "n",
       "sound": "n",
+      "translit": "n",
+      "formation": "Origin uncertain: usually explained as a mark first used for the syllabic nasal.",
       "practice": [
         "ン"
       ]
@@ -429,6 +523,8 @@
         "lower": "ヰ",
         "name": "wi",
         "sound": "i (historically wi)",
+        "translit": "i",
+        "formation": "Abbreviated from the man'yōgana 井, the kanji once written for this syllable: a part of it, or the whole character pared down.",
         "practice": [
           "ヰ"
         ]
@@ -438,6 +534,8 @@
         "lower": "ヱ",
         "name": "we",
         "sound": "e (historically we)",
+        "translit": "e",
+        "formation": "Abbreviated from the man'yōgana 恵, the kanji once written for this syllable: a part of it, or the whole character pared down.",
         "practice": [
           "ヱ"
         ]
