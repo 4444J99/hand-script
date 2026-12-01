@@ -406,10 +406,26 @@ class SheetTests(unittest.TestCase):
                             "armenian",
                             "ethiopic",
                             "hanzi",
+                            "bengali",
+                            "tamil",
+                            "thai",
+                            "tibetan",
+                            "cherokee",
                         ]
                         for k in ("copy", "letters")
                     ]
-                    + [f"{i}-forms.html" for i in ("arabic", "devanagari", "hebrew")]
+                    + [
+                        f"{i}-forms.html"
+                        for i in (
+                            "arabic",
+                            "devanagari",
+                            "hebrew",
+                            "bengali",
+                            "tamil",
+                            "thai",
+                            "tibetan",
+                        )
+                    ]
                 ),
             )
 

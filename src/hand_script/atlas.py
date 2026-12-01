@@ -114,6 +114,8 @@ def practice_rows(catalog: ScriptCatalog) -> list[str]:
             f'<a href="{html.escape(sid)}-letters.html">letters</a> · '
             f'<a href="{html.escape(sid)}-copy.html">copy</a>'
         )
+        if data.get("forms"):
+            sheets += f' · <a href="{html.escape(sid)}-forms.html">forms</a>'
         rows.append(
             "<tr>"
             f"<td><strong>{html.escape(data['name'])}</strong><br>"

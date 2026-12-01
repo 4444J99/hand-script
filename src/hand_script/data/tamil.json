@@ -1,0 +1,775 @@
+{
+  "id": "tamil",
+  "name": "Tamil",
+  "direction": "ltr",
+  "order": 18,
+  "font": "'Noto Serif Tamil','Tamil Sangam MN','Latha',serif",
+  "reason": "Tamil script: 12 vowels (uyir), 18 consonants (mey) and the āytam, round-bodied letters with no head-line. One letter covers voiced and voiceless sounds by position. Names follow the Tamil grammatical tradition (hard, soft and medium consonants); sounds use ISO 15919 transliteration.",
+  "letters": [
+    {
+      "upper": "",
+      "lower": "அ",
+      "name": "a (uyir)",
+      "sound": "a",
+      "practice": [
+        "அ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ஆ",
+      "name": "ā (uyir)",
+      "sound": "ā (long)",
+      "practice": [
+        "ஆ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "இ",
+      "name": "i (uyir)",
+      "sound": "i",
+      "practice": [
+        "இ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ஈ",
+      "name": "ī (uyir)",
+      "sound": "ī (long)",
+      "practice": [
+        "ஈ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "உ",
+      "name": "u (uyir)",
+      "sound": "u",
+      "practice": [
+        "உ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ஊ",
+      "name": "ū (uyir)",
+      "sound": "ū (long)",
+      "practice": [
+        "ஊ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "எ",
+      "name": "e (uyir)",
+      "sound": "e (short)",
+      "practice": [
+        "எ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ஏ",
+      "name": "ē (uyir)",
+      "sound": "ē (long)",
+      "practice": [
+        "ஏ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ஐ",
+      "name": "ai (uyir)",
+      "sound": "ai",
+      "practice": [
+        "ஐ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ஒ",
+      "name": "o (uyir)",
+      "sound": "o (short)",
+      "practice": [
+        "ஒ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ஓ",
+      "name": "ō (uyir)",
+      "sound": "ō (long)",
+      "practice": [
+        "ஓ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ஔ",
+      "name": "au (uyir)",
+      "sound": "au",
+      "practice": [
+        "ஔ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "க",
+      "name": "ka (vallinam, hard)",
+      "sound": "k; g between vowels; h-like in speech",
+      "practice": [
+        "க"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ங",
+      "name": "ṅa (mellinam, soft)",
+      "sound": "ng /ŋ/ (mostly before க)",
+      "practice": [
+        "ங"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ச",
+      "name": "ca (vallinam)",
+      "sound": "c /tʃ/; s between vowels and initially",
+      "practice": [
+        "ச"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ஞ",
+      "name": "ña (mellinam)",
+      "sound": "ñ /ɲ/",
+      "practice": [
+        "ஞ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ட",
+      "name": "ṭa (vallinam)",
+      "sound": "ṭ; ḍ between vowels (retroflex)",
+      "practice": [
+        "ட"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ண",
+      "name": "ṇa (mellinam)",
+      "sound": "ṇ (retroflex nasal)",
+      "practice": [
+        "ண"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "த",
+      "name": "ta (vallinam)",
+      "sound": "t; d between vowels (dental)",
+      "practice": [
+        "த"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ந",
+      "name": "na (mellinam)",
+      "sound": "n (dental; mostly word-initial)",
+      "practice": [
+        "ந"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ப",
+      "name": "pa (vallinam)",
+      "sound": "p; b between vowels",
+      "practice": [
+        "ப"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ம",
+      "name": "ma (mellinam)",
+      "sound": "m",
+      "practice": [
+        "ம"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ய",
+      "name": "ya (idaiyinam, medium)",
+      "sound": "y",
+      "practice": [
+        "ய"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ர",
+      "name": "ra (idaiyinam)",
+      "sound": "r (tap)",
+      "practice": [
+        "ர"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ல",
+      "name": "la (idaiyinam)",
+      "sound": "l (dental/alveolar)",
+      "practice": [
+        "ல"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "வ",
+      "name": "va (idaiyinam)",
+      "sound": "v / w",
+      "practice": [
+        "வ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ழ",
+      "name": "ḻa (idaiyinam)",
+      "sound": "ḻ (retroflex approximant, 'zh')",
+      "practice": [
+        "ழ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ள",
+      "name": "ḷa (idaiyinam)",
+      "sound": "ḷ (retroflex lateral)",
+      "practice": [
+        "ள"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ற",
+      "name": "ṟa (vallinam)",
+      "sound": "ṟ (alveolar trill); ṟṟ is said tt",
+      "practice": [
+        "ற"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ன",
+      "name": "ṉa (mellinam)",
+      "sound": "ṉ (alveolar nasal; mostly not word-initial)",
+      "practice": [
+        "ன"
+      ]
+    }
+  ],
+  "supplement": {
+    "title": "Āytam and Grantha letters for loanwords",
+    "letters": [
+      {
+        "upper": "",
+        "lower": "ஃ",
+        "name": "āytam (aḵku)",
+        "sound": "ḵ: before ப it marks f (ஃப), otherwise a spirant",
+        "practice": [
+          "ஃ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ஜ",
+        "name": "ja (Grantha)",
+        "sound": "j (loanwords)",
+        "practice": [
+          "ஜ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ஷ",
+        "name": "ṣa (Grantha)",
+        "sound": "ṣ (loanwords)",
+        "practice": [
+          "ஷ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ஸ",
+        "name": "sa (Grantha)",
+        "sound": "s (loanwords)",
+        "practice": [
+          "ஸ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ஹ",
+        "name": "ha (Grantha)",
+        "sound": "h (loanwords)",
+        "practice": [
+          "ஹ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "க்ஷ",
+        "name": "kṣa (Grantha)",
+        "sound": "kṣ (loanwords)",
+        "practice": [
+          "க்ஷ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ஸ்ரீ",
+        "name": "śrī (Grantha ligature)",
+        "sound": "srī (honorific 'Sri')",
+        "practice": [
+          "ஸ்ரீ"
+        ]
+      }
+    ]
+  },
+  "forms": {
+    "title": "Vowel signs (uyirmey) and pulli",
+    "edition": "R. E. Asher and E. Annamalai, Colloquial Tamil (London: Routledge, 2002), introduction (the script: uyirmey signs and pulli); The Unicode Standard, Version 15.0, ch. 12 (Tamil: dependent vowel signs, two-part vowels, virama/pulli)",
+    "sections": [
+      {
+        "title": "Vowel signs on ka",
+        "items": [
+          {
+            "form": "கா",
+            "name": "ka + ā-sign",
+            "sound": "kā"
+          },
+          {
+            "form": "கி",
+            "name": "ka + i-sign",
+            "sound": "ki"
+          },
+          {
+            "form": "கீ",
+            "name": "ka + ī-sign",
+            "sound": "kī"
+          },
+          {
+            "form": "கெ",
+            "name": "ka + e-sign (written before)",
+            "sound": "ke"
+          },
+          {
+            "form": "கே",
+            "name": "ka + ē-sign (written before)",
+            "sound": "kē"
+          },
+          {
+            "form": "கை",
+            "name": "ka + ai-sign (written before)",
+            "sound": "kai"
+          },
+          {
+            "form": "கொ",
+            "name": "ka + o-sign (two parts, around the letter)",
+            "sound": "ko"
+          },
+          {
+            "form": "கோ",
+            "name": "ka + ō-sign (two parts, around the letter)",
+            "sound": "kō"
+          },
+          {
+            "form": "கௌ",
+            "name": "ka + au-sign (two parts, around the letter)",
+            "sound": "kau"
+          },
+          {
+            "form": "க்",
+            "name": "ka + pulli (dot): bare consonant, mey",
+            "sound": "k"
+          }
+        ]
+      },
+      {
+        "title": "u-sign: the shape fuses differently with each consonant",
+        "items": [
+          {
+            "form": "கு",
+            "name": "ka + u-sign",
+            "sound": "ku"
+          },
+          {
+            "form": "ஙு",
+            "name": "ṅa + u-sign",
+            "sound": "ṅu"
+          },
+          {
+            "form": "சு",
+            "name": "ca + u-sign",
+            "sound": "cu"
+          },
+          {
+            "form": "ஞு",
+            "name": "ña + u-sign",
+            "sound": "ñu"
+          },
+          {
+            "form": "டு",
+            "name": "ṭa + u-sign",
+            "sound": "ṭu"
+          },
+          {
+            "form": "ணு",
+            "name": "ṇa + u-sign",
+            "sound": "ṇu"
+          },
+          {
+            "form": "து",
+            "name": "ta + u-sign",
+            "sound": "tu"
+          },
+          {
+            "form": "நு",
+            "name": "na + u-sign",
+            "sound": "nu"
+          },
+          {
+            "form": "பு",
+            "name": "pa + u-sign",
+            "sound": "pu"
+          },
+          {
+            "form": "மு",
+            "name": "ma + u-sign",
+            "sound": "mu"
+          },
+          {
+            "form": "யு",
+            "name": "ya + u-sign",
+            "sound": "yu"
+          },
+          {
+            "form": "ரு",
+            "name": "ra + u-sign",
+            "sound": "ru"
+          },
+          {
+            "form": "லு",
+            "name": "la + u-sign",
+            "sound": "lu"
+          },
+          {
+            "form": "வு",
+            "name": "va + u-sign",
+            "sound": "vu"
+          },
+          {
+            "form": "ழு",
+            "name": "ḻa + u-sign",
+            "sound": "ḻu"
+          },
+          {
+            "form": "ளு",
+            "name": "ḷa + u-sign",
+            "sound": "ḷu"
+          },
+          {
+            "form": "று",
+            "name": "ṟa + u-sign",
+            "sound": "ṟu"
+          },
+          {
+            "form": "னு",
+            "name": "ṉa + u-sign",
+            "sound": "ṉu"
+          }
+        ]
+      },
+      {
+        "title": "ū-sign: the shape fuses differently with each consonant",
+        "items": [
+          {
+            "form": "கூ",
+            "name": "ka + ū-sign",
+            "sound": "kū"
+          },
+          {
+            "form": "ஙூ",
+            "name": "ṅa + ū-sign",
+            "sound": "ṅū"
+          },
+          {
+            "form": "சூ",
+            "name": "ca + ū-sign",
+            "sound": "cū"
+          },
+          {
+            "form": "ஞூ",
+            "name": "ña + ū-sign",
+            "sound": "ñū"
+          },
+          {
+            "form": "டூ",
+            "name": "ṭa + ū-sign",
+            "sound": "ṭū"
+          },
+          {
+            "form": "ணூ",
+            "name": "ṇa + ū-sign",
+            "sound": "ṇū"
+          },
+          {
+            "form": "தூ",
+            "name": "ta + ū-sign",
+            "sound": "tū"
+          },
+          {
+            "form": "நூ",
+            "name": "na + ū-sign",
+            "sound": "nū"
+          },
+          {
+            "form": "பூ",
+            "name": "pa + ū-sign",
+            "sound": "pū"
+          },
+          {
+            "form": "மூ",
+            "name": "ma + ū-sign",
+            "sound": "mū"
+          },
+          {
+            "form": "யூ",
+            "name": "ya + ū-sign",
+            "sound": "yū"
+          },
+          {
+            "form": "ரூ",
+            "name": "ra + ū-sign",
+            "sound": "rū"
+          },
+          {
+            "form": "லூ",
+            "name": "la + ū-sign",
+            "sound": "lū"
+          },
+          {
+            "form": "வூ",
+            "name": "va + ū-sign",
+            "sound": "vū"
+          },
+          {
+            "form": "ழூ",
+            "name": "ḻa + ū-sign",
+            "sound": "ḻū"
+          },
+          {
+            "form": "ளூ",
+            "name": "ḷa + ū-sign",
+            "sound": "ḷū"
+          },
+          {
+            "form": "றூ",
+            "name": "ṟa + ū-sign",
+            "sound": "ṟū"
+          },
+          {
+            "form": "னூ",
+            "name": "ṉa + ū-sign",
+            "sound": "ṉū"
+          }
+        ]
+      },
+      {
+        "title": "Pulli: the bare consonants (mey)",
+        "items": [
+          {
+            "form": "ங்",
+            "name": "ṅa + pulli (mey)",
+            "sound": "ṅ"
+          },
+          {
+            "form": "ச்",
+            "name": "ca + pulli (mey)",
+            "sound": "c"
+          },
+          {
+            "form": "ஞ்",
+            "name": "ña + pulli (mey)",
+            "sound": "ñ"
+          },
+          {
+            "form": "ட்",
+            "name": "ṭa + pulli (mey)",
+            "sound": "ṭ"
+          },
+          {
+            "form": "ண்",
+            "name": "ṇa + pulli (mey)",
+            "sound": "ṇ"
+          },
+          {
+            "form": "த்",
+            "name": "ta + pulli (mey)",
+            "sound": "t"
+          },
+          {
+            "form": "ந்",
+            "name": "na + pulli (mey)",
+            "sound": "n"
+          },
+          {
+            "form": "ப்",
+            "name": "pa + pulli (mey)",
+            "sound": "p"
+          },
+          {
+            "form": "ம்",
+            "name": "ma + pulli (mey)",
+            "sound": "m"
+          },
+          {
+            "form": "ய்",
+            "name": "ya + pulli (mey)",
+            "sound": "y"
+          },
+          {
+            "form": "ர்",
+            "name": "ra + pulli (mey)",
+            "sound": "r"
+          },
+          {
+            "form": "ல்",
+            "name": "la + pulli (mey)",
+            "sound": "l"
+          },
+          {
+            "form": "வ்",
+            "name": "va + pulli (mey)",
+            "sound": "v"
+          },
+          {
+            "form": "ழ்",
+            "name": "ḻa + pulli (mey)",
+            "sound": "ḻ"
+          },
+          {
+            "form": "ள்",
+            "name": "ḷa + pulli (mey)",
+            "sound": "ḷ"
+          },
+          {
+            "form": "ற்",
+            "name": "ṟa + pulli (mey)",
+            "sound": "ṟ"
+          },
+          {
+            "form": "ன்",
+            "name": "ṉa + pulli (mey)",
+            "sound": "ṉ"
+          }
+        ]
+      }
+    ]
+  },
+  "notes": {
+    "title": "Writing Tamil",
+    "items": [
+      "Tamil has no head-line and no conjuncts: two consonants together are written with a pulli (dot) on the first, as in க்க.",
+      "The e-, ē- and ai-signs (ெ ே ை) stand before the consonant; o, ō and au take a sign on each side (கொ கோ கௌ).",
+      "The u- and ū-signs are not separate marks: they fuse with the consonant into a shape you must learn for each letter (கு டு மு ரு ...), so drill the forms sheet.",
+      "One letter serves voiced and voiceless sounds: க is k at the start of a word and after a pulli-k, g or h between vowels, so காகம் (crow) is said kāgam.",
+      "Keep apart ர / ற (tap r, trill ṟ), ல / ள / ழ (l, retroflex ḷ, 'zh' ḻ) and ந / ன / ண (dental, alveolar, retroflex n)."
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "Tirukkuṟaḷ 1 (Tiruvalluvar)",
+      "edition": "Tiruvalluvar, Tirukkuṟaḷ, kuṟaḷ 1, text as in G. U. Pope, The Sacred Kurral of Tiruvalluva-Nayanar (London: W. H. Allen, 1886); public domain",
+      "text": "அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு",
+      "translit": "akara mutala eḻuttellām āti pakavaṉ mutaṟṟē ulaku",
+      "gloss": "As the letter A is the first of all letters, so the Primal Lord is first of the world.",
+      "words": [
+        {
+          "w": "அகர",
+          "g": "the letter a"
+        },
+        {
+          "w": "முதல",
+          "g": "having as first"
+        },
+        {
+          "w": "எழுத்தெல்லாம்",
+          "g": "all letters (eḻuttu + ellām)"
+        },
+        {
+          "w": "ஆதி",
+          "g": "primal"
+        },
+        {
+          "w": "பகவன்",
+          "g": "Lord (bhagavān)"
+        },
+        {
+          "w": "முதற்றே",
+          "g": "has as first"
+        },
+        {
+          "w": "உலகு",
+          "g": "the world"
+        }
+      ]
+    },
+    {
+      "source": "Tirukkuṟaḷ 391 (Tiruvalluvar)",
+      "edition": "Tiruvalluvar, Tirukkuṟaḷ, kuṟaḷ 391 (chapter 40, Learning), text as in G. U. Pope, The Sacred Kurral of Tiruvalluva-Nayanar (London: W. H. Allen, 1886); public domain",
+      "text": "கற்க கசடறக் கற்பவை கற்றபின் நிற்க அதற்குத் தக",
+      "translit": "kaṟka kacaṭaṟak kaṟpavai kaṟṟapiṉ niṟka ataṟkut taka",
+      "gloss": "Learn flawlessly what is to be learned; having learned, abide by it fittingly.",
+      "words": [
+        {
+          "w": "கற்க",
+          "g": "learn (let one learn)"
+        },
+        {
+          "w": "கசடறக்",
+          "g": "without flaw (kacaṭu + aṟa)"
+        },
+        {
+          "w": "கற்பவை",
+          "g": "the things to be learned"
+        },
+        {
+          "w": "கற்றபின்",
+          "g": "after learning"
+        },
+        {
+          "w": "நிற்க",
+          "g": "stand, abide"
+        },
+        {
+          "w": "அதற்குத்",
+          "g": "to it"
+        },
+        {
+          "w": "தக",
+          "g": "fittingly"
+        }
+      ]
+    }
+  ]
+}

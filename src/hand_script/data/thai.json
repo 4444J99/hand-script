@@ -1,0 +1,731 @@
+{
+  "id": "thai",
+  "name": "Thai",
+  "direction": "ltr",
+  "order": 19,
+  "font": "'Noto Serif Thai','Thonburi','Tahoma',serif",
+  "reason": "Thai script: 44 consonants in traditional order, each named by an acrophonic word (ko kai, 'chicken'), and sorted into mid, high and low classes that, with the tone marks, fix each syllable's tone. Sounds are initial values in RTGS spelling, with the class.",
+  "letters": [
+    {
+      "upper": "",
+      "lower": "ก",
+      "name": "ko kai (chicken)",
+      "sound": "k (mid class)",
+      "practice": [
+        "ก"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ข",
+      "name": "kho khai (egg)",
+      "sound": "kh (high class)",
+      "practice": [
+        "ข"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ฃ",
+      "name": "kho khuat (bottle), obsolete",
+      "sound": "kh (high class)",
+      "practice": [
+        "ฃ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ค",
+      "name": "kho khwai (buffalo)",
+      "sound": "kh (low class)",
+      "practice": [
+        "ค"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ฅ",
+      "name": "kho khon (person), obsolete",
+      "sound": "kh (low class)",
+      "practice": [
+        "ฅ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ฆ",
+      "name": "kho rakhang (bell)",
+      "sound": "kh (low class)",
+      "practice": [
+        "ฆ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ง",
+      "name": "ngo ngu (snake)",
+      "sound": "ng (low class)",
+      "practice": [
+        "ง"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "จ",
+      "name": "cho chan (plate)",
+      "sound": "ch (unaspirated) (mid class)",
+      "practice": [
+        "จ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ฉ",
+      "name": "cho ching (cymbals)",
+      "sound": "ch (high class)",
+      "practice": [
+        "ฉ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ช",
+      "name": "cho chang (elephant)",
+      "sound": "ch (low class)",
+      "practice": [
+        "ช"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ซ",
+      "name": "so so (chain)",
+      "sound": "s (low class)",
+      "practice": [
+        "ซ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ฌ",
+      "name": "cho choe (tree)",
+      "sound": "ch (low class)",
+      "practice": [
+        "ฌ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ญ",
+      "name": "yo ying (woman)",
+      "sound": "y; final n (low class)",
+      "practice": [
+        "ญ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ฎ",
+      "name": "do chada (headdress)",
+      "sound": "d (mid class)",
+      "practice": [
+        "ฎ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ฏ",
+      "name": "to patak (goad)",
+      "sound": "t (unaspirated) (mid class)",
+      "practice": [
+        "ฏ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ฐ",
+      "name": "tho than (pedestal)",
+      "sound": "th (high class)",
+      "practice": [
+        "ฐ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ฑ",
+      "name": "tho montho (Montho)",
+      "sound": "th / d (low class)",
+      "practice": [
+        "ฑ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ฒ",
+      "name": "tho phuthao (elder)",
+      "sound": "th (low class)",
+      "practice": [
+        "ฒ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ณ",
+      "name": "no nen (novice monk)",
+      "sound": "n (low class)",
+      "practice": [
+        "ณ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ด",
+      "name": "do dek (child)",
+      "sound": "d (mid class)",
+      "practice": [
+        "ด"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ต",
+      "name": "to tao (turtle)",
+      "sound": "t (unaspirated) (mid class)",
+      "practice": [
+        "ต"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ถ",
+      "name": "tho thung (sack)",
+      "sound": "th (high class)",
+      "practice": [
+        "ถ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ท",
+      "name": "tho thahan (soldier)",
+      "sound": "th (low class)",
+      "practice": [
+        "ท"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ธ",
+      "name": "tho thong (flag)",
+      "sound": "th (low class)",
+      "practice": [
+        "ธ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "น",
+      "name": "no nu (mouse)",
+      "sound": "n (low class)",
+      "practice": [
+        "น"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "บ",
+      "name": "bo baimai (leaf)",
+      "sound": "b (mid class)",
+      "practice": [
+        "บ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ป",
+      "name": "po pla (fish)",
+      "sound": "p (unaspirated) (mid class)",
+      "practice": [
+        "ป"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ผ",
+      "name": "pho phueng (bee)",
+      "sound": "ph (high class)",
+      "practice": [
+        "ผ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ฝ",
+      "name": "fo fa (lid)",
+      "sound": "f (high class)",
+      "practice": [
+        "ฝ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "พ",
+      "name": "pho phan (tray)",
+      "sound": "ph (low class)",
+      "practice": [
+        "พ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ฟ",
+      "name": "fo fan (teeth)",
+      "sound": "f (low class)",
+      "practice": [
+        "ฟ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ภ",
+      "name": "pho samphao (junk boat)",
+      "sound": "ph (low class)",
+      "practice": [
+        "ภ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ม",
+      "name": "mo ma (horse)",
+      "sound": "m (low class)",
+      "practice": [
+        "ม"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ย",
+      "name": "yo yak (giant)",
+      "sound": "y (low class)",
+      "practice": [
+        "ย"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ร",
+      "name": "ro ruea (boat)",
+      "sound": "r (low class)",
+      "practice": [
+        "ร"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ล",
+      "name": "lo ling (monkey)",
+      "sound": "l (low class)",
+      "practice": [
+        "ล"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ว",
+      "name": "wo waen (ring)",
+      "sound": "w (low class)",
+      "practice": [
+        "ว"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ศ",
+      "name": "so sala (pavilion)",
+      "sound": "s (high class)",
+      "practice": [
+        "ศ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ษ",
+      "name": "so ruesi (hermit)",
+      "sound": "s (high class)",
+      "practice": [
+        "ษ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ส",
+      "name": "so suea (tiger)",
+      "sound": "s (high class)",
+      "practice": [
+        "ส"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ห",
+      "name": "ho hip (chest)",
+      "sound": "h (high class)",
+      "practice": [
+        "ห"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ฬ",
+      "name": "lo chula (kite)",
+      "sound": "l (low class)",
+      "practice": [
+        "ฬ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "อ",
+      "name": "o ang (basin)",
+      "sound": "glottal stop / vowel carrier (mid class)",
+      "practice": [
+        "อ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ฮ",
+      "name": "ho nokhuk (owl)",
+      "sound": "h (low class)",
+      "practice": [
+        "ฮ"
+      ]
+    }
+  ],
+  "forms": {
+    "title": "Vowel signs, tone marks and other signs",
+    "edition": "Mary R. Haas, The Thai System of Writing (Washington, DC: American Council of Learned Societies, 1956), vowel symbols and tone rules; The Unicode Standard, Version 15.0, ch. 16 (Thai: visual-order preposed vowels, tone marks)",
+    "sections": [
+      {
+        "title": "Vowels around ko kai",
+        "items": [
+          {
+            "form": "กะ",
+            "name": "sara a (short)",
+            "sound": "ka"
+          },
+          {
+            "form": "กา",
+            "name": "sara aa (long)",
+            "sound": "kaa"
+          },
+          {
+            "form": "กิ",
+            "name": "sara i (short)",
+            "sound": "ki"
+          },
+          {
+            "form": "กี",
+            "name": "sara ii (long)",
+            "sound": "kii"
+          },
+          {
+            "form": "กึ",
+            "name": "sara ue (short)",
+            "sound": "kue"
+          },
+          {
+            "form": "กือ",
+            "name": "sara uee (long; อ when open)",
+            "sound": "kuee"
+          },
+          {
+            "form": "กุ",
+            "name": "sara u (short)",
+            "sound": "ku"
+          },
+          {
+            "form": "กู",
+            "name": "sara uu (long)",
+            "sound": "kuu"
+          },
+          {
+            "form": "เกะ",
+            "name": "sara e (short)",
+            "sound": "ke"
+          },
+          {
+            "form": "เก",
+            "name": "sara ee (long)",
+            "sound": "kee"
+          },
+          {
+            "form": "แกะ",
+            "name": "sara ae (short)",
+            "sound": "kae"
+          },
+          {
+            "form": "แก",
+            "name": "sara aae (long)",
+            "sound": "kaae"
+          },
+          {
+            "form": "โกะ",
+            "name": "sara o (short)",
+            "sound": "ko"
+          },
+          {
+            "form": "โก",
+            "name": "sara oo (long)",
+            "sound": "koo"
+          },
+          {
+            "form": "เกาะ",
+            "name": "sara o, open (short)",
+            "sound": "kɔ"
+          },
+          {
+            "form": "กอ",
+            "name": "sara o, open (long)",
+            "sound": "kɔɔ"
+          },
+          {
+            "form": "เกอ",
+            "name": "sara oe (long)",
+            "sound": "kooe"
+          },
+          {
+            "form": "เกีย",
+            "name": "sara ia",
+            "sound": "kia"
+          },
+          {
+            "form": "เกือ",
+            "name": "sara uea",
+            "sound": "kuea"
+          },
+          {
+            "form": "กัว",
+            "name": "sara ua",
+            "sound": "kua"
+          },
+          {
+            "form": "ไก",
+            "name": "sara ai mai malai",
+            "sound": "kai"
+          },
+          {
+            "form": "ใก",
+            "name": "sara ai mai muan",
+            "sound": "kai"
+          },
+          {
+            "form": "เกา",
+            "name": "sara ao",
+            "sound": "kao"
+          },
+          {
+            "form": "กำ",
+            "name": "sara am",
+            "sound": "kam"
+          }
+        ]
+      },
+      {
+        "title": "Tone marks by consonant class",
+        "items": [
+          {
+            "form": "ก่า",
+            "name": "mid class + mai ek (unmarked กา is mid tone)",
+            "sound": "kaa, low tone"
+          },
+          {
+            "form": "ก้า",
+            "name": "mid class + mai tho",
+            "sound": "kaa, falling tone"
+          },
+          {
+            "form": "ก๊า",
+            "name": "mid class + mai tri",
+            "sound": "kaa, high tone"
+          },
+          {
+            "form": "ก๋า",
+            "name": "mid class + mai chattawa",
+            "sound": "kaa, rising tone"
+          },
+          {
+            "form": "ขา",
+            "name": "kho khai + aa, no mark (high class)",
+            "sound": "khaa, rising tone"
+          },
+          {
+            "form": "ข่า",
+            "name": "high class + mai ek",
+            "sound": "khaa, low tone"
+          },
+          {
+            "form": "ข้า",
+            "name": "high class + mai tho",
+            "sound": "khaa, falling tone"
+          },
+          {
+            "form": "คา",
+            "name": "kho khwai + aa, no mark (low class)",
+            "sound": "khaa, mid tone"
+          },
+          {
+            "form": "ค่า",
+            "name": "low class + mai ek",
+            "sound": "khaa, falling tone"
+          },
+          {
+            "form": "ค้า",
+            "name": "low class + mai tho",
+            "sound": "khaa, high tone"
+          }
+        ]
+      },
+      {
+        "title": "Other signs and vowel letters",
+        "items": [
+          {
+            "form": "จันทร์",
+            "name": "thanthakhat ( ์ ) silences ทร",
+            "sound": "chan (moon, Monday)"
+          },
+          {
+            "form": "เก็บ",
+            "name": "mai taikhu ( ็ ) shortens the vowel",
+            "sound": "kep (keep)"
+          },
+          {
+            "form": "ๆ",
+            "name": "mai yamok: repeat the word before",
+            "sound": "repetition mark"
+          },
+          {
+            "form": "ฯ",
+            "name": "paiyan noi: abbreviation mark",
+            "sound": "abbreviation mark"
+          },
+          {
+            "form": "ฤ",
+            "name": "rue (vowel letter from Sanskrit ṛ)",
+            "sound": "rue / ri / roe"
+          },
+          {
+            "form": "ฦ",
+            "name": "lue (vowel letter from Sanskrit ḷ), rare",
+            "sound": "lue"
+          }
+        ]
+      }
+    ]
+  },
+  "notes": {
+    "title": "Writing Thai",
+    "items": [
+      "Most letters start at a small loop (head); begin the stroke at the loop and keep it on the correct side: บ / ป differ only by the tail, ด / ต by the notch, ผ / ฝ and พ / ฟ by the tall stroke.",
+      "Vowels sit before, after, above, below or around the consonant: เ แ โ ไ ใ are written first though they are said after the consonant.",
+      "Tone comes from the consonant class, the tone mark and whether the syllable is live (long vowel or sonorant final) or dead (short vowel or stop final): an unmarked live syllable is mid with a mid or low consonant, rising with a high one.",
+      "Tone marks ่ ้ ๊ ๋ sit above the consonant, and above any vowel sign already there.",
+      "Words are written without spaces; a space ends a phrase or sentence."
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "Ramkhamhaeng Inscription, face 1, lines 1-2 (Sukhothai, 1292)",
+      "edition": "Inscription of King Ramkhamhaeng (Sukhothai Inscription no. 1), face 1, in the modern Thai transcription of George Cœdès, Recueil des inscriptions du Siam, vol. 1: Inscriptions de Sukhodaya (Bangkok: Bibliothèque nationale Vajirañāṇa, 1924); public domain",
+      "text": "พ่อกูชื่อศรีอินทราทิตย์ แม่กูชื่อนางเสือง พี่กูชื่อบานเมือง",
+      "translit": "pho ku chue si inthrathit mae ku chue nang sueang phi ku chue ban mueang",
+      "translit_note": "Royal Thai General System of Transcription (RTGS), tones unmarked",
+      "gloss": "My father's name was Si Inthrathit, my mother's name was Lady Sueang, my elder brother's name was Ban Mueang.",
+      "words": [
+        {
+          "w": "พ่อ",
+          "g": "father"
+        },
+        {
+          "w": "กู",
+          "g": "I, my (old familiar pronoun)"
+        },
+        {
+          "w": "ชื่อ",
+          "g": "is named"
+        },
+        {
+          "w": "ศรีอินทราทิตย์",
+          "g": "Si Inthrathit (Śrī Indrāditya)"
+        },
+        {
+          "w": "แม่",
+          "g": "mother"
+        },
+        {
+          "w": "นางเสือง",
+          "g": "Lady Sueang"
+        },
+        {
+          "w": "พี่",
+          "g": "elder sibling"
+        },
+        {
+          "w": "บานเมือง",
+          "g": "Ban Mueang"
+        }
+      ]
+    },
+    {
+      "source": "Ramkhamhaeng Inscription, face 1, lines 18-19 (Sukhothai, 1292)",
+      "edition": "Inscription of King Ramkhamhaeng (Sukhothai Inscription no. 1), face 1, in the modern Thai transcription of George Cœdès, Recueil des inscriptions du Siam, vol. 1 (Bangkok, 1924); public domain",
+      "text": "เมืองสุโขทัยนี้ดี ในน้ำมีปลา ในนามีข้าว",
+      "translit": "mueang sukhothai ni di nai nam mi pla nai na mi khao",
+      "translit_note": "Royal Thai General System of Transcription (RTGS), tones unmarked",
+      "gloss": "This land of Sukhothai is good: in the water there are fish, in the fields there is rice.",
+      "words": [
+        {
+          "w": "เมือง",
+          "g": "city, land"
+        },
+        {
+          "w": "สุโขทัย",
+          "g": "Sukhothai"
+        },
+        {
+          "w": "นี้",
+          "g": "this"
+        },
+        {
+          "w": "ดี",
+          "g": "good"
+        },
+        {
+          "w": "ใน",
+          "g": "in"
+        },
+        {
+          "w": "น้ำ",
+          "g": "water"
+        },
+        {
+          "w": "มี",
+          "g": "there is, have"
+        },
+        {
+          "w": "ปลา",
+          "g": "fish"
+        },
+        {
+          "w": "นา",
+          "g": "rice field"
+        },
+        {
+          "w": "ข้าว",
+          "g": "rice"
+        }
+      ]
+    }
+  ]
+}

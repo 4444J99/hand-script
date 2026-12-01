@@ -261,6 +261,78 @@
         "year": 2007,
         "use": "Printed reference for the IRCAM Neo-Tifinagh repertoire, its letter names and directionality notes."
       }
+    },
+    {
+      "script": "bengali",
+      "digital": {
+        "title": "Unicode code chart: Bengali (U+0980–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U0980.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Hanne-Ruth Thompson",
+        "title": "Bengali: A Comprehensive Grammar",
+        "place": "London",
+        "publisher": "Routledge",
+        "year": 2010,
+        "use": "The script chapter: vowel signs, conjuncts and phalā forms, with spelling and pronunciation."
+      }
+    },
+    {
+      "script": "tamil",
+      "digital": {
+        "title": "Unicode code chart: Tamil (U+0B80–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U0B80.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "R. E. Asher and E. Annamalai",
+        "title": "Colloquial Tamil",
+        "place": "London",
+        "publisher": "Routledge",
+        "year": 2002,
+        "use": "Tamil letters, vowel signs and pulli introduced with the spoken language."
+      }
+    },
+    {
+      "script": "thai",
+      "digital": {
+        "title": "Unicode code chart: Thai (U+0E00–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U0E00.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Mary R. Haas",
+        "title": "The Thai System of Writing",
+        "place": "Washington, DC",
+        "publisher": "American Council of Learned Societies",
+        "year": 1956,
+        "use": "Consonant classes, vowel symbols and tone rules, step by step."
+      }
+    },
+    {
+      "script": "tibetan",
+      "digital": {
+        "title": "Unicode code chart: Tibetan (U+0F00–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U0F00.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Joe B. Wilson",
+        "title": "Translating Buddhism from Tibetan",
+        "place": "Ithaca, NY",
+        "publisher": "Snow Lion",
+        "year": 1992,
+        "use": "Letters, vowel signs and stacked syllables of classical Tibetan, with drills."
+      }
     }
   ]
 }

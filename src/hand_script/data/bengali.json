@@ -1,0 +1,794 @@
+{
+  "id": "bengali",
+  "name": "Bengali (Bangla)",
+  "direction": "ltr",
+  "order": 17,
+  "font": "'Noto Serif Bengali','Kohinoor Bangla','Vrinda',serif",
+  "reason": "Bengali-Assamese script for Bengali: 11 independent vowels and 32 consonants in the Indic phonetic grid, hung from a head-line (matra) like Devanagari. Letter names follow Standard Colloquial Bengali; sounds give the spoken value with the ISO 15919 transliteration.",
+  "letters": [
+    {
+      "upper": "",
+      "lower": "অ",
+      "name": "a (shôre ô)",
+      "sound": "ô /ɔ/ (ISO 15919 a); also the inherent vowel",
+      "practice": [
+        "অ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "আ",
+      "name": "ā (shôre a)",
+      "sound": "a /a/ (ISO ā)",
+      "practice": [
+        "আ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ই",
+      "name": "i (hrôshsho i)",
+      "sound": "i /i/ (short i)",
+      "practice": [
+        "ই"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ঈ",
+      "name": "ī (dirgho i)",
+      "sound": "i /i/ (long ī, said like short i)",
+      "practice": [
+        "ঈ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "উ",
+      "name": "u (hrôshsho u)",
+      "sound": "u /u/ (short u)",
+      "practice": [
+        "উ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ঊ",
+      "name": "ū (dirgho u)",
+      "sound": "u /u/ (long ū, said like short u)",
+      "practice": [
+        "ঊ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ঋ",
+      "name": "r̥ (ri)",
+      "sound": "ri /ri/ (ISO r̥)",
+      "practice": [
+        "ঋ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "এ",
+      "name": "e",
+      "sound": "e /e/ or /æ/",
+      "practice": [
+        "এ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ঐ",
+      "name": "ai (oi)",
+      "sound": "oi /oi/ (ISO ai)",
+      "practice": [
+        "ঐ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ও",
+      "name": "o",
+      "sound": "o /o/",
+      "practice": [
+        "ও"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ঔ",
+      "name": "au (ou)",
+      "sound": "ou /ou/ (ISO au)",
+      "practice": [
+        "ঔ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ক",
+      "name": "ka",
+      "sound": "k",
+      "practice": [
+        "ক"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "খ",
+      "name": "kha",
+      "sound": "kh (aspirated)",
+      "practice": [
+        "খ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "গ",
+      "name": "ga",
+      "sound": "g",
+      "practice": [
+        "গ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ঘ",
+      "name": "gha",
+      "sound": "gh (breathy)",
+      "practice": [
+        "ঘ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ঙ",
+      "name": "ṅa (umô)",
+      "sound": "ng /ŋ/",
+      "practice": [
+        "ঙ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "চ",
+      "name": "ca",
+      "sound": "ch /tʃ/ (ISO c)",
+      "practice": [
+        "চ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ছ",
+      "name": "cha",
+      "sound": "chh /tʃʰ/ (ISO ch)",
+      "practice": [
+        "ছ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "জ",
+      "name": "ja (bôrgiyo jô)",
+      "sound": "j /dʒ/",
+      "practice": [
+        "জ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ঝ",
+      "name": "jha",
+      "sound": "jh /dʒʱ/",
+      "practice": [
+        "ঝ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ঞ",
+      "name": "ña (iyô)",
+      "sound": "n (ISO ñ)",
+      "practice": [
+        "ঞ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ট",
+      "name": "ṭa",
+      "sound": "ṭ (retroflex)",
+      "practice": [
+        "ট"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ঠ",
+      "name": "ṭha",
+      "sound": "ṭh (retroflex, aspirated)",
+      "practice": [
+        "ঠ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ড",
+      "name": "ḍa",
+      "sound": "ḍ (retroflex)",
+      "practice": [
+        "ড"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ঢ",
+      "name": "ḍha",
+      "sound": "ḍh (retroflex, breathy)",
+      "practice": [
+        "ঢ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ণ",
+      "name": "ṇa (murdhonno nô)",
+      "sound": "n (ISO ṇ; said like ন)",
+      "practice": [
+        "ণ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ত",
+      "name": "ta",
+      "sound": "t (dental)",
+      "practice": [
+        "ত"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "থ",
+      "name": "tha",
+      "sound": "th (dental, aspirated)",
+      "practice": [
+        "থ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "দ",
+      "name": "da",
+      "sound": "d (dental)",
+      "practice": [
+        "দ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ধ",
+      "name": "dha",
+      "sound": "dh (dental, breathy)",
+      "practice": [
+        "ধ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ন",
+      "name": "na (dontto nô)",
+      "sound": "n",
+      "practice": [
+        "ন"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "প",
+      "name": "pa",
+      "sound": "p",
+      "practice": [
+        "প"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ফ",
+      "name": "pha",
+      "sound": "ph / f",
+      "practice": [
+        "ফ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ব",
+      "name": "ba",
+      "sound": "b",
+      "practice": [
+        "ব"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ভ",
+      "name": "bha",
+      "sound": "bh / v",
+      "practice": [
+        "ভ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ম",
+      "name": "ma",
+      "sound": "m",
+      "practice": [
+        "ম"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "য",
+      "name": "ya (ôntostho jô)",
+      "sound": "j /dʒ/ (ISO y)",
+      "practice": [
+        "য"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "র",
+      "name": "ra",
+      "sound": "r",
+      "practice": [
+        "র"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ল",
+      "name": "la",
+      "sound": "l",
+      "practice": [
+        "ল"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "শ",
+      "name": "śa (talobbo shô)",
+      "sound": "sh /ʃ/ (ISO ś)",
+      "practice": [
+        "শ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ষ",
+      "name": "ṣa (murdhonno shô)",
+      "sound": "sh /ʃ/ (ISO ṣ)",
+      "practice": [
+        "ষ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "স",
+      "name": "sa (dontto sô)",
+      "sound": "sh /ʃ/, s before t th n r l (ISO s)",
+      "practice": [
+        "স"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "হ",
+      "name": "ha",
+      "sound": "h",
+      "practice": [
+        "হ"
+      ]
+    }
+  ],
+  "supplement": {
+    "title": "Nukta letters, khanda ta and the vowel modifiers",
+    "letters": [
+      {
+        "upper": "",
+        "lower": "ড়",
+        "name": "ṛa (ḍ + nukta)",
+        "sound": "ṛ /ɽ/ (retroflex flap)",
+        "practice": [
+          "ড়"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ঢ়",
+        "name": "ṛha (ḍh + nukta)",
+        "sound": "ṛ /ɽ/ (ISO ṛh)",
+        "practice": [
+          "ঢ়"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "য়",
+        "name": "ẏa (ôntostho ô)",
+        "sound": "y / glide (ISO ẏ)",
+        "practice": [
+          "য়"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ৎ",
+        "name": "khôndo tô",
+        "sound": "t (final t, no inherent vowel)",
+        "practice": [
+          "ৎ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ং",
+        "name": "anusvāra (onushshar)",
+        "sound": "ng /ŋ/ (ISO ṁ)",
+        "practice": [
+          "ং"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ঃ",
+        "name": "visarga (bishorgo)",
+        "sound": "ḥ: doubles the next consonant or a final h",
+        "practice": [
+          "ঃ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ঁ",
+        "name": "candrabindu (chôndrobindu)",
+        "sound": "nasalizes the vowel (ISO m̐)",
+        "practice": [
+          "ঁ"
+        ]
+      }
+    ]
+  },
+  "forms": {
+    "title": "Vowel signs, conjuncts and phalā forms",
+    "edition": "Hanne-Ruth Thompson, Bengali: A Comprehensive Grammar (London: Routledge, 2010), ch. 1 (the script: vowel signs, conjuncts, phalā forms); The Unicode Standard, Version 15.0, ch. 12 (Bengali: dependent vowel signs, virama/hasanta, conjuncts)",
+    "sections": [
+      {
+        "title": "Vowel signs (kar) on ka",
+        "items": [
+          {
+            "form": "কা",
+            "name": "ka + ā-sign (akar)",
+            "sound": "ka"
+          },
+          {
+            "form": "কি",
+            "name": "ka + i-sign (hrôshsho ikar, written before)",
+            "sound": "ki"
+          },
+          {
+            "form": "কী",
+            "name": "ka + ī-sign (dirgho ikar)",
+            "sound": "ki (ISO kī)"
+          },
+          {
+            "form": "কু",
+            "name": "ka + u-sign (hrôshsho ukar)",
+            "sound": "ku"
+          },
+          {
+            "form": "কূ",
+            "name": "ka + ū-sign (dirgho ukar)",
+            "sound": "ku (ISO kū)"
+          },
+          {
+            "form": "কৃ",
+            "name": "ka + r̥-sign (rikar)",
+            "sound": "kri (ISO kr̥)"
+          },
+          {
+            "form": "কে",
+            "name": "ka + e-sign (ekar, written before)",
+            "sound": "ke"
+          },
+          {
+            "form": "কৈ",
+            "name": "ka + ai-sign (oikar, written before)",
+            "sound": "koi (ISO kai)"
+          },
+          {
+            "form": "কো",
+            "name": "ka + o-sign (okar, around the letter)",
+            "sound": "ko"
+          },
+          {
+            "form": "কৌ",
+            "name": "ka + au-sign (oukar, around the letter)",
+            "sound": "kou (ISO kau)"
+          },
+          {
+            "form": "ক্",
+            "name": "ka + hasanta (virama): bare consonant",
+            "sound": "k"
+          },
+          {
+            "form": "কং",
+            "name": "ka + anusvāra",
+            "sound": "kông (ISO kaṁ)"
+          },
+          {
+            "form": "কঁ",
+            "name": "ka + candrabindu",
+            "sound": "kô, nasalized"
+          },
+          {
+            "form": "রু",
+            "name": "ra + u-sign (irregular: hooked to the side)",
+            "sound": "ru"
+          },
+          {
+            "form": "রূ",
+            "name": "ra + ū-sign (irregular)",
+            "sound": "ru (ISO rū)"
+          },
+          {
+            "form": "হৃ",
+            "name": "ha + r̥-sign (irregular)",
+            "sound": "hri (ISO hr̥)"
+          }
+        ]
+      },
+      {
+        "title": "Common conjuncts (juktakkhor)",
+        "items": [
+          {
+            "form": "ক্ষ",
+            "name": "ka + ṣa (khiyô)",
+            "sound": "khô (ISO kṣa)"
+          },
+          {
+            "form": "জ্ঞ",
+            "name": "ja + ña",
+            "sound": "ggô / gô (ISO jña)"
+          },
+          {
+            "form": "ক্ত",
+            "name": "ka + ta",
+            "sound": "kta"
+          },
+          {
+            "form": "ঙ্ক",
+            "name": "ṅa + ka",
+            "sound": "ngka"
+          },
+          {
+            "form": "ঙ্গ",
+            "name": "ṅa + ga",
+            "sound": "ngga"
+          },
+          {
+            "form": "ঞ্চ",
+            "name": "ña + ca",
+            "sound": "ncha"
+          },
+          {
+            "form": "ঞ্জ",
+            "name": "ña + ja",
+            "sound": "nja"
+          },
+          {
+            "form": "ট্ট",
+            "name": "ṭa + ṭa",
+            "sound": "ṭṭa"
+          },
+          {
+            "form": "ণ্ড",
+            "name": "ṇa + ḍa",
+            "sound": "nḍa"
+          },
+          {
+            "form": "ত্ত",
+            "name": "ta + ta",
+            "sound": "tta"
+          },
+          {
+            "form": "দ্ধ",
+            "name": "da + dha",
+            "sound": "ddha"
+          },
+          {
+            "form": "ন্ত",
+            "name": "na + ta",
+            "sound": "nta"
+          },
+          {
+            "form": "ন্দ",
+            "name": "na + da",
+            "sound": "nda"
+          },
+          {
+            "form": "ন্ধ",
+            "name": "na + dha",
+            "sound": "ndha"
+          },
+          {
+            "form": "ম্প",
+            "name": "ma + pa",
+            "sound": "mpa"
+          },
+          {
+            "form": "ল্প",
+            "name": "la + pa",
+            "sound": "lpa"
+          },
+          {
+            "form": "ষ্ট",
+            "name": "ṣa + ṭa",
+            "sound": "shṭa"
+          },
+          {
+            "form": "স্ত",
+            "name": "sa + ta",
+            "sound": "sta"
+          },
+          {
+            "form": "স্থ",
+            "name": "sa + tha",
+            "sound": "stha"
+          },
+          {
+            "form": "হ্ম",
+            "name": "ha + ma",
+            "sound": "mhô (ISO hma)"
+          }
+        ]
+      },
+      {
+        "title": "Phalā and reph forms",
+        "items": [
+          {
+            "form": "ক্র",
+            "name": "ka + ra-phalā (ra below)",
+            "sound": "kra"
+          },
+          {
+            "form": "প্র",
+            "name": "pa + ra-phalā",
+            "sound": "pra"
+          },
+          {
+            "form": "ত্র",
+            "name": "ta + ra-phalā",
+            "sound": "tra"
+          },
+          {
+            "form": "র্ক",
+            "name": "reph (ra above) + ka",
+            "sound": "rka"
+          },
+          {
+            "form": "র্ম",
+            "name": "reph + ma",
+            "sound": "rma"
+          },
+          {
+            "form": "ক্য",
+            "name": "ka + ya-phalā",
+            "sound": "ky (ya-phalā; inside a word it doubles the consonant)"
+          },
+          {
+            "form": "ক্ল",
+            "name": "ka + la",
+            "sound": "kla"
+          },
+          {
+            "form": "ম্ব",
+            "name": "ma + ba-phalā",
+            "sound": "mba"
+          }
+        ]
+      }
+    ]
+  },
+  "notes": {
+    "title": "Writing Bengali",
+    "items": [
+      "Draw the letter body first and the head-line (matra) last, joining the letters of a word; a few letters (such as এ and ঐ) have no head-line and some (such as খ and গ) carry only part of one, so learn each letter with its own stroke.",
+      "Every consonant carries the inherent vowel ô; a vowel sign replaces it and the hasanta ( ্ ) removes it. The i-, e- and oi-signs are written before the consonant they follow in speech; o and ou wrap round it.",
+      "Two consonants with no vowel between them join into a conjunct: the first is often shrunk or put on top (ক্ত স্ত), ra becomes a reph above (র্ক) or a phalā below (প্র), and ya becomes a hook (ক্য).",
+      "Several letters have the same sound in modern speech: ই/ঈ, উ/ঊ, ন/ণ, জ/য, and শ/ষ/স; keep them apart by spelling, not by ear.",
+      "Next to Devanagari: ক খ গ ঘ ধ প look like their Devanagari cousins, but ব is b (Devanagari व is v) and Bengali has no separate v letter."
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "Gitanjali, song 1, lines 1-2 (Rabindranath Tagore)",
+      "edition": "Rabindranath Tagore, Gitanjali (Calcutta: Indian Publishing House, 1910), song 1, in modern spelling; public domain (author died 1941)",
+      "text": "আমার মাথা নত করে দাও হে তোমার চরণধুলার তলে",
+      "translit": "amar matha nôto kore dao he tomar chôrondhular tôle",
+      "translit_note": "Standard Colloquial Bengali pronunciation, not ISO 15919",
+      "gloss": "Bow my head down, O, beneath the dust of your feet.",
+      "words": [
+        {
+          "w": "আমার",
+          "g": "my"
+        },
+        {
+          "w": "মাথা",
+          "g": "head"
+        },
+        {
+          "w": "নত",
+          "g": "bowed"
+        },
+        {
+          "w": "করে দাও",
+          "g": "make (it), do for me"
+        },
+        {
+          "w": "হে",
+          "g": "O (vocative)"
+        },
+        {
+          "w": "তোমার",
+          "g": "your"
+        },
+        {
+          "w": "চরণধুলার",
+          "g": "of the dust of the feet (caraṇa + dhulā)"
+        },
+        {
+          "w": "তলে",
+          "g": "beneath, at the bottom of"
+        }
+      ]
+    },
+    {
+      "source": "Amar Shonar Bangla, line 1 (Rabindranath Tagore, 1905)",
+      "edition": "Rabindranath Tagore, 'Amar Shonar Bangla' (1905), opening line as in the national anthem of Bangladesh (adopted 1972); public domain",
+      "text": "আমার সোনার বাংলা, আমি তোমায় ভালোবাসি।",
+      "translit": "amar shonar bangla, ami tomay bhalobashi",
+      "translit_note": "Standard Colloquial Bengali pronunciation, not ISO 15919",
+      "gloss": "My golden Bengal, I love you.",
+      "words": [
+        {
+          "w": "আমার",
+          "g": "my"
+        },
+        {
+          "w": "সোনার",
+          "g": "golden (of gold)"
+        },
+        {
+          "w": "বাংলা",
+          "g": "Bengal"
+        },
+        {
+          "w": "আমি",
+          "g": "I"
+        },
+        {
+          "w": "তোমায়",
+          "g": "you (object)"
+        },
+        {
+          "w": "ভালোবাসি",
+          "g": "love (I love)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,771 @@
+{
+  "id": "tibetan",
+  "name": "Tibetan (U-chen)",
+  "direction": "ltr",
+  "order": 20,
+  "font": "'Noto Serif Tibetan','Jomolhari','Microsoft Himalaya',serif",
+  "reason": "Tibetan U-chen ('headed') script: 30 consonants in four-letter rows, each with the inherent vowel a, hung from a head-line. Syllables are built as vertical stacks and separated by the tsheg dot. Names and sounds use Wylie transliteration of Classical Tibetan spelling.",
+  "letters": [
+    {
+      "upper": "",
+      "lower": "ཀ",
+      "name": "ka",
+      "sound": "k (unaspirated)",
+      "practice": [
+        "ཀ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཁ",
+      "name": "kha",
+      "sound": "kh (aspirated)",
+      "practice": [
+        "ཁ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ག",
+      "name": "ga",
+      "sound": "g",
+      "practice": [
+        "ག"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ང",
+      "name": "nga",
+      "sound": "ng /ŋ/",
+      "practice": [
+        "ང"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཅ",
+      "name": "ca",
+      "sound": "c (unaspirated ch)",
+      "practice": [
+        "ཅ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཆ",
+      "name": "cha",
+      "sound": "ch (aspirated)",
+      "practice": [
+        "ཆ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཇ",
+      "name": "ja",
+      "sound": "j",
+      "practice": [
+        "ཇ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཉ",
+      "name": "nya",
+      "sound": "ny /ɲ/",
+      "practice": [
+        "ཉ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཏ",
+      "name": "ta",
+      "sound": "t (unaspirated)",
+      "practice": [
+        "ཏ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཐ",
+      "name": "tha",
+      "sound": "th (aspirated)",
+      "practice": [
+        "ཐ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ད",
+      "name": "da",
+      "sound": "d",
+      "practice": [
+        "ད"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ན",
+      "name": "na",
+      "sound": "n",
+      "practice": [
+        "ན"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "པ",
+      "name": "pa",
+      "sound": "p (unaspirated)",
+      "practice": [
+        "པ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཕ",
+      "name": "pha",
+      "sound": "ph (aspirated)",
+      "practice": [
+        "ཕ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "བ",
+      "name": "ba",
+      "sound": "b",
+      "practice": [
+        "བ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "མ",
+      "name": "ma",
+      "sound": "m",
+      "practice": [
+        "མ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཙ",
+      "name": "tsa",
+      "sound": "ts (unaspirated)",
+      "practice": [
+        "ཙ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཚ",
+      "name": "tsha",
+      "sound": "tsh (aspirated)",
+      "practice": [
+        "ཚ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཛ",
+      "name": "dza",
+      "sound": "dz",
+      "practice": [
+        "ཛ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཝ",
+      "name": "wa",
+      "sound": "w",
+      "practice": [
+        "ཝ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཞ",
+      "name": "zha",
+      "sound": "zh /ʑ/",
+      "practice": [
+        "ཞ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཟ",
+      "name": "za",
+      "sound": "z",
+      "practice": [
+        "ཟ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "འ",
+      "name": "'a (a-chung)",
+      "sound": "vowel carrier, no consonant (Wylie ')",
+      "practice": [
+        "འ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཡ",
+      "name": "ya",
+      "sound": "y",
+      "practice": [
+        "ཡ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ར",
+      "name": "ra",
+      "sound": "r",
+      "practice": [
+        "ར"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ལ",
+      "name": "la",
+      "sound": "l",
+      "practice": [
+        "ལ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཤ",
+      "name": "sha",
+      "sound": "sh /ɕ/",
+      "practice": [
+        "ཤ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ས",
+      "name": "sa",
+      "sound": "s",
+      "practice": [
+        "ས"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཧ",
+      "name": "ha",
+      "sound": "h",
+      "practice": [
+        "ཧ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ཨ",
+      "name": "a",
+      "sound": "vowel carrier, glottal onset",
+      "practice": [
+        "ཨ"
+      ]
+    }
+  ],
+  "forms": {
+    "title": "Vowel signs, superscripts, subscripts and marks",
+    "edition": "Joe B. Wilson, Translating Buddhism from Tibetan (Ithaca, NY: Snow Lion, 1992), chs. 1-5 (letters, vowels, superscribed and subscribed letters); The Unicode Standard, Version 15.0, ch. 13 (Tibetan: subjoined consonants, tsheg and shad); Wylie transliteration (T. Wylie, 1959)",
+    "sections": [
+      {
+        "title": "Vowel signs",
+        "items": [
+          {
+            "form": "ཀི",
+            "name": "ka + gi gu (i-sign above)",
+            "sound": "ki"
+          },
+          {
+            "form": "ཀུ",
+            "name": "ka + zhabs kyu (u-sign below)",
+            "sound": "ku"
+          },
+          {
+            "form": "ཀེ",
+            "name": "ka + 'greng bu (e-sign above)",
+            "sound": "ke"
+          },
+          {
+            "form": "ཀོ",
+            "name": "ka + na ro (o-sign above)",
+            "sound": "ko"
+          },
+          {
+            "form": "ཨི",
+            "name": "a + gi gu: initial i",
+            "sound": "i"
+          },
+          {
+            "form": "ཨུ",
+            "name": "a + zhabs kyu: initial u",
+            "sound": "u"
+          },
+          {
+            "form": "ཨེ",
+            "name": "a + 'greng bu: initial e",
+            "sound": "e"
+          },
+          {
+            "form": "ཨོ",
+            "name": "a + na ro: initial o",
+            "sound": "o"
+          }
+        ]
+      },
+      {
+        "title": "Superscribed letters (ra, la, sa mgo)",
+        "items": [
+          {
+            "form": "རྐ",
+            "name": "ra mgo (ra on top) + ka",
+            "sound": "rka (Wylie)"
+          },
+          {
+            "form": "རྒ",
+            "name": "ra mgo (ra on top) + ga",
+            "sound": "rga (Wylie)"
+          },
+          {
+            "form": "རྔ",
+            "name": "ra mgo (ra on top) + nga",
+            "sound": "rnga (Wylie)"
+          },
+          {
+            "form": "རྗ",
+            "name": "ra mgo (ra on top) + ja",
+            "sound": "rja (Wylie)"
+          },
+          {
+            "form": "རྙ",
+            "name": "ra mgo (ra on top) + nya",
+            "sound": "rnya (Wylie)"
+          },
+          {
+            "form": "རྟ",
+            "name": "ra mgo (ra on top) + ta",
+            "sound": "rta (Wylie)"
+          },
+          {
+            "form": "རྡ",
+            "name": "ra mgo (ra on top) + da",
+            "sound": "rda (Wylie)"
+          },
+          {
+            "form": "རྣ",
+            "name": "ra mgo (ra on top) + na",
+            "sound": "rna (Wylie)"
+          },
+          {
+            "form": "རྦ",
+            "name": "ra mgo (ra on top) + ba",
+            "sound": "rba (Wylie)"
+          },
+          {
+            "form": "རྨ",
+            "name": "ra mgo (ra on top) + ma",
+            "sound": "rma (Wylie)"
+          },
+          {
+            "form": "རྩ",
+            "name": "ra mgo (ra on top) + tsa",
+            "sound": "rtsa (Wylie)"
+          },
+          {
+            "form": "རྫ",
+            "name": "ra mgo (ra on top) + dza",
+            "sound": "rdza (Wylie)"
+          },
+          {
+            "form": "ལྐ",
+            "name": "la mgo (la on top) + ka",
+            "sound": "lka (Wylie)"
+          },
+          {
+            "form": "ལྒ",
+            "name": "la mgo (la on top) + ga",
+            "sound": "lga (Wylie)"
+          },
+          {
+            "form": "ལྔ",
+            "name": "la mgo (la on top) + nga",
+            "sound": "lnga (Wylie)"
+          },
+          {
+            "form": "ལྕ",
+            "name": "la mgo (la on top) + ca",
+            "sound": "lca (Wylie)"
+          },
+          {
+            "form": "ལྗ",
+            "name": "la mgo (la on top) + ja",
+            "sound": "lja (Wylie)"
+          },
+          {
+            "form": "ལྟ",
+            "name": "la mgo (la on top) + ta",
+            "sound": "lta (Wylie)"
+          },
+          {
+            "form": "ལྡ",
+            "name": "la mgo (la on top) + da",
+            "sound": "lda (Wylie)"
+          },
+          {
+            "form": "ལྤ",
+            "name": "la mgo (la on top) + pa",
+            "sound": "lpa (Wylie)"
+          },
+          {
+            "form": "ལྦ",
+            "name": "la mgo (la on top) + ba",
+            "sound": "lba (Wylie)"
+          },
+          {
+            "form": "ལྷ",
+            "name": "la mgo (la on top) + ha",
+            "sound": "lha (Wylie)"
+          },
+          {
+            "form": "སྐ",
+            "name": "sa mgo (sa on top) + ka",
+            "sound": "ska (Wylie)"
+          },
+          {
+            "form": "སྒ",
+            "name": "sa mgo (sa on top) + ga",
+            "sound": "sga (Wylie)"
+          },
+          {
+            "form": "སྔ",
+            "name": "sa mgo (sa on top) + nga",
+            "sound": "snga (Wylie)"
+          },
+          {
+            "form": "སྙ",
+            "name": "sa mgo (sa on top) + nya",
+            "sound": "snya (Wylie)"
+          },
+          {
+            "form": "སྟ",
+            "name": "sa mgo (sa on top) + ta",
+            "sound": "sta (Wylie)"
+          },
+          {
+            "form": "སྡ",
+            "name": "sa mgo (sa on top) + da",
+            "sound": "sda (Wylie)"
+          },
+          {
+            "form": "སྣ",
+            "name": "sa mgo (sa on top) + na",
+            "sound": "sna (Wylie)"
+          },
+          {
+            "form": "སྤ",
+            "name": "sa mgo (sa on top) + pa",
+            "sound": "spa (Wylie)"
+          },
+          {
+            "form": "སྦ",
+            "name": "sa mgo (sa on top) + ba",
+            "sound": "sba (Wylie)"
+          },
+          {
+            "form": "སྨ",
+            "name": "sa mgo (sa on top) + ma",
+            "sound": "sma (Wylie)"
+          },
+          {
+            "form": "སྩ",
+            "name": "sa mgo (sa on top) + tsa",
+            "sound": "stsa (Wylie)"
+          }
+        ]
+      },
+      {
+        "title": "Subscribed letters (ya, ra, la btags, wa zur)",
+        "items": [
+          {
+            "form": "ཀྱ",
+            "name": "ka + ya btags (ya below)",
+            "sound": "kya (Wylie)"
+          },
+          {
+            "form": "ཁྱ",
+            "name": "kha + ya btags (ya below)",
+            "sound": "khya (Wylie)"
+          },
+          {
+            "form": "གྱ",
+            "name": "ga + ya btags (ya below)",
+            "sound": "gya (Wylie)"
+          },
+          {
+            "form": "པྱ",
+            "name": "pa + ya btags (ya below)",
+            "sound": "pya (Wylie)"
+          },
+          {
+            "form": "ཕྱ",
+            "name": "pha + ya btags (ya below)",
+            "sound": "phya (Wylie)"
+          },
+          {
+            "form": "བྱ",
+            "name": "ba + ya btags (ya below)",
+            "sound": "bya (Wylie)"
+          },
+          {
+            "form": "མྱ",
+            "name": "ma + ya btags (ya below)",
+            "sound": "mya (Wylie)"
+          },
+          {
+            "form": "ཀྲ",
+            "name": "ka + ra btags (ra below)",
+            "sound": "kra (Wylie)"
+          },
+          {
+            "form": "ཁྲ",
+            "name": "kha + ra btags (ra below)",
+            "sound": "khra (Wylie)"
+          },
+          {
+            "form": "གྲ",
+            "name": "ga + ra btags (ra below)",
+            "sound": "gra (Wylie)"
+          },
+          {
+            "form": "ཏྲ",
+            "name": "ta + ra btags (ra below)",
+            "sound": "tra (Wylie)"
+          },
+          {
+            "form": "ཐྲ",
+            "name": "tha + ra btags (ra below)",
+            "sound": "thra (Wylie)"
+          },
+          {
+            "form": "དྲ",
+            "name": "da + ra btags (ra below)",
+            "sound": "dra (Wylie)"
+          },
+          {
+            "form": "པྲ",
+            "name": "pa + ra btags (ra below)",
+            "sound": "pra (Wylie)"
+          },
+          {
+            "form": "ཕྲ",
+            "name": "pha + ra btags (ra below)",
+            "sound": "phra (Wylie)"
+          },
+          {
+            "form": "བྲ",
+            "name": "ba + ra btags (ra below)",
+            "sound": "bra (Wylie)"
+          },
+          {
+            "form": "མྲ",
+            "name": "ma + ra btags (ra below)",
+            "sound": "mra (Wylie)"
+          },
+          {
+            "form": "ཤྲ",
+            "name": "sha + ra btags (ra below)",
+            "sound": "shra (Wylie)"
+          },
+          {
+            "form": "སྲ",
+            "name": "sa + ra btags (ra below)",
+            "sound": "sra (Wylie)"
+          },
+          {
+            "form": "ཧྲ",
+            "name": "ha + ra btags (ra below)",
+            "sound": "hra (Wylie)"
+          },
+          {
+            "form": "ཀླ",
+            "name": "ka + la btags (la below)",
+            "sound": "kla (Wylie)"
+          },
+          {
+            "form": "གླ",
+            "name": "ga + la btags (la below)",
+            "sound": "gla (Wylie)"
+          },
+          {
+            "form": "བླ",
+            "name": "ba + la btags (la below)",
+            "sound": "bla (Wylie)"
+          },
+          {
+            "form": "ཟླ",
+            "name": "za + la btags (la below)",
+            "sound": "zla (Wylie)"
+          },
+          {
+            "form": "རླ",
+            "name": "ra + la btags (la below)",
+            "sound": "rla (Wylie)"
+          },
+          {
+            "form": "སླ",
+            "name": "sa + la btags (la below)",
+            "sound": "sla (Wylie)"
+          },
+          {
+            "form": "ཀྭ",
+            "name": "ka + wa zur (wa below)",
+            "sound": "kwa (Wylie)"
+          },
+          {
+            "form": "རྒྱ",
+            "name": "ra mgo + ga + ya btags",
+            "sound": "rgya (Wylie)"
+          },
+          {
+            "form": "སྐྱ",
+            "name": "sa mgo + ka + ya btags",
+            "sound": "skya (Wylie)"
+          },
+          {
+            "form": "སྒྲ",
+            "name": "sa mgo + ga + ra btags",
+            "sound": "sgra (Wylie)"
+          }
+        ]
+      },
+      {
+        "title": "Punctuation",
+        "items": [
+          {
+            "form": "་",
+            "name": "tsheg: dot after every syllable",
+            "sound": "syllable separator"
+          },
+          {
+            "form": "།",
+            "name": "shad: vertical stroke ending a clause or verse line",
+            "sound": "clause end"
+          }
+        ]
+      }
+    ]
+  },
+  "notes": {
+    "title": "Writing U-chen",
+    "items": [
+      "Each letter hangs from a short head-line; write the head stroke first, then the body downward, and keep all head-lines of a line level.",
+      "A syllable is one stack read top to bottom: superscript (r l s), root letter, subscript (y r l w), vowel sign; prefixes (g d b m ') stand before the stack and up to two suffixes after it.",
+      "The vowel signs i, e, o sit above the stack and u below it; with no sign, the root letter carries a.",
+      "End every syllable with a tsheg (་) and every clause or verse line with a shad (།). Words are not separated by spaces.",
+      "Spelling is classical and many letters are silent in modern speech: བསྒྲུབས (bsgrubs) is said drup in Lhasa."
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "Refuge and bodhicitta verse, lines 1-2 (attributed to Atiśa, 11th century)",
+      "edition": "Traditional refuge verse (sangs rgyas chos dang tshogs kyi mchog rnams la), attributed to Atiśa Dīpaṃkara Śrījñāna; standard liturgical text, public domain",
+      "text": "སངས་རྒྱས་ཆོས་དང་ཚོགས་ཀྱི་མཆོག་རྣམས་ལ། །བྱང་ཆུབ་བར་དུ་བདག་ནི་སྐྱབས་སུ་མཆི།",
+      "translit": "sangs rgyas chos dang tshogs kyi mchog rnams la / byang chub bar du bdag ni skyabs su mchi /",
+      "translit_note": "Wylie transliteration",
+      "gloss": "In the Buddha, the Dharma and the supreme assembly I take refuge until enlightenment.",
+      "words": [
+        {
+          "w": "སངས་རྒྱས",
+          "g": "buddha"
+        },
+        {
+          "w": "ཆོས",
+          "g": "dharma, teaching"
+        },
+        {
+          "w": "དང",
+          "g": "and"
+        },
+        {
+          "w": "ཚོགས་ཀྱི",
+          "g": "of the assembly"
+        },
+        {
+          "w": "མཆོག་རྣམས",
+          "g": "the supreme ones (plural)"
+        },
+        {
+          "w": "ལ",
+          "g": "to, in"
+        },
+        {
+          "w": "བྱང་ཆུབ",
+          "g": "enlightenment (bodhi)"
+        },
+        {
+          "w": "བར་དུ",
+          "g": "until"
+        },
+        {
+          "w": "བདག",
+          "g": "I"
+        },
+        {
+          "w": "ནི",
+          "g": "(topic particle)"
+        },
+        {
+          "w": "སྐྱབས་སུ",
+          "g": "for refuge"
+        },
+        {
+          "w": "མཆི",
+          "g": "go (humble)"
+        }
+      ]
+    },
+    {
+      "source": "Heart Sutra, Tibetan title (Kangyur, Toh. 21)",
+      "edition": "Bcom ldan 'das ma shes rab kyi pha rol tu phyin pa'i snying po, Derge Kangyur, Shes phyin section, Tōhoku no. 21; public domain",
+      "text": "བཅོམ་ལྡན་འདས་མ་ཤེས་རབ་ཀྱི་ཕ་རོལ་ཏུ་ཕྱིན་པའི་སྙིང་པོ",
+      "translit": "bcom ldan 'das ma shes rab kyi pha rol tu phyin pa'i snying po",
+      "translit_note": "Wylie transliteration",
+      "gloss": "The Heart of the Perfection of Wisdom, the Blessed Mother.",
+      "words": [
+        {
+          "w": "བཅོམ་ལྡན་འདས་མ",
+          "g": "the Blessed Mother (bhagavatī)"
+        },
+        {
+          "w": "ཤེས་རབ",
+          "g": "wisdom (prajñā)"
+        },
+        {
+          "w": "ཀྱི",
+          "g": "of"
+        },
+        {
+          "w": "ཕ་རོལ་ཏུ་ཕྱིན་པའི",
+          "g": "of the gone-to-the-far-shore, perfection (pāramitā)"
+        },
+        {
+          "w": "སྙིང་པོ",
+          "g": "heart, essence"
+        }
+      ]
+    }
+  ]
+}

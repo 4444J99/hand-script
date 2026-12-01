@@ -1,0 +1,839 @@
+{
+  "id": "cherokee",
+  "name": "Cherokee Syllabary",
+  "direction": "ltr",
+  "order": 21,
+  "font": "'Noto Sans Cherokee','Plantagenet Cherokee','Euphemia UCAS',serif",
+  "reason": "Sequoyah's syllabary (completed 1821): 85 signs, six vowels a e i o u v and consonant + vowel syllables, in the Unicode chart order (rows by consonant). Many shapes look like Latin, Greek or Cyrillic letters but carry unrelated values; names are the standard transliteration.",
+  "letters": [
+    {
+      "upper": "",
+      "lower": "Ꭰ",
+      "name": "a",
+      "sound": "a",
+      "practice": [
+        "Ꭰ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꭱ",
+      "name": "e",
+      "sound": "e",
+      "practice": [
+        "Ꭱ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꭲ",
+      "name": "i",
+      "sound": "i",
+      "practice": [
+        "Ꭲ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꭳ",
+      "name": "o",
+      "sound": "o",
+      "practice": [
+        "Ꭳ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꭴ",
+      "name": "u",
+      "sound": "u",
+      "practice": [
+        "Ꭴ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꭵ",
+      "name": "v",
+      "sound": "v (nasal ə̃)",
+      "practice": [
+        "Ꭵ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꭶ",
+      "name": "ga",
+      "sound": "ga",
+      "practice": [
+        "Ꭶ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꭷ",
+      "name": "ka",
+      "sound": "ka",
+      "practice": [
+        "Ꭷ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꭸ",
+      "name": "ge",
+      "sound": "ge",
+      "practice": [
+        "Ꭸ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꭹ",
+      "name": "gi",
+      "sound": "gi",
+      "practice": [
+        "Ꭹ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꭺ",
+      "name": "go",
+      "sound": "go",
+      "practice": [
+        "Ꭺ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꭻ",
+      "name": "gu",
+      "sound": "gu",
+      "practice": [
+        "Ꭻ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꭼ",
+      "name": "gv",
+      "sound": "gv (nasal ə̃)",
+      "practice": [
+        "Ꭼ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꭽ",
+      "name": "ha",
+      "sound": "ha",
+      "practice": [
+        "Ꭽ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꭾ",
+      "name": "he",
+      "sound": "he",
+      "practice": [
+        "Ꭾ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꭿ",
+      "name": "hi",
+      "sound": "hi",
+      "practice": [
+        "Ꭿ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮀ",
+      "name": "ho",
+      "sound": "ho",
+      "practice": [
+        "Ꮀ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮁ",
+      "name": "hu",
+      "sound": "hu",
+      "practice": [
+        "Ꮁ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮂ",
+      "name": "hv",
+      "sound": "hv (nasal ə̃)",
+      "practice": [
+        "Ꮂ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮃ",
+      "name": "la",
+      "sound": "la",
+      "practice": [
+        "Ꮃ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮄ",
+      "name": "le",
+      "sound": "le",
+      "practice": [
+        "Ꮄ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮅ",
+      "name": "li",
+      "sound": "li",
+      "practice": [
+        "Ꮅ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮆ",
+      "name": "lo",
+      "sound": "lo",
+      "practice": [
+        "Ꮆ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮇ",
+      "name": "lu",
+      "sound": "lu",
+      "practice": [
+        "Ꮇ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮈ",
+      "name": "lv",
+      "sound": "lv (nasal ə̃)",
+      "practice": [
+        "Ꮈ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮉ",
+      "name": "ma",
+      "sound": "ma",
+      "practice": [
+        "Ꮉ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮊ",
+      "name": "me",
+      "sound": "me",
+      "practice": [
+        "Ꮊ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮋ",
+      "name": "mi",
+      "sound": "mi",
+      "practice": [
+        "Ꮋ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮌ",
+      "name": "mo",
+      "sound": "mo",
+      "practice": [
+        "Ꮌ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮍ",
+      "name": "mu",
+      "sound": "mu",
+      "practice": [
+        "Ꮍ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮎ",
+      "name": "na",
+      "sound": "na",
+      "practice": [
+        "Ꮎ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮏ",
+      "name": "hna",
+      "sound": "hna (voiceless n)",
+      "practice": [
+        "Ꮏ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮐ",
+      "name": "nah",
+      "sound": "nah",
+      "practice": [
+        "Ꮐ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮑ",
+      "name": "ne",
+      "sound": "ne",
+      "practice": [
+        "Ꮑ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮒ",
+      "name": "ni",
+      "sound": "ni",
+      "practice": [
+        "Ꮒ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮓ",
+      "name": "no",
+      "sound": "no",
+      "practice": [
+        "Ꮓ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮔ",
+      "name": "nu",
+      "sound": "nu",
+      "practice": [
+        "Ꮔ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮕ",
+      "name": "nv",
+      "sound": "nv (nasal ə̃)",
+      "practice": [
+        "Ꮕ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮖ",
+      "name": "qua",
+      "sound": "qua (kw)",
+      "practice": [
+        "Ꮖ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮗ",
+      "name": "que",
+      "sound": "que (kw)",
+      "practice": [
+        "Ꮗ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮘ",
+      "name": "qui",
+      "sound": "qui (kw)",
+      "practice": [
+        "Ꮘ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮙ",
+      "name": "quo",
+      "sound": "quo (kw)",
+      "practice": [
+        "Ꮙ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮚ",
+      "name": "quu",
+      "sound": "quu (kw)",
+      "practice": [
+        "Ꮚ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮛ",
+      "name": "quv",
+      "sound": "quv (nasal ə̃) (kw)",
+      "practice": [
+        "Ꮛ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮜ",
+      "name": "sa",
+      "sound": "sa",
+      "practice": [
+        "Ꮜ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮝ",
+      "name": "s",
+      "sound": "s (consonant alone)",
+      "practice": [
+        "Ꮝ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮞ",
+      "name": "se",
+      "sound": "se",
+      "practice": [
+        "Ꮞ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮟ",
+      "name": "si",
+      "sound": "si",
+      "practice": [
+        "Ꮟ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮠ",
+      "name": "so",
+      "sound": "so",
+      "practice": [
+        "Ꮠ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮡ",
+      "name": "su",
+      "sound": "su",
+      "practice": [
+        "Ꮡ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮢ",
+      "name": "sv",
+      "sound": "sv (nasal ə̃)",
+      "practice": [
+        "Ꮢ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮣ",
+      "name": "da",
+      "sound": "da",
+      "practice": [
+        "Ꮣ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮤ",
+      "name": "ta",
+      "sound": "ta",
+      "practice": [
+        "Ꮤ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮥ",
+      "name": "de",
+      "sound": "de",
+      "practice": [
+        "Ꮥ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮦ",
+      "name": "te",
+      "sound": "te",
+      "practice": [
+        "Ꮦ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮧ",
+      "name": "di",
+      "sound": "di",
+      "practice": [
+        "Ꮧ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮨ",
+      "name": "ti",
+      "sound": "ti",
+      "practice": [
+        "Ꮨ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮩ",
+      "name": "do",
+      "sound": "do",
+      "practice": [
+        "Ꮩ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮪ",
+      "name": "du",
+      "sound": "du",
+      "practice": [
+        "Ꮪ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮫ",
+      "name": "dv",
+      "sound": "dv (nasal ə̃)",
+      "practice": [
+        "Ꮫ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮬ",
+      "name": "dla",
+      "sound": "dla (lateral affricate)",
+      "practice": [
+        "Ꮬ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮭ",
+      "name": "tla",
+      "sound": "tla (lateral affricate)",
+      "practice": [
+        "Ꮭ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮮ",
+      "name": "tle",
+      "sound": "tle (lateral affricate)",
+      "practice": [
+        "Ꮮ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮯ",
+      "name": "tli",
+      "sound": "tli (lateral affricate)",
+      "practice": [
+        "Ꮯ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮰ",
+      "name": "tlo",
+      "sound": "tlo (lateral affricate)",
+      "practice": [
+        "Ꮰ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮱ",
+      "name": "tlu",
+      "sound": "tlu (lateral affricate)",
+      "practice": [
+        "Ꮱ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮲ",
+      "name": "tlv",
+      "sound": "tlv (nasal ə̃) (lateral affricate)",
+      "practice": [
+        "Ꮲ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮳ",
+      "name": "tsa",
+      "sound": "tsa",
+      "practice": [
+        "Ꮳ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮴ",
+      "name": "tse",
+      "sound": "tse",
+      "practice": [
+        "Ꮴ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮵ",
+      "name": "tsi",
+      "sound": "tsi",
+      "practice": [
+        "Ꮵ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮶ",
+      "name": "tso",
+      "sound": "tso",
+      "practice": [
+        "Ꮶ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮷ",
+      "name": "tsu",
+      "sound": "tsu",
+      "practice": [
+        "Ꮷ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮸ",
+      "name": "tsv",
+      "sound": "tsv (nasal ə̃)",
+      "practice": [
+        "Ꮸ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮹ",
+      "name": "wa",
+      "sound": "wa",
+      "practice": [
+        "Ꮹ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮺ",
+      "name": "we",
+      "sound": "we",
+      "practice": [
+        "Ꮺ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮻ",
+      "name": "wi",
+      "sound": "wi",
+      "practice": [
+        "Ꮻ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮼ",
+      "name": "wo",
+      "sound": "wo",
+      "practice": [
+        "Ꮼ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮽ",
+      "name": "wu",
+      "sound": "wu",
+      "practice": [
+        "Ꮽ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮾ",
+      "name": "wv",
+      "sound": "wv (nasal ə̃)",
+      "practice": [
+        "Ꮾ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ꮿ",
+      "name": "ya",
+      "sound": "ya",
+      "practice": [
+        "Ꮿ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ᏸ",
+      "name": "ye",
+      "sound": "ye",
+      "practice": [
+        "Ᏸ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ᏹ",
+      "name": "yi",
+      "sound": "yi",
+      "practice": [
+        "Ᏹ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ᏺ",
+      "name": "yo",
+      "sound": "yo",
+      "practice": [
+        "Ᏺ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ᏻ",
+      "name": "yu",
+      "sound": "yu",
+      "practice": [
+        "Ᏻ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "Ᏼ",
+      "name": "yv",
+      "sound": "yv (nasal ə̃)",
+      "practice": [
+        "Ᏼ"
+      ]
+    }
+  ],
+  "supplement": {
+    "title": "Obsolete sign",
+    "letters": [
+      {
+        "upper": "",
+        "lower": "Ᏽ",
+        "name": "mv",
+        "sound": "mv (nasal ə̃); in Sequoyah's original set, no longer used",
+        "practice": [
+          "Ᏽ"
+        ]
+      }
+    ]
+  },
+  "notes": {
+    "title": "Writing the syllabary",
+    "items": [
+      "Write each sign as one syllable: Ꭶ is ga, Ꮳ is tsa. There are no vowel signs or tone marks; tone and vowel length are not written.",
+      "Read the shape, never the Latin look-alike: Ꭰ is a, Ꭱ e, Ꭲ i, Ꮃ la, Ꮪ du, Ᏼ yv; say the syllable aloud as you write.",
+      "Ꮝ is a bare s, used before another consonant (ᏍᎩᏙᏓ sgidoda). Ꭷ ka, Ꮏ hna and Ꮐ nah are the only signs outside the regular consonant + vowel rows.",
+      "v is a nasalized schwa (as in English 'but', through the nose); tl and dl are lateral sounds; qu is kw; ts may be heard as j or ch.",
+      "The syllabary is traditionally unicameral; the Unicode small letters (U+AB70-ABBF, 2015) are a typographic addition and are not drilled here."
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "Cherokee Phoenix, masthead (New Echota, 1828)",
+      "edition": "Cherokee Phoenix (New Echota, Cherokee Nation, 1828-1834), masthead title, ed. Elias Boudinot; public domain",
+      "text": "ᏣᎳᎩ ᏧᎴᎯᏌᏅᎯ",
+      "translit": "tsalagi tsulehisanvhi",
+      "gloss": "Cherokee Phoenix (the Cherokee one who rises again).",
+      "words": [
+        {
+          "w": "ᏣᎳᎩ",
+          "g": "Cherokee (Tsalagi)"
+        },
+        {
+          "w": "ᏧᎴᎯᏌᏅᎯ",
+          "g": "phoenix, one who arose again"
+        }
+      ]
+    },
+    {
+      "source": "Matthew 6:9, opening of the Lord's Prayer (Cherokee New Testament)",
+      "edition": "Cherokee New Testament, tr. Samuel A. Worcester and Elias Boudinot (New York: American Bible Society, 1860), Matthew 6:9; public domain",
+      "text": "ᏍᎩᏙᏓ ᎦᎸᎳᏗ ᎮᎯ",
+      "translit": "sgidoda galvladi hehi",
+      "gloss": "Our Father, who are in heaven,",
+      "words": [
+        {
+          "w": "ᏍᎩᏙᏓ",
+          "g": "our father"
+        },
+        {
+          "w": "ᎦᎸᎳᏗ",
+          "g": "above, in heaven"
+        },
+        {
+          "w": "ᎮᎯ",
+          "g": "you who dwell"
+        }
+      ]
+    }
+  ]
+}
