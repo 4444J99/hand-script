@@ -299,17 +299,20 @@
     {
       "source": "Shahnameh, opening (Ferdowsi)",
       "text": "به نام خداوند جان و خرد",
-      "gloss": "In the name of the Lord of soul and wisdom"
+      "gloss": "In the name of the Lord of soul and wisdom",
+      "translit": "be nām-e xodāvand-e jān o xerad"
     },
     {
       "source": "Masnavi 1.1 (Rumi)",
       "text": "بشنو از نی چون حکایت می‌کند",
-      "gloss": "Listen to the reed, how it tells a tale"
+      "gloss": "Listen to the reed, how it tells a tale",
+      "translit": "bešno az ney čun hekāyat mikonad"
     },
     {
       "source": "Divan of Hafez, ghazal 1",
       "text": "الا یا ایها الساقی ادر کأسا و ناولها",
-      "gloss": "O cupbearer, pass the cup and offer it"
+      "gloss": "O cupbearer, pass the cup and offer it",
+      "translit": "alā yā ayyuha s-sāqī adir kaʾsan wa-nāwilhā"
     }
   ]
 }

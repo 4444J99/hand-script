@@ -10,7 +10,7 @@ from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 
-from hand_script import __version__, log, packet, scripts, sheets
+from hand_script import __version__, daily, log, packet, scripts, sheets
 from hand_script.atlas import render_atlas
 from hand_script.curriculum import load_language_map, load_linguistics_canon
 from hand_script.etymology import load_lexical_network
@@ -83,6 +83,15 @@ def cmd_packet(args: argparse.Namespace) -> int:
         path = out / f"{sid}-week-{packet.monday_of(today).isoformat()}.html"
         path.write_text(packet.packet(scripts.load(sid), entries, today), encoding="utf-8")
         print(path)
+    return 0
+
+
+def cmd_daily(args: argparse.Namespace) -> int:
+    """Write `args.days` daily copy-and-translate pages starting at `args.date`."""
+    start = date.fromisoformat(args.date) if args.date else date.today()
+    _write_output(daily.daily(start, args.days), args.output)
+    if args.output is not None:
+        print(args.output)
     return 0
 
 
@@ -231,6 +240,16 @@ def build_parser() -> argparse.ArgumentParser:
     pk.add_argument("--file", help="log path")
     pk.add_argument("--date", help="any day in the target week, YYYY-MM-DD (default today)")
     pk.set_defaults(fn=cmd_packet)
+    dy = sub.add_parser(
+        "daily",
+        help="daily copy-and-translate page: one founding-text passage plus three recall prompts",
+    )
+    dy.add_argument("--date", help="first day, YYYY-MM-DD (default today)")
+    dy.add_argument(
+        "--days", type=int, default=1, help="consecutive days to print, one page each (default 1)"
+    )
+    dy.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    dy.set_defaults(fn=cmd_daily)
     lg = sub.add_parser("log", help="practice log")
     lg.add_argument("--file", help="log path (default data/practice-log.jsonl or $HAND_SCRIPT_LOG)")
     ls = lg.add_subparsers(dest="log_cmd", required=True)

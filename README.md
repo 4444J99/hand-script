@@ -35,6 +35,7 @@ and deterministic printable A4 HTML handwriting sheets.
   - `scripts.py`: Writing-system catalog and `check_interference` analyzer (flags concurrent lookalike bicameral scripts, concurrent initial RTL abjads, and concurrency-cap overruns while marking numerical thresholds heuristic); also the alphabet-data loader (`available()` / `load()`) for the sheets, log, and packet commands.
   - `log.py`: Append-only JSONL practice log (`make_entry` / `append` / `read` / `summarize`), streaks, and daily-minimum tracking.
   - `packet.py`: Weekly practice packet builder (progress summary from the log plus 7 days of drills graded by minutes logged).
+  - `daily.py`: Daily copy-and-translate page, deterministic from the date: one founding-text passage in one script (rotating through every alphabet data file), ruled copy lines, three recall prompts from 1, 3 and 7 days earlier, and a fold-under answer side with the transliteration, gloss and recall answers.
   - `sheets.py`: Printable HTML practice sheets — letter sheets and line-copy sheets per alphabet file.
   - `unicode_inspect.py`: Pure-stdlib `unicodedata` grapheme cluster and combining-mark inspector (Greek polytonic diacritics, Hebrew niqqud, Arabic harakat, Devanagari matras/virama).
   - `curriculum.py`: Comparative language map and staged linguistics meta-canon queries.
@@ -44,7 +45,7 @@ and deterministic printable A4 HTML handwriting sheets.
   - `practice.py`: Deterministic A4 HTML exemplar glyph sheets and multi-script passage practice sheets with inline SVG rulings (`four-line`, right-aligned `abjad-rtl`, Shirorekha `head-line`, and Tianzige `square-grid`).
   - `atlas.py`: Self-contained HTML comparative script, root, and canon atlas.
 - `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`).
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, and the log / packet / sheet layers (40 tests total).
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, and the log / packet / sheet / daily layers.
 
 ## Archive Audits & Design Guardrails
 
@@ -70,6 +71,28 @@ and deterministic printable A4 HTML handwriting sheets.
 .venv/bin/hand-script packet greek --out packets
 .venv/bin/hand-script packet all --date 2026-11-18
 ```
+
+## Daily copy-and-translate page
+
+```bash
+# Today's page (stdout), a given day, or a week of pages in one printable file
+.venv/bin/hand-script daily -o daily.html
+.venv/bin/hand-script daily --date 2026-12-01 -o daily.html
+.venv/bin/hand-script daily --date 2026-12-01 --days 7 -o week.html
+```
+
+Each day is one A4 page. Day `n` counts days since 2026-01-01; the script is
+`n mod S` through the alphabet data files that have `copy_lines` (in id order),
+and each time the rotation returns to a script it moves to the next passage in
+that script's pool: its `copy_lines`, then the matching `passages` from
+`lexical_network.json` (case-insensitive duplicates skipped). The page shows the
+passage dark, then as a light trace line, then four blank ruled lines. Three
+recall prompts come from the passages of 1, 3 and 7 days earlier; the prompt
+kind rotates (write the line from its English gloss, translate the line, or
+write it from its transliteration). Below a fold line, the answer side gives
+today's transliteration and gloss and the three recall answers. Every
+`copy_lines` entry carries a `translit` field for this; a new data file without
+one still renders, with a note in place of the transliteration.
 
 New script = new JSON file in `src/hand_script/data/` (a `letters` table with a
 `direction` of `ltr` / `rtl`); it is picked up by `sheets all` / `packet all`
@@ -142,6 +165,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `practice-sheet` | Render the canonical opening-passage sheet | `--ref REF` (repeatable), `--rows N` (1–5, default 2), `-o/--output FILE` |
 | `render-atlas` | Render the standalone comparative atlas | `-o/--output FILE` |
 | `sheets ID\|all` | Write letter and line-copy HTML sheets | `--out DIR` (default `sheets`) |
+| `daily` | Daily copy-and-translate page(s), one A4 page per day | `--date YYYY-MM-DD` (default today), `--days N` (1–366, default 1), `-o/--output FILE` |
 | `packet ID\|all` | Write weekly packet HTML | `--out DIR` (default `packets`), `--file LOG`, `--date YYYY-MM-DD` |
 | `log add ID` | Append one sitting to the practice log | `--minutes`, `--characters`, `--lines`, `--focus`, `--note`, `--date` |
 | `log summary` | Show totals, per-script totals, and streaks | Use `log --file PATH` before `add` or `summary` |
@@ -169,10 +193,10 @@ Run the same checks locally before changing code:
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
-.venv/bin/pytest  # 42 tests
+.venv/bin/pytest  # 54 tests
 ```
 
-Last verified locally on one interpreter (42 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+Last verified locally on one interpreter (53 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public
