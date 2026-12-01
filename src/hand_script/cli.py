@@ -10,7 +10,7 @@ from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 
-from hand_script import __version__, daily, log, packet, scripts, sheets
+from hand_script import __version__, daily, log, packet, report, scripts, sheets
 from hand_script.atlas import render_atlas
 from hand_script.concepts import concept_view, format_concept_view, render_concept_sheet
 from hand_script.curriculum import load_language_map, load_linguistics_canon
@@ -197,6 +197,21 @@ def cmd_do_not_confuse(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_report(args: argparse.Namespace) -> int:
+    """Print the progress report and write it as a printable page; never writes the log."""
+    log_path = _log_path(args)
+    as_of = date.fromisoformat(args.date) if args.date else date.today()
+    rep = report.build_report(log.read(log_path), as_of, focus=args.focus)
+    out = args.output or report.default_output(as_of)
+    report.write_report(report.render_report(rep), out, log_path)
+    if args.json:
+        print(json.dumps(asdict(rep), indent=2, default=str))
+    else:
+        print(report.format_report(rep))
+    print(out)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the `hand-script` parser with every subcommand wired up."""
     parser = argparse.ArgumentParser(
@@ -352,6 +367,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     dy.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
     dy.set_defaults(fn=cmd_daily)
+    rp = sub.add_parser("report", help="read-only progress report from the practice log")
+    rp.add_argument("--file", help="log path (default data/practice-log.jsonl or $HAND_SCRIPT_LOG)")
+    rp.add_argument("--date", help="report date, YYYY-MM-DD (default today)")
+    rp.add_argument(
+        "-o", "--output", type=Path, default=None, help="HTML path (default reports/...)"
+    )
+    rp.add_argument(
+        "--focus", type=int, default=report.FOCUS_SCRIPTS, help="scripts in the suggested week"
+    )
+    rp.add_argument("--json", action="store_true", help="Emit JSON instead of text")
+    rp.set_defaults(fn=cmd_report)
     lg = sub.add_parser("log", help="practice log")
     lg.add_argument("--file", help="log path (default data/practice-log.jsonl or $HAND_SCRIPT_LOG)")
     ls = lg.add_subparsers(dest="log_cmd", required=True)
