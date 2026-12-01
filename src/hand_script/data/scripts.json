@@ -433,6 +433,91 @@
         {"glyph": "ཀི ཀུ ཀེ ཀོ", "name": "Vowel signs on ka", "value": "/ki, ku, ke, ko/", "form_note": "i, e, o above the letter, u below"},
         {"glyph": "རྒྱ", "name": "rgya", "value": "Wylie rgya", "form_note": "Superscribed ra, root ga, subscribed ya in one stack"}
       ]
+    },
+    {
+      "id": "phoenician",
+      "name": "Phoenician",
+      "typology": "abjad",
+      "direction": "rtl",
+      "ruling": "abjad-rtl",
+      "interference_group": "west-semitic-rtl-abjad",
+      "unicode_blocks": ["Phoenician"],
+      "inventory_summary": "22 consonant letters in the order ʾ b g d h w z ḥ ṭ y k l m n s ʿ p ṣ q r š t",
+      "encoded_unit": "consonant (no vowel letters)",
+      "cognitive_regime": "Ancestral abjad: the same 22 letters, names and order as Hebrew and Syriac in archaic linear shapes; learning it maps the descent of Greek, Latin, Hebrew and Arabic letters",
+      "ductus_notes": "Right to left, unicameral, linear strokes without joins; several shapes are the Greek letters reversed (𐤊 kap, 𐤄 hē), so keep the direction deliberate.",
+      "exemplars": [
+        {"glyph": "𐤀 𐤁 𐤂 𐤃", "name": "ʾālep bēt gīml dālet", "value": "/ʔ b g d/", "form_note": "The first four letters; ʾālep is the ox-head that became Α and A"},
+        {"glyph": "𐤏", "name": "ʿayin", "value": "/ʕ/", "form_note": "A plain circle, the 'eye'; became Greek Ο and Latin O"}
+      ]
+    },
+    {
+      "id": "runic",
+      "name": "Runic (Elder Futhark)",
+      "typology": "alphabet",
+      "direction": "ltr",
+      "ruling": "four-line",
+      "interference_group": "germanic-runic",
+      "unicode_blocks": ["Runic"],
+      "inventory_summary": "24 runes in three ættir of eight (f u þ a r k g w / h n i j ï p z s / t b e m l ŋ d o)",
+      "encoded_unit": "phoneme",
+      "cognitive_regime": "Angular staves and branches made for carving; several runes look like Latin capitals with other values (ᛖ e, ᚹ w, ᚷ g)",
+      "ductus_notes": "Unicameral full-height staves; no horizontal strokes and no curves. Direction varies in the inscriptions; practise left to right.",
+      "exemplars": [
+        {"glyph": "ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ", "name": "fehu ūruz þurisaz ansuz raidō kaunan", "value": "/f u θ a r k/", "form_note": "The six runes that name the futhark"},
+        {"glyph": "ᛖ", "name": "ehwaz", "value": "/e/", "form_note": "Looks like Latin M; it is e"}
+      ]
+    },
+    {
+      "id": "ogham",
+      "name": "Ogham",
+      "typology": "alphabet",
+      "direction": "ltr",
+      "ruling": "four-line",
+      "interference_group": "ogham-stemline",
+      "unicode_blocks": ["Ogham"],
+      "inventory_summary": "20 letters in four aicmí of five (b l f s n / h d t c q / m g ng z r / a o u e i), plus forfeda",
+      "encoded_unit": "phoneme",
+      "cognitive_regime": "Counting system: a letter is its group (side or angle of the strokes) plus a count of 1-5 strokes on a stemline",
+      "ductus_notes": "Draw the stemline across the middle of the band, then the strokes: below, above, slanting across, straight across. Read bottom to top on stone, left to right in manuscripts.",
+      "exemplars": [
+        {"glyph": "ᚁ ᚂ ᚃ ᚄ ᚅ", "name": "aicme beithe", "value": "/b l f s n/", "form_note": "1-5 strokes on one side of the stemline"},
+        {"glyph": "ᚐ ᚑ ᚒ ᚓ ᚔ", "name": "aicme ailme", "value": "/a o u e i/", "form_note": "1-5 strokes straight across the stemline (notches on stone)"}
+      ]
+    },
+    {
+      "id": "coptic",
+      "name": "Coptic",
+      "typology": "alphabet",
+      "direction": "ltr",
+      "ruling": "four-line",
+      "interference_group": "greco-roman-cyrillic-bicameral",
+      "unicode_blocks": ["Coptic", "Greek and Coptic"],
+      "inventory_summary": "30 letters in Sahidic: 24 Greek plus 6 from Demotic (ϣ ϥ ϩ ϫ ϭ ϯ); Bohairic adds ϧ",
+      "encoded_unit": "phoneme",
+      "cognitive_regime": "Greek uncials with Egyptian values and six extra letters; reinforces Greek while ϣ ϥ ϩ ϫ ϭ ϯ need fresh learning",
+      "ductus_notes": "Rounded uncial forms at a single height; the supralinear stroke marks a syllabic consonant (ⲛ̄).",
+      "exemplars": [
+        {"glyph": "Ϣ ϣ", "name": "shai", "value": "/ʃ/", "form_note": "Demotic letter; three prongs on a flat base"},
+        {"glyph": "Ϩ ϩ", "name": "hori", "value": "/h/", "form_note": "Demotic letter; Coptic writes h as a letter, unlike Greek"}
+      ]
+    },
+    {
+      "id": "syriac",
+      "name": "Syriac (Estrangela)",
+      "typology": "abjad",
+      "direction": "rtl",
+      "ruling": "abjad-rtl",
+      "interference_group": "west-semitic-rtl-abjad",
+      "unicode_blocks": ["Syriac"],
+      "inventory_summary": "22 joined consonant letters in the Phoenician order; Estrangela, Serto and East Syriac hands",
+      "encoded_unit": "consonant (vowels optional, as points)",
+      "cognitive_regime": "Joined right-to-left abjad like Arabic, with Hebrew's letter names and order; ܕ / ܪ differ only by the dot",
+      "ductus_notes": "Letters hang from and sit on one baseline and join to the left except ܐ ܕ ܗ ܘ ܙ ܨ ܪ ܬ.",
+      "exemplars": [
+        {"glyph": "ܐ ܒ ܓ ܕ", "name": "ʾālap bēt gāmal dālat", "value": "/ʔ b g d/", "form_note": "The first four letters, as in Hebrew and Phoenician"},
+        {"glyph": "ܕ ܪ", "name": "dālat, rēš", "value": "/d/, /r/", "form_note": "One shape; dot below for d, dot above for r"}
+      ]
     }
   ]
 }

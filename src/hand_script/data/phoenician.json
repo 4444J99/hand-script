@@ -1,0 +1,842 @@
+{
+  "id": "phoenician",
+  "name": "Phoenician",
+  "direction": "rtl",
+  "order": 17,
+  "font": "'Noto Sans Phoenician','Segoe UI Historic',serif",
+  "reason": "The 22-letter consonantal alphabet of Byblos, Tyre and Sidon, written right to left; the ancestor of the Greek, Latin, Hebrew, Syriac and Arabic letters. Names are the standard reconstructions; each letter row records which letters descend from it.",
+  "letters": [
+    {
+      "upper": "",
+      "lower": "𐤀",
+      "name": "ʾālep (ox)",
+      "sound": "ʾ (glottal stop)",
+      "unicode": "PHOENICIAN LETTER ALF",
+      "practice": [
+        "𐤀"
+      ],
+      "descent": {
+        "greek": [
+          "Α"
+        ],
+        "latin": [
+          "A"
+        ],
+        "hebrew": [
+          "א"
+        ],
+        "syriac": [
+          "ܐ"
+        ],
+        "arabic": [
+          "ا"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤁",
+      "name": "bēt (house)",
+      "sound": "b",
+      "unicode": "PHOENICIAN LETTER BET",
+      "practice": [
+        "𐤁"
+      ],
+      "descent": {
+        "greek": [
+          "Β"
+        ],
+        "latin": [
+          "B"
+        ],
+        "hebrew": [
+          "ב"
+        ],
+        "syriac": [
+          "ܒ"
+        ],
+        "arabic": [
+          "ب"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤂",
+      "name": "gīml",
+      "sound": "g",
+      "unicode": "PHOENICIAN LETTER GAML",
+      "practice": [
+        "𐤂"
+      ],
+      "descent": {
+        "greek": [
+          "Γ"
+        ],
+        "latin": [
+          "C",
+          "G"
+        ],
+        "hebrew": [
+          "ג"
+        ],
+        "syriac": [
+          "ܓ"
+        ],
+        "arabic": [
+          "ج"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤃",
+      "name": "dālet (door)",
+      "sound": "d",
+      "unicode": "PHOENICIAN LETTER DELT",
+      "practice": [
+        "𐤃"
+      ],
+      "descent": {
+        "greek": [
+          "Δ"
+        ],
+        "latin": [
+          "D"
+        ],
+        "hebrew": [
+          "ד"
+        ],
+        "syriac": [
+          "ܕ"
+        ],
+        "arabic": [
+          "د",
+          "ذ"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤄",
+      "name": "hē",
+      "sound": "h",
+      "unicode": "PHOENICIAN LETTER HE",
+      "practice": [
+        "𐤄"
+      ],
+      "descent": {
+        "greek": [
+          "Ε"
+        ],
+        "latin": [
+          "E"
+        ],
+        "hebrew": [
+          "ה"
+        ],
+        "syriac": [
+          "ܗ"
+        ],
+        "arabic": [
+          "ه"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤅",
+      "name": "wāw (hook)",
+      "sound": "w",
+      "unicode": "PHOENICIAN LETTER WAU",
+      "practice": [
+        "𐤅"
+      ],
+      "descent": {
+        "greek": [
+          "Ϝ",
+          "Υ"
+        ],
+        "latin": [
+          "F",
+          "V",
+          "U",
+          "W",
+          "Y"
+        ],
+        "hebrew": [
+          "ו"
+        ],
+        "syriac": [
+          "ܘ"
+        ],
+        "arabic": [
+          "و"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤆",
+      "name": "zayin",
+      "sound": "z",
+      "unicode": "PHOENICIAN LETTER ZAI",
+      "practice": [
+        "𐤆"
+      ],
+      "descent": {
+        "greek": [
+          "Ζ"
+        ],
+        "latin": [
+          "Z"
+        ],
+        "hebrew": [
+          "ז"
+        ],
+        "syriac": [
+          "ܙ"
+        ],
+        "arabic": [
+          "ز"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤇",
+      "name": "ḥēt",
+      "sound": "ḥ (pharyngeal h)",
+      "unicode": "PHOENICIAN LETTER HET",
+      "practice": [
+        "𐤇"
+      ],
+      "descent": {
+        "greek": [
+          "Η"
+        ],
+        "latin": [
+          "H"
+        ],
+        "hebrew": [
+          "ח"
+        ],
+        "syriac": [
+          "ܚ"
+        ],
+        "arabic": [
+          "ح",
+          "خ"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤈",
+      "name": "ṭēt",
+      "sound": "ṭ (emphatic t)",
+      "unicode": "PHOENICIAN LETTER TET",
+      "practice": [
+        "𐤈"
+      ],
+      "descent": {
+        "greek": [
+          "Θ"
+        ],
+        "latin": [],
+        "hebrew": [
+          "ט"
+        ],
+        "syriac": [
+          "ܛ"
+        ],
+        "arabic": [
+          "ط",
+          "ظ"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤉",
+      "name": "yōd (hand)",
+      "sound": "y",
+      "unicode": "PHOENICIAN LETTER YOD",
+      "practice": [
+        "𐤉"
+      ],
+      "descent": {
+        "greek": [
+          "Ι"
+        ],
+        "latin": [
+          "I",
+          "J"
+        ],
+        "hebrew": [
+          "י"
+        ],
+        "syriac": [
+          "ܝ"
+        ],
+        "arabic": [
+          "ي"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤊",
+      "name": "kap (palm of the hand)",
+      "sound": "k",
+      "unicode": "PHOENICIAN LETTER KAF",
+      "practice": [
+        "𐤊"
+      ],
+      "descent": {
+        "greek": [
+          "Κ"
+        ],
+        "latin": [
+          "K"
+        ],
+        "hebrew": [
+          "כ"
+        ],
+        "syriac": [
+          "ܟ"
+        ],
+        "arabic": [
+          "ك"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤋",
+      "name": "lāmed (ox-goad)",
+      "sound": "l",
+      "unicode": "PHOENICIAN LETTER LAMD",
+      "practice": [
+        "𐤋"
+      ],
+      "descent": {
+        "greek": [
+          "Λ"
+        ],
+        "latin": [
+          "L"
+        ],
+        "hebrew": [
+          "ל"
+        ],
+        "syriac": [
+          "ܠ"
+        ],
+        "arabic": [
+          "ل"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤌",
+      "name": "mēm (water)",
+      "sound": "m",
+      "unicode": "PHOENICIAN LETTER MEM",
+      "practice": [
+        "𐤌"
+      ],
+      "descent": {
+        "greek": [
+          "Μ"
+        ],
+        "latin": [
+          "M"
+        ],
+        "hebrew": [
+          "מ"
+        ],
+        "syriac": [
+          "ܡ"
+        ],
+        "arabic": [
+          "م"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤍",
+      "name": "nūn",
+      "sound": "n",
+      "unicode": "PHOENICIAN LETTER NUN",
+      "practice": [
+        "𐤍"
+      ],
+      "descent": {
+        "greek": [
+          "Ν"
+        ],
+        "latin": [
+          "N"
+        ],
+        "hebrew": [
+          "נ"
+        ],
+        "syriac": [
+          "ܢ"
+        ],
+        "arabic": [
+          "ن"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤎",
+      "name": "sāmek",
+      "sound": "s",
+      "unicode": "PHOENICIAN LETTER SEMK",
+      "practice": [
+        "𐤎"
+      ],
+      "descent": {
+        "greek": [
+          "Ξ"
+        ],
+        "latin": [],
+        "hebrew": [
+          "ס"
+        ],
+        "syriac": [
+          "ܣ"
+        ],
+        "arabic": []
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤏",
+      "name": "ʿayin (eye)",
+      "sound": "ʿ (voiced pharyngeal)",
+      "unicode": "PHOENICIAN LETTER AIN",
+      "practice": [
+        "𐤏"
+      ],
+      "descent": {
+        "greek": [
+          "Ο"
+        ],
+        "latin": [
+          "O"
+        ],
+        "hebrew": [
+          "ע"
+        ],
+        "syriac": [
+          "ܥ"
+        ],
+        "arabic": [
+          "ع",
+          "غ"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤐",
+      "name": "pē (mouth)",
+      "sound": "p",
+      "unicode": "PHOENICIAN LETTER PE",
+      "practice": [
+        "𐤐"
+      ],
+      "descent": {
+        "greek": [
+          "Π"
+        ],
+        "latin": [
+          "P"
+        ],
+        "hebrew": [
+          "פ"
+        ],
+        "syriac": [
+          "ܦ"
+        ],
+        "arabic": [
+          "ف"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤑",
+      "name": "ṣādē",
+      "sound": "ṣ (emphatic s)",
+      "unicode": "PHOENICIAN LETTER SADE",
+      "practice": [
+        "𐤑"
+      ],
+      "descent": {
+        "greek": [
+          "Ϻ"
+        ],
+        "latin": [],
+        "hebrew": [
+          "צ"
+        ],
+        "syriac": [
+          "ܨ"
+        ],
+        "arabic": [
+          "ص",
+          "ض"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤒",
+      "name": "qōp",
+      "sound": "q",
+      "unicode": "PHOENICIAN LETTER QOF",
+      "practice": [
+        "𐤒"
+      ],
+      "descent": {
+        "greek": [
+          "Ϙ"
+        ],
+        "latin": [
+          "Q"
+        ],
+        "hebrew": [
+          "ק"
+        ],
+        "syriac": [
+          "ܩ"
+        ],
+        "arabic": [
+          "ق"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤓",
+      "name": "rēš (head)",
+      "sound": "r",
+      "unicode": "PHOENICIAN LETTER ROSH",
+      "practice": [
+        "𐤓"
+      ],
+      "descent": {
+        "greek": [
+          "Ρ"
+        ],
+        "latin": [
+          "R"
+        ],
+        "hebrew": [
+          "ר"
+        ],
+        "syriac": [
+          "ܪ"
+        ],
+        "arabic": [
+          "ر"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤔",
+      "name": "šīn (tooth)",
+      "sound": "š (sh)",
+      "unicode": "PHOENICIAN LETTER SHIN",
+      "practice": [
+        "𐤔"
+      ],
+      "descent": {
+        "greek": [
+          "Σ"
+        ],
+        "latin": [
+          "S"
+        ],
+        "hebrew": [
+          "ש"
+        ],
+        "syriac": [
+          "ܫ"
+        ],
+        "arabic": [
+          "س",
+          "ش"
+        ]
+      }
+    },
+    {
+      "upper": "",
+      "lower": "𐤕",
+      "name": "tāw (mark)",
+      "sound": "t",
+      "unicode": "PHOENICIAN LETTER TAU",
+      "practice": [
+        "𐤕"
+      ],
+      "descent": {
+        "greek": [
+          "Τ"
+        ],
+        "latin": [
+          "T"
+        ],
+        "hebrew": [
+          "ת"
+        ],
+        "syriac": [
+          "ܬ"
+        ],
+        "arabic": [
+          "ت",
+          "ث"
+        ]
+      }
+    }
+  ],
+  "notes": {
+    "title": "Writing Phoenician",
+    "items": [
+      "Write right to left. There are no vowel letters and no capitals; every letter is a consonant.",
+      "Letter names begin with the letter's own sound (ʾālep 'ox' begins with ʾ, bēt 'house' with b); meanings are given where the usual etymology is secure.",
+      "The order of the 22 letters is the order Hebrew, Syriac and Greek still keep: ʾ b g d h w z ḥ ṭ y k l m n s ʿ p ṣ q r š t.",
+      "Unicode names (PHOENICIAN LETTER ALF ...) are recorded with each letter; sound values and transliteration follow the standard Semitist convention."
+    ]
+  },
+  "descent": {
+    "title": "Family tree of the alphabet",
+    "edition": "Descents after J. Naveh, Early History of the Alphabet (Jerusalem: Magnes Press, 1982); letter identities checked against Unicode character names.",
+    "columns": [
+      {
+        "id": "greek",
+        "name": "Greek",
+        "route": "Phoenician → Greek"
+      },
+      {
+        "id": "latin",
+        "name": "Latin",
+        "route": "Phoenician → Greek → Etruscan → Latin"
+      },
+      {
+        "id": "hebrew",
+        "name": "Hebrew",
+        "route": "Phoenician → Aramaic → Hebrew"
+      },
+      {
+        "id": "syriac",
+        "name": "Syriac",
+        "route": "Phoenician → Aramaic → Syriac"
+      },
+      {
+        "id": "arabic",
+        "name": "Arabic",
+        "route": "Phoenician → Aramaic → Nabataean → Arabic"
+      }
+    ],
+    "tree": {
+      "name": "Phoenician",
+      "script": "phoenician",
+      "date": "c. 1050 BC",
+      "note": "22 consonant letters, written right to left; the oldest fully attested alphabet of this family.",
+      "children": [
+        {
+          "name": "Greek",
+          "script": "greek",
+          "date": "8th c. BC",
+          "note": "Letters for consonants Greek lacked became vowels (ʾālep → Α, hē → Ε, ʿayin → Ο); Φ Χ Ψ Ω added at the end.",
+          "children": [
+            {
+              "name": "Etruscan and the Old Italic alphabets",
+              "script": null,
+              "date": "7th c. BC",
+              "note": "From a Western Greek alphabet.",
+              "children": [
+                {
+                  "name": "Latin",
+                  "script": "latin",
+                  "date": "7th-6th c. BC",
+                  "note": "G made from C in the 3rd c. BC; Y and Z taken from Greek in the 1st c. BC; J, U and W split off later.",
+                  "children": [
+                    {
+                      "name": "Old English",
+                      "script": "old-english",
+                      "date": "7th c. AD",
+                      "note": "Latin letters plus the runes þ and ƿ, with ð and æ.",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "Elder Futhark (runes)",
+                  "script": "elder-futhark",
+                  "date": "2nd c. AD",
+                  "note": "Probably from a North Italic alphabet; the exact source is debated.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Coptic",
+              "script": "coptic",
+              "date": "3rd-4th c. AD",
+              "note": "Greek letters plus six taken from Demotic Egyptian.",
+              "children": []
+            },
+            {
+              "name": "Cyrillic",
+              "script": "cyrillic",
+              "date": "c. 900 AD",
+              "note": "Greek capitals plus letters for Slavonic sounds.",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Aramaic",
+          "script": null,
+          "date": "9th c. BC",
+          "note": "The Phoenician letters as written by the Arameans; the script of the Persian empire's chancery.",
+          "children": [
+            {
+              "name": "Hebrew square script",
+              "script": "hebrew",
+              "date": "3rd c. BC",
+              "note": "The Jewish form of the Aramaic script; it replaced the Paleo-Hebrew letters.",
+              "children": []
+            },
+            {
+              "name": "Syriac",
+              "script": "syriac",
+              "date": "1st c. AD",
+              "note": "The Aramaic script of Edessa; Estrangela is its oldest book hand. Same 22 letters in the same order.",
+              "children": []
+            },
+            {
+              "name": "Nabataean",
+              "script": null,
+              "date": "2nd c. BC",
+              "note": "Aramaic script of Petra, joined and cursive.",
+              "children": [
+                {
+                  "name": "Arabic",
+                  "script": "arabic",
+                  "date": "6th c. AD",
+                  "note": "Letters that had merged in shape were told apart by dots, giving 28 letters.",
+                  "children": [
+                    {
+                      "name": "Persian",
+                      "script": "persian",
+                      "date": "9th c. AD",
+                      "note": "Arabic letters plus پ چ ژ گ.",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Paleo-Hebrew",
+          "script": null,
+          "date": "10th c. BC",
+          "note": "The Israelite form of the Phoenician letters; the Samaritan script continues it.",
+          "children": []
+        }
+      ]
+    },
+    "outside": [
+      {
+        "name": "Ogham",
+        "script": "ogham",
+        "note": "Not a descendant by letter shape: strokes on a stemline, probably devised in Ireland in the 4th c. AD by people who knew the Latin alphabet."
+      },
+      {
+        "name": "Ge'ez (Ethiopic)",
+        "script": "ethiopic",
+        "note": "A sister line, not a daughter: from the Ancient South Arabian script, which shares Phoenician's ancestor."
+      }
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "Ahiram sarcophagus, line 1 (first half)",
+      "edition": "Ahiram sarcophagus inscription (Byblos, c. 1000 BC), KAI 1, line 1; text after H. Donner and W. Röllig, Kanaanäische und aramäische Inschriften (Wiesbaden, 1962-1964). Word dividers shown as spaces; the first letter of ʾtbʿl is restored.",
+      "text": "𐤀𐤓𐤍 𐤆 𐤐𐤏𐤋 𐤀𐤕𐤁𐤏𐤋 𐤁𐤍 𐤀𐤇𐤓𐤌 𐤌𐤋𐤊 𐤂𐤁𐤋",
+      "translit": "ʾrn z pʿl ʾtbʿl bn ʾḥrm mlk gbl",
+      "gloss": "The coffin which Ittobaal, son of Ahiram, king of Byblos, made",
+      "words": [
+        {
+          "w": "𐤀𐤓𐤍",
+          "g": "coffin"
+        },
+        {
+          "w": "𐤆",
+          "g": "this, which"
+        },
+        {
+          "w": "𐤐𐤏𐤋",
+          "g": "made"
+        },
+        {
+          "w": "𐤀𐤕𐤁𐤏𐤋",
+          "g": "Ittobaal (name)"
+        },
+        {
+          "w": "𐤁𐤍",
+          "g": "son"
+        },
+        {
+          "w": "𐤀𐤇𐤓𐤌",
+          "g": "Ahiram (name)"
+        },
+        {
+          "w": "𐤌𐤋𐤊",
+          "g": "king"
+        },
+        {
+          "w": "𐤂𐤁𐤋",
+          "g": "Byblos (Gubla)"
+        }
+      ]
+    },
+    {
+      "source": "Ahiram sarcophagus, line 1 (second half)",
+      "edition": "Ahiram sarcophagus inscription (Byblos, c. 1000 BC), KAI 1, line 1; text after H. Donner and W. Röllig, Kanaanäische und aramäische Inschriften (Wiesbaden, 1962-1964). Word dividers shown as spaces; the first letter of ʾtbʿl is restored.",
+      "text": "𐤋𐤀𐤇𐤓𐤌 𐤀𐤁𐤄 𐤊𐤔𐤕𐤄 𐤁𐤏𐤋𐤌",
+      "translit": "lʾḥrm ʾbh kšth bʿlm",
+      "gloss": "for Ahiram his father, when he laid him in eternity.",
+      "words": [
+        {
+          "w": "𐤋𐤀𐤇𐤓𐤌",
+          "g": "for Ahiram (l- for)"
+        },
+        {
+          "w": "𐤀𐤁𐤄",
+          "g": "his father"
+        },
+        {
+          "w": "𐤊𐤔𐤕𐤄",
+          "g": "when he laid him (k- when)"
+        },
+        {
+          "w": "𐤁𐤏𐤋𐤌",
+          "g": "in eternity (b- in)"
+        }
+      ]
+    }
+  ]
+}

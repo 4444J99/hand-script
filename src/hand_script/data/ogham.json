@@ -1,0 +1,360 @@
+{
+  "id": "ogham",
+  "name": "Ogham",
+  "direction": "ltr",
+  "order": 19,
+  "font": "'Noto Sans Ogham','Segoe UI Historic',serif",
+  "reason": "The early Irish alphabet of strokes and notches on a stemline (4th-7th c. AD), in four groups (aicmí) of five. Names are the Modern Irish spellings used by Unicode; sounds are the Old Irish values, with the Primitive Irish value where it differs.",
+  "letters": [
+    {
+      "upper": "",
+      "lower": "ᚁ",
+      "name": "beith (birch)",
+      "sound": "b",
+      "aicme": "aicme beithe",
+      "strokes": 1,
+      "unicode": "OGHAM LETTER BEITH",
+      "practice": [
+        "ᚁ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚂ",
+      "name": "luis",
+      "sound": "l",
+      "aicme": "aicme beithe",
+      "strokes": 2,
+      "unicode": "OGHAM LETTER LUIS",
+      "practice": [
+        "ᚂ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚃ",
+      "name": "fearn (alder)",
+      "sound": "f (Primitive Irish w)",
+      "aicme": "aicme beithe",
+      "strokes": 3,
+      "unicode": "OGHAM LETTER FEARN",
+      "practice": [
+        "ᚃ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚄ",
+      "name": "sail (willow)",
+      "sound": "s",
+      "aicme": "aicme beithe",
+      "strokes": 4,
+      "unicode": "OGHAM LETTER SAIL",
+      "practice": [
+        "ᚄ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚅ",
+      "name": "nion",
+      "sound": "n",
+      "aicme": "aicme beithe",
+      "strokes": 5,
+      "unicode": "OGHAM LETTER NION",
+      "practice": [
+        "ᚅ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚆ",
+      "name": "uath",
+      "sound": "h (value uncertain)",
+      "aicme": "aicme húatha",
+      "strokes": 1,
+      "unicode": "OGHAM LETTER UATH",
+      "practice": [
+        "ᚆ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚇ",
+      "name": "dair (oak)",
+      "sound": "d",
+      "aicme": "aicme húatha",
+      "strokes": 2,
+      "unicode": "OGHAM LETTER DAIR",
+      "practice": [
+        "ᚇ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚈ",
+      "name": "tinne",
+      "sound": "t",
+      "aicme": "aicme húatha",
+      "strokes": 3,
+      "unicode": "OGHAM LETTER TINNE",
+      "practice": [
+        "ᚈ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚉ",
+      "name": "coll (hazel)",
+      "sound": "c (k)",
+      "aicme": "aicme húatha",
+      "strokes": 4,
+      "unicode": "OGHAM LETTER COLL",
+      "practice": [
+        "ᚉ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚊ",
+      "name": "ceirt",
+      "sound": "q (Primitive Irish kʷ)",
+      "aicme": "aicme húatha",
+      "strokes": 5,
+      "unicode": "OGHAM LETTER CEIRT",
+      "practice": [
+        "ᚊ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚋ",
+      "name": "muin",
+      "sound": "m",
+      "aicme": "aicme muine",
+      "strokes": 1,
+      "unicode": "OGHAM LETTER MUIN",
+      "practice": [
+        "ᚋ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚌ",
+      "name": "gort",
+      "sound": "g",
+      "aicme": "aicme muine",
+      "strokes": 2,
+      "unicode": "OGHAM LETTER GORT",
+      "practice": [
+        "ᚌ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚍ",
+      "name": "ngéadal",
+      "sound": "ng (Primitive Irish gʷ)",
+      "aicme": "aicme muine",
+      "strokes": 3,
+      "unicode": "OGHAM LETTER NGEADAL",
+      "practice": [
+        "ᚍ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚎ",
+      "name": "straif",
+      "sound": "z (value uncertain)",
+      "aicme": "aicme muine",
+      "strokes": 4,
+      "unicode": "OGHAM LETTER STRAIF",
+      "practice": [
+        "ᚎ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚏ",
+      "name": "ruis",
+      "sound": "r",
+      "aicme": "aicme muine",
+      "strokes": 5,
+      "unicode": "OGHAM LETTER RUIS",
+      "practice": [
+        "ᚏ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚐ",
+      "name": "ailm",
+      "sound": "a",
+      "aicme": "aicme ailme",
+      "strokes": 1,
+      "unicode": "OGHAM LETTER AILM",
+      "practice": [
+        "ᚐ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚑ",
+      "name": "onn",
+      "sound": "o",
+      "aicme": "aicme ailme",
+      "strokes": 2,
+      "unicode": "OGHAM LETTER ONN",
+      "practice": [
+        "ᚑ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚒ",
+      "name": "úr",
+      "sound": "u",
+      "aicme": "aicme ailme",
+      "strokes": 3,
+      "unicode": "OGHAM LETTER UR",
+      "practice": [
+        "ᚒ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚓ",
+      "name": "eadhadh",
+      "sound": "e",
+      "aicme": "aicme ailme",
+      "strokes": 4,
+      "unicode": "OGHAM LETTER EADHADH",
+      "practice": [
+        "ᚓ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚔ",
+      "name": "iodhadh",
+      "sound": "i",
+      "aicme": "aicme ailme",
+      "strokes": 5,
+      "unicode": "OGHAM LETTER IODHADH",
+      "practice": [
+        "ᚔ"
+      ]
+    }
+  ],
+  "supplement": {
+    "title": "Forfeda (supplementary letters of the manuscript tradition)",
+    "letters": [
+      {
+        "upper": "",
+        "lower": "ᚕ",
+        "name": "éabhadh",
+        "sound": "ea (manuscript value)",
+        "unicode": "OGHAM LETTER EABHADH",
+        "practice": [
+          "ᚕ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ᚖ",
+        "name": "ór",
+        "sound": "oi (manuscript value)",
+        "unicode": "OGHAM LETTER OR",
+        "practice": [
+          "ᚖ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ᚗ",
+        "name": "uilleann",
+        "sound": "ui (manuscript value)",
+        "unicode": "OGHAM LETTER UILLEANN",
+        "practice": [
+          "ᚗ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ᚘ",
+        "name": "ifín",
+        "sound": "io (manuscript value)",
+        "unicode": "OGHAM LETTER IFIN",
+        "practice": [
+          "ᚘ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ᚙ",
+        "name": "eamhancholl",
+        "sound": "ae (manuscript value)",
+        "unicode": "OGHAM LETTER EAMHANCHOLL",
+        "practice": [
+          "ᚙ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ᚚ",
+        "name": "peith",
+        "sound": "p (manuscript value)",
+        "unicode": "OGHAM LETTER PEITH",
+        "practice": [
+          "ᚚ"
+        ]
+      }
+    ]
+  },
+  "notes": {
+    "title": "Writing Ogham",
+    "items": [
+      "Draw the stemline first, then the strokes: aicme beithe (b l f s n) 1-5 strokes on one side, aicme húatha (h d t c q) 1-5 on the other side, aicme muine (m g ng z r) 1-5 slanting across, aicme ailme (a o u e i) 1-5 straight across (notches on the stone edge).",
+      "On stone the stemline is the edge, read from the bottom upward; in manuscripts and here it runs left to right, opened and closed by the feather marks ᚛ ᚜.",
+      "The inscriptions are memorial names in the genitive, usually X MAQI Y, '(the stone) of X, son of Y'.",
+      "The values of uath, straif and the forfeda are uncertain or vary between sources (D. McManus, A Guide to Ogam, 1991)."
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "Eglwys Cymmyn stone (Carmarthenshire, 5th-6th c. AD); the Latin on the stone reads AVITORIA FILIA CUNIGNI",
+      "edition": "R. A. S. Macalister, Corpus Inscriptionum Insularum Celticarum, vol. 1 (Dublin, 1945); reading confirmed by the Latin text on the same stone. Read bottom to top on the stone; given here left to right between feather marks.",
+      "text": "᚛ᚐᚃᚔᚈᚈᚑᚏᚔᚌᚓᚄ ᚔᚅᚔᚌᚓᚅᚐ ᚉᚒᚅᚔᚌᚅᚔ᚜",
+      "translit": "AVITTORIGES INIGENA CUNIGNI",
+      "gloss": "(The stone) of Avitoria, daughter of Cunignos.",
+      "words": [
+        {
+          "w": "ᚐᚃᚔᚈᚈᚑᚏᚔᚌᚓᚄ",
+          "g": "of Avitoria (genitive)"
+        },
+        {
+          "w": "ᚔᚅᚔᚌᚓᚅᚐ",
+          "g": "daughter"
+        },
+        {
+          "w": "ᚉᚒᚅᚔᚌᚅᚔ",
+          "g": "of Cunignos (genitive)"
+        }
+      ]
+    },
+    {
+      "source": "Castell Dwyran stone (Carmarthenshire, 6th c. AD); the Latin on the stone reads MEMORIA VOTEPORIGIS PROTICTORIS",
+      "edition": "R. A. S. Macalister, Corpus Inscriptionum Insularum Celticarum, vol. 1 (Dublin, 1945); reading confirmed by the Latin text on the same stone. Read bottom to top on the stone; given here left to right between feather marks.",
+      "text": "᚛ᚃᚑᚈᚓᚉᚑᚏᚔᚌᚐᚄ᚜",
+      "translit": "VOTECORIGAS",
+      "gloss": "(The stone) of Voteporix.",
+      "words": [
+        {
+          "w": "ᚃᚑᚈᚓᚉᚑᚏᚔᚌᚐᚄ",
+          "g": "of Voteporix (genitive)"
+        }
+      ]
+    }
+  ]
+}

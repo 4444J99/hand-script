@@ -2023,6 +2023,1062 @@
       },
       "risk": "medium",
       "note": "Thai ก is an arch like ח, with a small hook at the top left; it reads k."
+    },
+    {
+      "scripts": [
+        "latin",
+        "phoenician"
+      ],
+      "a": {
+        "glyph": "O",
+        "value": "/o/"
+      },
+      "b": {
+        "glyph": "𐤏",
+        "value": "ʿayin /ʕ/"
+      },
+      "risk": "high",
+      "note": "Ayin is a plain circle and a consonant; Latin O descends from it."
+    },
+    {
+      "scripts": [
+        "latin",
+        "phoenician"
+      ],
+      "a": {
+        "glyph": "W",
+        "value": "/w/"
+      },
+      "b": {
+        "glyph": "𐤔",
+        "value": "šīn /ʃ/"
+      },
+      "risk": "medium",
+      "note": "Shin is a W-shape; it became Greek Σ and Latin S, not W."
+    },
+    {
+      "scripts": [
+        "greek",
+        "phoenician"
+      ],
+      "a": {
+        "glyph": "Ο",
+        "value": "omicron /o/"
+      },
+      "b": {
+        "glyph": "𐤏",
+        "value": "ʿayin /ʕ/"
+      },
+      "risk": "high",
+      "note": "Same circle; Greek reused ayin for the vowel o."
+    },
+    {
+      "scripts": [
+        "greek",
+        "phoenician"
+      ],
+      "a": {
+        "glyph": "Θ",
+        "value": "theta /tʰ/"
+      },
+      "b": {
+        "glyph": "𐤈",
+        "value": "ṭēt /tˤ/"
+      },
+      "risk": "medium",
+      "note": "Both a circle with an inner stroke; theta descends from tet."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "phoenician"
+      ],
+      "a": {
+        "glyph": "О",
+        "value": "o /o/"
+      },
+      "b": {
+        "glyph": "𐤏",
+        "value": "ʿayin /ʕ/"
+      },
+      "risk": "high",
+      "note": "Same circle, different value."
+    },
+    {
+      "scripts": [
+        "hebrew",
+        "phoenician"
+      ],
+      "a": {
+        "glyph": "ס",
+        "value": "samekh /s/"
+      },
+      "b": {
+        "glyph": "𐤏",
+        "value": "ʿayin /ʕ/"
+      },
+      "risk": "medium",
+      "note": "The round Hebrew letter is samekh; Hebrew ayin is ע, not the circle."
+    },
+    {
+      "scripts": [
+        "arabic",
+        "phoenician"
+      ],
+      "a": {
+        "glyph": "ه",
+        "value": "ha /h/ (isolated form)"
+      },
+      "b": {
+        "glyph": "𐤏",
+        "value": "ʿayin /ʕ/"
+      },
+      "risk": "low",
+      "note": "Both a closed loop; Arabic ayin is ع."
+    },
+    {
+      "scripts": [
+        "hangul",
+        "phoenician"
+      ],
+      "a": {
+        "glyph": "ㅇ",
+        "value": "ieung (silent onset, /ŋ/ coda)"
+      },
+      "b": {
+        "glyph": "𐤏",
+        "value": "ʿayin /ʕ/"
+      },
+      "risk": "medium",
+      "note": "Both a plain circle."
+    },
+    {
+      "scripts": [
+        "kanji",
+        "phoenician"
+      ],
+      "a": {
+        "glyph": "十",
+        "value": "ten (jū); radical 24"
+      },
+      "b": {
+        "glyph": "𐤕",
+        "value": "tāw /t/"
+      },
+      "risk": "medium",
+      "note": "Taw is a cross (+ or ×), the 'mark'."
+    },
+    {
+      "scripts": [
+        "armenian",
+        "phoenician"
+      ],
+      "a": {
+        "glyph": "օ",
+        "value": "oh /o/"
+      },
+      "b": {
+        "glyph": "𐤏",
+        "value": "ʿayin /ʕ/"
+      },
+      "risk": "medium",
+      "note": "Same round shape, different value."
+    },
+    {
+      "scripts": [
+        "ethiopic",
+        "phoenician"
+      ],
+      "a": {
+        "glyph": "ዐ",
+        "value": "ʿä /ʕə/"
+      },
+      "b": {
+        "glyph": "𐤏",
+        "value": "ʿayin /ʕ/"
+      },
+      "risk": "low",
+      "note": "Same circle and the same sound: both continue the old Semitic ayin."
+    },
+    {
+      "scripts": [
+        "cherokee",
+        "phoenician"
+      ],
+      "a": {
+        "glyph": "Ꮎ",
+        "value": "syllable na"
+      },
+      "b": {
+        "glyph": "𐤈",
+        "value": "ṭēt /tˤ/"
+      },
+      "risk": "low",
+      "note": "Both a circle with an inner stroke."
+    },
+    {
+      "scripts": [
+        "tifinagh",
+        "phoenician"
+      ],
+      "a": {
+        "glyph": "ⵔ",
+        "value": "yar /r/"
+      },
+      "b": {
+        "glyph": "𐤏",
+        "value": "ʿayin /ʕ/"
+      },
+      "risk": "high",
+      "note": "Same circle, different value."
+    },
+    {
+      "scripts": [
+        "tifinagh",
+        "phoenician"
+      ],
+      "a": {
+        "glyph": "ⵜ",
+        "value": "yat /t/"
+      },
+      "b": {
+        "glyph": "𐤕",
+        "value": "tāw /t/"
+      },
+      "risk": "low",
+      "note": "Both a cross and both t."
+    },
+    {
+      "scripts": [
+        "latin",
+        "runic"
+      ],
+      "a": {
+        "glyph": "M",
+        "value": "/m/"
+      },
+      "b": {
+        "glyph": "ᛖ",
+        "value": "ehwaz /e/"
+      },
+      "risk": "high",
+      "note": "Ehwaz is an M shape with the value e; mannaz ᛗ is m."
+    },
+    {
+      "scripts": [
+        "latin",
+        "runic"
+      ],
+      "a": {
+        "glyph": "P",
+        "value": "/p/"
+      },
+      "b": {
+        "glyph": "ᚹ",
+        "value": "wunjo /w/"
+      },
+      "risk": "high",
+      "note": "Wunjo looks like P and is w (Old English wynn ƿ)."
+    },
+    {
+      "scripts": [
+        "latin",
+        "runic"
+      ],
+      "a": {
+        "glyph": "X",
+        "value": "/ks/"
+      },
+      "b": {
+        "glyph": "ᚷ",
+        "value": "gebo /g/"
+      },
+      "risk": "high",
+      "note": "Gebo is an X and is g."
+    },
+    {
+      "scripts": [
+        "latin",
+        "runic"
+      ],
+      "a": {
+        "glyph": "R",
+        "value": "/r/"
+      },
+      "b": {
+        "glyph": "ᚱ",
+        "value": "raidō /r/"
+      },
+      "risk": "low",
+      "note": "Same shape and value; the rune has no bowl curve."
+    },
+    {
+      "scripts": [
+        "latin",
+        "runic"
+      ],
+      "a": {
+        "glyph": "B",
+        "value": "/b/"
+      },
+      "b": {
+        "glyph": "ᛒ",
+        "value": "berkanan /b/"
+      },
+      "risk": "low",
+      "note": "Same value; the rune is two angular pockets."
+    },
+    {
+      "scripts": [
+        "latin",
+        "runic"
+      ],
+      "a": {
+        "glyph": "I",
+        "value": "/i/"
+      },
+      "b": {
+        "glyph": "ᛁ",
+        "value": "īsaz /i/"
+      },
+      "risk": "low",
+      "note": "A single stave, same value."
+    },
+    {
+      "scripts": [
+        "greek",
+        "runic"
+      ],
+      "a": {
+        "glyph": "Χ",
+        "value": "chi /kʰ/"
+      },
+      "b": {
+        "glyph": "ᚷ",
+        "value": "gebo /g/"
+      },
+      "risk": "high",
+      "note": "Same X shape, different value."
+    },
+    {
+      "scripts": [
+        "greek",
+        "runic"
+      ],
+      "a": {
+        "glyph": "Μ",
+        "value": "mu /m/"
+      },
+      "b": {
+        "glyph": "ᛖ",
+        "value": "ehwaz /e/"
+      },
+      "risk": "high",
+      "note": "M shape that is e."
+    },
+    {
+      "scripts": [
+        "greek",
+        "runic"
+      ],
+      "a": {
+        "glyph": "Ρ",
+        "value": "rho /r/"
+      },
+      "b": {
+        "glyph": "ᚹ",
+        "value": "wunjo /w/"
+      },
+      "risk": "high",
+      "note": "P shape: rho is r, wunjo is w."
+    },
+    {
+      "scripts": [
+        "greek",
+        "runic"
+      ],
+      "a": {
+        "glyph": "Β",
+        "value": "beta /b/"
+      },
+      "b": {
+        "glyph": "ᛒ",
+        "value": "berkanan /b/"
+      },
+      "risk": "low",
+      "note": "Same value; angular in the rune."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "runic"
+      ],
+      "a": {
+        "glyph": "В",
+        "value": "ve /v/"
+      },
+      "b": {
+        "glyph": "ᛒ",
+        "value": "berkanan /b/"
+      },
+      "risk": "high",
+      "note": "B shape: Cyrillic ve is v, the rune is b."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "runic"
+      ],
+      "a": {
+        "glyph": "Х",
+        "value": "kha /x/"
+      },
+      "b": {
+        "glyph": "ᚷ",
+        "value": "gebo /g/"
+      },
+      "risk": "high",
+      "note": "Same X shape, different value."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "runic"
+      ],
+      "a": {
+        "glyph": "Р",
+        "value": "er /r/"
+      },
+      "b": {
+        "glyph": "ᚹ",
+        "value": "wunjo /w/"
+      },
+      "risk": "high",
+      "note": "P shape: er is r, wunjo is w."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "runic"
+      ],
+      "a": {
+        "glyph": "М",
+        "value": "em /m/"
+      },
+      "b": {
+        "glyph": "ᛖ",
+        "value": "ehwaz /e/"
+      },
+      "risk": "high",
+      "note": "M shape that is e."
+    },
+    {
+      "scripts": [
+        "arabic",
+        "runic"
+      ],
+      "a": {
+        "glyph": "ا",
+        "value": "alif (long /aː/ or seat for hamza)"
+      },
+      "b": {
+        "glyph": "ᛁ",
+        "value": "īsaz /i/"
+      },
+      "risk": "low",
+      "note": "Both a single vertical stroke."
+    },
+    {
+      "scripts": [
+        "hangul",
+        "runic"
+      ],
+      "a": {
+        "glyph": "ㅣ",
+        "value": "i /i/"
+      },
+      "b": {
+        "glyph": "ᛁ",
+        "value": "īsaz /i/"
+      },
+      "risk": "low",
+      "note": "A single vertical stroke with the same value."
+    },
+    {
+      "scripts": [
+        "kana",
+        "runic"
+      ],
+      "a": {
+        "glyph": "く",
+        "value": "hiragana ku"
+      },
+      "b": {
+        "glyph": "ᚲ",
+        "value": "kaunan /k/"
+      },
+      "risk": "low",
+      "note": "Both an open angle <, both k."
+    },
+    {
+      "scripts": [
+        "kanji",
+        "runic"
+      ],
+      "a": {
+        "glyph": "丨",
+        "value": "line; radical 2"
+      },
+      "b": {
+        "glyph": "ᛁ",
+        "value": "īsaz /i/"
+      },
+      "risk": "medium",
+      "note": "A single vertical stroke."
+    },
+    {
+      "scripts": [
+        "cherokee",
+        "runic"
+      ],
+      "a": {
+        "glyph": "Ꭱ",
+        "value": "syllable e"
+      },
+      "b": {
+        "glyph": "ᚱ",
+        "value": "raidō /r/"
+      },
+      "risk": "high",
+      "note": "R shapes: the rune is r, the Cherokee sign is e."
+    },
+    {
+      "scripts": [
+        "cherokee",
+        "runic"
+      ],
+      "a": {
+        "glyph": "Ᏼ",
+        "value": "syllable yv"
+      },
+      "b": {
+        "glyph": "ᛒ",
+        "value": "berkanan /b/"
+      },
+      "risk": "high",
+      "note": "B shapes: the rune is b, the Cherokee sign is yv."
+    },
+    {
+      "scripts": [
+        "cherokee",
+        "runic"
+      ],
+      "a": {
+        "glyph": "Ꮇ",
+        "value": "syllable lu"
+      },
+      "b": {
+        "glyph": "ᛖ",
+        "value": "ehwaz /e/"
+      },
+      "risk": "high",
+      "note": "M shapes with neither value m."
+    },
+    {
+      "scripts": [
+        "tifinagh",
+        "runic"
+      ],
+      "a": {
+        "glyph": "ⵏ",
+        "value": "yan /n/"
+      },
+      "b": {
+        "glyph": "ᛁ",
+        "value": "īsaz /i/"
+      },
+      "risk": "high",
+      "note": "A single vertical stroke: n in Tifinagh, i in runes."
+    },
+    {
+      "scripts": [
+        "kanji",
+        "ogham"
+      ],
+      "a": {
+        "glyph": "十",
+        "value": "ten (jū); radical 24"
+      },
+      "b": {
+        "glyph": "ᚐ",
+        "value": "ailm /a/"
+      },
+      "risk": "medium",
+      "note": "Ailm is one stroke across the stemline: a cross."
+    },
+    {
+      "scripts": [
+        "tifinagh",
+        "ogham"
+      ],
+      "a": {
+        "glyph": "ⵜ",
+        "value": "yat /t/"
+      },
+      "b": {
+        "glyph": "ᚐ",
+        "value": "ailm /a/"
+      },
+      "risk": "medium",
+      "note": "Both a cross; ailm is a vowel."
+    },
+    {
+      "scripts": [
+        "latin",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "P",
+        "value": "/p/"
+      },
+      "b": {
+        "glyph": "Ⲣ",
+        "value": "ro /r/"
+      },
+      "risk": "high",
+      "note": "Coptic ro, like Greek rho, is r."
+    },
+    {
+      "scripts": [
+        "latin",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "H",
+        "value": "/h/"
+      },
+      "b": {
+        "glyph": "Ⲏ",
+        "value": "eta (hate) /eː/"
+      },
+      "risk": "high",
+      "note": "H shape that is a long e; Coptic h is ϩ."
+    },
+    {
+      "scripts": [
+        "latin",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "X",
+        "value": "/ks/"
+      },
+      "b": {
+        "glyph": "Ⲭ",
+        "value": "khi /kʰ/"
+      },
+      "risk": "high",
+      "note": "X shape that is kh."
+    },
+    {
+      "scripts": [
+        "latin",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "O",
+        "value": "/o/"
+      },
+      "b": {
+        "glyph": "Ⲟ",
+        "value": "o /o/"
+      },
+      "risk": "low",
+      "note": "Same shape and value."
+    },
+    {
+      "scripts": [
+        "greek",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "Α",
+        "value": "alpha /a/"
+      },
+      "b": {
+        "glyph": "Ⲁ",
+        "value": "alpha /a/"
+      },
+      "risk": "low",
+      "note": "The same letter: Coptic took the Greek alphabet."
+    },
+    {
+      "scripts": [
+        "greek",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "Ρ",
+        "value": "rho /r/"
+      },
+      "b": {
+        "glyph": "Ⲣ",
+        "value": "ro /r/"
+      },
+      "risk": "low",
+      "note": "The same letter, the same value."
+    },
+    {
+      "scripts": [
+        "greek",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "ω",
+        "value": "omega /ɔː/"
+      },
+      "b": {
+        "glyph": "ϣ",
+        "value": "shai /ʃ/"
+      },
+      "risk": "medium",
+      "note": "Shai's three prongs on a flat base resemble ω; Coptic omega is ⲱ."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "Н",
+        "value": "en /n/"
+      },
+      "b": {
+        "glyph": "Ⲏ",
+        "value": "eta (hate) /eː/"
+      },
+      "risk": "high",
+      "note": "H shape: n in Cyrillic, long e in Coptic."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "Р",
+        "value": "er /r/"
+      },
+      "b": {
+        "glyph": "Ⲣ",
+        "value": "ro /r/"
+      },
+      "risk": "low",
+      "note": "Same shape and value."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "ш",
+        "value": "sha /ʂ/"
+      },
+      "b": {
+        "glyph": "ϣ",
+        "value": "shai /ʃ/"
+      },
+      "risk": "low",
+      "note": "Same three-prong shape, both sh."
+    },
+    {
+      "scripts": [
+        "hebrew",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "ש",
+        "value": "shin /ʃ/ or sin /s/"
+      },
+      "b": {
+        "glyph": "ϣ",
+        "value": "shai /ʃ/"
+      },
+      "risk": "low",
+      "note": "Three prongs on a base, both sh."
+    },
+    {
+      "scripts": [
+        "arabic",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "ه",
+        "value": "ha /h/ (isolated form)"
+      },
+      "b": {
+        "glyph": "ⲟ",
+        "value": "o /o/"
+      },
+      "risk": "low",
+      "note": "Both a small closed loop."
+    },
+    {
+      "scripts": [
+        "hangul",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "ㅠ",
+        "value": "yu /ju/"
+      },
+      "b": {
+        "glyph": "Ⲡ",
+        "value": "pi /p/"
+      },
+      "risk": "medium",
+      "note": "Square doorway shapes, as with Greek Π."
+    },
+    {
+      "scripts": [
+        "kanji",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "山",
+        "value": "mountain (yama, san); radical 46"
+      },
+      "b": {
+        "glyph": "Ϣ",
+        "value": "shai /ʃ/"
+      },
+      "risk": "medium",
+      "note": "Three prongs on a base."
+    },
+    {
+      "scripts": [
+        "armenian",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "օ",
+        "value": "oh /o/"
+      },
+      "b": {
+        "glyph": "ⲟ",
+        "value": "o /o/"
+      },
+      "risk": "low",
+      "note": "Same round shape and value."
+    },
+    {
+      "scripts": [
+        "ethiopic",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "ዐ",
+        "value": "ʿä /ʕə/"
+      },
+      "b": {
+        "glyph": "Ⲟ",
+        "value": "o /o/"
+      },
+      "risk": "medium",
+      "note": "Same circle, different value."
+    },
+    {
+      "scripts": [
+        "cherokee",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "Ꭺ",
+        "value": "syllable go"
+      },
+      "b": {
+        "glyph": "Ⲁ",
+        "value": "alpha /a/"
+      },
+      "risk": "medium",
+      "note": "A shape (rounded in Coptic) that is go in Cherokee."
+    },
+    {
+      "scripts": [
+        "cherokee",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "Ꮲ",
+        "value": "syllable tlv"
+      },
+      "b": {
+        "glyph": "Ⲣ",
+        "value": "ro /r/"
+      },
+      "risk": "high",
+      "note": "P shape: tlv in Cherokee, r in Coptic."
+    },
+    {
+      "scripts": [
+        "cherokee",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "Ꮋ",
+        "value": "syllable mi"
+      },
+      "b": {
+        "glyph": "Ⲏ",
+        "value": "eta (hate) /eː/"
+      },
+      "risk": "high",
+      "note": "H shape with neither value h."
+    },
+    {
+      "scripts": [
+        "cherokee",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "Ꮎ",
+        "value": "syllable na"
+      },
+      "b": {
+        "glyph": "Ⲑ",
+        "value": "theta /tʰ/"
+      },
+      "risk": "high",
+      "note": "Barred circle: na in Cherokee, th in Coptic."
+    },
+    {
+      "scripts": [
+        "tifinagh",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "ⵔ",
+        "value": "yar /r/"
+      },
+      "b": {
+        "glyph": "Ⲟ",
+        "value": "o /o/"
+      },
+      "risk": "high",
+      "note": "Same circle, different value."
+    },
+    {
+      "scripts": [
+        "arabic",
+        "syriac"
+      ],
+      "a": {
+        "glyph": "و",
+        "value": "waw /w/"
+      },
+      "b": {
+        "glyph": "ܘ",
+        "value": "waw /w/"
+      },
+      "risk": "low",
+      "note": "Both a small loop with a tail, and both w: Arabic letters descend from the same Aramaic line."
+    },
+    {
+      "scripts": [
+        "phoenician",
+        "runic"
+      ],
+      "a": {
+        "glyph": "𐤕",
+        "value": "tāw /t/"
+      },
+      "b": {
+        "glyph": "ᚷ",
+        "value": "gebo /g/"
+      },
+      "risk": "high",
+      "note": "Both an X; taw is t, gebo is g."
+    },
+    {
+      "scripts": [
+        "phoenician",
+        "ogham"
+      ],
+      "a": {
+        "glyph": "𐤕",
+        "value": "tāw /t/"
+      },
+      "b": {
+        "glyph": "ᚐ",
+        "value": "ailm /a/"
+      },
+      "risk": "medium",
+      "note": "Both a cross."
+    },
+    {
+      "scripts": [
+        "phoenician",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "𐤏",
+        "value": "ʿayin /ʕ/"
+      },
+      "b": {
+        "glyph": "ⲟ",
+        "value": "o /o/"
+      },
+      "risk": "high",
+      "note": "Same circle; the Greek-derived o comes from ayin."
+    },
+    {
+      "scripts": [
+        "runic",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "ᚷ",
+        "value": "gebo /g/"
+      },
+      "b": {
+        "glyph": "Ⲭ",
+        "value": "khi /kʰ/"
+      },
+      "risk": "high",
+      "note": "Same X shape, different value."
+    },
+    {
+      "scripts": [
+        "runic",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "ᚹ",
+        "value": "wunjo /w/"
+      },
+      "b": {
+        "glyph": "Ⲣ",
+        "value": "ro /r/"
+      },
+      "risk": "high",
+      "note": "P shape: w in runes, r in Coptic."
+    },
+    {
+      "scripts": [
+        "runic",
+        "coptic"
+      ],
+      "a": {
+        "glyph": "ᛒ",
+        "value": "berkanan /b/"
+      },
+      "b": {
+        "glyph": "Ⲃ",
+        "value": "beta (vida) /b, v/"
+      },
+      "risk": "low",
+      "note": "B shapes with the same value."
     }
   ],
   "clear_pairs": [
@@ -2485,6 +3541,254 @@
     [
       "thai",
       "tibetan"
+    ],
+    [
+      "latin",
+      "ogham"
+    ],
+    [
+      "latin",
+      "syriac"
+    ],
+    [
+      "greek",
+      "ogham"
+    ],
+    [
+      "greek",
+      "syriac"
+    ],
+    [
+      "cyrillic",
+      "ogham"
+    ],
+    [
+      "cyrillic",
+      "syriac"
+    ],
+    [
+      "hebrew",
+      "runic"
+    ],
+    [
+      "hebrew",
+      "ogham"
+    ],
+    [
+      "hebrew",
+      "syriac"
+    ],
+    [
+      "arabic",
+      "ogham"
+    ],
+    [
+      "hangul",
+      "ogham"
+    ],
+    [
+      "hangul",
+      "syriac"
+    ],
+    [
+      "devanagari",
+      "phoenician"
+    ],
+    [
+      "devanagari",
+      "runic"
+    ],
+    [
+      "devanagari",
+      "ogham"
+    ],
+    [
+      "devanagari",
+      "coptic"
+    ],
+    [
+      "devanagari",
+      "syriac"
+    ],
+    [
+      "kana",
+      "phoenician"
+    ],
+    [
+      "kana",
+      "ogham"
+    ],
+    [
+      "kana",
+      "coptic"
+    ],
+    [
+      "kana",
+      "syriac"
+    ],
+    [
+      "kanji",
+      "syriac"
+    ],
+    [
+      "georgian",
+      "phoenician"
+    ],
+    [
+      "georgian",
+      "runic"
+    ],
+    [
+      "georgian",
+      "ogham"
+    ],
+    [
+      "georgian",
+      "coptic"
+    ],
+    [
+      "georgian",
+      "syriac"
+    ],
+    [
+      "armenian",
+      "runic"
+    ],
+    [
+      "armenian",
+      "ogham"
+    ],
+    [
+      "armenian",
+      "syriac"
+    ],
+    [
+      "ethiopic",
+      "runic"
+    ],
+    [
+      "ethiopic",
+      "ogham"
+    ],
+    [
+      "ethiopic",
+      "syriac"
+    ],
+    [
+      "cherokee",
+      "ogham"
+    ],
+    [
+      "cherokee",
+      "syriac"
+    ],
+    [
+      "tifinagh",
+      "syriac"
+    ],
+    [
+      "bengali",
+      "phoenician"
+    ],
+    [
+      "bengali",
+      "runic"
+    ],
+    [
+      "bengali",
+      "ogham"
+    ],
+    [
+      "bengali",
+      "coptic"
+    ],
+    [
+      "bengali",
+      "syriac"
+    ],
+    [
+      "tamil",
+      "phoenician"
+    ],
+    [
+      "tamil",
+      "runic"
+    ],
+    [
+      "tamil",
+      "ogham"
+    ],
+    [
+      "tamil",
+      "coptic"
+    ],
+    [
+      "tamil",
+      "syriac"
+    ],
+    [
+      "thai",
+      "phoenician"
+    ],
+    [
+      "thai",
+      "runic"
+    ],
+    [
+      "thai",
+      "ogham"
+    ],
+    [
+      "thai",
+      "coptic"
+    ],
+    [
+      "thai",
+      "syriac"
+    ],
+    [
+      "tibetan",
+      "phoenician"
+    ],
+    [
+      "tibetan",
+      "runic"
+    ],
+    [
+      "tibetan",
+      "ogham"
+    ],
+    [
+      "tibetan",
+      "coptic"
+    ],
+    [
+      "tibetan",
+      "syriac"
+    ],
+    [
+      "phoenician",
+      "syriac"
+    ],
+    [
+      "runic",
+      "ogham"
+    ],
+    [
+      "runic",
+      "syriac"
+    ],
+    [
+      "ogham",
+      "coptic"
+    ],
+    [
+      "ogham",
+      "syriac"
+    ],
+    [
+      "coptic",
+      "syriac"
     ]
   ]
 }

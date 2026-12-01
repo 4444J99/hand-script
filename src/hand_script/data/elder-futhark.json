@@ -1,0 +1,347 @@
+{
+  "id": "elder-futhark",
+  "name": "Elder Futhark (runes)",
+  "direction": "ltr",
+  "order": 18,
+  "font": "'Noto Sans Runic','Segoe UI Historic',serif",
+  "reason": "The 24 runes of the oldest Germanic inscriptions (2nd-8th c. AD), in three groups (ættir) of eight, named for the first six: f u þ a r k. Names are the reconstructed Proto-Germanic forms.",
+  "letters": [
+    {
+      "upper": "",
+      "lower": "ᚠ",
+      "name": "fehu (wealth, cattle)",
+      "sound": "f",
+      "aett": 1,
+      "unicode": "RUNIC LETTER FEHU FEOH FE F",
+      "practice": [
+        "ᚠ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚢ",
+      "name": "ūruz (aurochs)",
+      "sound": "u",
+      "aett": 1,
+      "unicode": "RUNIC LETTER URUZ UR U",
+      "practice": [
+        "ᚢ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚦ",
+      "name": "þurisaz (giant)",
+      "sound": "þ (th)",
+      "aett": 1,
+      "unicode": "RUNIC LETTER THURISAZ THURS THORN",
+      "practice": [
+        "ᚦ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚨ",
+      "name": "ansuz (a god)",
+      "sound": "a",
+      "aett": 1,
+      "unicode": "RUNIC LETTER ANSUZ A",
+      "practice": [
+        "ᚨ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚱ",
+      "name": "raidō (riding)",
+      "sound": "r",
+      "aett": 1,
+      "unicode": "RUNIC LETTER RAIDO RAD REID R",
+      "practice": [
+        "ᚱ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚲ",
+      "name": "kaunan",
+      "sound": "k",
+      "aett": 1,
+      "unicode": "RUNIC LETTER KAUNA",
+      "practice": [
+        "ᚲ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚷ",
+      "name": "gebō (gift)",
+      "sound": "g",
+      "aett": 1,
+      "unicode": "RUNIC LETTER GEBO GYFU G",
+      "practice": [
+        "ᚷ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚹ",
+      "name": "wunjō (joy)",
+      "sound": "w",
+      "aett": 1,
+      "unicode": "RUNIC LETTER WUNJO WYNN W",
+      "practice": [
+        "ᚹ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚺ",
+      "name": "hagalaz (hail)",
+      "sound": "h",
+      "aett": 2,
+      "unicode": "RUNIC LETTER HAGLAZ H",
+      "practice": [
+        "ᚺ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᚾ",
+      "name": "naudiz (need)",
+      "sound": "n",
+      "aett": 2,
+      "unicode": "RUNIC LETTER NAUDIZ NYD NAUD N",
+      "practice": [
+        "ᚾ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᛁ",
+      "name": "īsaz (ice)",
+      "sound": "i",
+      "aett": 2,
+      "unicode": "RUNIC LETTER ISAZ IS ISS I",
+      "practice": [
+        "ᛁ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᛃ",
+      "name": "jēra (year)",
+      "sound": "j",
+      "aett": 2,
+      "unicode": "RUNIC LETTER JERAN J",
+      "practice": [
+        "ᛃ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᛇ",
+      "name": "īhwaz (yew)",
+      "sound": "ï (value uncertain)",
+      "aett": 2,
+      "unicode": "RUNIC LETTER IWAZ EOH",
+      "practice": [
+        "ᛇ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᛈ",
+      "name": "perþ-",
+      "sound": "p",
+      "aett": 2,
+      "unicode": "RUNIC LETTER PERTHO PEORTH P",
+      "practice": [
+        "ᛈ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᛉ",
+      "name": "algiz",
+      "sound": "z (later R)",
+      "aett": 2,
+      "unicode": "RUNIC LETTER ALGIZ EOLHX",
+      "practice": [
+        "ᛉ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᛊ",
+      "name": "sōwilō (sun)",
+      "sound": "s",
+      "aett": 2,
+      "unicode": "RUNIC LETTER SOWILO S",
+      "practice": [
+        "ᛊ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᛏ",
+      "name": "tīwaz (the god Tyr)",
+      "sound": "t",
+      "aett": 3,
+      "unicode": "RUNIC LETTER TIWAZ TIR TYR T",
+      "practice": [
+        "ᛏ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᛒ",
+      "name": "berkanan (birch)",
+      "sound": "b",
+      "aett": 3,
+      "unicode": "RUNIC LETTER BERKANAN BEORC BJARKAN B",
+      "practice": [
+        "ᛒ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᛖ",
+      "name": "ehwaz (horse)",
+      "sound": "e",
+      "aett": 3,
+      "unicode": "RUNIC LETTER EHWAZ EH E",
+      "practice": [
+        "ᛖ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᛗ",
+      "name": "mannaz (man)",
+      "sound": "m",
+      "aett": 3,
+      "unicode": "RUNIC LETTER MANNAZ MAN M",
+      "practice": [
+        "ᛗ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᛚ",
+      "name": "laguz (water)",
+      "sound": "l",
+      "aett": 3,
+      "unicode": "RUNIC LETTER LAUKAZ LAGU LOGR L",
+      "practice": [
+        "ᛚ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᛜ",
+      "name": "ingwaz (the god Ing)",
+      "sound": "ŋ (ng)",
+      "aett": 3,
+      "unicode": "RUNIC LETTER INGWAZ",
+      "practice": [
+        "ᛜ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᛞ",
+      "name": "dagaz (day)",
+      "sound": "d",
+      "aett": 3,
+      "unicode": "RUNIC LETTER DAGAZ DAEG D",
+      "practice": [
+        "ᛞ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ᛟ",
+      "name": "ōþalan (inherited land)",
+      "sound": "o",
+      "aett": 3,
+      "unicode": "RUNIC LETTER OTHALAN ETHEL O",
+      "practice": [
+        "ᛟ"
+      ]
+    }
+  ],
+  "notes": {
+    "title": "Writing runes",
+    "items": [
+      "Runes were cut in wood and stone, so they avoid curves and horizontal strokes; write them as straight staves with slanting branches.",
+      "Inscriptions run left to right, right to left, or turn back and forth; the lines below are given left to right.",
+      "The three ættir: f u þ a r k g w / h n i j ï p z s / t b e m l ŋ d o. The order of ï / p and of d / o varies between the earliest rune-rows (Kylver stone, Vadstena bracteate).",
+      "Unicode names (RUNIC LETTER FEHU FEOH FE F ...) list the Elder, Anglo-Saxon and Norse names of the same rune."
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "Golden horn of Gallehus (Denmark, c. 400 AD)",
+      "edition": "W. Krause and H. Jankuhn, Die Runeninschriften im älteren Futhark (Göttingen, 1966); standard transliteration, word dividers shown as spaces",
+      "text": "ᛖᚲ ᚺᛚᛖᚹᚨᚷᚨᛊᛏᛁᛉ ᚺᛟᛚᛏᛁᛃᚨᛉ ᚺᛟᚱᚾᚨ ᛏᚨᚹᛁᛞᛟ",
+      "translit": "ek hlewagastiz holtijaz horna tawido",
+      "gloss": "I, Hlewagastiz, son of Holt (or: of Holt), made the horn.",
+      "words": [
+        {
+          "w": "ᛖᚲ",
+          "g": "I"
+        },
+        {
+          "w": "ᚺᛚᛖᚹᚨᚷᚨᛊᛏᛁᛉ",
+          "g": "Hlewagastiz (name: 'fame-guest')"
+        },
+        {
+          "w": "ᚺᛟᛚᛏᛁᛃᚨᛉ",
+          "g": "son of Holt, or: of Holt"
+        },
+        {
+          "w": "ᚺᛟᚱᚾᚨ",
+          "g": "the horn"
+        },
+        {
+          "w": "ᛏᚨᚹᛁᛞᛟ",
+          "g": "made"
+        }
+      ]
+    },
+    {
+      "source": "Tune stone (Norway, c. 400 AD), side A",
+      "edition": "W. Krause and H. Jankuhn, Die Runeninschriften im älteren Futhark (Göttingen, 1966); standard transliteration, word dividers shown as spaces",
+      "text": "ᛖᚲ ᚹᛁᚹᚨᛉ ᚨᚠᛏᛖᚱ ᚹᛟᛞᚢᚱᛁᛞᛖ ᚹᛁᛏᚨᛞᚨᚺᚨᛚᚨᛁᛒᚨᚾ ᚹᛟᚱᚨᚺᛏᛟ",
+      "translit": "ek wiwaz after woduride witadahalaiban worahto",
+      "gloss": "I, Wiwaz, wrought (this) after Woduridaz, the bread-ward.",
+      "words": [
+        {
+          "w": "ᛖᚲ",
+          "g": "I"
+        },
+        {
+          "w": "ᚹᛁᚹᚨᛉ",
+          "g": "Wiwaz (name)"
+        },
+        {
+          "w": "ᚨᚠᛏᛖᚱ",
+          "g": "after, in memory of"
+        },
+        {
+          "w": "ᚹᛟᛞᚢᚱᛁᛞᛖ",
+          "g": "Woduridaz (name)"
+        },
+        {
+          "w": "ᚹᛁᛏᚨᛞᚨᚺᚨᛚᚨᛁᛒᚨᚾ",
+          "g": "bread-ward, lord of the household"
+        },
+        {
+          "w": "ᚹᛟᚱᚨᚺᛏᛟ",
+          "g": "wrought"
+        }
+      ]
+    }
+  ]
+}

@@ -411,6 +411,11 @@ class SheetTests(unittest.TestCase):
                             "thai",
                             "tibetan",
                             "cherokee",
+                            "phoenician",
+                            "elder-futhark",
+                            "ogham",
+                            "coptic",
+                            "syriac",
                         ]
                         for k in ("copy", "letters")
                     ]
@@ -426,6 +431,7 @@ class SheetTests(unittest.TestCase):
                             "tibetan",
                         )
                     ]
+                    + ["phoenician-family-tree.html"]
                 ),
             )
 
