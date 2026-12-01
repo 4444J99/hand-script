@@ -21,6 +21,7 @@ from hand_script import (
     paper,
     plan,
     report,
+    review,
     scripts,
     sequencing,
     sheets,
@@ -194,6 +195,20 @@ def cmd_daily(args: argparse.Namespace) -> int:
     """Write `args.days` daily copy-and-translate pages starting at `args.date`."""
     start = date.fromisoformat(args.date) if args.date else date.today()
     _write_output(_sheet(daily.daily(start, args.days), args), args.output)
+    if args.output is not None:
+        print(args.output)
+    return 0
+
+
+def cmd_review(args: argparse.Namespace) -> int:
+    """Write the mixed-script review pages for `args.days` days, answer key at the back."""
+    start = date.fromisoformat(args.date) if args.date else date.today()
+    try:
+        html = review.review(start, args.days, args.seed)
+    except ValueError as e:
+        print(f"hand-script review: {e}", file=sys.stderr)
+        return 2
+    _write_output(_sheet(html, args), args.output)
     if args.output is not None:
         print(args.output)
     return 0
@@ -592,6 +607,23 @@ def build_parser() -> argparse.ArgumentParser:
     dy.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
     _add_paper(dy)
     dy.set_defaults(fn=cmd_daily)
+    rv = sub.add_parser(
+        "review",
+        help="mixed-script review pages: look-alikes, joining forms and letters, key at the back",
+    )
+    rv.add_argument(
+        "--days",
+        type=int,
+        default=7,
+        help=f"days to print, one page each (1-{review.MAX_DAYS}, default 7)",
+    )
+    rv.add_argument("--date", help="first day, YYYY-MM-DD (default today)")
+    rv.add_argument(
+        "--seed", type=int, default=review.DEFAULT_SEED, help="seed for the draw (default 0)"
+    )
+    rv.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    _add_paper(rv)
+    rv.set_defaults(fn=cmd_review)
     tr = sub.add_parser(
         "translate",
         help="translation practice: blank gloss, hinted gloss and answer key for each passage",

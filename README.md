@@ -111,6 +111,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
   - `report.py`: Read-only progress report from the practice log. It covers streaks, minutes and estimated pages per script, scripts not practised in the last 14 days, and a suggested next week built from the least-practised scripts. It reads the log through `log.read` only and refuses to write its page over the log.
   - `conventions.py`: Loads and validates `writing_conventions.json`. `number_value` recomputes every worked numeral example from its signs: positional, additive (with the Greek and Cyrillic thousands signs), Roman subtractive, and multiplicative (十, 百, 千, 万; ፻, ፼; ௰, ௱, ௲). `audit` checks coverage of every data file, every example's value, the Unicode numeric value of every sign, and the Unicode name of every punctuation mark. It also renders the `<id>-conventions.html` sheet and supplies the packet's recall prompts.
   - `plan.py`: Dated 12-week study plan (`hand-script plan`). It is deterministic from the start date. It schedules a sequencing track's scripts by week under the interference rules, sets what to copy each day, pairs the stage's canon readings with weeks, and sets a checkpoint every seventh day. It renders a one-page wall chart and one detail page per week.
+  - `review.py`: Mixed-script review pages (`hand-script review --days N`): per day, look-alike pairs weighted by risk, joined forms, ligatures and joining drill words from `joining.json`, and letters from every alphabet data file in turn. Each page is deterministic from the seed and the date, and the answer key follows on its own pages.
   - `sequencing.py`: What to learn next, read-only over the practice log and the sequencing tracks: the next script (or letter group) to start under the same interference test as `plan.py`, the scripts due for spaced review, and the look-alike pairs among the scripts in play.
   - `translate.py`: Gloss-it-yourself translation sheets, three A4 pages per glossed copy line: the passage word by word over blank gloss lines; the same with a first-letter hint per gloss word, an alphabetical vocabulary box and the transliteration; and the full interlinear gloss with translation, source, cited edition and the file's transliteration standard as the answer key.
   - `vocabulary.py`: Per-script vocabulary from the founding-text passages (`hand-script vocab`): every distinct glossed word of the file's `copy_lines` (forms compared after Unicode NFC and full case folding), its gloss(es), its root where `lexical_network.json` links the same form to a `root` node by a `cognate` edge (or to a base by `word_formation`), and each passage line it occurs in. It renders a printable word list and a fold-over self-test, and supplies the packet's word-recall drill.
@@ -161,7 +162,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
   - `coverage.py`: Per-script coverage. For every alphabet data file (and each writing system with no file) it lists what is still missing of the seven things every script should have: formation notes, founding passages with a cited edition, a word-for-word gloss, joining data, numerals, a full weekly-packet entry and stroke diagrams. It generates the list in `docs/COVERAGE.md`, which also says which gaps were filled and from what standards, and why the rest stay open.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
 - `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`, `typology-atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), the numerals, punctuation and dates sheet for every file (`<id>-conventions.html`), the joining sheet of each script written joined (`<id>-joining.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), the joining data, word analysis and joining sheets (`test_joining.py`), the per-script vocabulary, its roots, sheets and packet drill (`test_vocabulary.py`), the per-script coverage list kept identical to `docs/COVERAGE.md` (`test_coverage.py`), the typology atlas: every registry script, its seven properties and worked examples (`test_typology_atlas.py`), and print quality: every generated page audited at A4 and US Letter, the audit's own fault cases, and `--paper` on every sheet command (`test_print_quality.py`).
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), the joining data, word analysis and joining sheets (`test_joining.py`), the per-script vocabulary, its roots, sheets and packet drill (`test_vocabulary.py`), the per-script coverage list kept identical to `docs/COVERAGE.md` (`test_coverage.py`), the review pages: their mix, determinism, answers, key placement and print audit (`test_review.py`), the typology atlas: every registry script, its seven properties and worked examples (`test_typology_atlas.py`), and print quality: every generated page audited at A4 and US Letter, the audit's own fault cases, and `--paper` on every sheet command (`test_print_quality.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -597,6 +598,38 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 .venv/bin/hand-script render-atlas -o sheets/hand_script_atlas.html
 .venv/bin/hand-script typology-atlas -o sheets/typology-atlas.html
 ```
+
+## Mixed-script review pages
+
+```bash
+.venv/bin/hand-script review                     # 7 days from today, to stdout
+.venv/bin/hand-script review --days 14 --date 2026-12-01 --seed 3 --paper letter -o review.html
+```
+
+One page per day of recall prompts. The prompts are drawn from every script that has an
+alphabet data file, and the answer key is printed apart, from a new page at the back. Each
+day has 15 prompts, weighted toward the two things that go wrong most when scripts are
+learned side by side:
+
+- **6 look-alike pairs** from `lookalikes.json`, both scripts with data. They are drawn
+  weighted by risk (high 3, medium 2, low 1), with no pair twice in a day. The prompt
+  gives each letter's script, case and value. The key gives the two glyphs and the
+  registry's note on how to tell them apart.
+- **5 joining prompts**, each from a different script of `joining.json`. A prompt is one
+  of these:
+  - a letter's joined form: the initial, medial or final form of an Arabic, Persian or
+    Syriac letter, from its joining class, or the form a Devanagari consonant takes
+    before another;
+  - a listed ligature, from its parts (lām-alif, क्ष, æ ...);
+  - a drill word to copy joined. Its key gives the joins to check, as on the joining
+    sheet.
+- **4 letters** to write from their name and sound. The 26 data files take turns in a
+  seeded order that advances with the calendar, so every script comes up in any seven
+  days running.
+
+The page for a date depends only on `--seed` and that date. It is the same in any pack
+that contains it, so a pack can be printed again or extended without changing pages
+already done. `--days` runs from 1 to 31.
 
 ## Typology atlas
 
