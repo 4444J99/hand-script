@@ -521,7 +521,7 @@
       "id": "ogham",
       "name": "Ogham",
       "typology": "alphabet",
-      "vowels": {"kind": "letters", "note": "Vowels are letters of their own: the fifth group (a o u e i), notches or short strokes across the stem line."},
+      "vowels": {"kind": "letters", "note": "Vowels are letters of their own: the fourth group (a o u e i), notches or short strokes across the stem line."},
       "joining": {"kind": "stem-line", "note": "Every letter is a group of strokes or notches on one shared stem line."},
       "descent": {"route": ["Devised for Primitive Irish", "Ogham"], "note": "Inscriptions from the 4th c. AD; its letter groups are usually explained as modelled on the Latin grammarians' classes of letters. The origin is debated.", "source": "Damian McManus, A Guide to Ogam (Maynooth: An Sagart, 1991); Peter T. Daniels & William Bright, The World's Writing Systems (Oxford University Press, 1996)"},
       "direction": "ltr",

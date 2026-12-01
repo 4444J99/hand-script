@@ -613,12 +613,12 @@ giving every property in full, a worked example of it, and the sources:
 | Type | `typology`, `encoded_unit` (Daniels & Bright 1996) | the first registry exemplar |
 | Direction | `direction` | the first word of the first copy line |
 | Vowels | `vowels` | the first `forms` item of a *Vowel…* section; otherwise a vowel letter, a syllable sign, the seven orders, or a copy-line word against its transliteration |
-| Case | computed: any letter with an `upper` form | the first capital and small pair, or a letter with no capital |
+| Case | computed: any letter with an `upper` form; for a one-case table, the file's note on capitals is quoted | the first capital and small pair, or the one form drilled |
 | Joining | `joining.json` where it covers the script, else `joining` | the first joining drill and its analysis; else a syllable block or copy-line word |
 | Numerals | `writing_conventions.json` | the first numeral example, its value recomputed from the signs |
-| Descent | the family tree in `phoenician.json` (after Naveh), else `descent` with its source | the Phoenician letter's descendant, a letter whose formation names its source, or the k letter of every script from the same ancestor |
+| Descent | the family tree in `phoenician.json` (after Naveh), else `descent` with its source | the Phoenician letter's descendant; a letter whose formation names its source; a note or copy line naming a script the descent note names (Cherokee's Latin look-alikes, Ogham's bilingual stones); or the k letter of every script from the same ancestor |
 
-Where the data holds no example, the cell shows a dash, never a made-up form. Tifinagh has
+Where the data holds no example, the cell says so instead of showing a made-up form: today only the descent of Kanji, Ethiopic, Tifinagh and the runes. The data has no letter-level evidence for these. Tifinagh has
 no alphabet data file, so its examples come from the registry exemplars and its case and
 numerals read "not recorded". `typology_atlas.validate` checks that every system has a
 `vowels` kind, and that `joining` and `descent` appear in `scripts.json` exactly where the

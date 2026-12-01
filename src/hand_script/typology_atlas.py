@@ -61,6 +61,7 @@ JOINING_KINDS = {
 }
 DIRECTIONS = {"ltr": "left to right", "rtl": "right to left"}
 NO_FILE = "no alphabet data file"
+NO_EXAMPLE = "- (the data holds no example of this)"
 TREE_FILE = "phoenician"
 # Phrases with which a letter's `formation` note names where the letter came from.
 _DESCENT_WORDS = re.compile(
@@ -220,11 +221,22 @@ def _case_row(data: dict | None) -> Row:
             f"{pair['upper']} {pair['lower']} ({pair['name']})",
         )
     first = data["letters"][0]
+    value = "unicameral in the letter table: one form of each letter"
+    note = next(
+        (
+            item
+            for item in (data.get("notes") or {}).get("items", [])
+            if re.search(r"capital|unicameral", item, re.IGNORECASE)
+        ),
+        None,
+    )
+    if note:
+        value += f". {note}"
     return Row(
         "Case",
         "one case",
-        "unicameral: one form of each letter, no capitals",
-        f"{first['lower']} ({first['name']}) has no capital",
+        value,
+        f"{first['lower']} ({first['name']}): the one form drilled",
     )
 
 
@@ -291,14 +303,40 @@ def _k_letter(file_id: str) -> str | None:
     return None
 
 
+def _named_scripts(text: str) -> list[str]:
+    """Registry script names (their first word, e.g. "Latin") that `text` mentions."""
+    names = {spec.name.split()[0] for spec in load_script_catalog().scripts}
+    return sorted(n for n in names if re.search(rf"\b{re.escape(n)}\b", text))
+
+
+def _evidence_naming(data: dict, names: list[str]) -> str | None:
+    """The first note, or copy line with its source, of `data` that mentions one of `names`."""
+    if not names:
+        return None
+    pattern = re.compile(r"\b(" + "|".join(map(re.escape, names)) + r")\b")
+    for item in (data.get("notes") or {}).get("items", []):
+        if pattern.search(item):
+            return item.rstrip(".")
+    for line in data.get("copy_lines", []):
+        if pattern.search(line["source"]):
+            return f"{line['text']} ({line['source']})"
+    return None
+
+
 def _descent_example(
-    spec: ScriptSpec, file_id: str | None, data: dict | None, raw: dict[str, dict]
+    spec: ScriptSpec,
+    file_id: str | None,
+    data: dict | None,
+    raw: dict[str, dict],
+    note: str = "",
 ) -> str:
     """A worked example of the script's descent, from the data; "-" when there is none.
 
     In order: the Phoenician letter table's descent column for the file; a letter
-    whose formation note names its source; the k letters of the registry scripts whose
-    recorded route starts from the same ancestor (the Brahmi family).
+    whose formation note names its source; a note or copy line of the file naming a
+    script that the descent `note` names (Cherokee's Latin look-alikes, Ogham's
+    bilingual stones); the k letters of the registry scripts whose recorded route
+    starts from the same ancestor (the Brahmi family).
     """
     if file_id is not None:
         phoen = alphabet_data.load(TREE_FILE)
@@ -308,10 +346,15 @@ def _descent_example(
                 return f"{letter['lower']} {letter['name']} → {' '.join(forms)}"
     if data is not None:
         for letter in data["letters"]:
-            note = letter.get("formation") or ""
-            for sentence in re.split(r"(?<=[.;])\s+", note):
+            formation = letter.get("formation") or ""
+            for sentence in re.split(r"(?<=[.;])\s+", formation):
                 if _DESCENT_WORDS.search(sentence):
                     return f"{letter['lower']}: {sentence.rstrip('.;')}"
+        found = _evidence_naming(
+            data, [n for n in _named_scripts(note) if n != spec.name.split()[0]]
+        )
+        if found:
+            return found
     route = (raw[spec.id].get("descent") or {}).get("route")
     if route:
         kin = [
@@ -335,7 +378,8 @@ def _descent_row(
     spec: ScriptSpec, file_id: str | None, data: dict | None, raw: dict[str, dict]
 ) -> tuple[Row, str]:
     path = tree_route(file_id) if file_id else None
-    example = _descent_example(spec, file_id, data, raw)
+    note = path[-1]["note"] if path else raw[spec.id]["descent"]["note"]
+    example = _descent_example(spec, file_id, data, raw, note)
     if path is not None:
         names = [n["name"] for n in path]
         node = path[-1]
@@ -453,6 +497,7 @@ CSS_EXTRA = (
     "table.pr td.v{width:44%}"
     "table.pr td.x{width:38%}"
     "table.pr td.x .e{font-size:11pt}"
+    ".none{color:#888;font-style:italic}"
     ".files{font-size:9pt;color:#555;margin-bottom:1mm}"
     "ol.cite{font-size:7.5pt;color:#666;line-height:1.35;margin:3mm 0 0 4mm;padding:0}"
     "ol.cite li{page-break-inside:avoid}"
@@ -480,7 +525,7 @@ def isolate_rtl(text: str) -> str:
 
 def _example_html(row: Row) -> str:
     if row.example == "-":
-        return "-"
+        return f'<span class="none">{NO_EXAMPLE}</span>'
     return f'<span class="e">{isolate_rtl(row.example)}</span>'
 
 

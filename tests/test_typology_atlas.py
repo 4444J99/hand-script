@@ -132,6 +132,33 @@ def test_descent_follows_the_family_tree_or_a_cited_route() -> None:
     assert any("McManus" in s for s in PROFILES["ogham"].sources)
 
 
+def test_descent_examples_from_notes_and_copy_lines() -> None:
+    cherokee = PROFILES["cherokee"].row("Descent").example
+    assert cherokee.startswith("Read the shape, never the Latin look-alike: Ꭰ is a")
+    ogham = PROFILES["ogham"].row("Descent").example
+    assert "the Latin on the stone reads AVITORIA FILIA CUNIGNI" in ogham
+    # only where the data holds no evidence at all is the cell left without an example
+    none = {sid for sid, p in PROFILES.items() if p.row("Descent").example == "-"}
+    assert none == {"kanji", "ethiopic", "tifinagh", "runic"}
+    html = typology_atlas.render()
+    assert html.count(typology_atlas.NO_EXAMPLE) == sum(
+        r.example == "-" for p in PROFILES.values() for r in p.rows
+    )
+
+
+def test_unicameral_case_quotes_the_files_note() -> None:
+    row = PROFILES["cherokee"].row("Case")
+    assert row.short == "one case"
+    assert "traditionally unicameral" in row.value
+    assert "no capital" not in row.example
+    assert "There are no capitals" in PROFILES["georgian"].row("Case").value
+    assert (
+        PROFILES["ogham"]
+        .row("Vowels")
+        .value.startswith("Vowels are letters of their own: the fourth group")
+    )
+
+
 def test_descent_examples_are_never_shape_notes() -> None:
     # "hangs from the headline" or "descends below the baseline" are not lineage
     for sid in ("thai", "runic", "cherokee"):
