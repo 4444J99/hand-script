@@ -42,7 +42,7 @@ from hand_script import (
     vocabulary,
     workbook,
 )
-from hand_script.atlas import PRACTICE_TO_CATALOG, render_atlas
+from hand_script.atlas import render_atlas
 from hand_script.concepts import concept_view, render_concept_sheet
 from hand_script.etymology import load_lexical_network
 from hand_script.lookalikes import render_do_not_confuse_sheet
@@ -305,11 +305,7 @@ def pages(start: date) -> list[Page]:
         )
     )
     for fam in family_history.families():
-        files = [
-            sid
-            for sid in scripts.available()
-            if PRACTICE_TO_CATALOG.get(sid, sid) in family_history.members(fam)
-        ]
+        files = [g for cid in family_history.members(fam) for g in files_for_catalog(cid)]
         result.append(
             Page(
                 family_history.page_name(fam),

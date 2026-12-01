@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import re
 import xml.etree.ElementTree as ET
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -182,3 +183,20 @@ def test_cli(tmp_path) -> None:
     assert cli.main(["family-history", "all", "--out", str(tmp_path / "all")]) == 0
     assert len(list((tmp_path / "all").glob("family-*.html"))) == len(F.families())
     assert cli.main(["family-history", "klingon", "-o", str(out)]) == 2
+
+
+def test_standalone_atlas_writes_the_family_pages_it_links_to(tmp_path) -> None:
+    out = tmp_path / "atlas" / "typology-atlas.html"
+    assert cli.main(["typology-atlas", "-o", str(out)]) == 0
+    for href in set(re.findall(r'href="(family-[^"]+)"', out.read_text(encoding="utf-8"))):
+        assert (out.parent / href).is_file(), href
+
+
+def test_site_lists_each_history_under_its_scripts() -> None:
+    from hand_script import site
+
+    pages = {p.filename: p for p in site.pages(date(2026, 12, 1))}
+    assert "tifinagh" in pages["family-libyco-berber.html"].groups
+    assert {"hiragana", "katakana", "hanzi", "kangxi-radicals"} <= set(
+        pages["family-chinese.html"].groups
+    )

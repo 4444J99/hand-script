@@ -882,7 +882,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `practice-sheet` | Render the canonical opening-passage sheet | `--ref REF` (repeatable), `--rows N` (1–5, default 2), `-o/--output FILE` |
 | `render-atlas` | Render the standalone comparative atlas | `-o/--output FILE` |
 | `confusables ID` | Letters of one script a learner mixes up: list them, or write the tell-apart, minimal-pairs or log-weighted review sheet | `--sheet tell-apart\|minimal-pairs\|review`, `--file LOG`, `--date YYYY-MM-DD`, `--sets N` (default 8), `--json`, `-o/--output FILE` |
-| `typology-atlas` | Typology atlas: one-page matrix of every registry writing system, then a page per system with worked examples | `-o/--output FILE` |
+| `typology-atlas` | Typology atlas: one-page matrix of every registry writing system, then a page per system with worked examples; with `-o`, the family history pages it links to are written beside it | `-o/--output FILE` |
 | `founding-texts` | Founding text, edition, public-domain status, and glossed passage per pathway | `--language ID`, `--unverified`, `--json` |
 | `concept [ID]` | List concept groups, or show one concept grouped by script | `--json` |
 | `concept-sheet ID` | Render one concept across every script with each script's ruling | `-o/--output FILE` |

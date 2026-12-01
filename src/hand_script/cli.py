@@ -336,10 +336,16 @@ def cmd_family_history(args: argparse.Namespace) -> int:
 
 
 def cmd_typology_atlas(args: argparse.Namespace) -> int:
-    """Write the typology atlas: the comparison matrix, then a page per script."""
+    """Write the typology atlas: the comparison matrix, then a page per script.
+
+    With `-o`, the family history pages it links to are written beside it, so every
+    link resolves.
+    """
     _write_output(_sheet(typology_atlas.render(), args), args.output)
     if args.output is not None:
         print(args.output)
+        for name, html in family_history.render_all().items():
+            _write_output(_sheet(html, args), args.output.parent / name)
     return 0
 
 
