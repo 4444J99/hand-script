@@ -417,6 +417,15 @@ class EuropeanStrokeTests(unittest.TestCase):
                 self.assertIn("translate(50 90) scale(0.7) translate(-50 -72)", html)
         kana = assess.rubric_sheet(scripts.load("katakana"))
         self.assertNotIn("scale(0.7) translate(-50 -72)", kana)
+        # The drawing leaves room under the baseline for the deepest descender (92),
+        # stretched by the tallest proportion distortion, plus half a stroke.
+        deepest = assess._BASE + (92 - assess._LINED_BASE) * assess._LINED_SCALE * 1.2 + 3
+        for sid in self.SCRIPTS:
+            for crit in ("proportion", "slant", "spacing"):
+                for svg in assess.examples(scripts.load(sid), crit):
+                    height = float(svg.split('viewBox="')[1].split('"')[0].split()[3])
+                    with self.subTest(script=sid, criterion=crit):
+                        self.assertGreater(height - 4, deepest)
 
     def test_letter_sheets_draw_every_letter(self):
         for sid in self.SCRIPTS:
