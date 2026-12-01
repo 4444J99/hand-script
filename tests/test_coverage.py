@@ -34,9 +34,9 @@ class CoverageTests(unittest.TestCase):
                     self.assertNotIn(cat, g)
         for sid in ("greek", "hebrew", "latin", "old-english"):
             self.assertNotIn("founding passage", coverage.gaps(sid), sid)
-        self.assertEqual(
-            coverage.gaps("hiragana")["stroke diagram"], "46 of 48 drawn; not drawn: ゐ ゑ"
-        )
+        # Every letter of the scripts with a cited stroke order is drawn (issue #87).
+        for sid in ("hiragana", "katakana", "hangul"):
+            self.assertNotIn("stroke diagram", coverage.gaps(sid), sid)
 
     def test_unfiled_systems(self):
         self.assertEqual(coverage.unfiled_systems(), ["tifinagh"])
