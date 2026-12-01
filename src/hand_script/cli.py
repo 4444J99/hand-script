@@ -18,6 +18,7 @@ from hand_script import (
     joining,
     log,
     packet,
+    paper,
     plan,
     report,
     scripts,
@@ -56,6 +57,20 @@ def _write_output(content: str, output_path: Path | None) -> None:
         output_path.write_text(content, encoding="utf-8")
 
 
+def _sheet(html: str, args: argparse.Namespace) -> str:
+    """A rendered page set for the paper chosen with --paper (A4 by default)."""
+    return paper.apply(html, getattr(args, "paper", paper.DEFAULT))
+
+
+def _add_paper(p: argparse.ArgumentParser) -> None:
+    p.add_argument(
+        "--paper",
+        choices=list(paper.PAPERS),
+        default=paper.DEFAULT,
+        help="paper size: a4 (default) or letter",
+    )
+
+
 def cmd_sheets(args: argparse.Namespace) -> int:
     """Write a letter sheet, a line-copy sheet and (if any) a forms sheet per script."""
     ids = scripts.available() if args.script == "all" else [args.script]
@@ -65,7 +80,7 @@ def cmd_sheets(args: argparse.Namespace) -> int:
         data = scripts.load(sid)
         for kind, fn in sheets.sheet_kinds(data):
             path = out / f"{sid}-{kind}.html"
-            path.write_text(fn(data), encoding="utf-8")
+            path.write_text(_sheet(fn(data), args), encoding="utf-8")
             print(path)
     return 0
 
@@ -80,9 +95,9 @@ def cmd_workbook(args: argparse.Namespace) -> int:
     out.mkdir(parents=True, exist_ok=True)
     for sid in ids:
         data = scripts.load(sid)
-        for paper in papers:
-            path = out / workbook.filename(sid, paper)
-            path.write_text(workbook.workbook(data, paper), encoding="utf-8")
+        for paper_id in papers:
+            path = out / workbook.filename(sid, paper_id)
+            path.write_text(workbook.workbook(data, paper_id), encoding="utf-8")
             print(path)
     return 0
 
@@ -90,7 +105,7 @@ def cmd_workbook(args: argparse.Namespace) -> int:
 def cmd_site(args: argparse.Namespace) -> int:
     """Write the static offline site: every sheet plus a searchable index.html."""
     start = date.fromisoformat(args.date) if args.date else date.today()
-    written = site.build_site(Path(args.out), start)
+    written = site.build_site(Path(args.out), start, args.paper)
     print(f"{len(written) - 1} pages")
     print(written[-1])
     return 0
@@ -116,9 +131,8 @@ def cmd_hand_sheet(args: argparse.Namespace) -> int:
     out.mkdir(parents=True, exist_ok=True)
     for hid in ids:
         path = out / f"hand-{hid}.html"
-        path.write_text(
-            hands.hand_sheet(hands.get_hand(hid, doc), rows=args.rows), encoding="utf-8"
-        )
+        sheet = hands.hand_sheet(hands.get_hand(hid, doc), rows=args.rows)
+        path.write_text(_sheet(sheet, args), encoding="utf-8")
         print(path)
     return 0
 
@@ -154,7 +168,8 @@ def cmd_packet(args: argparse.Namespace) -> int:
     today = date.fromisoformat(args.date) if args.date else date.today()
     for sid in ids:
         path = out / f"{sid}-week-{packet.monday_of(today).isoformat()}.html"
-        path.write_text(packet.packet(scripts.load(sid), entries, today), encoding="utf-8")
+        sheet = packet.packet(scripts.load(sid), entries, today)
+        path.write_text(_sheet(sheet, args), encoding="utf-8")
         print(path)
     return 0
 
@@ -166,7 +181,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
     if args.json:
         print(json.dumps(plan.plan_to_dict(built), ensure_ascii=False, indent=2))
         return 0
-    _write_output(plan.render_plan(built), args.output)
+    _write_output(_sheet(plan.render_plan(built), args), args.output)
     if args.output is not None:
         sys.stdout.write(plan.format_plan(built))
         print(args.output)
@@ -176,7 +191,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
 def cmd_daily(args: argparse.Namespace) -> int:
     """Write `args.days` daily copy-and-translate pages starting at `args.date`."""
     start = date.fromisoformat(args.date) if args.date else date.today()
-    _write_output(daily.daily(start, args.days), args.output)
+    _write_output(_sheet(daily.daily(start, args.days), args), args.output)
     if args.output is not None:
         print(args.output)
     return 0
@@ -185,7 +200,7 @@ def cmd_daily(args: argparse.Namespace) -> int:
 def cmd_translate(args: argparse.Namespace) -> int:
     """Write the three-stage gloss-it-yourself sheet for one script's glossed passages."""
     html = translate.translate_sheet(scripts.load(args.script), args.passage)
-    _write_output(html, args.output)
+    _write_output(_sheet(html, args), args.output)
     if args.output is not None:
         print(args.output)
     return 0
@@ -227,7 +242,7 @@ def cmd_concept(args: argparse.Namespace) -> int:
 
 def cmd_concept_sheet(args: argparse.Namespace) -> int:
     """Write the printable sheet of one concept across all its scripts."""
-    _write_output(render_concept_sheet(args.concept), args.output)
+    _write_output(_sheet(render_concept_sheet(args.concept), args), args.output)
     return 0
 
 
@@ -329,7 +344,7 @@ def cmd_lookalikes(args: argparse.Namespace) -> int:
 
 def cmd_do_not_confuse(args: argparse.Namespace) -> int:
     """Write the printable "do not confuse" sheet for the given scripts (all if none)."""
-    _write_output(render_do_not_confuse_sheet(args.script_ids or None), args.output)
+    _write_output(_sheet(render_do_not_confuse_sheet(args.script_ids or None), args), args.output)
     return 0
 
 
@@ -339,7 +354,7 @@ def cmd_next(args: argparse.Namespace) -> int:
     as_of = date.fromisoformat(args.date) if args.date else date.today()
     step = sequencing.next_step(log.read(log_path), as_of, track=args.track, cap=args.cap)
     if args.output is not None:
-        report.write_report(sequencing.render_next(step), args.output, log_path)
+        report.write_report(_sheet(sequencing.render_next(step), args), args.output, log_path)
     if args.json:
         print(json.dumps(asdict(step), indent=2, default=str, ensure_ascii=False))
     else:
@@ -353,7 +368,7 @@ def cmd_report(args: argparse.Namespace) -> int:
     """Print the progress report and write it as a printable page; never writes the log."""
     log_path = _log_path(args)
     as_of = date.fromisoformat(args.date) if args.date else date.today()
-    rep = report.build_report(log.read(log_path), as_of, focus=args.focus)
+    rep = report.build_report(log.read(log_path), as_of, focus=args.focus, paper_id=args.paper)
     out = args.output or report.default_output(as_of)
     report.write_report(report.render_report(rep), out, log_path)
     if args.json:
@@ -477,6 +492,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--boxes", type=int, default=10, help="Boxes per row on square-grid sheets"
     )
     p_glyph.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    _add_paper(p_glyph)
 
     p_prac = sub.add_parser(
         "practice-sheet",
@@ -492,11 +508,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--rows", type=int, default=2, help="Practice ruling rows per passage (1-5)"
     )
     p_prac.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    _add_paper(p_prac)
 
     p_atlas = sub.add_parser(
         "render-atlas", help="Render the standalone HTML comparative script & root atlas"
     )
     p_atlas.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    _add_paper(p_atlas)
 
     # Practice sheets / log / weekly packet (from main's sheets-log-packet layer).
     p_hands = sub.add_parser(
@@ -509,10 +527,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_hs.add_argument("hand", help="hand id or 'all'")
     p_hs.add_argument("--out", default="sheets")
     p_hs.add_argument("--rows", type=int, default=6, help="blank practice rows (default 6)")
+    _add_paper(p_hs)
     p_hs.set_defaults(fn=cmd_hand_sheet)
     s = sub.add_parser("sheets", help="write printable practice sheets (HTML)")
     s.add_argument("script", help="script id or 'all'")
     s.add_argument("--out", default="sheets")
+    _add_paper(s)
     s.set_defaults(fn=cmd_sheets)
     wb = sub.add_parser(
         "workbook", help="print-ready workbook per script: chart, strokes, practice, texts, test"
@@ -529,12 +549,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     st.add_argument("--out", default="site", help="output directory (default: site)")
     st.add_argument("--date", help="YYYY-MM-DD: first daily page and plan start (default: today)")
+    _add_paper(st)
     st.set_defaults(fn=cmd_site)
     pk = sub.add_parser("packet", help="weekly packet: progress summary + graded daily drills")
     pk.add_argument("script", help="script id or 'all'")
     pk.add_argument("--out", default="packets")
     pk.add_argument("--file", help="log path")
     pk.add_argument("--date", help="any day in the target week, YYYY-MM-DD (default today)")
+    _add_paper(pk)
     pk.set_defaults(fn=cmd_packet)
     dy = sub.add_parser(
         "daily",
@@ -545,6 +567,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--days", type=int, default=1, help="consecutive days to print, one page each (default 1)"
     )
     dy.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    _add_paper(dy)
     dy.set_defaults(fn=cmd_daily)
     tr = sub.add_parser(
         "translate",
@@ -555,6 +578,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--passage", type=int, default=None, help="1-based glossed passage (default: all)"
     )
     tr.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    _add_paper(tr)
     tr.set_defaults(fn=cmd_translate)
     pl = sub.add_parser(
         "plan",
@@ -576,6 +600,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     pl.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
     pl.add_argument("--json", action="store_true", help="Emit the plan as JSON instead of HTML")
+    _add_paper(pl)
     pl.set_defaults(fn=cmd_plan)
     rp = sub.add_parser("report", help="read-only progress report from the practice log")
     rp.add_argument("--file", help="log path (default data/practice-log.jsonl or $HAND_SCRIPT_LOG)")
@@ -587,6 +612,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--focus", type=int, default=report.FOCUS_SCRIPTS, help="scripts in the suggested week"
     )
     rp.add_argument("--json", action="store_true", help="Emit JSON instead of text")
+    _add_paper(rp)
     rp.set_defaults(fn=cmd_report)
     nx = sub.add_parser(
         "next", help="read-only: next script or letter group, today's review, look-alikes to drill"
@@ -603,6 +629,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     nx.add_argument("-o", "--output", type=Path, default=None, help="also write the page as HTML")
     nx.add_argument("--json", action="store_true", help="Emit JSON instead of text")
+    _add_paper(nx)
     nx.set_defaults(fn=cmd_next)
     lg = sub.add_parser("log", help="practice log")
     lg.add_argument("--file", help="log path (default data/practice-log.jsonl or $HAND_SCRIPT_LOG)")
@@ -627,6 +654,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_cs = sub.add_parser("concept-sheet", help="printable sheet of one concept in every script")
     p_cs.add_argument("concept", help="Concept (cluster) ID")
     p_cs.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    _add_paper(p_cs)
     p_cs.set_defaults(fn=cmd_concept_sheet)
     p_ft = sub.add_parser(
         "founding-texts", help="founding text, edition and glossed opening per language"
@@ -664,6 +692,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_dnc = sub.add_parser("do-not-confuse", help="printable look-alike letter sheet")
     p_dnc.add_argument("script_ids", nargs="*", help="Script IDs (default: all)")
     p_dnc.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    _add_paper(p_dnc)
     p_dnc.set_defaults(fn=cmd_do_not_confuse)
 
     return parser
@@ -917,17 +946,17 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "glyph-sheet":
         html_doc = render_glyph_sheet(args.script_id, boxes_per_row=args.boxes)
-        _write_output(html_doc, args.output)
+        _write_output(_sheet(html_doc, args), args.output)
         return 0
 
     if args.command == "practice-sheet":
         html_doc = render_practice_sheet(args.ref, practice_rows=args.rows)
-        _write_output(html_doc, args.output)
+        _write_output(_sheet(html_doc, args), args.output)
         return 0
 
     if args.command == "render-atlas":
         html_doc = render_atlas()
-        _write_output(html_doc, args.output)
+        _write_output(_sheet(html_doc, args), args.output)
         return 0
 
     parser.error(f"unhandled command '{args.command}'")

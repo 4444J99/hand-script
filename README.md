@@ -16,7 +16,7 @@ Plan: `.claude/plans/2026-11-16-handwriting-practice-and-tracker.md`.
 
 `hand-script` is a pure-stdlib Python (`>=3.11`) workbench that turns the surviving
 Perplexity Space and imported ChatGPT archive into inspectable JSON registries, validators,
-and deterministic printable A4 HTML handwriting sheets.
+and deterministic printable HTML handwriting sheets for A4 or US Letter.
 
 ### Repository Layout
 
@@ -147,9 +147,18 @@ and deterministic printable A4 HTML handwriting sheets.
     lifts. `audit` checks every joining class against the Unicode Arabic presentation forms
     and Syriac's `joins_left`, the Latin entries against the modern cursive hand in
     `hands.json`, every ligature's Unicode name, and that every drill word is in its passage.
+  - `paper.py`: Paper sizes for the sheets (A4, 210 x 297 mm with 12 mm margins; US Letter,
+    215.9 x 279.4 mm with 12.7 mm margins), `apply` to set a rendered page's `@page` rule
+    for either, and `audit`, a static print check of a page against a paper. The audit
+    needs no browser: from the page's CSS and HTML it checks the `@page` size and margins
+    (at least 10 mm), that no element, SVG or non-wrapping flex row is wider than the
+    printable width or taller than the printable height, that every fixed-height block
+    is kept whole at a page break, that every `font-family` ends in a generic family, and
+    that text in each script outside Latin, Greek and Cyrillic is set in a stack naming a
+    font that covers it. Every page body falls back through one Noto face per script.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
 - `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), the numerals, punctuation and dates sheet for every file (`<id>-conventions.html`), the joining sheet of each script written joined (`<id>-joining.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), and the joining data, word analysis and joining sheets (`test_joining.py`).
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), the joining data, word analysis and joining sheets (`test_joining.py`), and print quality: every generated page audited at A4 and US Letter, the audit's own fault cases, and `--paper` on every sheet command (`test_print_quality.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -243,6 +252,26 @@ is byte-deterministic (`workbooks/` is git-ignored). Sections, in order:
   text and transliteration.
 
 Each page carries its number and section name at the outer foot.
+
+## Paper sizes: A4 and US Letter
+
+Every command that writes a sheet takes `--paper a4` (the default) or `--paper letter`:
+`sheets`, `hand-sheet`, `glyph-sheet`, `practice-sheet`, `render-atlas`, `daily`,
+`translate`, `plan`, `concept-sheet`, `do-not-confuse`, `packet`, `report`, `next` and
+`site`. The workbook already comes in both sizes (`workbook --paper a4|letter|both`).
+
+```bash
+.venv/bin/hand-script sheets greek --out sheets-letter --paper letter
+.venv/bin/hand-script site --out site --paper letter   # every sheet on Letter; both workbooks
+.venv/bin/hand-script report --paper letter            # page estimates for Letter
+```
+
+On A4 the printable area is 186 x 273 mm; on Letter it is 190.5 x 254 mm. A ruled copy
+sheet holds 17 lines of 16 mm on A4 and 15 on Letter; a letter sheet holds 190 written
+cells on A4 and 180 on Letter, and the progress report estimates pages on the chosen
+paper. `tests/test_print_quality.py` renders every page the commands make (all the
+sheets, workbooks, daily pages, plan, packets, report and next page) and runs
+`paper.audit` on each at both sizes.
 
 ## Joining sheets
 
@@ -527,7 +556,7 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 # Plan a 20-minute 6-step notebook practice session
 .venv/bin/hand-script plan-session arabic --minutes 20 --passage FATIHA.1.1
 
-# Regenerate printable A4 HTML sheets and comparative atlas
+# Regenerate printable HTML sheets (A4 by default; add --paper letter) and comparative atlas
 .venv/bin/hand-script glyph-sheet greek -o sheets/greek_alphabet.glyph.html
 .venv/bin/hand-script glyph-sheet kanji -o sheets/kanji_radicals.glyph.html
 .venv/bin/hand-script glyph-sheet arabic -o sheets/arabic_abjad.glyph.html

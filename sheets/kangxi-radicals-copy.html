@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>Kangxi radicals copy sheet</title><style>
 @page { size: A4; margin: 12mm; }
 * { box-sizing: border-box; }
-body { font-family: Helvetica, Arial, sans-serif; color: #222; margin: 0; }
+body { font-family: Helvetica, Arial, 'Noto Serif','Noto Naskh Arabic','Noto Serif Hebrew','Noto Sans Syriac','Noto Serif Devanagari','Noto Serif Bengali','Noto Serif Tamil','Noto Serif Thai','Noto Serif Tibetan','Noto Serif Ethiopic','Noto Serif Georgian','Noto Serif Armenian','Noto Sans Cherokee','Noto Sans Phoenician','Noto Sans Runic','Noto Sans Ogham','Noto Sans Coptic','Noto Serif CJK JP','Noto Serif CJK SC','Noto Serif CJK KR', sans-serif; color: #222; margin: 0; }
 h1 { font-size: 16pt; margin: 0 0 2mm; }
 .sub { font-size: 9pt; color: #666; margin-bottom: 4mm; }
 .row { display: flex; align-items: center; border-bottom: 0.2mm solid #ddd;
@@ -32,7 +32,8 @@ h1 { font-size: 16pt; margin: 0 0 2mm; }
 h2.supp { font-size: 11pt; margin: 4mm 0 1mm; }
 ol.notes { font-size: 9pt; line-height: 1.35; margin: 1mm 0 0 5mm; padding: 0; }
 ol.notes li { margin-bottom: 1mm; page-break-inside: avoid; }
-.line { position: relative; height: 16mm; border-bottom: 0.35mm solid #47a; }
+.line { position: relative; height: 16mm; border-bottom: 0.35mm solid #47a;
+        break-inside: avoid; page-break-inside: avoid; }
 .line::before { content: ""; position: absolute; left: 0; right: 0; top: 6mm;
                 border-top: 0.2mm dashed #9bd; }
 .line.model { font-size: 26pt; line-height: 16mm; color: #bbb;

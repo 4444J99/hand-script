@@ -5,12 +5,12 @@ from __future__ import annotations
 from collections.abc import Callable
 from html import escape
 
-from hand_script import strokes
+from hand_script import paper, strokes
 
 CSS = """
 @page { size: A4; margin: 12mm; }
 * { box-sizing: border-box; }
-body { font-family: Helvetica, Arial, sans-serif; color: #222; margin: 0; }
+body { font-family: Helvetica, Arial, FALLBACK_FONTS, sans-serif; color: #222; margin: 0; }
 h1 { font-size: 16pt; margin: 0 0 2mm; }
 .sub { font-size: 9pt; color: #666; margin-bottom: 4mm; }
 .row { display: flex; align-items: center; border-bottom: 0.2mm solid #ddd;
@@ -40,13 +40,15 @@ h1 { font-size: 16pt; margin: 0 0 2mm; }
 h2.supp { font-size: 11pt; margin: 4mm 0 1mm; }
 ol.notes { font-size: 9pt; line-height: 1.35; margin: 1mm 0 0 5mm; padding: 0; }
 ol.notes li { margin-bottom: 1mm; page-break-inside: avoid; }
-.line { position: relative; height: 16mm; border-bottom: 0.35mm solid #47a; }
+.line { position: relative; height: 16mm; border-bottom: 0.35mm solid #47a;
+        break-inside: avoid; page-break-inside: avoid; }
 .line::before { content: ""; position: absolute; left: 0; right: 0; top: 6mm;
                 border-top: 0.2mm dashed #9bd; }
 .line.model { font-size: 26pt; line-height: 16mm; color: #bbb;
                white-space: nowrap; overflow: hidden; }
 .line.model.dark { color: #555; }
 """
+CSS = CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
 
 DIAGRAM_CSS = """
 .diagram { display: flex; align-items: center; gap: 3mm; padding: 1.5mm 0 0;

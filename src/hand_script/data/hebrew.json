@@ -3,7 +3,7 @@
  "name": "Hebrew",
  "direction": "rtl",
  "order": 4,
- "font": "'Times New Roman','Arial Hebrew',serif",
+ "font": "'Times New Roman','Arial Hebrew','Noto Serif Hebrew',serif",
  "reason": "Torah, Psalms, prophetic diction",
  "translit_system": "SBL Handbook of Style, 2nd ed. (Atlanta: SBL Press, 2014): Hebrew, academic style",
  "word_division": "space",

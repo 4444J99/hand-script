@@ -3,7 +3,7 @@
  "name": "Arabic",
  "direction": "rtl",
  "order": 5,
- "font": "'Geeza Pro','Al Bayan',serif",
+ "font": "'Geeza Pro','Al Bayan','Noto Naskh Arabic',serif",
  "reason": "Quranic and classical Arabic: the 28 letters (isolated forms)",
  "translit_system": "DIN 31635 (1982), Deutsches Institut für Normung: Umschrift des arabischen Alphabets",
  "word_division": "space",

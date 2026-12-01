@@ -3,7 +3,7 @@
  "name": "Devanagari",
  "direction": "ltr",
  "order": 7,
- "font": "'Devanagari MT','Kohinoor Devanagari',serif",
+ "font": "'Devanagari MT','Kohinoor Devanagari','Noto Serif Devanagari',serif",
  "reason": "Sanskrit and Hindi: vowels and consonants",
  "translit_system": "IAST (International Alphabet of Sanskrit Transliteration, Geneva 1894); ISO 15919:2001 differs only for ṛ (r̥)",
  "word_division": "space",

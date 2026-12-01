@@ -47,6 +47,8 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from html import escape
 
+from hand_script import paper
+
 from . import plan, report, scripts
 from .lookalikes import load_lookalikes
 from .scripts import check_interference, load_script_catalog
@@ -318,7 +320,8 @@ def format_next(n: NextStep) -> str:
 _CSS = """
 @page { size: A4; margin: 12mm; }
 * { box-sizing: border-box; }
-body { font-family: Helvetica, Arial, sans-serif; color: #222; margin: 0; font-size: 10pt; }
+body { font-family: Helvetica, Arial, FALLBACK_FONTS, sans-serif;
+       color: #222; margin: 0; font-size: 10pt; }
 h1 { font-size: 16pt; margin: 0 0 1mm; }
 h2 { font-size: 12pt; margin: 5mm 0 1.5mm; }
 .sub { font-size: 8.5pt; color: #666; margin-bottom: 2mm; }
@@ -332,6 +335,7 @@ td.g { font-size: 18pt; text-align: center; width: 12mm; }
 .box { display: inline-block; width: 4mm; height: 4mm; border: 0.3mm solid #555; }
 .held { color: #8a2b2b; font-size: 9pt; }
 """
+_CSS = _CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
 
 
 def render_next(n: NextStep) -> str:
