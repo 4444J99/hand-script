@@ -1,0 +1,16 @@
+{
+  "schema": "hand-script.font-licenses/1",
+  "source": "Each text is the LICENSE file at its url, byte for byte: the license_url that fonts.json records for the faces it covers, downloaded from that pinned commit of the Noto repositories and checked against its sha256.",
+  "licenses": [
+    {
+      "url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/7a35fe3411ec512a8a0ed9f9e7ace74a24ea3444/fonts/LICENSE",
+      "file": "licenses/OFL-notofonts.txt",
+      "sha256": "f2095b08bed08b23a6fe26112fcd679a2bee3f002eef077eb05d215ed1051bd8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Serif/LICENSE",
+      "file": "licenses/OFL-noto-cjk.txt",
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    }
+  ]
+}

@@ -58,9 +58,9 @@ Unicode character name of `lower`, which the validator checks (ancient scripts);
 (Phoenician).
 
 `stroke_paths` (any script whose standard stroke order is well established; so far
-katakana, hiragana, the Hangul jamo, and the Hebrew, Arabic, Persian and Syriac letters
-in their isolated form) lists one path per stroke, in writing order, on a 100 x 100
-grid with y running down. A path is `M x y` (where the pen goes down) followed by
+katakana, hiragana, the Hangul jamo, the Hanzi (in the PRC standard order), and the Hebrew,
+Arabic, Persian and Syriac letters in their isolated form) lists one path per stroke, in
+writing order, on a 100 x 100 grid with y running down. A path is `M x y` (where the pen goes down) followed by
 straight `L x y` and curved `Q cx cy x y` segments in the direction the pen moves, so
 the data records each stroke's order, start point and direction. `strokes.py` draws
 them as the numbered diagrams on the letter sheets; a letter without paths in such a
