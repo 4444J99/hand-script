@@ -63,7 +63,7 @@
       "formation": "From Greek Β, read v as in Byzantine Greek.",
       "stroke_paths": [
         "M38 40 L38 72",
-        "M38 40 L52 40 Q60 40 60 48 Q60 55 50 56 Q62 57 62 64 Q62 72 52 72 L38 72"
+        "M38 40 L52 40 Q60 40 60 48 Q60 55 50 56 L38 56 L50 56 Q62 57 62 64 Q62 72 52 72 L38 72"
       ],
       "practice": [
         "В",
@@ -714,6 +714,7 @@
         "stroke_paths": [
           "M50 40 L32 72",
           "M50 40 L68 72",
+          "M41 56 L59 56",
           "M50 56 L50 72"
         ],
         "practice": [

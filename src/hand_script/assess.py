@@ -70,6 +70,12 @@ _POOR_SCALE = ((1.0, 1.0), (1.25, 0.66), (0.8, 1.2), (1.1, 0.84))  # (x, y)
 _POOR_SKEW = (-14.0, 9.0, -3.0, 16.0)  # degrees
 _POOR_STEP = (0.0, 76.0, 252.0, 326.0)  # left edges of the cells: crowded, then loose
 _BASE = 90.0  # baseline of a cell
+# Stroke paths of every file outside SQUARE are drawn on writing lines (ascender 12,
+# waistline 40, baseline 72, descender 92) rather than filling the cell: they are scaled
+# by _LINED_SCALE about their own baseline and set on the cell's baseline, so the
+# descenders still fit.
+_LINED_BASE = 72.0
+_LINED_SCALE = 0.7
 _TOP = 10.0  # top guide line of a cell
 _JOIN_STEP = 64.0  # advance of one letter in the cut-apart joins example
 _JOIN_SIZE = 54.0
@@ -334,16 +340,27 @@ def _n(v: float) -> str:
     return f"{v:.2f}".rstrip("0").rstrip(".")
 
 
-def _glyph(letter: dict) -> str:
-    """One letter in a 100 x 100 cell: its strokes, or its exemplar glyph."""
+def _glyph(letter: dict, lined: bool = False) -> str:
+    """One letter in a 100 x 100 cell: its strokes, or its exemplar glyph.
+
+    With `lined`, the paths are on writing lines (`_LINED_BASE`) and are moved so that
+    their baseline sits on the cell's baseline.
+    """
     paths = letter.get("stroke_paths")
     if paths:
         d = " ".join(
             " ".join(f"{cmd} {' '.join(_n(v) for v in nums)}" for cmd, nums in strokes.parse(p))
             for p in paths
         )
+        width, move = 6.0, ""
+        if lined:
+            width = 6 / _LINED_SCALE
+            move = (
+                f' transform="translate(50 {_n(_BASE)}) scale({_n(_LINED_SCALE)}) '
+                f'translate(-50 -{_n(_LINED_BASE)})"'
+            )
         return (
-            f'<path d="{d}" fill="none" stroke="#222" stroke-width="6" '
+            f'<path d="{d}"{move} fill="none" stroke="#222" stroke-width="{_n(width)}" '
             'stroke-linecap="round" stroke-linejoin="round"/>'
         )
     return (
@@ -395,7 +412,7 @@ def _row(script: dict, letters: list[dict], kind: str) -> str:
             f"translate({_n(x + 50)} {_n(_BASE)}) skewX({_n(skew)}) scale({_n(sx)} {_n(sy)}) "
             f"translate(-50 -{_n(_BASE)})"
         )
-        parts.append(f'<g transform="{transform}">{_glyph(letter)}</g>')
+        parts.append(f'<g transform="{transform}">{_glyph(letter, script["id"] not in SQUARE)}</g>')
     return _svg(width, "".join(parts), script["font"], f"{kind}: {len(letters)} letters", rtl)
 
 

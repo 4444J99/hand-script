@@ -7,7 +7,7 @@ mixes up. Sets come from four places, each recorded as the set's `basis`:
   look-alikes, each with what tells the letters apart and the cited work whose letter
   table teaches them;
 * ``strokes`` - computed from the `stroke_paths` of the files whose letters fill the
-  grid (kana, Hangul; `SHAPE_SCRIPTS`):
+  grid (kana, Hangul, Hanzi; `SHAPE_SCRIPTS`):
   every letter is resampled to `SAMPLES` points spaced evenly along its strokes on the
   100 x 100 grid, and two letters are a pair when the symmetric chamfer distance
   between their point sets (the larger of the two mean nearest-point distances) is at
@@ -68,11 +68,12 @@ BASIS_LABEL = {
 SAMPLES = 32  # points per letter for the shape comparison
 SHAPE_LIMIT = 4.0  # chamfer distance (grid units of 100) for a same-orientation pair
 MIRROR_LIMIT = 1.0  # stricter limit for a reflected pair: only near-exact mirror images
-# The limits are calibrated on letters that fill the 100 x 100 cell (kana, Hangul jamo).
+# The limits are calibrated on letters that fill the 100 x 100 cell (kana, Hangul jamo,
+# Hanzi).
 # Small letters drawn between the waistline and the baseline (Latin, Greek, Cyrillic,
 # Old English) sit much closer together, so at these limits nearly every pair of round
 # letters would match; their confusable sets come from the literature and from marks.
-SHAPE_SCRIPTS = frozenset({"hangul", "hiragana", "katakana"})
+SHAPE_SCRIPTS = frozenset({"hangul", "hanzi", "hiragana", "katakana"})
 RECENT_DAYS = 30  # a logged confusion this recent counts twice
 REVIEW_SETS = 8  # sets in a review pack by default
 CELLS_PER_ROW = 10

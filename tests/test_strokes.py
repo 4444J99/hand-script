@@ -289,7 +289,7 @@ CYRILLIC_COUNTS = dict(
         "абвгдеёжзийклмнопрстуфхцчшщъыьэюяѣіѳѵѡѯѱѕꙋѧ",
         [
             *(2, 1, 2, 2, 3, 1, 3, 3, 1, 3, 4, 2, 2, 3, 3, 1, 2, 2, 1, 2, 2, 2),
-            *(2, 2, 2, 3, 3, 2, 2, 1, 2, 3, 3, 2, 2, 2, 1, 1, 2, 2, 1, 3, 3),
+            *(2, 2, 2, 3, 3, 2, 2, 1, 2, 3, 3, 2, 2, 2, 1, 1, 2, 2, 1, 3, 4),
         ],
         strict=True,
     )
@@ -406,6 +406,17 @@ class EuropeanStrokeTests(unittest.TestCase):
                 with self.subTest(script=sid, letter=ch):
                     self.assertGreaterEqual(min(ys), 10)
                     self.assertLessEqual(max(ys), 94)
+
+    def test_rubric_examples_sit_on_the_rubric_baseline(self):
+        # The paths' baseline (72) is moved onto the rubric cell's baseline (90).
+        from hand_script import assess
+
+        for sid in self.SCRIPTS:
+            html = assess.rubric_sheet(scripts.load(sid))
+            with self.subTest(script=sid):
+                self.assertIn("translate(50 90) scale(0.7) translate(-50 -72)", html)
+        kana = assess.rubric_sheet(scripts.load("katakana"))
+        self.assertNotIn("scale(0.7) translate(-50 -72)", kana)
 
     def test_letter_sheets_draw_every_letter(self):
         for sid in self.SCRIPTS:

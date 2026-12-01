@@ -135,6 +135,8 @@ def test_stroke_pairs_find_the_textbook_pairs() -> None:
     assert strokes.has_strokes(scripts.load("greek"))
     for sid in ("greek", "latin", "cyrillic", "old-english"):
         assert confusables.stroke_pairs(scripts.load(sid)) == ()
+    # Hanzi fill the cell like kana, so their shape pairs stay.
+    assert confusables.stroke_pairs(scripts.load("hanzi"))
 
 
 def test_mark_pairs_from_unicode_decomposition() -> None:
