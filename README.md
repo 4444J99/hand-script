@@ -48,7 +48,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
   `ethiopic.json` the 26 Ge'ez consonants, each in all seven vowel orders, plus eight
   Amharic additions; `hanzi.json` the 100 most frequent characters (Jun Da, 2004)
   with Unihan 15.1 reading, stroke count and radical (linked to
-  `kangxi-radicals.json`) and a stroke-order description; `bengali.json` the 11 vowels and 32 consonants
+  `kangxi-radicals.json`), a stroke-order description and numbered stroke paths; `bengali.json` the 11 vowels and 32 consonants
   plus the nukta letters, khanda ta and vowel modifiers; `tamil.json` the 12 uyir and
   18 mey letters plus āytam and Grantha; `thai.json` the 44 consonants with their
   acrophonic names and mid / high / low class; `tibetan.json` the 30 U-chen letters
@@ -265,13 +265,19 @@ Letter sheets show a numbered stroke-order diagram above each letter's practice 
 the strokes in writing order, a dot and number where each starts and an arrow the way it
 runs. They are drawn from `stroke_paths` in the data file (one path per stroke on a
 100 x 100 grid; see `docs/alphabet-data-schema.md`), only where the standard order is
-well established: so far the 46 katakana and the 46 hiragana (Japanese school order) and
+well established: so far the 46 katakana and the 46 hiragana (Japanese school order),
 the Hangul jamo, double consonants, compound vowels and final clusters (Korean school
-order: top to bottom, left to right), and every letter of Devanagari (R. Snell, *Beginner's
-Hindi Script*: body, then vertical, then the headstroke last), Bengali (*Adarsha Lipi*, in
-the same order, the matra full, half or absent as each letter's formation note says) and
-Tamil (the first-standard Tamil reader: one continuous stroke, lifting the pen only for a
-separate part). The sheets of every other script say that their diagrams are not yet drawn.
+order: top to bottom, left to right), and all 107 Hanzi (the PRC standard order of
+GB 13000.1 字符集汉字笔顺规范 and 现代汉语通用字笔顺规范, 1997; each character has its
+Unihan stroke count of paths, in the order its `stroke_order` note gives). A number is
+placed behind its stroke's start, or beside it when an earlier number already takes that
+spot, so no two numbers overlap. Every letter of Devanagari (R. Snell, *Beginner's Hindi
+Script*: body, then vertical, then the headstroke last), Bengali (*Adarsha Lipi*, in the
+same order, the matra full, half or absent as each letter's formation note says) and Tamil
+(the first-standard Tamil reader: one continuous stroke, lifting the pen only for a
+separate part) is drawn too. Letters of those files without a recorded order are
+marked *not yet drawn*, and the sheets of every other script say that their diagrams are
+not yet drawn.
 
 ## Printable workbook
 
