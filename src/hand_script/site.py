@@ -160,7 +160,7 @@ KIND_STAGES: dict[str, tuple[str, ...]] = {
     "family-tree": ("letters",),
     "glyph": ("letters",),
     "hand": ("letters",),
-    "copy": ("passages",),
+    "copy": ("passages", "review"),
     "joining": ("passages",),
     "conventions": ("passages",),
     "vocabulary": ("passages",),
@@ -178,6 +178,11 @@ KIND_STAGES: dict[str, tuple[str, ...]] = {
     "plan": ("any",),
     "contents": ("any",),
 }
+
+# Pages filed under another exercise and stages than their kind's: the "do not
+# confuse" chart is a reference page, but its rows are written (write both, say both).
+PAGE_EXERCISE: dict[str, str] = {"do-not-confuse.html": "lookalikes"}
+PAGE_STAGES: dict[str, tuple[str, ...]] = {"do-not-confuse.html": ("review",)}
 
 # Kinds of sheet that drill a script's whole letter inventory.
 WHOLE_INVENTORY = frozenset({"letters", "key", "family-tree", "workbook-a4", "workbook-letter"})
@@ -275,6 +280,15 @@ def _fold(text: str) -> str:
     return _nfc(text).lower()
 
 
+def _word_token(text: str) -> str:
+    """A letter name or transliteration as one search token: the text before any
+    parenthesised note, folded, with each run of spaces as `_` (as the index script
+    folds what is typed), e.g. `ko kai (chicken)` -> `ko_kai`, `r (rh at the start
+    of a word)` -> `r`."""
+    core = text.split("(", 1)[0]
+    return "_".join(_fold(core).split())
+
+
 _INVENTORY: dict[str, tuple[tuple[Letter, tuple[str, ...]], ...]] = {}
 
 
@@ -292,10 +306,8 @@ def inventory(sid: str) -> tuple[tuple[Letter, tuple[str, ...]], ...]:
             )
             cases = [_nfc(c) for c in (entry.get("upper"), entry.get("lower")) if c]
             glyph = " ".join(dict.fromkeys(cases)) if cases else forms[0]
-            words = [entry.get("name", ""), entry.get("translit", "")]
-            tokens = dict.fromkeys(
-                [_fold(f) for f in forms] + [_fold(w) for w in words if w and not w.isspace()]
-            )
+            words = [_word_token(entry.get(k, "")) for k in ("name", "translit")]
+            tokens = dict.fromkeys([_fold(f) for f in forms] + [w for w in words if w])
             tokens = {t: None for t in tokens if t and not any(c.isspace() for c in t)}
             out.append((Letter(sid, glyph, tuple(tokens)), forms))
         _INVENTORY[sid] = tuple(out)
@@ -317,7 +329,12 @@ def tags(page: Page) -> Tags:
         for letter, forms in inventory(g):
             if page.kind in WHOLE_INVENTORY or any(f in source for f in forms):
                 letters.append(letter)
-    return Tags(page.groups, tuple(letters), KIND_EXERCISE[page.kind], KIND_STAGES[page.kind])
+    return Tags(
+        page.groups,
+        tuple(letters),
+        PAGE_EXERCISE.get(page.filename, KIND_EXERCISE[page.kind]),
+        PAGE_STAGES.get(page.filename, KIND_STAGES[page.kind]),
+    )
 
 
 def _strings(node: object, keys: frozenset[str]) -> list[str]:
@@ -339,8 +356,12 @@ def _passages(data: dict) -> str:
     return "\n".join(line["text"] for line in data.get("copy_lines", []))
 
 
-def kind_source(kind: str, data: dict) -> str:
-    """The script text a per-script sheet of `kind` is built from ('' when none)."""
+def kind_source(kind: str, data: dict, start: date | None = None) -> str:
+    """The script text a per-script sheet of `kind` is built from ('' when none).
+
+    `start` dates the unweighted review pack, whose sets are the ones `confusables.review`
+    picks for that date.
+    """
     from hand_script import conventions, joining
 
     if kind in ("copy", "vocabulary", "vocab-test"):
@@ -353,13 +374,25 @@ def kind_source(kind: str, data: dict) -> str:
     if kind == "marks":
         from hand_script import marks
 
+        entry = marks.for_script(data["id"]) or {}
         bases = [c.base for c in marks.combinations(data)]
-        return "\n".join([*bases, *(marks.strip_marks(b) for b in bases)])
+        lines = [marks.copy_line(data, entry, mark)[0] for mark in entry.get("marks", [])]
+        return "\n".join([*bases, *(marks.strip_marks(b) for b in bases), *lines])
     if kind == "conventions":
         entry = conventions.for_script(data["id"]) or {}
         return "\n".join(_strings(entry, frozenset({"glyph", "written", "mark", "text"})))
-    if kind in ("confusables", "minimal-pairs", "confusables-review"):
-        return "\n".join(letter.glyph for cset in confusables.sets(data) for letter in cset.letters)
+    if kind == "confusables-review":
+        chosen, _tally = confusables.review(data, [], start or date.today())
+        return "\n".join(letter.glyph for rs in chosen for letter in rs.cset.letters)
+    if kind in ("confusables", "minimal-pairs"):
+        csets = confusables.sets(data)
+        out = [letter.glyph for cset in csets for letter in cset.letters]
+        if kind == "minimal-pairs":
+            for cset in csets:
+                out += [
+                    t for wp in confusables.word_pairs(data, cset) for t in (wp.word, wp.partner)
+                ]
+        return "\n".join(out)
     return ""
 
 
@@ -440,7 +473,7 @@ def pages(start: date) -> list[Page]:
                 "confusables-review",
                 (sid,),
                 confusables.review_sheet(data, [], start),
-                kind_source("confusables-review", data),
+                kind_source("confusables-review", data, start),
             )
         )
         for paper_id in workbook.PAPERS:
@@ -712,6 +745,12 @@ INDEX_JS = """
     if (s.normalize) { s = s.normalize('NFC'); }
     return s.toLowerCase();
   }
+  function word(s) {
+    s = fold(s);
+    var i = s.indexOf('(');
+    if (i >= 0) { s = s.slice(0, i).trim(); }
+    return s.split(/\s+/).join('_');
+  }
   function has(el, attr, value) {
     return (' ' + (el.getAttribute(attr) || '') + ' ').indexOf(' ' + value + ' ') !== -1;
   }
@@ -719,7 +758,7 @@ INDEX_JS = """
     var q = fold(box.value);
     var f = {
       script: facets.script.value,
-      letter: fold(facets.letter.value),
+      letter: word(facets.letter.value),
       exercise: facets.exercise.value,
       stage: facets.stage.value
     };
