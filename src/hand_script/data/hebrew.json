@@ -259,6 +259,7 @@
  "copy_lines": [
   {
    "source": "Genesis 1:1",
+   "edition": "K. Elliger and W. Rudolph (eds.), Biblia Hebraica Stuttgartensia (Stuttgart: Deutsche Bibelgesellschaft, 1967-1977), consonantal text without vowel points or accents",
    "text": "בראשית ברא אלהים את השמים ואת הארץ",
    "gloss": "In the beginning God created the heavens and the earth",
    "words": [

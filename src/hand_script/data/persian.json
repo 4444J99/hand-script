@@ -430,6 +430,7 @@
   "copy_lines": [
     {
       "source": "Shahnameh, opening (Ferdowsi)",
+      "edition": "Djalal Khaleghi-Motlagh (ed.), The Shahnameh (Book of Kings), vol. 1 (New York: Bibliotheca Persica, 1988)",
       "text": "به نام خداوند جان و خرد",
       "gloss": "In the name of the Lord of soul and wisdom",
       "words": [
@@ -494,6 +495,7 @@
     },
     {
       "source": "Divan of Hafez, ghazal 1",
+      "edition": "Muhammad Qazvini and Qasem Ghani (eds.), Divan-e Hafez (Tehran, 1941), ghazal 1",
       "text": "الا یا ایها الساقی ادر کأسا و ناولها",
       "gloss": "O cupbearer, pass the cup and offer it",
       "words": [

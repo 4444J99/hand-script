@@ -252,6 +252,7 @@
   "copy_lines": [
     {
       "source": "Aeneid 1.1",
+      "edition": "R. A. B. Mynors (ed.), P. Vergili Maronis Opera (Oxford Classical Texts, Oxford, 1969)",
       "text": "Arma virumque cano, Troiae qui primus ab oris",
       "gloss": "I sing of arms and the man who first came from the shores of Troy",
       "words": [
@@ -292,6 +293,7 @@
     },
     {
       "source": "Gallic War 1.1",
+      "edition": "R. du Pontet (ed.), C. Iuli Caesaris Commentariorum Libri VII de Bello Gallico (Oxford Classical Texts, Oxford, 1900)",
       "text": "Gallia est omnis divisa in partes tres",
       "gloss": "All Gaul is divided into three parts",
       "words": [

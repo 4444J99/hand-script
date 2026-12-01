@@ -10,6 +10,7 @@
   "copy_lines": [
     {
       "source": "Beowulf 1",
+      "edition": "London, British Library, Cotton MS Vitellius A XV, with wynn as written there; line and word division as in R. D. Fulk, R. E. Bjork and J. D. Niles (eds.), Klaeber's Beowulf, 4th ed. (Toronto: University of Toronto Press, 2008)",
       "text": "Hƿæt ƿe Gardena in geardagum",
       "gloss": "Listen! We have heard of the Spear-Danes in the days of old",
       "words": [
@@ -38,6 +39,7 @@
     },
     {
       "source": "Caedmon's Hymn 1",
+      "edition": "West Saxon version, as in B. Mitchell and F. C. Robinson, A Guide to Old English, 8th ed. (Oxford: Wiley-Blackwell, 2012), with wynn for w and length marks omitted",
       "text": "Nu sculon herigean heofonrices ƿeard",
       "gloss": "Now we must praise the guardian of the heavenly kingdom",
       "words": [
@@ -66,6 +68,7 @@
     },
     {
       "source": "Lord's Prayer (West Saxon)",
+      "edition": "W. W. Skeat (ed.), The Gospel according to Saint Matthew in Anglo-Saxon and Northumbrian Versions (Cambridge, 1887), Matthew 6:9, with length marks omitted",
       "text": "Fæder ure þu þe eart on heofonum",
       "gloss": "Our Father, you who are in heaven",
       "words": [
