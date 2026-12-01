@@ -1,0 +1,265 @@
+{
+  "schema": "hand-script.study-resources/1",
+  "scope": "One established digital exemplar and one paper source for every writing system in scripts.json. Only works and sites known to exist are listed; nothing is padded.",
+  "aliases": {
+    "old-english": "latin",
+    "persian": "arabic",
+    "hiragana": "kana",
+    "katakana": "kana",
+    "kangxi-radicals": "kanji"
+  },
+  "resources": [
+    {
+      "script": "latin",
+      "digital": {
+        "title": "Unicode code chart: Basic Latin (U+0000–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U0000.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Edward Johnston",
+        "title": "Writing & Illuminating, & Lettering",
+        "place": "London",
+        "publisher": "John Hogg",
+        "year": 1906,
+        "use": "Foundational broad-nib manual: the formal hand, pen angle, and letter proportions."
+      }
+    },
+    {
+      "script": "greek",
+      "digital": {
+        "title": "Unicode code chart: Greek and Coptic (U+0370–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U0370.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Edward Maunde Thompson",
+        "title": "An Introduction to Greek and Latin Palaeography",
+        "place": "Oxford",
+        "publisher": "Clarendon Press",
+        "year": 1912,
+        "use": "Development of Greek book and documentary hands, with facsimile plates."
+      }
+    },
+    {
+      "script": "cyrillic",
+      "digital": {
+        "title": "Unicode code chart: Cyrillic (U+0400–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U0400.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Nicholas J. Brown",
+        "title": "The New Penguin Russian Course: A Complete Course for Beginners",
+        "place": "London",
+        "publisher": "Penguin Books",
+        "year": 1996,
+        "use": "Print and cursive Russian letterforms with handwriting practice from the first lessons."
+      }
+    },
+    {
+      "script": "hebrew",
+      "digital": {
+        "title": "Unicode code chart: Hebrew (U+0590–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U0590.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Ada Yardeni",
+        "title": "The Book of Hebrew Script: History, Palaeography, Script Styles, Calligraphy & Design",
+        "place": "Jerusalem",
+        "publisher": "Carta",
+        "year": 1997,
+        "use": "Square and cursive Hebrew letterforms, stroke sequences, and their history."
+      }
+    },
+    {
+      "script": "arabic",
+      "digital": {
+        "title": "Unicode code chart: Arabic (U+0600–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U0600.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Sheila S. Blair",
+        "title": "Islamic Calligraphy",
+        "place": "Edinburgh",
+        "publisher": "Edinburgh University Press",
+        "year": 2006,
+        "use": "History and anatomy of the Arabic hands (kufic, naskh, thuluth, nastaliq) with many plates."
+      }
+    },
+    {
+      "script": "hangul",
+      "digital": {
+        "title": "Unicode code chart: Hangul Jamo (U+1100–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U1100.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Young-Key Kim-Renaud (ed.)",
+        "title": "The Korean Alphabet: Its History and Structure",
+        "place": "Honolulu",
+        "publisher": "University of Hawai'i Press",
+        "year": 1997,
+        "use": "The design principles of the 1446 alphabet, letter shapes, and block composition."
+      }
+    },
+    {
+      "script": "devanagari",
+      "digital": {
+        "title": "Unicode code chart: Devanagari (U+0900–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U0900.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Michael Coulson",
+        "title": "Sanskrit: An Introduction to the Classical Language",
+        "place": "London",
+        "publisher": "Hodder and Stoughton (Teach Yourself Books)",
+        "year": 1976,
+        "use": "Devanagari letters, conjuncts and stroke order taught alongside sandhi and grammar."
+      }
+    },
+    {
+      "script": "kana",
+      "digital": {
+        "title": "KanjiVG: stroke-order and stroke-type data for kanji and kana",
+        "publisher": "Ulrich Apel and contributors",
+        "url": "https://kanjivg.tagaini.net/",
+        "license": "CC BY-SA 3.0",
+        "use": "Numbered stroke order and stroke direction for each character; the standard open data set behind most kanji stroke-order tools."
+      },
+      "paper": {
+        "author": "James W. Heisig",
+        "title": "Remembering the Kana: A Guide to Reading and Writing the Japanese Syllabaries in 3 Hours Each",
+        "place": "Honolulu",
+        "publisher": "University of Hawai'i Press",
+        "year": 2007,
+        "use": "Hiragana and katakana with stroke order and mnemonic stories."
+      }
+    },
+    {
+      "script": "kanji",
+      "digital": {
+        "title": "KanjiVG: stroke-order and stroke-type data for kanji and kana",
+        "publisher": "Ulrich Apel and contributors",
+        "url": "https://kanjivg.tagaini.net/",
+        "license": "CC BY-SA 3.0",
+        "use": "Numbered stroke order and stroke direction for each character; the standard open data set behind most kanji stroke-order tools."
+      },
+      "paper": {
+        "author": "Wolfgang Hadamitzky and Mark Spahn",
+        "title": "Kanji & Kana: A Handbook of the Japanese Writing System",
+        "place": "Rutland, VT and Tokyo",
+        "publisher": "Charles E. Tuttle",
+        "year": 1981,
+        "use": "All jōyō kanji with stroke order, radicals and readings, plus the kana."
+      }
+    },
+    {
+      "script": "georgian",
+      "digital": {
+        "title": "Unicode code chart: Georgian (U+10A0–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U10A0.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Howard I. Aronson",
+        "title": "Georgian: A Reading Grammar",
+        "place": "Columbus, OH",
+        "publisher": "Slavica",
+        "year": 1982,
+        "use": "Mkhedruli letters and their handwritten forms introduced with the grammar."
+      }
+    },
+    {
+      "script": "armenian",
+      "digital": {
+        "title": "Unicode code chart: Armenian (U+0530–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U0530.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Robert W. Thomson",
+        "title": "An Introduction to Classical Armenian",
+        "place": "Delmar, NY",
+        "publisher": "Caravan Books",
+        "year": 1975,
+        "use": "The Mesropian alphabet with Classical Armenian grammar and reading texts."
+      }
+    },
+    {
+      "script": "ethiopic",
+      "digital": {
+        "title": "Unicode code chart: Ethiopic (U+1200–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U1200.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Thomas O. Lambdin",
+        "title": "Introduction to Classical Ethiopic (Ge'ez)",
+        "place": "Missoula, MT",
+        "publisher": "Scholars Press (Harvard Semitic Studies 24)",
+        "year": 1978,
+        "use": "The fidel by consonant and vowel order, then graded Ge'ez reading."
+      }
+    },
+    {
+      "script": "cherokee",
+      "digital": {
+        "title": "Unicode code chart: Cherokee (U+13A0–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U13A0.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Ruth Bradley Holmes and Betty Sharp Smith",
+        "title": "Beginning Cherokee",
+        "place": "Norman",
+        "publisher": "University of Oklahoma Press",
+        "year": 1976,
+        "use": "Sequoyah's syllabary in its traditional chart order, with lessons."
+      }
+    },
+    {
+      "script": "tifinagh",
+      "digital": {
+        "title": "Unicode code chart: Tifinagh (U+2D30–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U2D30.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "The Unicode Consortium",
+        "title": "The Unicode Standard, Version 5.0",
+        "place": "Boston",
+        "publisher": "Addison-Wesley",
+        "year": 2007,
+        "use": "Printed reference for the IRCAM Neo-Tifinagh repertoire, its letter names and directionality notes."
+      }
+    }
+  ]
+}

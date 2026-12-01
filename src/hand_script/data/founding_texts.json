@@ -1,0 +1,1091 @@
+{
+  "schema": "hand-script.founding-texts/1",
+  "scope": "One founding text per historical pathway in languages.json, with a cited edition, its public-domain status, and an opening (or representative) passage. A passage is marked 'certain' only when its text, transliteration and word-by-word gloss are well established; anything else is 'needs-verification' with a note saying what to check.",
+  "texts": [
+    {
+      "language": "sanskrit",
+      "pathway": "vedic",
+      "work": "Rigveda",
+      "edition": "Theodor Aufrecht (ed.), Die Hymnen des Rigveda, 2nd ed., 2 vols. (Bonn: Adolph Marcus, 1877)",
+      "edition_status": "confident",
+      "public_domain": "public-domain",
+      "public_domain_note": "Ancient text; the 1877 edition is long out of copyright.",
+      "passage": {
+        "ref": "RIGVEDA.1.1.1",
+        "word_gloss_basis": "sandhi-resolved",
+        "unicode_scripts": [
+          "DEVANAGARI"
+        ],
+        "text": "अग्निमीळे पुरोहितं यज्ञस्य देवमृत्विजम्",
+        "transliteration": "agním īḷe puróhitaṃ yajñásya devám ṛtvíjam",
+        "translation": "I praise Agni, the household priest, god and officiant of the sacrifice.",
+        "word_gloss": [
+          {
+            "form": "अग्निम्",
+            "transliteration": "agním",
+            "gloss": "Agni, fire (accusative)"
+          },
+          {
+            "form": "ईळे",
+            "transliteration": "īḷe",
+            "gloss": "I praise"
+          },
+          {
+            "form": "पुरोहितम्",
+            "transliteration": "puróhitam",
+            "gloss": "placed in front, household priest (accusative)"
+          },
+          {
+            "form": "यज्ञस्य",
+            "transliteration": "yajñásya",
+            "gloss": "of the sacrifice"
+          },
+          {
+            "form": "देवम्",
+            "transliteration": "devám",
+            "gloss": "god (accusative)"
+          },
+          {
+            "form": "ऋत्विजम्",
+            "transliteration": "ṛtvíjam",
+            "gloss": "officiant who sacrifices in season (accusative)"
+          }
+        ]
+      },
+      "verification": "certain"
+    },
+    {
+      "language": "sanskrit",
+      "pathway": "classical-paninian",
+      "work": "Pāṇini, Aṣṭādhyāyī",
+      "edition": "Otto Böhtlingk (ed. and trans.), Pâṇini's Grammatik (Leipzig: H. Haessel, 1887)",
+      "edition_status": "confident",
+      "public_domain": "public-domain",
+      "public_domain_note": "Ancient text; the 1887 edition is long out of copyright.",
+      "passage": {
+        "ref": "ASHTADHYAYI.1.1.1",
+        "word_gloss_basis": "sandhi-resolved",
+        "unicode_scripts": [
+          "DEVANAGARI"
+        ],
+        "text": "वृद्धिरादैच्",
+        "transliteration": "vṛddhir ād-aic",
+        "translation": "The term vṛddhi denotes ā, ai and au.",
+        "word_gloss": [
+          {
+            "form": "वृद्धिः",
+            "transliteration": "vṛddhiḥ",
+            "gloss": "vṛddhi, 'increase' (technical name of a vowel grade)"
+          },
+          {
+            "form": "आत्",
+            "transliteration": "āt",
+            "gloss": "the vowel ā"
+          },
+          {
+            "form": "ऐच्",
+            "transliteration": "aic",
+            "gloss": "the vowels ai and au (pratyāhāra 'aiC')"
+          }
+        ]
+      },
+      "verification": "certain"
+    },
+    {
+      "language": "ancient-greek",
+      "pathway": "homeric",
+      "work": "Homer, Iliad",
+      "edition": "David B. Monro and Thomas W. Allen (eds.), Homeri Opera, vols. I–II: Iliad, 3rd ed. (Oxford: Clarendon Press, 1920)",
+      "edition_status": "confident",
+      "public_domain": "public-domain",
+      "public_domain_note": "Ancient text; the 1920 Oxford Classical Text is public domain in the United States (published before 1929).",
+      "passage": {
+        "ref": "ILIAD.1.1",
+        "word_gloss_basis": "surface",
+        "unicode_scripts": [
+          "GREEK"
+        ],
+        "text": "Μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος",
+        "transliteration": "Mênin áeide theà Pēlēïádeō Akhilêos",
+        "translation": "Sing, goddess, the wrath of Achilles son of Peleus.",
+        "word_gloss": [
+          {
+            "form": "Μῆνιν",
+            "transliteration": "mênin",
+            "gloss": "wrath (accusative)"
+          },
+          {
+            "form": "ἄειδε",
+            "transliteration": "áeide",
+            "gloss": "sing (imperative)"
+          },
+          {
+            "form": "θεὰ",
+            "transliteration": "theà",
+            "gloss": "goddess (vocative)"
+          },
+          {
+            "form": "Πηληϊάδεω",
+            "transliteration": "Pēlēïádeō",
+            "gloss": "of the son of Peleus (genitive)"
+          },
+          {
+            "form": "Ἀχιλῆος",
+            "transliteration": "Akhilêos",
+            "gloss": "of Achilles (genitive)"
+          }
+        ]
+      },
+      "verification": "certain"
+    },
+    {
+      "language": "ancient-greek",
+      "pathway": "koine-biblical",
+      "work": "Septuagint (LXX), Genesis",
+      "edition": "Henry Barclay Swete (ed.), The Old Testament in Greek according to the Septuagint, vol. I (Cambridge: Cambridge University Press, 1887)",
+      "edition_status": "confident",
+      "public_domain": "public-domain",
+      "public_domain_note": "Ancient text; Swete's edition is long out of copyright (Rahlfs 1935 and Göttingen editions are not).",
+      "passage": {
+        "ref": "LXX.GENESIS.1.1",
+        "word_gloss_basis": "surface",
+        "unicode_scripts": [
+          "GREEK"
+        ],
+        "text": "Ἐν ἀρχῇ ἐποίησεν ὁ θεὸς τὸν οὐρανὸν καὶ τὴν γῆν",
+        "transliteration": "En arkhêi epoíēsen ho theòs tòn ouranòn kaì tḕn gên",
+        "translation": "In the beginning God made the heaven and the earth.",
+        "word_gloss": [
+          {
+            "form": "Ἐν",
+            "transliteration": "en",
+            "gloss": "in"
+          },
+          {
+            "form": "ἀρχῇ",
+            "transliteration": "arkhêi",
+            "gloss": "beginning (dative)"
+          },
+          {
+            "form": "ἐποίησεν",
+            "transliteration": "epoíēsen",
+            "gloss": "made"
+          },
+          {
+            "form": "ὁ",
+            "transliteration": "ho",
+            "gloss": "the (nominative masculine)"
+          },
+          {
+            "form": "θεὸς",
+            "transliteration": "theòs",
+            "gloss": "God"
+          },
+          {
+            "form": "τὸν",
+            "transliteration": "tòn",
+            "gloss": "the (accusative masculine)"
+          },
+          {
+            "form": "οὐρανὸν",
+            "transliteration": "ouranòn",
+            "gloss": "heaven (accusative)"
+          },
+          {
+            "form": "καὶ",
+            "transliteration": "kaì",
+            "gloss": "and"
+          },
+          {
+            "form": "τὴν",
+            "transliteration": "tḕn",
+            "gloss": "the (accusative feminine)"
+          },
+          {
+            "form": "γῆν",
+            "transliteration": "gên",
+            "gloss": "earth (accusative)"
+          }
+        ]
+      },
+      "verification": "certain"
+    },
+    {
+      "language": "latin",
+      "pathway": "classical-augustan",
+      "work": "Ovid, Metamorphoses",
+      "edition": "Hugo Magnus (ed.), P. Ovidi Nasonis Metamorphoseon libri XV (Berlin: Weidmann, 1914)",
+      "edition_status": "confident",
+      "public_domain": "public-domain",
+      "public_domain_note": "Ancient text; the 1914 edition is public domain.",
+      "passage": {
+        "ref": "METAMORPHOSES.1.1",
+        "word_gloss_basis": "surface",
+        "unicode_scripts": [
+          "LATIN"
+        ],
+        "text": "In nova fert animus mutatas dicere formas corpora",
+        "transliteration": "In nova fert animus mutatas dicere formas corpora",
+        "translation": "My mind leads me to tell of forms changed into new bodies.",
+        "word_gloss": [
+          {
+            "form": "In",
+            "transliteration": "in",
+            "gloss": "into"
+          },
+          {
+            "form": "nova",
+            "transliteration": "nova",
+            "gloss": "new (neuter plural, agrees with corpora)"
+          },
+          {
+            "form": "fert",
+            "transliteration": "fert",
+            "gloss": "carries, leads"
+          },
+          {
+            "form": "animus",
+            "transliteration": "animus",
+            "gloss": "mind, spirit"
+          },
+          {
+            "form": "mutatas",
+            "transliteration": "mutatas",
+            "gloss": "changed (accusative feminine plural)"
+          },
+          {
+            "form": "dicere",
+            "transliteration": "dicere",
+            "gloss": "to tell"
+          },
+          {
+            "form": "formas",
+            "transliteration": "formas",
+            "gloss": "forms (accusative)"
+          },
+          {
+            "form": "corpora",
+            "transliteration": "corpora",
+            "gloss": "bodies (accusative)"
+          }
+        ]
+      },
+      "verification": "certain"
+    },
+    {
+      "language": "latin",
+      "pathway": "late-vulgate",
+      "work": "Jerome, Vulgate (Genesis)",
+      "edition": "Biblia Sacra Vulgatae Editionis (Clementine Vulgate; Rome: Typographia Apostolica Vaticana, 1592)",
+      "edition_status": "confident",
+      "public_domain": "public-domain",
+      "public_domain_note": "Late-antique translation; the 1592 Clementine text is public domain (the Stuttgart Weber–Gryson edition is not).",
+      "passage": {
+        "ref": "VULGATE.GENESIS.1.1",
+        "word_gloss_basis": "surface",
+        "unicode_scripts": [
+          "LATIN"
+        ],
+        "text": "In principio creavit Deus cælum et terram",
+        "transliteration": "In principio creavit Deus caelum et terram",
+        "translation": "In the beginning God created heaven and earth.",
+        "word_gloss": [
+          {
+            "form": "In",
+            "transliteration": "in",
+            "gloss": "in"
+          },
+          {
+            "form": "principio",
+            "transliteration": "principio",
+            "gloss": "beginning (ablative)"
+          },
+          {
+            "form": "creavit",
+            "transliteration": "creavit",
+            "gloss": "created"
+          },
+          {
+            "form": "Deus",
+            "transliteration": "Deus",
+            "gloss": "God"
+          },
+          {
+            "form": "cælum",
+            "transliteration": "caelum",
+            "gloss": "heaven (accusative)"
+          },
+          {
+            "form": "et",
+            "transliteration": "et",
+            "gloss": "and"
+          },
+          {
+            "form": "terram",
+            "transliteration": "terram",
+            "gloss": "earth (accusative)"
+          }
+        ]
+      },
+      "verification": "certain"
+    },
+    {
+      "language": "russian",
+      "pathway": "old-east-slavic-modern",
+      "work": "Slovo o polku Igoreve (The Tale of Igor's Campaign)",
+      "edition": "A. I. Musin-Pushkin et al. (eds.), Ироическая пѣснь о походѣ на половцовъ удѣльнаго князя Новагорода-Сѣверскаго Игоря Святославича (Moscow, 1800)",
+      "edition_status": "confident",
+      "public_domain": "public-domain",
+      "public_domain_note": "Medieval text; the 1800 first edition is public domain (the manuscript burned in 1812).",
+      "passage": {
+        "ref": "SLOVO.OPENING",
+        "word_gloss_basis": "surface",
+        "unicode_scripts": [
+          "CYRILLIC"
+        ],
+        "text": "Не лепо ли ны бяшеть братие начати старыми словесы",
+        "transliteration": "Ne lepo li ny byashet' bratie nachati starymi slovesy",
+        "translation": "Would it not be fitting for us, brothers, to begin in the old words…",
+        "word_gloss": [
+          {
+            "form": "Не",
+            "transliteration": "ne",
+            "gloss": "not"
+          },
+          {
+            "form": "лепо",
+            "transliteration": "lepo",
+            "gloss": "fitting, seemly"
+          },
+          {
+            "form": "ли",
+            "transliteration": "li",
+            "gloss": "(question particle)"
+          },
+          {
+            "form": "ны",
+            "transliteration": "ny",
+            "gloss": "for us (dative)"
+          },
+          {
+            "form": "бяшеть",
+            "transliteration": "byashet'",
+            "gloss": "was, would be (imperfect of быти)"
+          },
+          {
+            "form": "братие",
+            "transliteration": "bratie",
+            "gloss": "brothers (vocative)"
+          },
+          {
+            "form": "начати",
+            "transliteration": "nachati",
+            "gloss": "to begin"
+          },
+          {
+            "form": "старыми",
+            "transliteration": "starymi",
+            "gloss": "old (instrumental plural)"
+          },
+          {
+            "form": "словесы",
+            "transliteration": "slovesy",
+            "gloss": "words (instrumental plural)"
+          }
+        ]
+      },
+      "verification": "needs-verification",
+      "verification_note": "Spelling is modernized from the 1800 edition (which writes лѣпо, бяшетъ, братіе, начяти); whether the opening is a rhetorical question or an assertion is disputed. Check against the 1800 facsimile before treating the gloss as settled."
+    },
+    {
+      "language": "old-english",
+      "pathway": "west-saxon-poetic",
+      "work": "Beowulf",
+      "edition": "Frederick Klaeber (ed.), Beowulf and the Fight at Finnsburg (Boston: D. C. Heath, 1922)",
+      "edition_status": "confident",
+      "public_domain": "public-domain",
+      "public_domain_note": "Medieval text (British Library, Cotton MS Vitellius A XV); the 1922 first edition is public domain in the United States.",
+      "passage": {
+        "ref": "BEOWULF.1-2",
+        "word_gloss_basis": "surface",
+        "unicode_scripts": [
+          "LATIN"
+        ],
+        "text": "Hwæt! We Gardena in geardagum þeodcyninga þrym gefrunon",
+        "transliteration": "Hwæt! Wē Gār-Dena in geār-dagum þēod-cyninga þrym gefrūnon",
+        "translation": "Listen! We have heard of the glory of the Spear-Danes' kings in days of old.",
+        "word_gloss": [
+          {
+            "form": "Hwæt",
+            "transliteration": "hwæt",
+            "gloss": "listen! / lo! (interjection)"
+          },
+          {
+            "form": "We",
+            "transliteration": "wē",
+            "gloss": "we"
+          },
+          {
+            "form": "Gardena",
+            "transliteration": "Gār-Dena",
+            "gloss": "of the Spear-Danes (genitive plural)"
+          },
+          {
+            "form": "in",
+            "transliteration": "in",
+            "gloss": "in"
+          },
+          {
+            "form": "geardagum",
+            "transliteration": "geār-dagum",
+            "gloss": "days of yore (dative plural)"
+          },
+          {
+            "form": "þeodcyninga",
+            "transliteration": "þēod-cyninga",
+            "gloss": "of the people-kings (genitive plural)"
+          },
+          {
+            "form": "þrym",
+            "transliteration": "þrym",
+            "gloss": "glory, might"
+          },
+          {
+            "form": "gefrunon",
+            "transliteration": "gefrūnon",
+            "gloss": "have heard of, learned of"
+          }
+        ]
+      },
+      "verification": "certain"
+    },
+    {
+      "language": "middle-english",
+      "pathway": "london-chaucerian",
+      "work": "Geoffrey Chaucer, The Canterbury Tales",
+      "edition": "Walter W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. IV (Oxford: Clarendon Press, 1894)",
+      "edition_status": "confident",
+      "public_domain": "public-domain",
+      "public_domain_note": "Medieval text; the 1894 edition is public domain. Scansion and pronunciation work lives in 4444J99/chaucer.",
+      "passage": {
+        "ref": "CANTERBURY.GP.1-2",
+        "word_gloss_basis": "surface",
+        "unicode_scripts": [
+          "LATIN"
+        ],
+        "text": "Whan that Aprille with his shoures soote The droghte of March hath perced to the roote",
+        "transliteration": "Whan that Aprille with his shoures soote / The droghte of March hath perced to the roote",
+        "translation": "When April with its sweet showers has pierced the drought of March to the root…",
+        "word_gloss": [
+          {
+            "form": "Whan that",
+            "transliteration": "whan that",
+            "gloss": "when"
+          },
+          {
+            "form": "Aprille",
+            "transliteration": "Aprille",
+            "gloss": "April"
+          },
+          {
+            "form": "with",
+            "transliteration": "with",
+            "gloss": "with"
+          },
+          {
+            "form": "his",
+            "transliteration": "his",
+            "gloss": "its"
+          },
+          {
+            "form": "shoures",
+            "transliteration": "shoures",
+            "gloss": "showers"
+          },
+          {
+            "form": "soote",
+            "transliteration": "soote",
+            "gloss": "sweet"
+          },
+          {
+            "form": "The",
+            "transliteration": "the",
+            "gloss": "the"
+          },
+          {
+            "form": "droghte",
+            "transliteration": "droghte",
+            "gloss": "drought, dryness"
+          },
+          {
+            "form": "of",
+            "transliteration": "of",
+            "gloss": "of"
+          },
+          {
+            "form": "March",
+            "transliteration": "March",
+            "gloss": "March"
+          },
+          {
+            "form": "hath",
+            "transliteration": "hath",
+            "gloss": "has"
+          },
+          {
+            "form": "perced",
+            "transliteration": "perced",
+            "gloss": "pierced"
+          },
+          {
+            "form": "to",
+            "transliteration": "to",
+            "gloss": "to"
+          },
+          {
+            "form": "the",
+            "transliteration": "the",
+            "gloss": "the"
+          },
+          {
+            "form": "roote",
+            "transliteration": "roote",
+            "gloss": "root"
+          }
+        ]
+      },
+      "verification": "certain"
+    },
+    {
+      "language": "hebrew",
+      "pathway": "biblical-masoretic",
+      "work": "Torah / Hebrew Bible (Genesis)",
+      "edition": "Westminster Leningrad Codex (digital transcription of the Leningrad Codex, 1008 CE; J. Alan Groves Center for Advanced Biblical Research)",
+      "edition_status": "confident",
+      "public_domain": "public-domain",
+      "public_domain_note": "The WLC text is released into the public domain; BHS (Deutsche Bibelgesellschaft) is not.",
+      "passage": {
+        "ref": "GENESIS.1.1",
+        "word_gloss_basis": "surface",
+        "unicode_scripts": [
+          "HEBREW"
+        ],
+        "text": "בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ",
+        "transliteration": "bərēʾšît bārāʾ ʾĕlōhîm ʾēt haššāmayim wəʾēt hāʾāreṣ",
+        "translation": "In the beginning God created the heavens and the earth.",
+        "word_gloss": [
+          {
+            "form": "בְּרֵאשִׁית",
+            "transliteration": "bərēʾšît",
+            "gloss": "in (the) beginning"
+          },
+          {
+            "form": "בָּרָא",
+            "transliteration": "bārāʾ",
+            "gloss": "created"
+          },
+          {
+            "form": "אֱלֹהִים",
+            "transliteration": "ʾĕlōhîm",
+            "gloss": "God"
+          },
+          {
+            "form": "אֵת",
+            "transliteration": "ʾēt",
+            "gloss": "(definite direct-object marker)"
+          },
+          {
+            "form": "הַשָּׁמַיִם",
+            "transliteration": "haššāmayim",
+            "gloss": "the heavens"
+          },
+          {
+            "form": "וְאֵת",
+            "transliteration": "wəʾēt",
+            "gloss": "and (object marker)"
+          },
+          {
+            "form": "הָאָרֶץ",
+            "transliteration": "hāʾāreṣ",
+            "gloss": "the earth"
+          }
+        ]
+      },
+      "verification": "certain"
+    },
+    {
+      "language": "arabic",
+      "pathway": "classical-quranic",
+      "work": "The Quran",
+      "edition": "Cairo edition of the Quran (al-Muṣḥaf al-Sharīf; Cairo: Būlāq / Egyptian Government Press, 1924 [1342 AH])",
+      "edition_status": "confident",
+      "public_domain": "public-domain",
+      "public_domain_note": "Seventh-century text; the 1924 Cairo printing is public domain in the United States (published before 1929).",
+      "passage": {
+        "ref": "FATIHA.1.1",
+        "word_gloss_basis": "surface",
+        "unicode_scripts": [
+          "ARABIC"
+        ],
+        "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+        "transliteration": "bismi llāhi r-raḥmāni r-raḥīm",
+        "translation": "In the name of God, the Entirely Merciful, the Especially Merciful.",
+        "word_gloss": [
+          {
+            "form": "بِسْمِ",
+            "transliteration": "bismi",
+            "gloss": "in (the) name (of)"
+          },
+          {
+            "form": "اللَّهِ",
+            "transliteration": "llāhi",
+            "gloss": "God (genitive)"
+          },
+          {
+            "form": "الرَّحْمَٰنِ",
+            "transliteration": "r-raḥmāni",
+            "gloss": "the Entirely Merciful (root r-ḥ-m)"
+          },
+          {
+            "form": "الرَّحِيمِ",
+            "transliteration": "r-raḥīmi",
+            "gloss": "the Especially Merciful (root r-ḥ-m)"
+          }
+        ]
+      },
+      "verification": "certain"
+    },
+    {
+      "language": "classical-chinese",
+      "pathway": "warring-states-classical",
+      "work": "Analects (Lunyu)",
+      "edition": "James Legge (trans. and ed.), The Chinese Classics, vol. I: Confucian Analects, The Great Learning, and The Doctrine of the Mean (Hong Kong / London: Trübner, 1861)",
+      "edition_status": "confident",
+      "public_domain": "public-domain",
+      "public_domain_note": "Ancient text; Legge's bilingual edition is long out of copyright.",
+      "passage": {
+        "ref": "ANALECTS.1.1",
+        "word_gloss_basis": "surface",
+        "unicode_scripts": [
+          "CJK UNIFIED IDEOGRAPH"
+        ],
+        "text": "子曰學而時習之不亦說乎",
+        "transliteration": "Zǐ yuē: xué ér shí xí zhī, bù yì yuè hū?",
+        "translation": "The Master said: To learn and practise it in due season, is that not also a pleasure?",
+        "word_gloss": [
+          {
+            "form": "子",
+            "transliteration": "zǐ",
+            "gloss": "the Master (Confucius)"
+          },
+          {
+            "form": "曰",
+            "transliteration": "yuē",
+            "gloss": "said"
+          },
+          {
+            "form": "學",
+            "transliteration": "xué",
+            "gloss": "learn"
+          },
+          {
+            "form": "而",
+            "transliteration": "ér",
+            "gloss": "and then"
+          },
+          {
+            "form": "時",
+            "transliteration": "shí",
+            "gloss": "at the proper time"
+          },
+          {
+            "form": "習",
+            "transliteration": "xí",
+            "gloss": "practise, rehearse"
+          },
+          {
+            "form": "之",
+            "transliteration": "zhī",
+            "gloss": "it"
+          },
+          {
+            "form": "不",
+            "transliteration": "bù",
+            "gloss": "not"
+          },
+          {
+            "form": "亦",
+            "transliteration": "yì",
+            "gloss": "also"
+          },
+          {
+            "form": "說",
+            "transliteration": "yuè",
+            "gloss": "pleased (= 悅)"
+          },
+          {
+            "form": "乎",
+            "transliteration": "hū",
+            "gloss": "(question particle)"
+          }
+        ]
+      },
+      "verification": "certain"
+    },
+    {
+      "language": "japanese",
+      "pathway": "archaic-classical-japanese",
+      "work": "Kojiki (712 CE)",
+      "edition": "Motoori Norinaga, Kojiki-den (Ise: 1790–1822), and Basil Hall Chamberlain (trans.), \"Ko-ji-ki, or Records of Ancient Matters\", Transactions of the Asiatic Society of Japan 10, supplement (1882)",
+      "edition_status": "confident",
+      "public_domain": "public-domain",
+      "public_domain_note": "Eighth-century text; both editions are long out of copyright.",
+      "passage": {
+        "ref": "KOJIKI.1.1",
+        "word_gloss_basis": "surface",
+        "unicode_scripts": [
+          "CJK UNIFIED IDEOGRAPH"
+        ],
+        "text": "天地初發之時於高天原成神名天之御中主神",
+        "transliteration": "Ametsuchi hajimete hirakeshi toki, Takama-no-hara ni nareru kami no na wa, Ame-no-minakanushi no kami",
+        "translation": "When heaven and earth first opened, the deity who came into being in the Plain of High Heaven was named Ame-no-minakanushi.",
+        "word_gloss": [
+          {
+            "form": "天地",
+            "transliteration": "ametsuchi",
+            "gloss": "heaven and earth"
+          },
+          {
+            "form": "初",
+            "transliteration": "hajimete",
+            "gloss": "for the first time"
+          },
+          {
+            "form": "發",
+            "transliteration": "hirakeshi",
+            "gloss": "opened, began"
+          },
+          {
+            "form": "之時",
+            "transliteration": "toki",
+            "gloss": "when, at the time"
+          },
+          {
+            "form": "於",
+            "transliteration": "ni",
+            "gloss": "in, at"
+          },
+          {
+            "form": "高天原",
+            "transliteration": "Takama-no-hara",
+            "gloss": "Plain of High Heaven"
+          },
+          {
+            "form": "成",
+            "transliteration": "nareru",
+            "gloss": "came into being"
+          },
+          {
+            "form": "神名",
+            "transliteration": "kami no na",
+            "gloss": "the deity's name"
+          },
+          {
+            "form": "天之御中主神",
+            "transliteration": "Ame-no-minakanushi no kami",
+            "gloss": "Deity Master of the August Centre of Heaven"
+          }
+        ]
+      },
+      "verification": "needs-verification",
+      "verification_note": "The Chinese-character text is secure; the Japanese reading is a kundoku reconstruction (Norinaga's tradition) and competing readings exist (e.g. hajimete arawareshi toki). Verify the reading before memorising it."
+    },
+    {
+      "language": "tamil",
+      "pathway": "sangam-classical",
+      "work": "Puṟanāṉūṟu (Sangam anthology), poem 192",
+      "edition": "U. Vē. Cāminātaiyar (ed.), Puṟanāṉūṟu (Madras, 1894)",
+      "edition_status": "needs-verification",
+      "public_domain": "public-domain",
+      "public_domain_note": "Classical text; the 1894 edition is out of copyright.",
+      "passage": {
+        "ref": "PURANANURU.192.1",
+        "word_gloss_basis": "surface",
+        "unicode_scripts": [
+          "TAMIL"
+        ],
+        "text": "யாதும் ஊரே யாவரும் கேளிர்",
+        "transliteration": "yātum ūrē yāvarum kēḷir",
+        "translation": "Every town is our town; everyone is our kin.",
+        "word_gloss": [
+          {
+            "form": "யாதும்",
+            "transliteration": "yātum",
+            "gloss": "any, every (place)"
+          },
+          {
+            "form": "ஊரே",
+            "transliteration": "ūrē",
+            "gloss": "(is our) town (emphatic)"
+          },
+          {
+            "form": "யாவரும்",
+            "transliteration": "yāvarum",
+            "gloss": "everyone"
+          },
+          {
+            "form": "கேளிர்",
+            "transliteration": "kēḷir",
+            "gloss": "kin, relatives"
+          }
+        ]
+      },
+      "verification": "certain",
+      "verification_note": "Line is secure (Kaṇiyaṉ Pūṅkuṉṟaṉ, Puṟam 192.1); the bibliographic details of the editio princeps should be checked before citing."
+    },
+    {
+      "language": "classical-malay",
+      "pathway": "jawi-rumi",
+      "work": "Sulalatus Salatin (Sejarah Melayu, Malay Annals)",
+      "edition": "W. G. Shellabear (ed.), Sejarah Melayu (Singapore: American Mission Press, 1896; Jawi text)",
+      "edition_status": "needs-verification",
+      "public_domain": "public-domain",
+      "public_domain_note": "Seventeenth-century text; the 1896 edition is out of copyright.",
+      "verification": "needs-verification",
+      "verification_note": "No opening passage is recorded: the opening of the Raffles MS 18 and Shellabear recensions differ, and neither Jawi nor Rumi text could be confirmed here. Transcribe from a facsimile before adding one."
+    },
+    {
+      "language": "finnish",
+      "pathway": "kalevala-finnic",
+      "work": "Kalevala",
+      "edition": "Elias Lönnrot (comp.), Kalevala (Helsinki: Suomalaisen Kirjallisuuden Seura, 1849)",
+      "edition_status": "confident",
+      "public_domain": "public-domain",
+      "public_domain_note": "The 1849 'New Kalevala' is long out of copyright.",
+      "passage": {
+        "ref": "KALEVALA.1.1-2",
+        "word_gloss_basis": "surface",
+        "unicode_scripts": [
+          "LATIN"
+        ],
+        "text": "Mieleni minun tekevi aivoni ajattelevi",
+        "transliteration": "Mieleni minun tekevi, aivoni ajattelevi",
+        "translation": "My mind is moved, my brain is thinking…",
+        "word_gloss": [
+          {
+            "form": "Mieleni",
+            "transliteration": "mieleni",
+            "gloss": "my mind (possessive -ni)"
+          },
+          {
+            "form": "minun",
+            "transliteration": "minun",
+            "gloss": "my (genitive pronoun, reinforcing)"
+          },
+          {
+            "form": "tekevi",
+            "transliteration": "tekevi",
+            "gloss": "makes, wants (poetic form of tekee)"
+          },
+          {
+            "form": "aivoni",
+            "transliteration": "aivoni",
+            "gloss": "my brain"
+          },
+          {
+            "form": "ajattelevi",
+            "transliteration": "ajattelevi",
+            "gloss": "thinks (poetic form of ajattelee)"
+          }
+        ]
+      },
+      "verification": "certain"
+    },
+    {
+      "language": "swahili",
+      "pathway": "utenzi-swahili",
+      "work": "Utendi wa Tambuka (1728)",
+      "edition": "Jan Knappert (ed. and trans.), Het epos van Heraklios (Leiden, 1958)",
+      "edition_status": "needs-verification",
+      "public_domain": "not-public-domain",
+      "public_domain_note": "The eighteenth-century poem is public domain, but the 1958 critical edition is in copyright; copy from the manuscript tradition or quote briefly.",
+      "verification": "needs-verification",
+      "verification_note": "No opening stanza is recorded because it could not be confirmed; the edition citation also needs checking against a library catalogue."
+    },
+    {
+      "language": "turkish",
+      "pathway": "anatolian-ottoman-modern",
+      "work": "Yunus Emre, Divan",
+      "edition": "Abdülbâki Gölpınarlı (ed.), Yunus Emre Divanı (Istanbul, 1943)",
+      "edition_status": "needs-verification",
+      "public_domain": "not-public-domain",
+      "public_domain_note": "Thirteenth–fourteenth-century poems are public domain; the 1943 edition is in copyright.",
+      "passage": {
+        "ref": "YUNUS.GELIN",
+        "word_gloss_basis": "surface",
+        "unicode_scripts": [
+          "LATIN"
+        ],
+        "text": "Gelin tanış olalım işi kolay kılalım",
+        "transliteration": "Gelin tanış olalım, işi kolay kılalım",
+        "translation": "Come, let us be acquainted; let us make the work easy.",
+        "word_gloss": [
+          {
+            "form": "Gelin",
+            "transliteration": "gelin",
+            "gloss": "come (plural imperative)"
+          },
+          {
+            "form": "tanış",
+            "transliteration": "tanış",
+            "gloss": "acquainted"
+          },
+          {
+            "form": "olalım",
+            "transliteration": "olalım",
+            "gloss": "let us be"
+          },
+          {
+            "form": "işi",
+            "transliteration": "işi",
+            "gloss": "the work (accusative)"
+          },
+          {
+            "form": "kolay",
+            "transliteration": "kolay",
+            "gloss": "easy"
+          },
+          {
+            "form": "kılalım",
+            "transliteration": "kılalım",
+            "gloss": "let us make"
+          }
+        ]
+      },
+      "verification": "needs-verification",
+      "verification_note": "A well-known Yunus Emre line in modern Turkish spelling, not the opening of the Divan; the original is in Ottoman Arabic script. Confirm the poem number and the edition before citing."
+    },
+    {
+      "language": "classical-nahuatl",
+      "pathway": "sixteenth-century-alphabetic",
+      "work": "Florentine Codex (Historia general de las cosas de Nueva España)",
+      "edition": "Arthur J. O. Anderson and Charles E. Dibble (eds. and trans.), Florentine Codex: General History of the Things of New Spain, 12 books in 13 vols. (Santa Fe: School of American Research; Salt Lake City: University of Utah Press, 1950–1982)",
+      "edition_status": "confident",
+      "public_domain": "not-public-domain",
+      "public_domain_note": "The 1577 manuscript (Biblioteca Medicea Laurenziana) is public domain and digitized; the Anderson–Dibble edition is in copyright.",
+      "verification": "needs-verification",
+      "verification_note": "No opening passage is recorded: the Nahuatl column of Book 1 could not be confirmed here. Transcribe it from the manuscript facsimile."
+    },
+    {
+      "language": "korean",
+      "pathway": "sejong-hangul",
+      "work": "Hunminjeongeum (1446) and its Eonhae vernacular version",
+      "edition": "Hunminjeongeum Haerye (woodblock print, 1446; Kansong Art Museum, Seoul) and the Eonhae preface in Worin seokbo (1459)",
+      "edition_status": "confident",
+      "public_domain": "public-domain",
+      "public_domain_note": "Fifteenth-century texts; public domain.",
+      "passage": {
+        "ref": "HUNMIN.PREFACE",
+        "word_gloss_basis": "surface",
+        "unicode_scripts": [
+          "HANGUL"
+        ],
+        "text": "나랏말싸미 중국에 달아 문자와로 서르 사맛디 아니할쌔",
+        "transliteration": "narat malssami jungguge dara munjawaro seoreu samatdi anihalssae",
+        "translation": "Because the speech of this country differs from China's, it does not match the (Chinese) characters.",
+        "word_gloss": [
+          {
+            "form": "나랏",
+            "transliteration": "narat",
+            "gloss": "of the country"
+          },
+          {
+            "form": "말싸미",
+            "transliteration": "malssami",
+            "gloss": "speech (topic)"
+          },
+          {
+            "form": "중국에",
+            "transliteration": "jungguge",
+            "gloss": "from China"
+          },
+          {
+            "form": "달아",
+            "transliteration": "dara",
+            "gloss": "differing"
+          },
+          {
+            "form": "문자와로",
+            "transliteration": "munjawaro",
+            "gloss": "with the (Chinese) characters"
+          },
+          {
+            "form": "서르",
+            "transliteration": "seoreu",
+            "gloss": "mutually"
+          },
+          {
+            "form": "사맛디",
+            "transliteration": "samatdi",
+            "gloss": "be in accord, communicate"
+          },
+          {
+            "form": "아니할쌔",
+            "transliteration": "anihalssae",
+            "gloss": "not, because"
+          }
+        ]
+      },
+      "verification": "needs-verification",
+      "verification_note": "The original 1459 spelling uses obsolete letters (ㆍ, ᅀ, ᅙ) and tone dots (e.g. 나랏말ᄊᆞ미 듀ᇰ귁에); this modernized spelling is a teaching approximation. Copy the original from a facsimile once the archaic jamo are learned."
+    },
+    {
+      "language": "geez",
+      "pathway": "axumite-liturgical",
+      "work": "Ge'ez Bible (Octateuch), Genesis",
+      "edition": "August Dillmann (ed.), Veteris Testamenti Aethiopici tomus primus, sive Octateuchus Aethiopicus (Leipzig: F. C. G. Vogel, 1853)",
+      "edition_status": "confident",
+      "public_domain": "public-domain",
+      "public_domain_note": "Late-antique translation; the 1853 edition is long out of copyright. Carl Bezold's Kebra Nagast (Munich, 1905) is also public domain.",
+      "passage": {
+        "ref": "GEEZ.GENESIS.1.1",
+        "word_gloss_basis": "surface",
+        "unicode_scripts": [
+          "ETHIOPIC"
+        ],
+        "text": "ቀዳሚ ገብረ እግዚአብሔር ሰማየ ወምድረ",
+        "transliteration": "qädami gäbrä ʾƎgziʾabəḥer sämayä wä-mədrä",
+        "translation": "In the beginning God made heaven and earth.",
+        "word_gloss": [
+          {
+            "form": "ቀዳሚ",
+            "transliteration": "qädami",
+            "gloss": "in the beginning, first"
+          },
+          {
+            "form": "ገብረ",
+            "transliteration": "gäbrä",
+            "gloss": "made, did"
+          },
+          {
+            "form": "እግዚአብሔር",
+            "transliteration": "ʾƎgziʾabəḥer",
+            "gloss": "God (lit. Lord of the land)"
+          },
+          {
+            "form": "ሰማየ",
+            "transliteration": "sämayä",
+            "gloss": "heaven (accusative)"
+          },
+          {
+            "form": "ወምድረ",
+            "transliteration": "wä-mədrä",
+            "gloss": "and earth (accusative)"
+          }
+        ]
+      },
+      "verification": "needs-verification",
+      "verification_note": "Word division marks (፡) are omitted and the text is recalled rather than collated; check against Dillmann's edition before treating as exact."
+    }
+  ]
+}

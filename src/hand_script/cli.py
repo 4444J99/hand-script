@@ -12,8 +12,11 @@ from pathlib import Path
 
 from hand_script import __version__, daily, log, packet, scripts, sheets
 from hand_script.atlas import render_atlas
+from hand_script.concepts import concept_view, format_concept_view, render_concept_sheet
 from hand_script.curriculum import load_language_map, load_linguistics_canon
 from hand_script.etymology import load_lexical_network
+from hand_script.founding import format_founding_text, load_founding_texts
+from hand_script.lookalikes import load_lookalikes, render_do_not_confuse_sheet
 from hand_script.manifest import load_manifest, verify_preserved_copies
 from hand_script.notebook import (
     load_practice_log,
@@ -23,6 +26,7 @@ from hand_script.notebook import (
 from hand_script.practice import render_glyph_sheet, render_practice_sheet
 from hand_script.renderings import audit_rendering, load_renderings
 from hand_script.scripts import check_interference, load_script_catalog
+from hand_script.study_resources import load_study_resources
 from hand_script.unicode_inspect import inspect_text
 
 
@@ -92,6 +96,104 @@ def cmd_daily(args: argparse.Namespace) -> int:
     _write_output(daily.daily(start, args.days), args.output)
     if args.output is not None:
         print(args.output)
+    return 0
+
+
+def cmd_concept(args: argparse.Namespace) -> int:
+    """List the concept groups, or show one concept across every script it is written in."""
+    net = load_lexical_network()
+    if args.concept is None:
+        rows = []
+        for cl in net.clusters:
+            view = concept_view(cl.id, network=net)
+            rows.append(
+                {
+                    "id": cl.id,
+                    "title": cl.title,
+                    "forms": len(view.forms),
+                    "scripts": list(view.scripts),
+                    "languages": len(view.languages()),
+                }
+            )
+        if args.json:
+            _write_output(json.dumps(rows, indent=2, ensure_ascii=False), None)
+        else:
+            lines = [f"{len(rows)} concept groups"]
+            lines += [
+                f"{r['id']:20s} {r['forms']:3d} forms  {len(r['scripts']):2d} scripts  {r['title']}"
+                for r in rows
+            ]
+            _write_output("\n".join(lines), None)
+        return 0
+    view = concept_view(args.concept, network=net)
+    if args.json:
+        _write_output(json.dumps(asdict(view), indent=2, ensure_ascii=False), None)
+    else:
+        _write_output(format_concept_view(view, net), None)
+    return 0
+
+
+def cmd_concept_sheet(args: argparse.Namespace) -> int:
+    """Write the printable sheet of one concept across all its scripts."""
+    _write_output(render_concept_sheet(args.concept), args.output)
+    return 0
+
+
+def cmd_founding_texts(args: argparse.Namespace) -> int:
+    """Show the founding text, edition and glossed opening passage per language pathway."""
+    reg = load_founding_texts()
+    texts = reg.needing_verification() if args.unverified else reg.texts
+    if args.language:
+        if not reg.for_language(args.language):
+            raise KeyError(f"no founding text for language '{args.language}'")
+        texts = tuple(t for t in texts if t.language == args.language)
+    if args.json:
+        _write_output(json.dumps([asdict(t) for t in texts], indent=2, ensure_ascii=False), None)
+    else:
+        _write_output("\n\n".join(format_founding_text(t) for t in texts), None)
+    return 0
+
+
+def cmd_resources(args: argparse.Namespace) -> int:
+    """Show the digital exemplar and paper source for one script, or for all of them."""
+    reg = load_study_resources()
+    entries = [reg.for_script(args.script)] if args.script else list(reg.resources)
+    if args.json:
+        _write_output(json.dumps([asdict(e) for e in entries], indent=2, ensure_ascii=False), None)
+    else:
+        lines = []
+        for e in entries:
+            lines.append(f"[{e.script}]")
+            lines.append(f"  digital: {e.digital.citation()}")
+            lines.append(f"  paper:   {e.paper.citation()}")
+        _write_output("\n".join(lines), None)
+    return 0
+
+
+def cmd_lookalikes(args: argparse.Namespace) -> int:
+    """List cross-script look-alike letters among the given scripts (all if none)."""
+    cat = load_script_catalog()
+    ids = args.script_ids or [s.id for s in cat.scripts]
+    for sid in ids:
+        cat.get_script(sid)
+    reg = load_lookalikes(script_catalog=cat)
+    pairs = reg.for_scripts(ids, min_risk=args.risk)
+    if args.json:
+        _write_output(json.dumps([asdict(p) for p in pairs], indent=2, ensure_ascii=False), None)
+    else:
+        lines = [f"{len(pairs)} look-alike pairs (risk >= {args.risk})"]
+        lines += [
+            f"  {p.a.glyph} {p.a.script} {p.a.value}  vs  {p.b.glyph} {p.b.script} "
+            f"{p.b.value}  [{p.risk}] {p.note}"
+            for p in pairs
+        ]
+        _write_output("\n".join(lines), None)
+    return 0
+
+
+def cmd_do_not_confuse(args: argparse.Namespace) -> int:
+    """Write the printable "do not confuse" sheet for the given scripts (all if none)."""
+    _write_output(render_do_not_confuse_sheet(args.script_ids or None), args.output)
     return 0
 
 
@@ -265,6 +367,40 @@ def build_parser() -> argparse.ArgumentParser:
     sm = ls.add_parser("summary", help="totals, per-script, streaks")
     sm.set_defaults(fn=cmd_log_summary)
 
+    # Cross-script layer: concepts, founding texts, resources, look-alikes.
+    p_con = sub.add_parser("concept", help="list concept groups, or one concept in every script")
+    p_con.add_argument("concept", nargs="?", default=None, help="Concept (cluster) ID")
+    p_con.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_con.set_defaults(fn=cmd_concept)
+    p_cs = sub.add_parser("concept-sheet", help="printable sheet of one concept in every script")
+    p_cs.add_argument("concept", help="Concept (cluster) ID")
+    p_cs.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    p_cs.set_defaults(fn=cmd_concept_sheet)
+    p_ft = sub.add_parser(
+        "founding-texts", help="founding text, edition and glossed opening per language"
+    )
+    p_ft.add_argument("--language", default=None, help="Language ID")
+    p_ft.add_argument(
+        "--unverified", action="store_true", help="Only entries still needing verification"
+    )
+    p_ft.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_ft.set_defaults(fn=cmd_founding_texts)
+    p_res = sub.add_parser("resources", help="digital exemplar and paper source per script")
+    p_res.add_argument("script", nargs="?", default=None, help="Script ID or alphabet alias")
+    p_res.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_res.set_defaults(fn=cmd_resources)
+    p_lk = sub.add_parser("lookalikes", help="cross-script look-alike letters")
+    p_lk.add_argument("script_ids", nargs="*", help="Script IDs (default: all)")
+    p_lk.add_argument(
+        "--risk", choices=["high", "medium", "low"], default="low", help="Lowest risk to list"
+    )
+    p_lk.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_lk.set_defaults(fn=cmd_lookalikes)
+    p_dnc = sub.add_parser("do-not-confuse", help="printable look-alike letter sheet")
+    p_dnc.add_argument("script_ids", nargs="*", help="Script IDs (default: all)")
+    p_dnc.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    p_dnc.set_defaults(fn=cmd_do_not_confuse)
+
     return parser
 
 
@@ -358,6 +494,13 @@ def main(argv: list[str] | None = None) -> int:
                     lines.append(f"WARNING: {warn}")
             else:
                 lines.append("OK: no structural group collisions or concurrency cap warnings.")
+            if report.lookalikes:
+                lines.append(f"Look-alike letters to drill ({len(report.lookalikes)}):")
+                for p in report.lookalikes:
+                    lines.append(
+                        f"  {p.a.glyph} ({p.a.script}, {p.a.value}) vs "
+                        f"{p.b.glyph} ({p.b.script}, {p.b.value}) [{p.risk}]"
+                    )
             lines.append(f"Note: {report.epistemic_note}")
             _write_output("\n".join(lines), None)
         return 0
