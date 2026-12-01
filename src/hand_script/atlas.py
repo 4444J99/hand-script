@@ -24,6 +24,7 @@ PRACTICE_TO_CATALOG = {
     "kangxi-radicals": "kanji",
     "hanzi": "kanji",
     "old-english": "latin",
+    "italian": "latin",
     "persian": "arabic",
     "elder-futhark": "runic",
 }

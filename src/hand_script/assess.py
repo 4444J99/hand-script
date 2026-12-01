@@ -70,11 +70,10 @@ _POOR_SCALE = ((1.0, 1.0), (1.25, 0.66), (0.8, 1.2), (1.1, 0.84))  # (x, y)
 _POOR_SKEW = (-14.0, 9.0, -3.0, 16.0)  # degrees
 _POOR_STEP = (0.0, 76.0, 252.0, 326.0)  # left edges of the cells: crowded, then loose
 _BASE = 90.0  # baseline of a cell
-# Stroke paths of every file outside SQUARE are drawn on writing lines (ascender 12,
-# waistline 40, baseline 72, descender 92) rather than filling the cell: they are scaled
-# by _LINED_SCALE about their own baseline and set on the cell's baseline, so the
-# descenders still fit.
-_LINED_BASE = 72.0
+# Stroke paths of the files in strokes.LINED are drawn on writing lines rather than
+# filling the cell: they are scaled by _LINED_SCALE about their own baseline and set on
+# the cell's baseline, so the descenders still fit.
+_LINED_BASE = strokes.LINED_BASELINE
 _LINED_SCALE = 0.7
 _LINED_BELOW = 16.0  # extra room under a lined row's cells
 _TOP = 10.0  # top guide line of a cell
@@ -400,7 +399,7 @@ def _svg(
 def _row(script: dict, letters: list[dict], kind: str) -> str:
     """Four letters on guide lines: evenly (`good`) or with one criterion's distortion."""
     rtl = script["direction"] == "rtl"
-    lined = script["id"] not in SQUARE and any(x.get("stroke_paths") for x in letters)
+    lined = script["id"] in strokes.LINED
     width = _N * _CELL + (_N - 1) * _GAP
     parts = [_guides(width)]
     for i, letter in enumerate(letters):

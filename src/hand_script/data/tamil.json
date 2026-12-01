@@ -7,6 +7,7 @@
   "reason": "Tamil script: 12 vowels (uyir), 18 consonants (mey) and the āytam, round-bodied letters with no head-line. One letter covers voiced and voiceless sounds by position. Names follow the Tamil grammatical tradition (hard, soft and medium consonants); sounds use ISO 15919 transliteration.",
   "translit_system": "ISO 15919:2001, Transliteration of Devanagari and related Indic scripts into Latin characters",
   "word_division": "space",
+  "stroke_source": "Tamil school handwriting model of the first-standard Tamil reader (Tamil Nadu Textbook and Educational Services Corporation, Chennai): each letter in one continuous stroke from its first point, lifting the pen only for a separate part: the dot of ஈ, the three dots of ஃ, the vertical of அ ஆ க, the second letter of ஊ ஔ, the tail of ச ஜ, the slanting stroke of ஷ, and the parts of ஹ க்ஷ ஸ்ரீ. Letter shapes after the Noto Sans Tamil outlines (fonts.json)",
   "letters": [
     {
       "upper": "",
@@ -15,6 +16,10 @@
       "sound": "a",
       "translit": "a",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is not written, since every consonant letter carries it.",
+      "stroke_paths": [
+        "M26 46 Q32 34 44 38 Q50 46 40 52 Q28 56 30 66 Q36 76 50 70 Q56 64 56 54 L76 54",
+        "M68 36 L68 76"
+      ],
       "practice": [
         "அ"
       ]
@@ -26,6 +31,10 @@
       "sound": "ā (long)",
       "translit": "ā",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ா (கா).",
+      "stroke_paths": [
+        "M24 46 Q30 34 42 38 Q48 46 38 52 Q26 56 28 66 Q34 76 48 70 Q54 64 54 54 L74 54",
+        "M66 36 L66 68 Q64 82 50 86 Q40 86 42 78"
+      ],
       "practice": [
         "ஆ"
       ]
@@ -37,6 +46,9 @@
       "sound": "i",
       "translit": "i",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ி (கி).",
+      "stroke_paths": [
+        "M52 22 Q24 22 26 50 Q28 78 50 78 Q72 78 72 56 Q72 38 54 40 Q40 44 44 56 Q50 64 62 58"
+      ],
       "practice": [
         "இ"
       ]
@@ -48,6 +60,10 @@
       "sound": "ī (long)",
       "translit": "ī",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ீ (கீ).",
+      "stroke_paths": [
+        "M28 58 L28 40 L72 40 L72 62",
+        "M49 52 L51 54"
+      ],
       "practice": [
         "ஈ"
       ]
@@ -59,6 +75,9 @@
       "sound": "u",
       "translit": "u",
       "formation": "Independent vowel (uyir), written only at the start of a word; after a consonant it fuses with the consonant in a shape particular to each one (see the forms sheet).",
+      "stroke_paths": [
+        "M50 38 Q28 36 28 52 Q30 66 44 64 Q54 60 50 50 Q44 46 40 56 L40 72 L80 72"
+      ],
       "practice": [
         "உ"
       ]
@@ -70,6 +89,10 @@
       "sound": "ū (long)",
       "translit": "ū",
       "formation": "Independent vowel (uyir), written only at the start of a word; after a consonant it fuses with the consonant in a shape particular to each one (see the forms sheet).",
+      "stroke_paths": [
+        "M38 38 Q18 36 18 52 Q20 66 32 64 Q40 60 38 50 Q34 46 30 56 L30 72 L50 72",
+        "M66 44 Q58 36 52 44 Q48 56 58 58 Q66 56 64 48 Q72 36 82 42 Q88 52 86 72 L50 72"
+      ],
       "practice": [
         "ஊ"
       ]
@@ -81,6 +104,9 @@
       "sound": "e (short)",
       "translit": "e",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ெ (கெ).",
+      "stroke_paths": [
+        "M64 40 Q50 32 38 36 Q26 44 30 58 Q36 68 50 64 L50 76 L74 76"
+      ],
       "practice": [
         "எ"
       ]
@@ -92,6 +118,9 @@
       "sound": "ē (long)",
       "translit": "ē",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ே (கே).",
+      "stroke_paths": [
+        "M64 40 Q50 32 38 36 Q26 44 30 58 Q36 68 50 64 Q54 76 44 88"
+      ],
       "practice": [
         "ஏ"
       ]
@@ -103,6 +132,9 @@
       "sound": "ai",
       "translit": "ai",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ை (கை).",
+      "stroke_paths": [
+        "M30 40 Q30 30 40 32 Q48 36 44 44 Q34 52 40 60 Q46 66 56 60 Q66 52 60 44 Q56 40 52 48 Q50 60 64 70 Q72 74 76 64"
+      ],
       "practice": [
         "ஐ"
       ]
@@ -114,6 +146,9 @@
       "sound": "o (short)",
       "translit": "o",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ொ (கொ).",
+      "stroke_paths": [
+        "M54 36 Q30 30 28 52 Q30 70 46 70 Q58 66 56 54 Q52 46 44 52 L44 72 L64 72"
+      ],
       "practice": [
         "ஒ"
       ]
@@ -125,6 +160,9 @@
       "sound": "ō (long)",
       "translit": "ō",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ோ (கோ).",
+      "stroke_paths": [
+        "M54 36 Q30 30 28 52 Q30 70 46 70 Q58 66 56 54 Q52 46 44 52 L44 72 Q46 84 60 84"
+      ],
       "practice": [
         "ஓ"
       ]
@@ -136,6 +174,10 @@
       "sound": "au",
       "translit": "au",
       "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ௌ (கௌ). The letter itself is ஒ followed by the au length mark ௗ.",
+      "stroke_paths": [
+        "M34 36 Q14 32 12 52 Q14 70 28 70 Q38 66 36 54 Q32 46 26 52 L26 72 L40 72",
+        "M50 52 Q46 38 56 38 Q64 42 62 52 Q58 60 54 56 Q64 34 78 40 Q88 46 86 72"
+      ],
       "practice": [
         "ஔ"
       ]
@@ -147,6 +189,10 @@
       "sound": "k; g between vowels; h-like in speech",
       "translit": "ka",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, க் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M28 44 Q30 34 40 40 Q44 50 32 52 L72 52 Q76 40 66 38 Q60 46 66 54",
+        "M50 34 L50 74"
+      ],
       "practice": [
         "க"
       ]
@@ -158,6 +204,9 @@
       "sound": "ng /ŋ/ (mostly before க)",
       "translit": "ṅa",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ங் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M22 36 L22 70 L48 70 L48 52 Q56 40 66 46 L66 70 L82 70 L82 56"
+      ],
       "practice": [
         "ங"
       ]
@@ -169,6 +218,10 @@
       "sound": "c /tʃ/; s between vowels and initially",
       "translit": "ca",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ச் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M30 44 Q30 34 40 36 Q46 42 40 50 L70 50",
+        "M60 36 L60 66 Q56 74 46 72"
+      ],
       "practice": [
         "ச"
       ]
@@ -180,6 +233,9 @@
       "sound": "ñ /ɲ/",
       "translit": "ña",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ஞ் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M30 24 Q10 52 30 78 Q52 92 70 78 Q86 60 72 46 Q60 40 56 52 L56 66"
+      ],
       "practice": [
         "ஞ"
       ]
@@ -191,6 +247,9 @@
       "sound": "ṭ; ḍ between vowels (retroflex)",
       "translit": "ṭa",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ட் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M30 34 L30 72 L76 72"
+      ],
       "practice": [
         "ட"
       ]
@@ -202,6 +261,9 @@
       "sound": "ṇ (retroflex nasal)",
       "translit": "ṇa",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ண் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M28 54 Q20 38 34 36 Q46 38 40 52 Q34 70 50 72 Q62 66 58 52 L58 72 L74 72 L74 40 L74 72 L90 72 L90 40"
+      ],
       "practice": [
         "ண"
       ]
@@ -213,6 +275,9 @@
       "sound": "t; d between vowels (dental)",
       "translit": "ta",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, த் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M24 38 L50 38 L50 54 Q34 50 32 62 Q34 74 50 74 Q66 72 66 58 L66 38 L76 38"
+      ],
       "practice": [
         "த"
       ]
@@ -224,6 +289,9 @@
       "sound": "n (dental; mostly word-initial)",
       "translit": "na",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ந் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M24 36 L48 36 L48 50 Q30 52 30 64 Q34 76 48 74 L48 50 Q60 44 68 50 L68 88"
+      ],
       "practice": [
         "ந"
       ]
@@ -235,6 +303,9 @@
       "sound": "p; b between vowels",
       "translit": "pa",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ப் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M28 36 L28 72 L72 72 L72 36"
+      ],
       "practice": [
         "ப"
       ]
@@ -246,6 +317,9 @@
       "sound": "m",
       "translit": "ma",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ம் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M26 72 L26 40 Q40 34 44 48 L44 72 L72 72 L72 40"
+      ],
       "practice": [
         "ம"
       ]
@@ -257,6 +331,9 @@
       "sound": "y",
       "translit": "ya",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ய் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M24 36 L24 72 L46 72 L46 48 L46 72 L76 72 L76 36"
+      ],
       "practice": [
         "ய"
       ]
@@ -268,6 +345,9 @@
       "sound": "r (tap)",
       "translit": "ra",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ர் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M30 36 L70 36 L70 52 Q64 68 52 84"
+      ],
       "practice": [
         "ர"
       ]
@@ -279,6 +359,9 @@
       "sound": "l (dental/alveolar)",
       "translit": "la",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ல் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M30 72 L30 44 Q34 32 46 36 Q54 44 46 52 Q60 30 72 44 L72 72"
+      ],
       "practice": [
         "ல"
       ]
@@ -290,6 +373,9 @@
       "sound": "v / w",
       "translit": "va",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, வ் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M30 72 L30 44 Q34 32 46 36 Q54 44 46 52 Q60 50 62 60 Q70 72 74 60 L74 40"
+      ],
       "practice": [
         "வ"
       ]
@@ -301,6 +387,9 @@
       "sound": "ḻ (retroflex approximant, 'zh')",
       "translit": "ḻa",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ழ் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M30 40 L30 68 Q40 80 52 70 L52 48 Q60 40 68 46 Q76 56 66 62 Q56 74 58 84"
+      ],
       "practice": [
         "ழ"
       ]
@@ -312,6 +401,9 @@
       "sound": "ḷ (retroflex lateral)",
       "translit": "ḷa",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ள் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M22 52 Q18 36 32 36 Q44 38 40 52 Q36 62 30 56 Q42 30 62 36 Q76 42 74 72"
+      ],
       "practice": [
         "ள"
       ]
@@ -323,6 +415,9 @@
       "sound": "ṟ (alveolar trill); ṟṟ is said tt",
       "translit": "ṟa",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ற் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M28 40 L28 66 Q34 82 50 82 Q70 80 72 62 L72 40 L60 40"
+      ],
       "practice": [
         "ற"
       ]
@@ -334,6 +429,9 @@
       "sound": "ṉ (alveolar nasal; mostly not word-initial)",
       "translit": "ṉa",
       "formation": "Consonant carrying the inherent vowel a (uyirmey); with the dot (pulli) above, ன் is the bare consonant (mey).",
+      "stroke_paths": [
+        "M26 54 Q18 38 32 36 Q44 38 38 52 Q32 70 48 72 Q62 66 58 52 L58 72 L76 72 L76 40"
+      ],
       "practice": [
         "ன"
       ]
@@ -349,6 +447,11 @@
         "sound": "ḵ: before ப it marks f (ஃப), otherwise a spirant",
         "translit": "ḵ",
         "formation": "Āytam: three dots in a triangle, written before a consonant.",
+        "stroke_paths": [
+          "M49 38 L51 40",
+          "M37 62 L39 64",
+          "M61 62 L63 64"
+        ],
         "practice": [
           "ஃ"
         ]
@@ -360,6 +463,10 @@
         "sound": "j (loanwords)",
         "translit": "ja",
         "formation": "Letter borrowed from the Grantha script for Sanskrit sounds; with the dot (pulli) above, ஜ் is the bare consonant.",
+        "stroke_paths": [
+          "M30 40 Q30 30 40 32 Q48 36 44 44 Q34 52 40 60 Q46 66 56 60 Q66 52 60 44 Q56 40 52 48 Q50 60 64 70",
+          "M64 70 Q60 84 46 86"
+        ],
         "practice": [
           "ஜ"
         ]
@@ -371,6 +478,10 @@
         "sound": "ṣ (loanwords)",
         "translit": "ṣa",
         "formation": "Letter borrowed from the Grantha script for Sanskrit sounds; with the dot (pulli) above, ஷ் is the bare consonant.",
+        "stroke_paths": [
+          "M30 54 Q24 36 40 36 Q56 40 50 54 Q44 66 56 66 L80 66 L80 38",
+          "M74 52 L64 86"
+        ],
         "practice": [
           "ஷ"
         ]
@@ -382,6 +493,9 @@
         "sound": "s (loanwords)",
         "translit": "sa",
         "formation": "Letter borrowed from the Grantha script for Sanskrit sounds; with the dot (pulli) above, ஸ் is the bare consonant.",
+        "stroke_paths": [
+          "M24 54 Q18 36 32 36 Q44 40 40 54 Q36 68 48 70 Q60 68 56 54 L56 70 L78 70 Q86 60 78 40"
+        ],
         "practice": [
           "ஸ"
         ]
@@ -393,6 +507,10 @@
         "sound": "h (loanwords)",
         "translit": "ha",
         "formation": "Letter borrowed from the Grantha script for Sanskrit sounds; with the dot (pulli) above, ஹ் is the bare consonant.",
+        "stroke_paths": [
+          "M22 54 Q16 36 30 36 Q40 40 36 52 Q30 62 40 64",
+          "M44 40 L44 66 Q52 80 70 76 Q84 70 84 54 L84 40"
+        ],
         "practice": [
           "ஹ"
         ]
@@ -404,6 +522,12 @@
         "sound": "kṣ (loanwords)",
         "translit": "kṣa",
         "formation": "Grantha conjunct of க் and ஷ, written as one letter.",
+        "stroke_paths": [
+          "M12 46 Q14 36 22 40 Q26 50 16 52 L44 52 Q48 42 40 40 Q36 46 40 54",
+          "M28 36 L28 72",
+          "M52 54 Q48 38 60 38 Q72 42 66 54 Q62 64 72 64 L92 64 L92 38",
+          "M88 52 L80 84"
+        ],
         "practice": [
           "க்ஷ"
         ]
@@ -415,6 +539,12 @@
         "sound": "srī (honorific 'Sri')",
         "translit": "srī",
         "formation": "Grantha ligature of ஸ், ர and the ī-sign ீ, written as one sign.",
+        "stroke_paths": [
+          "M12 54 Q8 38 20 38 Q30 42 26 54 Q22 66 32 66 Q42 64 40 54 L40 70 L54 70 Q60 60 54 42",
+          "M58 40 L58 64 Q60 76 72 76",
+          "M70 40 L86 40 L86 62",
+          "M74 40 Q74 22 86 22 Q94 24 92 34"
+        ],
         "practice": [
           "ஸ்ரீ"
         ]

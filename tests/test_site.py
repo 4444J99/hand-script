@@ -5,6 +5,7 @@ import io
 import os
 import re
 import tempfile
+import unicodedata
 import unittest
 from datetime import date, timedelta
 from html import escape, unescape
@@ -223,9 +224,11 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(site.tags(pages["greek-rubric.html"]).letters, ())
         self.assertEqual(site.tags(pages["atlas.html"]).letters, ())
         day = date.fromisoformat(START)
-        passage = daily.pick(day)["passage"]["text"]
+        picked = daily.pick(day)
+        passage = unicodedata.normalize("NFC", picked["passage"]["text"])
+        forms = dict(site.inventory(picked["script"]["id"]))  # final ς is a form of Σ σ
         for letter in site.tags(pages[f"daily-{START}.html"]).letters:
-            self.assertTrue(any(f in passage for f in letter.glyph.split()))
+            self.assertTrue(any(f in passage for f in forms[letter]), letter.glyph)
 
     def test_letter_search_finds_sheets_by_letter_name_or_transliteration(self):
         entries = self.entries()

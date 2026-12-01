@@ -174,6 +174,11 @@ STANDARDS: dict[str, Standard] = {
         "'",
         "n' (apostrophe) where ン would join the next sound.",
     ),
+    "italian": Standard(
+        "table",
+        "Italian letters stand for themselves; accented vowels keep their accent (L. Serianni, "
+        "Grammatica italiana, 1988)",
+    ),
     "latin": Standard("table", "Latin letters stand for themselves"),
     "ogham": Standard(
         "table",

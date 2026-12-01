@@ -1,7 +1,7 @@
 # Alphabet data schema
 
 Every file in `src/hand_script/data/` that has a `letters` table is an *alphabet data
-file*: one writing system's letters, copy lines and printing details. All 26 follow the
+file*: one writing system's letters, copy lines and printing details. All 27 follow the
 one schema below. `hand_script.alphabet_schema.validate` enforces it, and
 `tests/test_data_quality.py` runs it and the data-quality checks over every file.
 
@@ -58,7 +58,7 @@ Unicode character name of `lower`, which the validator checks (ancient scripts);
 (Phoenician).
 
 `stroke_paths` (any script whose standard stroke order is well established; so far
-katakana, hiragana, the Hangul jamo and blocks, the Hanzi in the PRC standard order, Latin, Old English, Greek and Cyrillic) lists one path per stroke, in writing order, on a 100 x 100
+katakana, hiragana, the Hangul jamo and blocks, the Hanzi in the PRC standard order, Devanagari, Bengali, Tamil, Latin, Old English, Greek and Cyrillic) lists one path per stroke, in writing order, on a 100 x 100
 grid with y running down. A path is `M x y` (where the pen goes down) followed by
 straight `L x y` and curved `Q cx cy x y` segments in the direction the pen moves, so
 the data records each stroke's order, start point and direction. `strokes.py` draws
@@ -87,7 +87,7 @@ that its diagrams are not yet drawn.
   `lower`, Ethiopic `orders`) is assigned in Unicode and lies in one of the blocks
   `scripts.json` lists for the writing system (an alphabet file maps to its writing
   system through the aliases in `study_resources.json`: `persian` to `arabic`,
-  `old-english` to `latin`, ...).
+  `old-english` and `italian` to `latin`, ...).
 - **Copy lines use only the inventory.** Every character of every copy line is a letter
   of the file (any form, practice item or `forms` entry), a listed mark or punctuation,
   whitespace, or decomposes (Unicode NFD) into such characters, so polytonic ἄ passes as
@@ -99,8 +99,8 @@ that its diagrams are not yet drawn.
 - **Letter counts against a cited standard.** `data/inventory_standards.json`
   (`hand-script.inventory-standards/1`) gives every file's standard inventory: `letters`,
   the count of the main table; `total`, the count of all tables where the standard
-  counts the supplement letters too (Bengali 50, Cherokee 86, Coptic 31, the kana 48,
-  Ogham 26); `forms_of`, main-table letters the standard counts as a form of another
+  counts the supplement letters too (Bengali 50, Cherokee 86, Coptic 31, Italian 32, the kana
+  48, Ogham 26); `forms_of`, main-table letters the standard counts as a form of another
   (Old English ᵹ, a form of g); and the `standard` and its `source`. No file may lack one.
 - **Duplicate code points, strictly.** A letter's forms include its Ethiopic `orders`,
   and forms are compared in Unicode NFC, so a precomposed letter and the same letter
@@ -180,6 +180,7 @@ Python 3.11's `unicodedata`; none of these ranges has changed since).
 | `hanzi` | Hanyu Pinyin (ISO 7098:2015); readings from Unihan kMandarin | none |
 | `hebrew` | SBL Handbook of Style, 2nd ed. (Atlanta: SBL Press, 2014): Hebrew, academic style | space |
 | `hiragana` | Modified Hepburn romanization (Kenkyusha's New Japanese-English Dictionary, 3rd ed., 1954) | none |
+| `italian` | Italian letters stand for themselves; the sound column gives standard Italian pronunciation in IPA after L. Canepari, Dizionario di pronuncia italiana (Bologna: Zanichelli, 1999), and the letter names follow L. Serianni, Grammatica italiana (Turin: UTET, 1988), chapter I | space |
 | `kangxi-radicals` | Hanyu Pinyin (ISO 7098:2015); readings from Unihan kMandarin (Unicode 14.0) | none |
 | `katakana` | Modified Hepburn romanization (Kenkyusha's New Japanese-English Dictionary, 3rd ed., 1954) | none |
 | `latin` | Latin letters stand for themselves; the sound column gives the restored classical pronunciation | space |

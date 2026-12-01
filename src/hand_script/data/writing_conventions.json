@@ -143,6 +143,276 @@
       ]
     },
     {
+      "id": "italian",
+      "title": "Italian",
+      "scripts": [
+        "italian"
+      ],
+      "numerals": [
+        {
+          "system": "Western digits",
+          "kind": "positional",
+          "signs": [
+            {
+              "glyph": "0",
+              "value": 0,
+              "name": "digit zero"
+            },
+            {
+              "glyph": "1",
+              "value": 1,
+              "name": "digit one"
+            },
+            {
+              "glyph": "2",
+              "value": 2,
+              "name": "digit two"
+            },
+            {
+              "glyph": "3",
+              "value": 3,
+              "name": "digit three"
+            },
+            {
+              "glyph": "4",
+              "value": 4,
+              "name": "digit four"
+            },
+            {
+              "glyph": "5",
+              "value": 5,
+              "name": "digit five"
+            },
+            {
+              "glyph": "6",
+              "value": 6,
+              "name": "digit six"
+            },
+            {
+              "glyph": "7",
+              "value": 7,
+              "name": "digit seven"
+            },
+            {
+              "glyph": "8",
+              "value": 8,
+              "name": "digit eight"
+            },
+            {
+              "glyph": "9",
+              "value": 9,
+              "name": "digit nine"
+            }
+          ],
+          "composition": "Decimal place value, most significant digit first. Italian writes the decimal separator as a comma and groups thousands with a full stop (3,14; 1.000.000). Handwritten 1 often has a long upstroke, and 7 is crossed so it cannot be read as 1.",
+          "examples": [
+            {
+              "written": "14",
+              "value": 14,
+              "how": "1 ten, 4 units"
+            },
+            {
+              "written": "1321",
+              "value": 1321,
+              "how": "the year Dante died: one thousand, three hundreds, two tens, one unit"
+            },
+            {
+              "written": "2026",
+              "value": 2026,
+              "how": "two thousands, no hundreds, two tens, six units"
+            }
+          ],
+          "modern": "The everyday numerals of Italian."
+        },
+        {
+          "system": "Roman numerals",
+          "kind": "roman",
+          "signs": [
+            {
+              "glyph": "I",
+              "value": 1,
+              "name": "one"
+            },
+            {
+              "glyph": "V",
+              "value": 5,
+              "name": "five"
+            },
+            {
+              "glyph": "X",
+              "value": 10,
+              "name": "ten"
+            },
+            {
+              "glyph": "L",
+              "value": 50,
+              "name": "fifty"
+            },
+            {
+              "glyph": "C",
+              "value": 100,
+              "name": "hundred"
+            },
+            {
+              "glyph": "D",
+              "value": 500,
+              "name": "five hundred"
+            },
+            {
+              "glyph": "M",
+              "value": 1000,
+              "name": "thousand"
+            }
+          ],
+          "composition": "As in Latin: additive from largest to smallest, with I, X and C subtracted from the next two larger signs (IV 4, IX 9, XL 40, XC 90, CD 400, CM 900). Italian reads a Roman numeral after a noun as an ordinal: canto III is il terzo canto.",
+          "examples": [
+            {
+              "written": "XIV",
+              "value": 14,
+              "how": "X 10 + IV 4: il XIV secolo, the 14th century (the Trecento)"
+            },
+            {
+              "written": "XXXIV",
+              "value": 34,
+              "how": "XXX 30 + IV 4: Inferno XXXIV, the last canto of the Inferno"
+            },
+            {
+              "written": "MCCC",
+              "value": 1300,
+              "how": "M 1000 + CCC 300: the year in which the Commedia is set"
+            }
+          ],
+          "modern": "Centuries (il XIX secolo), cantos and chapters, rulers and popes (Vittorio Emanuele II, Pio IX)."
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": ",",
+            "unicode": [
+              "COMMA"
+            ],
+            "use": "Virgola: the comma, also the decimal separator (3,14)."
+          },
+          {
+            "mark": ".",
+            "unicode": [
+              "FULL STOP"
+            ],
+            "use": "Punto: the full stop, also the thousands separator (1.000) and the separator in numeric dates (1.12.2026)."
+          },
+          {
+            "mark": ";",
+            "unicode": [
+              "SEMICOLON"
+            ],
+            "use": "Punto e virgola: a pause longer than the comma."
+          },
+          {
+            "mark": ":",
+            "unicode": [
+              "COLON"
+            ],
+            "use": "Due punti: introduces a list, an explanation or direct speech."
+          },
+          {
+            "mark": "?",
+            "unicode": [
+              "QUESTION MARK"
+            ],
+            "use": "Punto interrogativo, with no space before it."
+          },
+          {
+            "mark": "!",
+            "unicode": [
+              "EXCLAMATION MARK"
+            ],
+            "use": "Punto esclamativo, with no space before it."
+          },
+          {
+            "mark": "'",
+            "unicode": [
+              "APOSTROPHE"
+            ],
+            "use": "Apostrofo: marks an elided vowel, written with no space after it (l'amore, un'ora, ch'ascoltate); also a truncated imperative (da', fa')."
+          },
+          {
+            "mark": "’",
+            "unicode": [
+              "RIGHT SINGLE QUOTATION MARK"
+            ],
+            "use": "The typeset form of the apostrophe, the shape it takes in print."
+          },
+          {
+            "mark": "«",
+            "unicode": [
+              "LEFT-POINTING DOUBLE ANGLE QUOTATION MARK"
+            ],
+            "use": "Caporale (opening guillemet): opens a quotation or direct speech."
+          },
+          {
+            "mark": "»",
+            "unicode": [
+              "RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK"
+            ],
+            "use": "Caporale (closing guillemet): closes it."
+          },
+          {
+            "mark": "—",
+            "unicode": [
+              "EM DASH"
+            ],
+            "use": "Lineetta: introduces dialogue in much narrative prose, in place of guillemets."
+          }
+        ],
+        "spacing": "Words are separated by spaces. An elided word is joined to the next by the apostrophe with no space (l'anima). The written accent sits only on the final stressed vowel of a word of two or more syllables (città, perché) and on a few one-syllable words to tell them apart (è 'is' and e 'and', là 'there' and la 'the').",
+        "examples": [
+          {
+            "text": "l'anima, un'ora, ch'ascoltate",
+            "gloss": "the soul, an hour, who listen: elision with the apostrophe"
+          },
+          {
+            "text": "«Che fai?» disse.",
+            "gloss": "\"What are you doing?\" he said: speech in guillemets"
+          },
+          {
+            "text": "è, e; là, la",
+            "gloss": "is, and; there, the: the accent tells the one-syllable words apart"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Day, month, year. The first day of the month is the ordinal primo, written 1°; the others are cardinal numbers. Month and weekday names take a small initial. Numeric dates run day/month/year, with slashes or full stops. The centuries from the 13th on are also named by their hundreds: il Duecento, il Trecento (the 1300s), il Quattrocento.",
+        "examples": [
+          {
+            "written": "1° dicembre 2026",
+            "reading": "primo dicembre duemilaventisei",
+            "gloss": "1 December 2026"
+          },
+          {
+            "written": "martedì 1° dicembre 2026",
+            "reading": "martedì primo dicembre duemilaventisei",
+            "gloss": "Tuesday 1 December 2026"
+          },
+          {
+            "written": "25/12/2026",
+            "reading": "venticinque dicembre duemilaventisei",
+            "gloss": "25 December 2026"
+          },
+          {
+            "written": "il Trecento",
+            "reading": "il Trecento",
+            "gloss": "the 14th century (the 1300s)"
+          }
+        ]
+      },
+      "sources": [
+        "Luca Serianni, Grammatica italiana: italiano comune e lingua letteraria (Turin: UTET, 1988): numerals, punctuation, the apostrophe and the accent",
+        "Dizionario d'ortografia e di pronunzia (DOP), ed. B. Migliorini, C. Tagliavini and P. Fiorelli (Turin: ERI, 1969): the written accent",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Basic Latin (U+0000-U+007F), Latin-1 Supplement (U+0080-U+00FF) and General Punctuation (U+2000-U+206F)"
+      ]
+    },
+    {
       "id": "old-english",
       "title": "Old English (insular)",
       "scripts": [
