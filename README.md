@@ -111,6 +111,9 @@ and deterministic printable A4 HTML handwriting sheets.
     checks: Unicode code points assigned and inside the script's blocks, no duplicate
     letters, copy lines written only with the file's inventory and listed punctuation,
     and one glossed word per word of each line.
+  - `strokes.py`: Numbered stroke-order diagrams drawn as inline SVG from a letter's
+    `stroke_paths` (start dot, number, arrowhead for every stroke), and the
+    *not yet drawn* marks for the rest.
   - `sheets.py`: Printable HTML practice sheets — letter sheets and line-copy sheets per alphabet file, a forms sheet (`<id>-forms.html`) for each file with a `forms` table, and the family-tree sheet (`<id>-family-tree.html`) generated from a `descent` table.
   - `unicode_inspect.py`: Pure-stdlib `unicodedata` grapheme cluster and combining-mark inspector (Greek polytonic diacritics, Hebrew niqqud, Arabic harakat, Devanagari matras/virama).
   - `curriculum.py`: Comparative language map and staged linguistics meta-canon queries.
@@ -125,7 +128,7 @@ and deterministic printable A4 HTML handwriting sheets.
   - `study_resources.py`: Digital-exemplar and paper-source registry with citation formatting and coverage check.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
 - `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), the numerals, punctuation and dates sheet for every file (`<id>-conventions.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), and the data quality of every alphabet file (`test_data_quality.py`).
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), and the stroke-order diagrams and their data (`test_strokes.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -159,6 +162,16 @@ and deterministic printable A4 HTML handwriting sheets.
 .venv/bin/hand-script packet greek --out packets
 .venv/bin/hand-script packet all --date 2026-11-18
 ```
+
+Letter sheets show a numbered stroke-order diagram above each letter's practice rows:
+the strokes in writing order, a dot and number where each starts and an arrow the way it
+runs. They are drawn from `stroke_paths` in the data file (one path per stroke on a
+100 x 100 grid; see `docs/alphabet-data-schema.md`), only where the standard order is
+well established: so far the 46 katakana (Japanese school order) and the Hangul jamo,
+double consonants, compound vowels and final clusters (Korean school order: top to
+bottom, left to right). Letters of those files without a recorded order (ヰ ヱ, ㆁ, the
+syllable blocks) are marked *not yet drawn*, and the sheets of every other script say
+that their diagrams are not yet drawn.
 
 ## Printable workbook
 
@@ -497,10 +510,10 @@ Run the same checks locally before changing code:
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
-.venv/bin/pytest  # 230 tests
+.venv/bin/pytest  # 243 tests
 ```
 
-Last verified locally on one interpreter (229 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+Last verified locally on one interpreter (242 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public

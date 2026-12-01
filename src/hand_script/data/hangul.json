@@ -7,6 +7,7 @@
   "reason": "Korean featural alphabet promulgated by King Sejong (Hunminjeongeum, 1446): 14 basic consonants and 10 basic vowels, built into square syllable blocks. Letter names are the South Korean ones.",
   "translit_system": "Revised Romanization of Korean (Ministry of Culture and Tourism, Republic of Korea, 2000)",
   "word_division": "space",
+  "stroke_source": "standard stroke order for Hangul jamo (top to bottom, left to right, as taught in Korean primary schools); compound letters are drawn as their parts in order; the syllable blocks and ㆁ are not drawn",
   "letters": [
     {
       "upper": "",
@@ -15,6 +16,9 @@
       "sound": "g / k",
       "translit": "g / k",
       "formation": "Basic consonant: the root of the tongue closing the throat (Hunminjeongeum Haerye, 1446).",
+      "stroke_paths": [
+        "M18 22 L78 22 Q78 60 55 85"
+      ],
       "practice": [
         "ㄱ"
       ]
@@ -26,6 +30,9 @@
       "sound": "n",
       "translit": "n",
       "formation": "Basic consonant: the tongue touching the ridge behind the upper teeth (Haerye, 1446).",
+      "stroke_paths": [
+        "M22 15 L22 80 L85 80"
+      ],
       "practice": [
         "ㄴ"
       ]
@@ -37,6 +44,10 @@
       "sound": "d / t",
       "translit": "d / t",
       "formation": "ㄴ with a stroke added on top, for a stronger sound (Haerye, 1446).",
+      "stroke_paths": [
+        "M20 20 L82 20",
+        "M20 20 L20 80 L85 80"
+      ],
       "practice": [
         "ㄷ"
       ]
@@ -48,6 +59,11 @@
       "sound": "r / l",
       "translit": "r / l",
       "formation": "A shape of its own, not made by adding strokes, for the flap of the tongue (Haerye, 1446).",
+      "stroke_paths": [
+        "M18 15 L80 15 L80 48",
+        "M18 48 L80 48",
+        "M18 48 L18 85 L85 85"
+      ],
       "practice": [
         "ㄹ"
       ]
@@ -59,6 +75,11 @@
       "sound": "m",
       "translit": "m",
       "formation": "Basic consonant: the shape of the mouth (Haerye, 1446).",
+      "stroke_paths": [
+        "M20 18 L20 82",
+        "M20 18 L80 18 L80 82",
+        "M20 82 L80 82"
+      ],
       "practice": [
         "ㅁ"
       ]
@@ -70,6 +91,12 @@
       "sound": "b / p",
       "translit": "b / p",
       "formation": "ㅁ with strokes added, for a stronger sound (Haerye, 1446).",
+      "stroke_paths": [
+        "M22 12 L22 85",
+        "M78 12 L78 85",
+        "M22 45 L78 45",
+        "M22 85 L78 85"
+      ],
       "practice": [
         "ㅂ"
       ]
@@ -81,6 +108,10 @@
       "sound": "s",
       "translit": "s",
       "formation": "Basic consonant: the shape of a tooth (Haerye, 1446).",
+      "stroke_paths": [
+        "M50 12 Q42 55 12 88",
+        "M47 45 Q65 72 88 88"
+      ],
       "practice": [
         "ㅅ"
       ]
@@ -92,6 +123,9 @@
       "sound": "silent as initial; ng as final",
       "translit": "(none as an initial) / ng",
       "formation": "Basic consonant: the shape of the throat (Haerye, 1446).",
+      "stroke_paths": [
+        "M50 15 Q15 15 15 50 Q15 85 50 85 Q85 85 85 50 Q85 15 50 15"
+      ],
       "practice": [
         "ㅇ"
       ]
@@ -103,6 +137,10 @@
       "sound": "j",
       "translit": "j",
       "formation": "ㅅ with a stroke added on top (Haerye, 1446).",
+      "stroke_paths": [
+        "M18 18 L80 18 Q55 60 12 88",
+        "M50 45 Q68 72 88 88"
+      ],
       "practice": [
         "ㅈ"
       ]
@@ -114,6 +152,11 @@
       "sound": "ch",
       "translit": "ch",
       "formation": "ㅈ with a further stroke on top, for the aspirated sound (Haerye, 1446).",
+      "stroke_paths": [
+        "M50 4 L50 16",
+        "M18 26 L80 26 Q55 64 12 90",
+        "M50 52 Q68 76 88 90"
+      ],
       "practice": [
         "ㅊ"
       ]
@@ -125,6 +168,10 @@
       "sound": "k (aspirated)",
       "translit": "k",
       "formation": "ㄱ with a stroke added, for the aspirated sound (Haerye, 1446).",
+      "stroke_paths": [
+        "M18 20 L78 20 Q78 60 55 85",
+        "M22 50 L78 50"
+      ],
       "practice": [
         "ㅋ"
       ]
@@ -136,6 +183,11 @@
       "sound": "t (aspirated)",
       "translit": "t",
       "formation": "ㄷ with a stroke added, for the aspirated sound (Haerye, 1446).",
+      "stroke_paths": [
+        "M20 18 L82 18",
+        "M20 48 L80 48",
+        "M20 18 L20 82 L85 82"
+      ],
       "practice": [
         "ㅌ"
       ]
@@ -147,6 +199,12 @@
       "sound": "p (aspirated)",
       "translit": "p",
       "formation": "ㅂ reshaped with added strokes, for the aspirated sound (Haerye, 1446).",
+      "stroke_paths": [
+        "M15 18 L85 18",
+        "M35 18 L35 80",
+        "M65 18 L65 80",
+        "M12 80 L88 80"
+      ],
       "practice": [
         "ㅍ"
       ]
@@ -158,6 +216,11 @@
       "sound": "h",
       "translit": "h",
       "formation": "ㅇ with strokes added on top, by way of the obsolete ㆆ (Haerye, 1446).",
+      "stroke_paths": [
+        "M50 4 L50 16",
+        "M18 26 L82 26",
+        "M50 40 Q25 40 25 64 Q25 88 50 88 Q75 88 75 64 Q75 40 50 40"
+      ],
       "practice": [
         "ㅎ"
       ]
@@ -169,6 +232,10 @@
       "sound": "a",
       "translit": "a",
       "formation": "ㅣ with the dot of heaven (now a short stroke) on its right (Haerye, 1446).",
+      "stroke_paths": [
+        "M40 8 L40 92",
+        "M40 48 L75 48"
+      ],
       "practice": [
         "ㅏ"
       ]
@@ -180,6 +247,11 @@
       "sound": "ya",
       "translit": "ya",
       "formation": "ㅣ with two dots (now short strokes) on its right (Haerye, 1446).",
+      "stroke_paths": [
+        "M40 8 L40 92",
+        "M40 35 L75 35",
+        "M40 62 L75 62"
+      ],
       "practice": [
         "ㅑ"
       ]
@@ -191,6 +263,10 @@
       "sound": "eo (open o, as in 'cot')",
       "translit": "eo",
       "formation": "ㅣ with the dot (now a short stroke) on its left (Haerye, 1446).",
+      "stroke_paths": [
+        "M25 48 L60 48",
+        "M60 8 L60 92"
+      ],
       "practice": [
         "ㅓ"
       ]
@@ -202,6 +278,11 @@
       "sound": "yeo",
       "translit": "yeo",
       "formation": "ㅣ with two dots (now short strokes) on its left (Haerye, 1446).",
+      "stroke_paths": [
+        "M25 35 L60 35",
+        "M25 62 L60 62",
+        "M60 8 L60 92"
+      ],
       "practice": [
         "ㅕ"
       ]
@@ -213,6 +294,10 @@
       "sound": "o",
       "translit": "o",
       "formation": "ㅡ with the dot (now a short stroke) above it (Haerye, 1446).",
+      "stroke_paths": [
+        "M50 30 L50 62",
+        "M10 62 L90 62"
+      ],
       "practice": [
         "ㅗ"
       ]
@@ -224,6 +309,11 @@
       "sound": "yo",
       "translit": "yo",
       "formation": "ㅡ with two dots (now short strokes) above it (Haerye, 1446).",
+      "stroke_paths": [
+        "M35 30 L35 62",
+        "M65 30 L65 62",
+        "M10 62 L90 62"
+      ],
       "practice": [
         "ㅛ"
       ]
@@ -235,6 +325,10 @@
       "sound": "u",
       "translit": "u",
       "formation": "ㅡ with the dot (now a short stroke) below it (Haerye, 1446).",
+      "stroke_paths": [
+        "M10 38 L90 38",
+        "M50 38 L50 75"
+      ],
       "practice": [
         "ㅜ"
       ]
@@ -246,6 +340,11 @@
       "sound": "yu",
       "translit": "yu",
       "formation": "ㅡ with two dots (now short strokes) below it (Haerye, 1446).",
+      "stroke_paths": [
+        "M10 38 L90 38",
+        "M35 38 L35 75",
+        "M65 38 L65 75"
+      ],
       "practice": [
         "ㅠ"
       ]
@@ -257,6 +356,9 @@
       "sound": "eu (unrounded u)",
       "translit": "eu",
       "formation": "Basic vowel: a flat stroke, for earth (Haerye, 1446).",
+      "stroke_paths": [
+        "M10 50 L90 50"
+      ],
       "practice": [
         "ㅡ"
       ]
@@ -268,6 +370,9 @@
       "sound": "i",
       "translit": "i",
       "formation": "Basic vowel: an upright stroke, for man (Haerye, 1446).",
+      "stroke_paths": [
+        "M50 8 L50 92"
+      ],
       "practice": [
         "ㅣ"
       ]
@@ -284,6 +389,10 @@
           "sound": "kk (tense)",
           "translit": "kk",
           "formation": "ㄱ written twice side by side, for the tense sound.",
+          "stroke_paths": [
+            "M9 22 L41 22 Q41 60 29 85",
+            "M57 22 L89 22 Q89 60 77 85"
+          ],
           "practice": [
             "ㄲ"
           ]
@@ -295,6 +404,12 @@
           "sound": "tt (tense)",
           "translit": "tt",
           "formation": "ㄷ written twice side by side, for the tense sound.",
+          "stroke_paths": [
+            "M10 20 L43 20",
+            "M10 20 L10 80 L44 80",
+            "M58 20 L91 20",
+            "M58 20 L58 80 L92 80"
+          ],
           "practice": [
             "ㄸ"
           ]
@@ -306,6 +421,16 @@
           "sound": "pp (tense)",
           "translit": "pp",
           "formation": "ㅂ written twice side by side, for the tense sound.",
+          "stroke_paths": [
+            "M11 12 L11 85",
+            "M41 12 L41 85",
+            "M11 45 L41 45",
+            "M11 85 L41 85",
+            "M59 12 L59 85",
+            "M89 12 L89 85",
+            "M59 45 L89 45",
+            "M59 85 L89 85"
+          ],
           "practice": [
             "ㅃ"
           ]
@@ -317,6 +442,12 @@
           "sound": "ss (tense)",
           "translit": "ss",
           "formation": "ㅅ written twice side by side, for the tense sound.",
+          "stroke_paths": [
+            "M26 12 Q22 55 6 88",
+            "M24 45 Q34 72 46 88",
+            "M74 12 Q70 55 54 88",
+            "M72 45 Q82 72 94 88"
+          ],
           "practice": [
             "ㅆ"
           ]
@@ -328,6 +459,12 @@
           "sound": "jj (tense)",
           "translit": "jj",
           "formation": "ㅈ written twice side by side, for the tense sound.",
+          "stroke_paths": [
+            "M9 18 L42 18 Q29 60 6 88",
+            "M26 45 Q35 72 46 88",
+            "M57 18 L90 18 Q77 60 54 88",
+            "M74 45 Q83 72 94 88"
+          ],
           "practice": [
             "ㅉ"
           ]
@@ -339,6 +476,11 @@
           "sound": "ae = ㅏ + ㅣ",
           "translit": "ae",
           "formation": "Compound vowel: ㅏ + ㅣ written as one vowel.",
+          "stroke_paths": [
+            "M28 8 L28 92",
+            "M28 48 L52 48",
+            "M70 8 L70 92"
+          ],
           "practice": [
             "ㅐ"
           ]
@@ -350,6 +492,12 @@
           "sound": "yae = ㅑ + ㅣ",
           "translit": "yae",
           "formation": "Compound vowel: ㅑ + ㅣ written as one vowel.",
+          "stroke_paths": [
+            "M28 8 L28 92",
+            "M28 35 L52 35",
+            "M28 62 L52 62",
+            "M70 8 L70 92"
+          ],
           "practice": [
             "ㅒ"
           ]
@@ -361,6 +509,11 @@
           "sound": "e = ㅓ + ㅣ",
           "translit": "e",
           "formation": "Compound vowel: ㅓ + ㅣ written as one vowel.",
+          "stroke_paths": [
+            "M18 48 L42 48",
+            "M42 8 L42 92",
+            "M70 8 L70 92"
+          ],
           "practice": [
             "ㅔ"
           ]
@@ -372,6 +525,12 @@
           "sound": "ye = ㅕ + ㅣ",
           "translit": "ye",
           "formation": "Compound vowel: ㅕ + ㅣ written as one vowel.",
+          "stroke_paths": [
+            "M18 35 L42 35",
+            "M18 62 L42 62",
+            "M42 8 L42 92",
+            "M70 8 L70 92"
+          ],
           "practice": [
             "ㅖ"
           ]
@@ -383,6 +542,12 @@
           "sound": "wa = ㅗ + ㅏ",
           "translit": "wa",
           "formation": "Compound vowel: ㅗ + ㅏ written as one vowel.",
+          "stroke_paths": [
+            "M32 30 L32 62",
+            "M6 62 L58 62",
+            "M67 8 L67 92",
+            "M67 48 L86 48"
+          ],
           "practice": [
             "ㅘ"
           ]
@@ -394,6 +559,13 @@
           "sound": "wae = ㅗ + ㅐ",
           "translit": "wae",
           "formation": "Compound vowel: ㅗ + ㅐ written as one vowel.",
+          "stroke_paths": [
+            "M28 30 L28 62",
+            "M6 62 L50 62",
+            "M48 8 L48 92",
+            "M48 48 L64 48",
+            "M75 8 L75 92"
+          ],
           "practice": [
             "ㅙ"
           ]
@@ -405,6 +577,11 @@
           "sound": "oe = ㅗ + ㅣ",
           "translit": "oe",
           "formation": "Compound vowel: ㅗ + ㅣ written as one vowel.",
+          "stroke_paths": [
+            "M32 30 L32 62",
+            "M6 62 L58 62",
+            "M72 8 L72 92"
+          ],
           "practice": [
             "ㅚ"
           ]
@@ -416,6 +593,12 @@
           "sound": "wo = ㅜ + ㅓ",
           "translit": "wo",
           "formation": "Compound vowel: ㅜ + ㅓ written as one vowel.",
+          "stroke_paths": [
+            "M6 38 L58 38",
+            "M32 38 L32 75",
+            "M55 48 L76 48",
+            "M76 8 L76 92"
+          ],
           "practice": [
             "ㅝ"
           ]
@@ -427,6 +610,13 @@
           "sound": "we = ㅜ + ㅔ",
           "translit": "we",
           "formation": "Compound vowel: ㅜ + ㅔ written as one vowel.",
+          "stroke_paths": [
+            "M6 38 L50 38",
+            "M28 38 L28 75",
+            "M38 48 L55 48",
+            "M55 8 L55 92",
+            "M75 8 L75 92"
+          ],
           "practice": [
             "ㅞ"
           ]
@@ -438,6 +628,11 @@
           "sound": "wi = ㅜ + ㅣ",
           "translit": "wi",
           "formation": "Compound vowel: ㅜ + ㅣ written as one vowel.",
+          "stroke_paths": [
+            "M6 38 L58 38",
+            "M32 38 L32 75",
+            "M72 8 L72 92"
+          ],
           "practice": [
             "ㅟ"
           ]
@@ -449,6 +644,10 @@
           "sound": "ui = ㅡ + ㅣ",
           "translit": "ui",
           "formation": "Compound vowel: ㅡ + ㅣ written as one vowel.",
+          "stroke_paths": [
+            "M6 50 L58 50",
+            "M72 8 L72 92"
+          ],
           "practice": [
             "ㅢ"
           ]
@@ -581,6 +780,9 @@
           "sound": "a vowel of Middle Korean, probably /ʌ/; lost from the language",
           "translit": "o",
           "formation": "Basic vowel: a dot, for heaven; the dot in ㅏ ㅓ ㅗ ㅜ is the same sign (Haerye, 1446). Dropped from spelling in 1933.",
+          "stroke_paths": [
+            "M44 44 L56 56"
+          ],
           "practice": [
             "ㆍ"
           ]
@@ -592,6 +794,10 @@
           "sound": "ㆍ followed by i, in Middle Korean",
           "translit": "oy",
           "formation": "ㆍ followed by ㅣ, written as one vowel.",
+          "stroke_paths": [
+            "M26 44 L34 56",
+            "M70 8 L70 92"
+          ],
           "practice": [
             "ㆎ"
           ]
@@ -614,6 +820,15 @@
           "sound": "final l (or p), as in 여덟 'eight'",
           "translit": "lb (written; pronounced l, as in 여덟 yeodeol)",
           "formation": "ㄹ and ㅂ written side by side as one final consonant.",
+          "stroke_paths": [
+            "M9 15 L42 15 L42 48",
+            "M9 48 L42 48",
+            "M9 48 L9 85 L44 85",
+            "M59 12 L59 85",
+            "M89 12 L89 85",
+            "M59 45 L89 45",
+            "M59 85 L89 85"
+          ],
           "practice": [
             "ㄼ"
           ]
@@ -625,6 +840,14 @@
           "sound": "final p, as in 없다 'not exist'",
           "translit": "ps (written; pronounced p, as in 없다 eopda)",
           "formation": "ㅂ and ㅅ written side by side as one final consonant.",
+          "stroke_paths": [
+            "M11 12 L11 85",
+            "M41 12 L41 85",
+            "M11 45 L41 45",
+            "M11 85 L41 85",
+            "M74 12 Q70 55 54 88",
+            "M72 45 Q82 72 94 88"
+          ],
           "practice": [
             "ㅄ"
           ]

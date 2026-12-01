@@ -7,6 +7,7 @@
   "reason": "Kana: the basic 46 angular syllables, used for loanwords and emphasis, and in older texts for glosses and reading marks. Same sounds as hiragana.",
   "translit_system": "Modified Hepburn romanization (Kenkyusha's New Japanese-English Dictionary, 3rd ed., 1954)",
   "word_division": "none",
+  "stroke_source": "standard school stroke order for katakana (Japanese Ministry of Education primary-school teaching); ヰ and ヱ, outside the modern set, are not drawn",
   "letters": [
     {
       "upper": "",
@@ -15,6 +16,10 @@
       "sound": "a",
       "translit": "a",
       "formation": "Abbreviated from the man'yōgana 阿, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M15 18 L85 18 Q78 40 62 50",
+        "M50 34 Q50 70 24 90"
+      ],
       "practice": [
         "ア"
       ]
@@ -26,6 +31,10 @@
       "sound": "i",
       "translit": "i",
       "formation": "Abbreviated from the man'yōgana 伊, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M78 12 Q55 45 15 60",
+        "M55 38 L55 92"
+      ],
       "practice": [
         "イ"
       ]
@@ -37,6 +46,11 @@
       "sound": "u",
       "translit": "u",
       "formation": "Abbreviated from the man'yōgana 宇, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M50 8 L50 22",
+        "M18 28 L18 48",
+        "M18 28 L82 28 Q80 65 45 92"
+      ],
       "practice": [
         "ウ"
       ]
@@ -48,6 +62,11 @@
       "sound": "e",
       "translit": "e",
       "formation": "Abbreviated from the man'yōgana 江, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M22 22 L78 22",
+        "M50 22 L50 80",
+        "M12 80 L88 80"
+      ],
       "practice": [
         "エ"
       ]
@@ -59,6 +78,11 @@
       "sound": "o",
       "translit": "o",
       "formation": "Abbreviated from the man'yōgana 於, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M15 32 L85 32",
+        "M60 10 L60 85 L50 79",
+        "M58 36 Q40 62 15 75"
+      ],
       "practice": [
         "オ"
       ]
@@ -70,6 +94,10 @@
       "sound": "ka",
       "translit": "ka",
       "formation": "Abbreviated from the man'yōgana 加, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M18 32 L80 32 Q80 70 62 88 L55 82",
+        "M48 10 Q46 60 18 90"
+      ],
       "practice": [
         "カ"
       ]
@@ -81,6 +109,11 @@
       "sound": "ki",
       "translit": "ki",
       "formation": "Abbreviated from the man'yōgana 幾, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M20 32 L78 28",
+        "M12 55 L88 50",
+        "M42 10 L58 92"
+      ],
       "practice": [
         "キ"
       ]
@@ -92,6 +125,10 @@
       "sound": "ku",
       "translit": "ku",
       "formation": "Abbreviated from the man'yōgana 久, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M42 10 Q35 35 15 50",
+        "M38 22 L80 22 Q75 65 30 92"
+      ],
       "practice": [
         "ク"
       ]
@@ -103,6 +140,11 @@
       "sound": "ke",
       "translit": "ke",
       "formation": "Abbreviated from the man'yōgana 介, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M35 10 Q28 35 12 50",
+        "M26 32 L88 32",
+        "M62 32 Q60 70 30 92"
+      ],
       "practice": [
         "ケ"
       ]
@@ -114,6 +156,10 @@
       "sound": "ko",
       "translit": "ko",
       "formation": "Abbreviated from the man'yōgana 己, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M20 22 L80 22 L80 78",
+        "M20 78 L80 78"
+      ],
       "practice": [
         "コ"
       ]
@@ -125,6 +171,11 @@
       "sound": "sa",
       "translit": "sa",
       "formation": "Abbreviated from the man'yōgana 散, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M10 35 L90 35",
+        "M32 15 L32 60",
+        "M68 12 L68 55 Q66 80 40 92"
+      ],
       "practice": [
         "サ"
       ]
@@ -136,6 +187,11 @@
       "sound": "shi",
       "translit": "shi",
       "formation": "Abbreviated from the man'yōgana 之, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M18 18 L35 28",
+        "M12 42 L30 52",
+        "M15 88 Q60 70 85 25"
+      ],
       "practice": [
         "シ"
       ]
@@ -147,6 +203,10 @@
       "sound": "su",
       "translit": "su",
       "formation": "Abbreviated from the man'yōgana 須, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M20 20 L78 20 Q60 65 15 88",
+        "M55 55 L85 85"
+      ],
       "practice": [
         "ス"
       ]
@@ -158,6 +218,10 @@
       "sound": "se",
       "translit": "se",
       "formation": "Abbreviated from the man'yōgana 世, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M10 42 L85 36 Q82 48 70 56",
+        "M35 12 L35 80 Q36 88 50 88 L85 88"
+      ],
       "practice": [
         "セ"
       ]
@@ -169,6 +233,10 @@
       "sound": "so",
       "translit": "so",
       "formation": "Abbreviated from the man'yōgana 曽, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M20 22 L35 45",
+        "M82 15 Q70 65 25 90"
+      ],
       "practice": [
         "ソ"
       ]
@@ -180,6 +248,11 @@
       "sound": "ta",
       "translit": "ta",
       "formation": "Abbreviated from the man'yōgana 多, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M42 8 Q35 30 12 48",
+        "M38 20 L80 20 Q75 65 30 92",
+        "M32 46 L68 62"
+      ],
       "practice": [
         "タ"
       ]
@@ -191,6 +264,11 @@
       "sound": "chi",
       "translit": "chi",
       "formation": "Abbreviated from the man'yōgana 千, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M75 10 Q55 18 28 22",
+        "M12 45 L88 45",
+        "M50 22 L50 65 Q48 82 28 92"
+      ],
       "practice": [
         "チ"
       ]
@@ -202,6 +280,11 @@
       "sound": "tsu",
       "translit": "tsu",
       "formation": "Abbreviated from the man'yōgana 川, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M15 25 L25 45",
+        "M40 20 L50 40",
+        "M85 20 Q75 65 30 92"
+      ],
       "practice": [
         "ツ"
       ]
@@ -213,6 +296,11 @@
       "sound": "te",
       "translit": "te",
       "formation": "Abbreviated from the man'yōgana 天, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M25 15 L75 15",
+        "M12 40 L88 40",
+        "M50 40 Q50 70 30 90"
+      ],
       "practice": [
         "テ"
       ]
@@ -224,6 +312,10 @@
       "sound": "to",
       "translit": "to",
       "formation": "Abbreviated from the man'yōgana 止, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M40 10 L40 90",
+        "M40 45 L72 62"
+      ],
       "practice": [
         "ト"
       ]
@@ -235,6 +327,10 @@
       "sound": "na",
       "translit": "na",
       "formation": "Abbreviated from the man'yōgana 奈, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M10 38 L90 38",
+        "M55 10 L55 55 Q52 80 25 92"
+      ],
       "practice": [
         "ナ"
       ]
@@ -246,6 +342,10 @@
       "sound": "ni",
       "translit": "ni",
       "formation": "Abbreviated from the man'yōgana 二, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M25 30 L75 30",
+        "M12 75 L88 75"
+      ],
       "practice": [
         "ニ"
       ]
@@ -257,6 +357,10 @@
       "sound": "nu",
       "translit": "nu",
       "formation": "Abbreviated from the man'yōgana 奴, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M20 20 L80 20 Q65 65 15 90",
+        "M30 45 L80 85"
+      ],
       "practice": [
         "ヌ"
       ]
@@ -268,6 +372,12 @@
       "sound": "ne",
       "translit": "ne",
       "formation": "Abbreviated from the man'yōgana 祢, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M48 8 L52 20",
+        "M18 28 L78 28 Q55 55 15 72",
+        "M50 48 L50 92",
+        "M62 55 L82 72"
+      ],
       "practice": [
         "ネ"
       ]
@@ -279,6 +389,9 @@
       "sound": "no",
       "translit": "no",
       "formation": "Abbreviated from the man'yōgana 乃, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M78 12 Q60 65 18 90"
+      ],
       "practice": [
         "ノ"
       ]
@@ -290,6 +403,10 @@
       "sound": "ha",
       "translit": "ha",
       "formation": "Abbreviated from the man'yōgana 八, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M38 25 Q30 55 10 80",
+        "M60 25 Q72 55 90 78"
+      ],
       "practice": [
         "ハ"
       ]
@@ -301,6 +418,10 @@
       "sound": "hi",
       "translit": "hi",
       "formation": "Abbreviated from the man'yōgana 比, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M28 42 L72 34",
+        "M28 12 L28 78 Q30 88 45 88 L82 88"
+      ],
       "practice": [
         "ヒ"
       ]
@@ -312,6 +433,9 @@
       "sound": "fu",
       "translit": "fu",
       "formation": "Abbreviated from the man'yōgana 不, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M18 20 L82 20 Q75 65 25 90"
+      ],
       "practice": [
         "フ"
       ]
@@ -323,6 +447,9 @@
       "sound": "he",
       "translit": "he",
       "formation": "Abbreviated from the man'yōgana 部, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M10 62 L38 32 L90 78"
+      ],
       "practice": [
         "ヘ"
       ]
@@ -334,6 +461,12 @@
       "sound": "ho",
       "translit": "ho",
       "formation": "Abbreviated from the man'yōgana 保, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M12 35 L88 35",
+        "M50 10 L50 90 L42 84",
+        "M30 55 L15 75",
+        "M70 55 L85 75"
+      ],
       "practice": [
         "ホ"
       ]
@@ -345,6 +478,10 @@
       "sound": "ma",
       "translit": "ma",
       "formation": "Abbreviated from the man'yōgana 末, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M12 22 L85 22 Q70 50 45 62",
+        "M38 55 L60 85"
+      ],
       "practice": [
         "マ"
       ]
@@ -356,6 +493,11 @@
       "sound": "mi",
       "translit": "mi",
       "formation": "Abbreviated from the man'yōgana 三, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M25 15 L75 28",
+        "M28 42 L72 55",
+        "M22 70 L80 88"
+      ],
       "practice": [
         "ミ"
       ]
@@ -367,6 +509,10 @@
       "sound": "mu",
       "translit": "mu",
       "formation": "Abbreviated from the man'yōgana 牟, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M45 12 L18 80 L80 72",
+        "M65 55 L82 85"
+      ],
       "practice": [
         "ム"
       ]
@@ -378,6 +524,10 @@
       "sound": "me",
       "translit": "me",
       "formation": "Abbreviated from the man'yōgana 女, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M78 12 Q65 60 15 90",
+        "M28 38 L82 82"
+      ],
       "practice": [
         "メ"
       ]
@@ -389,6 +539,11 @@
       "sound": "mo",
       "translit": "mo",
       "formation": "Abbreviated from the man'yōgana 毛, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M20 20 L80 20",
+        "M10 45 L90 45",
+        "M45 20 L45 78 Q46 88 60 88 L85 88"
+      ],
       "practice": [
         "モ"
       ]
@@ -400,6 +555,10 @@
       "sound": "ya",
       "translit": "ya",
       "formation": "Abbreviated from the man'yōgana 也, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M10 40 L88 30 Q80 42 65 50",
+        "M32 12 L50 90"
+      ],
       "practice": [
         "ヤ"
       ]
@@ -411,6 +570,10 @@
       "sound": "yu",
       "translit": "yu",
       "formation": "Abbreviated from the man'yōgana 由, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M20 30 L75 30 L75 75",
+        "M10 75 L90 75"
+      ],
       "practice": [
         "ユ"
       ]
@@ -422,6 +585,11 @@
       "sound": "yo",
       "translit": "yo",
       "formation": "Abbreviated from the man'yōgana 与, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M20 18 L78 18 L78 85",
+        "M22 50 L78 50",
+        "M20 85 L78 85"
+      ],
       "practice": [
         "ヨ"
       ]
@@ -433,6 +601,10 @@
       "sound": "ra",
       "translit": "ra",
       "formation": "Abbreviated from the man'yōgana 良, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M25 15 L75 15",
+        "M18 40 L80 40 Q75 72 35 92"
+      ],
       "practice": [
         "ラ"
       ]
@@ -444,6 +616,10 @@
       "sound": "ri",
       "translit": "ri",
       "formation": "Abbreviated from the man'yōgana 利, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M30 15 L30 60",
+        "M70 10 L70 55 Q68 80 40 92"
+      ],
       "practice": [
         "リ"
       ]
@@ -455,6 +631,10 @@
       "sound": "ru",
       "translit": "ru",
       "formation": "Abbreviated from the man'yōgana 流, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M35 15 Q35 60 12 88",
+        "M58 12 L58 85 L88 55"
+      ],
       "practice": [
         "ル"
       ]
@@ -466,6 +646,9 @@
       "sound": "re",
       "translit": "re",
       "formation": "Abbreviated from the man'yōgana 礼, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M28 12 L28 85 L85 50"
+      ],
       "practice": [
         "レ"
       ]
@@ -477,6 +660,11 @@
       "sound": "ro",
       "translit": "ro",
       "formation": "Abbreviated from the man'yōgana 呂, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M20 20 L20 82",
+        "M20 20 L80 20 L80 82",
+        "M20 80 L80 80"
+      ],
       "practice": [
         "ロ"
       ]
@@ -488,6 +676,10 @@
       "sound": "wa",
       "translit": "wa",
       "formation": "Abbreviated from the man'yōgana 和, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M20 20 L20 45",
+        "M20 20 L80 20 Q75 65 35 90"
+      ],
       "practice": [
         "ワ"
       ]
@@ -499,6 +691,11 @@
       "sound": "wo",
       "translit": "o",
       "formation": "Abbreviated from the man'yōgana 乎, the kanji once written for this syllable: a part of it, or the whole character pared down.",
+      "stroke_paths": [
+        "M18 20 L80 20",
+        "M18 48 L78 48",
+        "M80 20 Q75 65 30 90"
+      ],
       "practice": [
         "ヲ"
       ]
@@ -510,6 +707,10 @@
       "sound": "n",
       "translit": "n",
       "formation": "Origin uncertain: usually explained as a mark first used for the syllabic nasal.",
+      "stroke_paths": [
+        "M18 22 L35 35",
+        "M18 88 Q60 70 85 25"
+      ],
       "practice": [
         "ン"
       ]
