@@ -43,6 +43,7 @@ and deterministic printable A4 HTML handwriting sheets.
   - `scripts.py`: Writing-system catalog and `check_interference` analyzer (flags concurrent lookalike bicameral scripts, concurrent initial RTL abjads, and concurrency-cap overruns while marking numerical thresholds heuristic); also the alphabet-data loader (`available()` / `load()`) for the sheets, log, and packet commands.
   - `log.py`: Append-only JSONL practice log (`make_entry` / `append` / `read` / `summarize`), streaks, and daily-minimum tracking.
   - `packet.py`: Weekly practice packet builder (progress summary from the log plus 7 days of drills graded by minutes logged).
+  - `report.py`: Read-only progress report from the practice log. It covers streaks, minutes and estimated pages per script, scripts not practised in the last 14 days, and a suggested next week built from the least-practised scripts. It reads the log through `log.read` only and refuses to write its page over the log.
   - `daily.py`: Daily copy-and-translate page, deterministic from the date: one founding-text passage in one script (rotating through every alphabet data file), ruled copy lines, three recall prompts from 1, 3 and 7 days earlier, and a fold-under answer side with the transliteration, gloss and recall answers.
   - `sheets.py`: Printable HTML practice sheets — letter sheets and line-copy sheets per alphabet file.
   - `unicode_inspect.py`: Pure-stdlib `unicodedata` grapheme cluster and combining-mark inspector (Greek polytonic diacritics, Hebrew niqqud, Arabic harakat, Devanagari matras/virama).
@@ -57,7 +58,7 @@ and deterministic printable A4 HTML handwriting sheets.
   - `study_resources.py`: Digital-exemplar and paper-source registry with citation formatting and coverage check.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
 - `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`), which a test keeps identical to `hand-script sheets all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily layers, and the cross-script layer (`test_cross_script.py`).
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), and the cross-script layer (`test_cross_script.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -85,6 +86,33 @@ and deterministic printable A4 HTML handwriting sheets.
 .venv/bin/hand-script packet greek --out packets
 .venv/bin/hand-script packet all --date 2026-11-18
 ```
+
+## Progress report
+
+```bash
+# Print the report and write reports/practice-report-YYYY-MM-DD.html (git-ignored)
+.venv/bin/hand-script report
+.venv/bin/hand-script report --file data/practice-log.jsonl --date 2026-11-30 -o report.html
+.venv/bin/hand-script report --focus 3 --json
+```
+
+`report` only reads the log (`--file`, then `$HAND_SCRIPT_LOG`, then
+`data/practice-log.jsonl`). It never appends to the log, never creates it, and refuses an
+output path that is the log itself. It works on an empty or missing log. Entries dated
+after `--date` are ignored, so a past date shows the log as it stood then. The page shows:
+
+- current and longest streak, today's minutes against the 10-minute daily minimum;
+- per script: sittings, minutes, estimated pages, days, and when it was last practised.
+  The scripts listed are every alphabet data file plus anything in the log;
+- the scripts not practised in the last 14 days (never-practised scripts included);
+- a suggested next week (Monday to Sunday). It alternates the `--focus` least-practised
+  scripts (default 2, the conservative concurrency cap): fewest minutes first, then the
+  longest gap. Each day is set at the larger of the daily minimum and the recent daily
+  average, rounded up to 5 minutes. Sunday reviews them all.
+
+Pages are estimates from what the log records, at the capacity of the printed sheets: 17
+ruled lines per A4 copy page (273 mm ÷ 16 mm lines) plus 190 letter cells per A4 letter
+page (19 rows of 10 written cells).
 
 ## Daily copy-and-translate page
 
@@ -220,6 +248,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `lookalikes [ID...]` | Cross-script look-alike letters among the scripts (all if none) | `--risk high\|medium\|low`, `--json` |
 | `do-not-confuse [ID...]` | Render the printable look-alike sheet (all scripts if none) | `-o/--output FILE` |
 | `sheets ID\|all` | Write letter and line-copy HTML sheets | `--out DIR` (default `sheets`) |
+| `report` | Read-only progress report: prints it and writes a printable page | `--file LOG`, `--date YYYY-MM-DD`, `-o/--output FILE` (default `reports/practice-report-DATE.html`), `--focus N` (default 2), `--json` |
 | `daily` | Daily copy-and-translate page(s), one A4 page per day | `--date YYYY-MM-DD` (default today), `--days N` (1–366, default 1), `-o/--output FILE` |
 | `packet ID\|all` | Write weekly packet HTML | `--out DIR` (default `packets`), `--file LOG`, `--date YYYY-MM-DD` |
 | `log add ID` | Append one sitting to the practice log | `--minutes`, `--characters`, `--lines`, `--focus`, `--note`, `--date` |
@@ -249,10 +278,10 @@ Run the same checks locally before changing code:
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
-.venv/bin/pytest  # 76 tests
+.venv/bin/pytest  # 82 tests
 ```
 
-Last verified locally on one interpreter (75 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+Last verified locally on one interpreter (81 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public
