@@ -24,6 +24,7 @@ PRACTICE_TO_CATALOG = {
     "hanzi": "kanji",
     "old-english": "latin",
     "persian": "arabic",
+    "elder-futhark": "runic",
 }
 
 _ATLAS_CSS = """\
@@ -116,6 +117,8 @@ def practice_rows(catalog: ScriptCatalog) -> list[str]:
         )
         if data.get("forms"):
             sheets += f' · <a href="{html.escape(sid)}-forms.html">forms</a>'
+        if data.get("descent"):
+            sheets += f' · <a href="{html.escape(sid)}-family-tree.html">family tree</a>'
         rows.append(
             "<tr>"
             f"<td><strong>{html.escape(data['name'])}</strong><br>"

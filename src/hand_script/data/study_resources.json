@@ -7,7 +7,8 @@
     "hiragana": "kana",
     "katakana": "kana",
     "kangxi-radicals": "kanji",
-    "hanzi": "kanji"
+    "hanzi": "kanji",
+    "elder-futhark": "runic"
   },
   "resources": [
     {
@@ -332,6 +333,96 @@
         "publisher": "Snow Lion",
         "year": 1992,
         "use": "Letters, vowel signs and stacked syllables of classical Tibetan, with drills."
+      }
+    },
+    {
+      "script": "phoenician",
+      "digital": {
+        "title": "Unicode code chart: Phoenician (U+10900–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U10900.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Joseph Naveh",
+        "title": "Early History of the Alphabet: An Introduction to West Semitic Epigraphy and Palaeography",
+        "place": "Jerusalem",
+        "publisher": "Magnes Press, Hebrew University",
+        "year": 1982,
+        "use": "Letter shapes of the Phoenician inscriptions and their development into Aramaic, Hebrew, Arabic and Greek."
+      }
+    },
+    {
+      "script": "runic",
+      "digital": {
+        "title": "Unicode code chart: Runic (U+16A0–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U16A0.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Michael P. Barnes",
+        "title": "Runes: A Handbook",
+        "place": "Woodbridge",
+        "publisher": "Boydell Press",
+        "year": 2012,
+        "use": "The older futhark rune by rune, with transliteration conventions and readings of the early inscriptions."
+      }
+    },
+    {
+      "script": "ogham",
+      "digital": {
+        "title": "Unicode code chart: Ogham (U+1680–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U1680.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Damian McManus",
+        "title": "A Guide to Ogam",
+        "place": "Maynooth",
+        "publisher": "An Sagart (Maynooth Monographs 4)",
+        "year": 1991,
+        "use": "The letters and their values, the letter names, and the language of the orthodox inscriptions."
+      }
+    },
+    {
+      "script": "coptic",
+      "digital": {
+        "title": "Unicode code chart: Coptic (U+2C80–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U2C80.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "Thomas O. Lambdin",
+        "title": "Introduction to Sahidic Coptic",
+        "place": "Macon, GA",
+        "publisher": "Mercer University Press",
+        "year": 1983,
+        "use": "The alphabet and its pronunciation, then graded Sahidic reading from the New Testament."
+      }
+    },
+    {
+      "script": "syriac",
+      "digital": {
+        "title": "Unicode code chart: Syriac (U+0700–)",
+        "publisher": "The Unicode Consortium",
+        "url": "https://www.unicode.org/charts/PDF/U0700.pdf",
+        "use": "Reference glyph for every encoded letter, with code point and character name; check letter identity before copying.",
+        "license": "Unicode License (charts free to view and print)"
+      },
+      "paper": {
+        "author": "J. F. Coakley",
+        "title": "Robinson's Paradigms and Exercises in Syriac Grammar (6th edition)",
+        "place": "Oxford",
+        "publisher": "Oxford University Press",
+        "year": 2013,
+        "use": "The letters and their joining forms, then graded Peshitta reading."
       }
     }
   ]

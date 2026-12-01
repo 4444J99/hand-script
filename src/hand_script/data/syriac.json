@@ -1,0 +1,394 @@
+{
+  "id": "syriac",
+  "name": "Syriac (Estrangela)",
+  "direction": "rtl",
+  "order": 21,
+  "font": "'Noto Sans Syriac Estrangela','Estrangelo Edessa','Noto Sans Syriac',serif",
+  "reason": "The Aramaic script of Edessa in its oldest book hand, Estrangela: 22 consonant letters in the Phoenician order, written right to left and joined. Names and transliteration follow the standard Semitist convention; Unicode names are recorded with each letter.",
+  "letters": [
+    {
+      "upper": "",
+      "lower": "ܐ",
+      "name": "ʾālap",
+      "sound": "ʾ (glottal stop; seat for a vowel)",
+      "joins_left": false,
+      "unicode": "SYRIAC LETTER ALAPH",
+      "practice": [
+        "ܐ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܒ",
+      "name": "bēt",
+      "sound": "b (v after a vowel)",
+      "joins_left": true,
+      "unicode": "SYRIAC LETTER BETH",
+      "practice": [
+        "ܒ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܓ",
+      "name": "gāmal",
+      "sound": "g (gh after a vowel)",
+      "joins_left": true,
+      "unicode": "SYRIAC LETTER GAMAL",
+      "practice": [
+        "ܓ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܕ",
+      "name": "dālat",
+      "sound": "d (dh after a vowel)",
+      "joins_left": false,
+      "unicode": "SYRIAC LETTER DALATH",
+      "practice": [
+        "ܕ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܗ",
+      "name": "hē",
+      "sound": "h",
+      "joins_left": false,
+      "unicode": "SYRIAC LETTER HE",
+      "practice": [
+        "ܗ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܘ",
+      "name": "waw",
+      "sound": "w; also the vowels o, u",
+      "joins_left": false,
+      "unicode": "SYRIAC LETTER WAW",
+      "practice": [
+        "ܘ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܙ",
+      "name": "zayn",
+      "sound": "z",
+      "joins_left": false,
+      "unicode": "SYRIAC LETTER ZAIN",
+      "practice": [
+        "ܙ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܚ",
+      "name": "ḥēt",
+      "sound": "ḥ (pharyngeal h)",
+      "joins_left": true,
+      "unicode": "SYRIAC LETTER HETH",
+      "practice": [
+        "ܚ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܛ",
+      "name": "ṭēt",
+      "sound": "ṭ (emphatic t)",
+      "joins_left": true,
+      "unicode": "SYRIAC LETTER TETH",
+      "practice": [
+        "ܛ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܝ",
+      "name": "yōd",
+      "sound": "y; also the vowels i, e",
+      "joins_left": true,
+      "unicode": "SYRIAC LETTER YUDH",
+      "practice": [
+        "ܝ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܟ",
+      "name": "kāp",
+      "sound": "k (kh after a vowel)",
+      "joins_left": true,
+      "unicode": "SYRIAC LETTER KAPH",
+      "practice": [
+        "ܟ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܠ",
+      "name": "lāmad",
+      "sound": "l",
+      "joins_left": true,
+      "unicode": "SYRIAC LETTER LAMADH",
+      "practice": [
+        "ܠ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܡ",
+      "name": "mim",
+      "sound": "m",
+      "joins_left": true,
+      "unicode": "SYRIAC LETTER MIM",
+      "practice": [
+        "ܡ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܢ",
+      "name": "nun",
+      "sound": "n",
+      "joins_left": true,
+      "unicode": "SYRIAC LETTER NUN",
+      "practice": [
+        "ܢ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܣ",
+      "name": "semkat",
+      "sound": "s",
+      "joins_left": true,
+      "unicode": "SYRIAC LETTER SEMKATH",
+      "practice": [
+        "ܣ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܥ",
+      "name": "ʿē",
+      "sound": "ʿ (voiced pharyngeal)",
+      "joins_left": true,
+      "unicode": "SYRIAC LETTER E",
+      "practice": [
+        "ܥ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܦ",
+      "name": "pē",
+      "sound": "p (f after a vowel)",
+      "joins_left": true,
+      "unicode": "SYRIAC LETTER PE",
+      "practice": [
+        "ܦ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܨ",
+      "name": "ṣādē",
+      "sound": "ṣ (emphatic s)",
+      "joins_left": false,
+      "unicode": "SYRIAC LETTER SADHE",
+      "practice": [
+        "ܨ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܩ",
+      "name": "qop",
+      "sound": "q",
+      "joins_left": true,
+      "unicode": "SYRIAC LETTER QAPH",
+      "practice": [
+        "ܩ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܪ",
+      "name": "rēš",
+      "sound": "r",
+      "joins_left": false,
+      "unicode": "SYRIAC LETTER RISH",
+      "practice": [
+        "ܪ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܫ",
+      "name": "šin",
+      "sound": "š (sh)",
+      "joins_left": true,
+      "unicode": "SYRIAC LETTER SHIN",
+      "practice": [
+        "ܫ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ܬ",
+      "name": "taw",
+      "sound": "t (th after a vowel)",
+      "joins_left": false,
+      "unicode": "SYRIAC LETTER TAW",
+      "practice": [
+        "ܬ"
+      ]
+    }
+  ],
+  "notes": {
+    "title": "Writing Estrangela",
+    "items": [
+      "Write right to left on the baseline, joining letters as in Arabic. Eight letters join only to the letter before them (on the right): ܐ ܕ ܗ ܘ ܙ ܨ ܪ ܬ.",
+      "ܕ dālat and ܪ rēš have the same shape; the dot below makes d, the dot above makes r.",
+      "The same letters are also written in the Serto (West) and East Syriac hands; only the shapes differ, not the letters or the spelling.",
+      "Vowels are left unwritten here, as in the oldest manuscripts; ܘ and ܝ also stand for long vowels."
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "Genesis 1:1 (Peshitta)",
+      "edition": "S. Lee, Vetus Testamentum Syriace (London, 1823); unvocalised Estrangela",
+      "text": "ܒܪܫܝܬ ܒܪܐ ܐܠܗܐ ܝܬ ܫܡܝܐ ܘܝܬ ܐܪܥܐ",
+      "translit": "brēšit brā ʾalāhā yāt šmayyā w-yāt ʾarʿā",
+      "gloss": "In the beginning God created the heavens and the earth.",
+      "words": [
+        {
+          "w": "ܒܪܫܝܬ",
+          "g": "in the beginning"
+        },
+        {
+          "w": "ܒܪܐ",
+          "g": "created"
+        },
+        {
+          "w": "ܐܠܗܐ",
+          "g": "God"
+        },
+        {
+          "w": "ܝܬ",
+          "g": "(object marker)"
+        },
+        {
+          "w": "ܫܡܝܐ",
+          "g": "the heavens"
+        },
+        {
+          "w": "ܘܝܬ",
+          "g": "and (object marker)"
+        },
+        {
+          "w": "ܐܪܥܐ",
+          "g": "the earth"
+        }
+      ]
+    },
+    {
+      "source": "John 1:1 (Peshitta)",
+      "edition": "P. E. Pusey and G. H. Gwilliam, Tetraeuangelium Sanctum juxta simplicem Syrorum versionem (Oxford, 1901); unvocalised Estrangela",
+      "text": "ܒܪܫܝܬ ܐܝܬܘܗܝ ܗܘܐ ܡܠܬܐ ܘܗܘ ܡܠܬܐ ܐܝܬܘܗܝ ܗܘܐ ܠܘܬ ܐܠܗܐ ܘܐܠܗܐ ܐܝܬܘܗܝ ܗܘܐ ܗܘ ܡܠܬܐ",
+      "translit": "brēšit ʾitawhy hwā meltā w-hu meltā ʾitawhy hwā lwāt ʾalāhā w-ʾalāhā ʾitawhy hwā hu meltā",
+      "gloss": "In the beginning was the Word, and that Word was with God, and God was that Word.",
+      "words": [
+        {
+          "w": "ܒܪܫܝܬ",
+          "g": "in the beginning"
+        },
+        {
+          "w": "ܐܝܬܘܗܝ",
+          "g": "is (he)"
+        },
+        {
+          "w": "ܗܘܐ",
+          "g": "was"
+        },
+        {
+          "w": "ܡܠܬܐ",
+          "g": "the Word"
+        },
+        {
+          "w": "ܘܗܘ",
+          "g": "and that"
+        },
+        {
+          "w": "ܡܠܬܐ",
+          "g": "Word"
+        },
+        {
+          "w": "ܐܝܬܘܗܝ",
+          "g": "is (he)"
+        },
+        {
+          "w": "ܗܘܐ",
+          "g": "was"
+        },
+        {
+          "w": "ܠܘܬ",
+          "g": "with"
+        },
+        {
+          "w": "ܐܠܗܐ",
+          "g": "God"
+        },
+        {
+          "w": "ܘܐܠܗܐ",
+          "g": "and God"
+        },
+        {
+          "w": "ܐܝܬܘܗܝ",
+          "g": "is (he)"
+        },
+        {
+          "w": "ܗܘܐ",
+          "g": "was"
+        },
+        {
+          "w": "ܗܘ",
+          "g": "that"
+        },
+        {
+          "w": "ܡܠܬܐ",
+          "g": "Word"
+        }
+      ]
+    },
+    {
+      "source": "Matthew 6:9 (Peshitta), the Lord's Prayer",
+      "edition": "P. E. Pusey and G. H. Gwilliam, Tetraeuangelium Sanctum juxta simplicem Syrorum versionem (Oxford, 1901); unvocalised Estrangela",
+      "text": "ܐܒܘܢ ܕܒܫܡܝܐ ܢܬܩܕܫ ܫܡܟ",
+      "translit": "ʾabun d-ba-šmayyā netqaddaš šmāk",
+      "gloss": "Our Father who art in heaven, hallowed be thy name.",
+      "words": [
+        {
+          "w": "ܐܒܘܢ",
+          "g": "our Father"
+        },
+        {
+          "w": "ܕܒܫܡܝܐ",
+          "g": "who (d-) in (b-) heaven"
+        },
+        {
+          "w": "ܢܬܩܕܫ",
+          "g": "be hallowed"
+        },
+        {
+          "w": "ܫܡܟ",
+          "g": "thy name"
+        }
+      ]
+    }
+  ]
+}

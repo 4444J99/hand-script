@@ -49,11 +49,11 @@ ol.notes li { margin-bottom: 1mm; page-break-inside: avoid; }
 GUIDES = '<i class="top"></i><i class="mid"></i><i class="base"></i>'
 
 
-def _page(title: str, body: str, direction: str, font: str) -> str:
+def _page(title: str, body: str, direction: str, font: str, extra_css: str = "") -> str:
     return (
         "<!doctype html>\n"
         f'<html lang="en"><head><meta charset="utf-8"><title>{escape(title)}</title>'
-        f"<style>{CSS}\n.cell, .line.model {{ font-family: {font}; }}</style></head>"
+        f"<style>{CSS}\n.cell, .line.model {{ font-family: {font}; }}{extra_css}</style></head>"
         f'<body dir="ltr">{body}</body></html>\n'
     )
 
@@ -186,7 +186,111 @@ def sheet_kinds(script: dict) -> list[tuple[str, Callable[[dict], str]]]:
     ]
     if script.get("forms"):
         kinds.append(("forms", forms_sheet))
+    if script.get("descent"):
+        kinds.append(("family-tree", family_tree_sheet))
     return kinds
+
+
+def _tree_html(node: dict) -> str:
+    """One family-tree node and its descendants as a nested list item."""
+    name = escape(node["name"])
+    if node.get("script"):
+        name = f'<a href="{escape(node["script"])}-letters.html">{name}</a>'
+    date = f' <span class="date">{escape(node["date"])}</span>' if node.get("date") else ""
+    note = f'<div class="note">{escape(node["note"])}</div>' if node.get("note") else ""
+    kids = "".join(_tree_html(c) for c in node.get("children", []))
+    return f"<li><b>{name}</b>{date}{note}" + (f"<ul>{kids}</ul>" if kids else "") + "</li>"
+
+
+def tree_scripts(node: dict) -> list[str]:
+    """Every alphabet-data id named in a family-tree node and its descendants, in order."""
+    own = [node["script"]] if node.get("script") else []
+    return own + [s for c in node.get("children", []) for s in tree_scripts(c)]
+
+
+TREE_CSS = """
+ul.tree, ul.tree ul { list-style: none; margin: 0; padding-left: 6mm; }
+ul.tree { padding-left: 0; font-size: 9pt; }
+ul.tree li { border-left: 0.3mm solid #9bd; padding: 0.5mm 0 0.5mm 3mm; }
+ul.tree a { color: #222; text-decoration: none; }
+ul.tree .date { color: #888; font-size: 8pt; }
+ul.tree .note { color: #555; font-size: 8pt; }
+table.descent { border-collapse: collapse; width: 100%; margin-top: 2mm; }
+table.descent th { font-size: 8pt; font-weight: normal; color: #666; text-align: center;
+                   border-bottom: 0.3mm solid #47a; padding: 0.5mm 1mm; }
+table.descent td { border-bottom: 0.2mm solid #ddd; text-align: center; padding: 0.3mm 1mm;
+                   font-size: 15pt; page-break-inside: avoid; }
+table.descent td.meta { text-align: left; font-size: 8pt; width: 30mm; }
+table.descent td.write { width: 14mm; border-left: 0.2mm solid #ccc; }
+table.descent td.none { color: #bbb; font-size: 9pt; }
+"""
+
+
+def family_tree_sheet(script: dict) -> str:
+    """The "family tree of the alphabet" sheet, generated from the script's `descent` data.
+
+    `descent` is `{"title", "edition", "columns": [{"id", "name", "route"}], "tree",
+    "outside"}`; each letter carries `descent[column id]`, the list of letters that
+    descend from it in that script (empty when the line died out). The sheet prints
+    the tree, then one row per letter: the letter, its descendants column by column
+    (each in its own script's font), and a blank cell to write the letter from memory.
+
+    Raises:
+        KeyError: If the script has no `descent` table.
+    """
+    from hand_script import scripts as alphabet_data
+
+    table = script["descent"]
+    cols = table["columns"]
+    fonts = {c["id"]: alphabet_data.load(c["id"])["font"] for c in cols}
+    style = "".join(f"\ntd.d-{escape(c['id'])} {{ font-family: {fonts[c['id']]}; }}" for c in cols)
+    head_cells = "".join(
+        f'<th>{escape(c["name"])}<br><span class="date">{escape(c["route"])}</span></th>'
+        for c in cols
+    )
+    rows = []
+    for letter in script["letters"]:
+        cells = []
+        for c in cols:
+            forms = letter["descent"][c["id"]]
+            if forms:
+                cells.append(f'<td class="d-{escape(c["id"])}">{escape(" ".join(forms))}</td>')
+            else:
+                cells.append('<td class="none">none</td>')
+        rows.append(
+            "<tr>"
+            f'<td class="meta"><b>{escape(letter["name"])}</b><br>{escape(letter["sound"])}</td>'
+            f'<td class="cell-model">{escape(letter["lower"])}</td>'
+            + "".join(cells)
+            + '<td class="write"></td></tr>'
+        )
+    outside = "".join(
+        f'<li><b>{escape(o["name"])}</b><div class="note">{escape(o["note"])}</div></li>'
+        for o in table.get("outside", [])
+    )
+    body = (
+        f"<h1>{escape(table['title'])}</h1>"
+        f'<div class="sub">From {escape(script["name"])}: which scripts descend from it, '
+        "and what each letter became. Write the letter in the last column from memory.</div>"
+        f'<ul class="tree">{_tree_html(table["tree"])}</ul>'
+        + (
+            f'<h2 class="supp">Not descended by letter shape</h2><ul class="tree">{outside}</ul>'
+            if outside
+            else ""
+        )
+        + f'<h2 class="supp">Letter by letter</h2><table class="descent"><tr><th></th>'
+        f"<th>{escape(script['name'])}</th>{head_cells}<th>write</th></tr>"
+        + "".join(rows)
+        + "</table>"
+        + f'<div class="copy"><div class="ed">{escape(table["edition"])}</div></div>'
+    )
+    return _page(
+        f"{table['title']} ({script['name']})",
+        body,
+        script["direction"],
+        script["font"],
+        extra_css=TREE_CSS + f"\ntd.cell-model {{ font-family: {script['font']}; }}" + style,
+    )
 
 
 def copy_sheet(script: dict, blank_lines: int = 2) -> str:

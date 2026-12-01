@@ -1,0 +1,481 @@
+{
+  "id": "coptic",
+  "name": "Coptic (Sahidic)",
+  "direction": "ltr",
+  "order": 20,
+  "font": "'Noto Sans Coptic','Antinoou','Segoe UI Historic',serif",
+  "reason": "The last stage of Egyptian written in Greek letters plus six letters taken from Demotic (ϣ ϥ ϩ ϫ ϭ ϯ): 30 letters in the Sahidic dialect, bicameral in print. Names follow the common Greek names, with the Unicode name in brackets where it differs.",
+  "letters": [
+    {
+      "upper": "Ⲁ",
+      "lower": "ⲁ",
+      "name": "alpha",
+      "sound": "a",
+      "unicode": "COPTIC SMALL LETTER ALFA",
+      "from_demotic": false,
+      "practice": [
+        "Ⲁ",
+        "ⲁ"
+      ]
+    },
+    {
+      "upper": "Ⲃ",
+      "lower": "ⲃ",
+      "name": "beta (vida)",
+      "sound": "b, v",
+      "unicode": "COPTIC SMALL LETTER VIDA",
+      "from_demotic": false,
+      "practice": [
+        "Ⲃ",
+        "ⲃ"
+      ]
+    },
+    {
+      "upper": "Ⲅ",
+      "lower": "ⲅ",
+      "name": "gamma",
+      "sound": "g (k after n)",
+      "unicode": "COPTIC SMALL LETTER GAMMA",
+      "from_demotic": false,
+      "practice": [
+        "Ⲅ",
+        "ⲅ"
+      ]
+    },
+    {
+      "upper": "Ⲇ",
+      "lower": "ⲇ",
+      "name": "delta (dalda)",
+      "sound": "d",
+      "unicode": "COPTIC SMALL LETTER DALDA",
+      "from_demotic": false,
+      "practice": [
+        "Ⲇ",
+        "ⲇ"
+      ]
+    },
+    {
+      "upper": "Ⲉ",
+      "lower": "ⲉ",
+      "name": "ei",
+      "sound": "e",
+      "unicode": "COPTIC SMALL LETTER EIE",
+      "from_demotic": false,
+      "practice": [
+        "Ⲉ",
+        "ⲉ"
+      ]
+    },
+    {
+      "upper": "Ⲍ",
+      "lower": "ⲍ",
+      "name": "zeta (zata)",
+      "sound": "z",
+      "unicode": "COPTIC SMALL LETTER ZATA",
+      "from_demotic": false,
+      "practice": [
+        "Ⲍ",
+        "ⲍ"
+      ]
+    },
+    {
+      "upper": "Ⲏ",
+      "lower": "ⲏ",
+      "name": "eta (hate)",
+      "sound": "ē (long e)",
+      "unicode": "COPTIC SMALL LETTER HATE",
+      "from_demotic": false,
+      "practice": [
+        "Ⲏ",
+        "ⲏ"
+      ]
+    },
+    {
+      "upper": "Ⲑ",
+      "lower": "ⲑ",
+      "name": "theta (thethe)",
+      "sound": "th (t + h)",
+      "unicode": "COPTIC SMALL LETTER THETHE",
+      "from_demotic": false,
+      "practice": [
+        "Ⲑ",
+        "ⲑ"
+      ]
+    },
+    {
+      "upper": "Ⲓ",
+      "lower": "ⲓ",
+      "name": "iota (iauda)",
+      "sound": "i",
+      "unicode": "COPTIC SMALL LETTER IAUDA",
+      "from_demotic": false,
+      "practice": [
+        "Ⲓ",
+        "ⲓ"
+      ]
+    },
+    {
+      "upper": "Ⲕ",
+      "lower": "ⲕ",
+      "name": "kappa",
+      "sound": "k",
+      "unicode": "COPTIC SMALL LETTER KAPA",
+      "from_demotic": false,
+      "practice": [
+        "Ⲕ",
+        "ⲕ"
+      ]
+    },
+    {
+      "upper": "Ⲗ",
+      "lower": "ⲗ",
+      "name": "lambda (laula)",
+      "sound": "l",
+      "unicode": "COPTIC SMALL LETTER LAULA",
+      "from_demotic": false,
+      "practice": [
+        "Ⲗ",
+        "ⲗ"
+      ]
+    },
+    {
+      "upper": "Ⲙ",
+      "lower": "ⲙ",
+      "name": "mi",
+      "sound": "m",
+      "unicode": "COPTIC SMALL LETTER MI",
+      "from_demotic": false,
+      "practice": [
+        "Ⲙ",
+        "ⲙ"
+      ]
+    },
+    {
+      "upper": "Ⲛ",
+      "lower": "ⲛ",
+      "name": "ni",
+      "sound": "n",
+      "unicode": "COPTIC SMALL LETTER NI",
+      "from_demotic": false,
+      "practice": [
+        "Ⲛ",
+        "ⲛ"
+      ]
+    },
+    {
+      "upper": "Ⲝ",
+      "lower": "ⲝ",
+      "name": "ksi",
+      "sound": "ks",
+      "unicode": "COPTIC SMALL LETTER KSI",
+      "from_demotic": false,
+      "practice": [
+        "Ⲝ",
+        "ⲝ"
+      ]
+    },
+    {
+      "upper": "Ⲟ",
+      "lower": "ⲟ",
+      "name": "o",
+      "sound": "o",
+      "unicode": "COPTIC SMALL LETTER O",
+      "from_demotic": false,
+      "practice": [
+        "Ⲟ",
+        "ⲟ"
+      ]
+    },
+    {
+      "upper": "Ⲡ",
+      "lower": "ⲡ",
+      "name": "pi",
+      "sound": "p",
+      "unicode": "COPTIC SMALL LETTER PI",
+      "from_demotic": false,
+      "practice": [
+        "Ⲡ",
+        "ⲡ"
+      ]
+    },
+    {
+      "upper": "Ⲣ",
+      "lower": "ⲣ",
+      "name": "ro",
+      "sound": "r",
+      "unicode": "COPTIC SMALL LETTER RO",
+      "from_demotic": false,
+      "practice": [
+        "Ⲣ",
+        "ⲣ"
+      ]
+    },
+    {
+      "upper": "Ⲥ",
+      "lower": "ⲥ",
+      "name": "sima",
+      "sound": "s",
+      "unicode": "COPTIC SMALL LETTER SIMA",
+      "from_demotic": false,
+      "practice": [
+        "Ⲥ",
+        "ⲥ"
+      ]
+    },
+    {
+      "upper": "Ⲧ",
+      "lower": "ⲧ",
+      "name": "tau",
+      "sound": "t",
+      "unicode": "COPTIC SMALL LETTER TAU",
+      "from_demotic": false,
+      "practice": [
+        "Ⲧ",
+        "ⲧ"
+      ]
+    },
+    {
+      "upper": "Ⲩ",
+      "lower": "ⲩ",
+      "name": "upsilon (he, ua)",
+      "sound": "u (in ⲟⲩ), w",
+      "unicode": "COPTIC SMALL LETTER UA",
+      "from_demotic": false,
+      "practice": [
+        "Ⲩ",
+        "ⲩ"
+      ]
+    },
+    {
+      "upper": "Ⲫ",
+      "lower": "ⲫ",
+      "name": "phi",
+      "sound": "ph (p + h)",
+      "unicode": "COPTIC SMALL LETTER FI",
+      "from_demotic": false,
+      "practice": [
+        "Ⲫ",
+        "ⲫ"
+      ]
+    },
+    {
+      "upper": "Ⲭ",
+      "lower": "ⲭ",
+      "name": "khi",
+      "sound": "kh (k + h)",
+      "unicode": "COPTIC SMALL LETTER KHI",
+      "from_demotic": false,
+      "practice": [
+        "Ⲭ",
+        "ⲭ"
+      ]
+    },
+    {
+      "upper": "Ⲯ",
+      "lower": "ⲯ",
+      "name": "psi",
+      "sound": "ps",
+      "unicode": "COPTIC SMALL LETTER PSI",
+      "from_demotic": false,
+      "practice": [
+        "Ⲯ",
+        "ⲯ"
+      ]
+    },
+    {
+      "upper": "Ⲱ",
+      "lower": "ⲱ",
+      "name": "ō (oou)",
+      "sound": "ō (long o)",
+      "unicode": "COPTIC SMALL LETTER OOU",
+      "from_demotic": false,
+      "practice": [
+        "Ⲱ",
+        "ⲱ"
+      ]
+    },
+    {
+      "upper": "Ϣ",
+      "lower": "ϣ",
+      "name": "shai",
+      "sound": "š (sh)",
+      "unicode": "COPTIC SMALL LETTER SHEI",
+      "from_demotic": true,
+      "practice": [
+        "Ϣ",
+        "ϣ"
+      ]
+    },
+    {
+      "upper": "Ϥ",
+      "lower": "ϥ",
+      "name": "fai",
+      "sound": "f",
+      "unicode": "COPTIC SMALL LETTER FEI",
+      "from_demotic": true,
+      "practice": [
+        "Ϥ",
+        "ϥ"
+      ]
+    },
+    {
+      "upper": "Ϩ",
+      "lower": "ϩ",
+      "name": "hori",
+      "sound": "h",
+      "unicode": "COPTIC SMALL LETTER HORI",
+      "from_demotic": true,
+      "practice": [
+        "Ϩ",
+        "ϩ"
+      ]
+    },
+    {
+      "upper": "Ϫ",
+      "lower": "ϫ",
+      "name": "janja",
+      "sound": "j (palatal, like dy)",
+      "unicode": "COPTIC SMALL LETTER GANGIA",
+      "from_demotic": true,
+      "practice": [
+        "Ϫ",
+        "ϫ"
+      ]
+    },
+    {
+      "upper": "Ϭ",
+      "lower": "ϭ",
+      "name": "chima (kyima)",
+      "sound": "č (palatal k, like ky)",
+      "unicode": "COPTIC SMALL LETTER SHIMA",
+      "from_demotic": true,
+      "practice": [
+        "Ϭ",
+        "ϭ"
+      ]
+    },
+    {
+      "upper": "Ϯ",
+      "lower": "ϯ",
+      "name": "ti",
+      "sound": "ti",
+      "unicode": "COPTIC SMALL LETTER DEI",
+      "from_demotic": true,
+      "practice": [
+        "Ϯ",
+        "ϯ"
+      ]
+    }
+  ],
+  "supplement": {
+    "title": "Bohairic letter",
+    "letters": [
+      {
+        "upper": "Ϧ",
+        "lower": "ϧ",
+        "name": "khai",
+        "sound": "x (kh, as in Bach): Bohairic only",
+        "unicode": "COPTIC SMALL LETTER KHEI",
+        "from_demotic": true,
+        "practice": [
+          "Ϧ",
+          "ϧ"
+        ]
+      }
+    ]
+  },
+  "notes": {
+    "title": "Writing Coptic",
+    "items": [
+      "The letters are written as rounded uncials: keep ⲁ ⲉ ⲟ ⲥ ⲱ round and the verticals upright; capitals and small letters differ mainly in size.",
+      "The six Demotic letters come last in the alphabet: ϣ š, ϥ f, ϩ h, ϫ j, ϭ č, ϯ ti.",
+      "Manuscripts mark a syllabic consonant with a short stroke above it (ⲛ̄, ⲙ̄); the copy lines below leave it off.",
+      "Transliteration on this sheet: ⲏ ē, ⲱ ō, ⲑ th, ⲫ ph, ⲭ kh, ⲯ ps, ⲝ ks, ϣ š, ϫ j, ϭ č, as in the letter table."
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "John 1:1 (Sahidic Coptic)",
+      "edition": "G. W. Horner, The Coptic Version of the New Testament in the Southern Dialect (Oxford, 1911-1924), John 1:1; supralinear strokes over syllabic ⲛ and ⲙ left off",
+      "text": "ϩⲛ ⲧⲉϩⲟⲩⲉⲓⲧⲉ ⲛⲉϥϣⲟⲟⲡ ⲛϭⲓ ⲡϣⲁϫⲉ",
+      "translit": "hn tehoueite nefšoop nči pšaje",
+      "gloss": "In the beginning was the Word,",
+      "words": [
+        {
+          "w": "ϩⲛ",
+          "g": "in"
+        },
+        {
+          "w": "ⲧⲉϩⲟⲩⲉⲓⲧⲉ",
+          "g": "the beginning (ⲧⲉ- the, feminine)"
+        },
+        {
+          "w": "ⲛⲉϥϣⲟⲟⲡ",
+          "g": "he was (ⲛⲉ- past, ϥ he, ϣⲟⲟⲡ be)"
+        },
+        {
+          "w": "ⲛϭⲓ",
+          "g": "namely (marks the postponed subject)"
+        },
+        {
+          "w": "ⲡϣⲁϫⲉ",
+          "g": "the Word (ⲡ- the, ϣⲁϫⲉ word)"
+        }
+      ]
+    },
+    {
+      "source": "John 1:1 (Sahidic Coptic)",
+      "edition": "G. W. Horner, The Coptic Version of the New Testament in the Southern Dialect (Oxford, 1911-1924), John 1:1; supralinear strokes over syllabic ⲛ and ⲙ left off",
+      "text": "ⲁⲩⲱ ⲡϣⲁϫⲉ ⲛⲉϥϣⲟⲟⲡ ⲛⲛⲁϩⲣⲙ ⲡⲛⲟⲩⲧⲉ",
+      "translit": "auō pšaje nefšoop nnahrm pnoute",
+      "gloss": "and the Word was with God,",
+      "words": [
+        {
+          "w": "ⲁⲩⲱ",
+          "g": "and"
+        },
+        {
+          "w": "ⲡϣⲁϫⲉ",
+          "g": "the Word"
+        },
+        {
+          "w": "ⲛⲉϥϣⲟⲟⲡ",
+          "g": "he was"
+        },
+        {
+          "w": "ⲛⲛⲁϩⲣⲙ",
+          "g": "in the presence of (ⲛⲛⲁϩⲣⲛ before ⲡ)"
+        },
+        {
+          "w": "ⲡⲛⲟⲩⲧⲉ",
+          "g": "God (ⲡ- the, ⲛⲟⲩⲧⲉ god)"
+        }
+      ]
+    },
+    {
+      "source": "John 1:1 (Sahidic Coptic)",
+      "edition": "G. W. Horner, The Coptic Version of the New Testament in the Southern Dialect (Oxford, 1911-1924), John 1:1; supralinear strokes over syllabic ⲛ and ⲙ left off",
+      "text": "ⲁⲩⲱ ⲛⲉⲩⲛⲟⲩⲧⲉ ⲡⲉ ⲡϣⲁϫⲉ",
+      "translit": "auō neunoute pe pšaje",
+      "gloss": "and the Word was God (literally: and a god was the Word).",
+      "words": [
+        {
+          "w": "ⲁⲩⲱ",
+          "g": "and"
+        },
+        {
+          "w": "ⲛⲉⲩⲛⲟⲩⲧⲉ",
+          "g": "was a god (ⲛⲉ- past, ⲟⲩ a, ⲛⲟⲩⲧⲉ god)"
+        },
+        {
+          "w": "ⲡⲉ",
+          "g": "is (copula)"
+        },
+        {
+          "w": "ⲡϣⲁϫⲉ",
+          "g": "the Word"
+        }
+      ]
+    }
+  ]
+}

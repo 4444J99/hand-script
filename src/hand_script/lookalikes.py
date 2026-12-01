@@ -37,6 +37,11 @@ SCRIPT_NAME_PREFIXES: dict[str, tuple[str, ...]] = {
     "tamil": ("TAMIL",),
     "thai": ("THAI",),
     "tibetan": ("TIBETAN",),
+    "phoenician": ("PHOENICIAN",),
+    "runic": ("RUNIC",),
+    "ogham": ("OGHAM",),
+    "coptic": ("COPTIC",),
+    "syriac": ("SYRIAC",),
 }
 
 
