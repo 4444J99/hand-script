@@ -5,6 +5,8 @@ from __future__ import annotations
 from collections.abc import Callable
 from html import escape
 
+from hand_script import strokes
+
 CSS = """
 @page { size: A4; margin: 12mm; }
 * { box-sizing: border-box; }
@@ -46,6 +48,14 @@ ol.notes li { margin-bottom: 1mm; page-break-inside: avoid; }
 .line.model.dark { color: #555; }
 """
 
+DIAGRAM_CSS = """
+.diagram { display: flex; align-items: center; gap: 3mm; padding: 1.5mm 0 0;
+           page-break-after: avoid; page-break-inside: avoid; }
+.diagram svg { flex: none; }
+.diagram .dcap { font-size: 7.5pt; color: #777; }
+.diagram.none { font-size: 7.5pt; color: #999; font-style: italic; }
+"""
+
 GUIDES = '<i class="top"></i><i class="mid"></i><i class="base"></i>'
 
 
@@ -81,9 +91,13 @@ def form_sound(letter: dict, i: int) -> str:
     return labels[i] if labels else letter["sound"]
 
 
-def _letter_rows(letters: list[dict], rtl: bool, ghosts: int, blanks: int) -> list[str]:
+def _letter_rows(
+    letters: list[dict], rtl: bool, ghosts: int, blanks: int, diagrams: bool = False
+) -> list[str]:
     rows = []
     for letter in letters:
+        if diagrams:
+            rows.append(strokes.letter_diagram_html(letter))
         for i, form in enumerate(letter["practice"]):
             cells = [_cell(form, "model")]
             cells += [_cell(form, "ghost") for _ in range(ghosts)]
@@ -121,20 +135,30 @@ def letter_sheet(script: dict, ghosts: int = 2, blanks: int = 8) -> str:
     Slavonic letters, archaic kana, or Hangul syllable blocks. Optional `notes`
     (`{"title": ..., "items": [...]}`) close the sheet: block-building rules,
     vowel orders, stroke order.
+
+    In a file with stroke data (`stroke_source`), each letter's numbered stroke-order
+    diagram (or a not-yet-drawn mark) stands above its practice rows; the sheet head
+    says whether the script's diagrams are drawn.
     """
     rtl = script["direction"] == "rtl"
-    rows = _letter_rows(script["letters"], rtl, ghosts, blanks)
+    diagrams = strokes.has_strokes(script)
+    rows = _letter_rows(script["letters"], rtl, ghosts, blanks, diagrams)
     for supp in supplements(script):
         rows.append(f'<h2 class="supp">{escape(supp["title"])}</h2>')
-        rows += _letter_rows(supp["letters"], rtl, ghosts, blanks)
+        rows += _letter_rows(supp["letters"], rtl, ghosts, blanks, diagrams)
     rows.append(notes_html(script))
     head = (
         f"<h1>{escape(script['name'])} letters</h1>"
         f'<div class="sub">{escape(script["reason"])} &middot; trace the model, '
         "copy the light letters, then write from memory in the blank cells.</div>"
+        + strokes.script_note_html(script)
     )
     return _page(
-        f"{script['name']} letter sheet", head + "".join(rows), script["direction"], script["font"]
+        f"{script['name']} letter sheet",
+        head + "".join(rows),
+        script["direction"],
+        script["font"],
+        extra_css=DIAGRAM_CSS if diagrams else "",
     )
 
 

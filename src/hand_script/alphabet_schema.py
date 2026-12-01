@@ -21,6 +21,7 @@ from __future__ import annotations
 import unicodedata
 from collections.abc import Iterator
 
+from hand_script import strokes
 from hand_script.scripts import load_script_catalog
 from hand_script.study_resources import load_study_resources
 
@@ -49,6 +50,7 @@ TOP_OPTIONAL = {
     "blocks": list,
     "frequency_source": str,
     "unihan_version": str,
+    "stroke_source": str,
 }
 
 LETTER_REQUIRED = {"upper": str, "lower": str, "name": str, "sound": str, "practice": list}
@@ -78,6 +80,7 @@ LETTER_OPTIONAL = {
     "parts": list,
     "radical": dict,
     "descent": dict,
+    "stroke_paths": list,
 }
 
 COPY_REQUIRED = {"source": str, "text": str, "translit": str, "gloss": str, "words": list}
@@ -194,6 +197,11 @@ def _validate_letter(letter: object, ctx: str) -> list[str]:
     practice = letter.get("practice")
     if not practice or not all(isinstance(p, str) and p for p in practice or []):
         errors.append(f"{ctx}: 'practice' must be a non-empty list of strings")
+    for i, path in enumerate(letter.get("stroke_paths") or []):
+        try:
+            strokes.parse(path)
+        except (strokes.StrokeError, TypeError) as e:
+            errors.append(f"{ctx}: stroke_paths[{i}]: {e}")
     lower = letter.get("lower", "")
     if "unicode" in letter and len(lower) == 1 and unicodedata.name(lower, "") != letter["unicode"]:
         errors.append(f"{ctx}: 'unicode' does not name {letter['lower']!r}")
@@ -223,6 +231,9 @@ def validate(doc: object, file_id: str) -> list[str]:
         errors.append(f"{file_id}: 'direction' must be one of {DIRECTIONS}")
     if doc.get("word_division") not in WORD_DIVISIONS:
         errors.append(f"{file_id}: 'word_division' must be one of {WORD_DIVISIONS}")
+    has_paths = any(letter.get("stroke_paths") for _, letter in letter_entries(doc))
+    if has_paths and not doc.get("stroke_source"):
+        errors.append(f"{file_id}: letters carry 'stroke_paths' but no 'stroke_source' is cited")
     if not str(doc.get("translit_system", "")).strip():
         errors.append(f"{file_id}: 'translit_system' is empty")
     if not doc.get("letters"):

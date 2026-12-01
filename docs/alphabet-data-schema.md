@@ -30,6 +30,7 @@ Keys not listed here are rejected, so a misspelt key fails the tests.
 | `blocks` | list | no | Hangul only: the example syllable blocks with their jamo and layout. |
 | `frequency_source` | string | no | Hanzi only: the frequency list the 100 characters come from. |
 | `unihan_version` | string | no | Hanzi only: the Unihan version of the readings. |
+| `stroke_source` | string | with `stroke_paths` | The source of the standard stroke order the file's `stroke_paths` follow. Required as soon as any letter carries paths. |
 
 A supplement table is `{title, letters}` with an optional `translit_system` when its
 letters follow a different standard from the file's.
@@ -55,6 +56,15 @@ Unicode character name of `lower`, which the validator checks (ancient scripts);
 `from_demotic` (Coptic); `consonant`, `orders` and `labels` (Ethiopic vowel orders);
 `aett` (runes); `aicme` and `strokes` (Ogham); `joins_left` (Syriac); `descent`
 (Phoenician).
+
+`stroke_paths` (any script whose standard stroke order is well established; so far
+katakana and the Hangul jamo) lists one path per stroke, in writing order, on a 100 x 100
+grid with y running down. A path is `M x y` (where the pen goes down) followed by
+straight `L x y` and curved `Q cx cy x y` segments in the direction the pen moves, so
+the data records each stroke's order, start point and direction. `strokes.py` draws
+them as the numbered diagrams on the letter sheets; a letter without paths in such a
+file is marked *not yet drawn*, and a file without `stroke_source` says on its sheet
+that its diagrams are not yet drawn.
 
 ## Copy line
 
