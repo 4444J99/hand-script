@@ -87,6 +87,23 @@ class SheetTests(unittest.TestCase):
             self.assertIn(ch, html)
         self.assertIn("Hƿæt", sheets.copy_sheet(d))
 
+    def test_persian_adds_four_letters_and_persian_forms(self):
+        d = scripts.load("persian")
+        self.assertEqual(d["direction"], "rtl")
+        self.assertEqual(len(d["letters"]), 32)
+        lowers = [letter["lower"] for letter in d["letters"]]
+        self.assertEqual(len(lowers), len(set(lowers)))
+        self.assertTrue({"پ", "چ", "ژ", "گ", "ک", "ی"} <= set(lowers))
+        # Persian kaf and ye are distinct codepoints from the Arabic ك and ي.
+        self.assertFalse({"ك", "ي"} & set(lowers))
+        arabic = {letter["lower"] for letter in scripts.load("arabic")["letters"]}
+        self.assertEqual(len(set(lowers) - arabic), 6)
+        for item in d["copy_lines"]:
+            self.assertTrue(item["source"] and item["text"] and item["gloss"])
+        self.assertIn("به نام خداوند جان و خرد", [c["text"] for c in d["copy_lines"]])
+        self.assertIn("پ", sheets.letter_sheet(d))
+        self.assertIn("بشنو", sheets.copy_sheet(d))
+
     def test_arabic_names_distinct(self):
         names = [letter["name"] for letter in scripts.load("arabic")["letters"]]
         self.assertEqual(len(set(names)), 28)
@@ -111,6 +128,7 @@ class SheetTests(unittest.TestCase):
                         "hiragana",
                         "latin",
                         "old-english",
+                        "persian",
                     ]
                     for k in ("copy", "letters")
                 ),
