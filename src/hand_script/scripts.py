@@ -6,7 +6,10 @@ import json
 from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from hand_script.lookalikes import LookalikePair, LookalikeRegistry
 
 EXPECTED_SCHEMA = "hand-script.scripts/1"
 
@@ -69,6 +72,7 @@ class InterferenceReport:
     exceeds_recommended_cap: bool
     warnings: tuple[str, ...]
     epistemic_note: str
+    lookalikes: tuple[LookalikePair, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -255,6 +259,7 @@ def check_interference(
     *,
     baseline_scripts: frozenset[str] = frozenset({"latin"}),
     recommended_active_cap: int = 2,
+    lookalike_registry: LookalikeRegistry | None = None,
 ) -> InterferenceReport:
     """Check concurrent active script choices for structural/graphic interference.
 
@@ -262,7 +267,14 @@ def check_interference(
     `interference_group` (e.g., Greek + Cyrillic + Cherokee false-friend shapes),
     concurrent RTL consonantal abjads (Hebrew + Arabic), or active script counts
     exceeding the conservative concurrency cap.
+
+    Also attaches every recorded cross-script look-alike letter pair among the
+    selected scripts (baseline included, since Latin false friends are the commonest
+    misreading). Look-alikes are reported separately and never add warnings: a pair
+    of look-alike letters is something to drill, not a reason to drop a script.
     """
+    from hand_script.lookalikes import LookalikeError, load_lookalikes
+
     cat = catalog or load_script_catalog()
     deduped: list[str] = []
     for sid in script_ids:
@@ -306,6 +318,13 @@ def check_interference(
             f"of {recommended_active_cap} active acquisition scripts."
         )
 
+    if lookalike_registry is None:
+        try:
+            lookalike_registry = load_lookalikes(script_catalog=cat)
+        except LookalikeError:
+            # A custom catalog that lacks scripts named in the packaged registry.
+            lookalike_registry = None
+    lookalikes = lookalike_registry.for_scripts(deduped) if lookalike_registry else ()
     return InterferenceReport(
         selected_scripts=tuple(deduped),
         active_count=len(active),
@@ -318,6 +337,7 @@ def check_interference(
             "general memory/interference literature, not script-specific "
             "psychometric constants."
         ),
+        lookalikes=lookalikes,
     )
 
 

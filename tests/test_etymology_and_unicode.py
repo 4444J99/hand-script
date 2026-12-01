@@ -18,7 +18,7 @@ from hand_script.unicode_inspect import inspect_codepoint, inspect_text
 
 def test_lexical_network_separates_cognates_from_translation_and_noga() -> None:
     net = load_lexical_network()
-    assert len(net.clusters) == 5
+    assert len(net.clusters) == 25  # five archive clusters + twenty cross-script concepts
     assert len(net.passages) == 8
 
     peace_edges = net.get_cluster_edges("peace-wholeness")

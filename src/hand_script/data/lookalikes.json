@@ -1,0 +1,2114 @@
+{
+  "schema": "hand-script.lookalikes/1",
+  "scope": "Cross-script look-alike letters for every unordered pair of writing systems in scripts.json. A pair appears either in 'pairs' (with at least one confusable letter pair) or in 'clear_pairs' (no letterform close enough to confuse at practice size), never both.",
+  "risk_scale": {
+    "high": "Same or near-same shape with a different value; expect misreading during the first weeks.",
+    "medium": "Similar silhouette that differs in one stroke, corner, or proportion.",
+    "low": "Resemblance worth knowing but unlikely to cause errors (often the same value)."
+  },
+  "clear_pair_note": "No letter pair in these two scripts is close enough to confuse at handwriting-practice size; their ductus and proportions differ throughout.",
+  "pairs": [
+    {
+      "scripts": [
+        "latin",
+        "greek"
+      ],
+      "a": {
+        "glyph": "P",
+        "value": "/p/"
+      },
+      "b": {
+        "glyph": "Ρ",
+        "value": "rho /r/"
+      },
+      "risk": "high",
+      "note": "Capital rho is a Latin P shape with Latin R's sound."
+    },
+    {
+      "scripts": [
+        "latin",
+        "greek"
+      ],
+      "a": {
+        "glyph": "H",
+        "value": "/h/"
+      },
+      "b": {
+        "glyph": "Η",
+        "value": "eta /ɛː/"
+      },
+      "risk": "high",
+      "note": "Capital eta looks like H but is a long vowel."
+    },
+    {
+      "scripts": [
+        "latin",
+        "greek"
+      ],
+      "a": {
+        "glyph": "X",
+        "value": "/ks/"
+      },
+      "b": {
+        "glyph": "Χ",
+        "value": "chi /kʰ/ (later /x/)"
+      },
+      "risk": "high",
+      "note": "Chi is an aspirated k, never /ks/ (that is ξ)."
+    },
+    {
+      "scripts": [
+        "latin",
+        "greek"
+      ],
+      "a": {
+        "glyph": "v",
+        "value": "/v/"
+      },
+      "b": {
+        "glyph": "ν",
+        "value": "nu /n/"
+      },
+      "risk": "high",
+      "note": "Minuscule nu is a pointed v; Greek has no /v/ letter of that shape."
+    },
+    {
+      "scripts": [
+        "latin",
+        "greek"
+      ],
+      "a": {
+        "glyph": "n",
+        "value": "/n/"
+      },
+      "b": {
+        "glyph": "η",
+        "value": "eta /ɛː/"
+      },
+      "risk": "high",
+      "note": "Minuscule eta is an n with a descender on the right stem."
+    },
+    {
+      "scripts": [
+        "latin",
+        "greek"
+      ],
+      "a": {
+        "glyph": "p",
+        "value": "/p/"
+      },
+      "b": {
+        "glyph": "ρ",
+        "value": "rho /r/"
+      },
+      "risk": "high",
+      "note": "Minuscule rho has no ascender gap: start the bowl at x-height and drop the stem."
+    },
+    {
+      "scripts": [
+        "latin",
+        "greek"
+      ],
+      "a": {
+        "glyph": "w",
+        "value": "/w/"
+      },
+      "b": {
+        "glyph": "ω",
+        "value": "omega /ɔː/"
+      },
+      "risk": "medium",
+      "note": "Omega is rounded at the base, Latin w pointed."
+    },
+    {
+      "scripts": [
+        "latin",
+        "greek"
+      ],
+      "a": {
+        "glyph": "y",
+        "value": "/j/"
+      },
+      "b": {
+        "glyph": "γ",
+        "value": "gamma /g/"
+      },
+      "risk": "high",
+      "note": "Gamma's descender loops or crosses; it is a consonant /g/."
+    },
+    {
+      "scripts": [
+        "latin",
+        "greek"
+      ],
+      "a": {
+        "glyph": "u",
+        "value": "/u/"
+      },
+      "b": {
+        "glyph": "υ",
+        "value": "upsilon /y/"
+      },
+      "risk": "medium",
+      "note": "Upsilon is a vowel /y/ (Attic) and lacks u's right stem."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cyrillic"
+      ],
+      "a": {
+        "glyph": "B",
+        "value": "/b/"
+      },
+      "b": {
+        "glyph": "В",
+        "value": "ve /v/"
+      },
+      "risk": "high",
+      "note": "Cyrillic В is /v/; /b/ is Б."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cyrillic"
+      ],
+      "a": {
+        "glyph": "H",
+        "value": "/h/"
+      },
+      "b": {
+        "glyph": "Н",
+        "value": "en /n/"
+      },
+      "risk": "high",
+      "note": "Cyrillic Н is /n/."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cyrillic"
+      ],
+      "a": {
+        "glyph": "P",
+        "value": "/p/"
+      },
+      "b": {
+        "glyph": "Р",
+        "value": "er /r/"
+      },
+      "risk": "high",
+      "note": "Cyrillic Р is /r/."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cyrillic"
+      ],
+      "a": {
+        "glyph": "C",
+        "value": "/k/ or /s/"
+      },
+      "b": {
+        "glyph": "С",
+        "value": "es /s/"
+      },
+      "risk": "medium",
+      "note": "Cyrillic С is always /s/."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cyrillic"
+      ],
+      "a": {
+        "glyph": "Y",
+        "value": "/j/"
+      },
+      "b": {
+        "glyph": "У",
+        "value": "u /u/"
+      },
+      "risk": "high",
+      "note": "Cyrillic У is the vowel /u/."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cyrillic"
+      ],
+      "a": {
+        "glyph": "X",
+        "value": "/ks/"
+      },
+      "b": {
+        "glyph": "Х",
+        "value": "kha /x/"
+      },
+      "risk": "high",
+      "note": "Cyrillic Х is a velar fricative /x/."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cyrillic"
+      ],
+      "a": {
+        "glyph": "n",
+        "value": "/n/"
+      },
+      "b": {
+        "glyph": "п",
+        "value": "pe /p/"
+      },
+      "risk": "high",
+      "note": "Lowercase п is a flat-topped n with value /p/."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cyrillic"
+      ],
+      "a": {
+        "glyph": "u",
+        "value": "/u/"
+      },
+      "b": {
+        "glyph": "и",
+        "value": "i /i/"
+      },
+      "risk": "high",
+      "note": "Lowercase и (and cursive и) looks like Latin u; value /i/."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cyrillic"
+      ],
+      "a": {
+        "glyph": "m",
+        "value": "/m/"
+      },
+      "b": {
+        "glyph": "т",
+        "value": "te /t/"
+      },
+      "risk": "high",
+      "note": "Cursive (and italic) т is written like Latin m."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cyrillic"
+      ],
+      "a": {
+        "glyph": "r",
+        "value": "/r/"
+      },
+      "b": {
+        "glyph": "г",
+        "value": "ge /g/"
+      },
+      "risk": "medium",
+      "note": "Lowercase г is an r-like hook with value /g/."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cyrillic"
+      ],
+      "a": {
+        "glyph": "b",
+        "value": "/b/"
+      },
+      "b": {
+        "glyph": "ь",
+        "value": "soft sign (palatalization)"
+      },
+      "risk": "medium",
+      "note": "ь has no sound of its own; б is the /b/ letter."
+    },
+    {
+      "scripts": [
+        "latin",
+        "hebrew"
+      ],
+      "a": {
+        "glyph": "l",
+        "value": "/l/"
+      },
+      "b": {
+        "glyph": "ן",
+        "value": "final nun /n/"
+      },
+      "risk": "medium",
+      "note": "Final nun descends below the baseline; l rises above x-height."
+    },
+    {
+      "scripts": [
+        "latin",
+        "hebrew"
+      ],
+      "a": {
+        "glyph": "o",
+        "value": "/o/"
+      },
+      "b": {
+        "glyph": "ס",
+        "value": "samekh /s/"
+      },
+      "risk": "low",
+      "note": "Samekh is a closed loop with a flat top-left corner, value /s/."
+    },
+    {
+      "scripts": [
+        "latin",
+        "arabic"
+      ],
+      "a": {
+        "glyph": "l",
+        "value": "/l/"
+      },
+      "b": {
+        "glyph": "ا",
+        "value": "alif (long /aː/ or seat for hamza)"
+      },
+      "risk": "low",
+      "note": "Alif is written top-down and never joins to the left."
+    },
+    {
+      "scripts": [
+        "latin",
+        "arabic"
+      ],
+      "a": {
+        "glyph": "o",
+        "value": "/o/"
+      },
+      "b": {
+        "glyph": "ه",
+        "value": "ha /h/ (isolated form)"
+      },
+      "risk": "low",
+      "note": "Isolated ha is a loop; its value is /h/, and its connected forms change shape."
+    },
+    {
+      "scripts": [
+        "latin",
+        "hangul"
+      ],
+      "a": {
+        "glyph": "o",
+        "value": "/o/"
+      },
+      "b": {
+        "glyph": "ㅇ",
+        "value": "ieung (silent onset, /ŋ/ coda)"
+      },
+      "risk": "high",
+      "note": "ㅇ is never a vowel; vowels are the bar letters ㅏ ㅗ ㅜ ㅡ ㅣ."
+    },
+    {
+      "scripts": [
+        "latin",
+        "hangul"
+      ],
+      "a": {
+        "glyph": "l",
+        "value": "/l/"
+      },
+      "b": {
+        "glyph": "ㅣ",
+        "value": "i /i/"
+      },
+      "risk": "medium",
+      "note": "ㅣ is the vowel /i/."
+    },
+    {
+      "scripts": [
+        "latin",
+        "hangul"
+      ],
+      "a": {
+        "glyph": "E",
+        "value": "/e/"
+      },
+      "b": {
+        "glyph": "ㅌ",
+        "value": "tieut /tʰ/"
+      },
+      "risk": "medium",
+      "note": "ㅌ is the aspirated t consonant (ㄷ plus a stroke)."
+    },
+    {
+      "scripts": [
+        "latin",
+        "hangul"
+      ],
+      "a": {
+        "glyph": "C",
+        "value": "/k/ or /s/"
+      },
+      "b": {
+        "glyph": "ㄷ",
+        "value": "digeut /t, d/"
+      },
+      "risk": "medium",
+      "note": "ㄷ is square-cornered with value /t, d/."
+    },
+    {
+      "scripts": [
+        "latin",
+        "kana"
+      ],
+      "a": {
+        "glyph": "I",
+        "value": "/i/"
+      },
+      "b": {
+        "glyph": "エ",
+        "value": "katakana e"
+      },
+      "risk": "medium",
+      "note": "エ is the vowel /e/; its top bar is shorter than the base."
+    },
+    {
+      "scripts": [
+        "latin",
+        "kana"
+      ],
+      "a": {
+        "glyph": "L",
+        "value": "/l/"
+      },
+      "b": {
+        "glyph": "レ",
+        "value": "katakana re"
+      },
+      "risk": "medium",
+      "note": "レ slopes up to the right and is /re/."
+    },
+    {
+      "scripts": [
+        "latin",
+        "kanji"
+      ],
+      "a": {
+        "glyph": "I",
+        "value": "/i/"
+      },
+      "b": {
+        "glyph": "工",
+        "value": "craft, work (kō)"
+      },
+      "risk": "low",
+      "note": "工 is a morphograph; its top bar is shorter than the bottom bar."
+    },
+    {
+      "scripts": [
+        "latin",
+        "kanji"
+      ],
+      "a": {
+        "glyph": "O",
+        "value": "/o/"
+      },
+      "b": {
+        "glyph": "口",
+        "value": "mouth (kuchi, kō); radical 30"
+      },
+      "risk": "low",
+      "note": "口 is a square written in three strokes, never a circle."
+    },
+    {
+      "scripts": [
+        "latin",
+        "armenian"
+      ],
+      "a": {
+        "glyph": "u",
+        "value": "/u/"
+      },
+      "b": {
+        "glyph": "ս",
+        "value": "seh /s/"
+      },
+      "risk": "high",
+      "note": "Armenian ս is /s/; the vowel /u/ is the digraph ու."
+    },
+    {
+      "scripts": [
+        "latin",
+        "armenian"
+      ],
+      "a": {
+        "glyph": "n",
+        "value": "/n/"
+      },
+      "b": {
+        "glyph": "ո",
+        "value": "vo /ɔ/ (word-initially /vɔ/)"
+      },
+      "risk": "high",
+      "note": "Armenian ո is a vowel; /n/ is ն."
+    },
+    {
+      "scripts": [
+        "latin",
+        "armenian"
+      ],
+      "a": {
+        "glyph": "q",
+        "value": "/k/"
+      },
+      "b": {
+        "glyph": "գ",
+        "value": "gim /g/ (Western /kʰ/)"
+      },
+      "risk": "medium",
+      "note": "Armenian գ is /g/ in Eastern Armenian."
+    },
+    {
+      "scripts": [
+        "latin",
+        "armenian"
+      ],
+      "a": {
+        "glyph": "h",
+        "value": "/h/"
+      },
+      "b": {
+        "glyph": "հ",
+        "value": "ho /h/"
+      },
+      "risk": "low",
+      "note": "Same value: a safe pair, kept for completeness."
+    },
+    {
+      "scripts": [
+        "latin",
+        "ethiopic"
+      ],
+      "a": {
+        "glyph": "U",
+        "value": "/u/"
+      },
+      "b": {
+        "glyph": "ሀ",
+        "value": "hä /hə/"
+      },
+      "risk": "medium",
+      "note": "ሀ is the first-order syllable hä; vowel marks attach to its legs."
+    },
+    {
+      "scripts": [
+        "latin",
+        "ethiopic"
+      ],
+      "a": {
+        "glyph": "O",
+        "value": "/o/"
+      },
+      "b": {
+        "glyph": "ዐ",
+        "value": "ʿä /ʕə/"
+      },
+      "risk": "medium",
+      "note": "ዐ is the pharyngeal ʿayn syllable, not a vowel letter."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "D",
+        "value": "Latin D"
+      },
+      "b": {
+        "glyph": "Ꭰ",
+        "value": "syllable a"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꭰ reads 'a', with no relation to Latin D."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "R",
+        "value": "Latin R"
+      },
+      "b": {
+        "glyph": "Ꭱ",
+        "value": "syllable e"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꭱ reads 'e', with no relation to Latin R."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "T",
+        "value": "Latin T"
+      },
+      "b": {
+        "glyph": "Ꭲ",
+        "value": "syllable i"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꭲ reads 'i', with no relation to Latin T."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "A",
+        "value": "Latin A"
+      },
+      "b": {
+        "glyph": "Ꭺ",
+        "value": "syllable go"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꭺ reads 'go', with no relation to Latin A."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "W",
+        "value": "Latin W"
+      },
+      "b": {
+        "glyph": "Ꮃ",
+        "value": "syllable la"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮃ reads 'la', with no relation to Latin W."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "B",
+        "value": "Latin B"
+      },
+      "b": {
+        "glyph": "Ᏼ",
+        "value": "syllable yv"
+      },
+      "risk": "high",
+      "note": "Cherokee Ᏼ reads 'yv', with no relation to Latin B."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "S",
+        "value": "Latin S"
+      },
+      "b": {
+        "glyph": "Ꮪ",
+        "value": "syllable du"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮪ reads 'du', with no relation to Latin S."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "H",
+        "value": "Latin H"
+      },
+      "b": {
+        "glyph": "Ꮋ",
+        "value": "syllable mi"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮋ reads 'mi', with no relation to Latin H."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "Z",
+        "value": "Latin Z"
+      },
+      "b": {
+        "glyph": "Ꮓ",
+        "value": "syllable no"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮓ reads 'no', with no relation to Latin Z."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "C",
+        "value": "Latin C"
+      },
+      "b": {
+        "glyph": "Ꮯ",
+        "value": "syllable tli"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮯ reads 'tli', with no relation to Latin C."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "M",
+        "value": "Latin M"
+      },
+      "b": {
+        "glyph": "Ꮇ",
+        "value": "syllable lu"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮇ reads 'lu', with no relation to Latin M."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "P",
+        "value": "Latin P"
+      },
+      "b": {
+        "glyph": "Ꮲ",
+        "value": "syllable tlv"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮲ reads 'tlv', with no relation to Latin P."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "K",
+        "value": "Latin K"
+      },
+      "b": {
+        "glyph": "Ꮶ",
+        "value": "syllable tso"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮶ reads 'tso', with no relation to Latin K."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "V",
+        "value": "Latin V"
+      },
+      "b": {
+        "glyph": "Ꮩ",
+        "value": "syllable do"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮩ reads 'do', with no relation to Latin V."
+    },
+    {
+      "scripts": [
+        "latin",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "E",
+        "value": "Latin E"
+      },
+      "b": {
+        "glyph": "Ꭼ",
+        "value": "syllable gv"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꭼ reads 'gv', with no relation to Latin E."
+    },
+    {
+      "scripts": [
+        "latin",
+        "tifinagh"
+      ],
+      "a": {
+        "glyph": "O",
+        "value": "/o/"
+      },
+      "b": {
+        "glyph": "ⵔ",
+        "value": "yar /r/"
+      },
+      "risk": "high",
+      "note": "Tifinagh ⵔ is a circle with value /r/."
+    },
+    {
+      "scripts": [
+        "latin",
+        "tifinagh"
+      ],
+      "a": {
+        "glyph": "l",
+        "value": "/l/"
+      },
+      "b": {
+        "glyph": "ⵏ",
+        "value": "yan /n/"
+      },
+      "risk": "medium",
+      "note": "Tifinagh ⵏ is a single upright bar with value /n/; /l/ is the double bar ⵍ."
+    },
+    {
+      "scripts": [
+        "greek",
+        "cyrillic"
+      ],
+      "a": {
+        "glyph": "Β",
+        "value": "beta /b/ (later /v/)"
+      },
+      "b": {
+        "glyph": "В",
+        "value": "ve /v/"
+      },
+      "risk": "high",
+      "note": "Cyrillic В is /v/; Cyrillic /b/ is Б."
+    },
+    {
+      "scripts": [
+        "greek",
+        "cyrillic"
+      ],
+      "a": {
+        "glyph": "Η",
+        "value": "eta /ɛː/"
+      },
+      "b": {
+        "glyph": "Н",
+        "value": "en /n/"
+      },
+      "risk": "high",
+      "note": "Same shape, unrelated values."
+    },
+    {
+      "scripts": [
+        "greek",
+        "cyrillic"
+      ],
+      "a": {
+        "glyph": "γ",
+        "value": "gamma /g/"
+      },
+      "b": {
+        "glyph": "у",
+        "value": "u /u/"
+      },
+      "risk": "high",
+      "note": "Lowercase у looks like a gamma-shaped y."
+    },
+    {
+      "scripts": [
+        "greek",
+        "cyrillic"
+      ],
+      "a": {
+        "glyph": "η",
+        "value": "eta /ɛː/"
+      },
+      "b": {
+        "glyph": "п",
+        "value": "pe /p/"
+      },
+      "risk": "medium",
+      "note": "Eta has a long right descender; п sits on the baseline."
+    },
+    {
+      "scripts": [
+        "greek",
+        "cyrillic"
+      ],
+      "a": {
+        "glyph": "Υ",
+        "value": "upsilon /y/"
+      },
+      "b": {
+        "glyph": "У",
+        "value": "u /u/"
+      },
+      "risk": "medium",
+      "note": "Related vowel letters with different values."
+    },
+    {
+      "scripts": [
+        "greek",
+        "cyrillic"
+      ],
+      "a": {
+        "glyph": "Ρ",
+        "value": "rho /r/"
+      },
+      "b": {
+        "glyph": "Р",
+        "value": "er /r/"
+      },
+      "risk": "low",
+      "note": "Same letter by descent and same value."
+    },
+    {
+      "scripts": [
+        "greek",
+        "hangul"
+      ],
+      "a": {
+        "glyph": "Π",
+        "value": "pi /p/"
+      },
+      "b": {
+        "glyph": "ㅠ",
+        "value": "yu /ju/"
+      },
+      "risk": "medium",
+      "note": "ㅠ is a vowel: a bar with two short legs."
+    },
+    {
+      "scripts": [
+        "greek",
+        "hangul"
+      ],
+      "a": {
+        "glyph": "Λ",
+        "value": "lambda /l/"
+      },
+      "b": {
+        "glyph": "ㅅ",
+        "value": "siot /s/"
+      },
+      "risk": "medium",
+      "note": "ㅅ's right stroke starts from the middle of the left stroke."
+    },
+    {
+      "scripts": [
+        "greek",
+        "hangul"
+      ],
+      "a": {
+        "glyph": "Ε",
+        "value": "epsilon /e/"
+      },
+      "b": {
+        "glyph": "ㅌ",
+        "value": "tieut /tʰ/"
+      },
+      "risk": "low",
+      "note": "ㅌ is a consonant built on ㄷ."
+    },
+    {
+      "scripts": [
+        "greek",
+        "kanji"
+      ],
+      "a": {
+        "glyph": "λ",
+        "value": "lambda /l/"
+      },
+      "b": {
+        "glyph": "人",
+        "value": "person (hito, jin); radical 9"
+      },
+      "risk": "medium",
+      "note": "人 is two strokes leaning on each other, not a single bent stroke."
+    },
+    {
+      "scripts": [
+        "greek",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "Θ",
+        "value": "theta /tʰ/"
+      },
+      "b": {
+        "glyph": "Ꮎ",
+        "value": "syllable na"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮎ reads 'na'."
+    },
+    {
+      "scripts": [
+        "greek",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "Α",
+        "value": "alpha /a/"
+      },
+      "b": {
+        "glyph": "Ꭺ",
+        "value": "syllable go"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꭺ reads 'go'."
+    },
+    {
+      "scripts": [
+        "greek",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "Ρ",
+        "value": "rho /r/"
+      },
+      "b": {
+        "glyph": "Ꮲ",
+        "value": "syllable tlv"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮲ reads 'tlv'."
+    },
+    {
+      "scripts": [
+        "greek",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "Η",
+        "value": "eta /ɛː/"
+      },
+      "b": {
+        "glyph": "Ꮋ",
+        "value": "syllable mi"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮋ reads 'mi'."
+    },
+    {
+      "scripts": [
+        "greek",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "Β",
+        "value": "beta /b/"
+      },
+      "b": {
+        "glyph": "Ᏼ",
+        "value": "syllable yv"
+      },
+      "risk": "high",
+      "note": "Cherokee Ᏼ reads 'yv'."
+    },
+    {
+      "scripts": [
+        "greek",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "Ζ",
+        "value": "zeta /zd/"
+      },
+      "b": {
+        "glyph": "Ꮓ",
+        "value": "syllable no"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮓ reads 'no'."
+    },
+    {
+      "scripts": [
+        "greek",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "Κ",
+        "value": "kappa /k/"
+      },
+      "b": {
+        "glyph": "Ꮶ",
+        "value": "syllable tso"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮶ reads 'tso'."
+    },
+    {
+      "scripts": [
+        "greek",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "Τ",
+        "value": "tau /t/"
+      },
+      "b": {
+        "glyph": "Ꭲ",
+        "value": "syllable i"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꭲ reads 'i'."
+    },
+    {
+      "scripts": [
+        "greek",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "Μ",
+        "value": "mu /m/"
+      },
+      "b": {
+        "glyph": "Ꮇ",
+        "value": "syllable lu"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮇ reads 'lu'."
+    },
+    {
+      "scripts": [
+        "greek",
+        "tifinagh"
+      ],
+      "a": {
+        "glyph": "Ο",
+        "value": "omicron /o/"
+      },
+      "b": {
+        "glyph": "ⵔ",
+        "value": "yar /r/"
+      },
+      "risk": "high",
+      "note": "Tifinagh circle is a consonant /r/."
+    },
+    {
+      "scripts": [
+        "greek",
+        "ethiopic"
+      ],
+      "a": {
+        "glyph": "Ο",
+        "value": "omicron /o/"
+      },
+      "b": {
+        "glyph": "ዐ",
+        "value": "ʿä /ʕə/"
+      },
+      "risk": "medium",
+      "note": "Ethiopic ዐ is the pharyngeal ʿayn syllable."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "hebrew"
+      ],
+      "a": {
+        "glyph": "Ш",
+        "value": "sha /ʂ/"
+      },
+      "b": {
+        "glyph": "ש",
+        "value": "shin /ʃ/ or sin /s/"
+      },
+      "risk": "low",
+      "note": "Historically linked shapes with similar values; shin's arms are slanted and rest on a base."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "hangul"
+      ],
+      "a": {
+        "glyph": "П",
+        "value": "pe /p/"
+      },
+      "b": {
+        "glyph": "ㅠ",
+        "value": "yu /ju/"
+      },
+      "risk": "medium",
+      "note": "ㅠ is a vowel; П is a consonant."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "kanji"
+      ],
+      "a": {
+        "glyph": "Ш",
+        "value": "sha /ʂ/"
+      },
+      "b": {
+        "glyph": "山",
+        "value": "mountain (yama, san); radical 46"
+      },
+      "risk": "medium",
+      "note": "山's middle stroke is the tallest; Ш's three stems are equal."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "ethiopic"
+      ],
+      "a": {
+        "glyph": "ш",
+        "value": "sha /ʂ/"
+      },
+      "b": {
+        "glyph": "ሠ",
+        "value": "śä (historic lateral sibilant)"
+      },
+      "risk": "low",
+      "note": "ሠ carries a vowel order and feet; ш does not."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "В",
+        "value": "ve /v/"
+      },
+      "b": {
+        "glyph": "Ᏼ",
+        "value": "syllable yv"
+      },
+      "risk": "high",
+      "note": "Cherokee Ᏼ reads 'yv'."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "Н",
+        "value": "en /n/"
+      },
+      "b": {
+        "glyph": "Ꮋ",
+        "value": "syllable mi"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮋ reads 'mi'."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "Р",
+        "value": "er /r/"
+      },
+      "b": {
+        "glyph": "Ꮲ",
+        "value": "syllable tlv"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮲ reads 'tlv'."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "С",
+        "value": "es /s/"
+      },
+      "b": {
+        "glyph": "Ꮯ",
+        "value": "syllable tli"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮯ reads 'tli'."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "Т",
+        "value": "te /t/"
+      },
+      "b": {
+        "glyph": "Ꭲ",
+        "value": "syllable i"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꭲ reads 'i'."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "М",
+        "value": "em /m/"
+      },
+      "b": {
+        "glyph": "Ꮇ",
+        "value": "syllable lu"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮇ reads 'lu'."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "К",
+        "value": "ka /k/"
+      },
+      "b": {
+        "glyph": "Ꮶ",
+        "value": "syllable tso"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꮶ reads 'tso'."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "А",
+        "value": "a /a/"
+      },
+      "b": {
+        "glyph": "Ꭺ",
+        "value": "syllable go"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꭺ reads 'go'."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "cherokee"
+      ],
+      "a": {
+        "glyph": "Е",
+        "value": "ye /je/"
+      },
+      "b": {
+        "glyph": "Ꭼ",
+        "value": "syllable gv"
+      },
+      "risk": "high",
+      "note": "Cherokee Ꭼ reads 'gv'."
+    },
+    {
+      "scripts": [
+        "cyrillic",
+        "tifinagh"
+      ],
+      "a": {
+        "glyph": "О",
+        "value": "o /o/"
+      },
+      "b": {
+        "glyph": "ⵔ",
+        "value": "yar /r/"
+      },
+      "risk": "high",
+      "note": "Tifinagh circle is a consonant /r/."
+    },
+    {
+      "scripts": [
+        "hebrew",
+        "arabic"
+      ],
+      "a": {
+        "glyph": "ו",
+        "value": "vav /v/ (mater for o, u)"
+      },
+      "b": {
+        "glyph": "ا",
+        "value": "alif (long /aː/)"
+      },
+      "risk": "medium",
+      "note": "Vav carries a small head hooked to the left; alif is a plain stroke."
+    },
+    {
+      "scripts": [
+        "hebrew",
+        "hangul"
+      ],
+      "a": {
+        "glyph": "ר",
+        "value": "resh /r/"
+      },
+      "b": {
+        "glyph": "ㄱ",
+        "value": "giyeok /k, g/"
+      },
+      "risk": "medium",
+      "note": "ㄱ has a sharp corner; resh's corner is rounded (contrast dalet ד)."
+    },
+    {
+      "scripts": [
+        "hebrew",
+        "hangul"
+      ],
+      "a": {
+        "glyph": "כ",
+        "value": "kaf /k, χ/"
+      },
+      "b": {
+        "glyph": "ㄷ",
+        "value": "digeut /t, d/"
+      },
+      "risk": "medium",
+      "note": "Mirror images: kaf opens to the left, ㄷ opens to the right."
+    },
+    {
+      "scripts": [
+        "hebrew",
+        "kana"
+      ],
+      "a": {
+        "glyph": "כ",
+        "value": "kaf /k, χ/"
+      },
+      "b": {
+        "glyph": "コ",
+        "value": "katakana ko"
+      },
+      "risk": "low",
+      "note": "Both open left; コ is two strokes and has square corners."
+    },
+    {
+      "scripts": [
+        "hebrew",
+        "kana"
+      ],
+      "a": {
+        "glyph": "ר",
+        "value": "resh /r/"
+      },
+      "b": {
+        "glyph": "フ",
+        "value": "katakana fu"
+      },
+      "risk": "low",
+      "note": "フ's descender curves down-left; resh drops straight."
+    },
+    {
+      "scripts": [
+        "hebrew",
+        "kanji"
+      ],
+      "a": {
+        "glyph": "ם",
+        "value": "final mem /m/"
+      },
+      "b": {
+        "glyph": "口",
+        "value": "mouth; radical 30"
+      },
+      "risk": "medium",
+      "note": "Final mem is one closed RTL shape; 口 is three strokes with the bottom stroke last."
+    },
+    {
+      "scripts": [
+        "arabic",
+        "kana"
+      ],
+      "a": {
+        "glyph": "ر",
+        "value": "ra /r/"
+      },
+      "b": {
+        "glyph": "ノ",
+        "value": "katakana no"
+      },
+      "risk": "low",
+      "note": "ر sits on and descends below the baseline; ノ is a single sweeping stroke."
+    },
+    {
+      "scripts": [
+        "hangul",
+        "kana"
+      ],
+      "a": {
+        "glyph": "ㅁ",
+        "value": "mieum /m/"
+      },
+      "b": {
+        "glyph": "ロ",
+        "value": "katakana ro"
+      },
+      "risk": "high",
+      "note": "ㅁ is /m/; ロ is /ro/: same square, different stroke order."
+    },
+    {
+      "scripts": [
+        "hangul",
+        "kana"
+      ],
+      "a": {
+        "glyph": "ㄴ",
+        "value": "nieun /n/"
+      },
+      "b": {
+        "glyph": "レ",
+        "value": "katakana re"
+      },
+      "risk": "high",
+      "note": "ㄴ is a right angle; レ is a single rising stroke."
+    },
+    {
+      "scripts": [
+        "hangul",
+        "kana"
+      ],
+      "a": {
+        "glyph": "ㅏ",
+        "value": "a /a/"
+      },
+      "b": {
+        "glyph": "ト",
+        "value": "katakana to"
+      },
+      "risk": "high",
+      "note": "ㅏ's stroke is horizontal and short; ト's slants down-right."
+    },
+    {
+      "scripts": [
+        "hangul",
+        "kana"
+      ],
+      "a": {
+        "glyph": "ㄱ",
+        "value": "giyeok /k, g/"
+      },
+      "b": {
+        "glyph": "フ",
+        "value": "katakana fu"
+      },
+      "risk": "medium",
+      "note": "ㄱ ends in a straight downstroke; フ curves left."
+    },
+    {
+      "scripts": [
+        "hangul",
+        "kanji"
+      ],
+      "a": {
+        "glyph": "ㅁ",
+        "value": "mieum /m/"
+      },
+      "b": {
+        "glyph": "口",
+        "value": "mouth; radical 30"
+      },
+      "risk": "high",
+      "note": "Identical squares: context (jamo inside a syllable block vs a full character) decides."
+    },
+    {
+      "scripts": [
+        "hangul",
+        "kanji"
+      ],
+      "a": {
+        "glyph": "ㄹ",
+        "value": "rieul /r, l/"
+      },
+      "b": {
+        "glyph": "己",
+        "value": "self (onore, ko)"
+      },
+      "risk": "high",
+      "note": "己 ends in a hooked upward tail; ㄹ ends flat."
+    },
+    {
+      "scripts": [
+        "hangul",
+        "kanji"
+      ],
+      "a": {
+        "glyph": "ㅡ",
+        "value": "eu /ɯ/"
+      },
+      "b": {
+        "glyph": "一",
+        "value": "one (ichi); radical 1"
+      },
+      "risk": "medium",
+      "note": "Same bar; ㅡ always combines with a consonant in a block."
+    },
+    {
+      "scripts": [
+        "hangul",
+        "kanji"
+      ],
+      "a": {
+        "glyph": "ㅅ",
+        "value": "siot /s/"
+      },
+      "b": {
+        "glyph": "人",
+        "value": "person; radical 9"
+      },
+      "risk": "medium",
+      "note": "人's left sweep is longer and starts higher."
+    },
+    {
+      "scripts": [
+        "hangul",
+        "tifinagh"
+      ],
+      "a": {
+        "glyph": "ㅇ",
+        "value": "ieung (silent onset, /ŋ/ coda)"
+      },
+      "b": {
+        "glyph": "ⵔ",
+        "value": "yar /r/"
+      },
+      "risk": "medium",
+      "note": "Both circles; ⵔ is a consonant /r/."
+    },
+    {
+      "scripts": [
+        "hangul",
+        "tifinagh"
+      ],
+      "a": {
+        "glyph": "ㅣ",
+        "value": "i /i/"
+      },
+      "b": {
+        "glyph": "ⵏ",
+        "value": "yan /n/"
+      },
+      "risk": "medium",
+      "note": "Both a single upright bar."
+    },
+    {
+      "scripts": [
+        "kana",
+        "kanji"
+      ],
+      "a": {
+        "glyph": "カ",
+        "value": "katakana ka"
+      },
+      "b": {
+        "glyph": "力",
+        "value": "power (chikara, ryoku); radical 19"
+      },
+      "risk": "high",
+      "note": "Same two strokes; context decides. 力's hook is longer."
+    },
+    {
+      "scripts": [
+        "kana",
+        "kanji"
+      ],
+      "a": {
+        "glyph": "エ",
+        "value": "katakana e"
+      },
+      "b": {
+        "glyph": "工",
+        "value": "craft (kō); radical 48"
+      },
+      "risk": "high",
+      "note": "Same three strokes; context decides."
+    },
+    {
+      "scripts": [
+        "kana",
+        "kanji"
+      ],
+      "a": {
+        "glyph": "ロ",
+        "value": "katakana ro"
+      },
+      "b": {
+        "glyph": "口",
+        "value": "mouth (kuchi); radical 30"
+      },
+      "risk": "high",
+      "note": "ロ is drawn slightly smaller than 口 in running text."
+    },
+    {
+      "scripts": [
+        "kana",
+        "kanji"
+      ],
+      "a": {
+        "glyph": "ニ",
+        "value": "katakana ni"
+      },
+      "b": {
+        "glyph": "二",
+        "value": "two (ni); radical 7"
+      },
+      "risk": "high",
+      "note": "Same shape and even the same reading ni."
+    },
+    {
+      "scripts": [
+        "kana",
+        "kanji"
+      ],
+      "a": {
+        "glyph": "タ",
+        "value": "katakana ta"
+      },
+      "b": {
+        "glyph": "夕",
+        "value": "evening (yū); radical 36"
+      },
+      "risk": "high",
+      "note": "タ's inner stroke reaches the left stroke; 夕's is a short dot-stroke."
+    },
+    {
+      "scripts": [
+        "kana",
+        "kanji"
+      ],
+      "a": {
+        "glyph": "ハ",
+        "value": "katakana ha"
+      },
+      "b": {
+        "glyph": "八",
+        "value": "eight (hachi); radical 12"
+      },
+      "risk": "high",
+      "note": "Same two strokes and related reading ha/hachi."
+    },
+    {
+      "scripts": [
+        "kana",
+        "kanji"
+      ],
+      "a": {
+        "glyph": "ト",
+        "value": "katakana to"
+      },
+      "b": {
+        "glyph": "卜",
+        "value": "divination (boku); radical 25"
+      },
+      "risk": "high",
+      "note": "Same shape; 卜 is rare outside compounds."
+    },
+    {
+      "scripts": [
+        "kana",
+        "kanji"
+      ],
+      "a": {
+        "glyph": "ー",
+        "value": "long-vowel mark (chōonpu)"
+      },
+      "b": {
+        "glyph": "一",
+        "value": "one (ichi); radical 1"
+      },
+      "risk": "high",
+      "note": "ー only follows kana in horizontal text; 一 is a full character."
+    },
+    {
+      "scripts": [
+        "kanji",
+        "tifinagh"
+      ],
+      "a": {
+        "glyph": "十",
+        "value": "ten (jū); radical 24"
+      },
+      "b": {
+        "glyph": "ⵜ",
+        "value": "yat /t/"
+      },
+      "risk": "medium",
+      "note": "Same cross; ⵜ is a consonant /t/."
+    },
+    {
+      "scripts": [
+        "ethiopic",
+        "tifinagh"
+      ],
+      "a": {
+        "glyph": "ዐ",
+        "value": "ʿä /ʕə/"
+      },
+      "b": {
+        "glyph": "ⵔ",
+        "value": "yar /r/"
+      },
+      "risk": "medium",
+      "note": "Both circles; ዐ is an Ethiopic syllable."
+    }
+  ],
+  "clear_pairs": [
+    [
+      "latin",
+      "devanagari"
+    ],
+    [
+      "latin",
+      "georgian"
+    ],
+    [
+      "greek",
+      "hebrew"
+    ],
+    [
+      "greek",
+      "arabic"
+    ],
+    [
+      "greek",
+      "devanagari"
+    ],
+    [
+      "greek",
+      "kana"
+    ],
+    [
+      "greek",
+      "georgian"
+    ],
+    [
+      "greek",
+      "armenian"
+    ],
+    [
+      "cyrillic",
+      "arabic"
+    ],
+    [
+      "cyrillic",
+      "devanagari"
+    ],
+    [
+      "cyrillic",
+      "kana"
+    ],
+    [
+      "cyrillic",
+      "georgian"
+    ],
+    [
+      "cyrillic",
+      "armenian"
+    ],
+    [
+      "hebrew",
+      "devanagari"
+    ],
+    [
+      "hebrew",
+      "georgian"
+    ],
+    [
+      "hebrew",
+      "armenian"
+    ],
+    [
+      "hebrew",
+      "ethiopic"
+    ],
+    [
+      "hebrew",
+      "cherokee"
+    ],
+    [
+      "hebrew",
+      "tifinagh"
+    ],
+    [
+      "arabic",
+      "hangul"
+    ],
+    [
+      "arabic",
+      "devanagari"
+    ],
+    [
+      "arabic",
+      "kanji"
+    ],
+    [
+      "arabic",
+      "georgian"
+    ],
+    [
+      "arabic",
+      "armenian"
+    ],
+    [
+      "arabic",
+      "ethiopic"
+    ],
+    [
+      "arabic",
+      "cherokee"
+    ],
+    [
+      "arabic",
+      "tifinagh"
+    ],
+    [
+      "hangul",
+      "devanagari"
+    ],
+    [
+      "hangul",
+      "georgian"
+    ],
+    [
+      "hangul",
+      "armenian"
+    ],
+    [
+      "hangul",
+      "ethiopic"
+    ],
+    [
+      "hangul",
+      "cherokee"
+    ],
+    [
+      "devanagari",
+      "kana"
+    ],
+    [
+      "devanagari",
+      "kanji"
+    ],
+    [
+      "devanagari",
+      "georgian"
+    ],
+    [
+      "devanagari",
+      "armenian"
+    ],
+    [
+      "devanagari",
+      "ethiopic"
+    ],
+    [
+      "devanagari",
+      "cherokee"
+    ],
+    [
+      "devanagari",
+      "tifinagh"
+    ],
+    [
+      "kana",
+      "georgian"
+    ],
+    [
+      "kana",
+      "armenian"
+    ],
+    [
+      "kana",
+      "ethiopic"
+    ],
+    [
+      "kana",
+      "cherokee"
+    ],
+    [
+      "kana",
+      "tifinagh"
+    ],
+    [
+      "kanji",
+      "georgian"
+    ],
+    [
+      "kanji",
+      "armenian"
+    ],
+    [
+      "kanji",
+      "ethiopic"
+    ],
+    [
+      "kanji",
+      "cherokee"
+    ],
+    [
+      "georgian",
+      "armenian"
+    ],
+    [
+      "georgian",
+      "ethiopic"
+    ],
+    [
+      "georgian",
+      "cherokee"
+    ],
+    [
+      "georgian",
+      "tifinagh"
+    ],
+    [
+      "armenian",
+      "ethiopic"
+    ],
+    [
+      "armenian",
+      "cherokee"
+    ],
+    [
+      "armenian",
+      "tifinagh"
+    ],
+    [
+      "ethiopic",
+      "cherokee"
+    ],
+    [
+      "cherokee",
+      "tifinagh"
+    ]
+  ]
+}
