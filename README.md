@@ -493,7 +493,7 @@ contents page per script (`contents-<id>.html`). `index.html` opens with a *Find
 sheet* list that names every page exactly once, each tagged with its scripts, the letters
 it covers, its exercise type and its stage in the 12-week plan, and filtered by four
 controls: script, letter (typed as the letter, its name or its transliteration, e.g. *ж*,
-*alef*, *ka*), exercise type (copy letters, letter forms, copy lines, joined writing,
+*alef*, *ka*), exercise type (copy letters, letter forms, copy lines, joined writing, marks above and below,
 numerals and punctuation, copy and translate, vocabulary, recall test, look-alikes,
 answer key, self-assessment, workbook, reference, plan, contents) and plan stage (weeks
 1-3 letter groups, week 4 passages, the day-7 checkpoint, spaced review after week 4,
@@ -502,7 +502,7 @@ opens filtered. Below it the pages are listed by script and by kind of sheet, an
 filters everything by script name or title (e.g. *runes*, *Bangla*, *kana*). The tags
 come from the same data as the sheets: a letter, answer-key, workbook or family-tree sheet
 covers its script's whole inventory; any other sheet covers the inventory letters that
-occur in the script text it is built from (passages, forms, joins, numerals and marks,
+occur in the script text it is built from (passages, forms, joins, mark bases, numerals and marks,
 confusable sets, exemplar glyphs, hand letters); a reference page covers none. Each
 script's contents page lists every page filed under it once, with its exercise, stage
 and letters, set for the chosen paper. Each page carries an *Index* link and a *Print*

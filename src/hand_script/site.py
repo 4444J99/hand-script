@@ -19,7 +19,7 @@ scripts it is listed under, the letters of each script's data file it covers,
 its exercise type, and the stages of the 12-week plan (`plan.py`) it serves. A
 sheet that drills the whole inventory (letters, answer key, workbook, family
 tree) covers every letter; any other sheet covers the inventory letters that
-occur in the script text it is built from (its passages, forms, joins, numerals
+occur in the script text it is built from (its passages, forms, joins, mark bases, numerals
 and marks, confusable sets, exemplar glyphs or hand letters); a reference page
 covers none.
 
@@ -98,6 +98,7 @@ EXERCISES: tuple[tuple[str, str], ...] = (
     ("letter-forms", "Letter forms (vowel signs, positions, conjuncts)"),
     ("copy-lines", "Copy lines of a passage"),
     ("joining", "Write joined"),
+    ("marks", "Marks above and below"),
     ("numerals", "Numerals, punctuation and dates"),
     ("copy-translate", "Copy and translate"),
     ("vocabulary", "Vocabulary"),
@@ -119,6 +120,7 @@ KIND_EXERCISE: dict[str, str] = {
     "forms": "letter-forms",
     "family-tree": "reference",
     "joining": "joining",
+    "marks": "marks",
     "conventions": "numerals",
     "key": "answer-key",
     "rubric": "self-assessment",
@@ -154,6 +156,7 @@ STAGE_LABEL = dict(STAGES)
 KIND_STAGES: dict[str, tuple[str, ...]] = {
     "letters": ("letters",),
     "forms": ("letters",),
+    "marks": ("letters",),
     "family-tree": ("letters",),
     "glyph": ("letters",),
     "hand": ("letters",),
@@ -347,6 +350,11 @@ def kind_source(kind: str, data: dict) -> str:
     if kind == "joining":
         entry = joining.for_script(data["id"]) or {}
         return "\n".join(_strings(entry, frozenset({"letter", "form", "word"})))
+    if kind == "marks":
+        from hand_script import marks
+
+        bases = [c.base for c in marks.combinations(data)]
+        return "\n".join([*bases, *(marks.strip_marks(b) for b in bases)])
     if kind == "conventions":
         entry = conventions.for_script(data["id"]) or {}
         return "\n".join(_strings(entry, frozenset({"glyph", "written", "mark", "text"})))
