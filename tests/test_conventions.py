@@ -38,6 +38,8 @@ def test_every_entry_has_numerals_punctuation_dates_and_sources():
         ("latin", "MCMLXXXIV", 1984),
         ("latin", "MMXXVI", 2026),
         ("old-english", "·iiii·", 4),
+        ("italian", "MCCC", 1300),
+        ("italian", "1321", 1321),
         ("greek", "͵βκϛʹ", 2026),
         ("cyrillic", "҂вкѕ", 2026),
         ("hebrew", "ט״ו", 15),

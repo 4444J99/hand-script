@@ -87,11 +87,31 @@ def test_validate_rejects_bad_documents() -> None:
     bad = copy.deepcopy(raw)
     del bad["hands"][3]["copy"]["edition"]
     cases.append((bad, "missing edition"))
+    bad = copy.deepcopy(raw)
+    bad["hands"][1]["scripts"] = ["italian"]
+    cases.append((bad, "already written in 'italic'"))
+    bad = copy.deepcopy(raw)
+    bad["hands"][1]["scripts"] = "latin"
+    cases.append((bad, "scripts must be a list"))
     for doc, msg in cases:
         with pytest.raises(hands.HandError, match=msg):
             hands.validate(doc)
     with pytest.raises(KeyError, match="unknown hand"):
         hands.get_hand("rustic")
+
+
+def test_hands_link_the_alphabet_files_written_in_them() -> None:
+    linked = {sid: h["id"] for h in hands.load_hands()["hands"] for sid in h.get("scripts", [])}
+    assert linked == {"latin": "italic", "italian": "italic"}
+    assert set(linked) <= set(scripts.available())
+    assert hands.for_script("italian")["name"] == "Italic (chancery cursive)"
+    assert hands.for_script("latin")["id"] == hands.for_script("italian")["id"] == "italic"
+    assert hands.for_script("greek") is None
+    # Every letter of the Italian main and loan tables has its italic ductus.
+    ductus = set(_letters("italic"))
+    doc = scripts.load("italian")
+    plain = [x["lower"] for x in doc["letters"] + doc["supplement"][0]["letters"]]
+    assert set(plain) <= ductus
 
 
 def test_guide_lines_are_drawn_to_the_hand_proportions() -> None:

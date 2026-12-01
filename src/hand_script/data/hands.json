@@ -53,6 +53,10 @@
         "Ludovico degli Arrighi, La Operina (Rome, 1522)",
         "Alfred Fairbank, A Handwriting Manual (Leicester: Dryad Press, 1932)"
       ],
+      "scripts": [
+        "latin",
+        "italian"
+      ],
       "letters": [
         {
           "letter": "a",

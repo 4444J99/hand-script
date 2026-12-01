@@ -92,6 +92,12 @@
       "standard": "The 46 kana of modern use (the gojūon with ン). With the archaic ヰ and ヱ they are the 47 kana of the Iroha and ン.",
       "source": "現代仮名遣い (Modern Kana Usage), Cabinet Notice No. 1 of 1986; the Iroha poem (11th century)"
     },
+    "italian": {
+      "letters": 21,
+      "total": 32,
+      "standard": "The 21 letters of the Italian alphabet (a b c d e f g h i l m n o p q r s t u v z), with the five letters of loanwords and foreign names (j k w x y) that make 26, and the six accented vowels written on a final stressed vowel: grave on à è ì ò ù, acute on the closed é.",
+      "source": "Luca Serianni, Grammatica italiana: italiano comune e lingua letteraria (Turin: UTET, 1988), chapter I (the alphabet and the accent); Dizionario d'ortografia e di pronunzia (DOP), ed. B. Migliorini, C. Tagliavini and P. Fiorelli (Turin: ERI, 1969), on the written accent"
+    },
     "latin": {
       "letters": 26,
       "standard": "The 26 letters of the basic Latin alphabet, a to z. Classical Latin wrote 23 of them; j, u and w are medieval additions, kept here as the italic hand writes them.",
@@ -141,6 +147,10 @@
     }
   },
   "numerals": {
+    "italian": [
+      {"system": "Western digits", "values": "0-9", "source": "Luca Serianni, Grammatica italiana: italiano comune e lingua letteraria (Turin: UTET, 1988), chapter I (the alphabet and the accent), numerals; The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022), Basic Latin (DIGIT ZERO to DIGIT NINE)"},
+      {"system": "Roman numerals", "values": "1, 5, 10, 50, 100, 500, 1000", "source": "Luca Serianni, Grammatica italiana: italiano comune e lingua letteraria (Turin: UTET, 1988), chapter I (the alphabet and the accent), numerals (ordinal use for centuries, rulers and popes)"}
+    ],
     "latin": [
       {"system": "Roman numerals", "values": "1, 5, 10, 50, 100, 500, 1000", "source": "Allen and Greenough's New Latin Grammar (Boston: Ginn & Company, 1903), numerals"}
     ],

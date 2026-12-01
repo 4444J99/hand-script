@@ -12,6 +12,10 @@ languages in nine families). Its Middle English turn of 2026-11-10 moved to `cha
 
 Plan: `.claude/plans/2026-11-16-handwriting-practice-and-tracker.md`.
 
+**New here?** [Getting started](docs/GETTING-STARTED.md) walks a new learner from install
+to the first written lines and the daily and weekly loop, in under 200 lines; every
+command in it is run by `tests/test_getting_started.py`.
+
 ## Overview
 
 `hand-script` is a pure-stdlib Python (`>=3.11`) workbench that turns the surviving
@@ -21,12 +25,12 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
 ### Repository Layout
 
 - `docs/perplexity/` — Verbatim preserved Space artifacts (`HS-M001-project-manifest.md`, `HS-M001-inventory.json`, `HS-F001-F002-preservation-report.md`) and `PROVENANCE.md` with verified SHA-256 digests.
-- `src/hand_script/data/` — Eighteen structured JSON registries, plus twenty-six alphabet
+- `src/hand_script/data/` — Eighteen structured JSON registries, plus twenty-seven alphabet
   data files (`arabic.json`, `armenian.json`, `bengali.json`, `cherokee.json`,
   `coptic.json`, `cyrillic.json`, `devanagari.json`, `elder-futhark.json`,
   `ethiopic.json`, `georgian.json`, `greek.json`, `hangul.json`, `hanzi.json`,
-  `hebrew.json`, `hiragana.json`, `kangxi-radicals.json`, `katakana.json`,
-  `latin.json`, `ogham.json`, `old-english.json`, `persian.json`, `phoenician.json`,
+  `hebrew.json`, `hiragana.json`, `italian.json`, `kangxi-radicals.json`,
+  `katakana.json`, `latin.json`, `ogham.json`, `old-english.json`, `persian.json`, `phoenician.json`,
   `syriac.json`, `tamil.json`, `thai.json`, `tibetan.json`) with letter inventories for the
   printable sheets, log, and weekly packet below. Cyrillic carries the 33 Russian
   letters plus a Church Slavonic supplement (ѣ і ѳ ѵ ...); `kangxi-radicals.json`
@@ -62,7 +66,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
   Bohairic ϧ; `syriac.json` the 22 Estrangela letters with their joining behaviour.
   Every letter records its transliteration (`translit`, under the standard the file
   names in `translit_system`) and a formation note (`formation`: its strokes, the parts it
-  is built from, or the letter it was formed from). All 26 files follow one schema,
+  is built from, or the letter it was formed from). All 27 files follow one schema,
   documented in `docs/alphabet-data-schema.md` with the data-quality checks and the
   corrections they led to.
   A file may carry a list of
@@ -74,7 +78,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
   - `languages.json` (`hand-script.languages/1`): Comparative language and founding-text pathways across 9+ language families, separating Homeric vs Koine/Septuagint Greek and Classical Augustan vs Vulgate Latin, with an explicit boundary pointer to `4444J99/chaucer` for Middle English scansion.
   - `lexical_network.json` (`hand-script.lexical-network/1`): 25 concept clusters (the 5 archive clusters plus 20 cross-script concepts such as *mother*, *name*, *water*, *king*, *seven*), 339 nodes, 313 relationship-labeled edges (`cognate`, `word_formation`, `borrowing`, `translation`, `interpretation`, `comparison`), and 8 canonical opening passages for handwriting copying.
   - `founding_texts.json` (`hand-script.founding-texts/1`): one founding text for each of the 21 language pathways in `languages.json`, with a cited edition, public-domain status, and an opening (or representative) passage with transliteration, translation, and word-by-word gloss. Entries are `certain` or `needs-verification`, and every unverified entry says what to check.
-  - `reading_passages.json` (`hand-script.reading-passages/1`): two or three short public-domain reading passages for each of the 26 alphabet data files (60 in all), each continuing or sitting beside the file's founding texts (Genesis 1:3 after Genesis 1:1, Odyssey 1.2, the rest of Analects 1.1, the Hōjōki in katakana ...). Each records its source, cited edition, public-domain status and note, the passage, a transliteration in the style of the file's copy lines, a word-for-word gloss and a plain translation; a word not in the script's word list carries `"new": true`.
+  - `reading_passages.json` (`hand-script.reading-passages/1`): two or three short public-domain reading passages for each of the 27 alphabet data files (63 in all), each continuing or sitting beside the file's founding texts (Genesis 1:3 after Genesis 1:1, Odyssey 1.2, the rest of Analects 1.1, the Hōjōki in katakana ...). Each records its source, cited edition, public-domain status and note, the passage, a transliteration in the style of the file's copy lines, a word-for-word gloss and a plain translation; a word not in the script's word list carries `"new": true`.
   - `study_resources.json` (`hand-script.study-resources/1`): one established digital exemplar (Unicode code chart or KanjiVG) and one fully cited paper source for each of the 23 writing systems, plus aliases for alphabet files (`persian` → `arabic`, `hiragana` → `kana`, `elder-futhark` → `runic`, ...).
   - `hands.json` (`hand-script.hands/1`): five hands for the Latin alphabet: italic
     (chancery cursive), uncial, Carolingian minuscule, English secretary hand and modern
@@ -84,15 +88,17 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
     ductus: numbered strokes, each with its start and direction. Every hand has a cited
     copy passage: Virgil, Ecl. 10.69; John 1:1 and Genesis 1:1 in the Vulgate (Weber);
     Chaucer, General Prologue 1-2 (Riverside); and the Gettysburg Address.
+    A hand may list the alphabet data files written in it (`scripts`): the italic hand
+    writes `latin` and `italian`, and their workbooks print its ductus.
   - `lookalikes.json` (`hand-script.lookalikes/1`): 192 cross-script look-alike letter pairs rated `high` / `medium` / `low`. Each of the 253 script pairs either lists its look-alikes or is marked clear.
   - `confusables.json` (`hand-script.confusables/1`): letters of one script that a learner mixes up, for every alphabet data file. Each set gives its letters, what tells them apart and the cited teaching work whose letter table teaches them (22 works); where a data file's formation note records the distinguishing feature, the set's note agrees with it. Georgian and Cherokee have no set yet and say why.
-  - `writing_conventions.json` (`hand-script.conventions/1`): numerals, punctuation and dates for every alphabet data file. It has 24 entries covering all 26 files: Japanese covers hiragana and katakana, and Chinese covers the Hanzi and the Kangxi radicals. Each entry gives:
+  - `writing_conventions.json` (`hand-script.conventions/1`): numerals, punctuation and dates for every alphabet data file. It has 25 entries covering all 27 files: Japanese covers hiragana and katakana, and Chinese covers the Hanzi and the Kangxi radicals. Each entry gives:
     - the native numeral system or systems, with every sign and its value, how numbers are composed, and worked examples;
     - the punctuation marks, each with its Unicode character name, and the spacing conventions, with examples;
     - how a date is written, with examples;
     - the grammars, standards and editions it rests on.
 
-    The numeral systems are Roman (Latin, Old English), alphabetic (Greek, Church Slavonic, Hebrew, Syriac, Coptic, Georgian, Armenian, Arabic abjad), positional digits (Arabic-Indic, Persian, Devanagari, Bengali, Tamil, Thai, Tibetan) and multiplicative (Chinese, Japanese, Sino-Korean, Ge'ez, traditional Tamil). The others are Phoenician number signs, the runic golden numbers, and Cherokee number words; Ogham has no numerals.
+    The numeral systems are Roman (Latin, Italian, Old English), alphabetic (Greek, Church Slavonic, Hebrew, Syriac, Coptic, Georgian, Armenian, Arabic abjad), positional digits (Western digits for Italian, Arabic-Indic, Persian, Devanagari, Bengali, Tamil, Thai, Tibetan) and multiplicative (Chinese, Japanese, Sino-Korean, Ge'ez, traditional Tamil). The others are Phoenician number signs, the runic golden numbers, and Cherokee number words; Ogham has no numerals.
   - `inventory_standards.json` (`hand-script.inventory-standards/1`): the cited standard inventory of every alphabet data file (its letter count, and its count with the supplements where the standard counts them) and of every numeral system in `writing_conventions.json` (the values its signs cover). `tests/test_data_quality.py` checks the data against it.
   - `joining.json` (`hand-script.joining/1`): how letters join in the six scripts written
     joined. Arabic, Persian and Syriac give every letter's joining class (both sides, the
@@ -228,7 +234,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
     translation of every passage). Rows are numbered in each sheet's order.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
 - `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`, `typology-atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), the numerals, punctuation and dates sheet for every file (`<id>-conventions.html`), the joining sheet of each script written joined (`<id>-joining.html`), the marks drill of each script that writes combining marks (`<id>-marks.html`), the answer key to every exercise of each file (`<id>-key.html`), the self-assessment rubric of each file (`<id>-rubric.html`, kept identical to `hand-script rubric all --out sheets`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism, its find list (every page exactly once, with tags matching the data) and the contents page of every script (`test_site.py`), the bundled fonts of `site --fonts`: every `@font-face` source present, a rule for every registered family a page names, the licence file, byte-identical builds and the missing-face and wrong-hash failures, on stand-in faces and a fixture registry (`test_site_fonts.py`), the data quality of every alphabet file, against the cited standard inventories and numeral values (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), the joining data, word analysis and joining sheets (`test_joining.py`), the per-script vocabulary, its roots, sheets and packet drill (`test_vocabulary.py`), the reading passages: every word in its word list or flagged, the words spelling each passage, characters beyond the inventory only in new words, grading, the sheet at A4 and US Letter, the command and the site (`test_reading.py`), transliteration both ways: round trips of every drilled word and passage, standard values, grading, layout and print audit (`test_transliterate.py`), the per-script coverage list kept identical to `docs/COVERAGE.md` (`test_coverage.py`), today's page: an empty log, a missed day, a long gap, a script finished before the plan and a finished plan, same-day determinism, the key on the second page and the print audit (`test_today.py`), the review pages: their mix, determinism, answers, key placement and print audit (`test_review.py`), the typology atlas: every registry script, its seven properties and worked examples (`test_typology_atlas.py`), the script-family histories: one family per writing system, every claim cited, trees agreeing with the descent routes, Unicode directions, the SVG trees, the one-page budget and the atlas links (`test_family_history.py`), the confusable letters: registry, computed sets, minimal pairs, the log-weighted review pack, sheets and CLI (`test_confusables.py`, with the fixture log `tests/fixtures/confused-log.jsonl`), and print quality: every generated page audited at A4 and US Letter, the audit's own fault cases, and `--paper` on every sheet command (`test_print_quality.py`), and the answer keys: every exercise type of every script has one, matching its sheet item for item, at both paper sizes (`test_answer_keys.py`), and self-assessment: the rubric of every script (its rows, drawn examples, determinism and print audit), scores in the log, and their use by `report` and `next` (`test_assess.py`), and the marks drills: the data, every combination and its sound, the sheet and its key, the committed font check record, and the OpenType reader on a font built in the test (`test_marks.py`), and the glyph check: the font registry and its licences, every page at A4 and US Letter drawn by registered faces, every script's letters covered by its own stack, `docs/GLYPHS.md` kept identical to the generator, and the check's fault cases (`test_glyphs.py`).
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism, its find list (every page exactly once, with tags matching the data) and the contents page of every script (`test_site.py`), the getting-started guide: every command in it run in order in a temporary folder, nothing written outside it, and every README anchor it links to present (`test_getting_started.py`), the bundled fonts of `site --fonts`: every `@font-face` source present, a rule for every registered family a page names, the licence file, byte-identical builds and the missing-face and wrong-hash failures, on stand-in faces and a fixture registry (`test_site_fonts.py`), the data quality of every alphabet file, against the cited standard inventories and numeral values (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), the joining data, word analysis and joining sheets (`test_joining.py`), the per-script vocabulary, its roots, sheets and packet drill (`test_vocabulary.py`), the reading passages: every word in its word list or flagged, the words spelling each passage, characters beyond the inventory only in new words, grading, the sheet at A4 and US Letter, the command and the site (`test_reading.py`), transliteration both ways: round trips of every drilled word and passage, standard values, grading, layout and print audit (`test_transliterate.py`), the per-script coverage list kept identical to `docs/COVERAGE.md` (`test_coverage.py`), today's page: an empty log, a missed day, a long gap, a script finished before the plan and a finished plan, same-day determinism, the key on the second page and the print audit (`test_today.py`), the review pages: their mix, determinism, answers, key placement and print audit (`test_review.py`), the typology atlas: every registry script, its seven properties and worked examples (`test_typology_atlas.py`), the script-family histories: one family per writing system, every claim cited, trees agreeing with the descent routes, Unicode directions, the SVG trees, the one-page budget and the atlas links (`test_family_history.py`), the confusable letters: registry, computed sets, minimal pairs, the log-weighted review pack, sheets and CLI (`test_confusables.py`, with the fixture log `tests/fixtures/confused-log.jsonl`), and print quality: every generated page audited at A4 and US Letter, the audit's own fault cases, and `--paper` on every sheet command (`test_print_quality.py`), and the answer keys: every exercise type of every script has one, matching its sheet item for item, at both paper sizes (`test_answer_keys.py`), and self-assessment: the rubric of every script (its rows, drawn examples, determinism and print audit), scores in the log, and their use by `report` and `next` (`test_assess.py`), and the marks drills: the data, every combination and its sound, the sheet and its key, the committed font check record, and the OpenType reader on a font built in the test (`test_marks.py`), and the glyph check: the font registry and its licences, every page at A4 and US Letter drawn by registered faces, every script's letters covered by its own stack, `docs/GLYPHS.md` kept identical to the generator, and the check's fault cases (`test_glyphs.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -276,7 +282,11 @@ order: top to bottom, left to right), and all 107 Hanzi (the PRC standard order 
 GB 13000.1 字符集汉字笔顺规范 and 现代汉语通用字笔顺规范, 1997; each character has its
 Unihan stroke count of paths, in the order its `stroke_order` note gives). A number is
 placed behind its stroke's start, or beside it when an earlier number already takes that
-spot, so no two numbers overlap. Letters of those files without a recorded order are
+spot, so no two numbers overlap. Every letter of Devanagari (R. Snell, *Beginner's Hindi
+Script*: body, then vertical, then the headstroke last), Bengali (*Adarsha Lipi*, in the
+same order, the matra full, half or absent as each letter's formation note says) and Tamil
+(the first-standard Tamil reader: one continuous stroke, lifting the pen only for a
+separate part) is drawn too. Letters of those files without a recorded order are
 marked *not yet drawn*, and the sheets of every other script say that their diagrams are
 not yet drawn.
 
@@ -310,8 +320,8 @@ is byte-deterministic (`workbooks/` is git-ignored). Sections, in order:
 - **Stroke order.** First the ductus note from `scripts.json` and the script's numbered
   writing notes. Then, letter by letter, what the data records: the stroke order of each
   of the 100 Hanzi, the stroke count of each Kangxi radical, and the strokes of each Ogham
-  letter against the stem line. Latin gets the numbered ductus of every letter of the
-  italic hand from `hands.json` (Arrighi, *La Operina*, 1522). Each letter has a model, a
+  letter against the stem line. Latin and Italian get the numbered ductus of every letter of
+  the italic hand from `hands.json`, the hand linked to them there (Arrighi, *La Operina*, 1522). Each letter has a model, a
   trace and two blank cells. A script with no per-letter stroke data says so and points to
   its cited paper manual. No stroke order is invented.
 - **Practice.** One drill row per letter form: the name and sound, a dark model, two light
@@ -1091,7 +1101,7 @@ learned side by side:
   - a listed ligature, from its parts (lām-alif, क्ष, æ ...);
   - a drill word to copy joined. Its key gives the joins to check, as on the joining
     sheet.
-- **4 letters** to write from their name and sound. The 26 data files take turns in a
+- **4 letters** to write from their name and sound. The 27 data files take turns in a
   seeded order that advances with the calendar, so every script comes up in any seven
   days running.
 
@@ -1182,7 +1192,7 @@ commands also accept `--json`; the render commands write to stdout when
 `sheets` and `packet` take alphabet-data IDs (the JSON files with a `letters`
 table: `arabic`, `armenian`, `bengali`, `cherokee`, `cyrillic`, `devanagari`,
 `ethiopic`, `georgian`, `greek`, `hangul`, `hanzi`, `hebrew`, `hiragana`,
-`kangxi-radicals`, `katakana`, `latin`, `old-english`, `persian`, `tamil`, `thai`,
+`italian`, `kangxi-radicals`, `katakana`, `latin`, `old-english`, `persian`, `tamil`, `thai`,
 `tibetan`, `phoenician`, `elder-futhark`, `ogham`, `coptic`, `syriac`). `glyph-sheet`,
 `plan-session`, and the validator commands take the typology IDs printed by
 `scripts`. `check-log` reads the Notebook Protocol format from `notebook.py`,
@@ -1208,7 +1218,7 @@ Run the same checks locally before changing code:
 .venv/bin/pytest
 ```
 
-Last verified locally on one interpreter (1179 passed, 3 skipped, without the Noto faces of `hand-script fonts --fetch`: the two checks against the font files are skipped then, as is the triage suite). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+Last verified locally on one interpreter (1199 passed, 4 skipped, without the Noto faces of `hand-script fonts --fetch`: the two checks against the font files are skipped then, as are the triage suite and the getting-started guide's `fonts --fetch`, which needs the network). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public

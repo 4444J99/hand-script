@@ -6,6 +6,7 @@ import math
 import re
 import unittest
 import xml.etree.ElementTree as ET
+from html import escape
 
 from hand_script import alphabet_schema as A
 from hand_script import scripts, sheets, strokes
@@ -335,7 +336,10 @@ class StrokeDataTests(unittest.TestCase):
                 self.assertEqual(carries, strokes.has_strokes(doc))
         self.assertEqual(
             sorted(s for s in scripts.available() if strokes.has_strokes(scripts.load(s))),
-            ["arabic", "hangul", "hanzi", "hebrew", "hiragana", "katakana", "persian", "syriac"],
+            [
+                *("arabic", "bengali", "devanagari", "hangul", "hanzi", "hebrew"),
+                *("hiragana", "katakana", "persian", "syriac", "tamil"),
+            ],
         )
 
 
@@ -407,6 +411,152 @@ class HanziStrokeTests(unittest.TestCase):
         root = ET.fromstring(strokes.diagram(letters["想"]["stroke_paths"], "想"))
         ns = "{http://www.w3.org/2000/svg}"
         self.assertEqual([t.text for t in root.iter(ns + "text")], [str(i) for i in range(1, 14)])
+
+
+# --- Devanagari, Bengali and Tamil (issue #93) --------------------------------------------
+
+HEADLINE_Y = {"devanagari": 27.0, "bengali": 25.0}
+# Tamil letters drawn in more than one stroke: the pen lifts the file's stroke_source names
+# (the dot of ஈ, the dots of ஃ, the vertical of அ ஆ க, the second letter of ஊ ஔ, the tail
+# of ச ஜ, the slanting stroke of ஷ, the parts of ஹ க்ஷ ஸ்ரீ). Every other letter is one stroke.
+TAMIL_COUNTS = {
+    "அ": 2,
+    "ஆ": 2,
+    "ஈ": 2,
+    "ஊ": 2,
+    "ஔ": 2,
+    "க": 2,
+    "ச": 2,
+    "ஃ": 3,
+    "ஜ": 2,
+    "ஷ": 2,
+    "ஹ": 2,
+    "க்ஷ": 4,
+    "ஸ்ரீ": 4,
+}
+
+
+def _points(path):
+    """Every coordinate pair of a path (start, control and end points)."""
+    out = []
+    for _, nums in strokes.parse(path):
+        out += list(zip(nums[0::2], nums[1::2], strict=True))
+    return out
+
+
+def _headline(path, y):
+    """The length of a path if it is a straight headline on y drawn left to right, else 0."""
+    segs = strokes.parse(path)
+    if len(segs) != 2 or segs[1][0] != "L":
+        return 0.0
+    (x0, y0), (x1, y1) = segs[0][1], segs[1][1]
+    return x1 - x0 if y0 == y1 == y and x1 > x0 else 0.0
+
+
+def _is_dot(path):
+    xs, ys = zip(*_points(path), strict=True)
+    return max(xs) - min(xs) <= 4 and max(ys) - min(ys) <= 4
+
+
+def _vertical(path, y):
+    """Whether a path is a straight full-height vertical hanging from the headline on y."""
+    segs = strokes.parse(path)
+    if len(segs) != 2 or segs[1][0] != "L":
+        return False
+    (x0, y0), (x1, y1) = segs[0][1], segs[1][1]
+    return x0 == x1 and y0 == y and y1 - y0 >= 35
+
+
+class BrahmicStrokeTests(unittest.TestCase):
+    def test_every_letter_is_drawn_on_the_grid(self):
+        for sid in ("devanagari", "bengali", "tamil"):
+            doc = scripts.load(sid)
+            self.assertTrue(strokes.has_strokes(doc), sid)
+            for _, letter in A.letter_entries(doc):
+                with self.subTest(script=sid, letter=letter["lower"]):
+                    self.assertTrue(letter.get("stroke_paths"))
+                    for path in letter["stroke_paths"]:
+                        strokes.parse(path)  # raises on a path off the 100 x 100 grid
+
+    def _check_headline(self, sid, ch, paths, kind):
+        """One headline, drawn after the body; only marks above it or dots follow it."""
+        y = HEADLINE_Y[sid]
+        lines = [i for i, p in enumerate(paths) if _headline(p, y)]
+        if kind == "none":
+            self.assertEqual(lines, [], f"{ch} is written without the headline")
+            return
+        self.assertEqual(len(lines), 1, f"{ch} has one headline stroke")
+        i = lines[0]
+        self.assertGreater(i, 0, "the body comes before the headline")
+        length = _headline(paths[i], y)
+        if kind == "full":
+            self.assertGreaterEqual(length, 36, f"{ch}: full headline")
+        else:
+            self.assertLessEqual(length, 34, f"{ch}: half headline")
+        for later in paths[i + 1 :]:
+            above = max(py for _, py in _points(later)) <= y
+            self.assertTrue(above or _is_dot(later), f"{ch}: only a mark or dot after the headline")
+
+    def test_devanagari_headstroke_last_and_vertical_before_it(self):
+        broken = {"ध", "भ"}  # joining.json: the broken headline over the right part only
+        for _, letter in A.letter_entries(scripts.load("devanagari")):
+            ch, paths, note = letter["lower"], letter["stroke_paths"], letter["formation"]
+            with self.subTest(letter=ch):
+                self._check_headline("devanagari", ch, paths, "half" if ch in broken else "full")
+                hangs = [p for p in paths if _vertical(p, HEADLINE_Y["devanagari"])]
+                if "no vertical stroke" in note:
+                    self.assertEqual(hangs, [], "the body hangs from the headline")
+                if "then the full-height vertical stroke on the right" in note:
+                    self.assertTrue(_vertical(paths[-2], HEADLINE_Y["devanagari"]))
+                    self.assertTrue(all(_vertical(p, 27) is False for p in paths[:-2]))
+                if "vertical stroke through the middle" in note:
+                    self.assertTrue(_vertical(paths[-2], HEADLINE_Y["devanagari"]))
+                    x = strokes.start_point(paths[-2])[0]
+                    self.assertTrue(30 <= x <= 70, "the vertical runs through the middle")
+
+    def test_bengali_matra_follows_the_formation_note(self):
+        kinds = {
+            "with a full headline": "full",
+            "with a half headline": "half",
+            "without the headline": "none",
+        }
+        for _, letter in A.letter_entries(scripts.load("bengali")):
+            ch, note = letter["lower"], letter["formation"]
+            found = [k for phrase, k in kinds.items() if phrase in note]
+            with self.subTest(letter=ch):
+                self.assertEqual(len(found), 1, "the formation note gives the headline")
+                self._check_headline("bengali", ch, letter["stroke_paths"], found[0])
+
+    def test_bengali_nukta_letters_are_their_base_plus_the_dot(self):
+        letters = _letters("bengali")
+        for base, nukta in (("ড", "ড়"), ("ঢ", "ঢ়"), ("য", "য়")):
+            with self.subTest(letter=nukta):
+                self.assertEqual(letters[nukta]["stroke_paths"][:-1], letters[base]["stroke_paths"])
+                self.assertTrue(_is_dot(letters[nukta]["stroke_paths"][-1]))
+
+    def test_tamil_one_stroke_unless_the_pen_lifts(self):
+        letters = _letters("tamil")
+        self.assertLessEqual(set(TAMIL_COUNTS), set(letters))
+        for ch, letter in letters.items():
+            with self.subTest(letter=ch):
+                self.assertEqual(len(letter["stroke_paths"]), TAMIL_COUNTS.get(ch, 1))
+                for path in letter["stroke_paths"]:
+                    self.assertFalse(_headline(path, 25.0) > 50, "Tamil has no headline")
+        # The āytam is three dots in a triangle, as its formation note says.
+        self.assertIn("three dots", letters["ஃ"]["formation"])
+        self.assertTrue(all(_is_dot(p) for p in letters["ஃ"]["stroke_paths"]))
+        for ch in TAMIL_COUNTS:
+            self.assertIn(ch, scripts.load("tamil")["stroke_source"])
+
+    def test_sheets_show_the_diagrams(self):
+        for sid in ("devanagari", "bengali", "tamil"):
+            doc = scripts.load(sid)
+            html = sheets.letter_sheet(doc)
+            with self.subTest(script=sid):
+                self.assertNotIn(strokes.NOT_DRAWN, html)
+                n = sum(1 for _ in A.letter_entries(doc))
+                self.assertEqual(html.count('<svg class="strokes"'), n)
+                self.assertIn(escape(doc["stroke_source"]), html)
 
 
 class PathTests(unittest.TestCase):

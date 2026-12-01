@@ -81,6 +81,13 @@
         {"letters": ["n", "u"], "tell": "n has its arch at the top and is open at the foot; u is open at the top and joined at the foot."}
       ]
     },
+    "italian": {
+      "source": "sassoon",
+      "sets": [
+        {"letters": ["b", "d", "p", "q"], "tell": "One bowl and one stem: b stem up with the bowl on the right, d stem up with the bowl on the left, p stem down with the bowl on the right, q stem down with the bowl on the left."},
+        {"letters": ["n", "u"], "tell": "n has its arch at the top and is open at the foot; u is open at the top and joined at the foot."}
+      ]
+    },
     "old-english": {
       "source": "mitchell-robinson",
       "sets": [

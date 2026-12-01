@@ -33,8 +33,10 @@ COVERED = (
     "hiragana",
     "katakana",
 )
-# Alphabet files whose scripts write no combining marks.
+# Alphabet files whose scripts write no combining marks. Italian's accented vowels are
+# precomposed letters of its own inventory (à è é ì ò ù), taught on its letter sheet.
 UNMARKED = (
+    "italian",
     "armenian",
     "cherokee",
     "elder-futhark",
