@@ -323,13 +323,19 @@ def conjuncts(word: str, entry: dict) -> list[tuple[str, str]]:
             j += 1
         if word[j : j + 1] != VIRAMA:
             continue
-        nxt = word[j + 1 : j + 2]
+        control = word[j + 1 : j + 2] if word[j + 1 : j + 2] in (ZWJ, ZWNJ) else ""
+        k = j + 1 + len(control)
+        nxt = word[k : k + 1]
         if not nxt or not _is_consonant(nxt):
-            out.append((head + VIRAMA, "final virama"))
+            out.append((head + VIRAMA + control, "final virama"))
             continue
-        if word[j + 2 : j + 3] == NUKTA:
+        if word[k + 1 : k + 2] == NUKTA:
             nxt += NUKTA
-        cluster = head + VIRAMA + nxt
+        cluster = head + VIRAMA + control + nxt
+        if control:
+            how = "half form (ZWJ)" if control == ZWJ else "virama shown (ZWNJ)"
+            out.append((cluster, how))
+            continue
         kind = table.get(unicodedata.normalize("NFD", ch)[0], {}).get("half")
         if cluster in ligatures:
             how = "ligature"

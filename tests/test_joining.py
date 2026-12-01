@@ -377,3 +377,10 @@ def test_zwnj_blocks_the_allah_ligature_note() -> None:
     ar = entry("arabic")
     assert "written as the ligature الله" in joining.positional_notes("الله", ar)
     assert not any("الله" in n for n in joining.positional_notes("ا‌لله", ar)[2:])
+
+
+def test_join_controls_after_virama() -> None:
+    dev = entry("devanagari")
+    assert joining.conjuncts("क्‍ष", dev) == [("क्‍ष", "half form (ZWJ)")]
+    assert joining.conjuncts("क्‌ष", dev) == [("क्‌ष", "virama shown (ZWNJ)")]
+    assert joining.conjuncts("क्ष", dev) == [("क्ष", "ligature")]
