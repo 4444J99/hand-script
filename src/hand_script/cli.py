@@ -22,6 +22,7 @@ from hand_script import (
     scripts,
     sheets,
     site,
+    translate,
     workbook,
 )
 from hand_script.atlas import render_atlas
@@ -174,6 +175,15 @@ def cmd_daily(args: argparse.Namespace) -> int:
     """Write `args.days` daily copy-and-translate pages starting at `args.date`."""
     start = date.fromisoformat(args.date) if args.date else date.today()
     _write_output(daily.daily(start, args.days), args.output)
+    if args.output is not None:
+        print(args.output)
+    return 0
+
+
+def cmd_translate(args: argparse.Namespace) -> int:
+    """Write the three-stage gloss-it-yourself sheet for one script's glossed passages."""
+    html = translate.translate_sheet(scripts.load(args.script), args.passage)
+    _write_output(html, args.output)
     if args.output is not None:
         print(args.output)
     return 0
@@ -493,6 +503,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     dy.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
     dy.set_defaults(fn=cmd_daily)
+    tr = sub.add_parser(
+        "translate",
+        help="translation practice: blank gloss, hinted gloss and answer key for each passage",
+    )
+    tr.add_argument("script", help="alphabet data id, e.g. greek")
+    tr.add_argument(
+        "--passage", type=int, default=None, help="1-based glossed passage (default: all)"
+    )
+    tr.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    tr.set_defaults(fn=cmd_translate)
     pl = sub.add_parser(
         "plan",
         help="dated 12-week study plan: scripts by week, daily copy work, readings, checkpoints",
