@@ -12,6 +12,7 @@ from pathlib import Path
 
 from hand_script import (
     __version__,
+    assess,
     confusables,
     conventions,
     daily,
@@ -90,6 +91,18 @@ def cmd_sheets(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_rubric(args: argparse.Namespace) -> int:
+    """Write the self-assessment rubric for one script, or for every script."""
+    ids = scripts.available() if args.script == "all" else [args.script]
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    for sid in ids:
+        path = out / f"{sid}-rubric.html"
+        path.write_text(_sheet(assess.rubric_sheet(scripts.load(sid)), args), encoding="utf-8")
+        print(path)
+    return 0
+
+
 def cmd_workbook(args: argparse.Namespace) -> int:
     """Write the print-ready workbook for one script, or for every script with --all."""
     if args.all == bool(args.script):
@@ -149,6 +162,8 @@ def _log_path(args: argparse.Namespace) -> Path:
 def cmd_log_add(args: argparse.Namespace) -> int:
     """Record one practice sitting in the log file chosen by `_log_path`."""
     day = date.fromisoformat(args.date) if args.date else date.today()
+    scores = assess.parse_scores(args.score)
+    assess.check_scores(args.script, scores)
     entry = log.make_entry(
         day,
         args.script,
@@ -158,9 +173,11 @@ def cmd_log_add(args: argparse.Namespace) -> int:
         args.focus,
         args.note,
         args.confused or (),
+        scores=scores or None,
     )
     log.append(_log_path(args), entry)
-    print(f"logged {entry['script']} {entry['minutes']} min on {entry['date']}")
+    scored = f" (scores: {assess.format_scores(entry['scores'])})" if "scores" in entry else ""
+    print(f"logged {entry['script']} {entry['minutes']} min on {entry['date']}{scored}")
     return 0
 
 
@@ -631,6 +648,14 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--out", default="sheets")
     _add_paper(s)
     s.set_defaults(fn=cmd_sheets)
+    rb = sub.add_parser(
+        "rubric",
+        help="self-assessment rubric per script: criteria, levels, drawn good and poor examples",
+    )
+    rb.add_argument("script", help="alphabet data id or 'all'")
+    rb.add_argument("--out", default="sheets")
+    _add_paper(rb)
+    rb.set_defaults(fn=cmd_rubric)
     wb = sub.add_parser(
         "workbook", help="print-ready workbook per script: chart, strokes, practice, texts, test"
     )
@@ -817,6 +842,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="two letters mixed up in this sitting, e.g. シ/ツ (repeatable)",
     )
     a.add_argument("--date", help="YYYY-MM-DD (default today)")
+    a.add_argument(
+        "--score",
+        action="append",
+        metavar="CRITERION=N",
+        help=f"self-assessment score 0-{assess.MAX_SCORE} on the rubric, repeatable "
+        f"({', '.join(assess.CRITERIA)})",
+    )
     a.set_defaults(fn=cmd_log_add)
     sm = ls.add_parser("summary", help="totals, per-script, streaks")
     sm.set_defaults(fn=cmd_log_summary)

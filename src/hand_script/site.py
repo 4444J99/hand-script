@@ -2,7 +2,7 @@
 
 `build_site(out, start)` writes, flat into `out`, every page the other commands
 generate from the committed data (the letter, copy, forms, family-tree and
-numerals/punctuation/dates sheets,
+numerals/punctuation/dates sheets, the self-assessment rubrics,
 the vocabulary list and fold-over vocabulary self-test,
 the confusable-letter tell-apart sheet, minimal pairs and an unweighted review pack
 (dated `start`; the log-weighted pack comes from `hand-script confusables`),
@@ -29,6 +29,7 @@ from html import escape
 from pathlib import Path
 
 from hand_script import (
+    assess,
     confusables,
     daily,
     hands,
@@ -59,6 +60,7 @@ KINDS: tuple[tuple[str, str], ...] = (
     ("joining", "Joining sheets"),
     ("conventions", "Numerals, punctuation and dates sheets"),
     ("key", "Answer keys"),
+    ("rubric", "Self-assessment rubrics"),
     ("vocabulary", "Vocabulary lists"),
     ("vocab-test", "Vocabulary self-tests"),
     ("confusables", "Confusable letters: tell-apart sheets"),
@@ -156,6 +158,15 @@ def pages(start: date) -> list[Page]:
             if kind == "family-tree":
                 title = f"{name}: family tree"
             result.append(Page(f"{sid}-{kind}.html", title, kind, (sid,), fn(data)))
+        result.append(
+            Page(
+                f"{sid}-rubric.html",
+                f"{name}: self-assessment rubric",
+                "rubric",
+                (sid,),
+                assess.rubric_sheet(data),
+            )
+        )
         if vocabulary.vocabulary(data):
             result.append(
                 Page(

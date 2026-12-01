@@ -35,6 +35,11 @@ Rules (all deterministic, from the log entries dated on or before the day):
   1-3-7 spacing the daily page already uses (`daily.RECALL_OFFSETS`) and roughly
   doubling after, not figures from that paper. A script is due when that day is
   today or past; most overdue first.
+- **Self-assessment.** The latest scored sitting of a script (its `scores` in the
+  log, on the rubric of `assess.py`) names the criteria at `assess.WEAK` or below.
+  They are printed with the script's next letter group (``work on``), and a script
+  with any is due for review today even when its interval has not run out, until a
+  later scored sitting lifts them.
 - **Look-alikes.** The pairs of `lookalikes.json` (risk high or medium) among
   Latin, the script to start, the scripts in progress and the scripts due for
   review (every pair joins two different scripts); high risk first, in registry
@@ -49,7 +54,7 @@ from html import escape
 
 from hand_script import paper
 
-from . import plan, report, scripts
+from . import assess, plan, report, scripts
 from .lookalikes import load_lookalikes
 from .scripts import check_interference, load_script_catalog
 from .study_resources import load_study_resources
@@ -72,6 +77,7 @@ class Stage:
     label: str  # "letter group 2 of 3" or "passages"
     copy: str  # what to copy, in the script
     note: str  # letter names, or the passage sources
+    work_on: tuple[str, ...] = ()  # self-assessed criteria at assess.WEAK or below
 
 
 @dataclass(frozen=True)
@@ -86,6 +92,7 @@ class Review:
     due: date
     overdue: int
     recall: str  # what to write from memory
+    weak: tuple[str, ...] = ()  # self-assessed criteria at assess.WEAK or below
 
 
 @dataclass(frozen=True)
@@ -139,7 +146,7 @@ def stage_for(days: int) -> int:
     return min(days // plan.COPY_DAYS, plan.LETTER_WEEKS) + 1
 
 
-def _stage(sid: str, file_id: str, days: int) -> Stage:
+def _stage(sid: str, file_id: str, days: int, work_on: tuple[str, ...] = ()) -> Stage:
     data = scripts.load(file_id)
     st = stage_for(days)
     if st <= plan.LETTER_WEEKS:
@@ -152,7 +159,7 @@ def _stage(sid: str, file_id: str, days: int) -> Stage:
         copy = "  /  ".join(line["text"] for line in lines)
         note = "passages: " + "; ".join(line["source"] for line in lines)
         label = "passages"
-    return Stage(sid, file_id, data["name"], days, st, label, copy, note)
+    return Stage(sid, file_id, data["name"], days, st, label, copy, note, work_on)
 
 
 def _recall(file_id: str | None, days: int) -> str:
@@ -193,6 +200,11 @@ def next_step(
         elif sid not in BASELINE:
             days_by.setdefault(sid, set()).add(date.fromisoformat(e["date"]))
     files = {sid: plan.data_file_for(sid) for sid in days_by}
+    weak = {
+        sid: a.weak
+        for sid, a in assess.latest(entries, as_of, key=typology_id).items()
+        if sid in days_by and a.weak
+    }
 
     in_progress: list[Stage] = []
     paused: list[str] = []
@@ -203,7 +215,7 @@ def next_step(
         if (as_of - last).days >= report.STALE_DAYS:
             paused.append(sid)
         else:
-            in_progress.append(_stage(sid, files[sid], n))
+            in_progress.append(_stage(sid, files[sid], n, weak.get(sid, ())))
 
     active = [s.script for s in in_progress]
     queue = [
@@ -232,6 +244,8 @@ def next_step(
     for sid, ds in days_by.items():
         last = max(ds)
         due = last + timedelta(days=interval_after(len(ds)))
+        if due > as_of and sid in weak:
+            due = as_of  # a weak self-assessment brings it back today
         if due <= as_of:
             fid = files[sid]
             review.append(
@@ -244,6 +258,7 @@ def next_step(
                     due=due,
                     overdue=(as_of - due).days,
                     recall=_recall(fid, len(ds)),
+                    weak=weak.get(sid, ()),
                 )
             )
     review.sort(key=lambda r: (-r.overdue, r.script))
@@ -291,18 +306,28 @@ def format_next(n: NextStep) -> str:
     out = [f"Next step for {n.as_of.isoformat()} (track {n.track}, cap {n.cap})", _headline(n)]
     if n.start is not None:
         out += [f"  copy: {n.start.copy}", f"  {n.start.note}"]
+        if n.start.work_on:
+            out.append(
+                f"  work on: {', '.join(n.start.work_on)} (self-assessed {assess.WEAK} or below)"
+            )
     for h in n.held:
         out.append(f"  held: {h}")
     if n.in_progress:
         out.append("in progress:")
-        out += [f"  {s.script}: {s.label}, {_days(s.days)} so far" for s in n.in_progress]
+        out += [
+            f"  {s.script}: {s.label}, {_days(s.days)} so far"
+            + (f"; work on {', '.join(s.work_on)}" if s.work_on else "")
+            for s in n.in_progress
+        ]
     if n.paused:
         out.append(f"paused (no practice in {report.STALE_DAYS}+ days): {', '.join(n.paused)}")
     out.append("review today:" if n.review else "review today: nothing due")
     for r in n.review:
         late = f", {r.overdue} d overdue" if r.overdue else ""
+        rework = f"; rework {', '.join(r.weak)}" if r.weak else ""
         out.append(
-            f"  {r.script}: {r.recall} (last {r.last.isoformat()}, due {r.due.isoformat()}{late})"
+            f"  {r.script}: {r.recall}{rework} (last {r.last.isoformat()}, "
+            f"due {r.due.isoformat()}{late})"
         )
     out.append("look-alike pairs to drill:" if n.pairs else "look-alike pairs to drill: none")
     for p in n.pairs:
@@ -354,10 +379,17 @@ def render_next(n: NextStep) -> str:
             f'<div class="copy" style="font-family:{font}">{escape(n.start.copy)}</div>'
             f'<div class="sub">{escape(n.start.note)}</div>'
         )
+        if n.start.work_on:
+            parts.append(
+                f'<div class="held">Work on: {escape(", ".join(n.start.work_on))} '
+                f"(self-assessed {assess.WEAK} or below on the rubric)</div>"
+            )
     parts += [f'<div class="held">{escape(h)}</div>' for h in n.held]
     if n.in_progress or n.paused:
         rows = "".join(
-            f"<li>{escape(s.name)}: {escape(s.label)}, {_days(s.days)} so far</li>"
+            f"<li>{escape(s.name)}: {escape(s.label)}, {_days(s.days)} so far"
+            + (f"; work on {escape(', '.join(s.work_on))}" if s.work_on else "")
+            + "</li>"
             for s in n.in_progress
         )
         if n.paused:
@@ -367,7 +399,9 @@ def render_next(n: NextStep) -> str:
     parts.append("<h2>Review today</h2>")
     if n.review:
         rows = "".join(
-            f"<tr><td>{escape(r.name)}</td><td>{escape(r.recall)}</td>"
+            f"<tr><td>{escape(r.name)}</td><td>{escape(r.recall)}"
+            + (f"; rework {escape(', '.join(r.weak))}" if r.weak else "")
+            + "</td>"
             f"<td>{escape(r.last.isoformat())}</td><td>{escape(r.due.isoformat())}"
             f"{f' ({r.overdue} d late)' if r.overdue else ''}</td>"
             '<td><span class="box"></span></td></tr>'
@@ -383,7 +417,9 @@ def render_next(n: NextStep) -> str:
     parts.append(
         f'<div class="sub">Due again {intervals} days after the 1st, 2nd, 3rd ... practice '
         "day, then every 60: expanding intervals after Pimsleur's graduated-interval recall "
-        "(1967); the day values are this project's heuristic.</div>"
+        "(1967); the day values are this project's heuristic. A script whose latest "
+        f"self-assessment has a criterion at {assess.WEAK} or below is due today until a "
+        "better score is logged.</div>"
     )
 
     parts.append("<h2>Look-alike pairs to drill</h2>")
