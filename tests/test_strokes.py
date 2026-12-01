@@ -63,13 +63,72 @@ JAMO_PARTS = {
     "ㅄ": "ㅂㅅ",
 }
 
+# The right-to-left scripts (issue #92). Hebrew square script: strokes per letter in the
+# hand the file's `stroke_source` describes (a roof turning into the right upright is one
+# stroke; a projecting roof, a base, a leg or an arm that meets the main stroke is another).
+HEBREW_COUNTS = dict(
+    zip(
+        "אבגדהוזחטיכלמנסעפצקרשת",
+        [3, 2, 2, 2, 2, 1, 2, 2, 1, 1, 1, 1, 2, 1, 1, 2, 2, 2, 2, 1, 3, 2],
+        strict=True,
+    )
+)
+# Naskh (Sakkal's chart): strokes of the letter's body, then one stroke per dot, then one
+# per mark written after the body (the hamza-like mark of ك, hamza, madda, the slanting
+# stroke of ک / گ).
+NASKH_BODY = {
+    **dict.fromkeys("اأإآبتثپجحخچدذرزژسشصضعغفقكکگلمنهوؤيیئ", 1),
+    "ط": 2,  # the loop and base, then the upright (the formation note: written last)
+    "ظ": 2,
+    "ء": 1,
+}
+NASKH_DOTS = {
+    **dict.fromkeys("بجخذزضظغفن", 1),
+    **dict.fromkeys("تقي", 2),
+    **dict.fromkeys("ثشپچژ", 3),
+}
+NASKH_MARKS = {**dict.fromkeys("كأإآؤئک", 1), "گ": 2}
+# Estrangela: strokes per letter in the right-to-left ductus the file cites.
+SYRIAC_COUNTS = dict(
+    zip(
+        "ܐܒܓܕܗܘܙܚܛܝܟܠܡܢܣܥܦܨܩܪܫܬ",
+        [2, 1, 2, 2, 2, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 2, 2, 3, 1],
+        strict=True,
+    )
+)
+RTL_FILES = ("hebrew", "arabic", "persian", "syriac")
+# The y below which a straight stroke runs along the base of the letter.
+RTL_BASE = {"hebrew": 70, "arabic": 58, "persian": 58, "syriac": 55}
+
+
+def _length(path):
+    """The length of a stroke, its curves measured along 20 chords."""
+    segs = strokes.parse(path)
+    total, (x, y) = 0.0, segs[0][1]
+    for cmd, nums in segs[1:]:
+        if cmd == "L":
+            total += math.hypot(nums[0] - x, nums[1] - y)
+        else:
+            cx, cy, ex, ey = nums
+            px, py = x, y
+            for i in range(1, 21):
+                t = i / 20
+                qx = (1 - t) ** 2 * x + 2 * (1 - t) * t * cx + t * t * ex
+                qy = (1 - t) ** 2 * y + 2 * (1 - t) * t * cy + t * t * ey
+                total += math.hypot(qx - px, qy - py)
+                px, py = qx, qy
+        x, y = nums[-2:]
+    return total
+
 
 def _letters(sid):
     doc = scripts.load(sid)
     return {letter["lower"]: letter for _, letter in A.letter_entries(doc)}
 
 
-DRAWN = ("katakana", "hiragana", "hangul", "hanzi")
+# Written left to right, top to bottom; the right-to-left files have their own rules.
+EAST_ASIAN = ("katakana", "hiragana", "hangul", "hanzi")
+DRAWN = (*EAST_ASIAN, *RTL_FILES)
 
 
 def _hanzi_count(letter):
@@ -166,10 +225,96 @@ class StrokeDataTests(unittest.TestCase):
                 want = sum(counts.get(j) or len(letters[j]["stroke_paths"]) for j in block["jamo"])
                 self.assertEqual(len(letters[block["block"]]["stroke_paths"]), want)
 
+    def test_hebrew_counts_follow_the_cited_hand(self):
+        letters = _letters("hebrew")
+        self.assertEqual(set(letters), set(HEBREW_COUNTS))
+        for ch, n in HEBREW_COUNTS.items():
+            with self.subTest(letter=ch):
+                self.assertEqual(len(letters[ch]["stroke_paths"]), n)
+
+    def test_naskh_counts_are_body_then_dots_then_marks(self):
+        for sid in ("arabic", "persian"):
+            letters = _letters(sid)
+            for ch, letter in letters.items():
+                body = NASKH_BODY[ch]
+                dots = NASKH_DOTS.get(ch, 0)
+                marks = NASKH_MARKS.get(ch, 0)
+                paths = letter["stroke_paths"]
+                with self.subTest(script=sid, letter=ch):
+                    self.assertEqual(len(paths), body + dots + marks)
+                    # A dot is one short pen-press after the body, never part of it.
+                    for path in paths[body : body + dots]:
+                        self.assertLess(_length(path), 10)
+                    for path in paths[:body]:
+                        self.assertGreater(_length(path), 20)
+
+    def test_letters_shared_by_arabic_and_persian_are_drawn_alike(self):
+        arabic, persian = _letters("arabic"), _letters("persian")
+        shared = set(arabic) & set(persian)
+        self.assertEqual(len(shared), 31)
+        for ch in shared:
+            with self.subTest(letter=ch):
+                self.assertEqual(arabic[ch]["stroke_paths"], persian[ch]["stroke_paths"])
+        # The Persian letters are built on the Arabic ones: the same body, other dots.
+        for new, base in (("پ", "ب"), ("چ", "ج"), ("ژ", "ر")):
+            with self.subTest(letter=new):
+                self.assertEqual(persian[new]["stroke_paths"][0], arabic[base]["stroke_paths"][0])
+        self.assertEqual(persian["گ"]["stroke_paths"][:2], persian["ک"]["stroke_paths"])
+
+    def test_syriac_counts_follow_the_cited_ductus(self):
+        letters = _letters("syriac")
+        self.assertEqual(set(letters), set(SYRIAC_COUNTS))
+        for ch, n in SYRIAC_COUNTS.items():
+            with self.subTest(letter=ch):
+                self.assertEqual(len(letters[ch]["stroke_paths"]), n)
+        # ܕ and ܪ share one shape; the dot, below or above, is written last.
+        dalat, rish = letters["ܕ"]["stroke_paths"], letters["ܪ"]["stroke_paths"]
+        self.assertEqual(dalat[0], rish[0])
+        self.assertGreater(strokes.start_point(dalat[1])[1], strokes.start_point(rish[1])[1])
+
+    def test_right_to_left_strokes_run_the_way_of_the_script(self):
+        # Every drawn letter, supplements included; an upright runs top to bottom, and a
+        # straight stroke along the base runs right to left, the direction of writing.
+        for sid in RTL_FILES:
+            doc = scripts.load(sid)
+            self.assertEqual(doc["direction"], "rtl")
+            for _, letter in A.letter_entries(doc):
+                paths = letter.get("stroke_paths")
+                with self.subTest(script=sid, letter=letter["lower"]):
+                    self.assertTrue(paths)
+                for path in paths:
+                    segs = strokes.parse(path)
+                    (x0, y0), (cmd, nums) = segs[0][1], segs[1]
+                    if cmd != "L":
+                        continue
+                    x1, y1 = nums
+                    with self.subTest(script=sid, letter=letter["lower"], path=path):
+                        if abs(x1 - x0) <= 2 and abs(y1 - y0) >= 5:
+                            self.assertGreater(y1, y0, "uprights run top to bottom")
+                        if abs(y1 - y0) <= 2 and min(y0, y1) >= RTL_BASE[sid]:
+                            self.assertLess(x1, x0, "a base runs right to left")
+
+    def test_naskh_bodies_start_and_end_where_the_chart_shows(self):
+        # Sakkal's arrows: the tooth of ب and the top of ر, ن, ل begin at the right and the
+        # stroke ends at the tail on the left; the head of ج and ع begins on the left and
+        # the bowl ends on the right, below the baseline.
+        right_to_left = "اإآبتثپدذرزژسشنلكیيئ"
+        left_head = "جحخچعغ"
+        for sid in ("arabic", "persian"):
+            for ch, letter in _letters(sid).items():
+                body = letter["stroke_paths"][0]
+                (sx, sy), ((ex, ey), _) = strokes.start_point(body), strokes.end_direction(body)
+                with self.subTest(script=sid, letter=ch):
+                    if ch in right_to_left:
+                        self.assertGreaterEqual(sx, ex)
+                    if ch in left_head:
+                        self.assertLess(sx, ex)
+                        self.assertGreater(ey, sy + 20)
+
     def test_stroke_directions_follow_the_basic_rules(self):
         # Straight horizontal strokes run left to right; vertical ones run top to bottom.
         # (A circle, ㅇ, starts at the top and runs anticlockwise.)
-        for sid in DRAWN:
+        for sid in EAST_ASIAN:
             for ch, letter in _letters(sid).items():
                 for path in letter.get("stroke_paths", []):
                     segs = strokes.parse(path)
@@ -191,7 +336,10 @@ class StrokeDataTests(unittest.TestCase):
                 self.assertEqual(carries, strokes.has_strokes(doc))
         self.assertEqual(
             sorted(s for s in scripts.available() if strokes.has_strokes(scripts.load(s))),
-            ["bengali", "devanagari", "hangul", "hanzi", "hiragana", "katakana", "tamil"],
+            [
+                *("arabic", "bengali", "devanagari", "hangul", "hanzi", "hebrew"),
+                *("hiragana", "katakana", "persian", "syriac", "tamil"),
+            ],
         )
 
 
@@ -520,6 +668,17 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(html.count('<div class="diagram">'), 107)
         self.assertNotIn(strokes.NOT_DRAWN, html)
         self.assertIn("Source: PRC standard stroke order", html)
+
+    def test_right_to_left_sheets_draw_every_letter(self):
+        for sid in RTL_FILES:
+            doc = scripts.load(sid)
+            html = sheets.letter_sheet(doc)
+            n = sum(1 for _ in A.letter_entries(doc))
+            with self.subTest(script=sid):
+                self.assertEqual(html.count('<div class="diagram">'), n)
+                self.assertNotIn(strokes.NOT_DRAWN, html)
+                self.assertNotIn("not yet drawn for this script", html)
+                self.assertIn("Source: " + doc["stroke_source"].split(",")[0], html)
 
     def test_other_scripts_say_their_diagrams_are_not_yet_drawn(self):
         for sid in scripts.available():

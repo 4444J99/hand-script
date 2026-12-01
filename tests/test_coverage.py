@@ -39,6 +39,9 @@ class CoverageTests(unittest.TestCase):
             self.assertNotIn("stroke diagram", coverage.gaps(sid), sid)
         # Every Hanzi is drawn in the PRC standard order (issue #94).
         self.assertNotIn("stroke diagram", coverage.gaps("hanzi"))
+        # ... and of the right-to-left scripts (issue #92).
+        for sid in ("hebrew", "arabic", "persian", "syriac"):
+            self.assertNotIn("stroke diagram", coverage.gaps(sid), sid)
 
     def test_unfiled_systems(self):
         self.assertEqual(coverage.unfiled_systems(), ["tifinagh"])
