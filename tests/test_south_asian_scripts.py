@@ -147,6 +147,7 @@ def test_cherokee_85_signs_in_unicode_order() -> None:
     assert d["supplement"]["letters"][0]["lower"] == "Ᏽ"  # MV, obsolete
     texts = [c["text"] for c in d["copy_lines"]]
     assert "ᏣᎳᎩ ᏧᎴᎯᏌᏅᎯ" in texts
+    assert "ᎣᎩᏙᏓ ᎦᎸᎳᏗ ᎮᎯ" in texts  # Matthew 6:9, ogidoda "our father"
     assert sheets.letter_sheet(d).count('class="row"') == 86
 
 
