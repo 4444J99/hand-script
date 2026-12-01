@@ -1,6 +1,9 @@
 """Stroke-order diagrams (`strokes.py`) and the stroke data in the alphabet files."""
 
 import copy
+import itertools
+import math
+import re
 import unittest
 import xml.etree.ElementTree as ET
 from html import escape
@@ -66,6 +69,67 @@ def _letters(sid):
     return {letter["lower"]: letter for _, letter in A.letter_entries(doc)}
 
 
+DRAWN = ("katakana", "hiragana", "hangul", "hanzi")
+
+
+def _hanzi_count(letter):
+    """The recorded stroke count: `strokes` for the top 100, the formation note otherwise."""
+    if "strokes" in letter:
+        return letter["strokes"]
+    return int(re.match(r"(\d+) strokes?:", letter["formation"]).group(1))
+
+
+def _moves(path):
+    points = [nums[-2:] for _, nums in strokes.parse(path)]
+    return points, [(b[0] - a[0], b[1] - a[1]) for a, b in itertools.pairwise(points)]
+
+
+def _flat(dx, dy):
+    return dx > 0 and abs(dy) <= 0.3 * dx
+
+
+def _upright(dx, dy):
+    return dy > 0 and abs(dx) <= 0.3 * dy
+
+
+def _runs_as(kind, path):
+    """Whether a stroke path runs the way the named basic stroke (`parts[].stroke`) runs."""
+    points, moves = _moves(path)
+    (x0, y0), (x1, y1) = points[0], points[-1]
+    dx, dy = x1 - x0, y1 - y0
+    first, last = moves[0], moves[-1]
+    _, (ux, uy) = strokes.end_direction(path)
+    checks = {
+        "horizontal": lambda: _flat(dx, dy),
+        "vertical": lambda: _upright(dx, dy),
+        "left-falling": lambda: dx < 0 and dy > 0,
+        "right-falling": lambda: dx > 0 and dy > 0 and len(moves) == 1,
+        "dot": lambda: dy > 0 and len(moves) == 1 and math.hypot(dx, dy) <= 32,
+        "rising": lambda: dx > 0 and dy < 0,
+        "vertical-hook": lambda: _upright(*first) and ux < 0,
+        "horizontal-turn": lambda: _flat(*first) and _upright(*last),
+        "horizontal-turn-hook": lambda: (
+            _flat(*first) and any(_upright(*m) for m in moves[1:]) and ux < 0
+        ),
+        "horizontal-left-falling": lambda: _flat(*first) and ux < 0 and uy > 0,
+        "slanting hook": lambda: first[1] > 0 and first[0] >= 0 and dx > 0 and uy < 0,
+        "vertical-turn": lambda: _upright(*first) and _flat(*last),
+        "vertical-rising": lambda: _upright(*first) and ux > 0 and uy < 0,
+        "vertical-bend-hook": lambda: _upright(*first) and any(m[0] > 0 for m in moves) and uy < 0,
+        "reclining hook": lambda: first[1] > 0 and dx > 0 and uy < 0,
+        "bent stroke": lambda: len(moves) >= 2,
+    }
+    return checks[kind]()
+
+
+def _centre(paths):
+    points = [p for path in paths for p in _moves(path)[0]]
+    return (
+        sum(x for x, _ in points) / len(points),
+        sum(y for _, y in points) / len(points),
+    )
+
+
 class StrokeDataTests(unittest.TestCase):
     def test_katakana_counts_follow_the_standard_order(self):
         letters = _letters("katakana")
@@ -105,7 +169,7 @@ class StrokeDataTests(unittest.TestCase):
     def test_stroke_directions_follow_the_basic_rules(self):
         # Straight horizontal strokes run left to right; vertical ones run top to bottom.
         # (A circle, ㅇ, starts at the top and runs anticlockwise.)
-        for sid in ("katakana", "hiragana", "hangul"):
+        for sid in DRAWN:
             for ch, letter in _letters(sid).items():
                 for path in letter.get("stroke_paths", []):
                     segs = strokes.parse(path)
@@ -127,8 +191,78 @@ class StrokeDataTests(unittest.TestCase):
                 self.assertEqual(carries, strokes.has_strokes(doc))
         self.assertEqual(
             sorted(s for s in scripts.available() if strokes.has_strokes(scripts.load(s))),
-            ["bengali", "devanagari", "hangul", "hiragana", "katakana", "tamil"],
+            ["bengali", "devanagari", "hangul", "hanzi", "hiragana", "katakana", "tamil"],
         )
+
+
+class HanziStrokeTests(unittest.TestCase):
+    """The Hanzi paths: PRC standard order, one path per recorded stroke (issue #94)."""
+
+    def test_every_character_is_drawn_and_cites_the_standard(self):
+        doc = scripts.load("hanzi")
+        self.assertIn("GB 13000.1", doc["stroke_source"])
+        self.assertIn("现代汉语通用字笔顺规范", doc["stroke_source"])
+        entries = [x for _, x in A.letter_entries(doc)]
+        self.assertEqual(len(entries), 107)
+        for letter in entries:
+            with self.subTest(letter=letter["lower"]):
+                self.assertTrue(letter.get("stroke_paths"))
+                for path in letter["stroke_paths"]:
+                    for _, nums in strokes.parse(path):
+                        self.assertTrue(all(0 <= v <= strokes.GRID for v in nums))
+
+    def test_path_count_is_the_recorded_stroke_count(self):
+        for ch, letter in _letters("hanzi").items():
+            with self.subTest(letter=ch):
+                self.assertEqual(len(letter["stroke_paths"]), _hanzi_count(letter))
+        # A few counts from Unihan kTotalStrokes, spelt out.
+        letters = _letters("hanzi")
+        for ch, n in {"一": 1, "人": 2, "中": 4, "我": 7, "道": 12, "想": 13, "乎": 5}.items():
+            self.assertEqual(len(letters[ch]["stroke_paths"]), n, ch)
+
+    def test_paths_follow_the_stroke_order_note(self):
+        # Each part of the note takes its count of strokes, in order, and each single
+        # stroke it names runs the way that stroke runs.
+        for ch, letter in _letters("hanzi").items():
+            if "parts" not in letter:
+                continue
+            paths, i = letter["stroke_paths"], 0
+            for part in letter["parts"]:
+                if part["strokes"] == 1 and "stroke" in part:
+                    with self.subTest(letter=ch, stroke=i + 1, kind=part["stroke"]):
+                        self.assertTrue(_runs_as(part["stroke"], paths[i]), paths[i])
+                i += part["strokes"]
+            with self.subTest(letter=ch):
+                self.assertEqual(i, len(paths), "the note's parts account for every path")
+
+    def test_two_part_characters_are_written_in_the_noted_direction(self):
+        rules = {"left before right": 0, "top before bottom": 1}
+        checked = 0
+        for ch, letter in _letters("hanzi").items():
+            parts = letter.get("parts", [])
+            note = letter.get("stroke_order", "")
+            rule = next((r for r in rules if note.endswith(r + ".")), None)
+            if rule is None or len(parts) != 2:
+                continue
+            n = parts[0]["strokes"]
+            first, second = letter["stroke_paths"][:n], letter["stroke_paths"][n:]
+            with self.subTest(letter=ch, rule=rule):
+                self.assertLess(_centre(first)[rules[rule]], _centre(second)[rules[rule]])
+            checked += 1
+        self.assertGreater(checked, 30)
+
+    def test_后_note_puts_both_left_falling_strokes_first(self):
+        letter = _letters("hanzi")["后"]
+        self.assertEqual([p["part"] for p in letter["parts"]], ["㇒", "㇒", "㇐", "口"])
+        self.assertTrue(letter["stroke_order"].startswith("㇒ ㇒ ㇐ 口(3)"))
+
+    def test_diagrams_stay_legible_up_to_the_most_strokes(self):
+        letters = _letters("hanzi")
+        most = max(len(x["stroke_paths"]) for x in letters.values())
+        self.assertEqual(most, 13)
+        root = ET.fromstring(strokes.diagram(letters["想"]["stroke_paths"], "想"))
+        ns = "{http://www.w3.org/2000/svg}"
+        self.assertEqual([t.text for t in root.iter(ns + "text")], [str(i) for i in range(1, 14)])
 
 
 # --- Devanagari, Bengali and Tamil (issue #93) --------------------------------------------
@@ -320,8 +454,31 @@ class DiagramTests(unittest.TestCase):
         self.assertEqual(len(list(root.iter(ns + "polygon"))), 4)
         self.assertEqual(root.find(ns + "title").text, "ネ: 4 strokes")
 
+    def test_no_stroke_number_covers_another(self):
+        for sid in DRAWN:
+            for ch, letter in _letters(sid).items():
+                paths = letter.get("stroke_paths")
+                if not paths:
+                    continue
+                spots = strokes.label_positions(paths)
+                boxes = [strokes.label_box(x, y, i) for i, (x, y) in enumerate(spots, start=1)]
+                with self.subTest(script=sid, letter=ch):
+                    for i, a in enumerate(boxes):
+                        for b in boxes[i + 1 :]:
+                            apart = a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1]
+                            self.assertTrue(apart, f"numbers overlap: {a} {b}")
+
+    def test_a_taken_spot_moves_the_number_beside_the_start(self):
+        # Two strokes from one point: the second number cannot sit on the first.
+        paths = ["M20 20 L80 20", "M20 20 L80 30"]
+        (x1, y1), (x2, y2) = strokes.label_positions(paths)
+        self.assertEqual((x1, y1), strokes._label(paths[0], 1))
+        self.assertNotEqual((x2, y2), strokes._label(paths[1], 2))
+        a, b = strokes.label_box(x1, y1, 1), strokes.label_box(x2, y2, 2)
+        self.assertTrue(a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
+
     def test_diagram_is_deterministic(self):
-        for sid in ("katakana", "hiragana", "hangul"):
+        for sid in DRAWN:
             for letter in _letters(sid).values():
                 if letter.get("stroke_paths"):
                     self.assertEqual(
@@ -330,7 +487,7 @@ class DiagramTests(unittest.TestCase):
                     )
 
     def test_every_diagram_is_well_formed_svg(self):
-        for sid in ("katakana", "hiragana", "hangul"):
+        for sid in DRAWN:
             for ch, letter in _letters(sid).items():
                 html = strokes.letter_diagram_html(letter)
                 with self.subTest(letter=ch):
@@ -351,12 +508,18 @@ class SheetTests(unittest.TestCase):
         self.assertIn("Source: standard school stroke order for katakana", html)
 
     def test_every_letter_of_a_drawn_script_gets_a_diagram_or_a_mark(self):
-        for sid in ("katakana", "hiragana", "hangul"):
+        for sid in DRAWN:
             doc = scripts.load(sid)
             html = sheets.letter_sheet(doc)
             n = sum(1 for _ in A.letter_entries(doc))
             with self.subTest(script=sid):
                 self.assertEqual(html.count('class="diagram'), n)
+
+    def test_hanzi_sheet_draws_every_character(self):
+        html = sheets.letter_sheet(scripts.load("hanzi"))
+        self.assertEqual(html.count('<div class="diagram">'), 107)
+        self.assertNotIn(strokes.NOT_DRAWN, html)
+        self.assertIn("Source: PRC standard stroke order", html)
 
     def test_other_scripts_say_their_diagrams_are_not_yet_drawn(self):
         for sid in scripts.available():
