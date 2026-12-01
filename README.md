@@ -278,7 +278,11 @@ order: top to bottom, left to right), and all 107 Hanzi (the PRC standard order 
 GB 13000.1 字符集汉字笔顺规范 and 现代汉语通用字笔顺规范, 1997; each character has its
 Unihan stroke count of paths, in the order its `stroke_order` note gives). A number is
 placed behind its stroke's start, or beside it when an earlier number already takes that
-spot, so no two numbers overlap. Letters of those files without a recorded order are
+spot, so no two numbers overlap. Every letter of Devanagari (R. Snell, *Beginner's Hindi
+Script*: body, then vertical, then the headstroke last), Bengali (*Adarsha Lipi*, in the
+same order, the matra full, half or absent as each letter's formation note says) and Tamil
+(the first-standard Tamil reader: one continuous stroke, lifting the pen only for a
+separate part) is drawn too. Letters of those files without a recorded order are
 marked *not yet drawn*, and the sheets of every other script say that their diagrams are
 not yet drawn.
 
