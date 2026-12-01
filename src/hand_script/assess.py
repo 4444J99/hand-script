@@ -11,7 +11,8 @@ score. The criteria are `log.SCORE_CRITERIA`:
 - **spacing**: even gaps between letters (and between words, where the script
   divides them);
 - **stroke-order**: strokes in the recorded order and direction;
-- **joins**: only for the scripts `joining.json` covers (written joined).
+- **joins**: only for the scripts `joining.json` covers (written joined, or, for the
+  Old English insular hand, written apart with its ligatures).
 
 The examples are drawn, not photographed. Where the data file carries stroke data
 (`stroke_paths`, see `strokes.py`) they are drawn from it: the same strokes placed
@@ -288,6 +289,8 @@ def look_for(script: dict, criterion: str) -> str:
             "breaks it.",
             "cursive": "The pen stays down through each word: entries and exits as on the "
             "joining sheet, dots and bars added after the word.",
+            "separate": "Each letter stands apart with even spacing; letters are joined only "
+            "in the ligatures the joining sheet lists, and written there in one stroke.",
         }[entry["model"]]
     raise KeyError(f"unknown criterion {criterion!r}")
 
@@ -489,19 +492,37 @@ def _joins_examples(script: dict) -> tuple[str, str]:
     font = _join_font(script, entry)
     width = len(units) * _JOIN_STEP + 2 * _GAP
     guides = _guides(width)
+
+    def spaced(step: float) -> str:
+        start = (width - len(units) * step) / 2
+        out = []
+        for i, unit in enumerate(units):
+            x = start + (i + 0.5) * step
+            if rtl:
+                x = width - x
+            out.append(
+                f'<text x="{_n(x)}" y="{_n(_BASE - 8)}" font-size="{_n(_JOIN_SIZE)}" '
+                f'text-anchor="middle" fill="#222">{escape(unit)}</text>'
+            )
+        return "".join(out)
+
+    if entry["model"] == "separate":
+        good_apart = (
+            f'<text x="{_n(width / 2)}" y="{_n(_BASE - 8)}" font-size="{_n(_JOIN_SIZE)}" '
+            f'letter-spacing="{_n(_JOIN_SIZE / 3)}" text-anchor="middle" fill="#222">'
+            f"{escape(word)}</text>"
+        )
+        # A hand written apart: the good page keeps each letter whole and evenly spaced;
+        # the poor one crowds the letters into each other.
+        return (
+            _svg(width, guides + good_apart, font, f"joins: {word} written apart", rtl),
+            _svg(width, guides + spaced(_JOIN_STEP * 0.4), font, f"joins: {word} crowded", rtl),
+        )
     good = (
         f'<text x="{_n(width / 2)}" y="{_n(_BASE - 8)}" font-size="{_n(_JOIN_SIZE)}" '
         f'text-anchor="middle" fill="#222">{escape(word)}</text>'
     )
-    poor = []
-    for i, unit in enumerate(units):
-        x = _GAP + (i + 0.5) * _JOIN_STEP
-        if rtl:
-            x = width - x
-        poor.append(
-            f'<text x="{_n(x)}" y="{_n(_BASE - 8)}" font-size="{_n(_JOIN_SIZE)}" '
-            f'text-anchor="middle" fill="#222">{escape(unit)}</text>'
-        )
+    poor = [spaced(_JOIN_STEP)]
     return (
         _svg(width, guides + good, font, f"joins: {word} written joined", rtl),
         _svg(width, guides + "".join(poor), font, f"joins: {word} cut apart", rtl),

@@ -1,7 +1,7 @@
 # Alphabet data schema
 
 Every file in `src/hand_script/data/` that has a `letters` table is an *alphabet data
-file*: one writing system's letters, copy lines and printing details. All 27 follow the
+file*: one writing system's letters, copy lines and printing details. All 28 follow the
 one schema below. `hand_script.alphabet_schema.validate` enforces it, and
 `tests/test_data_quality.py` runs it and the data-quality checks over every file.
 
@@ -52,14 +52,18 @@ as `stroke_order`; the validator accepts either key of each pair.
 
 Optional, by script: `reading`, `stroke_order`, `gloss`, `rank`, `radical` and `parts`
 (Hanzi); `number`, `strokes`, `meaning` and `variants` (Kangxi radicals); `unicode`, the
-Unicode character name of `lower`, which the validator checks (ancient scripts);
+Unicode character name of `lower`, which the validator checks (ancient scripts and
+Tifinagh; a letter of two characters, Tifinagh ⴳⵯ and ⴽⵯ, lists both names);
 `from_demotic` (Coptic); `consonant`, `orders` and `labels` (Ethiopic vowel orders);
 `aett` (runes); `aicme` and `strokes` (Ogham); `joins_left` (Syriac); `descent`
 (Phoenician).
 
 `stroke_paths` (any script whose standard stroke order is well established; so far
-katakana, hiragana, the Hangul jamo and blocks, the Hanzi in the PRC standard order, Devanagari, Bengali, Tamil, Latin, Old English, Greek and Cyrillic) lists one path per stroke, in writing order, on a 100 x 100
-grid with y running down. A path is `M x y` (where the pen goes down) followed by
+katakana, hiragana, the Hangul jamo and blocks, the Hanzi in the PRC standard order, Devanagari,
+Bengali and Tamil, the Hebrew, Arabic, Persian and Syriac letters in their isolated form,
+and Latin, Old English, Greek and Cyrillic on writing lines) lists one path per stroke, in
+writing order, on a 100 x 100 grid with y running down. A path is `M x y` (where the pen
+goes down) followed by
 straight `L x y` and curved `Q cx cy x y` segments in the direction the pen moves, so
 the data records each stroke's order, start point and direction. `strokes.py` draws
 them as the numbered diagrams on the letter sheets; a letter without paths in such a

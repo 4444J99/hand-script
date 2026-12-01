@@ -448,6 +448,7 @@ class SheetTests(unittest.TestCase):
                             "ogham",
                             "coptic",
                             "syriac",
+                            "tifinagh",
                         ]
                         for k in ("copy", "letters", "conventions", "key")
                     ]
@@ -472,6 +473,7 @@ class SheetTests(unittest.TestCase):
                             "devanagari",
                             "latin",
                             "cyrillic",
+                            "old-english",
                         )
                     ]
                     + [

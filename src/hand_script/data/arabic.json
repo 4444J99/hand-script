@@ -7,6 +7,7 @@
  "reason": "Quranic and classical Arabic: the 28 letters (isolated forms)",
  "translit_system": "DIN 31635 (1982), Deutsches Institut für Normung: Umschrift des arabischen Alphabets",
  "word_division": "space",
+ "stroke_source": "naskh as taught in Mamoun Sakkal, Arabic Alphabet Chart in Naskh Style: With Teaching Notes (sakkal.com, 2007, rev. 2016): the isolated forms, each stroke begun where the chart's dot marks and run the way its arrows point, right to left and clockwise in general, with a pen lift after each stroke; the body of a letter before its dots, each dot a short pen-press down and to the right (the chart's note 7), dots side by side taken right to left and a third dot last; hamza and madda written after their seat",
  "letters": [
   {
    "upper": "",
@@ -15,6 +16,9 @@
    "sound": "long a / glottal carrier",
    "translit": "ā / ʾ",
    "formation": "A single upright stroke, written top to bottom; it joins only to the letter before it (on its right). Descends, through Aramaic and Nabataean, from Phoenician 𐤀 ʾālep.",
+   "stroke_paths": [
+    "M51 20 L51 68"
+   ],
    "practice": [
     "ا"
    ]
@@ -26,6 +30,10 @@
    "sound": "b",
    "translit": "b",
    "formation": "A boat-shaped bowl on the baseline (the shape shared by ب ت ث) with one dot below. Descends, through Aramaic and Nabataean, from Phoenician 𐤁 bēt.",
+   "stroke_paths": [
+    "M74 42 Q79 64 56 67 Q34 69 27 55",
+    "M47 76 L51 82"
+   ],
    "practice": [
     "ب"
    ]
@@ -37,6 +45,11 @@
    "sound": "t",
    "translit": "t",
    "formation": "The bowl of ب with two dots above. Descends, through Aramaic and Nabataean, from Phoenician 𐤕 tāw.",
+   "stroke_paths": [
+    "M74 42 Q79 64 56 67 Q34 69 27 55",
+    "M51 35 L55 41",
+    "M40 35 L44 41"
+   ],
    "practice": [
     "ت"
    ]
@@ -48,6 +61,12 @@
    "sound": "th (think)",
    "translit": "ṯ",
    "formation": "The bowl of ب with three dots above. Descends, through Aramaic and Nabataean, from Phoenician 𐤕 tāw.",
+   "stroke_paths": [
+    "M74 42 Q79 64 56 67 Q34 69 27 55",
+    "M51 37 L55 43",
+    "M41 37 L45 43",
+    "M46 29 L50 35"
+   ],
    "practice": [
     "ث"
    ]
@@ -59,6 +78,10 @@
    "sound": "j",
    "translit": "ǧ",
    "formation": "A slanting head stroke over a deep bowl that drops below the baseline (the shape shared by ج ح خ), with one dot in the bowl. Descends, through Aramaic and Nabataean, from Phoenician 𐤂 gīml.",
+   "stroke_paths": [
+    "M31 48 Q44 36 72 44 L51 48 Q27 60 35 80 Q44 92 73 84",
+    "M52 63 L56 69"
+   ],
    "practice": [
     "ج"
    ]
@@ -70,6 +93,9 @@
    "sound": "ḥ (breathy h, pharyngeal)",
    "translit": "ḥ",
    "formation": "The shape of ج without a dot. Descends, through Aramaic and Nabataean, from Phoenician 𐤇 ḥēt.",
+   "stroke_paths": [
+    "M31 48 Q44 36 72 44 L51 48 Q27 60 35 80 Q44 92 73 84"
+   ],
    "practice": [
     "ح"
    ]
@@ -81,6 +107,10 @@
    "sound": "kh (as in Bach)",
    "translit": "ḫ",
    "formation": "The shape of ح with one dot above. Descends, through Aramaic and Nabataean, from Phoenician 𐤇 ḥēt.",
+   "stroke_paths": [
+    "M31 48 Q44 36 72 44 L51 48 Q27 60 35 80 Q44 92 73 84",
+    "M49 26 L53 32"
+   ],
    "practice": [
     "خ"
    ]
@@ -92,6 +122,9 @@
    "sound": "d",
    "translit": "d",
    "formation": "A small angle open to the left, sitting on the baseline; it joins only to the letter before it. Descends, through Aramaic and Nabataean, from Phoenician 𐤃 dālet.",
+   "stroke_paths": [
+    "M56 40 Q68 60 60 65 Q52 68 44 62"
+   ],
    "practice": [
     "د"
    ]
@@ -103,6 +136,10 @@
    "sound": "dh (this)",
    "translit": "ḏ",
    "formation": "The angle of د with one dot above. Descends, through Aramaic and Nabataean, from Phoenician 𐤃 dālet.",
+   "stroke_paths": [
+    "M56 40 Q68 60 60 65 Q52 68 44 62",
+    "M48 23 L52 29"
+   ],
    "practice": [
     "ذ"
    ]
@@ -114,6 +151,9 @@
    "sound": "r (rolled)",
    "translit": "r",
    "formation": "A short curved stroke that drops below the baseline; it joins only to the letter before it. Descends, through Aramaic and Nabataean, from Phoenician 𐤓 rēš.",
+   "stroke_paths": [
+    "M59 45 Q66 62 58 73 Q50 82 35 81"
+   ],
    "practice": [
     "ر"
    ]
@@ -125,6 +165,10 @@
    "sound": "z",
    "translit": "z",
    "formation": "The stroke of ر with one dot above. Descends, through Aramaic and Nabataean, from Phoenician 𐤆 zayin.",
+   "stroke_paths": [
+    "M59 45 Q66 62 58 73 Q50 82 35 81",
+    "M49 28 L53 34"
+   ],
    "practice": [
     "ز"
    ]
@@ -136,6 +180,9 @@
    "sound": "s",
    "translit": "s",
    "formation": "Three small teeth followed by a deep round bowl below the baseline. Descends, through Aramaic and Nabataean, from Phoenician 𐤔 šīn.",
+   "stroke_paths": [
+    "M83 43 Q85 64 74 63 Q66 62 66 50 Q66 64 57 64 Q49 63 49 52 Q52 88 33 87 Q18 85 18 65"
+   ],
    "practice": [
     "س"
    ]
@@ -147,6 +194,12 @@
    "sound": "sh",
    "translit": "š",
    "formation": "The shape of س with three dots above. Descends, through Aramaic and Nabataean, from Phoenician 𐤔 šīn.",
+   "stroke_paths": [
+    "M83 43 Q85 64 74 63 Q66 62 66 50 Q66 64 57 64 Q49 63 49 52 Q52 88 33 87 Q18 85 18 65",
+    "M70 35 L74 41",
+    "M60 36 L64 42",
+    "M64 28 L68 34"
+   ],
    "practice": [
     "ش"
    ]
@@ -158,6 +211,9 @@
    "sound": "ṣ (emphatic s)",
    "translit": "ṣ",
    "formation": "A closed oval loop with a small tooth, followed by a deep round bowl. Descends, through Aramaic and Nabataean, from Phoenician 𐤑 ṣādē.",
+   "stroke_paths": [
+    "M47 60 Q62 36 84 44 Q94 56 72 64 L50 65 Q44 50 42 60 Q42 92 27 88 Q14 85 15 64"
+   ],
    "practice": [
     "ص"
    ]
@@ -169,6 +225,10 @@
    "sound": "ḍ (emphatic d)",
    "translit": "ḍ",
    "formation": "The shape of ص with one dot above. Descends, through Aramaic and Nabataean, from Phoenician 𐤑 ṣādē.",
+   "stroke_paths": [
+    "M47 60 Q62 36 84 44 Q94 56 72 64 L50 65 Q44 50 42 60 Q42 92 27 88 Q14 85 15 64",
+    "M61 25 L65 31"
+   ],
    "practice": [
     "ض"
    ]
@@ -180,6 +240,10 @@
    "sound": "ṭ (emphatic t)",
    "translit": "ṭ",
    "formation": "A closed loop on the baseline with an upright stroke rising from it; the upright is written last. Descends, through Aramaic and Nabataean, from Phoenician 𐤈 ṭēt.",
+   "stroke_paths": [
+    "M40 62 Q56 38 72 44 Q82 56 62 64 Q42 67 24 63",
+    "M38 18 Q39 40 39 60"
+   ],
    "practice": [
     "ط"
    ]
@@ -191,6 +255,11 @@
    "sound": "ẓ (emphatic dh)",
    "translit": "ẓ",
    "formation": "The shape of ط with one dot above. Descends, through Aramaic and Nabataean, from Phoenician 𐤈 ṭēt.",
+   "stroke_paths": [
+    "M40 62 Q56 38 72 44 Q82 56 62 64 Q42 67 24 63",
+    "M38 18 Q39 40 39 60",
+    "M58 24 L62 30"
+   ],
    "practice": [
     "ظ"
    ]
@@ -202,6 +271,9 @@
    "sound": "ʿ (pharyngeal)",
    "translit": "ʿ",
    "formation": "A small open cup (the head) over a deep bowl below the baseline. Descends, through Aramaic and Nabataean, from Phoenician 𐤏 ʿayin.",
+   "stroke_paths": [
+    "M54 37 Q40 28 33 40 Q32 50 50 51 L61 48 Q38 56 36 72 Q38 92 73 84"
+   ],
    "practice": [
     "ع"
    ]
@@ -213,6 +285,10 @@
    "sound": "gh (gargled r)",
    "translit": "ġ",
    "formation": "The shape of ع with one dot above. Descends, through Aramaic and Nabataean, from Phoenician 𐤏 ʿayin.",
+   "stroke_paths": [
+    "M54 37 Q40 28 33 40 Q32 50 50 51 L61 48 Q38 56 36 72 Q38 92 73 84",
+    "M41 19 L45 25"
+   ],
    "practice": [
     "غ"
    ]
@@ -224,6 +300,10 @@
    "sound": "f",
    "translit": "f",
    "formation": "A small round loop on a flat stroke, with one dot above (one dot below in the Maghribi tradition). Descends, through Aramaic and Nabataean, from Phoenician 𐤐 pē.",
+   "stroke_paths": [
+    "M57 52 Q54 34 67 32 Q80 34 77 52 Q76 62 62 64 Q40 66 28 62 Q23 58 23 48",
+    "M63 19 L67 25"
+   ],
    "practice": [
     "ف"
    ]
@@ -235,6 +315,11 @@
    "sound": "q (back k)",
    "translit": "q",
    "formation": "A small round loop on a deep bowl, with two dots above (one dot above in the Maghribi tradition). Descends, through Aramaic and Nabataean, from Phoenician 𐤒 qōp.",
+   "stroke_paths": [
+    "M52 60 Q49 42 60 40 Q72 40 71 56 Q70 80 52 87 Q36 90 32 66",
+    "M60 30 L64 36",
+    "M49 30 L53 36"
+   ],
    "practice": [
     "ق"
    ]
@@ -246,6 +331,10 @@
    "sound": "k",
    "translit": "k",
    "formation": "An upright stroke on a flat base; isolated and final forms carry a small hamza-like mark inside. Descends, through Aramaic and Nabataean, from Phoenician 𐤊 kap.",
+   "stroke_paths": [
+    "M61 20 Q64 50 61 65 Q44 67 30 63",
+    "M49.4 41.2 Q43 38.8 43 43.6 Q43.8 46.8 47.8 46.8 L42.2 50 Q47.8 47.6 53.4 47.6"
+   ],
    "practice": [
     "ك"
    ]
@@ -257,6 +346,9 @@
    "sound": "l",
    "translit": "l",
    "formation": "A tall upright stroke curving into a deep bowl below the baseline. Descends, through Aramaic and Nabataean, from Phoenician 𐤋 lāmed.",
+   "stroke_paths": [
+    "M61 20 Q65 60 62 76 Q56 90 46 88 Q33 86 33 66"
+   ],
    "practice": [
     "ل"
    ]
@@ -268,6 +360,9 @@
    "sound": "m",
    "translit": "m",
    "formation": "A small round loop; in isolated and final forms a tail drops below the baseline. Descends, through Aramaic and Nabataean, from Phoenician 𐤌 mēm.",
+   "stroke_paths": [
+    "M42 58 Q44 42 54 42 Q66 44 64 58 Q60 64 42 63 Q42 78 40 90"
+   ],
    "practice": [
     "م"
    ]
@@ -279,6 +374,10 @@
    "sound": "n",
    "translit": "n",
    "formation": "A deep round bowl below the baseline with one dot above. Descends, through Aramaic and Nabataean, from Phoenician 𐤍 nūn.",
+   "stroke_paths": [
+    "M61 50 Q68 70 60 82 Q50 92 40 86 Q32 80 33 62",
+    "M45 40 L49 46"
+   ],
    "practice": [
     "ن"
    ]
@@ -290,6 +389,9 @@
    "sound": "h",
    "translit": "h",
    "formation": "A small round loop; its initial and medial forms look very different from the isolated one (the medial has two small loops). Descends, through Aramaic and Nabataean, from Phoenician 𐤄 hē.",
+   "stroke_paths": [
+    "M55 36 Q74 50 70 66 Q60 70 52 63 Q46 52 54 48 Q60 56 46 66 L28 66"
+   ],
    "practice": [
     "ه"
    ]
@@ -301,6 +403,9 @@
    "sound": "w / long u",
    "translit": "w / ū",
    "formation": "A small round loop with a tail curving below the baseline; it joins only to the letter before it. Descends, through Aramaic and Nabataean, from Phoenician 𐤅 wāw.",
+   "stroke_paths": [
+    "M50 64 Q42 54 45 46 Q52 40 59 45 Q66 54 62 66 Q56 80 37 83"
+   ],
    "practice": [
     "و"
    ]
@@ -312,6 +417,11 @@
    "sound": "y / long i",
    "translit": "y / ī",
    "formation": "In isolated and final forms a wide S-shaped tail below the baseline; two dots below. Descends, through Aramaic and Nabataean, from Phoenician 𐤉 yōd.",
+   "stroke_paths": [
+    "M70 42 Q54 46 58 56 Q72 64 68 76 Q60 88 46 86 Q33 84 32 65",
+    "M51 91 L55 97",
+    "M40 91 L44 97"
+   ],
    "practice": [
     "ي"
    ]
@@ -327,6 +437,9 @@
     "sound": "glottal stop",
     "translit": "ʾ",
     "formation": "A small free-standing mark like the head of ع, written on the line when the glottal stop has no seat.",
+    "stroke_paths": [
+     "M56.8 50.4 Q44 45.6 44 55.2 Q45.6 61.6 53.6 61.6 L42.4 68 Q53.6 63.2 64.8 63.2"
+    ],
     "practice": [
      "ء"
     ]
@@ -338,6 +451,10 @@
     "sound": "glottal stop with a / u",
     "translit": "ʾ",
     "formation": "ا with hamza written above it.",
+    "stroke_paths": [
+     "M51 20 L51 68",
+     "M51.4 4.2 Q45 1.8 45 6.6 Q45.8 9.8 49.8 9.8 L44.2 13 Q49.8 10.6 55.4 10.6"
+    ],
     "practice": [
      "أ"
     ]
@@ -349,6 +466,10 @@
     "sound": "glottal stop with i",
     "translit": "ʾ",
     "formation": "ا with hamza written below it.",
+    "stroke_paths": [
+     "M51 20 L51 68",
+     "M52.4 77.2 Q46 74.8 46 79.6 Q46.8 82.8 50.8 82.8 L45.2 86 Q50.8 83.6 56.4 83.6"
+    ],
     "practice": [
      "إ"
     ]
@@ -360,6 +481,10 @@
     "sound": "glottal stop + long ā",
     "translit": "ʾā",
     "formation": "ا with the wavy madda sign written above it.",
+    "stroke_paths": [
+     "M51 20 L51 68",
+     "M62 13 Q58 8 52 11 Q46 14 40 9"
+    ],
     "practice": [
      "آ"
     ]
@@ -371,6 +496,10 @@
     "sound": "glottal stop",
     "translit": "ʾ",
     "formation": "و with hamza written above it.",
+    "stroke_paths": [
+     "M50 64 Q42 54 45 46 Q52 40 59 45 Q66 54 62 66 Q56 80 37 83",
+     "M54.4 23.2 Q48 20.8 48 25.6 Q48.8 28.8 52.8 28.8 L47.2 32 Q52.8 29.6 58.4 29.6"
+    ],
     "practice": [
      "ؤ"
     ]
@@ -382,6 +511,10 @@
     "sound": "glottal stop",
     "translit": "ʾ",
     "formation": "The body of ي without its dots, with hamza written above it.",
+    "stroke_paths": [
+     "M70 42 Q54 46 58 56 Q72 64 68 76 Q60 88 46 86 Q33 84 32 65",
+     "M41.4 48.2 Q35 45.8 35 50.6 Q35.8 53.8 39.8 53.8 L34.2 57 Q39.8 54.6 45.4 54.6"
+    ],
     "practice": [
      "ئ"
     ]

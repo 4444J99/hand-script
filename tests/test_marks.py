@@ -37,6 +37,7 @@ COVERED = (
 # precomposed letters of its own inventory (à è é ì ò ù), taught on its letter sheet.
 UNMARKED = (
     "italian",
+    "tifinagh",
     "armenian",
     "cherokee",
     "elder-futhark",

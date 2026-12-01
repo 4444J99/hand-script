@@ -2108,7 +2108,7 @@
     "persian": [
       {
         "source": "Masnavi 1.1, second half-line (Rumi)",
-        "edition": "Common reading of Masnavi 1.1, as in the copy line; R. A. Nicholson (ed.), The Mathnawí of Jalálu'ddín Rúmí, vol. 1 (London: Luzac, 1925), has شکایت and حکایت the other way round",
+        "edition": "Reynold A. Nicholson (ed.), The Mathnawí of Jalálu'ddín Rúmí, vol. 1 (E. J. W. Gibb Memorial, New Series 4.1; Leiden: Brill and London: Luzac, 1925), Book I, verse 1, second half-line; checked word for word against the printed page, which has the same words; it spells جدایی‌ها in the older way, جدایها, and the modern spelling is kept here; its vowel signs are left out",
         "public_domain": "public-domain",
         "public_domain_note": "Thirteenth-century poem; ancient and out of copyright.",
         "text": "از جدایی‌ها شکایت می‌کند",
@@ -2774,6 +2774,127 @@
           {
             "w": "ཤོག",
             "g": "may it be",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "tifinagh": [
+      {
+        "source": "Universal Declaration of Human Rights, Article 1, third clause",
+        "edition": "Office of the United Nations High Commissioner for Human Rights, Universal Declaration of Human Rights Translation Project: Tamazight (Standard Moroccan), translation by Azetta Amazigh, in the Unicode text of the UDHR in XML project (E. Muller), file data/udhr/udhr_zgh.xml, github.com/eric-muller/udhr, commit e6a1b6f8; Article 1, letter for letter, after the second comma, without the full stop",
+        "public_domain": "public-domain",
+        "public_domain_note": "The Declaration is United Nations General Assembly resolution 217 A (III) of 10 December 1948, an official UN document published for free reproduction; OHCHR issues its translations for dissemination, and the UDHR in XML project redistributes them as part of the commons.",
+        "text": "ⵉⵍⵍⴰ ⴼⵍⵍⴰ ⵙⵏ ⴰⴷ ⵜⵜⵎⵢⴰⵡⴰⵙⵏ ⵏⴳⵔⴰⵜⵙⵏ ⵙ ⵜⴰⴳⵎⴰⵜ",
+        "translit": "illa flla sn ad ttmyawasn ngratsn s tagmat",
+        "translation": "and they should act towards one another in a spirit of brotherhood (literally: it is upon them to help one another among themselves with brotherhood)",
+        "words": [
+          {
+            "w": "ⵉⵍⵍⴰ",
+            "g": "it is",
+            "new": true
+          },
+          {
+            "w": "ⴼⵍⵍⴰ",
+            "g": "on, upon",
+            "new": true
+          },
+          {
+            "w": "ⵙⵏ",
+            "g": "them",
+            "new": true
+          },
+          {
+            "w": "ⴰⴷ",
+            "g": "to (particle before a verb)",
+            "new": true
+          },
+          {
+            "w": "ⵜⵜⵎⵢⴰⵡⴰⵙⵏ",
+            "g": "help one another",
+            "new": true
+          },
+          {
+            "w": "ⵏⴳⵔⴰⵜⵙⵏ",
+            "g": "among themselves",
+            "new": true
+          },
+          {
+            "w": "ⵙ",
+            "g": "with",
+            "new": true
+          },
+          {
+            "w": "ⵜⴰⴳⵎⴰⵜ",
+            "g": "brotherhood",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Universal Declaration of Human Rights, Article 3",
+        "edition": "Office of the United Nations High Commissioner for Human Rights, Universal Declaration of Human Rights Translation Project: Tamazight (Standard Moroccan), translation by Azetta Amazigh, in the Unicode text of the UDHR in XML project (E. Muller), file data/udhr/udhr_zgh.xml, github.com/eric-muller/udhr, commit e6a1b6f8; Article 3, letter for letter, without the full stop",
+        "public_domain": "public-domain",
+        "public_domain_note": "The Declaration is United Nations General Assembly resolution 217 A (III) of 10 December 1948, an official UN document published for free reproduction; OHCHR issues its translations for dissemination, and the UDHR in XML project redistributes them as part of the commons.",
+        "text": "ⴽⵓ ⵢⴰⵏ ⵉⵍⵍⴰ ⴷⴰⵔⵙ ⵓⵣⵔⴼ ⵖ ⵜⵓⴷⵔⵜ ⴷ ⵜⴷⵔⴼⵉⵜ ⴷ ⵜⵏⴼⵔⵓⵜ ⵜⴰⵏⵉⵎⴰⵏⵜ",
+        "translit": "ku yan illa dars uzrf ɣ tudrt d tdrfit d tnfrut tanimant",
+        "translation": "Everyone has the right to life, liberty and security of person",
+        "words": [
+          {
+            "w": "ⴽⵓ",
+            "g": "every",
+            "new": true
+          },
+          {
+            "w": "ⵢⴰⵏ",
+            "g": "one",
+            "new": true
+          },
+          {
+            "w": "ⵉⵍⵍⴰ",
+            "g": "there is",
+            "new": true
+          },
+          {
+            "w": "ⴷⴰⵔⵙ",
+            "g": "with him or her",
+            "new": true
+          },
+          {
+            "w": "ⵓⵣⵔⴼ",
+            "g": "the right",
+            "new": true
+          },
+          {
+            "w": "ⵖ",
+            "g": "to (literally: in)"
+          },
+          {
+            "w": "ⵜⵓⴷⵔⵜ",
+            "g": "life",
+            "new": true
+          },
+          {
+            "w": "ⴷ",
+            "g": "and"
+          },
+          {
+            "w": "ⵜⴷⵔⴼⵉⵜ",
+            "g": "liberty",
+            "new": true
+          },
+          {
+            "w": "ⴷ",
+            "g": "and"
+          },
+          {
+            "w": "ⵜⵏⴼⵔⵓⵜ",
+            "g": "security",
+            "new": true
+          },
+          {
+            "w": "ⵜⴰⵏⵉⵎⴰⵏⵜ",
+            "g": "personal",
             "new": true
           }
         ]

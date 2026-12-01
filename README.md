@@ -25,13 +25,13 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
 ### Repository Layout
 
 - `docs/perplexity/` — Verbatim preserved Space artifacts (`HS-M001-project-manifest.md`, `HS-M001-inventory.json`, `HS-F001-F002-preservation-report.md`) and `PROVENANCE.md` with verified SHA-256 digests.
-- `src/hand_script/data/` — Eighteen structured JSON registries, plus twenty-seven alphabet
+- `src/hand_script/data/` — Eighteen structured JSON registries, plus twenty-eight alphabet
   data files (`arabic.json`, `armenian.json`, `bengali.json`, `cherokee.json`,
   `coptic.json`, `cyrillic.json`, `devanagari.json`, `elder-futhark.json`,
   `ethiopic.json`, `georgian.json`, `greek.json`, `hangul.json`, `hanzi.json`,
   `hebrew.json`, `hiragana.json`, `italian.json`, `kangxi-radicals.json`,
   `katakana.json`, `latin.json`, `ogham.json`, `old-english.json`, `persian.json`, `phoenician.json`,
-  `syriac.json`, `tamil.json`, `thai.json`, `tibetan.json`) with letter inventories for the
+  `syriac.json`, `tamil.json`, `thai.json`, `tibetan.json`, `tifinagh.json`) with letter inventories for the
   printable sheets, log, and weekly packet below. Cyrillic carries the 33 Russian
   letters plus a Church Slavonic supplement (ѣ і ѳ ѵ ...); `kangxi-radicals.json`
   has all 214 radicals with number, meaning, and stroke count, plus the reduced
@@ -64,9 +64,13 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
   three ættir; `ogham.json` the 20 letters in four aicmí (with stroke counts) plus the
   forfeda; `coptic.json` the 30 Sahidic letters (24 Greek, 6 from Demotic) plus
   Bohairic ϧ; `syriac.json` the 22 Estrangela letters with their joining behaviour.
+  `tifinagh.json` has the 33 letters of the IRCAM Neo-Tifinagh alphabet (2003) in the
+  Unicode order, ⴳⵯ and ⴽⵯ written with the labialization mark, with their IRCAM names and
+  Latin transcription, and copies Article 1 of the Universal Declaration of Human Rights in
+  Standard Moroccan Tamazight (the OHCHR translation by Azetta Amazigh).
   Every letter records its transliteration (`translit`, under the standard the file
   names in `translit_system`) and a formation note (`formation`: its strokes, the parts it
-  is built from, or the letter it was formed from). All 27 files follow one schema,
+  is built from, or the letter it was formed from). All 28 files follow one schema,
   documented in `docs/alphabet-data-schema.md` with the data-quality checks and the
   corrections they led to.
   A file may carry a list of
@@ -78,7 +82,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
   - `languages.json` (`hand-script.languages/1`): Comparative language and founding-text pathways across 9+ language families, separating Homeric vs Koine/Septuagint Greek and Classical Augustan vs Vulgate Latin, with an explicit boundary pointer to `4444J99/chaucer` for Middle English scansion.
   - `lexical_network.json` (`hand-script.lexical-network/1`): 25 concept clusters (the 5 archive clusters plus 20 cross-script concepts such as *mother*, *name*, *water*, *king*, *seven*), 339 nodes, 313 relationship-labeled edges (`cognate`, `word_formation`, `borrowing`, `translation`, `interpretation`, `comparison`), and 8 canonical opening passages for handwriting copying.
   - `founding_texts.json` (`hand-script.founding-texts/1`): one founding text for each of the 21 language pathways in `languages.json`, with a cited edition, public-domain status, and an opening (or representative) passage with transliteration, translation, and word-by-word gloss. Entries are `certain` or `needs-verification`, and every unverified entry says what to check.
-  - `reading_passages.json` (`hand-script.reading-passages/1`): two or three short public-domain reading passages for each of the 27 alphabet data files (63 in all), each continuing or sitting beside the file's founding texts (Genesis 1:3 after Genesis 1:1, Odyssey 1.2, the rest of Analects 1.1, the Hōjōki in katakana ...). Each records its source, cited edition, public-domain status and note, the passage, a transliteration in the style of the file's copy lines, a word-for-word gloss and a plain translation; a word not in the script's word list carries `"new": true`.
+  - `reading_passages.json` (`hand-script.reading-passages/1`): two or three short public-domain reading passages for each of the 28 alphabet data files (65 in all), each continuing or sitting beside the file's founding texts (Genesis 1:3 after Genesis 1:1, Odyssey 1.2, the rest of Analects 1.1, the Hōjōki in katakana ...). Each records its source, cited edition, public-domain status and note, the passage, a transliteration in the style of the file's copy lines, a word-for-word gloss and a plain translation; a word not in the script's word list carries `"new": true`.
   - `study_resources.json` (`hand-script.study-resources/1`): one established digital exemplar (Unicode code chart or KanjiVG) and one fully cited paper source for each of the 23 writing systems, plus aliases for alphabet files (`persian` → `arabic`, `hiragana` → `kana`, `elder-futhark` → `runic`, ...).
   - `hands.json` (`hand-script.hands/1`): five hands for the Latin alphabet: italic
     (chancery cursive), uncial, Carolingian minuscule, English secretary hand and modern
@@ -92,7 +96,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
     writes `latin` and `italian`, and their workbooks print its ductus.
   - `lookalikes.json` (`hand-script.lookalikes/1`): 192 cross-script look-alike letter pairs rated `high` / `medium` / `low`. Each of the 253 script pairs either lists its look-alikes or is marked clear.
   - `confusables.json` (`hand-script.confusables/1`): letters of one script that a learner mixes up, for every alphabet data file. Each set gives its letters, what tells them apart and the cited teaching work whose letter table teaches them (22 works); where a data file's formation note records the distinguishing feature, the set's note agrees with it. Georgian and Cherokee have no set yet and say why.
-  - `writing_conventions.json` (`hand-script.conventions/1`): numerals, punctuation and dates for every alphabet data file. It has 25 entries covering all 27 files: Japanese covers hiragana and katakana, and Chinese covers the Hanzi and the Kangxi radicals. Each entry gives:
+  - `writing_conventions.json` (`hand-script.conventions/1`): numerals, punctuation and dates for every alphabet data file. It has 26 entries covering all 28 files: Japanese covers hiragana and katakana, and Chinese covers the Hanzi and the Kangxi radicals. Each entry gives:
     - the native numeral system or systems, with every sign and its value, how numbers are composed, and worked examples;
     - the punctuation marks, each with its Unicode character name, and the spacing conventions, with examples;
     - how a date is written, with examples;
@@ -110,7 +114,11 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
     manual records one. Each script also lists its common ligatures (lām-alif, الله; क्ष ज्ञ
     त्र श्र; æ œ &; ꙋ ѿ) and 10-20 word-length drills, every word taken from the file's own
     copy lines. Only what the cited sources establish is recorded: Syriac lists no ligature,
-    Cyrillic records no exit heights.
+    Cyrillic records no exit heights. Old English has a seventh entry, of its own model
+    (`separate`): the insular minuscule is written letter by letter, and each letter lists
+    the ligatures it enters, the only joins the cited palaeography (W. Keller,
+    *Angelsächsische Palaeographie*, 1906, pp. 29 and 49) records: æ and ę for a + e; i drawn
+    in one stroke with t, c, h, l, n or g; the rare or; and long s in st, sw, sp and sc.
   - `marks.json` (`hand-script.marks/1`): the combining marks of the 16 alphabet files whose
     script writes them (123 marks, 2,809 combinations): Hebrew niqqud, dagesh and the
     shin/sin dots; Arabic and Persian harakat, shadda, tanwin, hamza and madda; Syriac
@@ -403,16 +411,17 @@ audits every key at A4 and US Letter.
 .venv/bin/hand-script sheets persian --out sheets   # writes persian-joining.html among the rest
 ```
 
-`sheets` writes `<id>-joining.html` for Arabic, Persian, Syriac, Devanagari, Latin and
-Cyrillic, and the committed copies in `sheets/` are kept identical to it by the tests. Each
+`sheets` writes `<id>-joining.html` for Arabic, Persian, Syriac, Devanagari, Latin,
+Cyrillic and Old English, and the committed copies in `sheets/` are kept identical to it by the tests. Each
 sheet has the rules for how the script joins, with its sources; one row per letter with
 its connected forms (each model beside a blank cell to write it in); the letters that do
 not join the next letter, the consonants with no half form or the pen lifts; the ligatures;
 and word drills. Each drill word comes from one of the file's copy lines with its gloss and
 what to notice: its joined pieces and the form of every letter (الرحمن: ا · لر · حمن), its
 conjuncts (धर्मक्षेत्रे: र्म reph, क्ष and त्र ligatures), or its waistline joins and pen lifts
-(oris: or; dot of i). The word is printed as a dark model and a light copy, then two blank
-boxes to write it joined.
+(oris: or; dot of i), or for Old English the ligatures the word gives occasion for
+(Hƿæt: æ; sculon: ſc). The word is printed as a dark model and a light copy, then two blank
+boxes to write it joined (in Old English, letter by letter).
 
 ## Marks above and below
 
@@ -853,7 +862,7 @@ sets come from four places, and every sheet says which:
   for Arabic, Haas for Thai, Heisig for the kana ...). Where the data file's formation
   note records the feature (the gap in ה, the notch in ต, the pointed bowl of ƿ, the dot
   of ܕ / ܪ), the set's note agrees with it.
-- **Computed from the stroke paths** (kana, Hangul): every letter is resampled to 32
+- **Computed from the stroke paths** (kana, Hangul, Hebrew, Arabic, Persian, Syriac): every letter is resampled to 32
   points spaced evenly along its strokes on the 100 x 100 grid, and two letters are a
   pair when the symmetric chamfer distance between the point sets is at most 4 grid
   units, or at most 1 after one is mirrored (ㅏ / ㅓ, ㅗ / ㅜ). Without being told, it
@@ -935,8 +944,8 @@ Everything follows from the start date, the track (`--track`, default
 `all`) and the concurrency cap (`--cap`, default 2):
 
 - **Scripts.** The track's scripts are taken in order. Latin is the baseline the
-  learner already writes. A track script with no alphabet data file (Tifinagh)
-  is listed but not scheduled. Kana uses `hiragana.json`, kanji uses
+  learner already writes. A track script with no alphabet data file would be
+  listed but not scheduled; since issue #96 every track script has one. Kana uses `hiragana.json`, kanji uses
   `kangxi-radicals.json` and runic uses `elder-futhark.json`. A script is active for 4
   weeks: weeks 1-3 copy its letters a third at a time, and week 4 copies its
   passages and recalls the whole inventory. After that it moves to review. A script
@@ -1061,11 +1070,12 @@ consistent), shows a drawn good and poor example, and has a box for the score:
 - **Spacing.** Even gaps between letters, and between words where the script divides
   them (the scripts written without spaces are scored on even cells only).
 - **Stroke order.** The recorded order and direction.
-- **Joins.** Only for the scripts written joined (`joining.json`: Arabic, Persian,
-  Syriac, Devanagari, Latin and Cyrillic cursive), worded for the joining model.
+- **Joins.** Only for the scripts `joining.json` covers (Arabic, Persian, Syriac,
+  Devanagari, Latin and Cyrillic cursive, and the Old English insular hand, written apart
+  with its ligatures), worded for the joining model.
 
 The examples are generated, not photographed. Where the data file has stroke data
-(katakana, hiragana, Hangul, Latin, Old English, Greek, Cyrillic) they are drawn from `stroke_paths`: four letters placed
+(katakana, hiragana, Hangul, Hebrew, Arabic, Persian, Syriac, Latin, Old English, Greek, Cyrillic) they are drawn from `stroke_paths`: four letters placed
 evenly on guide lines, then the same four scaled out of proportion, sheared to
 different slants, or crowded and spread; for stroke order, a letter's numbered
 diagram beside the same strokes in reverse order, each run backwards. The other files
@@ -1073,7 +1083,8 @@ have no stroke data, so their letters are drawn from the exemplar glyphs in the 
 font with the same distortions, and stroke order shows the letter's recorded formation
 and is marked *not yet drawn*. The joins example sets a drill word from `joining.json`
 whole beside the same word cut into separate letters (aksharas in Devanagari), so the
-joins and the headline break. A tally of six scored sittings closes the page.
+joins and the headline break; for Old English, the word evenly spaced letter by letter
+beside the same letters crowded together. A tally of six scored sittings closes the page.
 
 `log add --score CRITERION=N` (repeatable) stores the scores in the entry as
 `"scores": {"proportion": 2, ...}`; a scored entry needs no minutes. A joins score is
@@ -1105,7 +1116,7 @@ learned side by side:
   - a listed ligature, from its parts (lām-alif, क्ष, æ ...);
   - a drill word to copy joined. Its key gives the joins to check, as on the joining
     sheet.
-- **4 letters** to write from their name and sound. The 27 data files take turns in a
+- **4 letters** to write from their name and sound. The 28 data files take turns in a
   seeded order that advances with the calendar, so every script comes up in any seven
   days running.
 
@@ -1134,9 +1145,7 @@ giving every property in full, a worked example of it, and the sources:
 | Numerals | `writing_conventions.json` | the first numeral example, its value recomputed from the signs |
 | Descent | the family tree in `phoenician.json` (after Naveh), else `descent` with its source | the Phoenician letter's descendant; a letter whose formation names its source; a note or copy line naming a script the descent note names (Cherokee's Latin look-alikes, Ogham's bilingual stones); or the k letter of every script from the same ancestor |
 
-Where the data holds no example, the cell says so instead of showing a made-up form: today only the descent of Kanji, Ethiopic, Tifinagh and the runes. The data has no letter-level evidence for these. Tifinagh has
-no alphabet data file, so its examples come from the registry exemplars and its case and
-numerals read "not recorded". `typology_atlas.validate` checks that every system has a
+Where the data holds no example, the cell says so instead of showing a made-up form: today only the descent of Kanji, Ethiopic, Tifinagh and the runes. The data has no letter-level evidence for these. `typology_atlas.validate` checks that every system has a
 `vowels` kind, and that `joining` and `descent` appear in `scripts.json` exactly where the
 other data files leave them out. Right-to-left words quoted inside an English line are
 isolated with `<bdi>` so the line keeps its order.
@@ -1197,7 +1206,7 @@ commands also accept `--json`; the render commands write to stdout when
 table: `arabic`, `armenian`, `bengali`, `cherokee`, `cyrillic`, `devanagari`,
 `ethiopic`, `georgian`, `greek`, `hangul`, `hanzi`, `hebrew`, `hiragana`,
 `italian`, `kangxi-radicals`, `katakana`, `latin`, `old-english`, `persian`, `tamil`, `thai`,
-`tibetan`, `phoenician`, `elder-futhark`, `ogham`, `coptic`, `syriac`). `glyph-sheet`,
+`tibetan`, `phoenician`, `elder-futhark`, `ogham`, `coptic`, `syriac`, `tifinagh`). `glyph-sheet`,
 `plan-session`, and the validator commands take the typology IDs printed by
 `scripts`. `check-log` reads the Notebook Protocol format from `notebook.py`,
 not the append-only format written by `log add`. The log path for `log` and

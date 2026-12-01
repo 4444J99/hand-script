@@ -7,6 +7,7 @@
   "reason": "The Aramaic script of Edessa in its oldest book hand, Estrangela: 22 consonant letters in the Phoenician order, written right to left and joined. Names and transliteration follow the standard Semitist convention; Unicode names are recorded with each letter.",
   "translit_system": "SBL Handbook of Style, 2nd ed. (Atlanta: SBL Press, 2014): Syriac, academic style",
   "word_division": "space",
+  "stroke_source": "Estrangela, letter shapes after the Estrangela column of the alphabet table in J. F. Coakley, Robinson's Paradigms and Exercises in Syriac Grammar, 6th ed. (Oxford: Oxford University Press, 2013); the order follows the script's right-to-left ductus: a stroke along the baseline is drawn right to left, toward the letter that follows, uprights and slanting strokes run top to bottom, a letter's main stroke comes before a second stroke that meets it, and the dot of ܕ and ܪ is written last",
   "letters": [
     {
       "upper": "",
@@ -15,6 +16,10 @@
       "sound": "ʾ (glottal stop; seat for a vowel)",
       "translit": "ʾ",
       "formation": "Estrangela letter written right to left on the baseline; it does not join the letter after it. From Aramaic, ultimately Phoenician 𐤀 ʾālep.",
+      "stroke_paths": [
+        "M82 22 Q60 38 23 36 L28 63",
+        "M40 38 Q56 50 72 62"
+      ],
       "joins_left": false,
       "unicode": "SYRIAC LETTER ALAPH",
       "practice": [
@@ -28,6 +33,9 @@
       "sound": "b (v after a vowel)",
       "translit": "b",
       "formation": "Estrangela letter written right to left on the baseline; it joins the letter after it. From Aramaic, ultimately Phoenician 𐤁 bēt.",
+      "stroke_paths": [
+        "M39 35 L70 35 Q78 35 78 46 L78 54 Q78 62 70 62 L28 62 Q22 62 21 56"
+      ],
       "joins_left": true,
       "unicode": "SYRIAC LETTER BETH",
       "practice": [
@@ -41,6 +49,10 @@
       "sound": "g (gh after a vowel)",
       "translit": "g",
       "formation": "Estrangela letter written right to left on the baseline; it joins the letter after it. From Aramaic, ultimately Phoenician 𐤂 gīml.",
+      "stroke_paths": [
+        "M35 25 L96 88",
+        "M86 78 Q60 60 5 62"
+      ],
       "joins_left": true,
       "unicode": "SYRIAC LETTER GAMAL",
       "practice": [
@@ -54,6 +66,10 @@
       "sound": "d (dh after a vowel)",
       "translit": "d",
       "formation": "Estrangela letter written right to left on the baseline; it does not join the letter after it. The same shape as ܪ; the dot below tells it apart. From Aramaic, ultimately Phoenician 𐤃 dālet.",
+      "stroke_paths": [
+        "M33 35 L56 35 Q59 36 59 40 L62 63",
+        "M45 50 L47 56"
+      ],
       "joins_left": false,
       "unicode": "SYRIAC LETTER DALATH",
       "practice": [
@@ -67,6 +83,10 @@
       "sound": "h",
       "translit": "h",
       "formation": "Estrangela letter written right to left on the baseline; it does not join the letter after it. From Aramaic, ultimately Phoenician 𐤄 hē.",
+      "stroke_paths": [
+        "M64 62 Q78 62 78 48 Q78 33 66 33 L40 33 Q22 33 23 48 Q24 58 31 62",
+        "M56 34 L44 63"
+      ],
       "joins_left": false,
       "unicode": "SYRIAC LETTER HE",
       "practice": [
@@ -80,6 +100,9 @@
       "sound": "w; also the vowels o, u",
       "translit": "w",
       "formation": "Estrangela letter written right to left on the baseline; it does not join the letter after it. From Aramaic, ultimately Phoenician 𐤅 wāw.",
+      "stroke_paths": [
+        "M56 62 L44 62 Q33 62 33 48 Q34 32 47 32 Q57 32 60 42 L66 63"
+      ],
       "joins_left": false,
       "unicode": "SYRIAC LETTER WAW",
       "practice": [
@@ -93,6 +116,9 @@
       "sound": "z",
       "translit": "z",
       "formation": "Estrangela letter written right to left on the baseline; it does not join the letter after it. From Aramaic, ultimately Phoenician 𐤆 zayin.",
+      "stroke_paths": [
+        "M48 33 L52 64"
+      ],
       "joins_left": false,
       "unicode": "SYRIAC LETTER ZAIN",
       "practice": [
@@ -106,6 +132,10 @@
       "sound": "ḥ (pharyngeal h)",
       "translit": "ḥ",
       "formation": "Estrangela letter written right to left on the baseline; it joins the letter after it. From Aramaic, ultimately Phoenician 𐤇 ḥēt.",
+      "stroke_paths": [
+        "M67 38 Q71 52 70 56 Q68 63 60 63 L40 63 Q33 62 30 56",
+        "M49 40 Q50 52 53 61"
+      ],
       "joins_left": true,
       "unicode": "SYRIAC LETTER HETH",
       "practice": [
@@ -119,6 +149,9 @@
       "sound": "ṭ (emphatic t)",
       "translit": "ṭ",
       "formation": "Estrangela letter written right to left on the baseline; it joins the letter after it. From Aramaic, ultimately Phoenician 𐤈 ṭēt.",
+      "stroke_paths": [
+        "M35 12 L62 84 Q66 90 70 86 Q80 74 82 60 L25 60 Q19 60 18 56"
+      ],
       "joins_left": true,
       "unicode": "SYRIAC LETTER TETH",
       "practice": [
@@ -132,6 +165,9 @@
       "sound": "y; also the vowels i, e",
       "translit": "y",
       "formation": "Estrangela letter written right to left on the baseline; it joins the letter after it. From Aramaic, ultimately Phoenician 𐤉 yōd.",
+      "stroke_paths": [
+        "M47 50 Q54 56 53 62 L48 72"
+      ],
       "joins_left": true,
       "unicode": "SYRIAC LETTER YUDH",
       "practice": [
@@ -145,6 +181,9 @@
       "sound": "k (kh after a vowel)",
       "translit": "k",
       "formation": "Estrangela letter written right to left on the baseline; it joins the letter after it. From Aramaic, ultimately Phoenician 𐤊 kap.",
+      "stroke_paths": [
+        "M22 37 Q20 63 35 63 Q45 63 45 48 Q46 37 57 37 Q63 37 68 48 L82 88"
+      ],
       "joins_left": true,
       "unicode": "SYRIAC LETTER KAPH",
       "practice": [
@@ -158,6 +197,9 @@
       "sound": "l",
       "translit": "l",
       "formation": "Estrangela letter written right to left on the baseline; it joins the letter after it. From Aramaic, ultimately Phoenician 𐤋 lāmed.",
+      "stroke_paths": [
+        "M50 5 L66 50 Q68 60 60 60 L37 60 Q32 60 31 56"
+      ],
       "joins_left": true,
       "unicode": "SYRIAC LETTER LAMADH",
       "practice": [
@@ -171,6 +213,10 @@
       "sound": "m",
       "translit": "m",
       "formation": "Estrangela letter written right to left on the baseline; it joins the letter after it. From Aramaic, ultimately Phoenician 𐤌 mēm.",
+      "stroke_paths": [
+        "M23 30 Q40 34 55 33 L66 33 Q75 33 75 45 L75 55 Q75 62 66 62 L58 62 Q53 62 53 55 L53 34",
+        "M53 40 Q50 62 36 75"
+      ],
       "joins_left": true,
       "unicode": "SYRIAC LETTER MIM",
       "practice": [
@@ -184,6 +230,9 @@
       "sound": "n",
       "translit": "n",
       "formation": "Estrangela letter written right to left on the baseline; it joins the letter after it. From Aramaic, ultimately Phoenician 𐤍 nūn.",
+      "stroke_paths": [
+        "M15 58 Q40 68 83 82"
+      ],
       "joins_left": true,
       "unicode": "SYRIAC LETTER NUN",
       "practice": [
@@ -197,6 +246,9 @@
       "sound": "s",
       "translit": "s",
       "formation": "Estrangela letter written right to left on the baseline; it joins the letter after it. From Aramaic, ultimately Phoenician 𐤎 sāmek.",
+      "stroke_paths": [
+        "M53 45 Q54 32 65 32 Q77 32 77 48 Q77 62 66 62 L36 62 Q23 62 23 48 Q23 32 37 32 Q51 32 52 44"
+      ],
       "joins_left": true,
       "unicode": "SYRIAC LETTER SEMKATH",
       "practice": [
@@ -210,6 +262,10 @@
       "sound": "ʿ (voiced pharyngeal)",
       "translit": "ʿ",
       "formation": "Estrangela letter written right to left on the baseline; it joins the letter after it. From Aramaic, ultimately Phoenician 𐤏 ʿayin.",
+      "stroke_paths": [
+        "M40 33 Q52 50 66 61",
+        "M82 62 L28 62 Q22 62 20 57"
+      ],
       "joins_left": true,
       "unicode": "SYRIAC LETTER E",
       "practice": [
@@ -223,6 +279,9 @@
       "sound": "p (f after a vowel)",
       "translit": "p",
       "formation": "Estrangela letter written right to left on the baseline; it joins the letter after it. From Aramaic, ultimately Phoenician 𐤐 pē.",
+      "stroke_paths": [
+        "M73 42 L52 42 Q43 40 43 33 Q45 24 56 24 Q66 26 72 42 L75 56 Q76 62 70 62 L30 62 Q24 62 23 57"
+      ],
       "joins_left": true,
       "unicode": "SYRIAC LETTER PE",
       "practice": [
@@ -236,6 +295,9 @@
       "sound": "ṣ (emphatic s)",
       "translit": "ṣ",
       "formation": "Estrangela letter written right to left on the baseline; it does not join the letter after it. From Aramaic, ultimately Phoenician 𐤑 ṣādē.",
+      "stroke_paths": [
+        "M73 57 Q62 64 52 58 Q42 54 44 64 Q46 72 66 78 Q78 84 68 88 L20 88"
+      ],
       "joins_left": false,
       "unicode": "SYRIAC LETTER SADHE",
       "practice": [
@@ -249,6 +311,10 @@
       "sound": "q",
       "translit": "q",
       "formation": "Estrangela letter written right to left on the baseline; it joins the letter after it. From Aramaic, ultimately Phoenician 𐤒 qōp.",
+      "stroke_paths": [
+        "M46 33 L68 33 Q75 33 75 42 L75 55 Q75 62 68 62 L47 62",
+        "M45 34 L45 62 Q38 68 26 60"
+      ],
       "joins_left": true,
       "unicode": "SYRIAC LETTER QAPH",
       "practice": [
@@ -262,6 +328,10 @@
       "sound": "r",
       "translit": "r",
       "formation": "Estrangela letter written right to left on the baseline; it does not join the letter after it. The same shape as ܕ; the dot above tells it apart. From Aramaic, ultimately Phoenician 𐤓 rēš.",
+      "stroke_paths": [
+        "M33 35 L56 35 Q59 36 59 40 L62 63",
+        "M46 20 L48 26"
+      ],
       "joins_left": false,
       "unicode": "SYRIAC LETTER RISH",
       "practice": [
@@ -275,6 +345,11 @@
       "sound": "š (sh)",
       "translit": "š",
       "formation": "Estrangela letter written right to left on the baseline; it joins the letter after it. From Aramaic, ultimately Phoenician 𐤔 šīn.",
+      "stroke_paths": [
+        "M64 33 L36 33",
+        "M50 33 L50 59",
+        "M82 53 Q78 59 70 59 L28 59 Q22 59 19 54"
+      ],
       "joins_left": true,
       "unicode": "SYRIAC LETTER SHIN",
       "practice": [
@@ -288,6 +363,9 @@
       "sound": "t (th after a vowel)",
       "translit": "t",
       "formation": "Estrangela letter written right to left on the baseline; it does not join the letter after it. From Aramaic, ultimately Phoenician 𐤕 tāw.",
+      "stroke_paths": [
+        "M35 13 L51 56 Q52 64 42 63 Q28 62 29 53 Q32 42 54 33 Q60 32 63 40 L72 63"
+      ],
       "joins_left": false,
       "unicode": "SYRIAC LETTER TAW",
       "practice": [
