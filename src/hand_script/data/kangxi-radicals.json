@@ -1,0 +1,3074 @@
+{
+  "id": "kangxi-radicals",
+  "name": "Kangxi radicals",
+  "direction": "ltr",
+  "order": 8,
+  "font": "'Hiragino Mincho ProN','Songti SC','Noto Serif CJK JP',serif",
+  "reason": "Hanzi / kanji: the 214 radicals of the Kangxi Dictionary (1716), in dictionary order by stroke count, with the common reduced side-forms. Meanings are the Unicode Kangxi Radicals block names (U+2F00-U+2FD5).",
+  "letters": [
+    {
+      "upper": "",
+      "lower": "一",
+      "number": 1,
+      "strokes": 1,
+      "meaning": "one",
+      "variants": [],
+      "name": "1 one",
+      "sound": "1 stroke",
+      "practice": [
+        "一"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "丨",
+      "number": 2,
+      "strokes": 1,
+      "meaning": "line",
+      "variants": [],
+      "name": "2 line",
+      "sound": "1 stroke",
+      "practice": [
+        "丨"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "丶",
+      "number": 3,
+      "strokes": 1,
+      "meaning": "dot",
+      "variants": [],
+      "name": "3 dot",
+      "sound": "1 stroke",
+      "practice": [
+        "丶"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "丿",
+      "number": 4,
+      "strokes": 1,
+      "meaning": "slash",
+      "variants": [],
+      "name": "4 slash",
+      "sound": "1 stroke",
+      "practice": [
+        "丿"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "乙",
+      "number": 5,
+      "strokes": 1,
+      "meaning": "second",
+      "variants": [],
+      "name": "5 second",
+      "sound": "1 stroke",
+      "practice": [
+        "乙"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "亅",
+      "number": 6,
+      "strokes": 1,
+      "meaning": "hook",
+      "variants": [],
+      "name": "6 hook",
+      "sound": "1 stroke",
+      "practice": [
+        "亅"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "二",
+      "number": 7,
+      "strokes": 2,
+      "meaning": "two",
+      "variants": [],
+      "name": "7 two",
+      "sound": "2 strokes",
+      "practice": [
+        "二"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "亠",
+      "number": 8,
+      "strokes": 2,
+      "meaning": "lid",
+      "variants": [],
+      "name": "8 lid",
+      "sound": "2 strokes",
+      "practice": [
+        "亠"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "人",
+      "number": 9,
+      "strokes": 2,
+      "meaning": "man",
+      "variants": [
+        "亻"
+      ],
+      "name": "9 man",
+      "sound": "2 strokes",
+      "practice": [
+        "人"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "儿",
+      "number": 10,
+      "strokes": 2,
+      "meaning": "legs",
+      "variants": [],
+      "name": "10 legs",
+      "sound": "2 strokes",
+      "practice": [
+        "儿"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "入",
+      "number": 11,
+      "strokes": 2,
+      "meaning": "enter",
+      "variants": [],
+      "name": "11 enter",
+      "sound": "2 strokes",
+      "practice": [
+        "入"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "八",
+      "number": 12,
+      "strokes": 2,
+      "meaning": "eight",
+      "variants": [],
+      "name": "12 eight",
+      "sound": "2 strokes",
+      "practice": [
+        "八"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "冂",
+      "number": 13,
+      "strokes": 2,
+      "meaning": "down box",
+      "variants": [],
+      "name": "13 down box",
+      "sound": "2 strokes",
+      "practice": [
+        "冂"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "冖",
+      "number": 14,
+      "strokes": 2,
+      "meaning": "cover",
+      "variants": [],
+      "name": "14 cover",
+      "sound": "2 strokes",
+      "practice": [
+        "冖"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "冫",
+      "number": 15,
+      "strokes": 2,
+      "meaning": "ice",
+      "variants": [],
+      "name": "15 ice",
+      "sound": "2 strokes",
+      "practice": [
+        "冫"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "几",
+      "number": 16,
+      "strokes": 2,
+      "meaning": "table",
+      "variants": [],
+      "name": "16 table",
+      "sound": "2 strokes",
+      "practice": [
+        "几"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "凵",
+      "number": 17,
+      "strokes": 2,
+      "meaning": "open box",
+      "variants": [],
+      "name": "17 open box",
+      "sound": "2 strokes",
+      "practice": [
+        "凵"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "刀",
+      "number": 18,
+      "strokes": 2,
+      "meaning": "knife",
+      "variants": [
+        "刂"
+      ],
+      "name": "18 knife",
+      "sound": "2 strokes",
+      "practice": [
+        "刀"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "力",
+      "number": 19,
+      "strokes": 2,
+      "meaning": "power",
+      "variants": [],
+      "name": "19 power",
+      "sound": "2 strokes",
+      "practice": [
+        "力"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "勹",
+      "number": 20,
+      "strokes": 2,
+      "meaning": "wrap",
+      "variants": [],
+      "name": "20 wrap",
+      "sound": "2 strokes",
+      "practice": [
+        "勹"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "匕",
+      "number": 21,
+      "strokes": 2,
+      "meaning": "spoon",
+      "variants": [],
+      "name": "21 spoon",
+      "sound": "2 strokes",
+      "practice": [
+        "匕"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "匚",
+      "number": 22,
+      "strokes": 2,
+      "meaning": "right open box",
+      "variants": [],
+      "name": "22 right open box",
+      "sound": "2 strokes",
+      "practice": [
+        "匚"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "匸",
+      "number": 23,
+      "strokes": 2,
+      "meaning": "hiding enclosure",
+      "variants": [],
+      "name": "23 hiding enclosure",
+      "sound": "2 strokes",
+      "practice": [
+        "匸"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "十",
+      "number": 24,
+      "strokes": 2,
+      "meaning": "ten",
+      "variants": [],
+      "name": "24 ten",
+      "sound": "2 strokes",
+      "practice": [
+        "十"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "卜",
+      "number": 25,
+      "strokes": 2,
+      "meaning": "divination",
+      "variants": [],
+      "name": "25 divination",
+      "sound": "2 strokes",
+      "practice": [
+        "卜"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "卩",
+      "number": 26,
+      "strokes": 2,
+      "meaning": "seal",
+      "variants": [],
+      "name": "26 seal",
+      "sound": "2 strokes",
+      "practice": [
+        "卩"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "厂",
+      "number": 27,
+      "strokes": 2,
+      "meaning": "cliff",
+      "variants": [],
+      "name": "27 cliff",
+      "sound": "2 strokes",
+      "practice": [
+        "厂"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "厶",
+      "number": 28,
+      "strokes": 2,
+      "meaning": "private",
+      "variants": [],
+      "name": "28 private",
+      "sound": "2 strokes",
+      "practice": [
+        "厶"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "又",
+      "number": 29,
+      "strokes": 2,
+      "meaning": "again",
+      "variants": [],
+      "name": "29 again",
+      "sound": "2 strokes",
+      "practice": [
+        "又"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "口",
+      "number": 30,
+      "strokes": 3,
+      "meaning": "mouth",
+      "variants": [],
+      "name": "30 mouth",
+      "sound": "3 strokes",
+      "practice": [
+        "口"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "囗",
+      "number": 31,
+      "strokes": 3,
+      "meaning": "enclosure",
+      "variants": [],
+      "name": "31 enclosure",
+      "sound": "3 strokes",
+      "practice": [
+        "囗"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "土",
+      "number": 32,
+      "strokes": 3,
+      "meaning": "earth",
+      "variants": [],
+      "name": "32 earth",
+      "sound": "3 strokes",
+      "practice": [
+        "土"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "士",
+      "number": 33,
+      "strokes": 3,
+      "meaning": "scholar",
+      "variants": [],
+      "name": "33 scholar",
+      "sound": "3 strokes",
+      "practice": [
+        "士"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "夂",
+      "number": 34,
+      "strokes": 3,
+      "meaning": "go",
+      "variants": [],
+      "name": "34 go",
+      "sound": "3 strokes",
+      "practice": [
+        "夂"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "夊",
+      "number": 35,
+      "strokes": 3,
+      "meaning": "go slowly",
+      "variants": [],
+      "name": "35 go slowly",
+      "sound": "3 strokes",
+      "practice": [
+        "夊"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "夕",
+      "number": 36,
+      "strokes": 3,
+      "meaning": "evening",
+      "variants": [],
+      "name": "36 evening",
+      "sound": "3 strokes",
+      "practice": [
+        "夕"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "大",
+      "number": 37,
+      "strokes": 3,
+      "meaning": "big",
+      "variants": [],
+      "name": "37 big",
+      "sound": "3 strokes",
+      "practice": [
+        "大"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "女",
+      "number": 38,
+      "strokes": 3,
+      "meaning": "woman",
+      "variants": [],
+      "name": "38 woman",
+      "sound": "3 strokes",
+      "practice": [
+        "女"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "子",
+      "number": 39,
+      "strokes": 3,
+      "meaning": "child",
+      "variants": [],
+      "name": "39 child",
+      "sound": "3 strokes",
+      "practice": [
+        "子"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "宀",
+      "number": 40,
+      "strokes": 3,
+      "meaning": "roof",
+      "variants": [],
+      "name": "40 roof",
+      "sound": "3 strokes",
+      "practice": [
+        "宀"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "寸",
+      "number": 41,
+      "strokes": 3,
+      "meaning": "inch",
+      "variants": [],
+      "name": "41 inch",
+      "sound": "3 strokes",
+      "practice": [
+        "寸"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "小",
+      "number": 42,
+      "strokes": 3,
+      "meaning": "small",
+      "variants": [],
+      "name": "42 small",
+      "sound": "3 strokes",
+      "practice": [
+        "小"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "尢",
+      "number": 43,
+      "strokes": 3,
+      "meaning": "lame",
+      "variants": [],
+      "name": "43 lame",
+      "sound": "3 strokes",
+      "practice": [
+        "尢"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "尸",
+      "number": 44,
+      "strokes": 3,
+      "meaning": "corpse",
+      "variants": [],
+      "name": "44 corpse",
+      "sound": "3 strokes",
+      "practice": [
+        "尸"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "屮",
+      "number": 45,
+      "strokes": 3,
+      "meaning": "sprout",
+      "variants": [],
+      "name": "45 sprout",
+      "sound": "3 strokes",
+      "practice": [
+        "屮"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "山",
+      "number": 46,
+      "strokes": 3,
+      "meaning": "mountain",
+      "variants": [],
+      "name": "46 mountain",
+      "sound": "3 strokes",
+      "practice": [
+        "山"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "巛",
+      "number": 47,
+      "strokes": 3,
+      "meaning": "river",
+      "variants": [],
+      "name": "47 river",
+      "sound": "3 strokes",
+      "practice": [
+        "巛"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "工",
+      "number": 48,
+      "strokes": 3,
+      "meaning": "work",
+      "variants": [],
+      "name": "48 work",
+      "sound": "3 strokes",
+      "practice": [
+        "工"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "己",
+      "number": 49,
+      "strokes": 3,
+      "meaning": "oneself",
+      "variants": [],
+      "name": "49 oneself",
+      "sound": "3 strokes",
+      "practice": [
+        "己"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "巾",
+      "number": 50,
+      "strokes": 3,
+      "meaning": "turban",
+      "variants": [],
+      "name": "50 turban",
+      "sound": "3 strokes",
+      "practice": [
+        "巾"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "干",
+      "number": 51,
+      "strokes": 3,
+      "meaning": "dry",
+      "variants": [],
+      "name": "51 dry",
+      "sound": "3 strokes",
+      "practice": [
+        "干"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "幺",
+      "number": 52,
+      "strokes": 3,
+      "meaning": "short thread",
+      "variants": [],
+      "name": "52 short thread",
+      "sound": "3 strokes",
+      "practice": [
+        "幺"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "广",
+      "number": 53,
+      "strokes": 3,
+      "meaning": "dotted cliff",
+      "variants": [],
+      "name": "53 dotted cliff",
+      "sound": "3 strokes",
+      "practice": [
+        "广"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "廴",
+      "number": 54,
+      "strokes": 3,
+      "meaning": "long stride",
+      "variants": [],
+      "name": "54 long stride",
+      "sound": "3 strokes",
+      "practice": [
+        "廴"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "廾",
+      "number": 55,
+      "strokes": 3,
+      "meaning": "two hands",
+      "variants": [],
+      "name": "55 two hands",
+      "sound": "3 strokes",
+      "practice": [
+        "廾"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "弋",
+      "number": 56,
+      "strokes": 3,
+      "meaning": "shoot",
+      "variants": [],
+      "name": "56 shoot",
+      "sound": "3 strokes",
+      "practice": [
+        "弋"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "弓",
+      "number": 57,
+      "strokes": 3,
+      "meaning": "bow",
+      "variants": [],
+      "name": "57 bow",
+      "sound": "3 strokes",
+      "practice": [
+        "弓"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "彐",
+      "number": 58,
+      "strokes": 3,
+      "meaning": "snout",
+      "variants": [],
+      "name": "58 snout",
+      "sound": "3 strokes",
+      "practice": [
+        "彐"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "彡",
+      "number": 59,
+      "strokes": 3,
+      "meaning": "bristle",
+      "variants": [],
+      "name": "59 bristle",
+      "sound": "3 strokes",
+      "practice": [
+        "彡"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "彳",
+      "number": 60,
+      "strokes": 3,
+      "meaning": "step",
+      "variants": [],
+      "name": "60 step",
+      "sound": "3 strokes",
+      "practice": [
+        "彳"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "心",
+      "number": 61,
+      "strokes": 4,
+      "meaning": "heart",
+      "variants": [
+        "忄"
+      ],
+      "name": "61 heart",
+      "sound": "4 strokes",
+      "practice": [
+        "心"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "戈",
+      "number": 62,
+      "strokes": 4,
+      "meaning": "halberd",
+      "variants": [],
+      "name": "62 halberd",
+      "sound": "4 strokes",
+      "practice": [
+        "戈"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "戶",
+      "number": 63,
+      "strokes": 4,
+      "meaning": "door",
+      "variants": [],
+      "name": "63 door",
+      "sound": "4 strokes",
+      "practice": [
+        "戶"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "手",
+      "number": 64,
+      "strokes": 4,
+      "meaning": "hand",
+      "variants": [
+        "扌"
+      ],
+      "name": "64 hand",
+      "sound": "4 strokes",
+      "practice": [
+        "手"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "支",
+      "number": 65,
+      "strokes": 4,
+      "meaning": "branch",
+      "variants": [],
+      "name": "65 branch",
+      "sound": "4 strokes",
+      "practice": [
+        "支"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "攴",
+      "number": 66,
+      "strokes": 4,
+      "meaning": "rap",
+      "variants": [
+        "攵"
+      ],
+      "name": "66 rap",
+      "sound": "4 strokes",
+      "practice": [
+        "攴"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "文",
+      "number": 67,
+      "strokes": 4,
+      "meaning": "script",
+      "variants": [],
+      "name": "67 script",
+      "sound": "4 strokes",
+      "practice": [
+        "文"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "斗",
+      "number": 68,
+      "strokes": 4,
+      "meaning": "dipper",
+      "variants": [],
+      "name": "68 dipper",
+      "sound": "4 strokes",
+      "practice": [
+        "斗"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "斤",
+      "number": 69,
+      "strokes": 4,
+      "meaning": "axe",
+      "variants": [],
+      "name": "69 axe",
+      "sound": "4 strokes",
+      "practice": [
+        "斤"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "方",
+      "number": 70,
+      "strokes": 4,
+      "meaning": "square",
+      "variants": [],
+      "name": "70 square",
+      "sound": "4 strokes",
+      "practice": [
+        "方"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "无",
+      "number": 71,
+      "strokes": 4,
+      "meaning": "not",
+      "variants": [],
+      "name": "71 not",
+      "sound": "4 strokes",
+      "practice": [
+        "无"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "日",
+      "number": 72,
+      "strokes": 4,
+      "meaning": "sun",
+      "variants": [],
+      "name": "72 sun",
+      "sound": "4 strokes",
+      "practice": [
+        "日"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "曰",
+      "number": 73,
+      "strokes": 4,
+      "meaning": "say",
+      "variants": [],
+      "name": "73 say",
+      "sound": "4 strokes",
+      "practice": [
+        "曰"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "月",
+      "number": 74,
+      "strokes": 4,
+      "meaning": "moon",
+      "variants": [],
+      "name": "74 moon",
+      "sound": "4 strokes",
+      "practice": [
+        "月"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "木",
+      "number": 75,
+      "strokes": 4,
+      "meaning": "tree",
+      "variants": [],
+      "name": "75 tree",
+      "sound": "4 strokes",
+      "practice": [
+        "木"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "欠",
+      "number": 76,
+      "strokes": 4,
+      "meaning": "lack",
+      "variants": [],
+      "name": "76 lack",
+      "sound": "4 strokes",
+      "practice": [
+        "欠"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "止",
+      "number": 77,
+      "strokes": 4,
+      "meaning": "stop",
+      "variants": [],
+      "name": "77 stop",
+      "sound": "4 strokes",
+      "practice": [
+        "止"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "歹",
+      "number": 78,
+      "strokes": 4,
+      "meaning": "death",
+      "variants": [],
+      "name": "78 death",
+      "sound": "4 strokes",
+      "practice": [
+        "歹"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "殳",
+      "number": 79,
+      "strokes": 4,
+      "meaning": "weapon",
+      "variants": [],
+      "name": "79 weapon",
+      "sound": "4 strokes",
+      "practice": [
+        "殳"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "毋",
+      "number": 80,
+      "strokes": 4,
+      "meaning": "do not",
+      "variants": [],
+      "name": "80 do not",
+      "sound": "4 strokes",
+      "practice": [
+        "毋"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "比",
+      "number": 81,
+      "strokes": 4,
+      "meaning": "compare",
+      "variants": [],
+      "name": "81 compare",
+      "sound": "4 strokes",
+      "practice": [
+        "比"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "毛",
+      "number": 82,
+      "strokes": 4,
+      "meaning": "fur",
+      "variants": [],
+      "name": "82 fur",
+      "sound": "4 strokes",
+      "practice": [
+        "毛"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "氏",
+      "number": 83,
+      "strokes": 4,
+      "meaning": "clan",
+      "variants": [],
+      "name": "83 clan",
+      "sound": "4 strokes",
+      "practice": [
+        "氏"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "气",
+      "number": 84,
+      "strokes": 4,
+      "meaning": "steam",
+      "variants": [],
+      "name": "84 steam",
+      "sound": "4 strokes",
+      "practice": [
+        "气"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "水",
+      "number": 85,
+      "strokes": 4,
+      "meaning": "water",
+      "variants": [
+        "氵"
+      ],
+      "name": "85 water",
+      "sound": "4 strokes",
+      "practice": [
+        "水"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "火",
+      "number": 86,
+      "strokes": 4,
+      "meaning": "fire",
+      "variants": [
+        "灬"
+      ],
+      "name": "86 fire",
+      "sound": "4 strokes",
+      "practice": [
+        "火"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "爪",
+      "number": 87,
+      "strokes": 4,
+      "meaning": "claw",
+      "variants": [],
+      "name": "87 claw",
+      "sound": "4 strokes",
+      "practice": [
+        "爪"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "父",
+      "number": 88,
+      "strokes": 4,
+      "meaning": "father",
+      "variants": [],
+      "name": "88 father",
+      "sound": "4 strokes",
+      "practice": [
+        "父"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "爻",
+      "number": 89,
+      "strokes": 4,
+      "meaning": "double x",
+      "variants": [],
+      "name": "89 double x",
+      "sound": "4 strokes",
+      "practice": [
+        "爻"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "爿",
+      "number": 90,
+      "strokes": 4,
+      "meaning": "half tree trunk",
+      "variants": [],
+      "name": "90 half tree trunk",
+      "sound": "4 strokes",
+      "practice": [
+        "爿"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "片",
+      "number": 91,
+      "strokes": 4,
+      "meaning": "slice",
+      "variants": [],
+      "name": "91 slice",
+      "sound": "4 strokes",
+      "practice": [
+        "片"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "牙",
+      "number": 92,
+      "strokes": 4,
+      "meaning": "fang",
+      "variants": [],
+      "name": "92 fang",
+      "sound": "4 strokes",
+      "practice": [
+        "牙"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "牛",
+      "number": 93,
+      "strokes": 4,
+      "meaning": "cow",
+      "variants": [],
+      "name": "93 cow",
+      "sound": "4 strokes",
+      "practice": [
+        "牛"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "犬",
+      "number": 94,
+      "strokes": 4,
+      "meaning": "dog",
+      "variants": [
+        "犭"
+      ],
+      "name": "94 dog",
+      "sound": "4 strokes",
+      "practice": [
+        "犬"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "玄",
+      "number": 95,
+      "strokes": 5,
+      "meaning": "profound",
+      "variants": [],
+      "name": "95 profound",
+      "sound": "5 strokes",
+      "practice": [
+        "玄"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "玉",
+      "number": 96,
+      "strokes": 5,
+      "meaning": "jade",
+      "variants": [],
+      "name": "96 jade",
+      "sound": "5 strokes",
+      "practice": [
+        "玉"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "瓜",
+      "number": 97,
+      "strokes": 5,
+      "meaning": "melon",
+      "variants": [],
+      "name": "97 melon",
+      "sound": "5 strokes",
+      "practice": [
+        "瓜"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "瓦",
+      "number": 98,
+      "strokes": 5,
+      "meaning": "tile",
+      "variants": [],
+      "name": "98 tile",
+      "sound": "5 strokes",
+      "practice": [
+        "瓦"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "甘",
+      "number": 99,
+      "strokes": 5,
+      "meaning": "sweet",
+      "variants": [],
+      "name": "99 sweet",
+      "sound": "5 strokes",
+      "practice": [
+        "甘"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "生",
+      "number": 100,
+      "strokes": 5,
+      "meaning": "life",
+      "variants": [],
+      "name": "100 life",
+      "sound": "5 strokes",
+      "practice": [
+        "生"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "用",
+      "number": 101,
+      "strokes": 5,
+      "meaning": "use",
+      "variants": [],
+      "name": "101 use",
+      "sound": "5 strokes",
+      "practice": [
+        "用"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "田",
+      "number": 102,
+      "strokes": 5,
+      "meaning": "field",
+      "variants": [],
+      "name": "102 field",
+      "sound": "5 strokes",
+      "practice": [
+        "田"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "疋",
+      "number": 103,
+      "strokes": 5,
+      "meaning": "bolt of cloth",
+      "variants": [],
+      "name": "103 bolt of cloth",
+      "sound": "5 strokes",
+      "practice": [
+        "疋"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "疒",
+      "number": 104,
+      "strokes": 5,
+      "meaning": "sickness",
+      "variants": [],
+      "name": "104 sickness",
+      "sound": "5 strokes",
+      "practice": [
+        "疒"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "癶",
+      "number": 105,
+      "strokes": 5,
+      "meaning": "dotted tent",
+      "variants": [],
+      "name": "105 dotted tent",
+      "sound": "5 strokes",
+      "practice": [
+        "癶"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "白",
+      "number": 106,
+      "strokes": 5,
+      "meaning": "white",
+      "variants": [],
+      "name": "106 white",
+      "sound": "5 strokes",
+      "practice": [
+        "白"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "皮",
+      "number": 107,
+      "strokes": 5,
+      "meaning": "skin",
+      "variants": [],
+      "name": "107 skin",
+      "sound": "5 strokes",
+      "practice": [
+        "皮"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "皿",
+      "number": 108,
+      "strokes": 5,
+      "meaning": "dish",
+      "variants": [],
+      "name": "108 dish",
+      "sound": "5 strokes",
+      "practice": [
+        "皿"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "目",
+      "number": 109,
+      "strokes": 5,
+      "meaning": "eye",
+      "variants": [],
+      "name": "109 eye",
+      "sound": "5 strokes",
+      "practice": [
+        "目"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "矛",
+      "number": 110,
+      "strokes": 5,
+      "meaning": "spear",
+      "variants": [],
+      "name": "110 spear",
+      "sound": "5 strokes",
+      "practice": [
+        "矛"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "矢",
+      "number": 111,
+      "strokes": 5,
+      "meaning": "arrow",
+      "variants": [],
+      "name": "111 arrow",
+      "sound": "5 strokes",
+      "practice": [
+        "矢"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "石",
+      "number": 112,
+      "strokes": 5,
+      "meaning": "stone",
+      "variants": [],
+      "name": "112 stone",
+      "sound": "5 strokes",
+      "practice": [
+        "石"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "示",
+      "number": 113,
+      "strokes": 5,
+      "meaning": "spirit",
+      "variants": [
+        "礻"
+      ],
+      "name": "113 spirit",
+      "sound": "5 strokes",
+      "practice": [
+        "示"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "禸",
+      "number": 114,
+      "strokes": 5,
+      "meaning": "track",
+      "variants": [],
+      "name": "114 track",
+      "sound": "5 strokes",
+      "practice": [
+        "禸"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "禾",
+      "number": 115,
+      "strokes": 5,
+      "meaning": "grain",
+      "variants": [],
+      "name": "115 grain",
+      "sound": "5 strokes",
+      "practice": [
+        "禾"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "穴",
+      "number": 116,
+      "strokes": 5,
+      "meaning": "cave",
+      "variants": [],
+      "name": "116 cave",
+      "sound": "5 strokes",
+      "practice": [
+        "穴"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "立",
+      "number": 117,
+      "strokes": 5,
+      "meaning": "stand",
+      "variants": [],
+      "name": "117 stand",
+      "sound": "5 strokes",
+      "practice": [
+        "立"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "竹",
+      "number": 118,
+      "strokes": 6,
+      "meaning": "bamboo",
+      "variants": [],
+      "name": "118 bamboo",
+      "sound": "6 strokes",
+      "practice": [
+        "竹"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "米",
+      "number": 119,
+      "strokes": 6,
+      "meaning": "rice",
+      "variants": [],
+      "name": "119 rice",
+      "sound": "6 strokes",
+      "practice": [
+        "米"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "糸",
+      "number": 120,
+      "strokes": 6,
+      "meaning": "silk",
+      "variants": [],
+      "name": "120 silk",
+      "sound": "6 strokes",
+      "practice": [
+        "糸"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "缶",
+      "number": 121,
+      "strokes": 6,
+      "meaning": "jar",
+      "variants": [],
+      "name": "121 jar",
+      "sound": "6 strokes",
+      "practice": [
+        "缶"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "网",
+      "number": 122,
+      "strokes": 6,
+      "meaning": "net",
+      "variants": [
+        "罒"
+      ],
+      "name": "122 net",
+      "sound": "6 strokes",
+      "practice": [
+        "网"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "羊",
+      "number": 123,
+      "strokes": 6,
+      "meaning": "sheep",
+      "variants": [],
+      "name": "123 sheep",
+      "sound": "6 strokes",
+      "practice": [
+        "羊"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "羽",
+      "number": 124,
+      "strokes": 6,
+      "meaning": "feather",
+      "variants": [],
+      "name": "124 feather",
+      "sound": "6 strokes",
+      "practice": [
+        "羽"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "老",
+      "number": 125,
+      "strokes": 6,
+      "meaning": "old",
+      "variants": [],
+      "name": "125 old",
+      "sound": "6 strokes",
+      "practice": [
+        "老"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "而",
+      "number": 126,
+      "strokes": 6,
+      "meaning": "and",
+      "variants": [],
+      "name": "126 and",
+      "sound": "6 strokes",
+      "practice": [
+        "而"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "耒",
+      "number": 127,
+      "strokes": 6,
+      "meaning": "plow",
+      "variants": [],
+      "name": "127 plow",
+      "sound": "6 strokes",
+      "practice": [
+        "耒"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "耳",
+      "number": 128,
+      "strokes": 6,
+      "meaning": "ear",
+      "variants": [],
+      "name": "128 ear",
+      "sound": "6 strokes",
+      "practice": [
+        "耳"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "聿",
+      "number": 129,
+      "strokes": 6,
+      "meaning": "brush",
+      "variants": [],
+      "name": "129 brush",
+      "sound": "6 strokes",
+      "practice": [
+        "聿"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "肉",
+      "number": 130,
+      "strokes": 6,
+      "meaning": "meat",
+      "variants": [],
+      "name": "130 meat",
+      "sound": "6 strokes",
+      "practice": [
+        "肉"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "臣",
+      "number": 131,
+      "strokes": 6,
+      "meaning": "minister",
+      "variants": [],
+      "name": "131 minister",
+      "sound": "6 strokes",
+      "practice": [
+        "臣"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "自",
+      "number": 132,
+      "strokes": 6,
+      "meaning": "self",
+      "variants": [],
+      "name": "132 self",
+      "sound": "6 strokes",
+      "practice": [
+        "自"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "至",
+      "number": 133,
+      "strokes": 6,
+      "meaning": "arrive",
+      "variants": [],
+      "name": "133 arrive",
+      "sound": "6 strokes",
+      "practice": [
+        "至"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "臼",
+      "number": 134,
+      "strokes": 6,
+      "meaning": "mortar",
+      "variants": [],
+      "name": "134 mortar",
+      "sound": "6 strokes",
+      "practice": [
+        "臼"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "舌",
+      "number": 135,
+      "strokes": 6,
+      "meaning": "tongue",
+      "variants": [],
+      "name": "135 tongue",
+      "sound": "6 strokes",
+      "practice": [
+        "舌"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "舛",
+      "number": 136,
+      "strokes": 6,
+      "meaning": "oppose",
+      "variants": [],
+      "name": "136 oppose",
+      "sound": "6 strokes",
+      "practice": [
+        "舛"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "舟",
+      "number": 137,
+      "strokes": 6,
+      "meaning": "boat",
+      "variants": [],
+      "name": "137 boat",
+      "sound": "6 strokes",
+      "practice": [
+        "舟"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "艮",
+      "number": 138,
+      "strokes": 6,
+      "meaning": "stopping",
+      "variants": [],
+      "name": "138 stopping",
+      "sound": "6 strokes",
+      "practice": [
+        "艮"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "色",
+      "number": 139,
+      "strokes": 6,
+      "meaning": "color",
+      "variants": [],
+      "name": "139 color",
+      "sound": "6 strokes",
+      "practice": [
+        "色"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "艸",
+      "number": 140,
+      "strokes": 6,
+      "meaning": "grass",
+      "variants": [
+        "艹"
+      ],
+      "name": "140 grass",
+      "sound": "6 strokes",
+      "practice": [
+        "艸"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "虍",
+      "number": 141,
+      "strokes": 6,
+      "meaning": "tiger",
+      "variants": [],
+      "name": "141 tiger",
+      "sound": "6 strokes",
+      "practice": [
+        "虍"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "虫",
+      "number": 142,
+      "strokes": 6,
+      "meaning": "insect",
+      "variants": [],
+      "name": "142 insect",
+      "sound": "6 strokes",
+      "practice": [
+        "虫"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "血",
+      "number": 143,
+      "strokes": 6,
+      "meaning": "blood",
+      "variants": [],
+      "name": "143 blood",
+      "sound": "6 strokes",
+      "practice": [
+        "血"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "行",
+      "number": 144,
+      "strokes": 6,
+      "meaning": "walk enclosure",
+      "variants": [],
+      "name": "144 walk enclosure",
+      "sound": "6 strokes",
+      "practice": [
+        "行"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "衣",
+      "number": 145,
+      "strokes": 6,
+      "meaning": "clothes",
+      "variants": [
+        "衤"
+      ],
+      "name": "145 clothes",
+      "sound": "6 strokes",
+      "practice": [
+        "衣"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "襾",
+      "number": 146,
+      "strokes": 6,
+      "meaning": "west",
+      "variants": [],
+      "name": "146 west",
+      "sound": "6 strokes",
+      "practice": [
+        "襾"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "見",
+      "number": 147,
+      "strokes": 7,
+      "meaning": "see",
+      "variants": [],
+      "name": "147 see",
+      "sound": "7 strokes",
+      "practice": [
+        "見"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "角",
+      "number": 148,
+      "strokes": 7,
+      "meaning": "horn",
+      "variants": [],
+      "name": "148 horn",
+      "sound": "7 strokes",
+      "practice": [
+        "角"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "言",
+      "number": 149,
+      "strokes": 7,
+      "meaning": "speech",
+      "variants": [],
+      "name": "149 speech",
+      "sound": "7 strokes",
+      "practice": [
+        "言"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "谷",
+      "number": 150,
+      "strokes": 7,
+      "meaning": "valley",
+      "variants": [],
+      "name": "150 valley",
+      "sound": "7 strokes",
+      "practice": [
+        "谷"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "豆",
+      "number": 151,
+      "strokes": 7,
+      "meaning": "bean",
+      "variants": [],
+      "name": "151 bean",
+      "sound": "7 strokes",
+      "practice": [
+        "豆"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "豕",
+      "number": 152,
+      "strokes": 7,
+      "meaning": "pig",
+      "variants": [],
+      "name": "152 pig",
+      "sound": "7 strokes",
+      "practice": [
+        "豕"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "豸",
+      "number": 153,
+      "strokes": 7,
+      "meaning": "badger",
+      "variants": [],
+      "name": "153 badger",
+      "sound": "7 strokes",
+      "practice": [
+        "豸"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "貝",
+      "number": 154,
+      "strokes": 7,
+      "meaning": "shell",
+      "variants": [],
+      "name": "154 shell",
+      "sound": "7 strokes",
+      "practice": [
+        "貝"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "赤",
+      "number": 155,
+      "strokes": 7,
+      "meaning": "red",
+      "variants": [],
+      "name": "155 red",
+      "sound": "7 strokes",
+      "practice": [
+        "赤"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "走",
+      "number": 156,
+      "strokes": 7,
+      "meaning": "run",
+      "variants": [],
+      "name": "156 run",
+      "sound": "7 strokes",
+      "practice": [
+        "走"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "足",
+      "number": 157,
+      "strokes": 7,
+      "meaning": "foot",
+      "variants": [],
+      "name": "157 foot",
+      "sound": "7 strokes",
+      "practice": [
+        "足"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "身",
+      "number": 158,
+      "strokes": 7,
+      "meaning": "body",
+      "variants": [],
+      "name": "158 body",
+      "sound": "7 strokes",
+      "practice": [
+        "身"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "車",
+      "number": 159,
+      "strokes": 7,
+      "meaning": "cart",
+      "variants": [],
+      "name": "159 cart",
+      "sound": "7 strokes",
+      "practice": [
+        "車"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "辛",
+      "number": 160,
+      "strokes": 7,
+      "meaning": "bitter",
+      "variants": [],
+      "name": "160 bitter",
+      "sound": "7 strokes",
+      "practice": [
+        "辛"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "辰",
+      "number": 161,
+      "strokes": 7,
+      "meaning": "morning",
+      "variants": [],
+      "name": "161 morning",
+      "sound": "7 strokes",
+      "practice": [
+        "辰"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "辵",
+      "number": 162,
+      "strokes": 7,
+      "meaning": "walk",
+      "variants": [
+        "辶"
+      ],
+      "name": "162 walk",
+      "sound": "7 strokes",
+      "practice": [
+        "辵"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "邑",
+      "number": 163,
+      "strokes": 7,
+      "meaning": "city",
+      "variants": [
+        "阝"
+      ],
+      "name": "163 city",
+      "sound": "7 strokes",
+      "practice": [
+        "邑"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "酉",
+      "number": 164,
+      "strokes": 7,
+      "meaning": "wine",
+      "variants": [],
+      "name": "164 wine",
+      "sound": "7 strokes",
+      "practice": [
+        "酉"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "釆",
+      "number": 165,
+      "strokes": 7,
+      "meaning": "distinguish",
+      "variants": [],
+      "name": "165 distinguish",
+      "sound": "7 strokes",
+      "practice": [
+        "釆"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "里",
+      "number": 166,
+      "strokes": 7,
+      "meaning": "village",
+      "variants": [],
+      "name": "166 village",
+      "sound": "7 strokes",
+      "practice": [
+        "里"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "金",
+      "number": 167,
+      "strokes": 8,
+      "meaning": "gold",
+      "variants": [],
+      "name": "167 gold",
+      "sound": "8 strokes",
+      "practice": [
+        "金"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "長",
+      "number": 168,
+      "strokes": 8,
+      "meaning": "long",
+      "variants": [],
+      "name": "168 long",
+      "sound": "8 strokes",
+      "practice": [
+        "長"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "門",
+      "number": 169,
+      "strokes": 8,
+      "meaning": "gate",
+      "variants": [],
+      "name": "169 gate",
+      "sound": "8 strokes",
+      "practice": [
+        "門"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "阜",
+      "number": 170,
+      "strokes": 8,
+      "meaning": "mound",
+      "variants": [
+        "阝"
+      ],
+      "name": "170 mound",
+      "sound": "8 strokes",
+      "practice": [
+        "阜"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "隶",
+      "number": 171,
+      "strokes": 8,
+      "meaning": "slave",
+      "variants": [],
+      "name": "171 slave",
+      "sound": "8 strokes",
+      "practice": [
+        "隶"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "隹",
+      "number": 172,
+      "strokes": 8,
+      "meaning": "short tailed bird",
+      "variants": [],
+      "name": "172 short tailed bird",
+      "sound": "8 strokes",
+      "practice": [
+        "隹"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "雨",
+      "number": 173,
+      "strokes": 8,
+      "meaning": "rain",
+      "variants": [],
+      "name": "173 rain",
+      "sound": "8 strokes",
+      "practice": [
+        "雨"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "靑",
+      "number": 174,
+      "strokes": 8,
+      "meaning": "blue",
+      "variants": [],
+      "name": "174 blue",
+      "sound": "8 strokes",
+      "practice": [
+        "靑"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "非",
+      "number": 175,
+      "strokes": 8,
+      "meaning": "wrong",
+      "variants": [],
+      "name": "175 wrong",
+      "sound": "8 strokes",
+      "practice": [
+        "非"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "面",
+      "number": 176,
+      "strokes": 9,
+      "meaning": "face",
+      "variants": [],
+      "name": "176 face",
+      "sound": "9 strokes",
+      "practice": [
+        "面"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "革",
+      "number": 177,
+      "strokes": 9,
+      "meaning": "leather",
+      "variants": [],
+      "name": "177 leather",
+      "sound": "9 strokes",
+      "practice": [
+        "革"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "韋",
+      "number": 178,
+      "strokes": 9,
+      "meaning": "tanned leather",
+      "variants": [],
+      "name": "178 tanned leather",
+      "sound": "9 strokes",
+      "practice": [
+        "韋"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "韭",
+      "number": 179,
+      "strokes": 9,
+      "meaning": "leek",
+      "variants": [],
+      "name": "179 leek",
+      "sound": "9 strokes",
+      "practice": [
+        "韭"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "音",
+      "number": 180,
+      "strokes": 9,
+      "meaning": "sound",
+      "variants": [],
+      "name": "180 sound",
+      "sound": "9 strokes",
+      "practice": [
+        "音"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "頁",
+      "number": 181,
+      "strokes": 9,
+      "meaning": "leaf",
+      "variants": [],
+      "name": "181 leaf",
+      "sound": "9 strokes",
+      "practice": [
+        "頁"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "風",
+      "number": 182,
+      "strokes": 9,
+      "meaning": "wind",
+      "variants": [],
+      "name": "182 wind",
+      "sound": "9 strokes",
+      "practice": [
+        "風"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "飛",
+      "number": 183,
+      "strokes": 9,
+      "meaning": "fly",
+      "variants": [],
+      "name": "183 fly",
+      "sound": "9 strokes",
+      "practice": [
+        "飛"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "食",
+      "number": 184,
+      "strokes": 9,
+      "meaning": "eat",
+      "variants": [],
+      "name": "184 eat",
+      "sound": "9 strokes",
+      "practice": [
+        "食"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "首",
+      "number": 185,
+      "strokes": 9,
+      "meaning": "head",
+      "variants": [],
+      "name": "185 head",
+      "sound": "9 strokes",
+      "practice": [
+        "首"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "香",
+      "number": 186,
+      "strokes": 9,
+      "meaning": "fragrant",
+      "variants": [],
+      "name": "186 fragrant",
+      "sound": "9 strokes",
+      "practice": [
+        "香"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "馬",
+      "number": 187,
+      "strokes": 10,
+      "meaning": "horse",
+      "variants": [],
+      "name": "187 horse",
+      "sound": "10 strokes",
+      "practice": [
+        "馬"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "骨",
+      "number": 188,
+      "strokes": 10,
+      "meaning": "bone",
+      "variants": [],
+      "name": "188 bone",
+      "sound": "10 strokes",
+      "practice": [
+        "骨"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "高",
+      "number": 189,
+      "strokes": 10,
+      "meaning": "tall",
+      "variants": [],
+      "name": "189 tall",
+      "sound": "10 strokes",
+      "practice": [
+        "高"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "髟",
+      "number": 190,
+      "strokes": 10,
+      "meaning": "hair",
+      "variants": [],
+      "name": "190 hair",
+      "sound": "10 strokes",
+      "practice": [
+        "髟"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "鬥",
+      "number": 191,
+      "strokes": 10,
+      "meaning": "fight",
+      "variants": [],
+      "name": "191 fight",
+      "sound": "10 strokes",
+      "practice": [
+        "鬥"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "鬯",
+      "number": 192,
+      "strokes": 10,
+      "meaning": "sacrificial wine",
+      "variants": [],
+      "name": "192 sacrificial wine",
+      "sound": "10 strokes",
+      "practice": [
+        "鬯"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "鬲",
+      "number": 193,
+      "strokes": 10,
+      "meaning": "cauldron",
+      "variants": [],
+      "name": "193 cauldron",
+      "sound": "10 strokes",
+      "practice": [
+        "鬲"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "鬼",
+      "number": 194,
+      "strokes": 10,
+      "meaning": "ghost",
+      "variants": [],
+      "name": "194 ghost",
+      "sound": "10 strokes",
+      "practice": [
+        "鬼"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "魚",
+      "number": 195,
+      "strokes": 11,
+      "meaning": "fish",
+      "variants": [],
+      "name": "195 fish",
+      "sound": "11 strokes",
+      "practice": [
+        "魚"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "鳥",
+      "number": 196,
+      "strokes": 11,
+      "meaning": "bird",
+      "variants": [],
+      "name": "196 bird",
+      "sound": "11 strokes",
+      "practice": [
+        "鳥"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "鹵",
+      "number": 197,
+      "strokes": 11,
+      "meaning": "salt",
+      "variants": [],
+      "name": "197 salt",
+      "sound": "11 strokes",
+      "practice": [
+        "鹵"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "鹿",
+      "number": 198,
+      "strokes": 11,
+      "meaning": "deer",
+      "variants": [],
+      "name": "198 deer",
+      "sound": "11 strokes",
+      "practice": [
+        "鹿"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "麥",
+      "number": 199,
+      "strokes": 11,
+      "meaning": "wheat",
+      "variants": [],
+      "name": "199 wheat",
+      "sound": "11 strokes",
+      "practice": [
+        "麥"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "麻",
+      "number": 200,
+      "strokes": 11,
+      "meaning": "hemp",
+      "variants": [],
+      "name": "200 hemp",
+      "sound": "11 strokes",
+      "practice": [
+        "麻"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "黃",
+      "number": 201,
+      "strokes": 12,
+      "meaning": "yellow",
+      "variants": [],
+      "name": "201 yellow",
+      "sound": "12 strokes",
+      "practice": [
+        "黃"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "黍",
+      "number": 202,
+      "strokes": 12,
+      "meaning": "millet",
+      "variants": [],
+      "name": "202 millet",
+      "sound": "12 strokes",
+      "practice": [
+        "黍"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "黑",
+      "number": 203,
+      "strokes": 12,
+      "meaning": "black",
+      "variants": [],
+      "name": "203 black",
+      "sound": "12 strokes",
+      "practice": [
+        "黑"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "黹",
+      "number": 204,
+      "strokes": 12,
+      "meaning": "embroidery",
+      "variants": [],
+      "name": "204 embroidery",
+      "sound": "12 strokes",
+      "practice": [
+        "黹"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "黽",
+      "number": 205,
+      "strokes": 13,
+      "meaning": "frog",
+      "variants": [],
+      "name": "205 frog",
+      "sound": "13 strokes",
+      "practice": [
+        "黽"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "鼎",
+      "number": 206,
+      "strokes": 13,
+      "meaning": "tripod",
+      "variants": [],
+      "name": "206 tripod",
+      "sound": "13 strokes",
+      "practice": [
+        "鼎"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "鼓",
+      "number": 207,
+      "strokes": 13,
+      "meaning": "drum",
+      "variants": [],
+      "name": "207 drum",
+      "sound": "13 strokes",
+      "practice": [
+        "鼓"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "鼠",
+      "number": 208,
+      "strokes": 13,
+      "meaning": "rat",
+      "variants": [],
+      "name": "208 rat",
+      "sound": "13 strokes",
+      "practice": [
+        "鼠"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "鼻",
+      "number": 209,
+      "strokes": 14,
+      "meaning": "nose",
+      "variants": [],
+      "name": "209 nose",
+      "sound": "14 strokes",
+      "practice": [
+        "鼻"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "齊",
+      "number": 210,
+      "strokes": 14,
+      "meaning": "even",
+      "variants": [],
+      "name": "210 even",
+      "sound": "14 strokes",
+      "practice": [
+        "齊"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "齒",
+      "number": 211,
+      "strokes": 15,
+      "meaning": "tooth",
+      "variants": [],
+      "name": "211 tooth",
+      "sound": "15 strokes",
+      "practice": [
+        "齒"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "龍",
+      "number": 212,
+      "strokes": 16,
+      "meaning": "dragon",
+      "variants": [],
+      "name": "212 dragon",
+      "sound": "16 strokes",
+      "practice": [
+        "龍"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "龜",
+      "number": 213,
+      "strokes": 16,
+      "meaning": "turtle",
+      "variants": [],
+      "name": "213 turtle",
+      "sound": "16 strokes",
+      "practice": [
+        "龜"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "龠",
+      "number": 214,
+      "strokes": 17,
+      "meaning": "flute",
+      "variants": [],
+      "name": "214 flute",
+      "sound": "17 strokes",
+      "practice": [
+        "龠"
+      ]
+    }
+  ],
+  "supplement": {
+    "title": "Common reduced side-forms",
+    "letters": [
+      {
+        "upper": "",
+        "lower": "亻",
+        "name": "9 man",
+        "sound": "side form of 人",
+        "practice": [
+          "亻"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "刂",
+        "name": "18 knife",
+        "sound": "side form of 刀",
+        "practice": [
+          "刂"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "忄",
+        "name": "61 heart",
+        "sound": "side form of 心",
+        "practice": [
+          "忄"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "扌",
+        "name": "64 hand",
+        "sound": "side form of 手",
+        "practice": [
+          "扌"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "攵",
+        "name": "66 rap",
+        "sound": "side form of 攴",
+        "practice": [
+          "攵"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "氵",
+        "name": "85 water",
+        "sound": "side form of 水",
+        "practice": [
+          "氵"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "灬",
+        "name": "86 fire",
+        "sound": "side form of 火",
+        "practice": [
+          "灬"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "犭",
+        "name": "94 dog",
+        "sound": "side form of 犬",
+        "practice": [
+          "犭"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "礻",
+        "name": "113 spirit",
+        "sound": "side form of 示",
+        "practice": [
+          "礻"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "罒",
+        "name": "122 net",
+        "sound": "side form of 网",
+        "practice": [
+          "罒"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "艹",
+        "name": "140 grass",
+        "sound": "side form of 艸",
+        "practice": [
+          "艹"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "衤",
+        "name": "145 clothes",
+        "sound": "side form of 衣",
+        "practice": [
+          "衤"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "辶",
+        "name": "162 walk",
+        "sound": "side form of 辵",
+        "practice": [
+          "辶"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "阝",
+        "name": "163 city / 170 mound",
+        "sound": "side form of 邑 / 阜",
+        "practice": [
+          "阝"
+        ]
+      }
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "Thousand Character Classic 1-2 (Zhou Xingsi)",
+      "edition": "Qianziwen, 6th century (public domain), traditional characters",
+      "text": "天地玄黃 宇宙洪荒",
+      "translit": "tiān dì xuán huáng, yǔ zhòu hóng huāng",
+      "gloss": "Heaven and earth, dark and yellow; space and time, vast and wild.",
+      "words": [
+        {
+          "w": "天",
+          "g": "heaven"
+        },
+        {
+          "w": "地",
+          "g": "earth"
+        },
+        {
+          "w": "玄",
+          "g": "dark"
+        },
+        {
+          "w": "黃",
+          "g": "yellow"
+        },
+        {
+          "w": "宇",
+          "g": "space (the eaves of the world)"
+        },
+        {
+          "w": "宙",
+          "g": "time"
+        },
+        {
+          "w": "洪",
+          "g": "vast"
+        },
+        {
+          "w": "荒",
+          "g": "wild, desolate"
+        }
+      ]
+    },
+    {
+      "source": "Analects 1.1 (Confucius)",
+      "edition": "Lunyu, Warring States compilation (public domain), traditional characters",
+      "text": "學而時習之 不亦說乎",
+      "translit": "xué ér shí xí zhī, bù yì yuè hū",
+      "gloss": "To learn and at due times practise it: is that not a pleasure?",
+      "words": [
+        {
+          "w": "學",
+          "g": "learn"
+        },
+        {
+          "w": "而",
+          "g": "and"
+        },
+        {
+          "w": "時",
+          "g": "at due times"
+        },
+        {
+          "w": "習",
+          "g": "practise"
+        },
+        {
+          "w": "之",
+          "g": "it"
+        },
+        {
+          "w": "不",
+          "g": "not"
+        },
+        {
+          "w": "亦",
+          "g": "also, indeed"
+        },
+        {
+          "w": "說",
+          "g": "pleased (read as 悅)"
+        },
+        {
+          "w": "乎",
+          "g": "question particle"
+        }
+      ]
+    },
+    {
+      "source": "Daodejing 1 (Laozi)",
+      "edition": "Daodejing, received (Wang Bi) text (public domain)",
+      "text": "道可道 非常道",
+      "translit": "dào kě dào, fēi cháng dào",
+      "gloss": "The way that can be spoken of is not the constant way.",
+      "words": [
+        {
+          "w": "道",
+          "g": "way"
+        },
+        {
+          "w": "可",
+          "g": "can"
+        },
+        {
+          "w": "道",
+          "g": "be spoken of"
+        },
+        {
+          "w": "非",
+          "g": "is not"
+        },
+        {
+          "w": "常",
+          "g": "constant"
+        },
+        {
+          "w": "道",
+          "g": "way"
+        }
+      ]
+    }
+  ]
+}

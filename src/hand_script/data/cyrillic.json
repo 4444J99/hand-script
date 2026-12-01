@@ -1,0 +1,643 @@
+{
+  "id": "cyrillic",
+  "name": "Cyrillic (Russian)",
+  "direction": "ltr",
+  "order": 11,
+  "font": "'Palatino Linotype','Times New Roman',serif",
+  "reason": "Russian civil script: the 33 letters of modern Russian, with the Church Slavonic letters that the 1708 civil script and the 1918 reform dropped listed as a supplement for reading the Slavonic Bible.",
+  "letters": [
+    {
+      "upper": "А",
+      "lower": "а",
+      "name": "a",
+      "sound": "a",
+      "practice": [
+        "А",
+        "а"
+      ]
+    },
+    {
+      "upper": "Б",
+      "lower": "б",
+      "name": "be",
+      "sound": "b",
+      "practice": [
+        "Б",
+        "б"
+      ]
+    },
+    {
+      "upper": "В",
+      "lower": "в",
+      "name": "ve",
+      "sound": "v",
+      "practice": [
+        "В",
+        "в"
+      ]
+    },
+    {
+      "upper": "Г",
+      "lower": "г",
+      "name": "ge",
+      "sound": "g",
+      "practice": [
+        "Г",
+        "г"
+      ]
+    },
+    {
+      "upper": "Д",
+      "lower": "д",
+      "name": "de",
+      "sound": "d",
+      "practice": [
+        "Д",
+        "д"
+      ]
+    },
+    {
+      "upper": "Е",
+      "lower": "е",
+      "name": "ye",
+      "sound": "ye / e",
+      "practice": [
+        "Е",
+        "е"
+      ]
+    },
+    {
+      "upper": "Ё",
+      "lower": "ё",
+      "name": "yo",
+      "sound": "yo",
+      "practice": [
+        "Ё",
+        "ё"
+      ]
+    },
+    {
+      "upper": "Ж",
+      "lower": "ж",
+      "name": "zhe",
+      "sound": "zh",
+      "practice": [
+        "Ж",
+        "ж"
+      ]
+    },
+    {
+      "upper": "З",
+      "lower": "з",
+      "name": "ze",
+      "sound": "z",
+      "practice": [
+        "З",
+        "з"
+      ]
+    },
+    {
+      "upper": "И",
+      "lower": "и",
+      "name": "i",
+      "sound": "i",
+      "practice": [
+        "И",
+        "и"
+      ]
+    },
+    {
+      "upper": "Й",
+      "lower": "й",
+      "name": "i kratkoye (short i)",
+      "sound": "y (as in boy)",
+      "practice": [
+        "Й",
+        "й"
+      ]
+    },
+    {
+      "upper": "К",
+      "lower": "к",
+      "name": "ka",
+      "sound": "k",
+      "practice": [
+        "К",
+        "к"
+      ]
+    },
+    {
+      "upper": "Л",
+      "lower": "л",
+      "name": "el",
+      "sound": "l",
+      "practice": [
+        "Л",
+        "л"
+      ]
+    },
+    {
+      "upper": "М",
+      "lower": "м",
+      "name": "em",
+      "sound": "m",
+      "practice": [
+        "М",
+        "м"
+      ]
+    },
+    {
+      "upper": "Н",
+      "lower": "н",
+      "name": "en",
+      "sound": "n",
+      "practice": [
+        "Н",
+        "н"
+      ]
+    },
+    {
+      "upper": "О",
+      "lower": "о",
+      "name": "o",
+      "sound": "o",
+      "practice": [
+        "О",
+        "о"
+      ]
+    },
+    {
+      "upper": "П",
+      "lower": "п",
+      "name": "pe",
+      "sound": "p",
+      "practice": [
+        "П",
+        "п"
+      ]
+    },
+    {
+      "upper": "Р",
+      "lower": "р",
+      "name": "er",
+      "sound": "r (trilled)",
+      "practice": [
+        "Р",
+        "р"
+      ]
+    },
+    {
+      "upper": "С",
+      "lower": "с",
+      "name": "es",
+      "sound": "s",
+      "practice": [
+        "С",
+        "с"
+      ]
+    },
+    {
+      "upper": "Т",
+      "lower": "т",
+      "name": "te",
+      "sound": "t",
+      "practice": [
+        "Т",
+        "т"
+      ]
+    },
+    {
+      "upper": "У",
+      "lower": "у",
+      "name": "u",
+      "sound": "u",
+      "practice": [
+        "У",
+        "у"
+      ]
+    },
+    {
+      "upper": "Ф",
+      "lower": "ф",
+      "name": "ef",
+      "sound": "f",
+      "practice": [
+        "Ф",
+        "ф"
+      ]
+    },
+    {
+      "upper": "Х",
+      "lower": "х",
+      "name": "kha",
+      "sound": "kh",
+      "practice": [
+        "Х",
+        "х"
+      ]
+    },
+    {
+      "upper": "Ц",
+      "lower": "ц",
+      "name": "tse",
+      "sound": "ts",
+      "practice": [
+        "Ц",
+        "ц"
+      ]
+    },
+    {
+      "upper": "Ч",
+      "lower": "ч",
+      "name": "che",
+      "sound": "ch",
+      "practice": [
+        "Ч",
+        "ч"
+      ]
+    },
+    {
+      "upper": "Ш",
+      "lower": "ш",
+      "name": "sha",
+      "sound": "sh",
+      "practice": [
+        "Ш",
+        "ш"
+      ]
+    },
+    {
+      "upper": "Щ",
+      "lower": "щ",
+      "name": "shcha",
+      "sound": "shch (long soft sh)",
+      "practice": [
+        "Щ",
+        "щ"
+      ]
+    },
+    {
+      "upper": "Ъ",
+      "lower": "ъ",
+      "name": "tvyordy znak (hard sign)",
+      "sound": "no sound; separates",
+      "practice": [
+        "Ъ",
+        "ъ"
+      ]
+    },
+    {
+      "upper": "Ы",
+      "lower": "ы",
+      "name": "y",
+      "sound": "y (close central i)",
+      "practice": [
+        "Ы",
+        "ы"
+      ]
+    },
+    {
+      "upper": "Ь",
+      "lower": "ь",
+      "name": "myagky znak (soft sign)",
+      "sound": "no sound; softens",
+      "practice": [
+        "Ь",
+        "ь"
+      ]
+    },
+    {
+      "upper": "Э",
+      "lower": "э",
+      "name": "e",
+      "sound": "e",
+      "practice": [
+        "Э",
+        "э"
+      ]
+    },
+    {
+      "upper": "Ю",
+      "lower": "ю",
+      "name": "yu",
+      "sound": "yu",
+      "practice": [
+        "Ю",
+        "ю"
+      ]
+    },
+    {
+      "upper": "Я",
+      "lower": "я",
+      "name": "ya",
+      "sound": "ya",
+      "practice": [
+        "Я",
+        "я"
+      ]
+    }
+  ],
+  "supplement": {
+    "title": "Church Slavonic letters (not in modern Russian)",
+    "letters": [
+      {
+        "upper": "Ѣ",
+        "lower": "ѣ",
+        "name": "yat (ять)",
+        "sound": "e; merged with е in the 1918 reform",
+        "practice": [
+          "Ѣ",
+          "ѣ"
+        ]
+      },
+      {
+        "upper": "І",
+        "lower": "і",
+        "name": "decimal i (і десятеричное)",
+        "sound": "i; before vowels in pre-1918 spelling",
+        "practice": [
+          "І",
+          "і"
+        ]
+      },
+      {
+        "upper": "Ѳ",
+        "lower": "ѳ",
+        "name": "fita (фита)",
+        "sound": "f; from Greek theta",
+        "practice": [
+          "Ѳ",
+          "ѳ"
+        ]
+      },
+      {
+        "upper": "Ѵ",
+        "lower": "ѵ",
+        "name": "izhitsa (ижица)",
+        "sound": "i / v; from Greek upsilon",
+        "practice": [
+          "Ѵ",
+          "ѵ"
+        ]
+      },
+      {
+        "upper": "Ѡ",
+        "lower": "ѡ",
+        "name": "omega (омега)",
+        "sound": "o",
+        "practice": [
+          "Ѡ",
+          "ѡ"
+        ]
+      },
+      {
+        "upper": "Ѯ",
+        "lower": "ѯ",
+        "name": "ksi (кси)",
+        "sound": "ks",
+        "practice": [
+          "Ѯ",
+          "ѯ"
+        ]
+      },
+      {
+        "upper": "Ѱ",
+        "lower": "ѱ",
+        "name": "psi (пси)",
+        "sound": "ps",
+        "practice": [
+          "Ѱ",
+          "ѱ"
+        ]
+      },
+      {
+        "upper": "Ѕ",
+        "lower": "ѕ",
+        "name": "zelo (зело)",
+        "sound": "z (earlier dz)",
+        "practice": [
+          "Ѕ",
+          "ѕ"
+        ]
+      },
+      {
+        "upper": "Ꙋ",
+        "lower": "ꙋ",
+        "name": "uk (ук)",
+        "sound": "u",
+        "practice": [
+          "Ꙋ",
+          "ꙋ"
+        ]
+      },
+      {
+        "upper": "Ѧ",
+        "lower": "ѧ",
+        "name": "little yus (юс малый)",
+        "sound": "ya in Church Slavonic",
+        "practice": [
+          "Ѧ",
+          "ѧ"
+        ]
+      }
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "John 1:1 (Russian Synodal)",
+      "edition": "Russian Synodal Bible, 1876 (public domain)",
+      "text": "В начале было Слово, и Слово было у Бога, и Слово было Бог.",
+      "translit": "V nachale bylo Slovo, i Slovo bylo u Boga, i Slovo bylo Bog.",
+      "gloss": "In the beginning was the Word, and the Word was with God, and the Word was God.",
+      "words": [
+        {
+          "w": "В",
+          "g": "in"
+        },
+        {
+          "w": "начале",
+          "g": "beginning"
+        },
+        {
+          "w": "было",
+          "g": "was"
+        },
+        {
+          "w": "Слово",
+          "g": "Word"
+        },
+        {
+          "w": "и",
+          "g": "and"
+        },
+        {
+          "w": "Слово",
+          "g": "Word"
+        },
+        {
+          "w": "было",
+          "g": "was"
+        },
+        {
+          "w": "у",
+          "g": "with (at)"
+        },
+        {
+          "w": "Бога",
+          "g": "God (genitive)"
+        },
+        {
+          "w": "и",
+          "g": "and"
+        },
+        {
+          "w": "Слово",
+          "g": "Word"
+        },
+        {
+          "w": "было",
+          "g": "was"
+        },
+        {
+          "w": "Бог",
+          "g": "God"
+        }
+      ]
+    },
+    {
+      "source": "John 1:1 (Church Slavonic, civil type)",
+      "edition": "Elizabeth Bible, 1751, in pre-1918 civil spelling, titla expanded (public domain)",
+      "text": "Въ началѣ бѣ Слово, и Слово бѣ къ Богу, и Богъ бѣ Слово.",
+      "translit": "Vŭ načalě bě Slovo, i Slovo bě kŭ Bogu, i Bogŭ bě Slovo.",
+      "gloss": "In the beginning was the Word, and the Word was with God, and God was the Word (Greek word order kept).",
+      "words": [
+        {
+          "w": "Въ",
+          "g": "in"
+        },
+        {
+          "w": "началѣ",
+          "g": "beginning"
+        },
+        {
+          "w": "бѣ",
+          "g": "was (aorist of быти)"
+        },
+        {
+          "w": "Слово",
+          "g": "Word"
+        },
+        {
+          "w": "и",
+          "g": "and"
+        },
+        {
+          "w": "Слово",
+          "g": "Word"
+        },
+        {
+          "w": "бѣ",
+          "g": "was"
+        },
+        {
+          "w": "къ",
+          "g": "toward, with"
+        },
+        {
+          "w": "Богу",
+          "g": "God (dative)"
+        },
+        {
+          "w": "и",
+          "g": "and"
+        },
+        {
+          "w": "Богъ",
+          "g": "God"
+        },
+        {
+          "w": "бѣ",
+          "g": "was"
+        },
+        {
+          "w": "Слово",
+          "g": "Word"
+        }
+      ]
+    },
+    {
+      "source": "Matthew 6:9 (Russian Synodal)",
+      "edition": "Russian Synodal Bible, 1876 (public domain)",
+      "text": "Отче наш, сущий на небесах! да святится имя Твое",
+      "translit": "Otche nash, sushchiy na nebesakh! da svyatitsya imya Tvoye",
+      "gloss": "Our Father, who art in heaven! hallowed be thy name",
+      "words": [
+        {
+          "w": "Отче",
+          "g": "Father (vocative)"
+        },
+        {
+          "w": "наш",
+          "g": "our"
+        },
+        {
+          "w": "сущий",
+          "g": "being, who art"
+        },
+        {
+          "w": "на",
+          "g": "in, on"
+        },
+        {
+          "w": "небесах",
+          "g": "heavens"
+        },
+        {
+          "w": "да",
+          "g": "let"
+        },
+        {
+          "w": "святится",
+          "g": "be hallowed"
+        },
+        {
+          "w": "имя",
+          "g": "name"
+        },
+        {
+          "w": "Твое",
+          "g": "thy"
+        }
+      ]
+    },
+    {
+      "source": "Eugene Onegin 1.1 (Pushkin)",
+      "edition": "A. S. Pushkin, Евгений Онегин, 1833 (public domain)",
+      "text": "Мой дядя самых честных правил",
+      "translit": "Moy dyadya samykh chestnykh pravil",
+      "gloss": "My uncle, a man of the most honest principles",
+      "words": [
+        {
+          "w": "Мой",
+          "g": "my"
+        },
+        {
+          "w": "дядя",
+          "g": "uncle"
+        },
+        {
+          "w": "самых",
+          "g": "of the most"
+        },
+        {
+          "w": "честных",
+          "g": "honest"
+        },
+        {
+          "w": "правил",
+          "g": "principles (genitive plural)"
+        }
+      ]
+    }
+  ]
+}

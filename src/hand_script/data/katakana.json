@@ -1,0 +1,545 @@
+{
+  "id": "katakana",
+  "name": "Katakana",
+  "direction": "ltr",
+  "order": 9,
+  "font": "'Hiragino Mincho ProN','Hiragino Sans',serif",
+  "reason": "Kana: the basic 46 angular syllables, used for loanwords and emphasis, and in older texts for glosses and reading marks. Same sounds as hiragana.",
+  "letters": [
+    {
+      "upper": "",
+      "lower": "ア",
+      "name": "a",
+      "sound": "a",
+      "practice": [
+        "ア"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "イ",
+      "name": "i",
+      "sound": "i",
+      "practice": [
+        "イ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ウ",
+      "name": "u",
+      "sound": "u",
+      "practice": [
+        "ウ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "エ",
+      "name": "e",
+      "sound": "e",
+      "practice": [
+        "エ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "オ",
+      "name": "o",
+      "sound": "o",
+      "practice": [
+        "オ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "カ",
+      "name": "ka",
+      "sound": "ka",
+      "practice": [
+        "カ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "キ",
+      "name": "ki",
+      "sound": "ki",
+      "practice": [
+        "キ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ク",
+      "name": "ku",
+      "sound": "ku",
+      "practice": [
+        "ク"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ケ",
+      "name": "ke",
+      "sound": "ke",
+      "practice": [
+        "ケ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "コ",
+      "name": "ko",
+      "sound": "ko",
+      "practice": [
+        "コ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "サ",
+      "name": "sa",
+      "sound": "sa",
+      "practice": [
+        "サ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "シ",
+      "name": "shi",
+      "sound": "shi",
+      "practice": [
+        "シ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ス",
+      "name": "su",
+      "sound": "su",
+      "practice": [
+        "ス"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "セ",
+      "name": "se",
+      "sound": "se",
+      "practice": [
+        "セ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ソ",
+      "name": "so",
+      "sound": "so",
+      "practice": [
+        "ソ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "タ",
+      "name": "ta",
+      "sound": "ta",
+      "practice": [
+        "タ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "チ",
+      "name": "chi",
+      "sound": "chi",
+      "practice": [
+        "チ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ツ",
+      "name": "tsu",
+      "sound": "tsu",
+      "practice": [
+        "ツ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "テ",
+      "name": "te",
+      "sound": "te",
+      "practice": [
+        "テ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ト",
+      "name": "to",
+      "sound": "to",
+      "practice": [
+        "ト"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ナ",
+      "name": "na",
+      "sound": "na",
+      "practice": [
+        "ナ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ニ",
+      "name": "ni",
+      "sound": "ni",
+      "practice": [
+        "ニ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ヌ",
+      "name": "nu",
+      "sound": "nu",
+      "practice": [
+        "ヌ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ネ",
+      "name": "ne",
+      "sound": "ne",
+      "practice": [
+        "ネ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ノ",
+      "name": "no",
+      "sound": "no",
+      "practice": [
+        "ノ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ハ",
+      "name": "ha",
+      "sound": "ha",
+      "practice": [
+        "ハ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ヒ",
+      "name": "hi",
+      "sound": "hi",
+      "practice": [
+        "ヒ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "フ",
+      "name": "fu",
+      "sound": "fu",
+      "practice": [
+        "フ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ヘ",
+      "name": "he",
+      "sound": "he",
+      "practice": [
+        "ヘ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ホ",
+      "name": "ho",
+      "sound": "ho",
+      "practice": [
+        "ホ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "マ",
+      "name": "ma",
+      "sound": "ma",
+      "practice": [
+        "マ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ミ",
+      "name": "mi",
+      "sound": "mi",
+      "practice": [
+        "ミ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ム",
+      "name": "mu",
+      "sound": "mu",
+      "practice": [
+        "ム"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "メ",
+      "name": "me",
+      "sound": "me",
+      "practice": [
+        "メ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "モ",
+      "name": "mo",
+      "sound": "mo",
+      "practice": [
+        "モ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ヤ",
+      "name": "ya",
+      "sound": "ya",
+      "practice": [
+        "ヤ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ユ",
+      "name": "yu",
+      "sound": "yu",
+      "practice": [
+        "ユ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ヨ",
+      "name": "yo",
+      "sound": "yo",
+      "practice": [
+        "ヨ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ラ",
+      "name": "ra",
+      "sound": "ra",
+      "practice": [
+        "ラ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "リ",
+      "name": "ri",
+      "sound": "ri",
+      "practice": [
+        "リ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ル",
+      "name": "ru",
+      "sound": "ru",
+      "practice": [
+        "ル"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "レ",
+      "name": "re",
+      "sound": "re",
+      "practice": [
+        "レ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ロ",
+      "name": "ro",
+      "sound": "ro",
+      "practice": [
+        "ロ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ワ",
+      "name": "wa",
+      "sound": "wa",
+      "practice": [
+        "ワ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ヲ",
+      "name": "wo",
+      "sound": "wo",
+      "practice": [
+        "ヲ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ン",
+      "name": "n",
+      "sound": "n",
+      "practice": [
+        "ン"
+      ]
+    }
+  ],
+  "supplement": {
+    "title": "Archaic kana used in the Iroha (no longer in standard use)",
+    "letters": [
+      {
+        "upper": "",
+        "lower": "ヰ",
+        "name": "wi",
+        "sound": "i (historically wi)",
+        "practice": [
+          "ヰ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ヱ",
+        "name": "we",
+        "sound": "e (historically we)",
+        "practice": [
+          "ヱ"
+        ]
+      }
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "Iroha poem, lines 1-2",
+      "edition": "Iroha poem, Heian period (public domain); text as in the Konkōmyō-saishōō-kyō ongi (1079), written without voicing marks",
+      "text": "イロハニホヘト チリヌルヲ",
+      "translit": "i ro ha ni ho he to / chi ri nu ru wo (read: iro wa nioedo chirinuru o)",
+      "gloss": "Though the colours are fragrant they scatter",
+      "words": [
+        {
+          "w": "イロハ",
+          "g": "iro wa: colour (topic)"
+        },
+        {
+          "w": "ニホヘト",
+          "g": "nioedo: though fragrant"
+        },
+        {
+          "w": "チリヌルヲ",
+          "g": "chirinuru o: have scattered, and yet"
+        }
+      ]
+    },
+    {
+      "source": "Iroha poem, lines 3-4",
+      "edition": "Iroha poem, Heian period (public domain); text as in the Konkōmyō-saishōō-kyō ongi (1079), written without voicing marks",
+      "text": "ワカヨタレソ ツネナラム",
+      "translit": "wa ka yo ta re so / tsu ne na ra mu (read: waga yo tare zo tsune naramu)",
+      "gloss": "in this world of ours, who will last for ever?",
+      "words": [
+        {
+          "w": "ワカヨ",
+          "g": "waga yo: our world"
+        },
+        {
+          "w": "タレソ",
+          "g": "tare zo: who"
+        },
+        {
+          "w": "ツネナラム",
+          "g": "tsune naramu: will be constant"
+        }
+      ]
+    },
+    {
+      "source": "Iroha poem, lines 5-6",
+      "edition": "Iroha poem, Heian period (public domain); text as in the Konkōmyō-saishōō-kyō ongi (1079), written without voicing marks",
+      "text": "ウヰノオクヤマ ケフコエテ",
+      "translit": "u wi no o ku ya ma / ke fu ko e te (read: ui no okuyama kyō koete)",
+      "gloss": "The deep mountains of transience crossing today,",
+      "words": [
+        {
+          "w": "ウヰノ",
+          "g": "ui no: of conditioned (impermanent) existence"
+        },
+        {
+          "w": "オクヤマ",
+          "g": "okuyama: deep mountains"
+        },
+        {
+          "w": "ケフ",
+          "g": "kefu (kyō): today"
+        },
+        {
+          "w": "コエテ",
+          "g": "koete: crossing"
+        }
+      ]
+    },
+    {
+      "source": "Iroha poem, lines 7-8",
+      "edition": "Iroha poem, Heian period (public domain); text as in the Konkōmyō-saishōō-kyō ongi (1079), written without voicing marks",
+      "text": "アサキユメミシ ヱヒモセス",
+      "translit": "a sa ki yu me mi shi / we hi mo se su (read: asaki yume miji ei mo sezu)",
+      "gloss": "we shall see no shallow dreams nor be drunk.",
+      "words": [
+        {
+          "w": "アサキ",
+          "g": "asaki: shallow"
+        },
+        {
+          "w": "ユメ",
+          "g": "yume: dreams"
+        },
+        {
+          "w": "ミシ",
+          "g": "miji: will not see"
+        },
+        {
+          "w": "ヱヒモ",
+          "g": "ehi mo: drunkenness, either"
+        },
+        {
+          "w": "セス",
+          "g": "sezu: will not do"
+        }
+      ]
+    }
+  ]
+}

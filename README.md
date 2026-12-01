@@ -21,10 +21,15 @@ and deterministic printable A4 HTML handwriting sheets.
 ### Repository Layout
 
 - `docs/perplexity/` — Verbatim preserved Space artifacts (`HS-M001-project-manifest.md`, `HS-M001-inventory.json`, `HS-F001-F002-preservation-report.md`) and `PROVENANCE.md` with verified SHA-256 digests.
-- `src/hand_script/data/` — Five structured JSON registries, plus eight alphabet
-  data files (`arabic.json`, `devanagari.json`, `greek.json`, `hebrew.json`,
-  `hiragana.json`, `latin.json`, `old-english.json`, `persian.json`) with letter inventories for the printable sheets, log, and
-  weekly packet below:
+- `src/hand_script/data/` — Five structured JSON registries, plus eleven alphabet
+  data files (`arabic.json`, `cyrillic.json`, `devanagari.json`, `greek.json`,
+  `hebrew.json`, `hiragana.json`, `kangxi-radicals.json`, `katakana.json`,
+  `latin.json`, `old-english.json`, `persian.json`) with letter inventories for the
+  printable sheets, log, and weekly packet below. Cyrillic carries the 33 Russian
+  letters plus a Church Slavonic supplement (ѣ і ѳ ѵ ...); `kangxi-radicals.json`
+  has all 214 radicals with number, meaning, and stroke count, plus the reduced
+  side-forms (氵 扌 忄 ...). Copy lines are founding-text passages with a translation,
+  a word-for-word gloss (`words`), and the cited edition (`edition`):
   - `project_manifest.json` (`hand-script.manifest/1`): 12 native Perplexity threads, 3 imported ChatGPT exports, 3 SHA-256-verified repo documents, 3 audited unrecovered claims, and component status parity.
   - `scripts.json` (`hand-script.scripts/1`): 14 writing systems typed under Daniels & Bright (1996) (`alphabet`, `abjad`, `abugida`, `syllabary`, `morphographic`, `featural`), 4 ruling geometries (`four-line`, `abjad-rtl`, `head-line`, `square-grid`), ductus notes, exemplar glyphs, and 3 coexisting sequencing tracks (`kanji-first-stack`, `greek-first-protocol`, `typological-distance`).
   - `languages.json` (`hand-script.languages/1`): Comparative language and founding-text pathways across 9+ language families, separating Homeric vs Koine/Septuagint Greek and Classical Augustan vs Vulgate Latin, with an explicit boundary pointer to `4444J99/chaucer` for Middle English scansion.
@@ -44,7 +49,7 @@ and deterministic printable A4 HTML handwriting sheets.
   - `renderings.py`: Version-bound orthogonal script rendering validator (`hand-script.rendering/1`) enforcing `source_sha256` staleness detection, `reserve` pool export blocks, native-reader review requirements, and separated author/collaborator/public permission gates.
   - `practice.py`: Deterministic A4 HTML exemplar glyph sheets and multi-script passage practice sheets with inline SVG rulings (`four-line`, right-aligned `abjad-rtl`, Shirorekha `head-line`, and Tianzige `square-grid`).
   - `atlas.py`: Self-contained HTML comparative script, root, and canon atlas.
-- `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`).
+- `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`), which a test keeps identical to `hand-script sheets all --out sheets`.
 - `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, and the log / packet / sheet / daily layers.
 
 ## Archive Audits & Design Guardrails
@@ -67,7 +72,9 @@ and deterministic printable A4 HTML handwriting sheets.
 .venv/bin/hand-script log --file data/practice-log.jsonl summary
 
 # Weekly packet: progress summary from the log + 7 days of drills graded by
-# minutes logged (under 60 min trace, under 180 copy, then recall; day 7 reviews)
+# minutes logged (under 60 min trace, under 180 copy, then recall; day 7 reviews),
+# a copy line and a translate line each day, and a final answer key page (the
+# week's letters by name, each copy line's translation and word-for-word gloss)
 .venv/bin/hand-script packet greek --out packets
 .venv/bin/hand-script packet all --date 2026-11-18
 ```
@@ -95,7 +102,8 @@ today's transliteration and gloss and the three recall answers. Every
 one still renders, with a note in place of the transliteration.
 
 New script = new JSON file in `src/hand_script/data/` (a `letters` table with a
-`direction` of `ltr` / `rtl`); it is picked up by `sheets all` / `packet all`
+`direction` of `ltr` / `rtl`, `copy_lines`, and optionally a `supplement` table
+printed under its own heading); it is picked up by `sheets all` / `packet all`
 automatically. Note the two log tools differ by design: `log add` / `log summary`
 is the append-only sitting log above, while `check-log` validates a JSONL log in
 the Notebook Practice Protocol format (`notebook.py`).
@@ -171,7 +179,8 @@ commands also accept `--json`; the render commands write to stdout when
 | `log summary` | Show totals, per-script totals, and streaks | Use `log --file PATH` before `add` or `summary` |
 
 `sheets` and `packet` take alphabet-data IDs (the JSON files with a `letters`
-table: `arabic`, `devanagari`, `greek`, `hebrew`, `hiragana`, `latin`, `old-english`). `glyph-sheet`,
+table: `arabic`, `cyrillic`, `devanagari`, `greek`, `hebrew`, `hiragana`,
+`kangxi-radicals`, `katakana`, `latin`, `old-english`, `persian`). `glyph-sheet`,
 `plan-session`, and the validator commands take the typology IDs printed by
 `scripts`. `check-log` reads the Notebook Protocol format from `notebook.py`,
 not the append-only format written by `log add`. The log path for `log` and
@@ -193,10 +202,10 @@ Run the same checks locally before changing code:
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
-.venv/bin/pytest  # 54 tests
+.venv/bin/pytest  # 62 tests
 ```
 
-Last verified locally on one interpreter (53 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+Last verified locally on one interpreter (61 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public
