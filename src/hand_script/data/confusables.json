@@ -1,0 +1,263 @@
+{
+  "schema": "hand-script.confusables/1",
+  "scope": "Letters of one script that a learner mixes up. Each set gives the letters, what tells them apart, and the cited work whose letter table teaches them; where a data file's formation note records the distinguishing feature, the note here agrees with it. Further sets are computed by hand_script.confusables: from the stroke paths (kana, Hangul), from Unicode canonical decomposition (letters that differ only by a mark), and from stroke counts (Ogham). A script with no set yet says why.",
+  "sources": {
+    "alif-baa": "Kristen Brustad, Mahmoud Al-Batal and Abbas Al-Tonsi, Alif Baa: Introduction to Arabic Letters and Sounds, 3rd ed. Washington, DC: Georgetown University Press, 2010.",
+    "thackston-persian": "W. M. Thackston, An Introduction to Persian, 4th ed. Bethesda, MD: Ibex Publishers, 2009.",
+    "pratico-van-pelt": "Gary D. Pratico and Miles V. Van Pelt, Basics of Biblical Hebrew Grammar, 3rd ed. Grand Rapids, MI: Zondervan, 2019.",
+    "mounce": "William D. Mounce, Basics of Biblical Greek Grammar, 4th ed. Grand Rapids, MI: Zondervan, 2019.",
+    "sassoon": "Rosemary Sassoon, Handwriting: The Way to Teach It, 2nd ed. London: Paul Chapman Publishing, 2003.",
+    "mitchell-robinson": "Bruce Mitchell and Fred C. Robinson, A Guide to Old English, 8th ed. Chichester: Wiley-Blackwell, 2012.",
+    "brown-russian": "Nicholas J. Brown, The New Penguin Russian Course: A Complete Course for Beginners. London: Penguin Books, 1996.",
+    "coulson": "Michael Coulson, Sanskrit: An Introduction to the Classical Language. London: Hodder and Stoughton (Teach Yourself Books), 1976.",
+    "thompson-bengali": "Hanne-Ruth Thompson, Bengali: A Comprehensive Grammar. London: Routledge, 2010.",
+    "asher-annamalai": "R. E. Asher and E. Annamalai, Colloquial Tamil. London: Routledge, 2002.",
+    "haas": "Mary R. Haas, The Thai System of Writing. Washington, DC: American Council of Learned Societies, 1956.",
+    "wilson-tibetan": "Joe B. Wilson, Translating Buddhism from Tibetan. Ithaca, NY: Snow Lion, 1992.",
+    "leslau": "Wolf Leslau, Introductory Grammar of Amharic. Wiesbaden: Harrassowitz, 2000.",
+    "thomson-armenian": "Robert W. Thomson, An Introduction to Classical Armenian. Delmar, NY: Caravan Books, 1975.",
+    "lambdin-coptic": "Thomas O. Lambdin, Introduction to Sahidic Coptic. Macon, GA: Mercer University Press, 1983.",
+    "coakley": "J. F. Coakley, Robinson's Paradigms and Exercises in Syriac Grammar, 6th ed. Oxford: Oxford University Press, 2013.",
+    "barnes": "Michael P. Barnes, Runes: A Handbook. Woodbridge: Boydell Press, 2012.",
+    "mcmanus": "Damian McManus, A Guide to Ogam. Maynooth: An Sagart (Maynooth Monographs 4), 1991.",
+    "naveh": "Joseph Naveh, Early History of the Alphabet: An Introduction to West Semitic Epigraphy and Palaeography. Jerusalem: Magnes Press, Hebrew University, 1982.",
+    "heisig-kana": "James W. Heisig, Remembering the Kana: A Guide to Reading and Writing the Japanese Syllabaries in 3 Hours Each. Honolulu: University of Hawai'i Press, 2007.",
+    "kim-renaud": "Young-Key Kim-Renaud (ed.), The Korean Alphabet: Its History and Structure. Honolulu: University of Hawai'i Press, 1997.",
+    "hadamitzky-spahn": "Wolfgang Hadamitzky and Mark Spahn, Kanji & Kana: A Handbook of the Japanese Writing System. Rutland, VT and Tokyo: Charles E. Tuttle, 1981."
+  },
+  "scripts": {
+    "arabic": {
+      "source": "alif-baa",
+      "sets": [
+        {"letters": ["ب", "ت", "ث", "ن", "ي"], "tell": "At the start and in the middle of a word all five are the same short tooth; only the dots tell them apart: ب one below, ت two above, ث three above, ن one above, ي two below. Alone and at the end ن and ي have their own bowls."},
+        {"letters": ["ج", "ح", "خ"], "tell": "One body: ج has a dot below (inside the bowl when alone), ح none, خ one above."},
+        {"letters": ["د", "ذ"], "tell": "ذ has one dot above; د has none."},
+        {"letters": ["ر", "ز"], "tell": "ز has one dot above; ر has none."},
+        {"letters": ["د", "ر"], "tell": "د is an angle that sits on the line; ر is a curve that dips below it."},
+        {"letters": ["س", "ش"], "tell": "ش has three dots above the teeth; س has none."},
+        {"letters": ["ص", "ض"], "tell": "ض has one dot above the loop; ص has none."},
+        {"letters": ["ط", "ظ"], "tell": "ظ has one dot beside the upright; ط has none."},
+        {"letters": ["ع", "غ"], "tell": "غ has one dot above; ع has none."},
+        {"letters": ["ف", "ق"], "tell": "ف has one dot above, ق two; alone and at the end ق has a deep round bowl below the line where ف has a flat tail on it."}
+      ]
+    },
+    "persian": {
+      "source": "thackston-persian",
+      "sets": [
+        {"letters": ["ب", "پ", "ت", "ث", "ن", "ی"], "tell": "At the start and in the middle of a word all six are the same short tooth: ب one dot below, پ three below, ت two above, ث three above, ن one above, ی two below. At the end of a word ی has no dots."},
+        {"letters": ["ج", "چ", "ح", "خ"], "tell": "One body: ج one dot below, چ three below, ح none, خ one above."},
+        {"letters": ["د", "ذ"], "tell": "ذ has one dot above; د has none."},
+        {"letters": ["ر", "ز", "ژ"], "tell": "ر has no dot, ز one above, ژ three above."},
+        {"letters": ["س", "ش"], "tell": "ش has three dots above the teeth; س has none."},
+        {"letters": ["ص", "ض"], "tell": "ض has one dot above the loop; ص has none."},
+        {"letters": ["ط", "ظ"], "tell": "ظ has one dot beside the upright; ط has none."},
+        {"letters": ["ع", "غ"], "tell": "غ has one dot above; ع has none."},
+        {"letters": ["ف", "ق"], "tell": "ف has one dot above, ق two; at the end ق has a deep round bowl below the line."},
+        {"letters": ["ک", "گ"], "tell": "گ has a second slanting stroke on top; ک has one."}
+      ]
+    },
+    "hebrew": {
+      "source": "pratico-van-pelt",
+      "sets": [
+        {"letters": ["ב", "כ"], "tell": "ב has a corner at the lower right where its base runs out past the upright; כ is rounded with no projecting base."},
+        {"letters": ["ג", "נ"], "tell": "ג stands on a short foot angled to the lower left; נ has a flat base."},
+        {"letters": ["ד", "ר"], "tell": "ד has a sharp corner where the roof meets the upright, with the roof running past it; ר has a rounded corner."},
+        {"letters": ["ה", "ח", "ת"], "tell": "ה has a gap between its left leg and the roof; ח's left leg touches the roof; ת has a foot turning left at the bottom of its left leg."},
+        {"letters": ["ו", "ז"], "tell": "ו has a small head to the left; ז has a head bar across its top."},
+        {"letters": ["ע", "צ"], "tell": "ע's two arms meet low and its tail runs down to the left; צ has a flat base running to the left."}
+      ]
+    },
+    "greek": {
+      "source": "mounce",
+      "sets": [
+        {"letters": ["ζ", "ξ"], "tell": "ζ is one stroke: a top bar and a curve below it. ξ has an extra loop in the middle (its capital Ξ has three bars)."},
+        {"letters": ["ν", "υ"], "tell": "ν comes to a point at the bottom; υ is rounded at the bottom."}
+      ]
+    },
+    "latin": {
+      "source": "sassoon",
+      "sets": [
+        {"letters": ["b", "d", "p", "q"], "tell": "One bowl and one stem: b stem up with the bowl on the right, d stem up with the bowl on the left, p stem down with the bowl on the right, q stem down with the bowl on the left."},
+        {"letters": ["n", "u"], "tell": "n has its arch at the top and is open at the foot; u is open at the top and joined at the foot."}
+      ]
+    },
+    "old-english": {
+      "source": "mitchell-robinson",
+      "sets": [
+        {"letters": ["þ", "ƿ", "p"], "tell": "þ's stem rises above the line as well as descending below it; ƿ and p only descend. ƿ has a pointed, triangular bowl; p a round one."},
+        {"letters": ["ð", "d"], "tell": "ð has a stroke through its ascender; d has none."}
+      ]
+    },
+    "cyrillic": {
+      "source": "brown-russian",
+      "sets": [
+        {"letters": ["ш", "щ", "ц"], "tell": "ш has three stems and no tail; щ is ш with a tail below the line; ц has two stems and the tail."},
+        {"letters": ["ь", "ъ", "ы"], "tell": "ь is a stem with a bowl; ъ has a flag at the top left of the stem; ы adds a separate stem on the right."}
+      ]
+    },
+    "devanagari": {
+      "source": "coulson",
+      "sets": [
+        {"letters": ["घ", "ध"], "tell": "ध has a break in the headline over its left part; घ is closed under a full headline."},
+        {"letters": ["भ", "म"], "tell": "भ has a break in the headline over its left part; म has a full headline."},
+        {"letters": ["ब", "व"], "tell": "ब has a diagonal stroke inside its loop; व has none."},
+        {"letters": ["प", "ष"], "tell": "ष is the shape of प with a diagonal stroke through it."},
+        {"letters": ["थ", "य"], "tell": "थ has a loop in its left stroke; य has none."},
+        {"letters": ["ड", "ङ"], "tell": "ङ has a dot to the right of the curve; ड has none."}
+      ]
+    },
+    "bengali": {
+      "source": "thompson-bengali",
+      "sets": [
+        {"letters": ["ব", "র"], "tell": "র has a dot below the triangle; ব has none."}
+      ]
+    },
+    "tamil": {
+      "source": "asher-annamalai",
+      "sets": [
+        {"letters": ["எ", "ஏ"], "tell": "The long vowel ஏ adds a stroke to the shape of the short vowel எ."},
+        {"letters": ["ஒ", "ஓ"], "tell": "The long vowel ஓ adds a stroke to the shape of the short vowel ஒ."}
+      ]
+    },
+    "thai": {
+      "source": "haas",
+      "sets": [
+        {"letters": ["ด", "ต"], "tell": "ต has a notch in its top; ด is smooth."},
+        {"letters": ["ฎ", "ฏ"], "tell": "Both have a tail below the baseline; ฏ has a notch in its top, ฎ is smooth."},
+        {"letters": ["ข", "ฃ"], "tell": "ฃ has a notch in its top; ข is smooth."},
+        {"letters": ["ค", "ฅ"], "tell": "ฅ has a notch in its top; ค is smooth."},
+        {"letters": ["ช", "ซ"], "tell": "ซ has a notch in its top; ช is smooth."},
+        {"letters": ["บ", "ป"], "tell": "ป's right stroke rises above the height of the other letters; บ's stays level with them."},
+        {"letters": ["ผ", "ฝ"], "tell": "ฝ's right stroke rises above the height of the other letters; ผ's stays level with them."},
+        {"letters": ["พ", "ฟ"], "tell": "ฟ's right stroke rises above the height of the other letters; พ's stays level with them."}
+      ]
+    },
+    "tibetan": {
+      "source": "wilson-tibetan",
+      "sets": [
+        {"letters": ["ཅ", "ཙ"], "tell": "ཙ is ཅ with a small hook (tsa-phru) added at the top right."},
+        {"letters": ["ཆ", "ཚ"], "tell": "ཚ is ཆ with a small hook (tsa-phru) added at the top right."},
+        {"letters": ["ཇ", "ཛ"], "tell": "ཛ is ཇ with a small hook (tsa-phru) added at the top right."}
+      ]
+    },
+    "ethiopic": {
+      "source": "leslau",
+      "sets": [
+        {"letters": ["ሰ", "ሸ"], "tell": "The Amharic letter ሸ is ሰ with a stroke added."},
+        {"letters": ["ተ", "ቸ"], "tell": "The Amharic letter ቸ is ተ with a stroke added."},
+        {"letters": ["ነ", "ኘ"], "tell": "The Amharic letter ኘ is ነ with a stroke added."},
+        {"letters": ["ከ", "ኸ"], "tell": "The Amharic letter ኸ is ከ with a stroke added."},
+        {"letters": ["ዘ", "ዠ"], "tell": "The Amharic letter ዠ is ዘ with a stroke added."},
+        {"letters": ["ደ", "ጀ"], "tell": "The Amharic letter ጀ is ደ with a stroke added."},
+        {"letters": ["ጠ", "ጨ"], "tell": "The Amharic letter ጨ is ጠ with a stroke added."},
+        {"letters": ["በ", "ቨ"], "tell": "The Amharic letter ቨ is በ with a stroke added."}
+      ]
+    },
+    "armenian": {
+      "source": "thomson-armenian",
+      "sets": [
+        {"letters": ["ս", "վ"], "tell": "վ carries a stem down below the line; ս sits on the line."},
+        {"letters": ["ո", "ռ"], "tell": "ռ carries a stem down below the line; ո sits on the line."}
+      ]
+    },
+    "coptic": {
+      "source": "lambdin-coptic",
+      "sets": [
+        {"letters": ["ⲉ", "ⲥ"], "tell": "ⲉ has a bar across its middle; ⲥ is an open curve."},
+        {"letters": ["ⲟ", "ⲑ"], "tell": "ⲑ has a bar across its middle; ⲟ is an empty ring."}
+      ]
+    },
+    "syriac": {
+      "source": "coakley",
+      "sets": [
+        {"letters": ["ܕ", "ܪ"], "tell": "The same shape: ܕ has its dot below, ܪ above."}
+      ]
+    },
+    "elder-futhark": {
+      "source": "barnes",
+      "sets": [
+        {"letters": ["ᚠ", "ᚨ"], "tell": "ᚠ's two twigs rise to the right; ᚨ's two twigs slant down to the right."},
+        {"letters": ["ᚦ", "ᚹ"], "tell": "ᚦ has its triangle at mid-height on the stave; ᚹ has it at the top, like a flag."},
+        {"letters": ["ᛖ", "ᛗ", "ᛞ"], "tell": "Two staves each: ᛖ joined at the top by a V, ᛗ by two diagonals crossing in the upper half, ᛞ by two diagonals crossing over the whole height."},
+        {"letters": ["ᚢ", "ᛚ"], "tell": "ᚢ's branch runs from the top nearly to the foot of the line; ᛚ's twig is short and stays in the upper half."}
+      ]
+    },
+    "ogham": {
+      "source": "mcmanus",
+      "sets": [
+        {"letters": ["ᚁ", "ᚆ", "ᚋ", "ᚐ"], "tell": "One stroke each; only where it sits tells them apart: ᚁ to the right of the stem line, ᚆ to the left, ᚋ slanting across it, ᚐ a notch on it."}
+      ]
+    },
+    "phoenician": {
+      "source": "naveh",
+      "sets": [
+        {"letters": ["𐤃", "𐤓"], "tell": "Both are a small triangle head: 𐤓 hangs it on a long leg; 𐤃 has a short leg or none."}
+      ]
+    },
+    "hiragana": {
+      "source": "heisig-kana",
+      "sets": [
+        {"letters": ["は", "ほ"], "tell": "ほ has a second bar across the top of its right part; は has one bar."},
+        {"letters": ["ぬ", "め"], "tell": "ぬ ends in a small loop at the lower right; め ends open."},
+        {"letters": ["る", "ろ"], "tell": "る ends in a small loop; ろ ends open."},
+        {"letters": ["ね", "れ", "わ"], "tell": "The same left stroke: ね's right part ends in a loop, れ's kicks out to the right, わ's curves round and ends open."},
+        {"letters": ["さ", "ち"], "tell": "さ's lower curve bulges to the left; ち's bulges to the right, like 5."},
+        {"letters": ["い", "り"], "tell": "い's left stroke is the longer, with the hook; り's right stroke is the longer, sweeping down."}
+      ]
+    },
+    "katakana": {
+      "source": "heisig-kana",
+      "sets": [
+        {"letters": ["シ", "ツ"], "tell": "シ's dots stand one above the other at the left and its long stroke rises from the bottom; ツ's dots sit side by side at the top and its long stroke falls from the top right."},
+        {"letters": ["ソ", "ン"], "tell": "ソ's long stroke falls from the top; ン's rises from the bottom."},
+        {"letters": ["ク", "タ"], "tell": "タ adds a short stroke inside the shape of ク."},
+        {"letters": ["コ", "ユ"], "tell": "ユ's bottom bar runs out past the upright; コ's corner closes."},
+        {"letters": ["ウ", "ワ"], "tell": "ウ has a short tick on top; ワ has none."}
+      ]
+    },
+    "hangul": {
+      "source": "kim-renaud",
+      "sets": [
+        {"letters": ["ㅏ", "ㅓ"], "tell": "The short stroke points right of the long one in ㅏ, left in ㅓ."},
+        {"letters": ["ㅗ", "ㅜ"], "tell": "The short stroke points up from the long one in ㅗ, down in ㅜ."},
+        {"letters": ["ㅑ", "ㅕ"], "tell": "Two short strokes to the right in ㅑ, to the left in ㅕ."},
+        {"letters": ["ㅛ", "ㅠ"], "tell": "Two short strokes up in ㅛ, down in ㅠ."},
+        {"letters": ["ㅐ", "ㅔ"], "tell": "ㅐ is ㅏ plus ㅣ (the short stroke between the uprights); ㅔ is ㅓ plus ㅣ (the short stroke on the outside left)."}
+      ]
+    },
+    "kangxi-radicals": {
+      "source": "hadamitzky-spahn",
+      "sets": [
+        {"letters": ["人", "入", "八"], "tell": "人's left stroke is the longer and the right leans on it; 入's right stroke is the longer and the left leans on it; 八's two strokes stand apart."},
+        {"letters": ["土", "士"], "tell": "土's lower bar is the longer; 士's upper bar is the longer."},
+        {"letters": ["日", "曰"], "tell": "日 is tall and narrow; 曰 is wide and low, its middle bar not touching the right side."},
+        {"letters": ["冂", "冖"], "tell": "冂 has long legs; 冖 is a low cover with short legs."},
+        {"letters": ["刀", "力"], "tell": "力's second stroke crosses through the top bar; 刀's starts at the left end of it without crossing."},
+        {"letters": ["广", "厂"], "tell": "广 has a dot on top; 厂 has none."},
+        {"letters": ["宀", "冖"], "tell": "宀 has a dot on top; 冖 has none."},
+        {"letters": ["大", "犬"], "tell": "犬 has a dot at the upper right; 大 has none."},
+        {"letters": ["冫", "氵"], "tell": "冫 (ice) has two strokes; 氵 (water) has three."},
+        {"letters": ["礻", "衤"], "tell": "衤 (clothing) has one stroke more than 礻 (altar), a short stroke at the lower right."},
+        {"letters": ["爿", "片"], "tell": "Mirror images: 爿 opens to the left, 片 to the right."}
+      ]
+    },
+    "hanzi": {
+      "source": "hadamitzky-spahn",
+      "sets": [
+        {"letters": ["了", "子"], "tell": "子 has a bar across the hooked stroke; 了 has none."},
+        {"letters": ["大", "天"], "tell": "天 has a second bar on top; 大 has one."},
+        {"letters": ["他", "她", "地"], "tell": "The same right part 也: 他 has the person radical 亻, 她 the woman radical 女, 地 the earth radical 土."}
+      ]
+    },
+    "georgian": {
+      "source": "",
+      "sets": [],
+      "gap": "No set recorded yet: the file has no stroke data, no letter differs from another by a mark, and no cited teaching table naming confusable Mkhedruli letters has been checked."
+    },
+    "cherokee": {
+      "source": "",
+      "sets": [],
+      "gap": "No set recorded yet: the file has no stroke data, no sign differs from another by a mark, and no cited teaching table naming confusable syllabary signs has been checked. The signs that look like Latin, Greek and Cyrillic letters are on the do-not-confuse sheet."
+    }
+  }
+}

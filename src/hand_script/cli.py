@@ -12,6 +12,7 @@ from pathlib import Path
 
 from hand_script import (
     __version__,
+    confusables,
     conventions,
     daily,
     hands,
@@ -149,7 +150,14 @@ def cmd_log_add(args: argparse.Namespace) -> int:
     """Record one practice sitting in the log file chosen by `_log_path`."""
     day = date.fromisoformat(args.date) if args.date else date.today()
     entry = log.make_entry(
-        day, args.script, args.minutes, args.characters, args.lines, args.focus, args.note
+        day,
+        args.script,
+        args.minutes,
+        args.characters,
+        args.lines,
+        args.focus,
+        args.note,
+        args.confused or (),
     )
     log.append(_log_path(args), entry)
     print(f"logged {entry['script']} {entry['minutes']} min on {entry['date']}")
@@ -255,6 +263,33 @@ def cmd_vocab(args: argparse.Namespace) -> int:
         return 0
     fn = vocabulary.self_test_sheet if args.test else vocabulary.word_list_sheet
     _write_output(_sheet(fn(data), args), args.output)
+    if args.output is not None:
+        print(args.output)
+    return 0
+
+
+def cmd_confusables(args: argparse.Namespace) -> int:
+    """List a script's confusable letters, or write one of its three drill sheets."""
+    data = scripts.load(args.script)
+    if args.json:
+        print(json.dumps(confusables.to_dict(data), ensure_ascii=False, indent=2))
+        return 0
+    if args.sheet is None:
+        print(confusables.format_sets(data))
+        return 0
+    if args.sheet == "tell-apart":
+        html = confusables.tell_apart_sheet(data)
+    elif args.sheet == "minimal-pairs":
+        html = confusables.minimal_pairs_sheet(data)
+    else:
+        log_path = _log_path(args)
+        today = date.fromisoformat(args.date) if args.date else date.today()
+        html = confusables.review_sheet(data, log.read(log_path), today, args.sets)
+        if args.output is not None:
+            report.write_report(_sheet(html, args), args.output, log_path)
+            print(args.output)
+            return 0
+    _write_output(_sheet(html, args), args.output)
     if args.output is not None:
         print(args.output)
     return 0
@@ -684,6 +719,29 @@ def build_parser() -> argparse.ArgumentParser:
     vc.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
     _add_paper(vc)
     vc.set_defaults(fn=cmd_vocab)
+    cf = sub.add_parser(
+        "confusables",
+        help="letters of one script a learner mixes up: list, tell-apart, minimal pairs, review",
+    )
+    cf.add_argument("script", help="alphabet data id, e.g. katakana")
+    cf.add_argument(
+        "--sheet",
+        choices=["tell-apart", "minimal-pairs", "review"],
+        default=None,
+        help="write a drill sheet instead of listing the sets",
+    )
+    cf.add_argument("--file", help="log path for --sheet review (default data/practice-log.jsonl)")
+    cf.add_argument("--date", help="review date, YYYY-MM-DD (default today)")
+    cf.add_argument(
+        "--sets",
+        type=int,
+        default=confusables.REVIEW_SETS,
+        help=f"sets in the review pack (default {confusables.REVIEW_SETS})",
+    )
+    cf.add_argument("--json", action="store_true", help="print the sets as JSON")
+    cf.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    _add_paper(cf)
+    cf.set_defaults(fn=cmd_confusables)
     ta = sub.add_parser(
         "typology-atlas",
         help="how each writing system works: one-page matrix, then a page per script (HTML)",
@@ -752,6 +810,12 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--lines", type=int, default=0)
     a.add_argument("--focus", default="")
     a.add_argument("--note", default="")
+    a.add_argument(
+        "--confused",
+        action="append",
+        metavar="A/B",
+        help="two letters mixed up in this sitting, e.g. シ/ツ (repeatable)",
+    )
     a.add_argument("--date", help="YYYY-MM-DD (default today)")
     a.set_defaults(fn=cmd_log_add)
     sm = ls.add_parser("summary", help="totals, per-script, streaks")

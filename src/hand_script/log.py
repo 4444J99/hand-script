@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import unicodedata
 from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
@@ -20,6 +21,7 @@ def make_entry(
     lines: int = 0,
     focus: str = "",
     note: str = "",
+    confused: list[str] | tuple[str, ...] = (),
 ) -> dict:
     """Build one validated log entry for a day of practice.
 
@@ -31,10 +33,13 @@ def make_entry(
         lines: Lines written.
         focus: Glyphs or forms drilled.
         note: Free-form note.
+        confused: Letters mixed up in the sitting, each two letters joined by
+            "/" (``"シ/ツ"``); stored only when given, and read by the
+            confusable-letter review pack.
 
     Raises:
-        ValueError: If a counter is negative, all counters are zero, or the
-            script is blank.
+        ValueError: If a counter is negative, all counters are zero, the
+            script is blank, or a confused pair is not two letters joined by "/".
     """
     if minutes < 0 or characters < 0 or lines < 0:
         raise ValueError("minutes, characters and lines must be >= 0")
@@ -42,7 +47,7 @@ def make_entry(
         raise ValueError("an entry needs minutes, characters or lines")
     if not script.strip():
         raise ValueError("script is required")
-    return {
+    entry = {
         "date": day.isoformat(),
         "script": script.strip().lower(),
         "minutes": minutes,
@@ -51,6 +56,25 @@ def make_entry(
         "focus": focus,
         "note": note,
     }
+    if confused:
+        entry["confused"] = [check_confused(c) for c in confused]
+    return entry
+
+
+def check_confused(value: str) -> str:
+    """One logged confusion, two different letters joined by "/", trimmed and in NFC.
+
+    Raises:
+        ValueError: If `value` is not two different non-empty letters joined by one "/".
+    """
+    if not isinstance(value, str):
+        raise ValueError("a confused pair must be a string such as 'シ/ツ'")
+    parts = [unicodedata.normalize("NFC", p.strip()) for p in value.split("/")]
+    if len(parts) != 2 or not all(parts) or parts[0] == parts[1]:
+        raise ValueError(
+            f"a confused pair is two different letters joined by '/', e.g. シ/ツ: {value!r}"
+        )
+    return "/".join(parts)
 
 
 def append(path: Path, entry: dict) -> None:
@@ -97,6 +121,14 @@ def _validate(obj: object, path: Path, n: int) -> dict:
             raise ValueError(f"{path}:{n}: {key} must be a non-negative integer")
     if not isinstance(obj["script"], str):
         raise ValueError(f"{path}:{n}: script must be a string")
+    if "confused" in obj:
+        if not isinstance(obj["confused"], list):
+            raise ValueError(f"{path}:{n}: confused must be a list of pairs such as 'シ/ツ'")
+        for value in obj["confused"]:
+            try:
+                check_confused(value)
+            except ValueError as e:
+                raise ValueError(f"{path}:{n}: {e}") from e
     return obj
 
 

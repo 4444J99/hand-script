@@ -4,6 +4,8 @@
 generate from the committed data (the letter, copy, forms, family-tree and
 numerals/punctuation/dates sheets,
 the vocabulary list and fold-over vocabulary self-test,
+the confusable-letter tell-apart sheet, minimal pairs and an unweighted review pack
+(dated `start`; the log-weighted pack comes from `hand-script confusables`),
 both workbooks per script, one daily page per script, the exemplar glyph sheets,
 the Latin hand sheets, the concept sheets, the look-alike sheet, the atlas, the typology atlas, the
 opening-passages sheet and the 12-week plan), and an `index.html` listing them by
@@ -27,6 +29,7 @@ from html import escape
 from pathlib import Path
 
 from hand_script import (
+    confusables,
     daily,
     hands,
     paper,
@@ -58,6 +61,9 @@ KINDS: tuple[tuple[str, str], ...] = (
     ("key", "Answer keys"),
     ("vocabulary", "Vocabulary lists"),
     ("vocab-test", "Vocabulary self-tests"),
+    ("confusables", "Confusable letters: tell-apart sheets"),
+    ("minimal-pairs", "Confusable letters: minimal pairs"),
+    ("confusables-review", "Confusable letters: review packs (unweighted)"),
     ("workbook-a4", "Workbooks, A4"),
     ("workbook-letter", "Workbooks, US Letter"),
     ("daily", "Daily copy-and-translate pages"),
@@ -169,6 +175,33 @@ def pages(start: date) -> list[Page]:
                     vocabulary.self_test_sheet(data),
                 )
             )
+        result.append(
+            Page(
+                f"{sid}-confusables.html",
+                f"{name}: confusable letters, tell them apart",
+                "confusables",
+                (sid,),
+                confusables.tell_apart_sheet(data),
+            )
+        )
+        result.append(
+            Page(
+                f"{sid}-minimal-pairs.html",
+                f"{name}: confusable letters, minimal pairs",
+                "minimal-pairs",
+                (sid,),
+                confusables.minimal_pairs_sheet(data),
+            )
+        )
+        result.append(
+            Page(
+                f"{sid}-confusables-review.html",
+                f"{name}: confusable letters, review pack (no log read)",
+                "confusables-review",
+                (sid,),
+                confusables.review_sheet(data, [], start),
+            )
+        )
         for paper_id in workbook.PAPERS:
             result.append(
                 Page(
