@@ -114,6 +114,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
   - `review.py`: Mixed-script review pages (`hand-script review --days N`): per day, look-alike pairs weighted by risk, joined forms, ligatures and joining drill words from `joining.json`, and letters from every alphabet data file in turn. Each page is deterministic from the seed and the date, and the answer key follows on its own pages.
   - `sequencing.py`: What to learn next, read-only over the practice log and the sequencing tracks: the next script (or letter group) to start under the same interference test as `plan.py`, the scripts due for spaced review, and the look-alike pairs among the scripts in play.
   - `translate.py`: Gloss-it-yourself translation sheets, three A4 pages per glossed copy line: the passage word by word over blank gloss lines; the same with a first-letter hint per gloss word, an alphabetical vocabulary box and the transliteration; and the full interlinear gloss with translation, source, cited edition and the file's transliteration standard as the answer key.
+  - `transliterate.py`: Transliteration both ways (`hand-script transliterate`): one cited romanisation standard per script, four engines (letter table with each standard's context rules, abugida, Hangul RR transliteration, and reading-plus-meaning for pinyin, RTGS and Wylie), graded drills from the founding-text word lists by the plan's letter groups, whole-passage drills that round-trip, and an answer key on its own pages.
   - `vocabulary.py`: Per-script vocabulary from the founding-text passages (`hand-script vocab`): every distinct glossed word of the file's `copy_lines` (forms compared after Unicode NFC and full case folding), its gloss(es), its root where `lexical_network.json` links the same form to a `root` node by a `cognate` edge (or to a base by `word_formation`), and each passage line it occurs in. It renders a printable word list and a fold-over self-test, and supplies the packet's word-recall drill.
   - `daily.py`: Daily copy-and-translate page, deterministic from the date: one founding-text passage in one script (rotating through every alphabet data file), ruled copy lines, three recall prompts from 1, 3 and 7 days earlier, and a fold-under answer side with the transliteration, gloss and recall answers.
   - `site.py`: Static offline site (`hand-script site`): every generated sheet,
@@ -171,7 +172,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
     translation of every passage). Rows are numbered in each sheet's order.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
 - `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`, `typology-atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), the numerals, punctuation and dates sheet for every file (`<id>-conventions.html`), the joining sheet of each script written joined (`<id>-joining.html`), the answer key to every exercise of each file (`<id>-key.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), the joining data, word analysis and joining sheets (`test_joining.py`), the per-script vocabulary, its roots, sheets and packet drill (`test_vocabulary.py`), the per-script coverage list kept identical to `docs/COVERAGE.md` (`test_coverage.py`), the review pages: their mix, determinism, answers, key placement and print audit (`test_review.py`), the typology atlas: every registry script, its seven properties and worked examples (`test_typology_atlas.py`), and print quality: every generated page audited at A4 and US Letter, the audit's own fault cases, and `--paper` on every sheet command (`test_print_quality.py`), and the answer keys: every exercise type of every script has one, matching its sheet item for item, at both paper sizes (`test_answer_keys.py`).
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), numerals, punctuation and dates (`test_conventions.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), the static site's index completeness, links and determinism (`test_site.py`), the data quality of every alphabet file (`test_data_quality.py`), the stroke-order diagrams and their data (`test_strokes.py`), the joining data, word analysis and joining sheets (`test_joining.py`), the per-script vocabulary, its roots, sheets and packet drill (`test_vocabulary.py`), transliteration both ways: round trips of every drilled word and passage, standard values, grading, layout and print audit (`test_transliterate.py`), the per-script coverage list kept identical to `docs/COVERAGE.md` (`test_coverage.py`), the review pages: their mix, determinism, answers, key placement and print audit (`test_review.py`), the typology atlas: every registry script, its seven properties and worked examples (`test_typology_atlas.py`), and print quality: every generated page audited at A4 and US Letter, the audit's own fault cases, and `--paper` on every sheet command (`test_print_quality.py`), and the answer keys: every exercise type of every script has one, matching its sheet item for item, at both paper sizes (`test_answer_keys.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -460,6 +461,57 @@ cited edition (or a note that the file records none) and the file's
 transliteration standard (`translit_system`). Right-to-left scripts run their
 interlinear right to left. Nothing is added to the data: every form and reading
 comes from the alphabet data file. `--passage` counts the glossed lines from 1.
+
+## Transliteration both ways
+
+```bash
+.venv/bin/hand-script transliterate devanagari -o devanagari-translit.html
+.venv/bin/hand-script transliterate hangul --grade 2 --paper letter -o hangul-g2.html
+.venv/bin/hand-script transliterate all --out transliteration   # one sheet per script
+```
+
+Graded drills from each script's founding-text word lists, in both directions. They use
+one cited romanisation standard per script: the file's own (`translit_system`). Where the
+file's letter table describes a value rather than giving one, a single value is fixed and
+cited:
+
+- Arabic: DIN 31635, letter by letter on the unvowelled text.
+- Hebrew: SBL academic style, with ש as *š* and the final forms.
+- Korean: the Revised Romanization's letter-by-letter transliteration (art. 8).
+
+Each sheet has three parts, each starting on a new page:
+
+- **A.** Script to Latin letters.
+- **B.** Latin letters back to the script, each with its meaning.
+- **C.** The whole passages, both ways.
+
+Every prompt has a ruled answer line, and the answer key follows on pages of its own.
+Grades follow the study plan (`plan.py`): grades 1-3 are its three letter groups in
+data-file order, and grade 4 adds the supplement letters and the passages. A word sits at
+the grade of the latest letter in it, and a vowel sign counts as its vowel letter.
+`--grade N` prints only what the letters introduced so far can write.
+
+The engine depends on the script:
+
+- **Letter tables, with each standard's context rules:**
+  - ALA-LC Greek: *n* for γ before velars, *u* in diphthongs, initial *rh*, final ς.
+  - Hebrew final letters.
+  - The Persian *mī-* hyphen.
+  - The Hepburn apostrophe after *n*.
+- **Abugidas** (IAST and ISO 15919): the inherent *a*, vowel signs, virama, and the
+  ISO 15919 colon where letters would otherwise merge (*ka:i* against *kai*).
+- **Hangul:** the RR transliteration, with a hyphen for a silent ㅇ.
+- **Hanzi, Kangxi radicals, Thai and Tibetan:** pinyin, RTGS and Wylie, taken unit by
+  unit from each copy line's own transliteration. The way back is keyed by reading and
+  meaning, since pinyin alone does not decide 知 against 之.
+
+The round trip is tested: every word drilled back and every whole passage returns
+exactly from its Latin letters. What a standard writes alike is drilled one way only,
+and the sheet names it. Examples are Arabic hamza seats (all *ʾ*), を against お (both
+*o*), and Armenian և against եւ.
+
+Seven files' passages come out identical to the transliteration their editors gave:
+Devanagari, Tamil, Georgian, Coptic, the runes, Phoenician and Cherokee.
 
 ## Vocabulary from the founding texts
 

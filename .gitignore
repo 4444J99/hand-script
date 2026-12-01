@@ -29,3 +29,6 @@ workbooks/
 
 # Generated static site (hand-script site)
 site/
+
+# Generated transliteration drills (hand-script transliterate all)
+transliteration/
