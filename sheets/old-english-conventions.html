@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Old English (insular) numerals, punctuation and dates</title><style>
+@page { size: A4; margin: 12mm; }
+* { box-sizing: border-box; }
+body { font-family: Helvetica, Arial, sans-serif; color: #222; margin: 0; }
+h1 { font-size: 16pt; margin: 0 0 2mm; }
+.sub { font-size: 9pt; color: #666; margin-bottom: 4mm; }
+.row { display: flex; align-items: center; border-bottom: 0.2mm solid #ddd;
+       page-break-inside: avoid; }
+.meta { width: 26mm; font-size: 8pt; line-height: 1.2; flex: none; }
+.meta b { font-size: 10pt; }
+.cells { display: flex; flex: 1; }
+.cells.rtl { flex-direction: row-reverse; }
+.cell { position: relative; width: 14mm; height: 14mm; flex: none;
+        border-left: 0.2mm solid #ccc; text-align: center;
+        font-size: 30pt; line-height: 14mm; }
+.cell i { position: absolute; left: 0; right: 0; height: 0;
+          border-top: 0.2mm solid #9bd; }
+.cell i.base { border-top: 0.35mm solid #47a; top: 10.5mm; }
+.cell i.mid { top: 6mm; border-top-style: dashed; }
+.cell i.top { top: 2mm; }
+.cell span { position: relative; color: #bbb; z-index: 1; }
+.cell.model span { color: #555; }
+.cell.blank span { color: transparent; }
+.copy { margin-bottom: 3mm; page-break-inside: avoid; }
+.copy .src { font-size: 8pt; color: #666; }
+.copy .gloss { font-size: 8pt; color: #888; font-style: italic; }
+.copy .ed { font-size: 7pt; color: #999; }
+.words { font-size: 8pt; color: #666; margin: 1mm 0 0; }
+.words span { display: inline-block; margin: 0 3mm 1mm 0; }
+.words b { font-weight: normal; color: #333; }
+h2.supp { font-size: 11pt; margin: 4mm 0 1mm; }
+ol.notes { font-size: 9pt; line-height: 1.35; margin: 1mm 0 0 5mm; padding: 0; }
+ol.notes li { margin-bottom: 1mm; page-break-inside: avoid; }
+.line { position: relative; height: 16mm; border-bottom: 0.35mm solid #47a; }
+.line::before { content: ""; position: absolute; left: 0; right: 0; top: 6mm;
+                border-top: 0.2mm dashed #9bd; }
+.line.model { font-size: 26pt; line-height: 16mm; color: #bbb;
+               white-space: nowrap; overflow: hidden; }
+.line.model.dark { color: #555; }
+
+.cell, .line.model { font-family: 'Junicode','Palatino Linotype','Times New Roman',serif; }
+table.conv { border-collapse: collapse; width: 100%; margin: 1mm 0 2mm; }
+table.conv th { font-size: 8pt; font-weight: normal; color: #666; text-align: left;
+                border-bottom: 0.3mm solid #47a; padding: 0.5mm 1.5mm; }
+table.conv td { border-bottom: 0.2mm solid #ddd; padding: 0.6mm 1.5mm; font-size: 8.5pt;
+                vertical-align: middle; page-break-inside: avoid; }
+table.conv td.g { font-size: 18pt; text-align: center; width: 22mm; white-space: nowrap; }
+table.conv td.v { width: 16mm; font-weight: bold; }
+table.conv td.w { width: 22mm; border-left: 0.2mm solid #ccc; }
+.signs { display: flex; flex-wrap: wrap; gap: 0; margin: 1mm 0 2mm; }
+.sign { width: 15mm; border: 0.2mm solid #ccc; margin: 0 -0.2mm -0.2mm 0; text-align: center;
+        page-break-inside: avoid; }
+.sign .g { font-size: 18pt; line-height: 11mm; height: 11mm; overflow: hidden; }
+.sign .v { font-size: 7.5pt; color: #444; }
+.sign .n { font-size: 6.5pt; color: #888; height: 3mm; overflow: hidden; }
+.sign .w { height: 11mm; border-top: 0.2mm dashed #9bd; }
+.ex { margin-bottom: 1.5mm; page-break-inside: avoid; }
+.ex .line { height: 13mm; }
+.ex .line.model { font-size: 20pt; line-height: 13mm; }
+.ex .how { font-size: 8pt; color: #666; }
+p.rule { font-size: 9pt; line-height: 1.35; margin: 0 0 1.5mm; }
+
+.sign .g, table.conv td.g { font-family: 'Junicode','Palatino Linotype','Times New Roman',serif; }</style></head><body dir="ltr"><h1>Old English (insular): numerals, punctuation and dates</h1><div class="sub">Old English (insular). Copy each sign in the cell under it, then each worked example on the ruled line, and say its value aloud.</div><h2 class="supp">Numerals</h2><h2 class="supp">Roman numerals in insular minuscule</h2><p class="rule">Roman numerals written in lower case and usually set between points, as ·xii·. Four is often iiii rather than iv.</p><div class="signs"><div class="sign"><div class="g"><span dir="ltr">i</span></div><div class="v">1</div><div class="n">one</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">v</span></div><div class="v">5</div><div class="n">five</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">x</span></div><div class="v">10</div><div class="n">ten</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">l</span></div><div class="v">50</div><div class="n">fifty</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">c</span></div><div class="v">100</div><div class="n">hundred</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">d</span></div><div class="v">500</div><div class="n">five hundred</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">m</span></div><div class="v">1,000</div><div class="n">thousand</div><div class="w"></div></div></div><table class="conv"><tr><td class="g">·</td><td>MIDDLE DOT</td><td>Points set the numeral off from the words around it.</td><td class="w"></td></tr></table><div class="ex"><div class="line model dark">·xii·</div><div class="line"></div><div class="how"><b>12</b> = x 10 + ii 2, between points</div></div><div class="ex"><div class="line model dark">·iiii·</div><div class="line"></div><div class="how"><b>4</b> = four strokes, the additive form</div></div><div class="ex"><div class="line model dark">dccclxxviii</div><div class="line"></div><div class="how"><b>878</b> = d 500 + ccc 300 + lxx 70 + viii 8</div></div><p class="rule"><i>Today:</i> Number words (an, twa, þreo ...) are just as common in running text.</p><h2 class="supp">Punctuation and spacing</h2><table class="conv"><tr><th>Mark</th><th>Unicode name</th><th>Use</th><th>Write</th></tr><tr><td class="g"><span dir="ltr">·</span></td><td>MIDDLE DOT</td><td>Punctus: the main pause, and the point around numerals.</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">⁊</span></td><td>TIRONIAN SIGN ET</td><td>The Tironian note for and (OE ond / and).</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">ꝥ</span></td><td>LATIN SMALL LETTER THORN WITH STROKE</td><td>Abbreviation for þæt (that).</td><td class="w"></td></tr></table><p class="rule">Words are spaced, but less evenly than in print: short words often join the next word, and compounds may be split.</p><div class="ex"><div class="line model dark">⁊ ꝥ</div><div class="line"></div><div class="how">and that (ond þæt), both abbreviated</div></div><h2 class="supp">Dates</h2><p class="rule">The Anglo-Saxon Chronicle heads each annal with the year of the Lord in Roman numerals and opens the entry with Her (in this year). Days are named by church feasts or by the Roman calendar.</p><div class="ex"><div class="line model dark">dccclxxviii. Her ...</div><div class="line"></div><div class="how">878. In this year ... (the annal form of the Chronicle) &middot; 878. Her ...</div></div><div class="copy"><div class="ed">Sources: Bruce Mitchell and Fred C. Robinson, A Guide to Old English, 8th ed. (Chichester: Wiley-Blackwell, 2012); The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): General Punctuation (U+2000-U+206F) and Latin Extended-D (U+A720-U+A7FF).</div></div></body></html>

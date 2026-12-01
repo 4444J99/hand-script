@@ -5,10 +5,11 @@ from __future__ import annotations
 from datetime import date, timedelta
 from html import escape
 
-from . import log, sheets
+from . import conventions, log, sheets
 
 PER_DAY = 4  # letters per day; day 7 is review
 FORMS_PER_DAY = 3  # entries of the `forms` table recalled per day, when a script has one
+CONVENTIONS_PER_DAY = 2  # numeral / punctuation / date recall prompts per day
 LEVELS = {
     1: "Level 1 - trace: dark model, light ghosts, then copy",
     2: "Level 2 - copy: look at the model, write it in the blank cells",
@@ -63,6 +64,35 @@ def _forms_recall(items: list[dict], rtl: bool) -> str:
     )
 
 
+def week_conventions(script: dict, week_index: int) -> list[list[dict]]:
+    """Six days of CONVENTIONS_PER_DAY numeral, date and punctuation prompts, then review.
+
+    Drawn from `conventions.drill_items` and advancing week by week like
+    `week_letters`; day 7 reviews the week. Empty when the script has no entry.
+    """
+    items = conventions.drill_items(script["id"])
+    if not items:
+        return []
+    n = min(CONVENTIONS_PER_DAY, len(items))
+    start = (week_index * 6 * n) % len(items)
+    days = [[items[(start + d * n + i) % len(items)] for i in range(n)] for d in range(6)]
+    days.append([f for day in days for f in day])
+    return days
+
+
+def _conventions_recall(items: list[dict], rtl: bool) -> str:
+    """Numbers, dates and punctuation from a prompt, a ruled line each; answers on the key."""
+    style = ' style="direction:rtl;text-align:right"' if rtl else ""
+    rows = "".join(
+        f'<div class="src">{escape(i["prompt"])}</div><div class="line conv"{style}></div>'
+        for i in items
+    )
+    return (
+        '<div class="copy"><div class="src"><b>Numbers, punctuation and dates</b>: write each '
+        f"from its prompt, then check the key</div>{rows}</div>"
+    )
+
+
 def week_index(first_day: date, monday: date) -> int:
     """Weeks elapsed from `first_day` to `monday`, never negative."""
     return max(0, (monday - first_day).days // 7)
@@ -94,12 +124,18 @@ def _answer_key(items: list[dict], rtl: bool) -> str:
     return f'<div class="sub"{d}>Check against: <span class="key">{chars}</span></div>'
 
 
-def answer_key(script: dict, days: list[list[dict]], extra: list[list[dict]] | None = None) -> str:
+def answer_key(
+    script: dict,
+    days: list[list[dict]],
+    extra: list[list[dict]] | None = None,
+    conv: list[list[dict]] | None = None,
+) -> str:
     """Final page: each day's forms with names, and each copy line's translation.
 
     Printed for every script at every level, so the copy-and-translate line on each
     day can be checked against the gloss and the word-for-word gloss afterwards.
-    `extra` holds each day's forms-recall items (see `week_forms`), keyed by day.
+    `extra` holds each day's forms-recall items (see `week_forms`), keyed by day;
+    `conv` each day's numbers, punctuation and dates prompts (see `week_conventions`).
     """
     rtl = script["direction"] == "rtl"
     d = ' style="direction:rtl;text-align:right"' if rtl else ""
@@ -117,6 +153,14 @@ def answer_key(script: dict, days: list[list[dict]], extra: list[list[dict]] | N
                 + " &nbsp; ".join(
                     f'<span class="key">{escape(i["form"])}</span> {escape(i["name"])}'
                     for i in extra[n]
+                )
+                + "</div>"
+            )
+        if conv:
+            recall += (
+                '<div class="sub">Numbers, punctuation and dates: '
+                + " &nbsp; ".join(
+                    f'<span class="key"{d}>{escape(i["answer"])}</span>' for i in conv[n]
                 )
                 + "</div>"
             )
@@ -161,6 +205,7 @@ def packet(script: dict, entries: list[dict], today: date) -> str:
     ]
     days = week_letters(script, wi)
     extra = week_forms(script, wi)
+    conv = week_conventions(script, wi)
     for d, items in enumerate(days):
         day = monday + timedelta(days=d)
         title = f"Day {d + 1} - {day.strftime('%a %d %b')}" + (" - review" if d == 6 else "")
@@ -172,15 +217,17 @@ def packet(script: dict, entries: list[dict], today: date) -> str:
             + "".join(_drill_row(i, level, rtl) for i in items)
             + (_answer_key(items, rtl) if level == 3 else "")
             + (_forms_recall(extra[d], rtl) if extra else "")
+            + (_conventions_recall(conv[d], rtl) if conv else "")
             + f'<div class="copy"><div class="src">Copy line: {escape(c["source"])}</div>'
             f'<div class="line model dark"{style}>{text}</div><div class="line"></div>'
             '<div class="src">Translate:</div><div class="line"></div></div>'
             '<div class="sub">&#9744; done &nbsp; minutes ____</div></section>'
         )
-    parts.append(answer_key(script, days, extra))
+    parts.append(answer_key(script, days, extra, conv))
     css_extra = (
         "<style>.key{font-size:16pt;color:#555}.sum{font-size:9pt;background:#f4f4f4;padding:2mm}"
-        ".day{page-break-before:always}.day h2{font-size:13pt;margin:0 0 2mm}</style>"
+        ".day{page-break-before:always}.day h2{font-size:13pt;margin:0 0 2mm}"
+        ".line.conv{height:12mm}</style>"
     )
     page = sheets._page(
         f"{script['name']} weekly packet", "".join(parts), script["direction"], script["font"]

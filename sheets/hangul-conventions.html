@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Hangul numerals, punctuation and dates</title><style>
+@page { size: A4; margin: 12mm; }
+* { box-sizing: border-box; }
+body { font-family: Helvetica, Arial, sans-serif; color: #222; margin: 0; }
+h1 { font-size: 16pt; margin: 0 0 2mm; }
+.sub { font-size: 9pt; color: #666; margin-bottom: 4mm; }
+.row { display: flex; align-items: center; border-bottom: 0.2mm solid #ddd;
+       page-break-inside: avoid; }
+.meta { width: 26mm; font-size: 8pt; line-height: 1.2; flex: none; }
+.meta b { font-size: 10pt; }
+.cells { display: flex; flex: 1; }
+.cells.rtl { flex-direction: row-reverse; }
+.cell { position: relative; width: 14mm; height: 14mm; flex: none;
+        border-left: 0.2mm solid #ccc; text-align: center;
+        font-size: 30pt; line-height: 14mm; }
+.cell i { position: absolute; left: 0; right: 0; height: 0;
+          border-top: 0.2mm solid #9bd; }
+.cell i.base { border-top: 0.35mm solid #47a; top: 10.5mm; }
+.cell i.mid { top: 6mm; border-top-style: dashed; }
+.cell i.top { top: 2mm; }
+.cell span { position: relative; color: #bbb; z-index: 1; }
+.cell.model span { color: #555; }
+.cell.blank span { color: transparent; }
+.copy { margin-bottom: 3mm; page-break-inside: avoid; }
+.copy .src { font-size: 8pt; color: #666; }
+.copy .gloss { font-size: 8pt; color: #888; font-style: italic; }
+.copy .ed { font-size: 7pt; color: #999; }
+.words { font-size: 8pt; color: #666; margin: 1mm 0 0; }
+.words span { display: inline-block; margin: 0 3mm 1mm 0; }
+.words b { font-weight: normal; color: #333; }
+h2.supp { font-size: 11pt; margin: 4mm 0 1mm; }
+ol.notes { font-size: 9pt; line-height: 1.35; margin: 1mm 0 0 5mm; padding: 0; }
+ol.notes li { margin-bottom: 1mm; page-break-inside: avoid; }
+.line { position: relative; height: 16mm; border-bottom: 0.35mm solid #47a; }
+.line::before { content: ""; position: absolute; left: 0; right: 0; top: 6mm;
+                border-top: 0.2mm dashed #9bd; }
+.line.model { font-size: 26pt; line-height: 16mm; color: #bbb;
+               white-space: nowrap; overflow: hidden; }
+.line.model.dark { color: #555; }
+
+.cell, .line.model { font-family: 'Noto Serif CJK KR','Noto Serif KR','Nanum Myeongjo','Batang','Apple SD Gothic Neo',serif; }
+table.conv { border-collapse: collapse; width: 100%; margin: 1mm 0 2mm; }
+table.conv th { font-size: 8pt; font-weight: normal; color: #666; text-align: left;
+                border-bottom: 0.3mm solid #47a; padding: 0.5mm 1.5mm; }
+table.conv td { border-bottom: 0.2mm solid #ddd; padding: 0.6mm 1.5mm; font-size: 8.5pt;
+                vertical-align: middle; page-break-inside: avoid; }
+table.conv td.g { font-size: 18pt; text-align: center; width: 22mm; white-space: nowrap; }
+table.conv td.v { width: 16mm; font-weight: bold; }
+table.conv td.w { width: 22mm; border-left: 0.2mm solid #ccc; }
+.signs { display: flex; flex-wrap: wrap; gap: 0; margin: 1mm 0 2mm; }
+.sign { width: 15mm; border: 0.2mm solid #ccc; margin: 0 -0.2mm -0.2mm 0; text-align: center;
+        page-break-inside: avoid; }
+.sign .g { font-size: 18pt; line-height: 11mm; height: 11mm; overflow: hidden; }
+.sign .v { font-size: 7.5pt; color: #444; }
+.sign .n { font-size: 6.5pt; color: #888; height: 3mm; overflow: hidden; }
+.sign .w { height: 11mm; border-top: 0.2mm dashed #9bd; }
+.ex { margin-bottom: 1.5mm; page-break-inside: avoid; }
+.ex .line { height: 13mm; }
+.ex .line.model { font-size: 20pt; line-height: 13mm; }
+.ex .how { font-size: 8pt; color: #666; }
+p.rule { font-size: 9pt; line-height: 1.35; margin: 0 0 1.5mm; }
+
+.sign .g, table.conv td.g { font-family: 'Noto Serif CJK KR','Noto Serif KR','Nanum Myeongjo','Batang','Apple SD Gothic Neo',serif; }</style></head><body dir="ltr"><h1>Hangul: numerals, punctuation and dates</h1><div class="sub">Korean (Hangul). Copy each sign in the cell under it, then each worked example on the ruled line, and say its value aloud.</div><h2 class="supp">Numerals</h2><h2 class="supp">Sino-Korean numbers</h2><p class="rule">Number words from Chinese, built like the Chinese numerals: a digit before 십, 백, 천 or 만 multiplies it, and the parts are added. A bare 십/백/천 means one of it. Used for dates, money, minutes and counting in general; figures are written with Western digits.</p><div class="signs"><div class="sign"><div class="g"><span dir="ltr">일</span></div><div class="v">1</div><div class="n">il</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">이</span></div><div class="v">2</div><div class="n">i</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">삼</span></div><div class="v">3</div><div class="n">sam</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">사</span></div><div class="v">4</div><div class="n">sa</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">오</span></div><div class="v">5</div><div class="n">o</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">육</span></div><div class="v">6</div><div class="n">yuk</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">칠</span></div><div class="v">7</div><div class="n">chil</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">팔</span></div><div class="v">8</div><div class="n">pal</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">구</span></div><div class="v">9</div><div class="n">gu</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">십</span></div><div class="v">10</div><div class="n">sip</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">백</span></div><div class="v">100</div><div class="n">baek</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">천</span></div><div class="v">1,000</div><div class="n">cheon</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">만</span></div><div class="v">10,000</div><div class="n">man</div><div class="w"></div></div></div><div class="ex"><div class="line model dark">십이</div><div class="line"></div><div class="how"><b>12</b> = 십 10 + 이 2</div></div><div class="ex"><div class="line model dark">삼십일</div><div class="line"></div><div class="how"><b>31</b> = 삼×십 30 + 일 1</div></div><div class="ex"><div class="line model dark">이천이십육</div><div class="line"></div><div class="how"><b>2,026</b> = 이×천 2000 + 이×십 20 + 육 6</div></div><h2 class="supp">Native Korean numbers (1-10)</h2><p class="rule">Used for counting things and hours, up to 99.</p><div class="signs"><div class="sign"><div class="g"><span dir="ltr">하나</span></div><div class="v">1</div><div class="n">hana</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">둘</span></div><div class="v">2</div><div class="n">dul</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">셋</span></div><div class="v">3</div><div class="n">set</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">넷</span></div><div class="v">4</div><div class="n">net</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">다섯</span></div><div class="v">5</div><div class="n">daseot</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">여섯</span></div><div class="v">6</div><div class="n">yeoseot</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">일곱</span></div><div class="v">7</div><div class="n">ilgop</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">여덟</span></div><div class="v">8</div><div class="n">yeodeol</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">아홉</span></div><div class="v">9</div><div class="n">ahop</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">열</span></div><div class="v">10</div><div class="n">yeol</div><div class="w"></div></div></div><div class="ex"><div class="line model dark">다섯</div><div class="line"></div><div class="how"><b>5</b> = daseot</div></div><h2 class="supp">Punctuation and spacing</h2><table class="conv"><tr><th>Mark</th><th>Unicode name</th><th>Use</th><th>Write</th></tr><tr><td class="g"><span dir="ltr">.</span></td><td>FULL STOP</td><td>Full stop.</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">,</span></td><td>COMMA</td><td>Comma.</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">?</span></td><td>QUESTION MARK</td><td>Question mark.</td><td class="w"></td></tr></table><p class="rule">Words are spaced (띄어쓰기), and particles and endings attach to the word before them with no space. The punctuation is Latin-script punctuation.</p><div class="ex"><div class="line model dark">나는 학교에 간다.</div><div class="line"></div><div class="how">I go to school. (the particles 는 and 에 attach to their nouns)</div></div><h2 class="supp">Dates</h2><p class="rule">Year, month, day, each followed by its counter: 년 (year), 월 (month), 일 (day). Read with Sino-Korean numbers; 6월 is 유월 and 10월 is 시월.</p><div class="ex"><div class="line model dark">2026년 12월 1일</div><div class="line"></div><div class="how">1 December 2026 &middot; icheon-isimyuk nyeon sibi-wol il-il</div></div><div class="ex"><div class="line model dark">10월 9일</div><div class="line"></div><div class="how">9 October, Hangul Day &middot; siwol guil</div></div><div class="copy"><div class="ed">Sources: 한글 맞춤법 (Hangeul Orthography), Ministry of Education notice 88-1 (1988), with its appendix on punctuation; The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Hangul Syllables (U+AC00-U+D7AF).</div></div></body></html>

@@ -1,0 +1,4404 @@
+{
+  "schema": "hand-script.conventions/1",
+  "scope": "For every alphabet data file: its native numeral system or systems (signs, values and how numbers are composed), its punctuation and spacing conventions, and how a date is written, each with worked examples and the sources they rest on. Numeral examples are checked by computing their value from the signs; punctuation marks are checked against their Unicode character names.",
+  "systems": [
+    {
+      "id": "latin",
+      "title": "Latin",
+      "scripts": [
+        "latin"
+      ],
+      "numerals": [
+        {
+          "system": "Roman numerals",
+          "kind": "roman",
+          "signs": [
+            {
+              "glyph": "I",
+              "value": 1,
+              "name": "one"
+            },
+            {
+              "glyph": "V",
+              "value": 5,
+              "name": "five"
+            },
+            {
+              "glyph": "X",
+              "value": 10,
+              "name": "ten"
+            },
+            {
+              "glyph": "L",
+              "value": 50,
+              "name": "fifty"
+            },
+            {
+              "glyph": "C",
+              "value": 100,
+              "name": "hundred"
+            },
+            {
+              "glyph": "D",
+              "value": 500,
+              "name": "five hundred"
+            },
+            {
+              "glyph": "M",
+              "value": 1000,
+              "name": "thousand"
+            }
+          ],
+          "composition": "Additive from largest to smallest (VI = 5 + 1). A smaller sign written before a larger one is subtracted: IV 4, IX 9, XL 40, XC 90, CD 400, CM 900. Only I, X and C are subtracted, and only from the next two larger signs. Inscriptions and later manuscripts often write IIII for 4.",
+          "examples": [
+            {
+              "written": "XIV",
+              "value": 14,
+              "how": "X 10 + IV 4"
+            },
+            {
+              "written": "XLII",
+              "value": 42,
+              "how": "XL 40 + II 2"
+            },
+            {
+              "written": "MCMLXXXIV",
+              "value": 1984,
+              "how": "M 1000 + CM 900 + LXXX 80 + IV 4"
+            },
+            {
+              "written": "MMXXVI",
+              "value": 2026,
+              "how": "MM 2000 + XX 20 + VI 6"
+            }
+          ],
+          "modern": "Western digits 0-9; Roman numerals survive for regnal numbers, chapters, clock faces and dates on monuments."
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "·",
+            "unicode": [
+              "MIDDLE DOT"
+            ],
+            "use": "Interpunct: the word divider of Roman inscriptions (SENATVS·POPVLVSQVE·ROMANVS)."
+          },
+          {
+            "mark": ",",
+            "unicode": [
+              "COMMA"
+            ],
+            "use": "Comma; modern editions of Latin texts punctuate in the editor's national style."
+          },
+          {
+            "mark": ".",
+            "unicode": [
+              "FULL STOP"
+            ],
+            "use": "Full stop."
+          }
+        ],
+        "spacing": "Inscriptions and the earliest manuscripts run words together (scriptio continua) or divide them with the interpunct; word spaces became regular in medieval manuscripts. Modern editions add spaces and punctuation.",
+        "examples": [
+          {
+            "text": "SENATVS·POPVLVSQVE·ROMANVS",
+            "gloss": "The Senate and People of Rome (SPQR), with interpuncts as on inscriptions"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Days are counted backwards, inclusively, to the next of three fixed days of the month: the Kalends (Kal., the 1st), the Nones (Non., the 5th; the 7th in March, May, July and October) and the Ides (Id., the 13th; the 15th in those four months). The day before one is pridie (prid.). Years were named by the consuls or counted ab urbe condita (a.u.c.); medieval documents use anno Domini.",
+        "examples": [
+          {
+            "written": "Kal. Ian.",
+            "reading": "Kalendis Ianuariis",
+            "gloss": "1 January"
+          },
+          {
+            "written": "a.d. III Non. Ian.",
+            "reading": "ante diem tertium Nonas Ianuarias",
+            "gloss": "3 January (5, 4, 3 counted inclusively)"
+          },
+          {
+            "written": "Id. Mart.",
+            "reading": "Idibus Martiis",
+            "gloss": "15 March, the Ides"
+          },
+          {
+            "written": "prid. Kal. Dec.",
+            "reading": "pridie Kalendas Decembres",
+            "gloss": "30 November"
+          },
+          {
+            "written": "anno Domini MMXXVI",
+            "reading": "anno Domini bis millesimo vicesimo sexto",
+            "gloss": "in the year of the Lord 2026"
+          }
+        ]
+      },
+      "sources": [
+        "Allen and Greenough's New Latin Grammar, ed. J. B. Greenough et al. (Boston: Ginn & Company, 1903): numerals and the Roman calendar",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Number Forms (U+2150-U+218F) for the separately encoded Roman numerals"
+      ]
+    },
+    {
+      "id": "old-english",
+      "title": "Old English (insular)",
+      "scripts": [
+        "old-english"
+      ],
+      "numerals": [
+        {
+          "system": "Roman numerals in insular minuscule",
+          "kind": "roman",
+          "signs": [
+            {
+              "glyph": "i",
+              "value": 1,
+              "name": "one"
+            },
+            {
+              "glyph": "v",
+              "value": 5,
+              "name": "five"
+            },
+            {
+              "glyph": "x",
+              "value": 10,
+              "name": "ten"
+            },
+            {
+              "glyph": "l",
+              "value": 50,
+              "name": "fifty"
+            },
+            {
+              "glyph": "c",
+              "value": 100,
+              "name": "hundred"
+            },
+            {
+              "glyph": "d",
+              "value": 500,
+              "name": "five hundred"
+            },
+            {
+              "glyph": "m",
+              "value": 1000,
+              "name": "thousand"
+            }
+          ],
+          "marks": [
+            {
+              "glyph": "·",
+              "name": "MIDDLE DOT",
+              "role": "marker",
+              "use": "Points set the numeral off from the words around it."
+            }
+          ],
+          "composition": "Roman numerals written in lower case and usually set between points, as ·xii·. Four is often iiii rather than iv.",
+          "examples": [
+            {
+              "written": "·xii·",
+              "value": 12,
+              "how": "x 10 + ii 2, between points"
+            },
+            {
+              "written": "·iiii·",
+              "value": 4,
+              "how": "four strokes, the additive form"
+            },
+            {
+              "written": "dccclxxviii",
+              "value": 878,
+              "how": "d 500 + ccc 300 + lxx 70 + viii 8"
+            }
+          ],
+          "modern": "Number words (an, twa, þreo ...) are just as common in running text."
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "·",
+            "unicode": [
+              "MIDDLE DOT"
+            ],
+            "use": "Punctus: the main pause, and the point around numerals."
+          },
+          {
+            "mark": "⁊",
+            "unicode": [
+              "TIRONIAN SIGN ET"
+            ],
+            "use": "The Tironian note for and (OE ond / and)."
+          },
+          {
+            "mark": "ꝥ",
+            "unicode": [
+              "LATIN SMALL LETTER THORN WITH STROKE"
+            ],
+            "use": "Abbreviation for þæt (that)."
+          }
+        ],
+        "spacing": "Words are spaced, but less evenly than in print: short words often join the next word, and compounds may be split.",
+        "examples": [
+          {
+            "text": "⁊ ꝥ",
+            "gloss": "and that (ond þæt), both abbreviated"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "The Anglo-Saxon Chronicle heads each annal with the year of the Lord in Roman numerals and opens the entry with Her (in this year). Days are named by church feasts or by the Roman calendar.",
+        "examples": [
+          {
+            "written": "dccclxxviii. Her ...",
+            "reading": "878. Her ...",
+            "gloss": "878. In this year ... (the annal form of the Chronicle)"
+          }
+        ]
+      },
+      "sources": [
+        "Bruce Mitchell and Fred C. Robinson, A Guide to Old English, 8th ed. (Chichester: Wiley-Blackwell, 2012)",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): General Punctuation (U+2000-U+206F) and Latin Extended-D (U+A720-U+A7FF)"
+      ]
+    },
+    {
+      "id": "greek",
+      "title": "Greek",
+      "scripts": [
+        "greek"
+      ],
+      "numerals": [
+        {
+          "system": "Alphabetic (Ionic, Milesian) numerals",
+          "kind": "additive",
+          "signs": [
+            {
+              "glyph": "α",
+              "value": 1,
+              "name": "alpha"
+            },
+            {
+              "glyph": "β",
+              "value": 2,
+              "name": "beta"
+            },
+            {
+              "glyph": "γ",
+              "value": 3,
+              "name": "gamma"
+            },
+            {
+              "glyph": "δ",
+              "value": 4,
+              "name": "delta"
+            },
+            {
+              "glyph": "ε",
+              "value": 5,
+              "name": "epsilon"
+            },
+            {
+              "glyph": "ϛ",
+              "value": 6,
+              "name": "stigma"
+            },
+            {
+              "glyph": "ζ",
+              "value": 7,
+              "name": "zeta"
+            },
+            {
+              "glyph": "η",
+              "value": 8,
+              "name": "eta"
+            },
+            {
+              "glyph": "θ",
+              "value": 9,
+              "name": "theta"
+            },
+            {
+              "glyph": "ι",
+              "value": 10,
+              "name": "iota"
+            },
+            {
+              "glyph": "κ",
+              "value": 20,
+              "name": "kappa"
+            },
+            {
+              "glyph": "λ",
+              "value": 30,
+              "name": "lambda"
+            },
+            {
+              "glyph": "μ",
+              "value": 40,
+              "name": "mu"
+            },
+            {
+              "glyph": "ν",
+              "value": 50,
+              "name": "nu"
+            },
+            {
+              "glyph": "ξ",
+              "value": 60,
+              "name": "xi"
+            },
+            {
+              "glyph": "ο",
+              "value": 70,
+              "name": "omicron"
+            },
+            {
+              "glyph": "π",
+              "value": 80,
+              "name": "pi"
+            },
+            {
+              "glyph": "ϟ",
+              "value": 90,
+              "name": "koppa"
+            },
+            {
+              "glyph": "ρ",
+              "value": 100,
+              "name": "rho"
+            },
+            {
+              "glyph": "σ",
+              "value": 200,
+              "name": "sigma"
+            },
+            {
+              "glyph": "τ",
+              "value": 300,
+              "name": "tau"
+            },
+            {
+              "glyph": "υ",
+              "value": 400,
+              "name": "upsilon"
+            },
+            {
+              "glyph": "φ",
+              "value": 500,
+              "name": "phi"
+            },
+            {
+              "glyph": "χ",
+              "value": 600,
+              "name": "chi"
+            },
+            {
+              "glyph": "ψ",
+              "value": 700,
+              "name": "psi"
+            },
+            {
+              "glyph": "ω",
+              "value": 800,
+              "name": "omega"
+            },
+            {
+              "glyph": "ϡ",
+              "value": 900,
+              "name": "sampi"
+            }
+          ],
+          "marks": [
+            {
+              "glyph": "ʹ",
+              "name": "GREEK NUMERAL SIGN",
+              "role": "marker",
+              "use": "The keraia after a number marks letters as a numeral."
+            },
+            {
+              "glyph": "͵",
+              "name": "GREEK LOWER NUMERAL SIGN",
+              "role": "thousands",
+              "use": "The lower keraia before a letter multiplies it by 1000."
+            }
+          ],
+          "composition": "Each letter has one value: nine units, nine tens, nine hundreds, using three letters kept only as numerals (stigma 6, koppa 90, sampi 900). Write the values from largest to smallest and add them; a keraia follows the number. Thousands take the lower keraia before the letter.",
+          "examples": [
+            {
+              "written": "ιδʹ",
+              "value": 14,
+              "how": "ι 10 + δ 4"
+            },
+            {
+              "written": "ρκγʹ",
+              "value": 123,
+              "how": "ρ 100 + κ 20 + γ 3"
+            },
+            {
+              "written": "ϡϟθʹ",
+              "value": 999,
+              "how": "sampi 900 + koppa 90 + θ 9"
+            },
+            {
+              "written": "͵βκϛʹ",
+              "value": 2026,
+              "how": "͵β 2000 + κ 20 + ϛ 6"
+            }
+          ],
+          "modern": "Western digits 0-9 in everyday use; alphabetic numerals for ordinals, book and chapter numbers (Α΄, Β΄ ...) and in liturgical texts."
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": ";",
+            "unicode": [
+              "GREEK QUESTION MARK"
+            ],
+            "use": "Question mark; it looks like the Latin semicolon (and is canonically equivalent to it)."
+          },
+          {
+            "mark": "·",
+            "unicode": [
+              "GREEK ANO TELEIA"
+            ],
+            "use": "Upper stop: a raised point for a pause between comma and full stop, like a semicolon or colon."
+          },
+          {
+            "mark": ",",
+            "unicode": [
+              "COMMA"
+            ],
+            "use": "Comma, as in Latin script."
+          },
+          {
+            "mark": ".",
+            "unicode": [
+              "FULL STOP"
+            ],
+            "use": "Full stop."
+          },
+          {
+            "mark": "«»",
+            "unicode": [
+              "LEFT-POINTING DOUBLE ANGLE QUOTATION MARK",
+              "RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK"
+            ],
+            "use": "Quotation marks in modern Greek."
+          }
+        ],
+        "spacing": "Words spaced as in Latin script; no space before the question mark or the upper stop.",
+        "examples": [
+          {
+            "text": "τί ἐστιν ἀλήθεια;",
+            "gloss": "What is truth? (John 18:38)"
+          },
+          {
+            "text": "ἐν ἀρχῇ ἦν ὁ λόγος·",
+            "gloss": "In the beginning was the Word (John 1:1; the upper stop is added here for practice)"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Modern Greek writes day, month (in the genitive) and year: 1 Δεκεμβρίου 2026; in figures 1/12/2026. Ancient dates count Olympiads or name an eponymous magistrate.",
+        "examples": [
+          {
+            "written": "1 Δεκεμβρίου 2026",
+            "reading": "1 Dekemvríou 2026",
+            "gloss": "1 December 2026 (month in the genitive: of December)"
+          },
+          {
+            "written": "1/12/2026",
+            "reading": "day/month/year",
+            "gloss": "1 December 2026"
+          }
+        ]
+      },
+      "sources": [
+        "Herbert Weir Smyth, Greek Grammar, rev. Gordon M. Messing (Cambridge, MA: Harvard University Press, 1956): the numeral signs",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Greek and Coptic (U+0370-U+03FF)"
+      ]
+    },
+    {
+      "id": "cyrillic",
+      "title": "Cyrillic (Russian and Church Slavonic)",
+      "scripts": [
+        "cyrillic"
+      ],
+      "numerals": [
+        {
+          "system": "Cyrillic alphabetic numerals (Church Slavonic)",
+          "kind": "additive",
+          "signs": [
+            {
+              "glyph": "а",
+              "value": 1,
+              "name": "az"
+            },
+            {
+              "glyph": "в",
+              "value": 2,
+              "name": "vedi"
+            },
+            {
+              "glyph": "г",
+              "value": 3,
+              "name": "glagoli"
+            },
+            {
+              "glyph": "д",
+              "value": 4,
+              "name": "dobro"
+            },
+            {
+              "glyph": "є",
+              "value": 5,
+              "name": "est"
+            },
+            {
+              "glyph": "ѕ",
+              "value": 6,
+              "name": "zelo"
+            },
+            {
+              "glyph": "з",
+              "value": 7,
+              "name": "zemlya"
+            },
+            {
+              "glyph": "и",
+              "value": 8,
+              "name": "izhe"
+            },
+            {
+              "glyph": "ѳ",
+              "value": 9,
+              "name": "fita"
+            },
+            {
+              "glyph": "і",
+              "value": 10,
+              "name": "decimal i"
+            },
+            {
+              "glyph": "к",
+              "value": 20,
+              "name": "kako"
+            },
+            {
+              "glyph": "л",
+              "value": 30,
+              "name": "lyudi"
+            },
+            {
+              "glyph": "м",
+              "value": 40,
+              "name": "myslete"
+            },
+            {
+              "glyph": "н",
+              "value": 50,
+              "name": "nash"
+            },
+            {
+              "glyph": "ѯ",
+              "value": 60,
+              "name": "ksi"
+            },
+            {
+              "glyph": "о",
+              "value": 70,
+              "name": "on"
+            },
+            {
+              "glyph": "п",
+              "value": 80,
+              "name": "pokoi"
+            },
+            {
+              "glyph": "ч",
+              "value": 90,
+              "name": "cherv"
+            },
+            {
+              "glyph": "р",
+              "value": 100,
+              "name": "rtsy"
+            },
+            {
+              "glyph": "с",
+              "value": 200,
+              "name": "slovo"
+            },
+            {
+              "glyph": "т",
+              "value": 300,
+              "name": "tverdo"
+            },
+            {
+              "glyph": "у",
+              "value": 400,
+              "name": "uk"
+            },
+            {
+              "glyph": "ф",
+              "value": 500,
+              "name": "fert"
+            },
+            {
+              "glyph": "х",
+              "value": 600,
+              "name": "kher"
+            },
+            {
+              "glyph": "ѱ",
+              "value": 700,
+              "name": "psi"
+            },
+            {
+              "glyph": "ѿ",
+              "value": 800,
+              "name": "ot"
+            },
+            {
+              "glyph": "ц",
+              "value": 900,
+              "name": "tsy"
+            }
+          ],
+          "marks": [
+            {
+              "glyph": "҂",
+              "name": "CYRILLIC THOUSANDS SIGN",
+              "role": "thousands",
+              "use": "Before a letter, multiplies it by 1000."
+            },
+            {
+              "glyph": "҃",
+              "name": "COMBINING CYRILLIC TITLO",
+              "role": "marker",
+              "use": "The titlo drawn over a number marks the letters as a numeral."
+            }
+          ],
+          "composition": "The values follow the Greek letters each Cyrillic letter came from, so б, ж and other Slavic additions have no value. Numbers are written largest first and added, except 11-19, where the unit comes before і (10), as the words are spoken: аі 11, ві 12. In print a titlo is set over the number. Below it is left off so the letters are plain to read.",
+          "examples": [
+            {
+              "written": "аі",
+              "value": 11,
+              "how": "а 1 before і 10, as in odin-na-dtsat'"
+            },
+            {
+              "written": "кѕ",
+              "value": 26,
+              "how": "к 20 + ѕ 6"
+            },
+            {
+              "written": "рм",
+              "value": 140,
+              "how": "р 100 + м 40"
+            },
+            {
+              "written": "҂вкѕ",
+              "value": 2026,
+              "how": "҂в 2000 + к 20 + ѕ 6"
+            }
+          ],
+          "modern": "Russian uses Western digits 0-9; the letter numerals remain in Church Slavonic books for chapters, verses and dates."
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "«»",
+            "unicode": [
+              "LEFT-POINTING DOUBLE ANGLE QUOTATION MARK",
+              "RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK"
+            ],
+            "use": "Quotation marks (ёлочки); „ “ inside them."
+          },
+          {
+            "mark": "—",
+            "unicode": [
+              "EM DASH"
+            ],
+            "use": "Dash: opens each line of dialogue, and stands for an omitted is between subject and predicate."
+          },
+          {
+            "mark": ",",
+            "unicode": [
+              "COMMA"
+            ],
+            "use": "Comma, required before subordinate clauses (что, который)."
+          }
+        ],
+        "spacing": "Words spaced as in Latin script. The dash has a space on both sides; guillemets take no inner space.",
+        "examples": [
+          {
+            "text": "Москва — столица России.",
+            "gloss": "Moscow is the capital of Russia (the dash stands for is)"
+          },
+          {
+            "text": "Я знаю, что он здесь.",
+            "gloss": "I know that he is here (comma before что)"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Day, month in the genitive, year, then г. (года, of the year): 1 декабря 2026 г.; in figures 01.12.2026.",
+        "examples": [
+          {
+            "written": "1 декабря 2026 г.",
+            "reading": "pervogo dekabrya 2026 goda",
+            "gloss": "1 December 2026"
+          },
+          {
+            "written": "01.12.2026",
+            "reading": "day.month.year",
+            "gloss": "1 December 2026"
+          }
+        ]
+      },
+      "sources": [
+        "Horace G. Lunt, Old Church Slavonic Grammar, 7th ed. (Berlin: Mouton de Gruyter, 2001): numerals",
+        "Правила русской орфографии и пунктуации (Moscow: Uchpedgiz, 1956)",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Cyrillic (U+0400-U+04FF)"
+      ]
+    },
+    {
+      "id": "hebrew",
+      "title": "Hebrew",
+      "scripts": [
+        "hebrew"
+      ],
+      "numerals": [
+        {
+          "system": "Hebrew alphabetic numerals",
+          "kind": "additive",
+          "direction": "rtl",
+          "signs": [
+            {
+              "glyph": "א",
+              "value": 1,
+              "name": "alef"
+            },
+            {
+              "glyph": "ב",
+              "value": 2,
+              "name": "bet"
+            },
+            {
+              "glyph": "ג",
+              "value": 3,
+              "name": "gimel"
+            },
+            {
+              "glyph": "ד",
+              "value": 4,
+              "name": "dalet"
+            },
+            {
+              "glyph": "ה",
+              "value": 5,
+              "name": "he"
+            },
+            {
+              "glyph": "ו",
+              "value": 6,
+              "name": "vav"
+            },
+            {
+              "glyph": "ז",
+              "value": 7,
+              "name": "zayin"
+            },
+            {
+              "glyph": "ח",
+              "value": 8,
+              "name": "chet"
+            },
+            {
+              "glyph": "ט",
+              "value": 9,
+              "name": "tet"
+            },
+            {
+              "glyph": "י",
+              "value": 10,
+              "name": "yod"
+            },
+            {
+              "glyph": "כ",
+              "value": 20,
+              "name": "kaf"
+            },
+            {
+              "glyph": "ל",
+              "value": 30,
+              "name": "lamed"
+            },
+            {
+              "glyph": "מ",
+              "value": 40,
+              "name": "mem"
+            },
+            {
+              "glyph": "נ",
+              "value": 50,
+              "name": "nun"
+            },
+            {
+              "glyph": "ס",
+              "value": 60,
+              "name": "samekh"
+            },
+            {
+              "glyph": "ע",
+              "value": 70,
+              "name": "ayin"
+            },
+            {
+              "glyph": "פ",
+              "value": 80,
+              "name": "pe"
+            },
+            {
+              "glyph": "צ",
+              "value": 90,
+              "name": "tsadi"
+            },
+            {
+              "glyph": "ק",
+              "value": 100,
+              "name": "qof"
+            },
+            {
+              "glyph": "ר",
+              "value": 200,
+              "name": "resh"
+            },
+            {
+              "glyph": "ש",
+              "value": 300,
+              "name": "shin"
+            },
+            {
+              "glyph": "ת",
+              "value": 400,
+              "name": "tav"
+            }
+          ],
+          "marks": [
+            {
+              "glyph": "׳",
+              "name": "HEBREW PUNCTUATION GERESH",
+              "role": "marker",
+              "use": "After a single letter: a numeral (or abbreviation)."
+            },
+            {
+              "glyph": "״",
+              "name": "HEBREW PUNCTUATION GERSHAYIM",
+              "role": "marker",
+              "use": "Before the last letter of a numeral of two or more letters."
+            }
+          ],
+          "composition": "Letters from largest to smallest (right to left), added. 500-900 combine ת 400 with the rest (תק 500). 15 and 16 are written ט״ו (9 + 6) and ט״ז (9 + 7) to avoid spelling the divine name. Years of the Jewish calendar usually omit the thousands: תשפ״ז is 5787.",
+          "examples": [
+            {
+              "written": "ה׳",
+              "value": 5,
+              "how": "ה 5 with geresh"
+            },
+            {
+              "written": "י״ד",
+              "value": 14,
+              "how": "י 10 + ד 4"
+            },
+            {
+              "written": "ט״ו",
+              "value": 15,
+              "how": "ט 9 + ו 6, not י״ה"
+            },
+            {
+              "written": "ט״ז",
+              "value": 16,
+              "how": "ט 9 + ז 7, not י״ו"
+            },
+            {
+              "written": "תשפ״ז",
+              "value": 787,
+              "how": "ת 400 + ש 300 + פ 80 + ז 7: the year 5787 with the 5000 left off"
+            }
+          ],
+          "modern": "Western digits 0-9 in everyday use, written left to right inside right-to-left text; letter numerals for Hebrew-calendar dates, chapters and verses."
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "־",
+            "unicode": [
+              "HEBREW PUNCTUATION MAQAF"
+            ],
+            "use": "Maqaf: a high hyphen joining words."
+          },
+          {
+            "mark": "׃",
+            "unicode": [
+              "HEBREW PUNCTUATION SOF PASUQ"
+            ],
+            "use": "Sof pasuq: ends a verse in the Bible."
+          },
+          {
+            "mark": "׀",
+            "unicode": [
+              "HEBREW PUNCTUATION PASEQ"
+            ],
+            "use": "Paseq: a vertical stroke marking a slight pause in the biblical text."
+          },
+          {
+            "mark": "״",
+            "unicode": [
+              "HEBREW PUNCTUATION GERSHAYIM"
+            ],
+            "use": "Also marks acronyms: ד״ר (doctor)."
+          }
+        ],
+        "spacing": "Words spaced; the maqaf joins words with no space. Modern Hebrew takes commas, full stops and question marks from Latin script.",
+        "examples": [
+          {
+            "text": "בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ׃",
+            "gloss": "Genesis 1:1, ending with sof pasuq"
+          },
+          {
+            "text": "כָּל־הָאָרֶץ",
+            "gloss": "all the earth (kol-ha'arets, maqaf)"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Jewish calendar: day in letters, the month with ב (in), the year in letters without the thousands: א׳ בתשרי תשפ״ז. Civil dates: day.month.year in figures.",
+        "examples": [
+          {
+            "written": "א׳ בתשרי תשפ״ז",
+            "reading": "alef be-Tishrei tav-shin-pe-zayin",
+            "gloss": "1 Tishrei 5787, Rosh Hashanah"
+          },
+          {
+            "written": "1.12.2026",
+            "reading": "day.month.year",
+            "gloss": "1 December 2026"
+          }
+        ]
+      },
+      "sources": [
+        "Gesenius' Hebrew Grammar, ed. E. Kautzsch, trans. A. E. Cowley, 2nd English ed. (Oxford: Clarendon Press, 1910): the letters as numerals",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Hebrew (U+0590-U+05FF)"
+      ]
+    },
+    {
+      "id": "arabic",
+      "title": "Arabic",
+      "scripts": [
+        "arabic"
+      ],
+      "numerals": [
+        {
+          "system": "Arabic-Indic digits",
+          "kind": "positional",
+          "signs": [
+            {
+              "glyph": "٠",
+              "value": 0,
+              "name": "Arabic-Indic digit 0"
+            },
+            {
+              "glyph": "١",
+              "value": 1,
+              "name": "Arabic-Indic digit 1"
+            },
+            {
+              "glyph": "٢",
+              "value": 2,
+              "name": "Arabic-Indic digit 2"
+            },
+            {
+              "glyph": "٣",
+              "value": 3,
+              "name": "Arabic-Indic digit 3"
+            },
+            {
+              "glyph": "٤",
+              "value": 4,
+              "name": "Arabic-Indic digit 4"
+            },
+            {
+              "glyph": "٥",
+              "value": 5,
+              "name": "Arabic-Indic digit 5"
+            },
+            {
+              "glyph": "٦",
+              "value": 6,
+              "name": "Arabic-Indic digit 6"
+            },
+            {
+              "glyph": "٧",
+              "value": 7,
+              "name": "Arabic-Indic digit 7"
+            },
+            {
+              "glyph": "٨",
+              "value": 8,
+              "name": "Arabic-Indic digit 8"
+            },
+            {
+              "glyph": "٩",
+              "value": 9,
+              "name": "Arabic-Indic digit 9"
+            }
+          ],
+          "composition": "Decimal place value. Numbers are written most significant digit first, read left to right, even inside right-to-left text.",
+          "examples": [
+            {
+              "written": "١٤",
+              "value": 14,
+              "how": "١ ten, ٤ units"
+            },
+            {
+              "written": "٢٠٢٦",
+              "value": 2026,
+              "how": "two thousands, no hundreds, two tens, six units"
+            }
+          ],
+          "modern": "The Maghreb uses the Western digits 0-9."
+        },
+        {
+          "system": "Abjad numerals (Eastern order)",
+          "kind": "additive",
+          "direction": "rtl",
+          "signs": [
+            {
+              "glyph": "ا",
+              "value": 1,
+              "name": "alif"
+            },
+            {
+              "glyph": "ب",
+              "value": 2,
+              "name": "ba"
+            },
+            {
+              "glyph": "ج",
+              "value": 3,
+              "name": "jim"
+            },
+            {
+              "glyph": "د",
+              "value": 4,
+              "name": "dal"
+            },
+            {
+              "glyph": "ه",
+              "value": 5,
+              "name": "ha"
+            },
+            {
+              "glyph": "و",
+              "value": 6,
+              "name": "waw"
+            },
+            {
+              "glyph": "ز",
+              "value": 7,
+              "name": "zayn"
+            },
+            {
+              "glyph": "ح",
+              "value": 8,
+              "name": "haa"
+            },
+            {
+              "glyph": "ط",
+              "value": 9,
+              "name": "ta (emphatic)"
+            },
+            {
+              "glyph": "ي",
+              "value": 10,
+              "name": "ya"
+            },
+            {
+              "glyph": "ك",
+              "value": 20,
+              "name": "kaf"
+            },
+            {
+              "glyph": "ل",
+              "value": 30,
+              "name": "lam"
+            },
+            {
+              "glyph": "م",
+              "value": 40,
+              "name": "mim"
+            },
+            {
+              "glyph": "ن",
+              "value": 50,
+              "name": "nun"
+            },
+            {
+              "glyph": "س",
+              "value": 60,
+              "name": "sin"
+            },
+            {
+              "glyph": "ع",
+              "value": 70,
+              "name": "ayn"
+            },
+            {
+              "glyph": "ف",
+              "value": 80,
+              "name": "fa"
+            },
+            {
+              "glyph": "ص",
+              "value": 90,
+              "name": "sad"
+            },
+            {
+              "glyph": "ق",
+              "value": 100,
+              "name": "qaf"
+            },
+            {
+              "glyph": "ر",
+              "value": 200,
+              "name": "ra"
+            },
+            {
+              "glyph": "ش",
+              "value": 300,
+              "name": "shin"
+            },
+            {
+              "glyph": "ت",
+              "value": 400,
+              "name": "ta"
+            },
+            {
+              "glyph": "ث",
+              "value": 500,
+              "name": "tha"
+            },
+            {
+              "glyph": "خ",
+              "value": 600,
+              "name": "kha"
+            },
+            {
+              "glyph": "ذ",
+              "value": 700,
+              "name": "dhal"
+            },
+            {
+              "glyph": "ض",
+              "value": 800,
+              "name": "dad"
+            },
+            {
+              "glyph": "ظ",
+              "value": 900,
+              "name": "za (emphatic)"
+            },
+            {
+              "glyph": "غ",
+              "value": 1000,
+              "name": "ghayn"
+            }
+          ],
+          "composition": "The letters in the old Semitic order (abjad hawwaz) take the values 1-9, 10-90, 100-900 and 1000. Written right to left, largest first, and added. Used for numbering lists and in chronograms. Several values differ in the Maghrebi order.",
+          "examples": [
+            {
+              "written": "يد",
+              "value": 14,
+              "how": "ي 10 + د 4"
+            },
+            {
+              "written": "غكو",
+              "value": 1026,
+              "how": "غ 1000 + ك 20 + و 6"
+            }
+          ]
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "،",
+            "unicode": [
+              "ARABIC COMMA"
+            ],
+            "use": "Comma, turned and raised."
+          },
+          {
+            "mark": "؛",
+            "unicode": [
+              "ARABIC SEMICOLON"
+            ],
+            "use": "Semicolon."
+          },
+          {
+            "mark": "؟",
+            "unicode": [
+              "ARABIC QUESTION MARK"
+            ],
+            "use": "Question mark, mirrored."
+          },
+          {
+            "mark": "٫",
+            "unicode": [
+              "ARABIC DECIMAL SEPARATOR"
+            ],
+            "use": "Decimal separator: ٣٫٥ is 3.5."
+          },
+          {
+            "mark": "٬",
+            "unicode": [
+              "ARABIC THOUSANDS SEPARATOR"
+            ],
+            "use": "Thousands separator."
+          },
+          {
+            "mark": "۝",
+            "unicode": [
+              "ARABIC END OF AYAH"
+            ],
+            "use": "End of a Quranic verse, with its number inside."
+          }
+        ],
+        "spacing": "Words spaced; letters join inside a word. Punctuation follows the word with no space, on the left because the text runs right to left.",
+        "examples": [
+          {
+            "text": "كيف حالك؟",
+            "gloss": "How are you? (kayfa ḥāluka)"
+          },
+          {
+            "text": "٣٫٥",
+            "gloss": "3.5"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Day, month, year. Hijri dates take هـ (hijrī); Gregorian dates may take م (mīlādī). Gregorian month names differ by region: ديسمبر in Egypt and the Gulf, كانون الأول in the Levant and Iraq.",
+        "examples": [
+          {
+            "written": "١ ديسمبر ٢٠٢٦ م",
+            "reading": "1 dīsambir 2026 mīlādī",
+            "gloss": "1 December 2026 AD"
+          },
+          {
+            "written": "١٤٤٨ هـ",
+            "reading": "1448 hijrī",
+            "gloss": "the year 1448 AH (from June 2026)"
+          }
+        ]
+      },
+      "sources": [
+        "W. Wright, A Grammar of the Arabic Language, 3rd ed., rev. W. Robertson Smith and M. J. de Goeje (Cambridge: Cambridge University Press, 1896-98): the abjad numerals",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Arabic (U+0600-U+06FF)"
+      ]
+    },
+    {
+      "id": "persian",
+      "title": "Persian",
+      "scripts": [
+        "persian"
+      ],
+      "numerals": [
+        {
+          "system": "Extended Arabic-Indic (Persian) digits",
+          "kind": "positional",
+          "signs": [
+            {
+              "glyph": "۰",
+              "value": 0,
+              "name": "Extended Arabic-Indic digit 0"
+            },
+            {
+              "glyph": "۱",
+              "value": 1,
+              "name": "Extended Arabic-Indic digit 1"
+            },
+            {
+              "glyph": "۲",
+              "value": 2,
+              "name": "Extended Arabic-Indic digit 2"
+            },
+            {
+              "glyph": "۳",
+              "value": 3,
+              "name": "Extended Arabic-Indic digit 3"
+            },
+            {
+              "glyph": "۴",
+              "value": 4,
+              "name": "Extended Arabic-Indic digit 4"
+            },
+            {
+              "glyph": "۵",
+              "value": 5,
+              "name": "Extended Arabic-Indic digit 5"
+            },
+            {
+              "glyph": "۶",
+              "value": 6,
+              "name": "Extended Arabic-Indic digit 6"
+            },
+            {
+              "glyph": "۷",
+              "value": 7,
+              "name": "Extended Arabic-Indic digit 7"
+            },
+            {
+              "glyph": "۸",
+              "value": 8,
+              "name": "Extended Arabic-Indic digit 8"
+            },
+            {
+              "glyph": "۹",
+              "value": 9,
+              "name": "Extended Arabic-Indic digit 9"
+            }
+          ],
+          "composition": "Decimal place value, most significant digit first, read left to right inside right-to-left text. ۴ ۵ ۶ have Persian shapes that differ from Arabic ٤ ٥ ٦.",
+          "examples": [
+            {
+              "written": "۱۴",
+              "value": 14,
+              "how": "۱ ten, ۴ units"
+            },
+            {
+              "written": "۱۴۰۵",
+              "value": 1405,
+              "how": "the Solar Hijri year 1405"
+            },
+            {
+              "written": "۲۰۲۶",
+              "value": 2026,
+              "how": "two thousands, two tens, six units"
+            }
+          ]
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "،",
+            "unicode": [
+              "ARABIC COMMA"
+            ],
+            "use": "Comma."
+          },
+          {
+            "mark": "؟",
+            "unicode": [
+              "ARABIC QUESTION MARK"
+            ],
+            "use": "Question mark."
+          },
+          {
+            "mark": "«»",
+            "unicode": [
+              "LEFT-POINTING DOUBLE ANGLE QUOTATION MARK",
+              "RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK"
+            ],
+            "use": "Quotation marks."
+          },
+          {
+            "mark": "‌",
+            "unicode": [
+              "ZERO WIDTH NON-JOINER"
+            ],
+            "use": "Half-space (nim-fâsele): keeps the parts of a word apart without a full space, as in می‌روم.",
+            "display": "ZWNJ"
+          }
+        ],
+        "spacing": "Prefixes such as می and suffixes such as ها are separated from the stem by the half-space, not a full space, so the word stays one unit.",
+        "examples": [
+          {
+            "text": "می‌روم",
+            "gloss": "I go (mi-ravam, with a half-space after mi)"
+          },
+          {
+            "text": "کتاب‌ها",
+            "gloss": "books (ketâb-hâ, with a half-space before hâ)"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "The Solar Hijri calendar (law of 1925): the year begins at Nowruz, the spring equinox; months 1-6 have 31 days, 7-11 have 30, the twelfth 29 or 30. Written day, month, year in words, or year/month/day in figures.",
+        "examples": [
+          {
+            "written": "۱ فروردین ۱۴۰۵",
+            "reading": "yekom-e farvardin-e 1405",
+            "gloss": "1 Farvardin 1405, Nowruz (March 2026)"
+          },
+          {
+            "written": "۱۴۰۵/۰۱/۰۱",
+            "reading": "year/month/day",
+            "gloss": "1 Farvardin 1405"
+          }
+        ]
+      },
+      "sources": [
+        "Iranian calendar law of 11 Farvardin 1304 SH (31 March 1925)",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Arabic (U+0600-U+06FF), digits U+06F0-U+06F9"
+      ]
+    },
+    {
+      "id": "syriac",
+      "title": "Syriac",
+      "scripts": [
+        "syriac"
+      ],
+      "numerals": [
+        {
+          "system": "Syriac alphabetic numerals",
+          "kind": "additive",
+          "direction": "rtl",
+          "signs": [
+            {
+              "glyph": "ܐ",
+              "value": 1,
+              "name": "ʾālap"
+            },
+            {
+              "glyph": "ܒ",
+              "value": 2,
+              "name": "bēt"
+            },
+            {
+              "glyph": "ܓ",
+              "value": 3,
+              "name": "gāmal"
+            },
+            {
+              "glyph": "ܕ",
+              "value": 4,
+              "name": "dālat"
+            },
+            {
+              "glyph": "ܗ",
+              "value": 5,
+              "name": "hē"
+            },
+            {
+              "glyph": "ܘ",
+              "value": 6,
+              "name": "waw"
+            },
+            {
+              "glyph": "ܙ",
+              "value": 7,
+              "name": "zayn"
+            },
+            {
+              "glyph": "ܚ",
+              "value": 8,
+              "name": "ḥēt"
+            },
+            {
+              "glyph": "ܛ",
+              "value": 9,
+              "name": "ṭēt"
+            },
+            {
+              "glyph": "ܝ",
+              "value": 10,
+              "name": "yōd"
+            },
+            {
+              "glyph": "ܟ",
+              "value": 20,
+              "name": "kāp"
+            },
+            {
+              "glyph": "ܠ",
+              "value": 30,
+              "name": "lāmad"
+            },
+            {
+              "glyph": "ܡ",
+              "value": 40,
+              "name": "mim"
+            },
+            {
+              "glyph": "ܢ",
+              "value": 50,
+              "name": "nun"
+            },
+            {
+              "glyph": "ܣ",
+              "value": 60,
+              "name": "semkat"
+            },
+            {
+              "glyph": "ܥ",
+              "value": 70,
+              "name": "ʿē"
+            },
+            {
+              "glyph": "ܦ",
+              "value": 80,
+              "name": "pē"
+            },
+            {
+              "glyph": "ܨ",
+              "value": 90,
+              "name": "ṣādē"
+            },
+            {
+              "glyph": "ܩ",
+              "value": 100,
+              "name": "qop"
+            },
+            {
+              "glyph": "ܪ",
+              "value": 200,
+              "name": "rēš"
+            },
+            {
+              "glyph": "ܫ",
+              "value": 300,
+              "name": "šin"
+            },
+            {
+              "glyph": "ܬ",
+              "value": 400,
+              "name": "taw"
+            }
+          ],
+          "composition": "The 22 letters take the same values as their Hebrew counterparts: units, tens, and 100-400. Written right to left, largest first, and added. Manuscripts mark a numeral with a line over it.",
+          "examples": [
+            {
+              "written": "ܝܕ",
+              "value": 14,
+              "how": "ܝ 10 + ܕ 4"
+            },
+            {
+              "written": "ܬܝܐ",
+              "value": 411,
+              "how": "ܬ 400 + ܝ 10 + ܐ 1"
+            }
+          ]
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "܀",
+            "unicode": [
+              "SYRIAC END OF PARAGRAPH"
+            ],
+            "use": "Ends a paragraph or section."
+          },
+          {
+            "mark": "܁",
+            "unicode": [
+              "SYRIAC SUPRALINEAR FULL STOP"
+            ],
+            "use": "A point above the line: a pause."
+          },
+          {
+            "mark": "܂",
+            "unicode": [
+              "SYRIAC SUBLINEAR FULL STOP"
+            ],
+            "use": "A point below the line: a pause."
+          }
+        ],
+        "spacing": "Words spaced; letters join as in Arabic, and the eight right-joining letters break the join inside a word.",
+        "examples": [
+          {
+            "text": "ܫܠܡܐ ܀",
+            "gloss": "šlāmā (peace), then the end-of-paragraph mark"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Manuscripts and inscriptions date by the Seleucid era, the year of the Greeks (ܕܝܘܢܝܐ, d-yawnāyē), which began in 312/311 BC: subtract 311 (312 for October-December) to get the year AD.",
+        "examples": [
+          {
+            "written": "ܬܝܐ ܕܝܘܢܝܐ",
+            "reading": "411 d-yawnāyē",
+            "gloss": "year 411 of the Greeks, about AD 100"
+          }
+        ]
+      },
+      "sources": [
+        "Theodor Nöldeke, Compendious Syriac Grammar, trans. James A. Crichton (London: Williams & Norgate, 1904): the letters as numerals",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Syriac (U+0700-U+074F)"
+      ]
+    },
+    {
+      "id": "coptic",
+      "title": "Coptic",
+      "scripts": [
+        "coptic"
+      ],
+      "numerals": [
+        {
+          "system": "Coptic alphabetic numerals",
+          "kind": "additive",
+          "signs": [
+            {
+              "glyph": "ⲁ",
+              "value": 1,
+              "name": "alpha"
+            },
+            {
+              "glyph": "ⲃ",
+              "value": 2,
+              "name": "beta (vida)"
+            },
+            {
+              "glyph": "ⲅ",
+              "value": 3,
+              "name": "gamma"
+            },
+            {
+              "glyph": "ⲇ",
+              "value": 4,
+              "name": "delta (dalda)"
+            },
+            {
+              "glyph": "ⲉ",
+              "value": 5,
+              "name": "ei"
+            },
+            {
+              "glyph": "ⲋ",
+              "value": 6,
+              "name": "sou"
+            },
+            {
+              "glyph": "ⲍ",
+              "value": 7,
+              "name": "zeta (zata)"
+            },
+            {
+              "glyph": "ⲏ",
+              "value": 8,
+              "name": "eta (hate)"
+            },
+            {
+              "glyph": "ⲑ",
+              "value": 9,
+              "name": "theta (thethe)"
+            },
+            {
+              "glyph": "ⲓ",
+              "value": 10,
+              "name": "iota (iauda)"
+            },
+            {
+              "glyph": "ⲕ",
+              "value": 20,
+              "name": "kappa"
+            },
+            {
+              "glyph": "ⲗ",
+              "value": 30,
+              "name": "lambda (laula)"
+            },
+            {
+              "glyph": "ⲙ",
+              "value": 40,
+              "name": "mi"
+            },
+            {
+              "glyph": "ⲛ",
+              "value": 50,
+              "name": "ni"
+            },
+            {
+              "glyph": "ⲝ",
+              "value": 60,
+              "name": "ksi"
+            },
+            {
+              "glyph": "ⲟ",
+              "value": 70,
+              "name": "o"
+            },
+            {
+              "glyph": "ⲡ",
+              "value": 80,
+              "name": "pi"
+            },
+            {
+              "glyph": "ϥ",
+              "value": 90,
+              "name": "fai"
+            },
+            {
+              "glyph": "ⲣ",
+              "value": 100,
+              "name": "ro"
+            },
+            {
+              "glyph": "ⲥ",
+              "value": 200,
+              "name": "sima"
+            },
+            {
+              "glyph": "ⲧ",
+              "value": 300,
+              "name": "tau"
+            },
+            {
+              "glyph": "ⲩ",
+              "value": 400,
+              "name": "upsilon (he)"
+            },
+            {
+              "glyph": "ⲫ",
+              "value": 500,
+              "name": "phi"
+            },
+            {
+              "glyph": "ⲭ",
+              "value": 600,
+              "name": "khi"
+            },
+            {
+              "glyph": "ⲯ",
+              "value": 700,
+              "name": "psi"
+            },
+            {
+              "glyph": "ⲱ",
+              "value": 800,
+              "name": "ō (oou)"
+            }
+          ],
+          "composition": "The Greek system: units, tens and hundreds by letter, with sou (ⲋ) for 6 and fai (ϥ) for 90. Largest first, added. Manuscripts draw a stroke over the number. Here it is left off so the letters are plain to read.",
+          "examples": [
+            {
+              "written": "ⲓⲇ",
+              "value": 14,
+              "how": "ⲓ 10 + ⲇ 4"
+            },
+            {
+              "written": "ⲣⲕ",
+              "value": 120,
+              "how": "ⲣ 100 + ⲕ 20"
+            },
+            {
+              "written": "ϥⲋ",
+              "value": 96,
+              "how": "ϥ 90 + ⲋ 6"
+            }
+          ]
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "·",
+            "unicode": [
+              "MIDDLE DOT"
+            ],
+            "use": "Raised point: the commonest pause mark in manuscripts."
+          },
+          {
+            "mark": "⳾",
+            "unicode": [
+              "COPTIC FULL STOP"
+            ],
+            "use": "Coptic full stop."
+          },
+          {
+            "mark": "⳿",
+            "unicode": [
+              "COPTIC MORPHOLOGICAL DIVIDER"
+            ],
+            "use": "Divides morphological units in editions."
+          }
+        ],
+        "spacing": "Manuscripts run words together; modern editions divide by bound groups (a noun with its article and prefixes is written as one unit).",
+        "examples": [
+          {
+            "text": "ϩⲛ ⲧⲉϩⲟⲩⲉⲓⲧⲉ",
+            "gloss": "in the beginning (Sahidic, John 1:1; the stroke over ⲛ is left off)"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "The Era of the Martyrs (Anno Martyrum, AM) counts from AD 284: year AM = AD - 284 from 1 Thout (11 September, or 12 September before a Gregorian leap year) to 31 December, AD - 283 before that.",
+        "examples": [
+          {
+            "written": "AM 1743",
+            "reading": "Anno Martyrum 1743",
+            "gloss": "from 11 September 2026 to September 2027"
+          }
+        ]
+      },
+      "sources": [
+        "Bentley Layton, A Coptic Grammar, 3rd ed. (Wiesbaden: Harrassowitz, 2011): numerals",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Coptic (U+2C80-U+2CFF)"
+      ]
+    },
+    {
+      "id": "phoenician",
+      "title": "Phoenician",
+      "scripts": [
+        "phoenician"
+      ],
+      "numerals": [
+        {
+          "system": "Phoenician numerals",
+          "kind": "additive",
+          "direction": "rtl",
+          "signs": [
+            {
+              "glyph": "𐤖",
+              "value": 1,
+              "name": "one (vertical stroke)"
+            },
+            {
+              "glyph": "𐤚",
+              "value": 2,
+              "name": "two"
+            },
+            {
+              "glyph": "𐤛",
+              "value": 3,
+              "name": "three"
+            },
+            {
+              "glyph": "𐤗",
+              "value": 10,
+              "name": "ten"
+            },
+            {
+              "glyph": "𐤘",
+              "value": 20,
+              "name": "twenty"
+            },
+            {
+              "glyph": "𐤙",
+              "value": 100,
+              "name": "hundred"
+            }
+          ],
+          "composition": "Separate number signs, not letters. Written right to left, largest first, and added: tens are built from 20s and a 10.",
+          "examples": [
+            {
+              "written": "𐤘𐤖",
+              "value": 21,
+              "how": "𐤘 20 + 𐤖 1"
+            },
+            {
+              "written": "𐤘𐤗",
+              "value": 30,
+              "how": "𐤘 20 + 𐤗 10"
+            },
+            {
+              "written": "𐤘𐤗𐤛",
+              "value": 33,
+              "how": "𐤘 20 + 𐤗 10 + 𐤛 3"
+            }
+          ]
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "𐤟",
+            "unicode": [
+              "PHOENICIAN WORD SEPARATOR"
+            ],
+            "use": "Word divider: a dot or short stroke between words; many inscriptions leave it out."
+          }
+        ],
+        "spacing": "No spaces: words run on or are divided by the separator.",
+        "examples": [
+          {
+            "text": "𐤁𐤉𐤓𐤇𐤟𐤁𐤋",
+            "gloss": "byrḥ bl, in the month Bul, with a word separator"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Inscriptions date by month and the year of the king's reign.",
+        "examples": [
+          {
+            "written": "𐤁𐤉𐤓𐤇 𐤁𐤋 𐤁𐤔𐤍𐤕 𐤏𐤎𐤓 𐤅𐤀𐤓𐤁𐤏",
+            "reading": "byrḥ bl bšnt ʿsr wʾrbʿ",
+            "gloss": "in the month Bul, in the year ten and four (the opening of the Eshmunazar II sarcophagus, KAI 14)"
+          }
+        ]
+      },
+      "sources": [
+        "H. Donner and W. Röllig, Kanaanäische und aramäische Inschriften (Wiesbaden: Harrassowitz, 1962-64), no. 14",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Phoenician (U+10900-U+1091F)"
+      ]
+    },
+    {
+      "id": "elder-futhark",
+      "title": "Runic (Elder Futhark)",
+      "scripts": [
+        "elder-futhark"
+      ],
+      "numerals": [
+        {
+          "system": "Golden numbers of the medieval runic calendars",
+          "kind": "additive",
+          "signs": [
+            {
+              "glyph": "ᛮ",
+              "value": 17,
+              "name": "arlaug"
+            },
+            {
+              "glyph": "ᛯ",
+              "value": 18,
+              "name": "tvimadur"
+            },
+            {
+              "glyph": "ᛰ",
+              "value": 19,
+              "name": "belgthor"
+            }
+          ],
+          "composition": "Elder Futhark inscriptions have no numeral signs: numbers are spelled out. Medieval Scandinavian runic calendars (Younger Futhark era) mark the 19-year lunar cycle with golden numbers. 1-16 are the sixteen Younger Futhark runes in order, and three extra symbols stand for 17, 18 and 19.",
+          "examples": [
+            {
+              "written": "ᛮ",
+              "value": 17,
+              "how": "arlaug, the seventeenth golden number"
+            },
+            {
+              "written": "ᛰ",
+              "value": 19,
+              "how": "belgthor, the nineteenth"
+            }
+          ]
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "᛫",
+            "unicode": [
+              "RUNIC SINGLE PUNCTUATION"
+            ],
+            "use": "One point between words."
+          },
+          {
+            "mark": "᛬",
+            "unicode": [
+              "RUNIC MULTIPLE PUNCTUATION"
+            ],
+            "use": "Two or more stacked points between words."
+          },
+          {
+            "mark": "᛭",
+            "unicode": [
+              "RUNIC CROSS PUNCTUATION"
+            ],
+            "use": "A cross between words or sections."
+          }
+        ],
+        "spacing": "Words are run together or divided by points; there are no spaces.",
+        "examples": [
+          {
+            "text": "ᛖᚲ᛬ᚺᛚᛖᚹᚨᚷᚨᛊᛏᛁᛉ᛬ᚺᛟᛚᛏᛁᛃᚨᛉ᛬ᚺᛟᚱᚾᚨ᛬ᛏᚨᚹᛁᛞᛟ",
+            "gloss": "ek hlewagastiz holtijaz horna tawido: I, Hlewagastiz son of Holt, made the horn (Gallehus horn, c. AD 400)"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Elder Futhark inscriptions carry no dates; they are dated by archaeology and by the forms of the runes.",
+        "examples": [
+          {
+            "written": "c. AD 400",
+            "reading": "archaeological date",
+            "gloss": "the Gallehus horns, found in 1639 and 1734, stolen and melted down in 1802"
+          }
+        ]
+      },
+      "sources": [
+        "Tineke Looijenga, Texts and Contexts of the Oldest Runic Inscriptions (Leiden: Brill, 2003)",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Runic (U+16A0-U+16FF)"
+      ]
+    },
+    {
+      "id": "ogham",
+      "title": "Ogham",
+      "scripts": [
+        "ogham"
+      ],
+      "numerals": [],
+      "numerals_note": "Ogham has no numeral signs, and the inscriptions record no numbers. They are almost all memorial names.",
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "᚛",
+            "unicode": [
+              "OGHAM FEATHER MARK"
+            ],
+            "use": "Opens an inscription in the manuscript tradition and in Unicode text."
+          },
+          {
+            "mark": "᚜",
+            "unicode": [
+              "OGHAM REVERSED FEATHER MARK"
+            ],
+            "use": "Closes it."
+          },
+          {
+            "mark": " ",
+            "unicode": [
+              "OGHAM SPACE MARK"
+            ],
+            "use": "The stemline itself, used as the space between words.",
+            "display": "stemline"
+          }
+        ],
+        "spacing": "Stone inscriptions run up the edge of the stone, words unseparated; written ogham divides words with the stemline space mark.",
+        "examples": [
+          {
+            "text": "᚛ᚋᚐᚊᚔ᚜",
+            "gloss": "MAQI, (of the) son, the commonest word in the inscriptions, between feather marks"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Ogham stones are undated. They are dated (about the 4th to 7th centuries) by their language and letter forms.",
+        "examples": [
+          {
+            "written": "X MAQI Y",
+            "reading": "X son of Y",
+            "gloss": "the memorial formula that stands in place of any date"
+          }
+        ]
+      },
+      "sources": [
+        "Damian McManus, A Guide to Ogam (Maynooth: An Sagart, 1991)",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Ogham (U+1680-U+169F)"
+      ]
+    },
+    {
+      "id": "devanagari",
+      "title": "Devanagari",
+      "scripts": [
+        "devanagari"
+      ],
+      "numerals": [
+        {
+          "system": "Devanagari digits",
+          "kind": "positional",
+          "signs": [
+            {
+              "glyph": "०",
+              "value": 0,
+              "name": "Devanagari digit 0"
+            },
+            {
+              "glyph": "१",
+              "value": 1,
+              "name": "Devanagari digit 1"
+            },
+            {
+              "glyph": "२",
+              "value": 2,
+              "name": "Devanagari digit 2"
+            },
+            {
+              "glyph": "३",
+              "value": 3,
+              "name": "Devanagari digit 3"
+            },
+            {
+              "glyph": "४",
+              "value": 4,
+              "name": "Devanagari digit 4"
+            },
+            {
+              "glyph": "५",
+              "value": 5,
+              "name": "Devanagari digit 5"
+            },
+            {
+              "glyph": "६",
+              "value": 6,
+              "name": "Devanagari digit 6"
+            },
+            {
+              "glyph": "७",
+              "value": 7,
+              "name": "Devanagari digit 7"
+            },
+            {
+              "glyph": "८",
+              "value": 8,
+              "name": "Devanagari digit 8"
+            },
+            {
+              "glyph": "९",
+              "value": 9,
+              "name": "Devanagari digit 9"
+            }
+          ],
+          "composition": "Decimal place value with zero, the system that reached Europe as the Hindu-Arabic numerals. Most significant digit first.",
+          "examples": [
+            {
+              "written": "१४",
+              "value": 14,
+              "how": "१ ten, ४ units"
+            },
+            {
+              "written": "२०२६",
+              "value": 2026,
+              "how": "two thousands, two tens, six units"
+            },
+            {
+              "written": "२०८३",
+              "value": 2083,
+              "how": "the Vikram Samvat year 2083"
+            }
+          ],
+          "modern": "Hindi print uses both Devanagari and Western digits; Indian grouping writes 1,00,000 (one lakh)."
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "।",
+            "unicode": [
+              "DEVANAGARI DANDA"
+            ],
+            "use": "Danda: full stop; in verse, the end of a half-verse."
+          },
+          {
+            "mark": "॥",
+            "unicode": [
+              "DEVANAGARI DOUBLE DANDA"
+            ],
+            "use": "Double danda: end of a verse, often around its number."
+          },
+          {
+            "mark": "॰",
+            "unicode": [
+              "DEVANAGARI ABBREVIATION SIGN"
+            ],
+            "use": "Abbreviation point: डॉ॰ (Dr)."
+          }
+        ],
+        "spacing": "Words spaced; the head-line runs through each word. The danda follows the last word without a space. Commas and question marks come from Latin script.",
+        "examples": [
+          {
+            "text": "यह मेरी किताब है।",
+            "gloss": "This is my book. (Hindi, danda)"
+          },
+          {
+            "text": "॥१॥",
+            "gloss": "verse 1, between double dandas"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Day, month, year: १ दिसंबर २०२६. The Vikram Samvat era runs 57 years ahead of the Gregorian (56 before its new year in spring).",
+        "examples": [
+          {
+            "written": "१ दिसंबर २०२६",
+            "reading": "ek disambar do hazār chabbīs",
+            "gloss": "1 December 2026"
+          },
+          {
+            "written": "विक्रम संवत् २०८३",
+            "reading": "vikram saṃvat 2083",
+            "gloss": "Vikram Samvat 2083 (2026-27)"
+          }
+        ]
+      },
+      "sources": [
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Devanagari (U+0900-U+097F)"
+      ]
+    },
+    {
+      "id": "bengali",
+      "title": "Bengali",
+      "scripts": [
+        "bengali"
+      ],
+      "numerals": [
+        {
+          "system": "Bengali digits",
+          "kind": "positional",
+          "signs": [
+            {
+              "glyph": "০",
+              "value": 0,
+              "name": "Bengali digit 0"
+            },
+            {
+              "glyph": "১",
+              "value": 1,
+              "name": "Bengali digit 1"
+            },
+            {
+              "glyph": "২",
+              "value": 2,
+              "name": "Bengali digit 2"
+            },
+            {
+              "glyph": "৩",
+              "value": 3,
+              "name": "Bengali digit 3"
+            },
+            {
+              "glyph": "৪",
+              "value": 4,
+              "name": "Bengali digit 4"
+            },
+            {
+              "glyph": "৫",
+              "value": 5,
+              "name": "Bengali digit 5"
+            },
+            {
+              "glyph": "৬",
+              "value": 6,
+              "name": "Bengali digit 6"
+            },
+            {
+              "glyph": "৭",
+              "value": 7,
+              "name": "Bengali digit 7"
+            },
+            {
+              "glyph": "৮",
+              "value": 8,
+              "name": "Bengali digit 8"
+            },
+            {
+              "glyph": "৯",
+              "value": 9,
+              "name": "Bengali digit 9"
+            }
+          ],
+          "composition": "Decimal place value with zero, most significant digit first. Note ৪ (4) and ৭ (7), which look like Latin 8 and 9.",
+          "examples": [
+            {
+              "written": "১৪",
+              "value": 14,
+              "how": "১ ten, ৪ units"
+            },
+            {
+              "written": "২০২৬",
+              "value": 2026,
+              "how": "two thousands, two tens, six units"
+            },
+            {
+              "written": "১৪৩৩",
+              "value": 1433,
+              "how": "the Bangla year 1433"
+            }
+          ]
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "।",
+            "unicode": [
+              "DEVANAGARI DANDA"
+            ],
+            "use": "Dari: the full stop (Bengali uses the shared danda)."
+          },
+          {
+            "mark": "৳",
+            "unicode": [
+              "BENGALI RUPEE SIGN"
+            ],
+            "use": "Taka sign: ৳১০০ is 100 taka."
+          }
+        ],
+        "spacing": "Words spaced; the head-line runs through each word; the dari follows the last word without a space.",
+        "examples": [
+          {
+            "text": "আমি বাংলায় গান গাই।",
+            "gloss": "I sing in Bengali. (dari at the end)"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Day, month, year: ১ ডিসেম্বর ২০২৬. The Bangla year (বঙ্গাব্দ) begins in mid-April (14 April in Bangladesh) and runs 593 years behind the Gregorian after it.",
+        "examples": [
+          {
+            "written": "১ ডিসেম্বর ২০২৬",
+            "reading": "ek dicembor dui hajar chhabbish",
+            "gloss": "1 December 2026"
+          },
+          {
+            "written": "১৪৩৩ বঙ্গাব্দ",
+            "reading": "1433 bôngabdô",
+            "gloss": "Bangla year 1433 (from April 2026)"
+          }
+        ]
+      },
+      "sources": [
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Bengali (U+0980-U+09FF)"
+      ]
+    },
+    {
+      "id": "tamil",
+      "title": "Tamil",
+      "scripts": [
+        "tamil"
+      ],
+      "numerals": [
+        {
+          "system": "Traditional Tamil numerals",
+          "kind": "multiplicative",
+          "signs": [
+            {
+              "glyph": "௧",
+              "value": 1,
+              "name": "Tamil digit 1"
+            },
+            {
+              "glyph": "௨",
+              "value": 2,
+              "name": "Tamil digit 2"
+            },
+            {
+              "glyph": "௩",
+              "value": 3,
+              "name": "Tamil digit 3"
+            },
+            {
+              "glyph": "௪",
+              "value": 4,
+              "name": "Tamil digit 4"
+            },
+            {
+              "glyph": "௫",
+              "value": 5,
+              "name": "Tamil digit 5"
+            },
+            {
+              "glyph": "௬",
+              "value": 6,
+              "name": "Tamil digit 6"
+            },
+            {
+              "glyph": "௭",
+              "value": 7,
+              "name": "Tamil digit 7"
+            },
+            {
+              "glyph": "௮",
+              "value": 8,
+              "name": "Tamil digit 8"
+            },
+            {
+              "glyph": "௯",
+              "value": 9,
+              "name": "Tamil digit 9"
+            },
+            {
+              "glyph": "௰",
+              "value": 10,
+              "name": "ten",
+              "multiplier": true
+            },
+            {
+              "glyph": "௱",
+              "value": 100,
+              "name": "hundred",
+              "multiplier": true
+            },
+            {
+              "glyph": "௲",
+              "value": 1000,
+              "name": "thousand",
+              "multiplier": true
+            }
+          ],
+          "composition": "Not positional: signs for 10, 100 and 1000 are multiplied by a digit written before them and the parts added, as the numbers are spoken. There was no zero in this system.",
+          "examples": [
+            {
+              "written": "௰௧",
+              "value": 11,
+              "how": "௰ 10 + ௧ 1"
+            },
+            {
+              "written": "௨௰",
+              "value": 20,
+              "how": "௨ 2 × ௰ 10"
+            },
+            {
+              "written": "௨௲௨௰௬",
+              "value": 2026,
+              "how": "௨×௲ 2000 + ௨×௰ 20 + ௬ 6"
+            }
+          ]
+        },
+        {
+          "system": "Tamil digits (positional)",
+          "kind": "positional",
+          "signs": [
+            {
+              "glyph": "௦",
+              "value": 0,
+              "name": "Tamil digit 0"
+            },
+            {
+              "glyph": "௧",
+              "value": 1,
+              "name": "Tamil digit 1"
+            },
+            {
+              "glyph": "௨",
+              "value": 2,
+              "name": "Tamil digit 2"
+            },
+            {
+              "glyph": "௩",
+              "value": 3,
+              "name": "Tamil digit 3"
+            },
+            {
+              "glyph": "௪",
+              "value": 4,
+              "name": "Tamil digit 4"
+            },
+            {
+              "glyph": "௫",
+              "value": 5,
+              "name": "Tamil digit 5"
+            },
+            {
+              "glyph": "௬",
+              "value": 6,
+              "name": "Tamil digit 6"
+            },
+            {
+              "glyph": "௭",
+              "value": 7,
+              "name": "Tamil digit 7"
+            },
+            {
+              "glyph": "௮",
+              "value": 8,
+              "name": "Tamil digit 8"
+            },
+            {
+              "glyph": "௯",
+              "value": 9,
+              "name": "Tamil digit 9"
+            }
+          ],
+          "composition": "The same digits with a zero ௦, used with place value.",
+          "examples": [
+            {
+              "written": "௨௦௨௬",
+              "value": 2026,
+              "how": "place value"
+            }
+          ],
+          "modern": "Western digits 0-9 are the everyday Tamil numerals."
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "௳",
+            "unicode": [
+              "TAMIL DAY SIGN"
+            ],
+            "use": "Day sign, used in traditional dates and accounts."
+          },
+          {
+            "mark": "௴",
+            "unicode": [
+              "TAMIL MONTH SIGN"
+            ],
+            "use": "Month sign."
+          },
+          {
+            "mark": "௵",
+            "unicode": [
+              "TAMIL YEAR SIGN"
+            ],
+            "use": "Year sign."
+          },
+          {
+            "mark": ".",
+            "unicode": [
+              "FULL STOP"
+            ],
+            "use": "Full stop: modern Tamil uses Latin-script punctuation."
+          }
+        ],
+        "spacing": "Words spaced, with Latin-script punctuation; Tamil has no danda.",
+        "examples": [
+          {
+            "text": "வணக்கம்.",
+            "gloss": "Hello. (vaṇakkam)"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Day, month, year: 1 டிசம்பர் 2026. The traditional solar calendar begins with the month Chittirai in mid-April.",
+        "examples": [
+          {
+            "written": "1 டிசம்பர் 2026",
+            "reading": "1 ṭicampar 2026",
+            "gloss": "1 December 2026"
+          }
+        ]
+      },
+      "sources": [
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Tamil (U+0B80-U+0BFF)"
+      ]
+    },
+    {
+      "id": "thai",
+      "title": "Thai",
+      "scripts": [
+        "thai"
+      ],
+      "numerals": [
+        {
+          "system": "Thai digits",
+          "kind": "positional",
+          "signs": [
+            {
+              "glyph": "๐",
+              "value": 0,
+              "name": "Thai digit 0"
+            },
+            {
+              "glyph": "๑",
+              "value": 1,
+              "name": "Thai digit 1"
+            },
+            {
+              "glyph": "๒",
+              "value": 2,
+              "name": "Thai digit 2"
+            },
+            {
+              "glyph": "๓",
+              "value": 3,
+              "name": "Thai digit 3"
+            },
+            {
+              "glyph": "๔",
+              "value": 4,
+              "name": "Thai digit 4"
+            },
+            {
+              "glyph": "๕",
+              "value": 5,
+              "name": "Thai digit 5"
+            },
+            {
+              "glyph": "๖",
+              "value": 6,
+              "name": "Thai digit 6"
+            },
+            {
+              "glyph": "๗",
+              "value": 7,
+              "name": "Thai digit 7"
+            },
+            {
+              "glyph": "๘",
+              "value": 8,
+              "name": "Thai digit 8"
+            },
+            {
+              "glyph": "๙",
+              "value": 9,
+              "name": "Thai digit 9"
+            }
+          ],
+          "composition": "Decimal place value with zero, most significant digit first.",
+          "examples": [
+            {
+              "written": "๑๔",
+              "value": 14,
+              "how": "๑ ten, ๔ units"
+            },
+            {
+              "written": "๒๕๖๙",
+              "value": 2569,
+              "how": "the Buddhist Era year 2569 (AD 2026)"
+            }
+          ],
+          "modern": "Western digits are more common in everyday print; Thai digits appear in official documents."
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "ฯ",
+            "unicode": [
+              "THAI CHARACTER PAIYANNOI"
+            ],
+            "use": "Abbreviation: กรุงเทพฯ for the full name of Bangkok."
+          },
+          {
+            "mark": "ๆ",
+            "unicode": [
+              "THAI CHARACTER MAIYAMOK"
+            ],
+            "use": "Repeat the word before: เด็กๆ (children)."
+          },
+          {
+            "mark": "๏",
+            "unicode": [
+              "THAI CHARACTER FONGMAN"
+            ],
+            "use": "Opens a verse or section in old texts."
+          },
+          {
+            "mark": "๚",
+            "unicode": [
+              "THAI CHARACTER ANGKHANKHU"
+            ],
+            "use": "Ends a section in old texts."
+          }
+        ],
+        "spacing": "No spaces between words. A space marks the end of a clause or sentence, where English would put a comma or full stop.",
+        "examples": [
+          {
+            "text": "เด็กๆ เล่นกัน",
+            "gloss": "The children play together (maiyamok, then a space as the clause break)"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Day, month, Buddhist Era year (BE = AD + 543), often with พ.ศ. (phutthasakkarat).",
+        "examples": [
+          {
+            "written": "๑ ธันวาคม ๒๕๖๙",
+            "reading": "nueng thanwakhom 2569",
+            "gloss": "1 December 2569 BE = 1 December 2026"
+          },
+          {
+            "written": "พ.ศ. ๒๕๖๙",
+            "reading": "pho so 2569",
+            "gloss": "BE 2569"
+          }
+        ]
+      },
+      "sources": [
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Thai (U+0E00-U+0E7F)"
+      ]
+    },
+    {
+      "id": "tibetan",
+      "title": "Tibetan",
+      "scripts": [
+        "tibetan"
+      ],
+      "numerals": [
+        {
+          "system": "Tibetan digits",
+          "kind": "positional",
+          "signs": [
+            {
+              "glyph": "༠",
+              "value": 0,
+              "name": "Tibetan digit 0"
+            },
+            {
+              "glyph": "༡",
+              "value": 1,
+              "name": "Tibetan digit 1"
+            },
+            {
+              "glyph": "༢",
+              "value": 2,
+              "name": "Tibetan digit 2"
+            },
+            {
+              "glyph": "༣",
+              "value": 3,
+              "name": "Tibetan digit 3"
+            },
+            {
+              "glyph": "༤",
+              "value": 4,
+              "name": "Tibetan digit 4"
+            },
+            {
+              "glyph": "༥",
+              "value": 5,
+              "name": "Tibetan digit 5"
+            },
+            {
+              "glyph": "༦",
+              "value": 6,
+              "name": "Tibetan digit 6"
+            },
+            {
+              "glyph": "༧",
+              "value": 7,
+              "name": "Tibetan digit 7"
+            },
+            {
+              "glyph": "༨",
+              "value": 8,
+              "name": "Tibetan digit 8"
+            },
+            {
+              "glyph": "༩",
+              "value": 9,
+              "name": "Tibetan digit 9"
+            }
+          ],
+          "composition": "Decimal place value with zero, most significant digit first.",
+          "examples": [
+            {
+              "written": "༡༤",
+              "value": 14,
+              "how": "༡ ten, ༤ units"
+            },
+            {
+              "written": "༢༠༢༦",
+              "value": 2026,
+              "how": "two thousands, two tens, six units"
+            }
+          ]
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "་",
+            "unicode": [
+              "TIBETAN MARK INTERSYLLABIC TSHEG"
+            ],
+            "use": "Tsheg: the point after every syllable."
+          },
+          {
+            "mark": "།",
+            "unicode": [
+              "TIBETAN MARK SHAD"
+            ],
+            "use": "Shad: ends a clause or sentence."
+          },
+          {
+            "mark": "༎",
+            "unicode": [
+              "TIBETAN MARK NYIS SHAD"
+            ],
+            "use": "Double shad: ends a section."
+          },
+          {
+            "mark": "༄༅",
+            "unicode": [
+              "TIBETAN MARK INITIAL YIG MGO MDUN MA",
+              "TIBETAN MARK CLOSING YIG MGO SGAB MA"
+            ],
+            "use": "Head marks at the start of a text or page."
+          }
+        ],
+        "spacing": "No spaces between words: the tsheg separates syllables. The tsheg before a shad is dropped, except after ང.",
+        "examples": [
+          {
+            "text": "བཀྲ་ཤིས་བདེ་ལེགས།",
+            "gloss": "bkra shis bde legs, good fortune and well-being (tsheg after each syllable, shad at the end)"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Gregorian dates are written with སྤྱི་ལོ (spyi lo, common-era year) before the year. The Tibetan calendar names years in 60-year cycles of elements and animals.",
+        "examples": [
+          {
+            "written": "སྤྱི་ལོ་༢༠༢༦",
+            "reading": "spyi lo 2026",
+            "gloss": "the year 2026 CE"
+          }
+        ]
+      },
+      "sources": [
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Tibetan (U+0F00-U+0FFF)"
+      ]
+    },
+    {
+      "id": "hangul",
+      "title": "Korean (Hangul)",
+      "scripts": [
+        "hangul"
+      ],
+      "numerals": [
+        {
+          "system": "Sino-Korean numbers",
+          "kind": "multiplicative",
+          "signs": [
+            {
+              "glyph": "일",
+              "value": 1,
+              "name": "il"
+            },
+            {
+              "glyph": "이",
+              "value": 2,
+              "name": "i"
+            },
+            {
+              "glyph": "삼",
+              "value": 3,
+              "name": "sam"
+            },
+            {
+              "glyph": "사",
+              "value": 4,
+              "name": "sa"
+            },
+            {
+              "glyph": "오",
+              "value": 5,
+              "name": "o"
+            },
+            {
+              "glyph": "육",
+              "value": 6,
+              "name": "yuk"
+            },
+            {
+              "glyph": "칠",
+              "value": 7,
+              "name": "chil"
+            },
+            {
+              "glyph": "팔",
+              "value": 8,
+              "name": "pal"
+            },
+            {
+              "glyph": "구",
+              "value": 9,
+              "name": "gu"
+            },
+            {
+              "glyph": "십",
+              "value": 10,
+              "name": "sip",
+              "multiplier": true
+            },
+            {
+              "glyph": "백",
+              "value": 100,
+              "name": "baek",
+              "multiplier": true
+            },
+            {
+              "glyph": "천",
+              "value": 1000,
+              "name": "cheon",
+              "multiplier": true
+            },
+            {
+              "glyph": "만",
+              "value": 10000,
+              "name": "man",
+              "multiplier": true
+            }
+          ],
+          "composition": "Number words from Chinese, built like the Chinese numerals: a digit before 십, 백, 천 or 만 multiplies it, and the parts are added. A bare 십/백/천 means one of it. Used for dates, money, minutes and counting in general; figures are written with Western digits.",
+          "examples": [
+            {
+              "written": "십이",
+              "value": 12,
+              "how": "십 10 + 이 2"
+            },
+            {
+              "written": "삼십일",
+              "value": 31,
+              "how": "삼×십 30 + 일 1"
+            },
+            {
+              "written": "이천이십육",
+              "value": 2026,
+              "how": "이×천 2000 + 이×십 20 + 육 6"
+            }
+          ]
+        },
+        {
+          "system": "Native Korean numbers (1-10)",
+          "kind": "words",
+          "signs": [
+            {
+              "glyph": "하나",
+              "value": 1,
+              "name": "hana"
+            },
+            {
+              "glyph": "둘",
+              "value": 2,
+              "name": "dul"
+            },
+            {
+              "glyph": "셋",
+              "value": 3,
+              "name": "set"
+            },
+            {
+              "glyph": "넷",
+              "value": 4,
+              "name": "net"
+            },
+            {
+              "glyph": "다섯",
+              "value": 5,
+              "name": "daseot"
+            },
+            {
+              "glyph": "여섯",
+              "value": 6,
+              "name": "yeoseot"
+            },
+            {
+              "glyph": "일곱",
+              "value": 7,
+              "name": "ilgop"
+            },
+            {
+              "glyph": "여덟",
+              "value": 8,
+              "name": "yeodeol"
+            },
+            {
+              "glyph": "아홉",
+              "value": 9,
+              "name": "ahop"
+            },
+            {
+              "glyph": "열",
+              "value": 10,
+              "name": "yeol"
+            }
+          ],
+          "composition": "Used for counting things and hours, up to 99.",
+          "examples": [
+            {
+              "written": "다섯",
+              "value": 5,
+              "how": "daseot"
+            }
+          ]
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": ".",
+            "unicode": [
+              "FULL STOP"
+            ],
+            "use": "Full stop."
+          },
+          {
+            "mark": ",",
+            "unicode": [
+              "COMMA"
+            ],
+            "use": "Comma."
+          },
+          {
+            "mark": "?",
+            "unicode": [
+              "QUESTION MARK"
+            ],
+            "use": "Question mark."
+          }
+        ],
+        "spacing": "Words are spaced (띄어쓰기), and particles and endings attach to the word before them with no space. The punctuation is Latin-script punctuation.",
+        "examples": [
+          {
+            "text": "나는 학교에 간다.",
+            "gloss": "I go to school. (the particles 는 and 에 attach to their nouns)"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Year, month, day, each followed by its counter: 년 (year), 월 (month), 일 (day). Read with Sino-Korean numbers; 6월 is 유월 and 10월 is 시월.",
+        "examples": [
+          {
+            "written": "2026년 12월 1일",
+            "reading": "icheon-isimyuk nyeon sibi-wol il-il",
+            "gloss": "1 December 2026"
+          },
+          {
+            "written": "10월 9일",
+            "reading": "siwol guil",
+            "gloss": "9 October, Hangul Day"
+          }
+        ]
+      },
+      "sources": [
+        "한글 맞춤법 (Hangeul Orthography), Ministry of Education notice 88-1 (1988), with its appendix on punctuation",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Hangul Syllables (U+AC00-U+D7AF)"
+      ]
+    },
+    {
+      "id": "japanese",
+      "title": "Japanese (kana and kanji)",
+      "scripts": [
+        "hiragana",
+        "katakana"
+      ],
+      "numerals": [
+        {
+          "system": "Kanji numerals",
+          "kind": "multiplicative",
+          "signs": [
+            {
+              "glyph": "〇",
+              "value": 0,
+              "name": "líng / rei (zero)"
+            },
+            {
+              "glyph": "一",
+              "value": 1,
+              "name": "yī / ichi"
+            },
+            {
+              "glyph": "二",
+              "value": 2,
+              "name": "èr / ni"
+            },
+            {
+              "glyph": "三",
+              "value": 3,
+              "name": "sān / san"
+            },
+            {
+              "glyph": "四",
+              "value": 4,
+              "name": "sì / shi, yon"
+            },
+            {
+              "glyph": "五",
+              "value": 5,
+              "name": "wǔ / go"
+            },
+            {
+              "glyph": "六",
+              "value": 6,
+              "name": "liù / roku"
+            },
+            {
+              "glyph": "七",
+              "value": 7,
+              "name": "qī / shichi, nana"
+            },
+            {
+              "glyph": "八",
+              "value": 8,
+              "name": "bā / hachi"
+            },
+            {
+              "glyph": "九",
+              "value": 9,
+              "name": "jiǔ / kyū, ku"
+            },
+            {
+              "glyph": "十",
+              "value": 10,
+              "name": "shí / jū",
+              "multiplier": true
+            },
+            {
+              "glyph": "百",
+              "value": 100,
+              "name": "bǎi / hyaku",
+              "multiplier": true
+            },
+            {
+              "glyph": "千",
+              "value": 1000,
+              "name": "qiān / sen",
+              "multiplier": true
+            },
+            {
+              "glyph": "万",
+              "value": 10000,
+              "name": "wàn / man",
+              "multiplier": true
+            }
+          ],
+          "composition": "A digit before 十, 百, 千 or 万 multiplies it, and the parts are added; a bare 十/百/千 means one of it. Japanese leaves gaps unmarked (二千二十六), and groups large numbers by 万 (10,000). In vertical text, and for years, digits may also be written one by one with 〇: 二〇二六.",
+          "examples": [
+            {
+              "written": "十二",
+              "value": 12,
+              "how": "十 10 + 二 2"
+            },
+            {
+              "written": "三十一",
+              "value": 31,
+              "how": "三×十 30 + 一 1"
+            },
+            {
+              "written": "二千二十六",
+              "value": 2026,
+              "how": "二×千 2000 + 二×十 20 + 六 6"
+            },
+            {
+              "written": "一万",
+              "value": 10000,
+              "how": "one 万"
+            }
+          ],
+          "modern": "Western digits in horizontal text; kanji numerals in vertical text, names and set phrases."
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "。",
+            "unicode": [
+              "IDEOGRAPHIC FULL STOP"
+            ],
+            "use": "Full stop (maru)."
+          },
+          {
+            "mark": "、",
+            "unicode": [
+              "IDEOGRAPHIC COMMA"
+            ],
+            "use": "Comma (ten)."
+          },
+          {
+            "mark": "「」",
+            "unicode": [
+              "LEFT CORNER BRACKET",
+              "RIGHT CORNER BRACKET"
+            ],
+            "use": "Quotation marks."
+          },
+          {
+            "mark": "『』",
+            "unicode": [
+              "LEFT WHITE CORNER BRACKET",
+              "RIGHT WHITE CORNER BRACKET"
+            ],
+            "use": "Quotation inside a quotation; titles of books."
+          },
+          {
+            "mark": "・",
+            "unicode": [
+              "KATAKANA MIDDLE DOT"
+            ],
+            "use": "Separates the words of a foreign name in katakana."
+          },
+          {
+            "mark": "ー",
+            "unicode": [
+              "KATAKANA-HIRAGANA PROLONGED SOUND MARK"
+            ],
+            "use": "Lengthens the vowel before it in katakana: コーヒー (kōhī, coffee)."
+          },
+          {
+            "mark": "々",
+            "unicode": [
+              "IDEOGRAPHIC ITERATION MARK"
+            ],
+            "use": "Repeats the kanji before it: 人々."
+          }
+        ],
+        "spacing": "No spaces between words. Every character, punctuation included, takes one full square.",
+        "examples": [
+          {
+            "text": "「おはよう。」",
+            "gloss": "\"Good morning.\" (corner brackets, maru)"
+          },
+          {
+            "text": "コーヒー",
+            "gloss": "kōhī, coffee (prolonged sound mark)"
+          },
+          {
+            "text": "人々",
+            "gloss": "hitobito, people (iteration mark)"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Year, month, day with 年, 月, 日. The year may be Gregorian or counted in the imperial era: Reiwa began on 1 May 2019 (Reiwa 1), so 2026 is Reiwa 8.",
+        "examples": [
+          {
+            "written": "2026年12月1日",
+            "reading": "nisen-nijūroku-nen jūni-gatsu tsuitachi",
+            "gloss": "1 December 2026 (the first of the month is tsuitachi)"
+          },
+          {
+            "written": "令和8年12月1日",
+            "reading": "Reiwa hachi-nen jūni-gatsu tsuitachi",
+            "gloss": "1 December, Reiwa 8 = 2026"
+          }
+        ]
+      },
+      "sources": [
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): CJK Symbols and Punctuation (U+3000-U+303F) and Katakana (U+30A0-U+30FF)",
+        "Cabinet Order on the era name Reiwa (1 April 2019)"
+      ]
+    },
+    {
+      "id": "chinese",
+      "title": "Chinese (Hanzi and the Kangxi radicals)",
+      "scripts": [
+        "hanzi",
+        "kangxi-radicals"
+      ],
+      "numerals": [
+        {
+          "system": "Chinese numerals",
+          "kind": "multiplicative",
+          "signs": [
+            {
+              "glyph": "零",
+              "value": 0,
+              "name": "líng (zero, in running numbers)"
+            },
+            {
+              "glyph": "一",
+              "value": 1,
+              "name": "yī / ichi"
+            },
+            {
+              "glyph": "二",
+              "value": 2,
+              "name": "èr / ni"
+            },
+            {
+              "glyph": "三",
+              "value": 3,
+              "name": "sān / san"
+            },
+            {
+              "glyph": "四",
+              "value": 4,
+              "name": "sì / shi, yon"
+            },
+            {
+              "glyph": "五",
+              "value": 5,
+              "name": "wǔ / go"
+            },
+            {
+              "glyph": "六",
+              "value": 6,
+              "name": "liù / roku"
+            },
+            {
+              "glyph": "七",
+              "value": 7,
+              "name": "qī / shichi, nana"
+            },
+            {
+              "glyph": "八",
+              "value": 8,
+              "name": "bā / hachi"
+            },
+            {
+              "glyph": "九",
+              "value": 9,
+              "name": "jiǔ / kyū, ku"
+            },
+            {
+              "glyph": "十",
+              "value": 10,
+              "name": "shí / jū",
+              "multiplier": true
+            },
+            {
+              "glyph": "百",
+              "value": 100,
+              "name": "bǎi / hyaku",
+              "multiplier": true
+            },
+            {
+              "glyph": "千",
+              "value": 1000,
+              "name": "qiān / sen",
+              "multiplier": true
+            },
+            {
+              "glyph": "万",
+              "value": 10000,
+              "name": "wàn / man",
+              "multiplier": true
+            }
+          ],
+          "composition": "A digit before 十, 百, 千 or 万 multiplies it, and the parts are added; a bare 十 at the start means ten. A gap inside a number is spoken and written 零 (líng) once: 二千零二十六. Large numbers group by 万 (10,000) and 亿 (100,000,000).",
+          "examples": [
+            {
+              "written": "十二",
+              "value": 12,
+              "how": "十 10 + 二 2"
+            },
+            {
+              "written": "一百零五",
+              "value": 105,
+              "how": "一×百 100 + 零 (gap) + 五 5"
+            },
+            {
+              "written": "二千零二十六",
+              "value": 2026,
+              "how": "二×千 2000 + 零 (no hundreds) + 二×十 20 + 六 6"
+            }
+          ]
+        },
+        {
+          "system": "Financial numerals (大写, simplified)",
+          "kind": "multiplicative",
+          "signs": [
+            {
+              "glyph": "零",
+              "value": 0,
+              "name": "líng (gap)"
+            },
+            {
+              "glyph": "壹",
+              "value": 1,
+              "name": "yī"
+            },
+            {
+              "glyph": "贰",
+              "value": 2,
+              "name": "èr"
+            },
+            {
+              "glyph": "叁",
+              "value": 3,
+              "name": "sān"
+            },
+            {
+              "glyph": "肆",
+              "value": 4,
+              "name": "sì"
+            },
+            {
+              "glyph": "伍",
+              "value": 5,
+              "name": "wǔ"
+            },
+            {
+              "glyph": "陆",
+              "value": 6,
+              "name": "liù"
+            },
+            {
+              "glyph": "柒",
+              "value": 7,
+              "name": "qī"
+            },
+            {
+              "glyph": "捌",
+              "value": 8,
+              "name": "bā"
+            },
+            {
+              "glyph": "玖",
+              "value": 9,
+              "name": "jiǔ"
+            },
+            {
+              "glyph": "拾",
+              "value": 10,
+              "name": "shí",
+              "multiplier": true
+            },
+            {
+              "glyph": "佰",
+              "value": 100,
+              "name": "bǎi",
+              "multiplier": true
+            },
+            {
+              "glyph": "仟",
+              "value": 1000,
+              "name": "qiān",
+              "multiplier": true
+            }
+          ],
+          "composition": "The same structure, with complex forms that cannot be altered by adding strokes: used on cheques and contracts.",
+          "examples": [
+            {
+              "written": "贰仟零贰拾陆",
+              "value": 2026,
+              "how": "贰×仟 + 零 + 贰×拾 + 陆"
+            }
+          ]
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "。",
+            "unicode": [
+              "IDEOGRAPHIC FULL STOP"
+            ],
+            "use": "Full stop."
+          },
+          {
+            "mark": "，",
+            "unicode": [
+              "FULLWIDTH COMMA"
+            ],
+            "use": "Comma."
+          },
+          {
+            "mark": "、",
+            "unicode": [
+              "IDEOGRAPHIC COMMA"
+            ],
+            "use": "Enumeration comma, between items of a list."
+          },
+          {
+            "mark": "“”",
+            "unicode": [
+              "LEFT DOUBLE QUOTATION MARK",
+              "RIGHT DOUBLE QUOTATION MARK"
+            ],
+            "use": "Quotation marks in mainland China; 「」 in Taiwan and Hong Kong."
+          },
+          {
+            "mark": "《》",
+            "unicode": [
+              "LEFT DOUBLE ANGLE BRACKET",
+              "RIGHT DOUBLE ANGLE BRACKET"
+            ],
+            "use": "Title marks, around the names of books and works."
+          },
+          {
+            "mark": "：",
+            "unicode": [
+              "FULLWIDTH COLON"
+            ],
+            "use": "Colon."
+          }
+        ],
+        "spacing": "No spaces between words. Each character and each punctuation mark takes one full square. The ellipsis …… and the dash —— take two squares.",
+        "examples": [
+          {
+            "text": "我读了《论语》。",
+            "gloss": "I read the Analects. (title marks, full stop)"
+          },
+          {
+            "text": "苹果、香蕉和梨",
+            "gloss": "apples, bananas and pears (enumeration comma)"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Year, month, day with 年, 月, 日: 2026年12月1日. In characters, the year is read digit by digit with 〇: 二〇二六年十二月一日.",
+        "examples": [
+          {
+            "written": "2026年12月1日",
+            "reading": "èr líng èr liù nián shí'èr yuè yī rì",
+            "gloss": "1 December 2026"
+          },
+          {
+            "written": "二〇二六年十二月一日",
+            "reading": "the same date in characters",
+            "gloss": "1 December 2026"
+          }
+        ]
+      },
+      "sources": [
+        "GB/T 15834-2011 标点符号用法 (General rules for punctuation)",
+        "GB/T 15835-2011 出版物上数字用法 (Use of numbers in publications)",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): CJK Unified Ideographs and CJK Symbols and Punctuation (U+3000-U+303F)"
+      ]
+    },
+    {
+      "id": "georgian",
+      "title": "Georgian",
+      "scripts": [
+        "georgian"
+      ],
+      "numerals": [
+        {
+          "system": "Georgian alphabetic numerals",
+          "kind": "additive",
+          "signs": [
+            {
+              "glyph": "ა",
+              "value": 1,
+              "name": "ani"
+            },
+            {
+              "glyph": "ბ",
+              "value": 2,
+              "name": "bani"
+            },
+            {
+              "glyph": "გ",
+              "value": 3,
+              "name": "gani"
+            },
+            {
+              "glyph": "დ",
+              "value": 4,
+              "name": "doni"
+            },
+            {
+              "glyph": "ე",
+              "value": 5,
+              "name": "eni"
+            },
+            {
+              "glyph": "ვ",
+              "value": 6,
+              "name": "vini"
+            },
+            {
+              "glyph": "ზ",
+              "value": 7,
+              "name": "zeni"
+            },
+            {
+              "glyph": "ჱ",
+              "value": 8,
+              "name": "he"
+            },
+            {
+              "glyph": "თ",
+              "value": 9,
+              "name": "tani"
+            },
+            {
+              "glyph": "ი",
+              "value": 10,
+              "name": "ini"
+            },
+            {
+              "glyph": "კ",
+              "value": 20,
+              "name": "k'ani"
+            },
+            {
+              "glyph": "ლ",
+              "value": 30,
+              "name": "lasi"
+            },
+            {
+              "glyph": "მ",
+              "value": 40,
+              "name": "mani"
+            },
+            {
+              "glyph": "ნ",
+              "value": 50,
+              "name": "nari"
+            },
+            {
+              "glyph": "ჲ",
+              "value": 60,
+              "name": "hie"
+            },
+            {
+              "glyph": "ო",
+              "value": 70,
+              "name": "oni"
+            },
+            {
+              "glyph": "პ",
+              "value": 80,
+              "name": "p'ari"
+            },
+            {
+              "glyph": "ჟ",
+              "value": 90,
+              "name": "zhani"
+            },
+            {
+              "glyph": "რ",
+              "value": 100,
+              "name": "rae"
+            },
+            {
+              "glyph": "ს",
+              "value": 200,
+              "name": "sani"
+            },
+            {
+              "glyph": "ტ",
+              "value": 300,
+              "name": "t'ari"
+            },
+            {
+              "glyph": "ჳ",
+              "value": 400,
+              "name": "vie"
+            },
+            {
+              "glyph": "ფ",
+              "value": 500,
+              "name": "pari"
+            },
+            {
+              "glyph": "ქ",
+              "value": 600,
+              "name": "kani"
+            },
+            {
+              "glyph": "ღ",
+              "value": 700,
+              "name": "ghani"
+            },
+            {
+              "glyph": "ყ",
+              "value": 800,
+              "name": "q'ari"
+            },
+            {
+              "glyph": "შ",
+              "value": 900,
+              "name": "shini"
+            },
+            {
+              "glyph": "ჩ",
+              "value": 1000,
+              "name": "chini"
+            },
+            {
+              "glyph": "ც",
+              "value": 2000,
+              "name": "tsani"
+            },
+            {
+              "glyph": "ძ",
+              "value": 3000,
+              "name": "dzili"
+            },
+            {
+              "glyph": "წ",
+              "value": 4000,
+              "name": "ts'ili"
+            },
+            {
+              "glyph": "ჭ",
+              "value": 5000,
+              "name": "ch'ari"
+            },
+            {
+              "glyph": "ხ",
+              "value": 6000,
+              "name": "khani"
+            },
+            {
+              "glyph": "ჴ",
+              "value": 7000,
+              "name": "qar"
+            },
+            {
+              "glyph": "ჯ",
+              "value": 8000,
+              "name": "jani"
+            },
+            {
+              "glyph": "ჰ",
+              "value": 9000,
+              "name": "hae"
+            },
+            {
+              "glyph": "ჵ",
+              "value": 10000,
+              "name": "hoe"
+            }
+          ],
+          "composition": "The letters in the old order, matched to the Greek numerals, take the values 1-9, 10-90, 100-900 and 1000-10,000. The obsolete letters ჱ (8), ჲ (60), ჳ (400), ჴ (7000) and ჵ (10,000) keep their numeral places. Largest first, added.",
+          "examples": [
+            {
+              "written": "იდ",
+              "value": 14,
+              "how": "ი 10 + დ 4"
+            },
+            {
+              "written": "ცკვ",
+              "value": 2026,
+              "how": "ც 2000 + კ 20 + ვ 6"
+            }
+          ],
+          "modern": "Western digits 0-9. Note that Georgian counts in twenties: 2026 is ორი ათას ოცდაექვსი, two thousand twenty-and-six."
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "჻",
+            "unicode": [
+              "GEORGIAN PARAGRAPH SEPARATOR"
+            ],
+            "use": "Paragraph separator in old texts."
+          },
+          {
+            "mark": ".",
+            "unicode": [
+              "FULL STOP"
+            ],
+            "use": "Full stop: modern Georgian uses Latin-script punctuation."
+          },
+          {
+            "mark": ",",
+            "unicode": [
+              "COMMA"
+            ],
+            "use": "Comma."
+          }
+        ],
+        "spacing": "Words spaced. Mkhedruli has no capitals, so sentences and names start with ordinary letters.",
+        "examples": [
+          {
+            "text": "გამარჯობა!",
+            "gloss": "Hello! (gamarjoba)"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Year in the genitive (წლის, of the year), then day and month: 2026 წლის 1 დეკემბერი.",
+        "examples": [
+          {
+            "written": "2026 წლის 1 დეკემბერი",
+            "reading": "2026 ts'lis 1 dek'emberi",
+            "gloss": "1 December 2026"
+          }
+        ]
+      },
+      "sources": [
+        "Howard I. Aronson, Georgian: A Reading Grammar (Columbus, OH: Slavica, 1990)",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Georgian (U+10A0-U+10FF)"
+      ]
+    },
+    {
+      "id": "armenian",
+      "title": "Armenian",
+      "scripts": [
+        "armenian"
+      ],
+      "numerals": [
+        {
+          "system": "Armenian alphabetic numerals",
+          "kind": "additive",
+          "signs": [
+            {
+              "glyph": "Ա",
+              "value": 1,
+              "name": "ayb"
+            },
+            {
+              "glyph": "Բ",
+              "value": 2,
+              "name": "ben"
+            },
+            {
+              "glyph": "Գ",
+              "value": 3,
+              "name": "gim"
+            },
+            {
+              "glyph": "Դ",
+              "value": 4,
+              "name": "da"
+            },
+            {
+              "glyph": "Ե",
+              "value": 5,
+              "name": "ech"
+            },
+            {
+              "glyph": "Զ",
+              "value": 6,
+              "name": "za"
+            },
+            {
+              "glyph": "Է",
+              "value": 7,
+              "name": "e"
+            },
+            {
+              "glyph": "Ը",
+              "value": 8,
+              "name": "et"
+            },
+            {
+              "glyph": "Թ",
+              "value": 9,
+              "name": "to"
+            },
+            {
+              "glyph": "Ժ",
+              "value": 10,
+              "name": "zhe"
+            },
+            {
+              "glyph": "Ի",
+              "value": 20,
+              "name": "ini"
+            },
+            {
+              "glyph": "Լ",
+              "value": 30,
+              "name": "liwn"
+            },
+            {
+              "glyph": "Խ",
+              "value": 40,
+              "name": "khe"
+            },
+            {
+              "glyph": "Ծ",
+              "value": 50,
+              "name": "tsa"
+            },
+            {
+              "glyph": "Կ",
+              "value": 60,
+              "name": "ken"
+            },
+            {
+              "glyph": "Հ",
+              "value": 70,
+              "name": "ho"
+            },
+            {
+              "glyph": "Ձ",
+              "value": 80,
+              "name": "dza"
+            },
+            {
+              "glyph": "Ղ",
+              "value": 90,
+              "name": "ghat"
+            },
+            {
+              "glyph": "Ճ",
+              "value": 100,
+              "name": "che"
+            },
+            {
+              "glyph": "Մ",
+              "value": 200,
+              "name": "men"
+            },
+            {
+              "glyph": "Յ",
+              "value": 300,
+              "name": "yi"
+            },
+            {
+              "glyph": "Ն",
+              "value": 400,
+              "name": "now"
+            },
+            {
+              "glyph": "Շ",
+              "value": 500,
+              "name": "sha"
+            },
+            {
+              "glyph": "Ո",
+              "value": 600,
+              "name": "vo"
+            },
+            {
+              "glyph": "Չ",
+              "value": 700,
+              "name": "cha"
+            },
+            {
+              "glyph": "Պ",
+              "value": 800,
+              "name": "pe"
+            },
+            {
+              "glyph": "Ջ",
+              "value": 900,
+              "name": "je"
+            },
+            {
+              "glyph": "Ռ",
+              "value": 1000,
+              "name": "ra"
+            },
+            {
+              "glyph": "Ս",
+              "value": 2000,
+              "name": "se"
+            },
+            {
+              "glyph": "Վ",
+              "value": 3000,
+              "name": "vew"
+            },
+            {
+              "glyph": "Տ",
+              "value": 4000,
+              "name": "tiwn"
+            },
+            {
+              "glyph": "Ր",
+              "value": 5000,
+              "name": "re"
+            },
+            {
+              "glyph": "Ց",
+              "value": 6000,
+              "name": "tso"
+            },
+            {
+              "glyph": "Ւ",
+              "value": 7000,
+              "name": "hiwn"
+            },
+            {
+              "glyph": "Փ",
+              "value": 8000,
+              "name": "pyur"
+            },
+            {
+              "glyph": "Ք",
+              "value": 9000,
+              "name": "ke"
+            }
+          ],
+          "composition": "The 36 letters of Mesrop's alphabet in order take the values 1-9, 10-90, 100-900 and 1000-9000, written in capitals largest first and added. In manuscripts a line is drawn over the numeral.",
+          "examples": [
+            {
+              "written": "ԺԴ",
+              "value": 14,
+              "how": "Ժ 10 + Դ 4"
+            },
+            {
+              "written": "ՌՉԼԳ",
+              "value": 1733,
+              "how": "Ռ 1000 + Չ 700 + Լ 30 + Գ 3"
+            },
+            {
+              "written": "ՍԻԶ",
+              "value": 2026,
+              "how": "Ս 2000 + Ի 20 + Զ 6"
+            }
+          ],
+          "modern": "Western digits 0-9 in everyday use."
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "։",
+            "unicode": [
+              "ARMENIAN FULL STOP"
+            ],
+            "use": "Verjaket: the full stop, like a colon."
+          },
+          {
+            "mark": "՝",
+            "unicode": [
+              "ARMENIAN COMMA"
+            ],
+            "use": "But (but'): a short pause, set high after the word."
+          },
+          {
+            "mark": "՞",
+            "unicode": [
+              "ARMENIAN QUESTION MARK"
+            ],
+            "use": "Question mark, written over the stressed vowel of the questioned word."
+          },
+          {
+            "mark": "՜",
+            "unicode": [
+              "ARMENIAN EXCLAMATION MARK"
+            ],
+            "use": "Exclamation mark, over the stressed vowel."
+          },
+          {
+            "mark": "՛",
+            "unicode": [
+              "ARMENIAN EMPHASIS MARK"
+            ],
+            "use": "Emphasis mark, over the stressed vowel."
+          },
+          {
+            "mark": "֊",
+            "unicode": [
+              "ARMENIAN HYPHEN"
+            ],
+            "use": "Hyphen."
+          }
+        ],
+        "spacing": "Words spaced. The question, exclamation and emphasis marks sit on the word itself, not at the end of the sentence.",
+        "examples": [
+          {
+            "text": "Ո՞վ է։",
+            "gloss": "Who is it? (question mark over the o of ով, full stop at the end)"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Formal order is year, month in the genitive, day: 2026 թվականի դեկտեմբերի 1; թ. abbreviates թվական (year).",
+        "examples": [
+          {
+            "written": "2026 թվականի դեկտեմբերի 1",
+            "reading": "2026 tvakani dekt'emberi 1",
+            "gloss": "1 December 2026"
+          },
+          {
+            "written": "2026 թ. դեկտեմբերի 1",
+            "reading": "the same, abbreviated",
+            "gloss": "1 December 2026"
+          }
+        ]
+      },
+      "sources": [
+        "Robert W. Thomson, An Introduction to Classical Armenian (Delmar, NY: Caravan Books, 1975)",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Armenian (U+0530-U+058F)"
+      ]
+    },
+    {
+      "id": "ethiopic",
+      "title": "Ethiopic (Ge'ez)",
+      "scripts": [
+        "ethiopic"
+      ],
+      "numerals": [
+        {
+          "system": "Ge'ez numerals",
+          "kind": "multiplicative",
+          "signs": [
+            {
+              "glyph": "፩",
+              "value": 1,
+              "name": "1"
+            },
+            {
+              "glyph": "፪",
+              "value": 2,
+              "name": "2"
+            },
+            {
+              "glyph": "፫",
+              "value": 3,
+              "name": "3"
+            },
+            {
+              "glyph": "፬",
+              "value": 4,
+              "name": "4"
+            },
+            {
+              "glyph": "፭",
+              "value": 5,
+              "name": "5"
+            },
+            {
+              "glyph": "፮",
+              "value": 6,
+              "name": "6"
+            },
+            {
+              "glyph": "፯",
+              "value": 7,
+              "name": "7"
+            },
+            {
+              "glyph": "፰",
+              "value": 8,
+              "name": "8"
+            },
+            {
+              "glyph": "፱",
+              "value": 9,
+              "name": "9"
+            },
+            {
+              "glyph": "፲",
+              "value": 10,
+              "name": "10"
+            },
+            {
+              "glyph": "፳",
+              "value": 20,
+              "name": "20"
+            },
+            {
+              "glyph": "፴",
+              "value": 30,
+              "name": "30"
+            },
+            {
+              "glyph": "፵",
+              "value": 40,
+              "name": "40"
+            },
+            {
+              "glyph": "፶",
+              "value": 50,
+              "name": "50"
+            },
+            {
+              "glyph": "፷",
+              "value": 60,
+              "name": "60"
+            },
+            {
+              "glyph": "፸",
+              "value": 70,
+              "name": "70"
+            },
+            {
+              "glyph": "፹",
+              "value": 80,
+              "name": "80"
+            },
+            {
+              "glyph": "፺",
+              "value": 90,
+              "name": "90"
+            },
+            {
+              "glyph": "፻",
+              "value": 100,
+              "name": "100",
+              "multiplier": true
+            },
+            {
+              "glyph": "፼",
+              "value": 10000,
+              "name": "10,000",
+              "multiplier": true
+            }
+          ],
+          "composition": "Signs for 1-9 and 10-90, and for 100 and 10,000; no zero. Up to 99 the signs are added (፲፱ 19). A number of hundreds is written with the count of hundreds (1-99) before ፻: ፳፻ is 20 × 100 = 2000.",
+          "examples": [
+            {
+              "written": "፲፱",
+              "value": 19,
+              "how": "፲ 10 + ፱ 9"
+            },
+            {
+              "written": "፻፳",
+              "value": 120,
+              "how": "፻ 100 + ፳ 20"
+            },
+            {
+              "written": "፳፻፲፱",
+              "value": 2019,
+              "how": "፳×፻ 2000 + ፲ 10 + ፱ 9"
+            },
+            {
+              "written": "፳፻፳፮",
+              "value": 2026,
+              "how": "፳×፻ 2000 + ፳ 20 + ፮ 6"
+            }
+          ],
+          "modern": "Western digits are common in everyday Amharic print; Ge'ez numerals remain for dates and formal text."
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": "፡",
+            "unicode": [
+              "ETHIOPIC WORDSPACE"
+            ],
+            "use": "Two dots between words (now often a space)."
+          },
+          {
+            "mark": "።",
+            "unicode": [
+              "ETHIOPIC FULL STOP"
+            ],
+            "use": "Full stop: four dots."
+          },
+          {
+            "mark": "፣",
+            "unicode": [
+              "ETHIOPIC COMMA"
+            ],
+            "use": "Comma."
+          },
+          {
+            "mark": "፤",
+            "unicode": [
+              "ETHIOPIC SEMICOLON"
+            ],
+            "use": "Semicolon."
+          },
+          {
+            "mark": "፥",
+            "unicode": [
+              "ETHIOPIC COLON"
+            ],
+            "use": "Colon."
+          },
+          {
+            "mark": "፧",
+            "unicode": [
+              "ETHIOPIC QUESTION MARK"
+            ],
+            "use": "Question mark (Latin ? is also used)."
+          }
+        ],
+        "spacing": "Traditionally every word is followed by the two-dot wordspace; modern print uses a plain space and keeps the four-dot full stop.",
+        "examples": [
+          {
+            "text": "ሰላም፡ለኪ።",
+            "gloss": "Peace be to you (f.). (wordspace, full stop)"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "The Ethiopian calendar is 7 or 8 years behind the Gregorian: its year begins on 1 Meskerem (11 September, or 12 September before a Gregorian leap year). Written month, day with ቀን (day), year with ዓ.ም. (ʿamätä məḥrät, year of mercy).",
+        "examples": [
+          {
+            "written": "መስከረም ፩ ቀን ፳፻፲፱ ዓ.ም.",
+            "reading": "Mäskäräm 1 qän 2019 ʿa.m.",
+            "gloss": "1 Meskerem 2019 E.C. = 11 September 2026"
+          }
+        ]
+      },
+      "sources": [
+        "Thomas O. Lambdin, Introduction to Classical Ethiopic (Ge'ez) (Missoula, MT: Scholars Press, 1978)",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Ethiopic (U+1200-U+137F)"
+      ]
+    },
+    {
+      "id": "cherokee",
+      "title": "Cherokee",
+      "scripts": [
+        "cherokee"
+      ],
+      "numerals": [
+        {
+          "system": "Cherokee number words (1-10)",
+          "kind": "words",
+          "signs": [
+            {
+              "glyph": "ᏌᏊ",
+              "value": 1,
+              "name": "sagwu"
+            },
+            {
+              "glyph": "ᏔᎵ",
+              "value": 2,
+              "name": "tali"
+            },
+            {
+              "glyph": "ᏦᎢ",
+              "value": 3,
+              "name": "tsoi"
+            },
+            {
+              "glyph": "ᏅᎩ",
+              "value": 4,
+              "name": "nvgi"
+            },
+            {
+              "glyph": "ᎯᏍᎩ",
+              "value": 5,
+              "name": "hisgi"
+            },
+            {
+              "glyph": "ᏑᏓᎵ",
+              "value": 6,
+              "name": "sudali"
+            },
+            {
+              "glyph": "ᎦᎵᏉᎩ",
+              "value": 7,
+              "name": "galiquogi"
+            },
+            {
+              "glyph": "ᏧᏁᎳ",
+              "value": 8,
+              "name": "tsunela"
+            },
+            {
+              "glyph": "ᏐᏁᎳ",
+              "value": 9,
+              "name": "sonela"
+            },
+            {
+              "glyph": "ᏍᎪᎯ",
+              "value": 10,
+              "name": "sgohi"
+            }
+          ],
+          "composition": "Cherokee has no numeral signs in use: Sequoyah also designed numerals in the 1820s, but they were never adopted and are not in Unicode. Numbers are written with Western digits or spelled out in the syllabary.",
+          "examples": [
+            {
+              "written": "ᏦᎢ",
+              "value": 3,
+              "how": "tso-i"
+            },
+            {
+              "written": "ᏍᎪᎯ",
+              "value": 10,
+              "how": "s-go-hi"
+            }
+          ]
+        }
+      ],
+      "punctuation": {
+        "marks": [
+          {
+            "mark": ".",
+            "unicode": [
+              "FULL STOP"
+            ],
+            "use": "Full stop: Cherokee takes Latin-script punctuation."
+          },
+          {
+            "mark": ",",
+            "unicode": [
+              "COMMA"
+            ],
+            "use": "Comma."
+          }
+        ],
+        "spacing": "Words spaced, punctuated as English.",
+        "examples": [
+          {
+            "text": "ᎣᏏᏲ.",
+            "gloss": "Hello. (osiyo)"
+          }
+        ]
+      },
+      "dates": {
+        "conventions": "Dates follow English order with Western digits.",
+        "examples": [
+          {
+            "written": "12/1/2026",
+            "reading": "month/day/year",
+            "gloss": "1 December 2026"
+          }
+        ]
+      },
+      "sources": [
+        "Durbin Feeling, Cherokee-English Dictionary (Tahlequah: Cherokee Nation of Oklahoma, 1975)",
+        "The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Cherokee (U+13A0-U+13FF)"
+      ]
+    }
+  ]
+}

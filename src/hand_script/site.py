@@ -1,7 +1,8 @@
 """Static offline site: every generated sheet in one folder with a searchable index.
 
 `build_site(out, start)` writes, flat into `out`, every page the other commands
-generate from the committed data (the letter, copy, forms and family-tree sheets,
+generate from the committed data (the letter, copy, forms, family-tree and
+numerals/punctuation/dates sheets,
 both workbooks per script, one daily page per script, the exemplar glyph sheets,
 the Latin hand sheets, the concept sheets, the look-alike sheet, the atlas, the
 opening-passages sheet and the 12-week plan), and an `index.html` listing them by
@@ -41,6 +42,7 @@ KINDS: tuple[tuple[str, str], ...] = (
     ("copy", "Line-copy sheets"),
     ("forms", "Forms sheets"),
     ("family-tree", "Family tree"),
+    ("conventions", "Numerals, punctuation and dates sheets"),
     ("workbook-a4", "Workbooks, A4"),
     ("workbook-letter", "Workbooks, US Letter"),
     ("daily", "Daily copy-and-translate pages"),

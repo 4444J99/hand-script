@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Georgian (Mkhedruli) numerals, punctuation and dates</title><style>
+@page { size: A4; margin: 12mm; }
+* { box-sizing: border-box; }
+body { font-family: Helvetica, Arial, sans-serif; color: #222; margin: 0; }
+h1 { font-size: 16pt; margin: 0 0 2mm; }
+.sub { font-size: 9pt; color: #666; margin-bottom: 4mm; }
+.row { display: flex; align-items: center; border-bottom: 0.2mm solid #ddd;
+       page-break-inside: avoid; }
+.meta { width: 26mm; font-size: 8pt; line-height: 1.2; flex: none; }
+.meta b { font-size: 10pt; }
+.cells { display: flex; flex: 1; }
+.cells.rtl { flex-direction: row-reverse; }
+.cell { position: relative; width: 14mm; height: 14mm; flex: none;
+        border-left: 0.2mm solid #ccc; text-align: center;
+        font-size: 30pt; line-height: 14mm; }
+.cell i { position: absolute; left: 0; right: 0; height: 0;
+          border-top: 0.2mm solid #9bd; }
+.cell i.base { border-top: 0.35mm solid #47a; top: 10.5mm; }
+.cell i.mid { top: 6mm; border-top-style: dashed; }
+.cell i.top { top: 2mm; }
+.cell span { position: relative; color: #bbb; z-index: 1; }
+.cell.model span { color: #555; }
+.cell.blank span { color: transparent; }
+.copy { margin-bottom: 3mm; page-break-inside: avoid; }
+.copy .src { font-size: 8pt; color: #666; }
+.copy .gloss { font-size: 8pt; color: #888; font-style: italic; }
+.copy .ed { font-size: 7pt; color: #999; }
+.words { font-size: 8pt; color: #666; margin: 1mm 0 0; }
+.words span { display: inline-block; margin: 0 3mm 1mm 0; }
+.words b { font-weight: normal; color: #333; }
+h2.supp { font-size: 11pt; margin: 4mm 0 1mm; }
+ol.notes { font-size: 9pt; line-height: 1.35; margin: 1mm 0 0 5mm; padding: 0; }
+ol.notes li { margin-bottom: 1mm; page-break-inside: avoid; }
+.line { position: relative; height: 16mm; border-bottom: 0.35mm solid #47a; }
+.line::before { content: ""; position: absolute; left: 0; right: 0; top: 6mm;
+                border-top: 0.2mm dashed #9bd; }
+.line.model { font-size: 26pt; line-height: 16mm; color: #bbb;
+               white-space: nowrap; overflow: hidden; }
+.line.model.dark { color: #555; }
+
+.cell, .line.model { font-family: 'Noto Serif Georgian','Sylfaen','DejaVu Sans',serif; }
+table.conv { border-collapse: collapse; width: 100%; margin: 1mm 0 2mm; }
+table.conv th { font-size: 8pt; font-weight: normal; color: #666; text-align: left;
+                border-bottom: 0.3mm solid #47a; padding: 0.5mm 1.5mm; }
+table.conv td { border-bottom: 0.2mm solid #ddd; padding: 0.6mm 1.5mm; font-size: 8.5pt;
+                vertical-align: middle; page-break-inside: avoid; }
+table.conv td.g { font-size: 18pt; text-align: center; width: 22mm; white-space: nowrap; }
+table.conv td.v { width: 16mm; font-weight: bold; }
+table.conv td.w { width: 22mm; border-left: 0.2mm solid #ccc; }
+.signs { display: flex; flex-wrap: wrap; gap: 0; margin: 1mm 0 2mm; }
+.sign { width: 15mm; border: 0.2mm solid #ccc; margin: 0 -0.2mm -0.2mm 0; text-align: center;
+        page-break-inside: avoid; }
+.sign .g { font-size: 18pt; line-height: 11mm; height: 11mm; overflow: hidden; }
+.sign .v { font-size: 7.5pt; color: #444; }
+.sign .n { font-size: 6.5pt; color: #888; height: 3mm; overflow: hidden; }
+.sign .w { height: 11mm; border-top: 0.2mm dashed #9bd; }
+.ex { margin-bottom: 1.5mm; page-break-inside: avoid; }
+.ex .line { height: 13mm; }
+.ex .line.model { font-size: 20pt; line-height: 13mm; }
+.ex .how { font-size: 8pt; color: #666; }
+p.rule { font-size: 9pt; line-height: 1.35; margin: 0 0 1.5mm; }
+
+.sign .g, table.conv td.g { font-family: 'Noto Serif Georgian','Sylfaen','DejaVu Sans',serif; }</style></head><body dir="ltr"><h1>Georgian (Mkhedruli): numerals, punctuation and dates</h1><div class="sub">Georgian. Copy each sign in the cell under it, then each worked example on the ruled line, and say its value aloud.</div><h2 class="supp">Numerals</h2><h2 class="supp">Georgian alphabetic numerals</h2><p class="rule">The letters in the old order, matched to the Greek numerals, take the values 1-9, 10-90, 100-900 and 1000-10,000. The obsolete letters ჱ (8), ჲ (60), ჳ (400), ჴ (7000) and ჵ (10,000) keep their numeral places. Largest first, added.</p><div class="signs"><div class="sign"><div class="g"><span dir="ltr">ა</span></div><div class="v">1</div><div class="n">ani</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ბ</span></div><div class="v">2</div><div class="n">bani</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">გ</span></div><div class="v">3</div><div class="n">gani</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">დ</span></div><div class="v">4</div><div class="n">doni</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ე</span></div><div class="v">5</div><div class="n">eni</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ვ</span></div><div class="v">6</div><div class="n">vini</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ზ</span></div><div class="v">7</div><div class="n">zeni</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ჱ</span></div><div class="v">8</div><div class="n">he</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">თ</span></div><div class="v">9</div><div class="n">tani</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ი</span></div><div class="v">10</div><div class="n">ini</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">კ</span></div><div class="v">20</div><div class="n">k&#x27;ani</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ლ</span></div><div class="v">30</div><div class="n">lasi</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">მ</span></div><div class="v">40</div><div class="n">mani</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ნ</span></div><div class="v">50</div><div class="n">nari</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ჲ</span></div><div class="v">60</div><div class="n">hie</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ო</span></div><div class="v">70</div><div class="n">oni</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">პ</span></div><div class="v">80</div><div class="n">p&#x27;ari</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ჟ</span></div><div class="v">90</div><div class="n">zhani</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">რ</span></div><div class="v">100</div><div class="n">rae</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ს</span></div><div class="v">200</div><div class="n">sani</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ტ</span></div><div class="v">300</div><div class="n">t&#x27;ari</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ჳ</span></div><div class="v">400</div><div class="n">vie</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ფ</span></div><div class="v">500</div><div class="n">pari</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ქ</span></div><div class="v">600</div><div class="n">kani</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ღ</span></div><div class="v">700</div><div class="n">ghani</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ყ</span></div><div class="v">800</div><div class="n">q&#x27;ari</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">შ</span></div><div class="v">900</div><div class="n">shini</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ჩ</span></div><div class="v">1,000</div><div class="n">chini</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ც</span></div><div class="v">2,000</div><div class="n">tsani</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ძ</span></div><div class="v">3,000</div><div class="n">dzili</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">წ</span></div><div class="v">4,000</div><div class="n">ts&#x27;ili</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ჭ</span></div><div class="v">5,000</div><div class="n">ch&#x27;ari</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ხ</span></div><div class="v">6,000</div><div class="n">khani</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ჴ</span></div><div class="v">7,000</div><div class="n">qar</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ჯ</span></div><div class="v">8,000</div><div class="n">jani</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ჰ</span></div><div class="v">9,000</div><div class="n">hae</div><div class="w"></div></div><div class="sign"><div class="g"><span dir="ltr">ჵ</span></div><div class="v">10,000</div><div class="n">hoe</div><div class="w"></div></div></div><div class="ex"><div class="line model dark">იდ</div><div class="line"></div><div class="how"><b>14</b> = ი 10 + დ 4</div></div><div class="ex"><div class="line model dark">ცკვ</div><div class="line"></div><div class="how"><b>2,026</b> = ც 2000 + კ 20 + ვ 6</div></div><p class="rule"><i>Today:</i> Western digits 0-9. Note that Georgian counts in twenties: 2026 is ორი ათას ოცდაექვსი, two thousand twenty-and-six.</p><h2 class="supp">Punctuation and spacing</h2><table class="conv"><tr><th>Mark</th><th>Unicode name</th><th>Use</th><th>Write</th></tr><tr><td class="g"><span dir="ltr">჻</span></td><td>GEORGIAN PARAGRAPH SEPARATOR</td><td>Paragraph separator in old texts.</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">.</span></td><td>FULL STOP</td><td>Full stop: modern Georgian uses Latin-script punctuation.</td><td class="w"></td></tr><tr><td class="g"><span dir="ltr">,</span></td><td>COMMA</td><td>Comma.</td><td class="w"></td></tr></table><p class="rule">Words spaced. Mkhedruli has no capitals, so sentences and names start with ordinary letters.</p><div class="ex"><div class="line model dark">გამარჯობა!</div><div class="line"></div><div class="how">Hello! (gamarjoba)</div></div><h2 class="supp">Dates</h2><p class="rule">Year in the genitive (წლის, of the year), then day and month: 2026 წლის 1 დეკემბერი.</p><div class="ex"><div class="line model dark">2026 წლის 1 დეკემბერი</div><div class="line"></div><div class="how">1 December 2026 &middot; 2026 ts&#x27;lis 1 dek&#x27;emberi</div></div><div class="copy"><div class="ed">Sources: Howard I. Aronson, Georgian: A Reading Grammar (Columbus, OH: Slavica, 1990); The Unicode Standard, Version 15.0 (Mountain View, CA: The Unicode Consortium, 2022): Georgian (U+10A0-U+10FF).</div></div></body></html>
