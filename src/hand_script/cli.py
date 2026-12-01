@@ -27,6 +27,7 @@ from hand_script import (
     sheets,
     site,
     translate,
+    transliterate,
     typology_atlas,
     vocabulary,
     workbook,
@@ -217,6 +218,29 @@ def cmd_review(args: argparse.Namespace) -> int:
 def cmd_translate(args: argparse.Namespace) -> int:
     """Write the three-stage gloss-it-yourself sheet for one script's glossed passages."""
     html = translate.translate_sheet(scripts.load(args.script), args.passage)
+    _write_output(_sheet(html, args), args.output)
+    if args.output is not None:
+        print(args.output)
+    return 0
+
+
+def cmd_transliterate(args: argparse.Namespace) -> int:
+    """Write graded transliteration drills (both ways) for one script, or for every one."""
+    if args.script == "all":
+        out = Path(args.out)
+        for sid in transliterate.scripts_with_word_lists():
+            path = out / f"{sid}-transliteration.html"
+            _write_output(_sheet(transliterate.sheet(sid, args.grade), args), path)
+            print(path)
+        return 0
+    if args.script not in transliterate.STANDARDS:
+        print(f"hand-script transliterate: no standard for '{args.script}'", file=sys.stderr)
+        return 2
+    try:
+        html = transliterate.sheet(args.script, args.grade)
+    except ValueError as e:
+        print(f"hand-script transliterate: {e}", file=sys.stderr)
+        return 2
     _write_output(_sheet(html, args), args.output)
     if args.output is not None:
         print(args.output)
@@ -607,6 +631,21 @@ def build_parser() -> argparse.ArgumentParser:
     dy.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
     _add_paper(dy)
     dy.set_defaults(fn=cmd_daily)
+    tl = sub.add_parser(
+        "transliterate",
+        help="graded transliteration drills both ways, from the founding-text word lists",
+    )
+    tl.add_argument("script", help="alphabet data file id, or 'all'")
+    tl.add_argument(
+        "--grade",
+        type=int,
+        default=transliterate.PASSAGES_GRADE,
+        help="letters introduced so far: 1-3 the plan's letter groups, 4 all (default 4)",
+    )
+    tl.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    tl.add_argument("--out", default="transliteration", help="output folder for 'all'")
+    _add_paper(tl)
+    tl.set_defaults(fn=cmd_transliterate)
     rv = sub.add_parser(
         "review",
         help="mixed-script review pages: look-alikes, joining forms and letters, key at the back",
