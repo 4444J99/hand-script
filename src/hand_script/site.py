@@ -45,12 +45,14 @@ from hand_script import (
     confusables,
     daily,
     family_history,
+    fonts,
     hands,
     paper,
     plan,
     reading,
     scripts,
     sheets,
+    site_fonts,
     typology_atlas,
     vocabulary,
     workbook,
@@ -962,26 +964,55 @@ def render_index(all_pages: list[Page], start: date) -> str:
     )
 
 
-def build_site(out: Path, start: date, paper_id: str = paper.DEFAULT) -> list[Path]:
+def build_site(
+    out: Path,
+    start: date,
+    paper_id: str = paper.DEFAULT,
+    *,
+    bundle_fonts: bool = False,
+    font_dir: str | Path | None = None,
+    registry: dict | None = None,
+) -> list[Path]:
     """Write every page and `index.html` into `out`; return the written paths, index last.
 
     Every sheet is set for `paper_id` ('a4' or 'letter'); the workbooks, which come
-    in both sizes, keep their own.
+    in both sizes, keep their own. With `bundle_fonts`, the registered faces the pages
+    name are checked in `font_dir` (default `$HAND_SCRIPT_FONTS` or `fonts/`) against
+    `registry` (default `fonts.json`) before anything is written, copied into
+    `out/fonts/` with their licence text, and every page gets `@font-face` rules for
+    the families its CSS names (`site_fonts`); the fonts' paths come before the index.
+
+    Raises:
+        fonts.FontsError: With `bundle_fonts`, if a face is missing or differs.
     """
     paper.get(paper_id)
-    out.mkdir(parents=True, exist_ok=True)
     all_pages = pages(start)
     names = [p.filename for p in all_pages]
     dupes = sorted({n for n in names if names.count(n) > 1})
     if dupes or "index.html" in names:
         raise ValueError(f"duplicate page file names: {dupes or ['index.html']}")
-    written = []
+    rendered = []
     for p in all_pages:
-        path = out / p.filename
         html = p.html if p.kind.startswith("workbook") else paper.apply(p.html, paper_id)
-        path.write_text(add_bar(html), encoding="utf-8")
+        rendered.append((out / p.filename, add_bar(html)))
+    rendered.append((out / "index.html", render_index(all_pages, start)))
+    font_paths: list[Path] = []
+    families: list[str] = []
+    if bundle_fonts:
+        named = {f for _p, html in rendered for f in site_fonts.named_families(html, registry)}
+        faces = (registry or fonts.load())["faces"]
+        families = [f["family"] for f in faces if f["family"] in named]
+        site_fonts.verified_files(families, font_dir, registry)
+        rendered = [(path, site_fonts.add_font_faces(html, registry)) for path, html in rendered]
+    out.mkdir(parents=True, exist_ok=True)
+    if bundle_fonts:
+        font_paths = site_fonts.bundle(out, families, font_dir, registry)
+    written = []
+    for path, html in rendered[:-1]:
+        path.write_text(html, encoding="utf-8")
         written.append(path)
-    index = out / "index.html"
-    index.write_text(render_index(all_pages, start), encoding="utf-8")
+    written.extend(font_paths)
+    index, html = rendered[-1]
+    index.write_text(html, encoding="utf-8")
     written.append(index)
     return written

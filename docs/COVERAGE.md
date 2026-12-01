@@ -39,7 +39,7 @@ writing_conventions.json").
 - **georgian**: stroke diagram: none drawn (0 of 38 letters)
 - **greek**: stroke diagram: none drawn (0 of 24 letters)
 - **hangul**: complete
-- **hanzi**: stroke diagram: none drawn (0 of 107 letters)
+- **hanzi**: complete
 - **hebrew**: stroke diagram: none drawn (0 of 22 letters)
 - **hiragana**: complete
 - **italian**: joining data: neither joining.json nor the scripts.json entry 'latin' records how its letters join; stroke diagram: none drawn (0 of 32 letters)
@@ -90,6 +90,16 @@ writing_conventions.json").
   (U. Apel). ㆁ is ㅇ with its top stroke written first, as in ㅎ. Each of the ten
   syllable blocks is drawn as its jamo in writing order, each placed in its slot, and
   `tests/test_data_quality.py` checks that a block has exactly the strokes of its jamo.
+- **Hanzi stroke diagrams (issue #94).** `hanzi.json` now records `stroke_paths` for all
+  107 characters: the 100 most frequent and the 7 of the copy lines. They follow the PRC
+  standard stroke order (GB 13000.1 字符集汉字笔顺规范 and 现代汉语通用字笔顺规范, State
+  Language Commission, 1997) and are drawn for this repository, not copied from KanjiVG
+  or other path data. `tests/test_strokes.py` checks that each character has exactly its
+  Unihan stroke count of paths and that the paths follow its `stroke_order` note: each
+  component takes its count of strokes, and each single stroke named there (horizontal,
+  vertical, left-falling, dot, hook and so on) runs the way that stroke runs. Checking
+  them found one note out of order: 后 is written with its two left-falling strokes
+  before the horizontal (㇒ ㇒ ㇐ 口), and its note now says so.
 
 ## Left open, and why
 
@@ -109,9 +119,8 @@ writing_conventions.json").
 - **Stroke diagrams for the other scripts.** These are drawn only where a standard order
   is well established.
   - Chinese has one: the Ministry of Education's standard stroke order (现代汉语通用字笔顺规范,
-    1997), which the `hanzi.json` `stroke_order` notes already follow in words. The 107
-    Hanzi and 245 Kangxi entries are not yet drawn. That is a matter of size, not
-    certainty, and it is the largest gap left.
+    1997). The 107 Hanzi are drawn from it (issue #94); the 245 Kangxi entries are not
+    yet drawn. That is a matter of size, not certainty, and it is the largest gap left.
   - The alphabets, abjads and abugidas (Latin, Greek, Cyrillic, Hebrew, Arabic and the
     rest) have stroke orders that vary by country, school and hand. They stay undrawn
     until a single cited standard is chosen for each one.
