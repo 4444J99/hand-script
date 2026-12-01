@@ -15,7 +15,7 @@ from pathlib import Path
 
 from hand_script import paper
 
-from . import log, scripts
+from . import assess, log, scripts
 
 STALE_DAYS = 14  # a script not written in this many days is flagged
 FOCUS_SCRIPTS = 2  # scripts in the suggested week: the conservative concurrency cap
@@ -72,6 +72,7 @@ class Report:
     plan: tuple[PlanDay, ...]
     plan_minutes: int
     paper: str = paper.DEFAULT
+    assessments: tuple[assess.Assessment, ...] = ()
 
 
 def pages_for(characters: int, lines: int, paper_id: str = paper.DEFAULT) -> float:
@@ -155,6 +156,8 @@ def build_report(
     average = sum(recent.values()) / len(recent) if recent else 0
     per_day = max(log.DAILY_MINIMUM_MINUTES, _round_up_to_5(average))
 
+    scored = assess.latest(entries, as_of)
+
     plan: list[PlanDay] = []
     if chosen:
         monday = as_of + timedelta(days=7 - as_of.weekday())
@@ -172,6 +175,8 @@ def build_report(
                 if mins < 60
                 else "copy sheet: one founding-text line, then translate it"
             )
+            if sid in scored and scored[sid].weak:
+                activity += "; work on " + ", ".join(scored[sid].weak)
             plan.append(PlanDay(day, sid, per_day, activity))
 
     return Report(
@@ -189,6 +194,7 @@ def build_report(
         plan=tuple(plan),
         plan_minutes=sum(d.minutes for d in plan),
         paper=paper_id,
+        assessments=tuple(scored.values()),
     )
 
 
@@ -196,6 +202,13 @@ def _since(p: ScriptProgress) -> str:
     if p.days_since is None:
         return "never"
     return "today" if p.days_since == 0 else f"{p.days_since} d ago"
+
+
+def _change(a: assess.Assessment) -> str:
+    if a.previous_mean is None:
+        return "first"
+    diff = round(a.mean - a.previous_mean, 2)
+    return f"{diff:+.2f}" if diff else "same"
 
 
 def format_report(r: Report) -> str:
@@ -215,6 +228,16 @@ def format_report(r: Report) -> str:
         )
     stale = ", ".join(r.stale) if r.stale else "none"
     out.append(f"not practised in the last {STALE_DAYS} days: {stale}")
+    if r.assessments:
+        out.append(f"self-assessment (latest scores, 0-{assess.MAX_SCORE}):")
+        for a in r.assessments:
+            weak = f"; work on {', '.join(a.weak)}" if a.weak else ""
+            out.append(
+                f"  {a.script:16s} {a.date.isoformat()}  {assess.format_scores(a.scores)}  "
+                f"mean {a.mean:.2f} ({_change(a)}){weak}"
+            )
+    else:
+        out.append("self-assessment: no scored sittings yet")
     out.append(f"suggested next week ({r.plan_minutes} min):")
     for d in r.plan:
         out.append(f"  {d.day.strftime('%a %Y-%m-%d')}  {d.script}  {d.minutes} min  {d.activity}")
@@ -237,6 +260,7 @@ th, td { border-bottom: 0.2mm solid #ddd; padding: 1.2mm 2mm; text-align: left; 
 th { font-size: 8.5pt; color: #555; }
 td.num, th.num { text-align: right; }
 tr.stale td { color: #8a2b2b; }
+td.weak { color: #8a2b2b; font-weight: bold; }
 .bar { height: 2.5mm; background: #47a; break-inside: avoid; }
 .box { display: inline-block; width: 4mm; height: 4mm; border: 0.3mm solid #555; }
 """
@@ -267,6 +291,35 @@ def render_report(r: Report) -> str:
         for d in r.plan
     )
     stale_text = ", ".join(r.stale) if r.stale else "none - every script was written recently"
+    crits = [c for c in assess.CRITERIA if any(c in a.scores for a in r.assessments)]
+    score_rows = "".join(
+        f"<tr><td>{escape(a.script)}</td><td>{escape(a.date.isoformat())}</td>"
+        + "".join(
+            f'<td class="num{" weak" if c in a.weak else ""}">'
+            f"{escape(str(a.scores[c])) if c in a.scores else '-'}</td>"
+            for c in crits
+        )
+        + f'<td class="num">{a.mean:.2f}</td><td class="num">{escape(_change(a))}</td>'
+        f"<td>{escape(', '.join(a.weak) or '-')}</td></tr>"
+        for a in r.assessments
+    )
+    if r.assessments:
+        score_heads = "".join(f'<th class="num">{escape(assess.LABEL[c])}</th>' for c in crits)
+        scores_html = (
+            f'<div class="sub">The latest scored sitting of each script, on the rubric scale '
+            f"0-{assess.MAX_SCORE} ({escape(', '.join(assess.SCALE))}); change is the mean "
+            "against the scored sitting before it. A criterion at "
+            f"{assess.WEAK} or below is worked on in the suggested week.</div>"
+            f"<table><thead><tr><th>script</th><th>scored</th>{score_heads}"
+            '<th class="num">mean</th><th class="num">change</th><th>work on</th></tr>'
+            f"</thead><tbody>{score_rows}</tbody></table>"
+        )
+    else:
+        scores_html = (
+            "<p>No scored sittings yet: score a page on the script's rubric "
+            "(<code>SCRIPT-rubric.html</code>) and log it with "
+            "<code>hand-script log add SCRIPT --score proportion=N ...</code>.</p>"
+        )
     stats = [
         ("current streak", f"{r.current_streak} d"),
         ("longest streak", f"{r.longest_streak} d"),
@@ -288,6 +341,8 @@ def render_report(r: Report) -> str:
         f"<th>last practised</th><th></th></tr></thead><tbody>{''.join(rows)}</tbody></table>"
         f"<h2>Not practised in the last {STALE_DAYS} days</h2>"
         f"<p>{escape(stale_text)}</p>"
+        "<h2>Self-assessment</h2>"
+        f"{scores_html}"
         f"<h2>Suggested next week ({r.plan_minutes} min)</h2>"
         f'<div class="sub">Built from the {len({d.script for d in r.plan[:-1]})} '
         "least-practised scripts (fewest minutes, then longest gap), at the larger of the "
