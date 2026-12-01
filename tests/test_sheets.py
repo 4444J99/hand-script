@@ -430,6 +430,7 @@ class SheetTests(unittest.TestCase):
                             "kangxi-radicals",
                             "katakana",
                             "latin",
+                            "italian",
                             "old-english",
                             "persian",
                             "hangul",
