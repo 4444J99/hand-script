@@ -10,7 +10,7 @@ from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 
-from hand_script import __version__, daily, hands, log, packet, report, scripts, sheets
+from hand_script import __version__, daily, hands, log, packet, plan, report, scripts, sheets
 from hand_script.atlas import render_atlas
 from hand_script.concepts import concept_view, format_concept_view, render_concept_sheet
 from hand_script.curriculum import load_language_map, load_linguistics_canon
@@ -114,6 +114,20 @@ def cmd_packet(args: argparse.Namespace) -> int:
         path = out / f"{sid}-week-{packet.monday_of(today).isoformat()}.html"
         path.write_text(packet.packet(scripts.load(sid), entries, today), encoding="utf-8")
         print(path)
+    return 0
+
+
+def cmd_plan(args: argparse.Namespace) -> int:
+    """Write the 12-week study plan starting at `args.start` (or print it as JSON)."""
+    start = date.fromisoformat(args.start) if args.start else date.today()
+    built = plan.build_plan(start, track=args.track, stage=args.stage, cap=args.cap)
+    if args.json:
+        print(json.dumps(plan.plan_to_dict(built), ensure_ascii=False, indent=2))
+        return 0
+    _write_output(plan.render_plan(built), args.output)
+    if args.output is not None:
+        sys.stdout.write(plan.format_plan(built))
+        print(args.output)
     return 0
 
 
@@ -405,6 +419,27 @@ def build_parser() -> argparse.ArgumentParser:
     )
     dy.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
     dy.set_defaults(fn=cmd_daily)
+    pl = sub.add_parser(
+        "plan",
+        help="dated 12-week study plan: scripts by week, daily copy work, readings, checkpoints",
+    )
+    pl.add_argument("--start", help="first day of week 1, YYYY-MM-DD (default today)")
+    pl.add_argument(
+        "--track",
+        default=plan.DEFAULT_TRACK,
+        help=f"sequencing track from `scripts` (default {plan.DEFAULT_TRACK})",
+    )
+    pl.add_argument(
+        "--stage",
+        default=plan.DEFAULT_STAGE,
+        help=f"canon stage for the readings, or 'all' (default {plan.DEFAULT_STAGE})",
+    )
+    pl.add_argument(
+        "--cap", type=int, default=plan.DEFAULT_CAP, help="new scripts active at once (default 2)"
+    )
+    pl.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    pl.add_argument("--json", action="store_true", help="Emit the plan as JSON instead of HTML")
+    pl.set_defaults(fn=cmd_plan)
     rp = sub.add_parser("report", help="read-only progress report from the practice log")
     rp.add_argument("--file", help="log path (default data/practice-log.jsonl or $HAND_SCRIPT_LOG)")
     rp.add_argument("--date", help="report date, YYYY-MM-DD (default today)")

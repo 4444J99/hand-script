@@ -23,7 +23,8 @@
       "year": 1916,
       "subfield": "foundations_structuralism",
       "stage": "undergraduate",
-      "focus": "Langue vs parole, arbitrariness of the sign, synchronic vs diachronic analysis."
+      "focus": "Langue vs parole, arbitrariness of the sign, synchronic vs diachronic analysis.",
+      "edition": "Ed. Charles Bally and Albert Sechehaye. Paris: Payot, 1916. English: Course in General Linguistics, trans. Wade Baskin. New York: Philosophical Library, 1959."
     },
     {
       "id": "sapir-1921",
@@ -32,7 +33,8 @@
       "year": 1921,
       "subfield": "sociolinguistics_anthropology",
       "stage": "undergraduate",
-      "focus": "Morphological typology, drift, and the relationship between linguistic form and culture."
+      "focus": "Morphological typology, drift, and the relationship between linguistic form and culture.",
+      "edition": "New York: Harcourt, Brace and Company, 1921."
     },
     {
       "id": "bloomfield-1933",
@@ -41,7 +43,8 @@
       "year": 1933,
       "subfield": "foundations_structuralism",
       "stage": "undergraduate",
-      "focus": "American structuralist methodology, phoneme/morpheme distribution, and comparative reconstruction."
+      "focus": "American structuralist methodology, phoneme/morpheme distribution, and comparative reconstruction.",
+      "edition": "New York: Henry Holt and Company, 1933."
     },
     {
       "id": "trubetzkoy-1939",
@@ -50,7 +53,8 @@
       "year": 1939,
       "subfield": "phonology",
       "stage": "graduate",
-      "focus": "Phonological systems defined by distinctive oppositions and neutralization."
+      "focus": "Phonological systems defined by distinctive oppositions and neutralization.",
+      "edition": "Travaux du Cercle Linguistique de Prague 7. Prague, 1939. English: Principles of Phonology, trans. Christiane A. M. Baltaxe. Berkeley: University of California Press, 1969."
     },
     {
       "id": "benveniste-1966",
@@ -59,7 +63,8 @@
       "year": 1966,
       "subfield": "foundations_structuralism",
       "stage": "graduate",
-      "focus": "Enunciation, subjectivity in language, person deixis, and Indo-European lexical institutions."
+      "focus": "Enunciation, subjectivity in language, person deixis, and Indo-European lexical institutions.",
+      "edition": "Paris: Gallimard, 1966. English: Problems in General Linguistics, trans. Mary Elizabeth Meek. Coral Gables: University of Miami Press, 1971."
     },
     {
       "id": "chomsky-1957",
@@ -68,7 +73,8 @@
       "year": 1957,
       "subfield": "generative_syntax",
       "stage": "undergraduate",
-      "focus": "Inadequacy of finite-state grammars for natural syntax; transformational rules."
+      "focus": "Inadequacy of finite-state grammars for natural syntax; transformational rules.",
+      "edition": "Janua Linguarum 4. The Hague: Mouton, 1957."
     },
     {
       "id": "chomsky-1965",
@@ -77,7 +83,8 @@
       "year": 1965,
       "subfield": "generative_syntax",
       "stage": "graduate",
-      "focus": "Competence vs performance, lexicon/subcategorization, and deep vs surface structure."
+      "focus": "Competence vs performance, lexicon/subcategorization, and deep vs surface structure.",
+      "edition": "Cambridge, MA: MIT Press, 1965."
     },
     {
       "id": "chomsky-halle-1968",
@@ -86,7 +93,8 @@
       "year": 1968,
       "subfield": "phonology",
       "stage": "graduate",
-      "focus": "Rule-ordered generative phonology and binary distinctive-feature matrices."
+      "focus": "Rule-ordered generative phonology and binary distinctive-feature matrices.",
+      "edition": "New York: Harper & Row, 1968."
     },
     {
       "id": "prince-smolensky-2004",
@@ -95,7 +103,8 @@
       "year": 2004,
       "subfield": "phonology",
       "stage": "doctoral",
-      "focus": "Ranked violable universal constraints replacing serial rewrite rules (1993 manuscript / 2004 book)."
+      "focus": "Ranked violable universal constraints replacing serial rewrite rules (1993 manuscript / 2004 book).",
+      "edition": "Malden, MA, and Oxford: Blackwell, 2004 (circulated as a technical report from 1993)."
     },
     {
       "id": "aronoff-1976",
@@ -104,7 +113,8 @@
       "year": 1976,
       "subfield": "morphology",
       "stage": "graduate",
-      "focus": "Word-based derivational morphology, productivity, and blocking."
+      "focus": "Word-based derivational morphology, productivity, and blocking.",
+      "edition": "Linguistic Inquiry Monograph 1. Cambridge, MA: MIT Press, 1976."
     },
     {
       "id": "anderson-1992",
@@ -113,7 +123,8 @@
       "year": 1992,
       "subfield": "morphology",
       "stage": "doctoral",
-      "focus": "Realizational paradigm rules without treating inflectional affixes as classical morpheme signs."
+      "focus": "Realizational paradigm rules without treating inflectional affixes as classical morpheme signs.",
+      "edition": "Cambridge Studies in Linguistics. Cambridge: Cambridge University Press, 1992."
     },
     {
       "id": "montague-1974",
@@ -122,7 +133,8 @@
       "year": 1974,
       "subfield": "formal_semantics",
       "stage": "doctoral",
-      "focus": "Model-theoretic intensional logic applied compositionally to natural language syntax."
+      "focus": "Model-theoretic intensional logic applied compositionally to natural language syntax.",
+      "edition": "Ed. Richmond H. Thomason. New Haven: Yale University Press, 1974."
     },
     {
       "id": "chierchia-mcconnell-ginet-2000",
@@ -131,7 +143,8 @@
       "year": 2000,
       "subfield": "formal_semantics",
       "stage": "undergraduate",
-      "focus": "Truth-conditional semantics, quantification, presupposition, and type-driven composition."
+      "focus": "Truth-conditional semantics, quantification, presupposition, and type-driven composition.",
+      "edition": "2nd ed. Cambridge, MA: MIT Press, 2000."
     },
     {
       "id": "austin-1962",
@@ -140,7 +153,8 @@
       "year": 1962,
       "subfield": "pragmatics",
       "stage": "undergraduate",
-      "focus": "Performatives and the locutionary, illocutionary, and perlocutionary dimensions of speech acts."
+      "focus": "Performatives and the locutionary, illocutionary, and perlocutionary dimensions of speech acts.",
+      "edition": "Ed. J. O. Urmson. Oxford: Clarendon Press, 1962."
     },
     {
       "id": "grice-1975",
@@ -149,7 +163,8 @@
       "year": 1975,
       "subfield": "pragmatics",
       "stage": "undergraduate",
-      "focus": "Cooperative Principle, conversational maxims, and conversational implicature."
+      "focus": "Cooperative Principle, conversational maxims, and conversational implicature.",
+      "edition": "In Peter Cole and Jerry L. Morgan (eds.), Syntax and Semantics 3: Speech Acts, 41-58. New York: Academic Press, 1975. Reprinted in Studies in the Way of Words. Cambridge, MA: Harvard University Press, 1989."
     },
     {
       "id": "labov-1972",
@@ -158,7 +173,8 @@
       "year": 1972,
       "subfield": "sociolinguistics_anthropology",
       "stage": "undergraduate",
-      "focus": "Quantitative variationist sociolinguistics, social stratification, and sound change in progress."
+      "focus": "Quantitative variationist sociolinguistics, social stratification, and sound change in progress.",
+      "edition": "Philadelphia: University of Pennsylvania Press, 1972."
     },
     {
       "id": "eckert-2000",
@@ -167,7 +183,8 @@
       "year": 2000,
       "subfield": "sociolinguistics_anthropology",
       "stage": "doctoral",
-      "focus": "Third-wave variation study linking phonetic style to communities of practice and indexical fields."
+      "focus": "Third-wave variation study linking phonetic style to communities of practice and indexical fields.",
+      "edition": "Malden, MA, and Oxford: Blackwell, 2000."
     },
     {
       "id": "greenberg-1963",
@@ -176,7 +193,8 @@
       "year": 1963,
       "subfield": "functional_typology",
       "stage": "undergraduate",
-      "focus": "Implicational word-order universals and cross-linguistic sampling."
+      "focus": "Implicational word-order universals and cross-linguistic sampling.",
+      "edition": "In Joseph H. Greenberg (ed.), Universals of Language. Cambridge, MA: MIT Press, 1963."
     },
     {
       "id": "comrie-1989",
@@ -185,7 +203,8 @@
       "year": 1989,
       "subfield": "functional_typology",
       "stage": "graduate",
-      "focus": "Cross-linguistic alignment (ergative/accusative), animacy hierarchies, and relative clauses."
+      "focus": "Cross-linguistic alignment (ergative/accusative), animacy hierarchies, and relative clauses.",
+      "edition": "2nd ed. Oxford: Blackwell; Chicago: University of Chicago Press, 1989."
     },
     {
       "id": "halliday-2014",
@@ -194,7 +213,8 @@
       "year": 2014,
       "subfield": "functional_typology",
       "stage": "graduate",
-      "focus": "Ideational, interpersonal, and textual metafunctions in Systemic Functional Linguistics."
+      "focus": "Ideational, interpersonal, and textual metafunctions in Systemic Functional Linguistics.",
+      "edition": "4th ed., revised by Christian M. I. M. Matthiessen. London and New York: Routledge, 2014."
     },
     {
       "id": "lakoff-johnson-1980",
@@ -203,7 +223,8 @@
       "year": 1980,
       "subfield": "cognitive_usage",
       "stage": "undergraduate",
-      "focus": "Conceptual metaphor and embodied grounding of abstract semantic domains."
+      "focus": "Conceptual metaphor and embodied grounding of abstract semantic domains.",
+      "edition": "Chicago: University of Chicago Press, 1980."
     },
     {
       "id": "tomasello-2003",
@@ -212,7 +233,8 @@
       "year": 2003,
       "subfield": "cognitive_usage",
       "stage": "graduate",
-      "focus": "Intention-reading, pattern-finding, and emergent constructional grammar."
+      "focus": "Intention-reading, pattern-finding, and emergent constructional grammar.",
+      "edition": "Cambridge, MA: Harvard University Press, 2003."
     },
     {
       "id": "meillet-1921",
@@ -221,7 +243,8 @@
       "year": 1921,
       "subfield": "historical_comparative",
       "stage": "graduate",
-      "focus": "Comparative method, grammaticalization, and social drivers of historical language change."
+      "focus": "Comparative method, grammaticalization, and social drivers of historical language change.",
+      "edition": "Paris: Champion, 1921 (Collection linguistique publiee par la Societe de linguistique de Paris)."
     },
     {
       "id": "campbell-2013",
@@ -230,7 +253,8 @@
       "year": 2013,
       "subfield": "historical_comparative",
       "stage": "undergraduate",
-      "focus": "Regularity of sound change, comparative reconstruction, analogy, borrowing, and distant-genetic criteria."
+      "focus": "Regularity of sound change, comparative reconstruction, analogy, borrowing, and distant-genetic criteria.",
+      "edition": "3rd ed. Edinburgh: Edinburgh University Press; Cambridge, MA: MIT Press, 2013."
     },
     {
       "id": "sampson-1985",
@@ -239,7 +263,8 @@
       "year": 1985,
       "subfield": "writing_systems",
       "stage": "undergraduate",
-      "focus": "Semasiographic vs glottographic taxonomy and introduction of the featural category for Hangul."
+      "focus": "Semasiographic vs glottographic taxonomy and introduction of the featural category for Hangul.",
+      "edition": "London: Hutchinson; Stanford: Stanford University Press, 1985."
     },
     {
       "id": "daniels-bright-1996",
@@ -248,7 +273,8 @@
       "year": 1996,
       "subfield": "writing_systems",
       "stage": "graduate",
-      "focus": "Authoritative reference spine defining abjad, abugida, alphabet, syllabary, logosyllabary, and featural systems."
+      "focus": "Authoritative reference spine defining abjad, abugida, alphabet, syllabary, logosyllabary, and featural systems.",
+      "edition": "New York and Oxford: Oxford University Press, 1996."
     },
     {
       "id": "coulmas-2003",
@@ -257,16 +283,18 @@
       "year": 2003,
       "subfield": "writing_systems",
       "stage": "graduate",
-      "focus": "Orthographic depth, grapheme theory, script reform, and sociolinguistics of literacy."
+      "focus": "Orthographic depth, grapheme theory, script reform, and sociolinguistics of literacy.",
+      "edition": "Cambridge Textbooks in Linguistics. Cambridge: Cambridge University Press, 2003."
     },
     {
-      "id": "pimentel-2021",
-      "authors": "Tiago Pimentel, Brian Roark & Ryan Cotterell",
+      "id": "sproat-gutkin-2021",
+      "authors": "Richard Sproat & Alexander Gutkin",
       "title": "The Taxonomy of Writing Systems: How to Measure How Logographic a System Is",
       "year": 2021,
       "subfield": "writing_systems",
       "stage": "doctoral",
-      "focus": "Computational/information-theoretic continuum metric for logography vs phonography (cited in HS-T006)."
+      "focus": "Computational/information-theoretic continuum metric for logography vs phonography (cited in HS-T006).",
+      "edition": "Computational Linguistics 47(3), 2021."
     }
   ]
 }

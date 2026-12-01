@@ -118,6 +118,7 @@ class CanonWork:
     subfield: str
     stage: str
     focus: str
+    edition: str = ""
 
 
 @dataclass(frozen=True)
@@ -296,6 +297,13 @@ def load_language_map(
     return parse_language_map(json.loads(raw_text), script_catalog=script_catalog)
 
 
+def _optional_str(mapping: dict[str, Any], key: str, ctx: str) -> str:
+    val = mapping.get(key, "")
+    if not isinstance(val, str):
+        raise CurriculumError(f"{ctx}: '{key}' must be a string")
+    return val
+
+
 def parse_linguistics_canon(raw: dict[str, Any]) -> LinguisticsCanon:
     """Validate a decoded `linguistics_canon.json` document into a `LinguisticsCanon`."""
     if not isinstance(raw, dict):
@@ -357,6 +365,7 @@ def parse_linguistics_canon(raw: dict[str, Any]) -> LinguisticsCanon:
                 subfield=subfield,
                 stage=stage,
                 focus=_require_str(entry, "focus", ctx),
+                edition=_optional_str(entry, "edition", ctx),
             )
         )
 
