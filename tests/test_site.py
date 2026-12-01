@@ -10,7 +10,7 @@ from datetime import date, timedelta
 from html import escape, unescape
 from pathlib import Path
 
-from hand_script import cli, daily, hands, paper, scripts, sheets, site, workbook
+from hand_script import cli, confusables, daily, hands, paper, scripts, sheets, site, workbook
 from hand_script.etymology import load_lexical_network
 from hand_script.scripts import load_script_catalog
 
@@ -195,8 +195,8 @@ class SiteTests(unittest.TestCase):
             e = entries[page.filename]
             with self.subTest(page=page.filename):
                 self.assertEqual(e["data-scripts"].split(), list(page.groups))
-                self.assertEqual(e["data-exercise"], site.KIND_EXERCISE[page.kind])
-                self.assertEqual(e["data-stages"].split(), list(site.KIND_STAGES[page.kind]))
+                self.assertEqual(e["data-exercise"], t.exercise)
+                self.assertEqual(e["data-stages"].split(), list(t.stages))
                 tokens = set(e["data-letters"].split())
                 for letter in t.letters:
                     self.assertLessEqual(set(letter.tokens), tokens)
@@ -238,6 +238,40 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn("greek-letters.html", having("ж"))
         # A capital typed into the box is folded to the lower case the tokens hold.
         self.assertIn("greek-letters.html", having("Σ".lower()))
+
+    def test_multiword_names_and_noted_transliterations_are_searchable(self):
+        def tokens(sid, name):
+            entry = next(e for e in site.inventory(sid) if e[0].glyph.split()[0] == name)
+            return entry[0].tokens
+
+        thai = next(e for e in scripts.load("thai")["letters"] if e["name"].startswith("ko kai"))
+        self.assertIn("ko_kai", tokens("thai", thai["practice"][0]))
+        self.assertIn("r", tokens("greek", "Ρ"))
+        self.assertIn("y", tokens("greek", "Υ"))
+        self.assertEqual(site._word_token("fehu (wealth, cattle)"), "fehu")
+        self.assertIn("split(/\\s+/).join('_')", self.index)
+
+    def test_sheet_specific_sources(self):
+        pages = {p.filename: p for p in site.pages(date.fromisoformat(START))}
+        arabic = scripts.load("arabic")
+        chosen, _ = confusables.review(arabic, [], date.fromisoformat(START))
+        allowed = {letter.glyph for rs in chosen for letter in rs.cset.letters}
+        for letter in site.tags(pages["arabic-confusables-review.html"]).letters:
+            self.assertTrue(set(letter.glyph.split()) & allowed, letter.glyph)
+        pairs = site.tags(pages["arabic-minimal-pairs.html"]).letters
+        words = " ".join(
+            wp.word
+            for cset in confusables.sets(arabic)
+            for wp in confusables.word_pairs(arabic, cset)
+        )
+        self.assertIn("م", words)
+        self.assertIn("م", [letter.glyph for letter in pairs])
+        latin_marks = [letter.glyph for letter in site.tags(pages["latin-marks.html"]).letters]
+        self.assertIn("R r", latin_marks)
+        dnc = site.tags(pages["do-not-confuse.html"])
+        self.assertEqual((dnc.exercise, dnc.stages), ("lookalikes", ("review",)))
+        self.assertEqual(site.tags(pages["atlas.html"]).exercise, "reference")
+        self.assertIn("review", site.tags(pages["greek-copy.html"]).stages)
 
     def test_filters_are_in_the_index(self):
         for fid in ("f-script", "f-letter", "f-exercise", "f-stage"):
