@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Hanzi copy sheet</title><style>
+@page { size: A4; margin: 12mm; }
+* { box-sizing: border-box; }
+body { font-family: Helvetica, Arial, sans-serif; color: #222; margin: 0; }
+h1 { font-size: 16pt; margin: 0 0 2mm; }
+.sub { font-size: 9pt; color: #666; margin-bottom: 4mm; }
+.row { display: flex; align-items: center; border-bottom: 0.2mm solid #ddd;
+       page-break-inside: avoid; }
+.meta { width: 26mm; font-size: 8pt; line-height: 1.2; flex: none; }
+.meta b { font-size: 10pt; }
+.cells { display: flex; flex: 1; }
+.cells.rtl { flex-direction: row-reverse; }
+.cell { position: relative; width: 14mm; height: 14mm; flex: none;
+        border-left: 0.2mm solid #ccc; text-align: center;
+        font-size: 30pt; line-height: 14mm; }
+.cell i { position: absolute; left: 0; right: 0; height: 0;
+          border-top: 0.2mm solid #9bd; }
+.cell i.base { border-top: 0.35mm solid #47a; top: 10.5mm; }
+.cell i.mid { top: 6mm; border-top-style: dashed; }
+.cell i.top { top: 2mm; }
+.cell span { position: relative; color: #bbb; z-index: 1; }
+.cell.model span { color: #555; }
+.cell.blank span { color: transparent; }
+.copy { margin-bottom: 3mm; page-break-inside: avoid; }
+.copy .src { font-size: 8pt; color: #666; }
+.copy .gloss { font-size: 8pt; color: #888; font-style: italic; }
+.copy .ed { font-size: 7pt; color: #999; }
+.words { font-size: 8pt; color: #666; margin: 1mm 0 0; }
+.words span { display: inline-block; margin: 0 3mm 1mm 0; }
+.words b { font-weight: normal; color: #333; }
+h2.supp { font-size: 11pt; margin: 4mm 0 1mm; }
+ol.notes { font-size: 9pt; line-height: 1.35; margin: 1mm 0 0 5mm; padding: 0; }
+ol.notes li { margin-bottom: 1mm; page-break-inside: avoid; }
+.line { position: relative; height: 16mm; border-bottom: 0.35mm solid #47a; }
+.line::before { content: ""; position: absolute; left: 0; right: 0; top: 6mm;
+                border-top: 0.2mm dashed #9bd; }
+.line.model { font-size: 26pt; line-height: 16mm; color: #bbb;
+               white-space: nowrap; overflow: hidden; }
+.line.model.dark { color: #555; }
+
+.cell, .line.model { font-family: 'Noto Serif SC','Songti SC','SimSun','Noto Serif CJK SC',serif; }</style></head><body dir="ltr"><h1>Hanzi line copying</h1><div class="sub">Daily minimum: copy 3-5 lines by hand, slowly. Script first, grammar second, translation third.</div><div class="copy"><div class="src">Analects 1.1 (Confucius), simplified characters</div><div class="line model dark">学而时习之 不亦说乎</div><div class="line model">学而时习之 不亦说乎</div><div class="line"></div><div class="line"></div><div class="gloss">To learn and at due times practise it: is that not a pleasure?</div><div class="words"><span><b>学</b> learn</span><span><b>而</b> and</span><span><b>时</b> at due times</span><span><b>习</b> practise</span><span><b>之</b> it</span><span><b>不</b> not</span><span><b>亦</b> also, indeed</span><span><b>说</b> pleased (read yuè, as 悦)</span><span><b>乎</b> question particle</span></div><div class="ed">Lunyu, Warring States compilation (public domain), in the simplified characters of the 1986 General List of Simplified Chinese Characters</div></div><div class="copy"><div class="src">Analects 2.17 (Confucius), simplified characters</div><div class="line model dark">知之为知之 不知为不知 是知也</div><div class="line model">知之为知之 不知为不知 是知也</div><div class="line"></div><div class="line"></div><div class="gloss">To take what you know as known and what you do not know as not known: that is knowledge.</div><div class="words"><span><b>知</b> know</span><span><b>之</b> it</span><span><b>为</b> take as</span><span><b>知</b> know</span><span><b>之</b> it</span><span><b>不</b> not</span><span><b>知</b> know</span><span><b>为</b> take as</span><span><b>不</b> not</span><span><b>知</b> know</span><span><b>是</b> this</span><span><b>知</b> knowledge (read zhì, as 智)</span><span><b>也</b> final particle: is</span></div><div class="ed">Lunyu, Warring States compilation (public domain), in the simplified characters of the 1986 General List of Simplified Chinese Characters</div></div><div class="copy"><div class="src">Daodejing 1 (Laozi), simplified characters</div><div class="line model dark">道可道 非常道 名可名 非常名</div><div class="line model">道可道 非常道 名可名 非常名</div><div class="line"></div><div class="line"></div><div class="gloss">The way that can be spoken of is not the constant way; the name that can be named is not the constant name.</div><div class="words"><span><b>道</b> way</span><span><b>可</b> can be</span><span><b>道</b> spoken of</span><span><b>非</b> is not</span><span><b>常</b> constant</span><span><b>道</b> way</span><span><b>名</b> name</span><span><b>可</b> can be</span><span><b>名</b> named</span><span><b>非</b> is not</span><span><b>常</b> constant</span><span><b>名</b> name</span></div><div class="ed">Daodejing, Wang Bi recension (3rd century, public domain); these characters are identical in traditional and simplified form</div></div></body></html>

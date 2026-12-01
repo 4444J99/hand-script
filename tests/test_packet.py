@@ -53,6 +53,12 @@ class PacketTests(unittest.TestCase):
                 self.assertIn(escape(c["gloss"]), key, sid)
             days = packet.week_letters(d, 0)
             self.assertIn(escape(days[0][0]["form"]), key, sid)
+        eth = scripts.load("ethiopic")
+        week = packet.week_letters(eth, 0)
+        # Each fidel row contributes its seven vowel orders as separate drill forms.
+        self.assertEqual([f["form"] for f in week[0]], list("ሀሁሂሃ"))
+        self.assertEqual(week[0][1]["sound"], "hu (2nd order)")
+        self.assertEqual(len(packet.forms(scripts.load("hanzi"))), 100)
         cyr = packet.packet(scripts.load("cyrillic"), [], today)
         self.assertIn('class="words"', cyr.split("Answer key", 1)[1])
 
@@ -82,7 +88,16 @@ class PacketTests(unittest.TestCase):
             self.assertIn("greek-week-2026-11-16.html", names)
             self.assertIn("latin-week-2026-11-16.html", names)
             self.assertIn("old-english-week-2026-11-16.html", names)
-            for sid in ("cyrillic", "katakana", "kangxi-radicals"):
+            for sid in (
+                "cyrillic",
+                "katakana",
+                "kangxi-radicals",
+                "hangul",
+                "georgian",
+                "armenian",
+                "ethiopic",
+                "hanzi",
+            ):
                 self.assertIn(f"{sid}-week-2026-11-16.html", names)
 
 

@@ -1,0 +1,4131 @@
+{
+  "id": "hanzi",
+  "name": "Hanzi",
+  "direction": "ltr",
+  "order": 16,
+  "font": "'Noto Serif SC','Songti SC','SimSun','Noto Serif CJK SC',serif",
+  "reason": "The 100 most frequent Chinese characters (simplified), ranked by Jun Da's Modern Chinese Character Frequency List (2004). Readings, stroke counts and radicals from the Unicode Unihan database 15.1 (kMandarin, kTotalStrokes, kRSUnicode); each radical links to its entry in the Kangxi radicals sheet.",
+  "frequency_source": "Jun Da, Modern Chinese Character Frequency List (lingua.mtsu.edu/chinese-computing, data of 2004-03-30), modern corpus",
+  "unihan_version": "15.1.0",
+  "letters": [
+    {
+      "upper": "",
+      "lower": "的",
+      "rank": 1,
+      "reading": "de",
+      "gloss": "of; possessive particle",
+      "strokes": 8,
+      "radical": {
+        "number": 106,
+        "form": "白",
+        "kangxi": "白",
+        "meaning": "white",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "白(5) 勺(3): left before right.",
+      "parts": [
+        {
+          "part": "白",
+          "strokes": 5
+        },
+        {
+          "part": "勺",
+          "strokes": 3
+        }
+      ],
+      "name": "1 de",
+      "sound": "of; possessive particle; 8 strokes; radical 106 白",
+      "practice": [
+        "的"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "一",
+      "rank": 2,
+      "reading": "yī",
+      "gloss": "one",
+      "strokes": 1,
+      "radical": {
+        "number": 1,
+        "form": "一",
+        "kangxi": "一",
+        "meaning": "one",
+        "simplified": false,
+        "residual_strokes": 0
+      },
+      "stroke_order": "㇐: a single stroke, left to right.",
+      "parts": [
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        }
+      ],
+      "name": "2 yī",
+      "sound": "one; 1 strokes; radical 1 一",
+      "practice": [
+        "一"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "是",
+      "rank": 3,
+      "reading": "shì",
+      "gloss": "to be; this; right",
+      "strokes": 9,
+      "radical": {
+        "number": 72,
+        "form": "日",
+        "kangxi": "日",
+        "meaning": "sun",
+        "simplified": false,
+        "residual_strokes": 5
+      },
+      "stroke_order": "日(4) ㇐ ㇑ ㇐ ㇒ ㇏: top before bottom.",
+      "parts": [
+        {
+          "part": "日",
+          "strokes": 4
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇏",
+          "strokes": 1,
+          "stroke": "right-falling"
+        }
+      ],
+      "name": "3 shì",
+      "sound": "to be; this; right; 9 strokes; radical 72 日",
+      "practice": [
+        "是"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "不",
+      "rank": 4,
+      "reading": "bù",
+      "gloss": "not, no",
+      "strokes": 4,
+      "radical": {
+        "number": 1,
+        "form": "一",
+        "kangxi": "一",
+        "meaning": "one",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "㇐ ㇒ ㇑ ㇔: horizontal first, then left-falling, vertical, dot.",
+      "parts": [
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        }
+      ],
+      "name": "4 bù",
+      "sound": "not, no; 4 strokes; radical 1 一",
+      "practice": [
+        "不"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "了",
+      "rank": 5,
+      "reading": "le",
+      "gloss": "completed-action particle; to finish",
+      "strokes": 2,
+      "radical": {
+        "number": 6,
+        "form": "亅",
+        "kangxi": "亅",
+        "meaning": "hook",
+        "simplified": false,
+        "residual_strokes": 1
+      },
+      "stroke_order": "㇇ ㇚: two strokes.",
+      "parts": [
+        {
+          "part": "㇇",
+          "strokes": 1,
+          "stroke": "horizontal-left-falling"
+        },
+        {
+          "part": "㇚",
+          "strokes": 1,
+          "stroke": "vertical-hook"
+        }
+      ],
+      "name": "5 le",
+      "sound": "completed-action particle; to finish; 2 strokes; radical 6 亅",
+      "practice": [
+        "了"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "在",
+      "rank": 6,
+      "reading": "zài",
+      "gloss": "at, in; to exist",
+      "strokes": 6,
+      "radical": {
+        "number": 32,
+        "form": "土",
+        "kangxi": "土",
+        "meaning": "earth",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "㇐ ㇒ ㇑ 土(3): the horizontal and left-falling frame, then the inside.",
+      "parts": [
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "土",
+          "strokes": 3
+        }
+      ],
+      "name": "6 zài",
+      "sound": "at, in; to exist; 6 strokes; radical 32 土",
+      "practice": [
+        "在"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "人",
+      "rank": 7,
+      "reading": "rén",
+      "gloss": "person",
+      "strokes": 2,
+      "radical": {
+        "number": 9,
+        "form": "人",
+        "kangxi": "人",
+        "meaning": "man",
+        "simplified": false,
+        "residual_strokes": 0
+      },
+      "stroke_order": "㇒ ㇏: left-falling before right-falling.",
+      "parts": [
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇏",
+          "strokes": 1,
+          "stroke": "right-falling"
+        }
+      ],
+      "name": "7 rén",
+      "sound": "person; 2 strokes; radical 9 人",
+      "practice": [
+        "人"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "有",
+      "rank": 8,
+      "reading": "yǒu",
+      "gloss": "to have; there is",
+      "strokes": 6,
+      "radical": {
+        "number": 74,
+        "form": "月",
+        "kangxi": "月",
+        "meaning": "moon",
+        "simplified": false,
+        "residual_strokes": 2
+      },
+      "stroke_order": "㇐ ㇒ 月(4): frame strokes before the inner 月.",
+      "parts": [
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "月",
+          "strokes": 4
+        }
+      ],
+      "name": "8 yǒu",
+      "sound": "to have; there is; 6 strokes; radical 74 月",
+      "practice": [
+        "有"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "我",
+      "rank": 9,
+      "reading": "wǒ",
+      "gloss": "I, me",
+      "strokes": 7,
+      "radical": {
+        "number": 62,
+        "form": "戈",
+        "kangxi": "戈",
+        "meaning": "halberd",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "㇒ ㇐ ㇚ ㇀ ㇂ ㇒ ㇔: left to right, the dot last.",
+      "parts": [
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇚",
+          "strokes": 1,
+          "stroke": "vertical-hook"
+        },
+        {
+          "part": "㇀",
+          "strokes": 1,
+          "stroke": "rising"
+        },
+        {
+          "part": "㇂",
+          "strokes": 1,
+          "stroke": "slanting hook"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        }
+      ],
+      "name": "9 wǒ",
+      "sound": "I, me; 7 strokes; radical 62 戈",
+      "practice": [
+        "我"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "他",
+      "rank": 10,
+      "reading": "tā",
+      "gloss": "he, him",
+      "strokes": 5,
+      "radical": {
+        "number": 9,
+        "form": "人",
+        "kangxi": "人",
+        "meaning": "man",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "亻(2) 也(3): left before right.",
+      "parts": [
+        {
+          "part": "亻",
+          "strokes": 2
+        },
+        {
+          "part": "也",
+          "strokes": 3
+        }
+      ],
+      "name": "10 tā",
+      "sound": "he, him; 5 strokes; radical 9 人",
+      "practice": [
+        "他"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "这",
+      "rank": 11,
+      "reading": "zhè",
+      "gloss": "this",
+      "strokes": 7,
+      "radical": {
+        "number": 162,
+        "form": "辵",
+        "kangxi": "辵",
+        "meaning": "walk",
+        "simplified": false,
+        "residual_strokes": 4
+      },
+      "stroke_order": "文(4) 辶(3): the walk enclosure 辶 last.",
+      "parts": [
+        {
+          "part": "文",
+          "strokes": 4
+        },
+        {
+          "part": "辶",
+          "strokes": 3
+        }
+      ],
+      "name": "11 zhè",
+      "sound": "this; 7 strokes; radical 162 辵",
+      "practice": [
+        "这"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "个",
+      "rank": 12,
+      "reading": "gè",
+      "gloss": "measure word; individual",
+      "strokes": 3,
+      "radical": {
+        "number": 2,
+        "form": "丨",
+        "kangxi": "丨",
+        "meaning": "line",
+        "simplified": false,
+        "residual_strokes": 2
+      },
+      "stroke_order": "人(2) ㇑: top before the centre vertical.",
+      "parts": [
+        {
+          "part": "人",
+          "strokes": 2
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        }
+      ],
+      "name": "12 gè",
+      "sound": "measure word; individual; 3 strokes; radical 2 丨",
+      "practice": [
+        "个"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "们",
+      "rank": 13,
+      "reading": "men",
+      "gloss": "plural suffix for people",
+      "strokes": 5,
+      "radical": {
+        "number": 9,
+        "form": "人",
+        "kangxi": "人",
+        "meaning": "man",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "亻(2) 门(3): left before right.",
+      "parts": [
+        {
+          "part": "亻",
+          "strokes": 2
+        },
+        {
+          "part": "门",
+          "strokes": 3
+        }
+      ],
+      "name": "13 men",
+      "sound": "plural suffix for people; 5 strokes; radical 9 人",
+      "practice": [
+        "们"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "中",
+      "rank": 14,
+      "reading": "zhōng",
+      "gloss": "middle; China",
+      "strokes": 4,
+      "radical": {
+        "number": 2,
+        "form": "丨",
+        "kangxi": "丨",
+        "meaning": "line",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "口(3) ㇑: the frame 口, then the vertical through it last.",
+      "parts": [
+        {
+          "part": "口",
+          "strokes": 3
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        }
+      ],
+      "name": "14 zhōng",
+      "sound": "middle; China; 4 strokes; radical 2 丨",
+      "practice": [
+        "中"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "来",
+      "rank": 15,
+      "reading": "lái",
+      "gloss": "to come",
+      "strokes": 7,
+      "radical": {
+        "number": 75,
+        "form": "木",
+        "kangxi": "木",
+        "meaning": "tree",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "㇐ ㇔ ㇒ ㇐ ㇑ ㇒ ㇏: top to bottom, centre vertical before the side falls.",
+      "parts": [
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇏",
+          "strokes": 1,
+          "stroke": "right-falling"
+        }
+      ],
+      "name": "15 lái",
+      "sound": "to come; 7 strokes; radical 75 木",
+      "practice": [
+        "来"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "上",
+      "rank": 16,
+      "reading": "shàng",
+      "gloss": "up, above; on",
+      "strokes": 3,
+      "radical": {
+        "number": 1,
+        "form": "一",
+        "kangxi": "一",
+        "meaning": "one",
+        "simplified": false,
+        "residual_strokes": 2
+      },
+      "stroke_order": "㇑ ㇐ ㇐: the short vertical, then the short and long horizontals.",
+      "parts": [
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        }
+      ],
+      "name": "16 shàng",
+      "sound": "up, above; on; 3 strokes; radical 1 一",
+      "practice": [
+        "上"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "大",
+      "rank": 17,
+      "reading": "dà",
+      "gloss": "big",
+      "strokes": 3,
+      "radical": {
+        "number": 37,
+        "form": "大",
+        "kangxi": "大",
+        "meaning": "big",
+        "simplified": false,
+        "residual_strokes": 0
+      },
+      "stroke_order": "㇐ ㇒ ㇏: horizontal, then left-falling, then right-falling.",
+      "parts": [
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇏",
+          "strokes": 1,
+          "stroke": "right-falling"
+        }
+      ],
+      "name": "17 dà",
+      "sound": "big; 3 strokes; radical 37 大",
+      "practice": [
+        "大"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "为",
+      "rank": 18,
+      "reading": "wèi",
+      "gloss": "for; to do, to be",
+      "strokes": 4,
+      "radical": {
+        "number": 3,
+        "form": "丶",
+        "kangxi": "丶",
+        "meaning": "dot",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "㇔ ㇒ ㇆ ㇔: the two short strokes, the hook, the inner dot last.",
+      "parts": [
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇆",
+          "strokes": 1,
+          "stroke": "horizontal-turn-hook"
+        },
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        }
+      ],
+      "name": "18 wèi",
+      "sound": "for; to do, to be; 4 strokes; radical 3 丶",
+      "practice": [
+        "为"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "和",
+      "rank": 19,
+      "reading": "hé",
+      "gloss": "and; harmony",
+      "strokes": 8,
+      "radical": {
+        "number": 30,
+        "form": "口",
+        "kangxi": "口",
+        "meaning": "mouth",
+        "simplified": false,
+        "residual_strokes": 5
+      },
+      "stroke_order": "禾(5) 口(3): left before right.",
+      "parts": [
+        {
+          "part": "禾",
+          "strokes": 5
+        },
+        {
+          "part": "口",
+          "strokes": 3
+        }
+      ],
+      "name": "19 hé",
+      "sound": "and; harmony; 8 strokes; radical 30 口",
+      "practice": [
+        "和"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "国",
+      "rank": 20,
+      "reading": "guó",
+      "gloss": "country",
+      "strokes": 8,
+      "radical": {
+        "number": 31,
+        "form": "囗",
+        "kangxi": "囗",
+        "meaning": "enclosure",
+        "simplified": false,
+        "residual_strokes": 5
+      },
+      "stroke_order": "㇑ ㇕ 玉(5) ㇐: frame, then inside, then close the frame.",
+      "parts": [
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇕",
+          "strokes": 1,
+          "stroke": "horizontal-turn"
+        },
+        {
+          "part": "玉",
+          "strokes": 5
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        }
+      ],
+      "name": "20 guó",
+      "sound": "country; 8 strokes; radical 31 囗",
+      "practice": [
+        "国"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "地",
+      "rank": 21,
+      "reading": "de, dì",
+      "gloss": "earth, ground; adverb particle (de)",
+      "strokes": 6,
+      "radical": {
+        "number": 32,
+        "form": "土",
+        "kangxi": "土",
+        "meaning": "earth",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "土(3) 也(3): left before right.",
+      "parts": [
+        {
+          "part": "土",
+          "strokes": 3
+        },
+        {
+          "part": "也",
+          "strokes": 3
+        }
+      ],
+      "name": "21 de, dì",
+      "sound": "earth, ground; adverb particle (de); 6 strokes; radical 32 土",
+      "practice": [
+        "地"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "到",
+      "rank": 22,
+      "reading": "dào",
+      "gloss": "to arrive; to, until",
+      "strokes": 8,
+      "radical": {
+        "number": 18,
+        "form": "刀",
+        "kangxi": "刀",
+        "meaning": "knife",
+        "simplified": false,
+        "residual_strokes": 6
+      },
+      "stroke_order": "至(6) 刂(2): left before right.",
+      "parts": [
+        {
+          "part": "至",
+          "strokes": 6
+        },
+        {
+          "part": "刂",
+          "strokes": 2
+        }
+      ],
+      "name": "22 dào",
+      "sound": "to arrive; to, until; 8 strokes; radical 18 刀",
+      "practice": [
+        "到"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "以",
+      "rank": 23,
+      "reading": "yǐ",
+      "gloss": "by means of; in order to",
+      "strokes": 4,
+      "radical": {
+        "number": 9,
+        "form": "人",
+        "kangxi": "人",
+        "meaning": "man",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "㇙ ㇔ ㇒ ㇔: left to right.",
+      "parts": [
+        {
+          "part": "㇙",
+          "strokes": 1,
+          "stroke": "vertical-rising"
+        },
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        }
+      ],
+      "name": "23 yǐ",
+      "sound": "by means of; in order to; 4 strokes; radical 9 人",
+      "practice": [
+        "以"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "说",
+      "rank": 24,
+      "reading": "shuō",
+      "gloss": "to say, to speak",
+      "strokes": 9,
+      "radical": {
+        "number": 149,
+        "form": "讠",
+        "kangxi": "言",
+        "meaning": "speech",
+        "simplified": true,
+        "residual_strokes": 7
+      },
+      "stroke_order": "讠(2) 兑(7): left before right.",
+      "parts": [
+        {
+          "part": "讠",
+          "strokes": 2
+        },
+        {
+          "part": "兑",
+          "strokes": 7
+        }
+      ],
+      "name": "24 shuō",
+      "sound": "to say, to speak; 9 strokes; radical 149 讠",
+      "practice": [
+        "说"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "时",
+      "rank": 25,
+      "reading": "shí",
+      "gloss": "time",
+      "strokes": 7,
+      "radical": {
+        "number": 72,
+        "form": "日",
+        "kangxi": "日",
+        "meaning": "sun",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "日(4) 寸(3): left before right.",
+      "parts": [
+        {
+          "part": "日",
+          "strokes": 4
+        },
+        {
+          "part": "寸",
+          "strokes": 3
+        }
+      ],
+      "name": "25 shí",
+      "sound": "time; 7 strokes; radical 72 日",
+      "practice": [
+        "时"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "要",
+      "rank": 26,
+      "reading": "yào",
+      "gloss": "to want; must; important",
+      "strokes": 9,
+      "radical": {
+        "number": 146,
+        "form": "襾",
+        "kangxi": "襾",
+        "meaning": "west",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "覀(6) 女(3): top before bottom.",
+      "parts": [
+        {
+          "part": "覀",
+          "strokes": 6
+        },
+        {
+          "part": "女",
+          "strokes": 3
+        }
+      ],
+      "name": "26 yào",
+      "sound": "to want; must; important; 9 strokes; radical 146 襾",
+      "practice": [
+        "要"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "就",
+      "rank": 27,
+      "reading": "jiù",
+      "gloss": "then, at once; just",
+      "strokes": 12,
+      "radical": {
+        "number": 43,
+        "form": "尢",
+        "kangxi": "尢",
+        "meaning": "lame",
+        "simplified": false,
+        "residual_strokes": 9
+      },
+      "stroke_order": "京(8) 尤(4): left before right.",
+      "parts": [
+        {
+          "part": "京",
+          "strokes": 8
+        },
+        {
+          "part": "尤",
+          "strokes": 4
+        }
+      ],
+      "name": "27 jiù",
+      "sound": "then, at once; just; 12 strokes; radical 43 尢",
+      "practice": [
+        "就"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "出",
+      "rank": 28,
+      "reading": "chū",
+      "gloss": "to go out",
+      "strokes": 5,
+      "radical": {
+        "number": 17,
+        "form": "凵",
+        "kangxi": "凵",
+        "meaning": "open box",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "㇗ ㇑ ㇑ ㇗ ㇑: top half before bottom half.",
+      "parts": [
+        {
+          "part": "㇗",
+          "strokes": 1,
+          "stroke": "vertical-turn"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇗",
+          "strokes": 1,
+          "stroke": "vertical-turn"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        }
+      ],
+      "name": "28 chū",
+      "sound": "to go out; 5 strokes; radical 17 凵",
+      "practice": [
+        "出"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "会",
+      "rank": 29,
+      "reading": "huì",
+      "gloss": "can; to meet; meeting",
+      "strokes": 6,
+      "radical": {
+        "number": 9,
+        "form": "人",
+        "kangxi": "人",
+        "meaning": "man",
+        "simplified": false,
+        "residual_strokes": 4
+      },
+      "stroke_order": "人(2) 云(4): top before bottom.",
+      "parts": [
+        {
+          "part": "人",
+          "strokes": 2
+        },
+        {
+          "part": "云",
+          "strokes": 4
+        }
+      ],
+      "name": "29 huì",
+      "sound": "can; to meet; meeting; 6 strokes; radical 9 人",
+      "practice": [
+        "会"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "可",
+      "rank": 30,
+      "reading": "kě",
+      "gloss": "can, may",
+      "strokes": 5,
+      "radical": {
+        "number": 30,
+        "form": "口",
+        "kangxi": "口",
+        "meaning": "mouth",
+        "simplified": false,
+        "residual_strokes": 2
+      },
+      "stroke_order": "㇐ 口(3) ㇚: the top horizontal, the 口, the hook last.",
+      "parts": [
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "口",
+          "strokes": 3
+        },
+        {
+          "part": "㇚",
+          "strokes": 1,
+          "stroke": "vertical-hook"
+        }
+      ],
+      "name": "30 kě",
+      "sound": "can, may; 5 strokes; radical 30 口",
+      "practice": [
+        "可"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "也",
+      "rank": 31,
+      "reading": "yě",
+      "gloss": "also",
+      "strokes": 3,
+      "radical": {
+        "number": 5,
+        "form": "乙",
+        "kangxi": "乙",
+        "meaning": "second",
+        "simplified": false,
+        "residual_strokes": 2
+      },
+      "stroke_order": "㇆ ㇑ ㇟: the hooked frame, the vertical, the bend-hook last.",
+      "parts": [
+        {
+          "part": "㇆",
+          "strokes": 1,
+          "stroke": "horizontal-turn-hook"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇟",
+          "strokes": 1,
+          "stroke": "vertical-bend-hook"
+        }
+      ],
+      "name": "31 yě",
+      "sound": "also; 3 strokes; radical 5 乙",
+      "practice": [
+        "也"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "你",
+      "rank": 32,
+      "reading": "nǐ",
+      "gloss": "you",
+      "strokes": 7,
+      "radical": {
+        "number": 9,
+        "form": "人",
+        "kangxi": "人",
+        "meaning": "man",
+        "simplified": false,
+        "residual_strokes": 5
+      },
+      "stroke_order": "亻(2) 尔(5): left before right.",
+      "parts": [
+        {
+          "part": "亻",
+          "strokes": 2
+        },
+        {
+          "part": "尔",
+          "strokes": 5
+        }
+      ],
+      "name": "32 nǐ",
+      "sound": "you; 7 strokes; radical 9 人",
+      "practice": [
+        "你"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "对",
+      "rank": 33,
+      "reading": "duì",
+      "gloss": "correct; towards",
+      "strokes": 5,
+      "radical": {
+        "number": 41,
+        "form": "寸",
+        "kangxi": "寸",
+        "meaning": "inch",
+        "simplified": false,
+        "residual_strokes": 2
+      },
+      "stroke_order": "又(2) 寸(3): left before right.",
+      "parts": [
+        {
+          "part": "又",
+          "strokes": 2
+        },
+        {
+          "part": "寸",
+          "strokes": 3
+        }
+      ],
+      "name": "33 duì",
+      "sound": "correct; towards; 5 strokes; radical 41 寸",
+      "practice": [
+        "对"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "生",
+      "rank": 34,
+      "reading": "shēng",
+      "gloss": "to be born; life; raw",
+      "strokes": 5,
+      "radical": {
+        "number": 100,
+        "form": "生",
+        "kangxi": "生",
+        "meaning": "life",
+        "simplified": false,
+        "residual_strokes": 0
+      },
+      "stroke_order": "㇒ ㇐ ㇐ ㇑ ㇐: left-falling, then horizontals and vertical, the long horizontal last.",
+      "parts": [
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        }
+      ],
+      "name": "34 shēng",
+      "sound": "to be born; life; raw; 5 strokes; radical 100 生",
+      "practice": [
+        "生"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "能",
+      "rank": 35,
+      "reading": "néng",
+      "gloss": "can, to be able",
+      "strokes": 10,
+      "radical": {
+        "number": 130,
+        "form": "肉",
+        "kangxi": "肉",
+        "meaning": "meat",
+        "simplified": false,
+        "residual_strokes": 6
+      },
+      "stroke_order": "厶(2) 月(4) 匕(2) 匕(2): left side before right, right top before right bottom.",
+      "parts": [
+        {
+          "part": "厶",
+          "strokes": 2
+        },
+        {
+          "part": "月",
+          "strokes": 4
+        },
+        {
+          "part": "匕",
+          "strokes": 2
+        },
+        {
+          "part": "匕",
+          "strokes": 2
+        }
+      ],
+      "name": "35 néng",
+      "sound": "can, to be able; 10 strokes; radical 130 肉",
+      "practice": [
+        "能"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "而",
+      "rank": 36,
+      "reading": "ér",
+      "gloss": "and, yet",
+      "strokes": 6,
+      "radical": {
+        "number": 126,
+        "form": "而",
+        "kangxi": "而",
+        "meaning": "and",
+        "simplified": false,
+        "residual_strokes": 0
+      },
+      "stroke_order": "㇐ ㇒ ㇑ ㇆ ㇑ ㇑: top horizontal, then the frame, the inner verticals last.",
+      "parts": [
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇆",
+          "strokes": 1,
+          "stroke": "horizontal-turn-hook"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        }
+      ],
+      "name": "36 ér",
+      "sound": "and, yet; 6 strokes; radical 126 而",
+      "practice": [
+        "而"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "子",
+      "rank": 37,
+      "reading": "zi",
+      "gloss": "child; noun suffix (zi)",
+      "strokes": 3,
+      "radical": {
+        "number": 39,
+        "form": "子",
+        "kangxi": "子",
+        "meaning": "child",
+        "simplified": false,
+        "residual_strokes": 0
+      },
+      "stroke_order": "㇇ ㇚ ㇐: the hooked top, the vertical hook, the horizontal last.",
+      "parts": [
+        {
+          "part": "㇇",
+          "strokes": 1,
+          "stroke": "horizontal-left-falling"
+        },
+        {
+          "part": "㇚",
+          "strokes": 1,
+          "stroke": "vertical-hook"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        }
+      ],
+      "name": "37 zi",
+      "sound": "child; noun suffix (zi); 3 strokes; radical 39 子",
+      "practice": [
+        "子"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "那",
+      "rank": 38,
+      "reading": "nà",
+      "gloss": "that",
+      "strokes": 6,
+      "radical": {
+        "number": 163,
+        "form": "邑",
+        "kangxi": "邑",
+        "meaning": "city",
+        "simplified": false,
+        "residual_strokes": 4
+      },
+      "stroke_order": "㇆ ㇐ ㇐ ㇒ 阝(2): left before right.",
+      "parts": [
+        {
+          "part": "㇆",
+          "strokes": 1,
+          "stroke": "horizontal-turn-hook"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "阝",
+          "strokes": 2
+        }
+      ],
+      "name": "38 nà",
+      "sound": "that; 6 strokes; radical 163 邑",
+      "practice": [
+        "那"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "得",
+      "rank": 39,
+      "reading": "dé",
+      "gloss": "to get; complement particle (de)",
+      "strokes": 11,
+      "radical": {
+        "number": 60,
+        "form": "彳",
+        "kangxi": "彳",
+        "meaning": "step",
+        "simplified": false,
+        "residual_strokes": 8
+      },
+      "stroke_order": "彳(3) 旦(5) 寸(3): left before right, right top to bottom.",
+      "parts": [
+        {
+          "part": "彳",
+          "strokes": 3
+        },
+        {
+          "part": "旦",
+          "strokes": 5
+        },
+        {
+          "part": "寸",
+          "strokes": 3
+        }
+      ],
+      "name": "39 dé",
+      "sound": "to get; complement particle (de); 11 strokes; radical 60 彳",
+      "practice": [
+        "得"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "于",
+      "rank": 40,
+      "reading": "yú",
+      "gloss": "at, in",
+      "strokes": 3,
+      "radical": {
+        "number": 7,
+        "form": "二",
+        "kangxi": "二",
+        "meaning": "two",
+        "simplified": false,
+        "residual_strokes": 1
+      },
+      "stroke_order": "㇐ ㇐ ㇚: two horizontals, then the vertical hook.",
+      "parts": [
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇚",
+          "strokes": 1,
+          "stroke": "vertical-hook"
+        }
+      ],
+      "name": "40 yú",
+      "sound": "at, in; 3 strokes; radical 7 二",
+      "practice": [
+        "于"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "着",
+      "rank": 41,
+      "reading": "zhe",
+      "gloss": "continuous-aspect particle (zhe)",
+      "strokes": 11,
+      "radical": {
+        "number": 109,
+        "form": "目",
+        "kangxi": "目",
+        "meaning": "eye",
+        "simplified": false,
+        "residual_strokes": 7
+      },
+      "stroke_order": "䒑(3) ㇐ ㇐ ㇒ 目(5): top before bottom.",
+      "parts": [
+        {
+          "part": "䒑",
+          "strokes": 3
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "目",
+          "strokes": 5
+        }
+      ],
+      "name": "41 zhe",
+      "sound": "continuous-aspect particle (zhe); 11 strokes; radical 109 目",
+      "practice": [
+        "着"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "下",
+      "rank": 42,
+      "reading": "xià",
+      "gloss": "down, below",
+      "strokes": 3,
+      "radical": {
+        "number": 1,
+        "form": "一",
+        "kangxi": "一",
+        "meaning": "one",
+        "simplified": false,
+        "residual_strokes": 2
+      },
+      "stroke_order": "㇐ ㇑ ㇔: horizontal, vertical, dot.",
+      "parts": [
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        }
+      ],
+      "name": "42 xià",
+      "sound": "down, below; 3 strokes; radical 1 一",
+      "practice": [
+        "下"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "自",
+      "rank": 43,
+      "reading": "zì",
+      "gloss": "self; from",
+      "strokes": 6,
+      "radical": {
+        "number": 132,
+        "form": "自",
+        "kangxi": "自",
+        "meaning": "self",
+        "simplified": false,
+        "residual_strokes": 0
+      },
+      "stroke_order": "㇒ 目(5): the left-falling top stroke, then 目.",
+      "parts": [
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "目",
+          "strokes": 5
+        }
+      ],
+      "name": "43 zì",
+      "sound": "self; from; 6 strokes; radical 132 自",
+      "practice": [
+        "自"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "之",
+      "rank": 44,
+      "reading": "zhī",
+      "gloss": "of (classical); it",
+      "strokes": 3,
+      "radical": {
+        "number": 4,
+        "form": "丿",
+        "kangxi": "丿",
+        "meaning": "slash",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "㇔ ㇇ ㇏: dot first, then the long bent stroke, the right-falling last.",
+      "parts": [
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        },
+        {
+          "part": "㇇",
+          "strokes": 1,
+          "stroke": "horizontal-left-falling"
+        },
+        {
+          "part": "㇏",
+          "strokes": 1,
+          "stroke": "right-falling"
+        }
+      ],
+      "name": "44 zhī",
+      "sound": "of (classical); it; 3 strokes; radical 4 丿",
+      "practice": [
+        "之"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "年",
+      "rank": 45,
+      "reading": "nián",
+      "gloss": "year",
+      "strokes": 6,
+      "radical": {
+        "number": 51,
+        "form": "干",
+        "kangxi": "干",
+        "meaning": "dry",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "㇒ ㇐ ㇐ ㇑ ㇐ ㇑: top to bottom, the long vertical last.",
+      "parts": [
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        }
+      ],
+      "name": "45 nián",
+      "sound": "year; 6 strokes; radical 51 干",
+      "practice": [
+        "年"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "过",
+      "rank": 46,
+      "reading": "guò",
+      "gloss": "to pass; past-experience particle (guo)",
+      "strokes": 6,
+      "radical": {
+        "number": 162,
+        "form": "辵",
+        "kangxi": "辵",
+        "meaning": "walk",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "寸(3) 辶(3): the walk enclosure 辶 last.",
+      "parts": [
+        {
+          "part": "寸",
+          "strokes": 3
+        },
+        {
+          "part": "辶",
+          "strokes": 3
+        }
+      ],
+      "name": "46 guò",
+      "sound": "to pass; past-experience particle (guo); 6 strokes; radical 162 辵",
+      "practice": [
+        "过"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "发",
+      "rank": 47,
+      "reading": "fā",
+      "gloss": "to send out; to issue",
+      "strokes": 5,
+      "radical": {
+        "number": 29,
+        "form": "又",
+        "kangxi": "又",
+        "meaning": "again",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "(bent stroke) ㇒ ㇇ ㇏ ㇔: the short bent stroke at the top left, the long left-falling stroke, 又 (horizontal-left-falling, right-falling), the dot last.",
+      "parts": [
+        {
+          "part": "(bent stroke)",
+          "strokes": 1,
+          "stroke": "bent stroke"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇇",
+          "strokes": 1,
+          "stroke": "horizontal-left-falling"
+        },
+        {
+          "part": "㇏",
+          "strokes": 1,
+          "stroke": "right-falling"
+        },
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        }
+      ],
+      "name": "47 fā",
+      "sound": "to send out; to issue; 5 strokes; radical 29 又",
+      "practice": [
+        "发"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "后",
+      "rank": 48,
+      "reading": "hòu",
+      "gloss": "after, behind; queen",
+      "strokes": 6,
+      "radical": {
+        "number": 30,
+        "form": "口",
+        "kangxi": "口",
+        "meaning": "mouth",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "㇒ ㇐ ㇒ 口(3): the 厂-like top first, then 口.",
+      "parts": [
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "口",
+          "strokes": 3
+        }
+      ],
+      "name": "48 hòu",
+      "sound": "after, behind; queen; 6 strokes; radical 30 口",
+      "practice": [
+        "后"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "作",
+      "rank": 49,
+      "reading": "zuò",
+      "gloss": "to do, to make",
+      "strokes": 7,
+      "radical": {
+        "number": 9,
+        "form": "人",
+        "kangxi": "人",
+        "meaning": "man",
+        "simplified": false,
+        "residual_strokes": 5
+      },
+      "stroke_order": "亻(2) 乍(5): left before right.",
+      "parts": [
+        {
+          "part": "亻",
+          "strokes": 2
+        },
+        {
+          "part": "乍",
+          "strokes": 5
+        }
+      ],
+      "name": "49 zuò",
+      "sound": "to do, to make; 7 strokes; radical 9 人",
+      "practice": [
+        "作"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "里",
+      "rank": 50,
+      "reading": "lǐ",
+      "gloss": "inside; village; Chinese mile",
+      "strokes": 7,
+      "radical": {
+        "number": 166,
+        "form": "里",
+        "kangxi": "里",
+        "meaning": "village",
+        "simplified": false,
+        "residual_strokes": 0
+      },
+      "stroke_order": "日(4) ㇑ ㇐ ㇐: 日, then the vertical through it, then the two horizontals.",
+      "parts": [
+        {
+          "part": "日",
+          "strokes": 4
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        }
+      ],
+      "name": "50 lǐ",
+      "sound": "inside; village; Chinese mile; 7 strokes; radical 166 里",
+      "practice": [
+        "里"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "用",
+      "rank": 51,
+      "reading": "yòng",
+      "gloss": "to use",
+      "strokes": 5,
+      "radical": {
+        "number": 101,
+        "form": "用",
+        "kangxi": "用",
+        "meaning": "use",
+        "simplified": false,
+        "residual_strokes": 0
+      },
+      "stroke_order": "㇒ ㇆ ㇐ ㇐ ㇑: left-falling, hooked frame, horizontals, the centre vertical last.",
+      "parts": [
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇆",
+          "strokes": 1,
+          "stroke": "horizontal-turn-hook"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        }
+      ],
+      "name": "51 yòng",
+      "sound": "to use; 5 strokes; radical 101 用",
+      "practice": [
+        "用"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "道",
+      "rank": 52,
+      "reading": "dào",
+      "gloss": "way, road; to say",
+      "strokes": 12,
+      "radical": {
+        "number": 162,
+        "form": "辵",
+        "kangxi": "辵",
+        "meaning": "walk",
+        "simplified": false,
+        "residual_strokes": 9
+      },
+      "stroke_order": "首(9) 辶(3): the walk enclosure 辶 last.",
+      "parts": [
+        {
+          "part": "首",
+          "strokes": 9
+        },
+        {
+          "part": "辶",
+          "strokes": 3
+        }
+      ],
+      "name": "52 dào",
+      "sound": "way, road; to say; 12 strokes; radical 162 辵",
+      "practice": [
+        "道"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "行",
+      "rank": 53,
+      "reading": "xíng",
+      "gloss": "to go; all right (xíng); row (háng)",
+      "strokes": 6,
+      "radical": {
+        "number": 144,
+        "form": "行",
+        "kangxi": "行",
+        "meaning": "walk enclosure",
+        "simplified": false,
+        "residual_strokes": 0
+      },
+      "stroke_order": "彳(3) 亍(3): left before right.",
+      "parts": [
+        {
+          "part": "彳",
+          "strokes": 3
+        },
+        {
+          "part": "亍",
+          "strokes": 3
+        }
+      ],
+      "name": "53 xíng",
+      "sound": "to go; all right (xíng); row (háng); 6 strokes; radical 144 行",
+      "practice": [
+        "行"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "所",
+      "rank": 54,
+      "reading": "suǒ",
+      "gloss": "place; that which",
+      "strokes": 8,
+      "radical": {
+        "number": 63,
+        "form": "戶",
+        "kangxi": "戶",
+        "meaning": "door",
+        "simplified": false,
+        "residual_strokes": 4
+      },
+      "stroke_order": "户(4) 斤(4): left before right.",
+      "parts": [
+        {
+          "part": "户",
+          "strokes": 4
+        },
+        {
+          "part": "斤",
+          "strokes": 4
+        }
+      ],
+      "name": "54 suǒ",
+      "sound": "place; that which; 8 strokes; radical 63 戶",
+      "practice": [
+        "所"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "然",
+      "rank": 55,
+      "reading": "rán",
+      "gloss": "so, thus; -ly",
+      "strokes": 12,
+      "radical": {
+        "number": 86,
+        "form": "火",
+        "kangxi": "火",
+        "meaning": "fire",
+        "simplified": false,
+        "residual_strokes": 8
+      },
+      "stroke_order": "夕(3) ㇔ 犬(4) 灬(4): top left, then top right, the four fire dots last.",
+      "parts": [
+        {
+          "part": "夕",
+          "strokes": 3
+        },
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        },
+        {
+          "part": "犬",
+          "strokes": 4
+        },
+        {
+          "part": "灬",
+          "strokes": 4
+        }
+      ],
+      "name": "55 rán",
+      "sound": "so, thus; -ly; 12 strokes; radical 86 火",
+      "practice": [
+        "然"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "家",
+      "rank": 56,
+      "reading": "jiā",
+      "gloss": "home, family",
+      "strokes": 10,
+      "radical": {
+        "number": 40,
+        "form": "宀",
+        "kangxi": "宀",
+        "meaning": "roof",
+        "simplified": false,
+        "residual_strokes": 7
+      },
+      "stroke_order": "宀(3) 豕(7): the roof 宀 first.",
+      "parts": [
+        {
+          "part": "宀",
+          "strokes": 3
+        },
+        {
+          "part": "豕",
+          "strokes": 7
+        }
+      ],
+      "name": "56 jiā",
+      "sound": "home, family; 10 strokes; radical 40 宀",
+      "practice": [
+        "家"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "种",
+      "rank": 57,
+      "reading": "zhǒng",
+      "gloss": "kind, type; seed; to plant (zhòng)",
+      "strokes": 9,
+      "radical": {
+        "number": 115,
+        "form": "禾",
+        "kangxi": "禾",
+        "meaning": "grain",
+        "simplified": false,
+        "residual_strokes": 4
+      },
+      "stroke_order": "禾(5) 中(4): left before right.",
+      "parts": [
+        {
+          "part": "禾",
+          "strokes": 5
+        },
+        {
+          "part": "中",
+          "strokes": 4
+        }
+      ],
+      "name": "57 zhǒng",
+      "sound": "kind, type; seed; to plant (zhòng); 9 strokes; radical 115 禾",
+      "practice": [
+        "种"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "事",
+      "rank": 58,
+      "reading": "shì",
+      "gloss": "matter, affair",
+      "strokes": 8,
+      "radical": {
+        "number": 6,
+        "form": "亅",
+        "kangxi": "亅",
+        "meaning": "hook",
+        "simplified": false,
+        "residual_strokes": 7
+      },
+      "stroke_order": "㇐ 口(3) ㇕ ㇐ ㇐ ㇚: top to bottom, the long vertical hook last.",
+      "parts": [
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "口",
+          "strokes": 3
+        },
+        {
+          "part": "㇕",
+          "strokes": 1,
+          "stroke": "horizontal-turn"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇚",
+          "strokes": 1,
+          "stroke": "vertical-hook"
+        }
+      ],
+      "name": "58 shì",
+      "sound": "matter, affair; 8 strokes; radical 6 亅",
+      "practice": [
+        "事"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "成",
+      "rank": 59,
+      "reading": "chéng",
+      "gloss": "to become; to accomplish",
+      "strokes": 6,
+      "radical": {
+        "number": 62,
+        "form": "戈",
+        "kangxi": "戈",
+        "meaning": "halberd",
+        "simplified": false,
+        "residual_strokes": 2
+      },
+      "stroke_order": "㇐ ㇒ ㇆ ㇂ ㇒ ㇔: horizontal, left-falling, hook, slanting hook, then the left-falling stroke and dot.",
+      "parts": [
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇆",
+          "strokes": 1,
+          "stroke": "horizontal-turn-hook"
+        },
+        {
+          "part": "㇂",
+          "strokes": 1,
+          "stroke": "slanting hook"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        }
+      ],
+      "name": "59 chéng",
+      "sound": "to become; to accomplish; 6 strokes; radical 62 戈",
+      "practice": [
+        "成"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "方",
+      "rank": 60,
+      "reading": "fāng",
+      "gloss": "square; direction; place",
+      "strokes": 4,
+      "radical": {
+        "number": 70,
+        "form": "方",
+        "kangxi": "方",
+        "meaning": "square",
+        "simplified": false,
+        "residual_strokes": 0
+      },
+      "stroke_order": "㇔ ㇐ ㇆ ㇒: dot, horizontal, hooked turn, left-falling.",
+      "parts": [
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇆",
+          "strokes": 1,
+          "stroke": "horizontal-turn-hook"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        }
+      ],
+      "name": "60 fāng",
+      "sound": "square; direction; place; 4 strokes; radical 70 方",
+      "practice": [
+        "方"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "多",
+      "rank": 61,
+      "reading": "duō",
+      "gloss": "many, much",
+      "strokes": 6,
+      "radical": {
+        "number": 36,
+        "form": "夕",
+        "kangxi": "夕",
+        "meaning": "evening",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "夕(3) 夕(3): top 夕 before bottom 夕.",
+      "parts": [
+        {
+          "part": "夕",
+          "strokes": 3
+        },
+        {
+          "part": "夕",
+          "strokes": 3
+        }
+      ],
+      "name": "61 duō",
+      "sound": "many, much; 6 strokes; radical 36 夕",
+      "practice": [
+        "多"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "经",
+      "rank": 62,
+      "reading": "jīng",
+      "gloss": "to pass through; classic",
+      "strokes": 8,
+      "radical": {
+        "number": 120,
+        "form": "纟",
+        "kangxi": "糸",
+        "meaning": "silk",
+        "simplified": true,
+        "residual_strokes": 5
+      },
+      "stroke_order": "纟(3) 又(2) 工(3): left before right.",
+      "parts": [
+        {
+          "part": "纟",
+          "strokes": 3
+        },
+        {
+          "part": "又",
+          "strokes": 2
+        },
+        {
+          "part": "工",
+          "strokes": 3
+        }
+      ],
+      "name": "62 jīng",
+      "sound": "to pass through; classic; 8 strokes; radical 120 纟",
+      "practice": [
+        "经"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "么",
+      "rank": 63,
+      "reading": "me",
+      "gloss": "question / suffix particle (me)",
+      "strokes": 3,
+      "radical": {
+        "number": 4,
+        "form": "丿",
+        "kangxi": "丿",
+        "meaning": "slash",
+        "simplified": false,
+        "residual_strokes": 2
+      },
+      "stroke_order": "㇒ 厶(2): left-falling, then 厶.",
+      "parts": [
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "厶",
+          "strokes": 2
+        }
+      ],
+      "name": "63 me",
+      "sound": "question / suffix particle (me); 3 strokes; radical 4 丿",
+      "practice": [
+        "么"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "去",
+      "rank": 64,
+      "reading": "qù",
+      "gloss": "to go",
+      "strokes": 5,
+      "radical": {
+        "number": 28,
+        "form": "厶",
+        "kangxi": "厶",
+        "meaning": "private",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "土(3) 厶(2): top before bottom.",
+      "parts": [
+        {
+          "part": "土",
+          "strokes": 3
+        },
+        {
+          "part": "厶",
+          "strokes": 2
+        }
+      ],
+      "name": "64 qù",
+      "sound": "to go; 5 strokes; radical 28 厶",
+      "practice": [
+        "去"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "法",
+      "rank": 65,
+      "reading": "fǎ",
+      "gloss": "law; method",
+      "strokes": 8,
+      "radical": {
+        "number": 85,
+        "form": "水",
+        "kangxi": "水",
+        "meaning": "water",
+        "simplified": false,
+        "residual_strokes": 5
+      },
+      "stroke_order": "氵(3) 去(5): left before right.",
+      "parts": [
+        {
+          "part": "氵",
+          "strokes": 3
+        },
+        {
+          "part": "去",
+          "strokes": 5
+        }
+      ],
+      "name": "65 fǎ",
+      "sound": "law; method; 8 strokes; radical 85 水",
+      "practice": [
+        "法"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "学",
+      "rank": 66,
+      "reading": "xué",
+      "gloss": "to learn",
+      "strokes": 8,
+      "radical": {
+        "number": 39,
+        "form": "子",
+        "kangxi": "子",
+        "meaning": "child",
+        "simplified": false,
+        "residual_strokes": 5
+      },
+      "stroke_order": "㇔ ㇔ ㇒ 冖(2) 子(3): top to bottom.",
+      "parts": [
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        },
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "冖",
+          "strokes": 2
+        },
+        {
+          "part": "子",
+          "strokes": 3
+        }
+      ],
+      "name": "66 xué",
+      "sound": "to learn; 8 strokes; radical 39 子",
+      "practice": [
+        "学"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "如",
+      "rank": 67,
+      "reading": "rú",
+      "gloss": "as, like; if",
+      "strokes": 6,
+      "radical": {
+        "number": 38,
+        "form": "女",
+        "kangxi": "女",
+        "meaning": "woman",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "女(3) 口(3): left before right.",
+      "parts": [
+        {
+          "part": "女",
+          "strokes": 3
+        },
+        {
+          "part": "口",
+          "strokes": 3
+        }
+      ],
+      "name": "67 rú",
+      "sound": "as, like; if; 6 strokes; radical 38 女",
+      "practice": [
+        "如"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "都",
+      "rank": 68,
+      "reading": "dōu, dū",
+      "gloss": "all (dōu); capital city (dū)",
+      "strokes": 10,
+      "radical": {
+        "number": 163,
+        "form": "邑",
+        "kangxi": "邑",
+        "meaning": "city",
+        "simplified": false,
+        "residual_strokes": 9
+      },
+      "stroke_order": "者(8) 阝(2): left before right.",
+      "parts": [
+        {
+          "part": "者",
+          "strokes": 8
+        },
+        {
+          "part": "阝",
+          "strokes": 2
+        }
+      ],
+      "name": "68 dōu, dū",
+      "sound": "all (dōu); capital city (dū); 10 strokes; radical 163 邑",
+      "practice": [
+        "都"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "同",
+      "rank": 69,
+      "reading": "tóng",
+      "gloss": "same; together",
+      "strokes": 6,
+      "radical": {
+        "number": 30,
+        "form": "口",
+        "kangxi": "口",
+        "meaning": "mouth",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "冂(2) ㇐ 口(3): outside before inside.",
+      "parts": [
+        {
+          "part": "冂",
+          "strokes": 2
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "口",
+          "strokes": 3
+        }
+      ],
+      "name": "69 tóng",
+      "sound": "same; together; 6 strokes; radical 30 口",
+      "practice": [
+        "同"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "现",
+      "rank": 70,
+      "reading": "xiàn",
+      "gloss": "to appear; present",
+      "strokes": 8,
+      "radical": {
+        "number": 96,
+        "form": "玉",
+        "kangxi": "玉",
+        "meaning": "jade",
+        "simplified": false,
+        "residual_strokes": 4
+      },
+      "stroke_order": "王(4) 见(4): left before right.",
+      "parts": [
+        {
+          "part": "王",
+          "strokes": 4
+        },
+        {
+          "part": "见",
+          "strokes": 4
+        }
+      ],
+      "name": "70 xiàn",
+      "sound": "to appear; present; 8 strokes; radical 96 玉",
+      "practice": [
+        "现"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "当",
+      "rank": 71,
+      "reading": "dāng",
+      "gloss": "to act as; ought; when",
+      "strokes": 6,
+      "radical": {
+        "number": 58,
+        "form": "彐",
+        "kangxi": "彐",
+        "meaning": "snout",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "㇑ ㇔ ㇒ 彐(3): top before bottom.",
+      "parts": [
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "彐",
+          "strokes": 3
+        }
+      ],
+      "name": "71 dāng",
+      "sound": "to act as; ought; when; 6 strokes; radical 58 彐",
+      "practice": [
+        "当"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "没",
+      "rank": 72,
+      "reading": "méi",
+      "gloss": "not have; not",
+      "strokes": 7,
+      "radical": {
+        "number": 85,
+        "form": "水",
+        "kangxi": "水",
+        "meaning": "water",
+        "simplified": false,
+        "residual_strokes": 4
+      },
+      "stroke_order": "氵(3) 几(2) 又(2): left before right.",
+      "parts": [
+        {
+          "part": "氵",
+          "strokes": 3
+        },
+        {
+          "part": "几",
+          "strokes": 2
+        },
+        {
+          "part": "又",
+          "strokes": 2
+        }
+      ],
+      "name": "72 méi",
+      "sound": "not have; not; 7 strokes; radical 85 水",
+      "practice": [
+        "没"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "动",
+      "rank": 73,
+      "reading": "dòng",
+      "gloss": "to move",
+      "strokes": 6,
+      "radical": {
+        "number": 19,
+        "form": "力",
+        "kangxi": "力",
+        "meaning": "power",
+        "simplified": false,
+        "residual_strokes": 4
+      },
+      "stroke_order": "云(4) 力(2): left before right.",
+      "parts": [
+        {
+          "part": "云",
+          "strokes": 4
+        },
+        {
+          "part": "力",
+          "strokes": 2
+        }
+      ],
+      "name": "73 dòng",
+      "sound": "to move; 6 strokes; radical 19 力",
+      "practice": [
+        "动"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "面",
+      "rank": 74,
+      "reading": "miàn",
+      "gloss": "face; surface; side",
+      "strokes": 9,
+      "radical": {
+        "number": 176,
+        "form": "面",
+        "kangxi": "面",
+        "meaning": "face",
+        "simplified": false,
+        "residual_strokes": 0
+      },
+      "stroke_order": "㇐ ㇒ ㇑ ㇕ ㇑ ㇑ ㇐ ㇐ ㇐: top horizontal and left-falling, the frame, the inside, the bottom horizontal last.",
+      "parts": [
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇕",
+          "strokes": 1,
+          "stroke": "horizontal-turn"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        }
+      ],
+      "name": "74 miàn",
+      "sound": "face; surface; side; 9 strokes; radical 176 面",
+      "practice": [
+        "面"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "起",
+      "rank": 75,
+      "reading": "qǐ",
+      "gloss": "to rise, to start",
+      "strokes": 10,
+      "radical": {
+        "number": 156,
+        "form": "走",
+        "kangxi": "走",
+        "meaning": "run",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "走(7) 己(3): 走 first, then 己 inside its sweep.",
+      "parts": [
+        {
+          "part": "走",
+          "strokes": 7
+        },
+        {
+          "part": "己",
+          "strokes": 3
+        }
+      ],
+      "name": "75 qǐ",
+      "sound": "to rise, to start; 10 strokes; radical 156 走",
+      "practice": [
+        "起"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "看",
+      "rank": 76,
+      "reading": "kàn",
+      "gloss": "to look, to see",
+      "strokes": 9,
+      "radical": {
+        "number": 109,
+        "form": "目",
+        "kangxi": "目",
+        "meaning": "eye",
+        "simplified": false,
+        "residual_strokes": 4
+      },
+      "stroke_order": "㇒ ㇐ ㇐ ㇒ 目(5): top before bottom.",
+      "parts": [
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "目",
+          "strokes": 5
+        }
+      ],
+      "name": "76 kàn",
+      "sound": "to look, to see; 9 strokes; radical 109 目",
+      "practice": [
+        "看"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "定",
+      "rank": 77,
+      "reading": "dìng",
+      "gloss": "to fix, to decide; certain",
+      "strokes": 8,
+      "radical": {
+        "number": 40,
+        "form": "宀",
+        "kangxi": "宀",
+        "meaning": "roof",
+        "simplified": false,
+        "residual_strokes": 5
+      },
+      "stroke_order": "宀(3) ㇐ ㇑ ㇐ ㇒ ㇏: the roof 宀 first.",
+      "parts": [
+        {
+          "part": "宀",
+          "strokes": 3
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇏",
+          "strokes": 1,
+          "stroke": "right-falling"
+        }
+      ],
+      "name": "77 dìng",
+      "sound": "to fix, to decide; certain; 8 strokes; radical 40 宀",
+      "practice": [
+        "定"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "天",
+      "rank": 78,
+      "reading": "tiān",
+      "gloss": "sky, heaven; day",
+      "strokes": 4,
+      "radical": {
+        "number": 37,
+        "form": "大",
+        "kangxi": "大",
+        "meaning": "big",
+        "simplified": false,
+        "residual_strokes": 1
+      },
+      "stroke_order": "㇐ ㇐ ㇒ ㇏: two horizontals, then left-falling and right-falling.",
+      "parts": [
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇏",
+          "strokes": 1,
+          "stroke": "right-falling"
+        }
+      ],
+      "name": "78 tiān",
+      "sound": "sky, heaven; day; 4 strokes; radical 37 大",
+      "practice": [
+        "天"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "分",
+      "rank": 79,
+      "reading": "fēn",
+      "gloss": "to divide; minute; part",
+      "strokes": 4,
+      "radical": {
+        "number": 18,
+        "form": "刀",
+        "kangxi": "刀",
+        "meaning": "knife",
+        "simplified": false,
+        "residual_strokes": 2
+      },
+      "stroke_order": "八(2) 刀(2): top 八 before bottom 刀.",
+      "parts": [
+        {
+          "part": "八",
+          "strokes": 2
+        },
+        {
+          "part": "刀",
+          "strokes": 2
+        }
+      ],
+      "name": "79 fēn",
+      "sound": "to divide; minute; part; 4 strokes; radical 18 刀",
+      "practice": [
+        "分"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "还",
+      "rank": 80,
+      "reading": "hái",
+      "gloss": "still, yet (hái); to return (huán)",
+      "strokes": 7,
+      "radical": {
+        "number": 162,
+        "form": "辵",
+        "kangxi": "辵",
+        "meaning": "walk",
+        "simplified": false,
+        "residual_strokes": 4
+      },
+      "stroke_order": "不(4) 辶(3): the walk enclosure 辶 last.",
+      "parts": [
+        {
+          "part": "不",
+          "strokes": 4
+        },
+        {
+          "part": "辶",
+          "strokes": 3
+        }
+      ],
+      "name": "80 hái",
+      "sound": "still, yet (hái); to return (huán); 7 strokes; radical 162 辵",
+      "practice": [
+        "还"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "进",
+      "rank": 81,
+      "reading": "jìn",
+      "gloss": "to enter; to advance",
+      "strokes": 7,
+      "radical": {
+        "number": 162,
+        "form": "辵",
+        "kangxi": "辵",
+        "meaning": "walk",
+        "simplified": false,
+        "residual_strokes": 4
+      },
+      "stroke_order": "井(4) 辶(3): the walk enclosure 辶 last.",
+      "parts": [
+        {
+          "part": "井",
+          "strokes": 4
+        },
+        {
+          "part": "辶",
+          "strokes": 3
+        }
+      ],
+      "name": "81 jìn",
+      "sound": "to enter; to advance; 7 strokes; radical 162 辵",
+      "practice": [
+        "进"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "好",
+      "rank": 82,
+      "reading": "hǎo",
+      "gloss": "good, well",
+      "strokes": 6,
+      "radical": {
+        "number": 38,
+        "form": "女",
+        "kangxi": "女",
+        "meaning": "woman",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "女(3) 子(3): left before right.",
+      "parts": [
+        {
+          "part": "女",
+          "strokes": 3
+        },
+        {
+          "part": "子",
+          "strokes": 3
+        }
+      ],
+      "name": "82 hǎo",
+      "sound": "good, well; 6 strokes; radical 38 女",
+      "practice": [
+        "好"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "小",
+      "rank": 83,
+      "reading": "xiǎo",
+      "gloss": "small",
+      "strokes": 3,
+      "radical": {
+        "number": 42,
+        "form": "小",
+        "kangxi": "小",
+        "meaning": "small",
+        "simplified": false,
+        "residual_strokes": 0
+      },
+      "stroke_order": "㇚ ㇒ ㇔: the centre vertical hook first, then left and right.",
+      "parts": [
+        {
+          "part": "㇚",
+          "strokes": 1,
+          "stroke": "vertical-hook"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        }
+      ],
+      "name": "83 xiǎo",
+      "sound": "small; 3 strokes; radical 42 小",
+      "practice": [
+        "小"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "部",
+      "rank": 84,
+      "reading": "bù",
+      "gloss": "part, section; ministry",
+      "strokes": 10,
+      "radical": {
+        "number": 163,
+        "form": "邑",
+        "kangxi": "邑",
+        "meaning": "city",
+        "simplified": false,
+        "residual_strokes": 8
+      },
+      "stroke_order": "立(5) 口(3) 阝(2): left before right.",
+      "parts": [
+        {
+          "part": "立",
+          "strokes": 5
+        },
+        {
+          "part": "口",
+          "strokes": 3
+        },
+        {
+          "part": "阝",
+          "strokes": 2
+        }
+      ],
+      "name": "84 bù",
+      "sound": "part, section; ministry; 10 strokes; radical 163 邑",
+      "practice": [
+        "部"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "其",
+      "rank": 85,
+      "reading": "qí",
+      "gloss": "his, her, its, their",
+      "strokes": 8,
+      "radical": {
+        "number": 12,
+        "form": "八",
+        "kangxi": "八",
+        "meaning": "eight",
+        "simplified": false,
+        "residual_strokes": 6
+      },
+      "stroke_order": "㇐ ㇑ ㇑ ㇐ ㇐ ㇐ ㇒ ㇔: top to bottom.",
+      "parts": [
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        }
+      ],
+      "name": "85 qí",
+      "sound": "his, her, its, their; 8 strokes; radical 12 八",
+      "practice": [
+        "其"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "些",
+      "rank": 86,
+      "reading": "xiē",
+      "gloss": "some, a few",
+      "strokes": 8,
+      "radical": {
+        "number": 7,
+        "form": "二",
+        "kangxi": "二",
+        "meaning": "two",
+        "simplified": false,
+        "residual_strokes": 5
+      },
+      "stroke_order": "此(6) 二(2): top before bottom.",
+      "parts": [
+        {
+          "part": "此",
+          "strokes": 6
+        },
+        {
+          "part": "二",
+          "strokes": 2
+        }
+      ],
+      "name": "86 xiē",
+      "sound": "some, a few; 8 strokes; radical 7 二",
+      "practice": [
+        "些"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "主",
+      "rank": 87,
+      "reading": "zhǔ",
+      "gloss": "master, host; main",
+      "strokes": 5,
+      "radical": {
+        "number": 3,
+        "form": "丶",
+        "kangxi": "丶",
+        "meaning": "dot",
+        "simplified": false,
+        "residual_strokes": 4
+      },
+      "stroke_order": "㇔ 王(4): the dot first, then 王.",
+      "parts": [
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        },
+        {
+          "part": "王",
+          "strokes": 4
+        }
+      ],
+      "name": "87 zhǔ",
+      "sound": "master, host; main; 5 strokes; radical 3 丶",
+      "practice": [
+        "主"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "样",
+      "rank": 88,
+      "reading": "yàng",
+      "gloss": "kind, appearance",
+      "strokes": 10,
+      "radical": {
+        "number": 75,
+        "form": "木",
+        "kangxi": "木",
+        "meaning": "tree",
+        "simplified": false,
+        "residual_strokes": 6
+      },
+      "stroke_order": "木(4) 羊(6): left before right.",
+      "parts": [
+        {
+          "part": "木",
+          "strokes": 4
+        },
+        {
+          "part": "羊",
+          "strokes": 6
+        }
+      ],
+      "name": "88 yàng",
+      "sound": "kind, appearance; 10 strokes; radical 75 木",
+      "practice": [
+        "样"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "理",
+      "rank": 89,
+      "reading": "lǐ",
+      "gloss": "reason, principle; to manage",
+      "strokes": 11,
+      "radical": {
+        "number": 96,
+        "form": "玉",
+        "kangxi": "玉",
+        "meaning": "jade",
+        "simplified": false,
+        "residual_strokes": 7
+      },
+      "stroke_order": "王(4) 里(7): left before right.",
+      "parts": [
+        {
+          "part": "王",
+          "strokes": 4
+        },
+        {
+          "part": "里",
+          "strokes": 7
+        }
+      ],
+      "name": "89 lǐ",
+      "sound": "reason, principle; to manage; 11 strokes; radical 96 玉",
+      "practice": [
+        "理"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "心",
+      "rank": 90,
+      "reading": "xīn",
+      "gloss": "heart, mind",
+      "strokes": 4,
+      "radical": {
+        "number": 61,
+        "form": "心",
+        "kangxi": "心",
+        "meaning": "heart",
+        "simplified": false,
+        "residual_strokes": 0
+      },
+      "stroke_order": "㇔ ㇃ ㇔ ㇔: left dot, the reclining hook, then the two dots.",
+      "parts": [
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        },
+        {
+          "part": "㇃",
+          "strokes": 1,
+          "stroke": "reclining hook"
+        },
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        },
+        {
+          "part": "㇔",
+          "strokes": 1,
+          "stroke": "dot"
+        }
+      ],
+      "name": "90 xīn",
+      "sound": "heart, mind; 4 strokes; radical 61 心",
+      "practice": [
+        "心"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "她",
+      "rank": 91,
+      "reading": "tā",
+      "gloss": "she, her",
+      "strokes": 6,
+      "radical": {
+        "number": 38,
+        "form": "女",
+        "kangxi": "女",
+        "meaning": "woman",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "女(3) 也(3): left before right.",
+      "parts": [
+        {
+          "part": "女",
+          "strokes": 3
+        },
+        {
+          "part": "也",
+          "strokes": 3
+        }
+      ],
+      "name": "91 tā",
+      "sound": "she, her; 6 strokes; radical 38 女",
+      "practice": [
+        "她"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "本",
+      "rank": 92,
+      "reading": "běn",
+      "gloss": "root, origin; measure word for books",
+      "strokes": 5,
+      "radical": {
+        "number": 75,
+        "form": "木",
+        "kangxi": "木",
+        "meaning": "tree",
+        "simplified": false,
+        "residual_strokes": 1
+      },
+      "stroke_order": "木(4) ㇐: 木, then the short horizontal last.",
+      "parts": [
+        {
+          "part": "木",
+          "strokes": 4
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        }
+      ],
+      "name": "92 běn",
+      "sound": "root, origin; measure word for books; 5 strokes; radical 75 木",
+      "practice": [
+        "本"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "前",
+      "rank": 93,
+      "reading": "qián",
+      "gloss": "front, before",
+      "strokes": 9,
+      "radical": {
+        "number": 18,
+        "form": "刀",
+        "kangxi": "刀",
+        "meaning": "knife",
+        "simplified": false,
+        "residual_strokes": 7
+      },
+      "stroke_order": "䒑(3) 月(4) 刂(2): top to bottom, left before right.",
+      "parts": [
+        {
+          "part": "䒑",
+          "strokes": 3
+        },
+        {
+          "part": "月",
+          "strokes": 4
+        },
+        {
+          "part": "刂",
+          "strokes": 2
+        }
+      ],
+      "name": "93 qián",
+      "sound": "front, before; 9 strokes; radical 18 刀",
+      "practice": [
+        "前"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "开",
+      "rank": 94,
+      "reading": "kāi",
+      "gloss": "to open",
+      "strokes": 4,
+      "radical": {
+        "number": 55,
+        "form": "廾",
+        "kangxi": "廾",
+        "meaning": "two hands",
+        "simplified": false,
+        "residual_strokes": 1
+      },
+      "stroke_order": "㇐ ㇐ ㇒ ㇑: two horizontals, then left-falling, then vertical.",
+      "parts": [
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        },
+        {
+          "part": "㇒",
+          "strokes": 1,
+          "stroke": "left-falling"
+        },
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        }
+      ],
+      "name": "94 kāi",
+      "sound": "to open; 4 strokes; radical 55 廾",
+      "practice": [
+        "开"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "但",
+      "rank": 95,
+      "reading": "dàn",
+      "gloss": "but",
+      "strokes": 7,
+      "radical": {
+        "number": 9,
+        "form": "人",
+        "kangxi": "人",
+        "meaning": "man",
+        "simplified": false,
+        "residual_strokes": 5
+      },
+      "stroke_order": "亻(2) 旦(5): left before right.",
+      "parts": [
+        {
+          "part": "亻",
+          "strokes": 2
+        },
+        {
+          "part": "旦",
+          "strokes": 5
+        }
+      ],
+      "name": "95 dàn",
+      "sound": "but; 7 strokes; radical 9 人",
+      "practice": [
+        "但"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "因",
+      "rank": 96,
+      "reading": "yīn",
+      "gloss": "cause; because",
+      "strokes": 6,
+      "radical": {
+        "number": 31,
+        "form": "囗",
+        "kangxi": "囗",
+        "meaning": "enclosure",
+        "simplified": false,
+        "residual_strokes": 3
+      },
+      "stroke_order": "㇑ ㇕ 大(3) ㇐: frame, then inside, then close the frame.",
+      "parts": [
+        {
+          "part": "㇑",
+          "strokes": 1,
+          "stroke": "vertical"
+        },
+        {
+          "part": "㇕",
+          "strokes": 1,
+          "stroke": "horizontal-turn"
+        },
+        {
+          "part": "大",
+          "strokes": 3
+        },
+        {
+          "part": "㇐",
+          "strokes": 1,
+          "stroke": "horizontal"
+        }
+      ],
+      "name": "96 yīn",
+      "sound": "cause; because; 6 strokes; radical 31 囗",
+      "practice": [
+        "因"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "只",
+      "rank": 97,
+      "reading": "zhǐ",
+      "gloss": "only (zhǐ); measure word (zhī)",
+      "strokes": 5,
+      "radical": {
+        "number": 30,
+        "form": "口",
+        "kangxi": "口",
+        "meaning": "mouth",
+        "simplified": false,
+        "residual_strokes": 2
+      },
+      "stroke_order": "口(3) 八(2): top before bottom.",
+      "parts": [
+        {
+          "part": "口",
+          "strokes": 3
+        },
+        {
+          "part": "八",
+          "strokes": 2
+        }
+      ],
+      "name": "97 zhǐ",
+      "sound": "only (zhǐ); measure word (zhī); 5 strokes; radical 30 口",
+      "practice": [
+        "只"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "从",
+      "rank": 98,
+      "reading": "cóng",
+      "gloss": "from; to follow",
+      "strokes": 4,
+      "radical": {
+        "number": 9,
+        "form": "人",
+        "kangxi": "人",
+        "meaning": "man",
+        "simplified": false,
+        "residual_strokes": 2
+      },
+      "stroke_order": "人(2) 人(2): left 人 before right 人.",
+      "parts": [
+        {
+          "part": "人",
+          "strokes": 2
+        },
+        {
+          "part": "人",
+          "strokes": 2
+        }
+      ],
+      "name": "98 cóng",
+      "sound": "from; to follow; 4 strokes; radical 9 人",
+      "practice": [
+        "从"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "想",
+      "rank": 99,
+      "reading": "xiǎng",
+      "gloss": "to think; to want",
+      "strokes": 13,
+      "radical": {
+        "number": 61,
+        "form": "心",
+        "kangxi": "心",
+        "meaning": "heart",
+        "simplified": false,
+        "residual_strokes": 9
+      },
+      "stroke_order": "相(9) 心(4): top before bottom.",
+      "parts": [
+        {
+          "part": "相",
+          "strokes": 9
+        },
+        {
+          "part": "心",
+          "strokes": 4
+        }
+      ],
+      "name": "99 xiǎng",
+      "sound": "to think; to want; 13 strokes; radical 61 心",
+      "practice": [
+        "想"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "实",
+      "rank": 100,
+      "reading": "shí",
+      "gloss": "real, true",
+      "strokes": 8,
+      "radical": {
+        "number": 40,
+        "form": "宀",
+        "kangxi": "宀",
+        "meaning": "roof",
+        "simplified": false,
+        "residual_strokes": 5
+      },
+      "stroke_order": "宀(3) 头(5): the roof 宀 first.",
+      "parts": [
+        {
+          "part": "宀",
+          "strokes": 3
+        },
+        {
+          "part": "头",
+          "strokes": 5
+        }
+      ],
+      "name": "100 shí",
+      "sound": "real, true; 8 strokes; radical 40 宀",
+      "practice": [
+        "实"
+      ]
+    }
+  ],
+  "notes": {
+    "title": "Stroke order (component or stroke, in writing order)",
+    "items": [
+      "1 的 de - 8 strokes, radical 106 白: 白(5) 勺(3): left before right.",
+      "2 一 yī - 1 stroke, radical 1 一: ㇐: a single stroke, left to right.",
+      "3 是 shì - 9 strokes, radical 72 日: 日(4) ㇐ ㇑ ㇐ ㇒ ㇏: top before bottom.",
+      "4 不 bù - 4 strokes, radical 1 一: ㇐ ㇒ ㇑ ㇔: horizontal first, then left-falling, vertical, dot.",
+      "5 了 le - 2 strokes, radical 6 亅: ㇇ ㇚: two strokes.",
+      "6 在 zài - 6 strokes, radical 32 土: ㇐ ㇒ ㇑ 土(3): the horizontal and left-falling frame, then the inside.",
+      "7 人 rén - 2 strokes, radical 9 人: ㇒ ㇏: left-falling before right-falling.",
+      "8 有 yǒu - 6 strokes, radical 74 月: ㇐ ㇒ 月(4): frame strokes before the inner 月.",
+      "9 我 wǒ - 7 strokes, radical 62 戈: ㇒ ㇐ ㇚ ㇀ ㇂ ㇒ ㇔: left to right, the dot last.",
+      "10 他 tā - 5 strokes, radical 9 人: 亻(2) 也(3): left before right.",
+      "11 这 zhè - 7 strokes, radical 162 辵: 文(4) 辶(3): the walk enclosure 辶 last.",
+      "12 个 gè - 3 strokes, radical 2 丨: 人(2) ㇑: top before the centre vertical.",
+      "13 们 men - 5 strokes, radical 9 人: 亻(2) 门(3): left before right.",
+      "14 中 zhōng - 4 strokes, radical 2 丨: 口(3) ㇑: the frame 口, then the vertical through it last.",
+      "15 来 lái - 7 strokes, radical 75 木: ㇐ ㇔ ㇒ ㇐ ㇑ ㇒ ㇏: top to bottom, centre vertical before the side falls.",
+      "16 上 shàng - 3 strokes, radical 1 一: ㇑ ㇐ ㇐: the short vertical, then the short and long horizontals.",
+      "17 大 dà - 3 strokes, radical 37 大: ㇐ ㇒ ㇏: horizontal, then left-falling, then right-falling.",
+      "18 为 wèi - 4 strokes, radical 3 丶: ㇔ ㇒ ㇆ ㇔: the two short strokes, the hook, the inner dot last.",
+      "19 和 hé - 8 strokes, radical 30 口: 禾(5) 口(3): left before right.",
+      "20 国 guó - 8 strokes, radical 31 囗: ㇑ ㇕ 玉(5) ㇐: frame, then inside, then close the frame.",
+      "21 地 de, dì - 6 strokes, radical 32 土: 土(3) 也(3): left before right.",
+      "22 到 dào - 8 strokes, radical 18 刀: 至(6) 刂(2): left before right.",
+      "23 以 yǐ - 4 strokes, radical 9 人: ㇙ ㇔ ㇒ ㇔: left to right.",
+      "24 说 shuō - 9 strokes, radical 149 讠: 讠(2) 兑(7): left before right.",
+      "25 时 shí - 7 strokes, radical 72 日: 日(4) 寸(3): left before right.",
+      "26 要 yào - 9 strokes, radical 146 襾: 覀(6) 女(3): top before bottom.",
+      "27 就 jiù - 12 strokes, radical 43 尢: 京(8) 尤(4): left before right.",
+      "28 出 chū - 5 strokes, radical 17 凵: ㇗ ㇑ ㇑ ㇗ ㇑: top half before bottom half.",
+      "29 会 huì - 6 strokes, radical 9 人: 人(2) 云(4): top before bottom.",
+      "30 可 kě - 5 strokes, radical 30 口: ㇐ 口(3) ㇚: the top horizontal, the 口, the hook last.",
+      "31 也 yě - 3 strokes, radical 5 乙: ㇆ ㇑ ㇟: the hooked frame, the vertical, the bend-hook last.",
+      "32 你 nǐ - 7 strokes, radical 9 人: 亻(2) 尔(5): left before right.",
+      "33 对 duì - 5 strokes, radical 41 寸: 又(2) 寸(3): left before right.",
+      "34 生 shēng - 5 strokes, radical 100 生: ㇒ ㇐ ㇐ ㇑ ㇐: left-falling, then horizontals and vertical, the long horizontal last.",
+      "35 能 néng - 10 strokes, radical 130 肉: 厶(2) 月(4) 匕(2) 匕(2): left side before right, right top before right bottom.",
+      "36 而 ér - 6 strokes, radical 126 而: ㇐ ㇒ ㇑ ㇆ ㇑ ㇑: top horizontal, then the frame, the inner verticals last.",
+      "37 子 zi - 3 strokes, radical 39 子: ㇇ ㇚ ㇐: the hooked top, the vertical hook, the horizontal last.",
+      "38 那 nà - 6 strokes, radical 163 邑: ㇆ ㇐ ㇐ ㇒ 阝(2): left before right.",
+      "39 得 dé - 11 strokes, radical 60 彳: 彳(3) 旦(5) 寸(3): left before right, right top to bottom.",
+      "40 于 yú - 3 strokes, radical 7 二: ㇐ ㇐ ㇚: two horizontals, then the vertical hook.",
+      "41 着 zhe - 11 strokes, radical 109 目: 䒑(3) ㇐ ㇐ ㇒ 目(5): top before bottom.",
+      "42 下 xià - 3 strokes, radical 1 一: ㇐ ㇑ ㇔: horizontal, vertical, dot.",
+      "43 自 zì - 6 strokes, radical 132 自: ㇒ 目(5): the left-falling top stroke, then 目.",
+      "44 之 zhī - 3 strokes, radical 4 丿: ㇔ ㇇ ㇏: dot first, then the long bent stroke, the right-falling last.",
+      "45 年 nián - 6 strokes, radical 51 干: ㇒ ㇐ ㇐ ㇑ ㇐ ㇑: top to bottom, the long vertical last.",
+      "46 过 guò - 6 strokes, radical 162 辵: 寸(3) 辶(3): the walk enclosure 辶 last.",
+      "47 发 fā - 5 strokes, radical 29 又: (bent stroke) ㇒ ㇇ ㇏ ㇔: the short bent stroke at the top left, the long left-falling stroke, 又 (horizontal-left-falling, right-falling), the dot last.",
+      "48 后 hòu - 6 strokes, radical 30 口: ㇒ ㇐ ㇒ 口(3): the 厂-like top first, then 口.",
+      "49 作 zuò - 7 strokes, radical 9 人: 亻(2) 乍(5): left before right.",
+      "50 里 lǐ - 7 strokes, radical 166 里: 日(4) ㇑ ㇐ ㇐: 日, then the vertical through it, then the two horizontals.",
+      "51 用 yòng - 5 strokes, radical 101 用: ㇒ ㇆ ㇐ ㇐ ㇑: left-falling, hooked frame, horizontals, the centre vertical last.",
+      "52 道 dào - 12 strokes, radical 162 辵: 首(9) 辶(3): the walk enclosure 辶 last.",
+      "53 行 xíng - 6 strokes, radical 144 行: 彳(3) 亍(3): left before right.",
+      "54 所 suǒ - 8 strokes, radical 63 戶: 户(4) 斤(4): left before right.",
+      "55 然 rán - 12 strokes, radical 86 火: 夕(3) ㇔ 犬(4) 灬(4): top left, then top right, the four fire dots last.",
+      "56 家 jiā - 10 strokes, radical 40 宀: 宀(3) 豕(7): the roof 宀 first.",
+      "57 种 zhǒng - 9 strokes, radical 115 禾: 禾(5) 中(4): left before right.",
+      "58 事 shì - 8 strokes, radical 6 亅: ㇐ 口(3) ㇕ ㇐ ㇐ ㇚: top to bottom, the long vertical hook last.",
+      "59 成 chéng - 6 strokes, radical 62 戈: ㇐ ㇒ ㇆ ㇂ ㇒ ㇔: horizontal, left-falling, hook, slanting hook, then the left-falling stroke and dot.",
+      "60 方 fāng - 4 strokes, radical 70 方: ㇔ ㇐ ㇆ ㇒: dot, horizontal, hooked turn, left-falling.",
+      "61 多 duō - 6 strokes, radical 36 夕: 夕(3) 夕(3): top 夕 before bottom 夕.",
+      "62 经 jīng - 8 strokes, radical 120 纟: 纟(3) 又(2) 工(3): left before right.",
+      "63 么 me - 3 strokes, radical 4 丿: ㇒ 厶(2): left-falling, then 厶.",
+      "64 去 qù - 5 strokes, radical 28 厶: 土(3) 厶(2): top before bottom.",
+      "65 法 fǎ - 8 strokes, radical 85 水: 氵(3) 去(5): left before right.",
+      "66 学 xué - 8 strokes, radical 39 子: ㇔ ㇔ ㇒ 冖(2) 子(3): top to bottom.",
+      "67 如 rú - 6 strokes, radical 38 女: 女(3) 口(3): left before right.",
+      "68 都 dōu, dū - 10 strokes, radical 163 邑: 者(8) 阝(2): left before right.",
+      "69 同 tóng - 6 strokes, radical 30 口: 冂(2) ㇐ 口(3): outside before inside.",
+      "70 现 xiàn - 8 strokes, radical 96 玉: 王(4) 见(4): left before right.",
+      "71 当 dāng - 6 strokes, radical 58 彐: ㇑ ㇔ ㇒ 彐(3): top before bottom.",
+      "72 没 méi - 7 strokes, radical 85 水: 氵(3) 几(2) 又(2): left before right.",
+      "73 动 dòng - 6 strokes, radical 19 力: 云(4) 力(2): left before right.",
+      "74 面 miàn - 9 strokes, radical 176 面: ㇐ ㇒ ㇑ ㇕ ㇑ ㇑ ㇐ ㇐ ㇐: top horizontal and left-falling, the frame, the inside, the bottom horizontal last.",
+      "75 起 qǐ - 10 strokes, radical 156 走: 走(7) 己(3): 走 first, then 己 inside its sweep.",
+      "76 看 kàn - 9 strokes, radical 109 目: ㇒ ㇐ ㇐ ㇒ 目(5): top before bottom.",
+      "77 定 dìng - 8 strokes, radical 40 宀: 宀(3) ㇐ ㇑ ㇐ ㇒ ㇏: the roof 宀 first.",
+      "78 天 tiān - 4 strokes, radical 37 大: ㇐ ㇐ ㇒ ㇏: two horizontals, then left-falling and right-falling.",
+      "79 分 fēn - 4 strokes, radical 18 刀: 八(2) 刀(2): top 八 before bottom 刀.",
+      "80 还 hái - 7 strokes, radical 162 辵: 不(4) 辶(3): the walk enclosure 辶 last.",
+      "81 进 jìn - 7 strokes, radical 162 辵: 井(4) 辶(3): the walk enclosure 辶 last.",
+      "82 好 hǎo - 6 strokes, radical 38 女: 女(3) 子(3): left before right.",
+      "83 小 xiǎo - 3 strokes, radical 42 小: ㇚ ㇒ ㇔: the centre vertical hook first, then left and right.",
+      "84 部 bù - 10 strokes, radical 163 邑: 立(5) 口(3) 阝(2): left before right.",
+      "85 其 qí - 8 strokes, radical 12 八: ㇐ ㇑ ㇑ ㇐ ㇐ ㇐ ㇒ ㇔: top to bottom.",
+      "86 些 xiē - 8 strokes, radical 7 二: 此(6) 二(2): top before bottom.",
+      "87 主 zhǔ - 5 strokes, radical 3 丶: ㇔ 王(4): the dot first, then 王.",
+      "88 样 yàng - 10 strokes, radical 75 木: 木(4) 羊(6): left before right.",
+      "89 理 lǐ - 11 strokes, radical 96 玉: 王(4) 里(7): left before right.",
+      "90 心 xīn - 4 strokes, radical 61 心: ㇔ ㇃ ㇔ ㇔: left dot, the reclining hook, then the two dots.",
+      "91 她 tā - 6 strokes, radical 38 女: 女(3) 也(3): left before right.",
+      "92 本 běn - 5 strokes, radical 75 木: 木(4) ㇐: 木, then the short horizontal last.",
+      "93 前 qián - 9 strokes, radical 18 刀: 䒑(3) 月(4) 刂(2): top to bottom, left before right.",
+      "94 开 kāi - 4 strokes, radical 55 廾: ㇐ ㇐ ㇒ ㇑: two horizontals, then left-falling, then vertical.",
+      "95 但 dàn - 7 strokes, radical 9 人: 亻(2) 旦(5): left before right.",
+      "96 因 yīn - 6 strokes, radical 31 囗: ㇑ ㇕ 大(3) ㇐: frame, then inside, then close the frame.",
+      "97 只 zhǐ - 5 strokes, radical 30 口: 口(3) 八(2): top before bottom.",
+      "98 从 cóng - 4 strokes, radical 9 人: 人(2) 人(2): left 人 before right 人.",
+      "99 想 xiǎng - 13 strokes, radical 61 心: 相(9) 心(4): top before bottom.",
+      "100 实 shí - 8 strokes, radical 40 宀: 宀(3) 头(5): the roof 宀 first."
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "Analects 1.1 (Confucius), simplified characters",
+      "edition": "Lunyu, Warring States compilation (public domain), in the simplified characters of the 1986 General List of Simplified Chinese Characters",
+      "text": "学而时习之 不亦说乎",
+      "translit": "xué ér shí xí zhī, bù yì yuè hū",
+      "gloss": "To learn and at due times practise it: is that not a pleasure?",
+      "words": [
+        {
+          "w": "学",
+          "g": "learn"
+        },
+        {
+          "w": "而",
+          "g": "and"
+        },
+        {
+          "w": "时",
+          "g": "at due times"
+        },
+        {
+          "w": "习",
+          "g": "practise"
+        },
+        {
+          "w": "之",
+          "g": "it"
+        },
+        {
+          "w": "不",
+          "g": "not"
+        },
+        {
+          "w": "亦",
+          "g": "also, indeed"
+        },
+        {
+          "w": "说",
+          "g": "pleased (read yuè, as 悦)"
+        },
+        {
+          "w": "乎",
+          "g": "question particle"
+        }
+      ]
+    },
+    {
+      "source": "Analects 2.17 (Confucius), simplified characters",
+      "edition": "Lunyu, Warring States compilation (public domain), in the simplified characters of the 1986 General List of Simplified Chinese Characters",
+      "text": "知之为知之 不知为不知 是知也",
+      "translit": "zhī zhī wéi zhī zhī, bù zhī wéi bù zhī, shì zhì yě",
+      "gloss": "To take what you know as known and what you do not know as not known: that is knowledge.",
+      "words": [
+        {
+          "w": "知",
+          "g": "know"
+        },
+        {
+          "w": "之",
+          "g": "it"
+        },
+        {
+          "w": "为",
+          "g": "take as"
+        },
+        {
+          "w": "知",
+          "g": "know"
+        },
+        {
+          "w": "之",
+          "g": "it"
+        },
+        {
+          "w": "不",
+          "g": "not"
+        },
+        {
+          "w": "知",
+          "g": "know"
+        },
+        {
+          "w": "为",
+          "g": "take as"
+        },
+        {
+          "w": "不",
+          "g": "not"
+        },
+        {
+          "w": "知",
+          "g": "know"
+        },
+        {
+          "w": "是",
+          "g": "this"
+        },
+        {
+          "w": "知",
+          "g": "knowledge (read zhì, as 智)"
+        },
+        {
+          "w": "也",
+          "g": "final particle: is"
+        }
+      ]
+    },
+    {
+      "source": "Daodejing 1 (Laozi), simplified characters",
+      "edition": "Daodejing, Wang Bi recension (3rd century, public domain); these characters are identical in traditional and simplified form",
+      "text": "道可道 非常道 名可名 非常名",
+      "translit": "dào kě dào, fēi cháng dào; míng kě míng, fēi cháng míng",
+      "gloss": "The way that can be spoken of is not the constant way; the name that can be named is not the constant name.",
+      "words": [
+        {
+          "w": "道",
+          "g": "way"
+        },
+        {
+          "w": "可",
+          "g": "can be"
+        },
+        {
+          "w": "道",
+          "g": "spoken of"
+        },
+        {
+          "w": "非",
+          "g": "is not"
+        },
+        {
+          "w": "常",
+          "g": "constant"
+        },
+        {
+          "w": "道",
+          "g": "way"
+        },
+        {
+          "w": "名",
+          "g": "name"
+        },
+        {
+          "w": "可",
+          "g": "can be"
+        },
+        {
+          "w": "名",
+          "g": "named"
+        },
+        {
+          "w": "非",
+          "g": "is not"
+        },
+        {
+          "w": "常",
+          "g": "constant"
+        },
+        {
+          "w": "名",
+          "g": "name"
+        }
+      ]
+    }
+  ]
+}

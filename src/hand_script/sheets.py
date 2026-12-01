@@ -36,6 +36,8 @@ h1 { font-size: 16pt; margin: 0 0 2mm; }
 .words span { display: inline-block; margin: 0 3mm 1mm 0; }
 .words b { font-weight: normal; color: #333; }
 h2.supp { font-size: 11pt; margin: 4mm 0 1mm; }
+ol.notes { font-size: 9pt; line-height: 1.35; margin: 1mm 0 0 5mm; padding: 0; }
+ol.notes li { margin-bottom: 1mm; page-break-inside: avoid; }
 .line { position: relative; height: 16mm; border-bottom: 0.35mm solid #47a; }
 .line::before { content: ""; position: absolute; left: 0; right: 0; top: 6mm;
                 border-top: 0.2mm dashed #9bd; }
@@ -69,14 +71,24 @@ def word_gloss(item: dict) -> str:
     return f'<div class="words">{spans}</div>'
 
 
+def form_sound(letter: dict, i: int) -> str:
+    """Label for the `i`-th practice form: its entry in `labels` if given, else `sound`.
+
+    `labels` lets one letter carry several differently sounded forms, e.g. the
+    seven vowel orders of an Ethiopic consonant.
+    """
+    labels = letter.get("labels")
+    return labels[i] if labels else letter["sound"]
+
+
 def _letter_rows(letters: list[dict], rtl: bool, ghosts: int, blanks: int) -> list[str]:
     rows = []
     for letter in letters:
-        for form in letter["practice"]:
+        for i, form in enumerate(letter["practice"]):
             cells = [_cell(form, "model")]
             cells += [_cell(form, "ghost") for _ in range(ghosts)]
             cells += [_cell(form, "blank") for _ in range(blanks)]
-            meta = f"<b>{escape(letter['name'])}</b><br>{escape(letter['sound'])}"
+            meta = f"<b>{escape(letter['name'])}</b><br>{escape(form_sound(letter, i))}"
             rows.append(
                 f'<div class="row"><div class="meta">{meta}</div>'
                 f'<div class="cells{" rtl" if rtl else ""}">{"".join(cells)}</div></div>'
@@ -84,18 +96,38 @@ def _letter_rows(letters: list[dict], rtl: bool, ghosts: int, blanks: int) -> li
     return rows
 
 
+def supplements(script: dict) -> list[dict]:
+    """A script's supplement tables as a list (the `supplement` key holds one or a list)."""
+    supp = script.get("supplement")
+    if not supp:
+        return []
+    return [supp] if isinstance(supp, dict) else list(supp)
+
+
+def notes_html(script: dict) -> str:
+    """The optional `notes` block (`{"title": ..., "items": [...]}`) as a numbered list."""
+    notes = script.get("notes")
+    if not notes:
+        return ""
+    items = "".join(f"<li>{escape(i)}</li>" for i in notes["items"])
+    return f'<h2 class="supp">{escape(notes["title"])}</h2><ol class="notes">{items}</ol>'
+
+
 def letter_sheet(script: dict, ghosts: int = 2, blanks: int = 8) -> str:
     """One row per letter form: a dark model, `ghosts` light copies, then blanks.
 
-    An optional `supplement` (`{"title": ..., "letters": [...]}`) is printed after
-    the main table under its own heading, e.g. Church Slavonic letters or archaic kana.
+    An optional `supplement` (`{"title": ..., "letters": [...]}`, or a list of
+    them) is printed after the main table, each under its own heading, e.g. Church
+    Slavonic letters, archaic kana, or Hangul syllable blocks. Optional `notes`
+    (`{"title": ..., "items": [...]}`) close the sheet: block-building rules,
+    vowel orders, stroke order.
     """
     rtl = script["direction"] == "rtl"
     rows = _letter_rows(script["letters"], rtl, ghosts, blanks)
-    supp = script.get("supplement")
-    if supp:
+    for supp in supplements(script):
         rows.append(f'<h2 class="supp">{escape(supp["title"])}</h2>')
         rows += _letter_rows(supp["letters"], rtl, ghosts, blanks)
+    rows.append(notes_html(script))
     head = (
         f"<h1>{escape(script['name'])} letters</h1>"
         f'<div class="sub">{escape(script["reason"])} &middot; trace the model, '

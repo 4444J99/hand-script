@@ -1,0 +1,1268 @@
+{
+  "id": "ethiopic",
+  "name": "Ge'ez (Ethiopic)",
+  "direction": "ltr",
+  "order": 15,
+  "font": "'Noto Serif Ethiopic','Abyssinica SIL','Nyala',serif",
+  "reason": "Fidel, the Ethiopic abugida: 26 Ge'ez consonants in the traditional hoy-läwe order, each written in seven vowel orders (ä u i a e ə o). One row per consonant, all seven orders; names and values are the Ge'ez ones.",
+  "letters": [
+    {
+      "upper": "",
+      "lower": "ሀ",
+      "name": "hoy",
+      "sound": "hä hu hi ha he hə ho",
+      "consonant": "h",
+      "orders": [
+        "ሀ",
+        "ሁ",
+        "ሂ",
+        "ሃ",
+        "ሄ",
+        "ህ",
+        "ሆ"
+      ],
+      "labels": [
+        "hä (1st order)",
+        "hu (2nd order)",
+        "hi (3rd order)",
+        "ha (4th order)",
+        "he (5th order)",
+        "hə (6th order)",
+        "ho (7th order)"
+      ],
+      "practice": [
+        "ሀ",
+        "ሁ",
+        "ሂ",
+        "ሃ",
+        "ሄ",
+        "ህ",
+        "ሆ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ለ",
+      "name": "läwe",
+      "sound": "lä lu li la le lə lo",
+      "consonant": "l",
+      "orders": [
+        "ለ",
+        "ሉ",
+        "ሊ",
+        "ላ",
+        "ሌ",
+        "ል",
+        "ሎ"
+      ],
+      "labels": [
+        "lä (1st order)",
+        "lu (2nd order)",
+        "li (3rd order)",
+        "la (4th order)",
+        "le (5th order)",
+        "lə (6th order)",
+        "lo (7th order)"
+      ],
+      "practice": [
+        "ለ",
+        "ሉ",
+        "ሊ",
+        "ላ",
+        "ሌ",
+        "ል",
+        "ሎ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ሐ",
+      "name": "ḥawt",
+      "sound": "ḥä ḥu ḥi ḥa ḥe ḥə ḥo",
+      "consonant": "ḥ",
+      "orders": [
+        "ሐ",
+        "ሑ",
+        "ሒ",
+        "ሓ",
+        "ሔ",
+        "ሕ",
+        "ሖ"
+      ],
+      "labels": [
+        "ḥä (1st order)",
+        "ḥu (2nd order)",
+        "ḥi (3rd order)",
+        "ḥa (4th order)",
+        "ḥe (5th order)",
+        "ḥə (6th order)",
+        "ḥo (7th order)"
+      ],
+      "practice": [
+        "ሐ",
+        "ሑ",
+        "ሒ",
+        "ሓ",
+        "ሔ",
+        "ሕ",
+        "ሖ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "መ",
+      "name": "may",
+      "sound": "mä mu mi ma me mə mo",
+      "consonant": "m",
+      "orders": [
+        "መ",
+        "ሙ",
+        "ሚ",
+        "ማ",
+        "ሜ",
+        "ም",
+        "ሞ"
+      ],
+      "labels": [
+        "mä (1st order)",
+        "mu (2nd order)",
+        "mi (3rd order)",
+        "ma (4th order)",
+        "me (5th order)",
+        "mə (6th order)",
+        "mo (7th order)"
+      ],
+      "practice": [
+        "መ",
+        "ሙ",
+        "ሚ",
+        "ማ",
+        "ሜ",
+        "ም",
+        "ሞ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ሠ",
+      "name": "śawt",
+      "sound": "śä śu śi śa śe śə śo",
+      "consonant": "ś",
+      "orders": [
+        "ሠ",
+        "ሡ",
+        "ሢ",
+        "ሣ",
+        "ሤ",
+        "ሥ",
+        "ሦ"
+      ],
+      "labels": [
+        "śä (1st order)",
+        "śu (2nd order)",
+        "śi (3rd order)",
+        "śa (4th order)",
+        "śe (5th order)",
+        "śə (6th order)",
+        "śo (7th order)"
+      ],
+      "practice": [
+        "ሠ",
+        "ሡ",
+        "ሢ",
+        "ሣ",
+        "ሤ",
+        "ሥ",
+        "ሦ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ረ",
+      "name": "rəʾs",
+      "sound": "rä ru ri ra re rə ro",
+      "consonant": "r",
+      "orders": [
+        "ረ",
+        "ሩ",
+        "ሪ",
+        "ራ",
+        "ሬ",
+        "ር",
+        "ሮ"
+      ],
+      "labels": [
+        "rä (1st order)",
+        "ru (2nd order)",
+        "ri (3rd order)",
+        "ra (4th order)",
+        "re (5th order)",
+        "rə (6th order)",
+        "ro (7th order)"
+      ],
+      "practice": [
+        "ረ",
+        "ሩ",
+        "ሪ",
+        "ራ",
+        "ሬ",
+        "ር",
+        "ሮ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ሰ",
+      "name": "sat",
+      "sound": "sä su si sa se sə so",
+      "consonant": "s",
+      "orders": [
+        "ሰ",
+        "ሱ",
+        "ሲ",
+        "ሳ",
+        "ሴ",
+        "ስ",
+        "ሶ"
+      ],
+      "labels": [
+        "sä (1st order)",
+        "su (2nd order)",
+        "si (3rd order)",
+        "sa (4th order)",
+        "se (5th order)",
+        "sə (6th order)",
+        "so (7th order)"
+      ],
+      "practice": [
+        "ሰ",
+        "ሱ",
+        "ሲ",
+        "ሳ",
+        "ሴ",
+        "ስ",
+        "ሶ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ቀ",
+      "name": "qaf",
+      "sound": "qä qu qi qa qe qə qo",
+      "consonant": "q",
+      "orders": [
+        "ቀ",
+        "ቁ",
+        "ቂ",
+        "ቃ",
+        "ቄ",
+        "ቅ",
+        "ቆ"
+      ],
+      "labels": [
+        "qä (1st order)",
+        "qu (2nd order)",
+        "qi (3rd order)",
+        "qa (4th order)",
+        "qe (5th order)",
+        "qə (6th order)",
+        "qo (7th order)"
+      ],
+      "practice": [
+        "ቀ",
+        "ቁ",
+        "ቂ",
+        "ቃ",
+        "ቄ",
+        "ቅ",
+        "ቆ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "በ",
+      "name": "bet",
+      "sound": "bä bu bi ba be bə bo",
+      "consonant": "b",
+      "orders": [
+        "በ",
+        "ቡ",
+        "ቢ",
+        "ባ",
+        "ቤ",
+        "ብ",
+        "ቦ"
+      ],
+      "labels": [
+        "bä (1st order)",
+        "bu (2nd order)",
+        "bi (3rd order)",
+        "ba (4th order)",
+        "be (5th order)",
+        "bə (6th order)",
+        "bo (7th order)"
+      ],
+      "practice": [
+        "በ",
+        "ቡ",
+        "ቢ",
+        "ባ",
+        "ቤ",
+        "ብ",
+        "ቦ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ተ",
+      "name": "täwe",
+      "sound": "tä tu ti ta te tə to",
+      "consonant": "t",
+      "orders": [
+        "ተ",
+        "ቱ",
+        "ቲ",
+        "ታ",
+        "ቴ",
+        "ት",
+        "ቶ"
+      ],
+      "labels": [
+        "tä (1st order)",
+        "tu (2nd order)",
+        "ti (3rd order)",
+        "ta (4th order)",
+        "te (5th order)",
+        "tə (6th order)",
+        "to (7th order)"
+      ],
+      "practice": [
+        "ተ",
+        "ቱ",
+        "ቲ",
+        "ታ",
+        "ቴ",
+        "ት",
+        "ቶ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ኀ",
+      "name": "ḫarm",
+      "sound": "ḫä ḫu ḫi ḫa ḫe ḫə ḫo",
+      "consonant": "ḫ",
+      "orders": [
+        "ኀ",
+        "ኁ",
+        "ኂ",
+        "ኃ",
+        "ኄ",
+        "ኅ",
+        "ኆ"
+      ],
+      "labels": [
+        "ḫä (1st order)",
+        "ḫu (2nd order)",
+        "ḫi (3rd order)",
+        "ḫa (4th order)",
+        "ḫe (5th order)",
+        "ḫə (6th order)",
+        "ḫo (7th order)"
+      ],
+      "practice": [
+        "ኀ",
+        "ኁ",
+        "ኂ",
+        "ኃ",
+        "ኄ",
+        "ኅ",
+        "ኆ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ነ",
+      "name": "nähas",
+      "sound": "nä nu ni na ne nə no",
+      "consonant": "n",
+      "orders": [
+        "ነ",
+        "ኑ",
+        "ኒ",
+        "ና",
+        "ኔ",
+        "ን",
+        "ኖ"
+      ],
+      "labels": [
+        "nä (1st order)",
+        "nu (2nd order)",
+        "ni (3rd order)",
+        "na (4th order)",
+        "ne (5th order)",
+        "nə (6th order)",
+        "no (7th order)"
+      ],
+      "practice": [
+        "ነ",
+        "ኑ",
+        "ኒ",
+        "ና",
+        "ኔ",
+        "ን",
+        "ኖ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "አ",
+      "name": "ʾälf",
+      "sound": "ʾä ʾu ʾi ʾa ʾe ʾə ʾo",
+      "consonant": "ʾ",
+      "orders": [
+        "አ",
+        "ኡ",
+        "ኢ",
+        "ኣ",
+        "ኤ",
+        "እ",
+        "ኦ"
+      ],
+      "labels": [
+        "ʾä (1st order)",
+        "ʾu (2nd order)",
+        "ʾi (3rd order)",
+        "ʾa (4th order)",
+        "ʾe (5th order)",
+        "ʾə (6th order)",
+        "ʾo (7th order)"
+      ],
+      "practice": [
+        "አ",
+        "ኡ",
+        "ኢ",
+        "ኣ",
+        "ኤ",
+        "እ",
+        "ኦ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ከ",
+      "name": "kaf",
+      "sound": "kä ku ki ka ke kə ko",
+      "consonant": "k",
+      "orders": [
+        "ከ",
+        "ኩ",
+        "ኪ",
+        "ካ",
+        "ኬ",
+        "ክ",
+        "ኮ"
+      ],
+      "labels": [
+        "kä (1st order)",
+        "ku (2nd order)",
+        "ki (3rd order)",
+        "ka (4th order)",
+        "ke (5th order)",
+        "kə (6th order)",
+        "ko (7th order)"
+      ],
+      "practice": [
+        "ከ",
+        "ኩ",
+        "ኪ",
+        "ካ",
+        "ኬ",
+        "ክ",
+        "ኮ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ወ",
+      "name": "wäwe",
+      "sound": "wä wu wi wa we wə wo",
+      "consonant": "w",
+      "orders": [
+        "ወ",
+        "ዉ",
+        "ዊ",
+        "ዋ",
+        "ዌ",
+        "ው",
+        "ዎ"
+      ],
+      "labels": [
+        "wä (1st order)",
+        "wu (2nd order)",
+        "wi (3rd order)",
+        "wa (4th order)",
+        "we (5th order)",
+        "wə (6th order)",
+        "wo (7th order)"
+      ],
+      "practice": [
+        "ወ",
+        "ዉ",
+        "ዊ",
+        "ዋ",
+        "ዌ",
+        "ው",
+        "ዎ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ዐ",
+      "name": "ʿäyn",
+      "sound": "ʿä ʿu ʿi ʿa ʿe ʿə ʿo",
+      "consonant": "ʿ",
+      "orders": [
+        "ዐ",
+        "ዑ",
+        "ዒ",
+        "ዓ",
+        "ዔ",
+        "ዕ",
+        "ዖ"
+      ],
+      "labels": [
+        "ʿä (1st order)",
+        "ʿu (2nd order)",
+        "ʿi (3rd order)",
+        "ʿa (4th order)",
+        "ʿe (5th order)",
+        "ʿə (6th order)",
+        "ʿo (7th order)"
+      ],
+      "practice": [
+        "ዐ",
+        "ዑ",
+        "ዒ",
+        "ዓ",
+        "ዔ",
+        "ዕ",
+        "ዖ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ዘ",
+      "name": "zäy",
+      "sound": "zä zu zi za ze zə zo",
+      "consonant": "z",
+      "orders": [
+        "ዘ",
+        "ዙ",
+        "ዚ",
+        "ዛ",
+        "ዜ",
+        "ዝ",
+        "ዞ"
+      ],
+      "labels": [
+        "zä (1st order)",
+        "zu (2nd order)",
+        "zi (3rd order)",
+        "za (4th order)",
+        "ze (5th order)",
+        "zə (6th order)",
+        "zo (7th order)"
+      ],
+      "practice": [
+        "ዘ",
+        "ዙ",
+        "ዚ",
+        "ዛ",
+        "ዜ",
+        "ዝ",
+        "ዞ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "የ",
+      "name": "yämän",
+      "sound": "yä yu yi ya ye yə yo",
+      "consonant": "y",
+      "orders": [
+        "የ",
+        "ዩ",
+        "ዪ",
+        "ያ",
+        "ዬ",
+        "ይ",
+        "ዮ"
+      ],
+      "labels": [
+        "yä (1st order)",
+        "yu (2nd order)",
+        "yi (3rd order)",
+        "ya (4th order)",
+        "ye (5th order)",
+        "yə (6th order)",
+        "yo (7th order)"
+      ],
+      "practice": [
+        "የ",
+        "ዩ",
+        "ዪ",
+        "ያ",
+        "ዬ",
+        "ይ",
+        "ዮ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ደ",
+      "name": "dänt",
+      "sound": "dä du di da de də do",
+      "consonant": "d",
+      "orders": [
+        "ደ",
+        "ዱ",
+        "ዲ",
+        "ዳ",
+        "ዴ",
+        "ድ",
+        "ዶ"
+      ],
+      "labels": [
+        "dä (1st order)",
+        "du (2nd order)",
+        "di (3rd order)",
+        "da (4th order)",
+        "de (5th order)",
+        "də (6th order)",
+        "do (7th order)"
+      ],
+      "practice": [
+        "ደ",
+        "ዱ",
+        "ዲ",
+        "ዳ",
+        "ዴ",
+        "ድ",
+        "ዶ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ገ",
+      "name": "gäml",
+      "sound": "gä gu gi ga ge gə go",
+      "consonant": "g",
+      "orders": [
+        "ገ",
+        "ጉ",
+        "ጊ",
+        "ጋ",
+        "ጌ",
+        "ግ",
+        "ጎ"
+      ],
+      "labels": [
+        "gä (1st order)",
+        "gu (2nd order)",
+        "gi (3rd order)",
+        "ga (4th order)",
+        "ge (5th order)",
+        "gə (6th order)",
+        "go (7th order)"
+      ],
+      "practice": [
+        "ገ",
+        "ጉ",
+        "ጊ",
+        "ጋ",
+        "ጌ",
+        "ግ",
+        "ጎ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ጠ",
+      "name": "ṭäyt",
+      "sound": "ṭä ṭu ṭi ṭa ṭe ṭə ṭo",
+      "consonant": "ṭ",
+      "orders": [
+        "ጠ",
+        "ጡ",
+        "ጢ",
+        "ጣ",
+        "ጤ",
+        "ጥ",
+        "ጦ"
+      ],
+      "labels": [
+        "ṭä (1st order)",
+        "ṭu (2nd order)",
+        "ṭi (3rd order)",
+        "ṭa (4th order)",
+        "ṭe (5th order)",
+        "ṭə (6th order)",
+        "ṭo (7th order)"
+      ],
+      "practice": [
+        "ጠ",
+        "ጡ",
+        "ጢ",
+        "ጣ",
+        "ጤ",
+        "ጥ",
+        "ጦ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ጰ",
+      "name": "p̣äyt",
+      "sound": "p̣ä p̣u p̣i p̣a p̣e p̣ə p̣o",
+      "consonant": "p̣",
+      "orders": [
+        "ጰ",
+        "ጱ",
+        "ጲ",
+        "ጳ",
+        "ጴ",
+        "ጵ",
+        "ጶ"
+      ],
+      "labels": [
+        "p̣ä (1st order)",
+        "p̣u (2nd order)",
+        "p̣i (3rd order)",
+        "p̣a (4th order)",
+        "p̣e (5th order)",
+        "p̣ə (6th order)",
+        "p̣o (7th order)"
+      ],
+      "practice": [
+        "ጰ",
+        "ጱ",
+        "ጲ",
+        "ጳ",
+        "ጴ",
+        "ጵ",
+        "ጶ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ጸ",
+      "name": "ṣädäy",
+      "sound": "ṣä ṣu ṣi ṣa ṣe ṣə ṣo",
+      "consonant": "ṣ",
+      "orders": [
+        "ጸ",
+        "ጹ",
+        "ጺ",
+        "ጻ",
+        "ጼ",
+        "ጽ",
+        "ጾ"
+      ],
+      "labels": [
+        "ṣä (1st order)",
+        "ṣu (2nd order)",
+        "ṣi (3rd order)",
+        "ṣa (4th order)",
+        "ṣe (5th order)",
+        "ṣə (6th order)",
+        "ṣo (7th order)"
+      ],
+      "practice": [
+        "ጸ",
+        "ጹ",
+        "ጺ",
+        "ጻ",
+        "ጼ",
+        "ጽ",
+        "ጾ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ፀ",
+      "name": "ṣ́äppä",
+      "sound": "ṣ́ä ṣ́u ṣ́i ṣ́a ṣ́e ṣ́ə ṣ́o",
+      "consonant": "ṣ́",
+      "orders": [
+        "ፀ",
+        "ፁ",
+        "ፂ",
+        "ፃ",
+        "ፄ",
+        "ፅ",
+        "ፆ"
+      ],
+      "labels": [
+        "ṣ́ä (1st order)",
+        "ṣ́u (2nd order)",
+        "ṣ́i (3rd order)",
+        "ṣ́a (4th order)",
+        "ṣ́e (5th order)",
+        "ṣ́ə (6th order)",
+        "ṣ́o (7th order)"
+      ],
+      "practice": [
+        "ፀ",
+        "ፁ",
+        "ፂ",
+        "ፃ",
+        "ፄ",
+        "ፅ",
+        "ፆ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ፈ",
+      "name": "äf",
+      "sound": "fä fu fi fa fe fə fo",
+      "consonant": "f",
+      "orders": [
+        "ፈ",
+        "ፉ",
+        "ፊ",
+        "ፋ",
+        "ፌ",
+        "ፍ",
+        "ፎ"
+      ],
+      "labels": [
+        "fä (1st order)",
+        "fu (2nd order)",
+        "fi (3rd order)",
+        "fa (4th order)",
+        "fe (5th order)",
+        "fə (6th order)",
+        "fo (7th order)"
+      ],
+      "practice": [
+        "ፈ",
+        "ፉ",
+        "ፊ",
+        "ፋ",
+        "ፌ",
+        "ፍ",
+        "ፎ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ፐ",
+      "name": "psa",
+      "sound": "pä pu pi pa pe pə po",
+      "consonant": "p",
+      "orders": [
+        "ፐ",
+        "ፑ",
+        "ፒ",
+        "ፓ",
+        "ፔ",
+        "ፕ",
+        "ፖ"
+      ],
+      "labels": [
+        "pä (1st order)",
+        "pu (2nd order)",
+        "pi (3rd order)",
+        "pa (4th order)",
+        "pe (5th order)",
+        "pə (6th order)",
+        "po (7th order)"
+      ],
+      "practice": [
+        "ፐ",
+        "ፑ",
+        "ፒ",
+        "ፓ",
+        "ፔ",
+        "ፕ",
+        "ፖ"
+      ]
+    }
+  ],
+  "supplement": {
+    "title": "Amharic additional consonants",
+    "letters": [
+      {
+        "upper": "",
+        "lower": "ሸ",
+        "name": "šä",
+        "sound": "šä šu ši ša še šə šo",
+        "consonant": "š",
+        "orders": [
+          "ሸ",
+          "ሹ",
+          "ሺ",
+          "ሻ",
+          "ሼ",
+          "ሽ",
+          "ሾ"
+        ],
+        "labels": [
+          "šä (1st order)",
+          "šu (2nd order)",
+          "ši (3rd order)",
+          "ša (4th order)",
+          "še (5th order)",
+          "šə (6th order)",
+          "šo (7th order)"
+        ],
+        "practice": [
+          "ሸ",
+          "ሹ",
+          "ሺ",
+          "ሻ",
+          "ሼ",
+          "ሽ",
+          "ሾ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ቸ",
+        "name": "čä",
+        "sound": "čä ču či ča če čə čo",
+        "consonant": "č",
+        "orders": [
+          "ቸ",
+          "ቹ",
+          "ቺ",
+          "ቻ",
+          "ቼ",
+          "ች",
+          "ቾ"
+        ],
+        "labels": [
+          "čä (1st order)",
+          "ču (2nd order)",
+          "či (3rd order)",
+          "ča (4th order)",
+          "če (5th order)",
+          "čə (6th order)",
+          "čo (7th order)"
+        ],
+        "practice": [
+          "ቸ",
+          "ቹ",
+          "ቺ",
+          "ቻ",
+          "ቼ",
+          "ች",
+          "ቾ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ኘ",
+        "name": "ñä",
+        "sound": "ñä ñu ñi ña ñe ñə ño",
+        "consonant": "ñ",
+        "orders": [
+          "ኘ",
+          "ኙ",
+          "ኚ",
+          "ኛ",
+          "ኜ",
+          "ኝ",
+          "ኞ"
+        ],
+        "labels": [
+          "ñä (1st order)",
+          "ñu (2nd order)",
+          "ñi (3rd order)",
+          "ña (4th order)",
+          "ñe (5th order)",
+          "ñə (6th order)",
+          "ño (7th order)"
+        ],
+        "practice": [
+          "ኘ",
+          "ኙ",
+          "ኚ",
+          "ኛ",
+          "ኜ",
+          "ኝ",
+          "ኞ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ኸ",
+        "name": "xä",
+        "sound": "xä xu xi xa xe xə xo",
+        "consonant": "x",
+        "orders": [
+          "ኸ",
+          "ኹ",
+          "ኺ",
+          "ኻ",
+          "ኼ",
+          "ኽ",
+          "ኾ"
+        ],
+        "labels": [
+          "xä (1st order)",
+          "xu (2nd order)",
+          "xi (3rd order)",
+          "xa (4th order)",
+          "xe (5th order)",
+          "xə (6th order)",
+          "xo (7th order)"
+        ],
+        "practice": [
+          "ኸ",
+          "ኹ",
+          "ኺ",
+          "ኻ",
+          "ኼ",
+          "ኽ",
+          "ኾ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ዠ",
+        "name": "žä",
+        "sound": "žä žu ži ža že žə žo",
+        "consonant": "ž",
+        "orders": [
+          "ዠ",
+          "ዡ",
+          "ዢ",
+          "ዣ",
+          "ዤ",
+          "ዥ",
+          "ዦ"
+        ],
+        "labels": [
+          "žä (1st order)",
+          "žu (2nd order)",
+          "ži (3rd order)",
+          "ža (4th order)",
+          "že (5th order)",
+          "žə (6th order)",
+          "žo (7th order)"
+        ],
+        "practice": [
+          "ዠ",
+          "ዡ",
+          "ዢ",
+          "ዣ",
+          "ዤ",
+          "ዥ",
+          "ዦ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ጀ",
+        "name": "ǧä",
+        "sound": "ǧä ǧu ǧi ǧa ǧe ǧə ǧo",
+        "consonant": "ǧ",
+        "orders": [
+          "ጀ",
+          "ጁ",
+          "ጂ",
+          "ጃ",
+          "ጄ",
+          "ጅ",
+          "ጆ"
+        ],
+        "labels": [
+          "ǧä (1st order)",
+          "ǧu (2nd order)",
+          "ǧi (3rd order)",
+          "ǧa (4th order)",
+          "ǧe (5th order)",
+          "ǧə (6th order)",
+          "ǧo (7th order)"
+        ],
+        "practice": [
+          "ጀ",
+          "ጁ",
+          "ጂ",
+          "ጃ",
+          "ጄ",
+          "ጅ",
+          "ጆ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ጨ",
+        "name": "č̣ä",
+        "sound": "č̣ä č̣u č̣i č̣a č̣e č̣ə č̣o",
+        "consonant": "č̣",
+        "orders": [
+          "ጨ",
+          "ጩ",
+          "ጪ",
+          "ጫ",
+          "ጬ",
+          "ጭ",
+          "ጮ"
+        ],
+        "labels": [
+          "č̣ä (1st order)",
+          "č̣u (2nd order)",
+          "č̣i (3rd order)",
+          "č̣a (4th order)",
+          "č̣e (5th order)",
+          "č̣ə (6th order)",
+          "č̣o (7th order)"
+        ],
+        "practice": [
+          "ጨ",
+          "ጩ",
+          "ጪ",
+          "ጫ",
+          "ጬ",
+          "ጭ",
+          "ጮ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ቨ",
+        "name": "vä",
+        "sound": "vä vu vi va ve və vo",
+        "consonant": "v",
+        "orders": [
+          "ቨ",
+          "ቩ",
+          "ቪ",
+          "ቫ",
+          "ቬ",
+          "ቭ",
+          "ቮ"
+        ],
+        "labels": [
+          "vä (1st order)",
+          "vu (2nd order)",
+          "vi (3rd order)",
+          "va (4th order)",
+          "ve (5th order)",
+          "və (6th order)",
+          "vo (7th order)"
+        ],
+        "practice": [
+          "ቨ",
+          "ቩ",
+          "ቪ",
+          "ቫ",
+          "ቬ",
+          "ቭ",
+          "ቮ"
+        ]
+      }
+    ]
+  },
+  "notes": {
+    "title": "The seven vowel orders",
+    "items": [
+      "1st order (ä): the bare consonant shape, e.g. በ bä.",
+      "2nd order (u): a short horizontal stroke on the middle of the right side: ቡ bu.",
+      "3rd order (i): a short stroke at the foot of the right leg: ቢ bi.",
+      "4th order (a): the right leg lengthened, or the left leg shortened: ባ ba.",
+      "5th order (e): a small ring at the foot of the right leg: ቤ be.",
+      "6th order (ə or no vowel): the least regular; often a bend or loop in a leg: ብ bə.",
+      "7th order (o): a ring on top or the left leg lengthened: ቦ bo.",
+      "The traditional order of the rows (hoy, läwe, ḥawt, may ...) differs from the Semitic abgad order (ʾälf, bet, gäml, dänt), which gives the word abugida: አ ቡ ጊ ዳ, the first four rows read in the 1st, 2nd, 3rd and 4th orders."
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "Genesis 1:1",
+      "edition": "Ge'ez Bible as in the Ethiopian Orthodox Tewahedo text; cf. A. Dillmann, Octateuchus Aethiopicus (Leipzig, 1853)",
+      "text": "በቀዳሚ ገብረ እግዚአብሔር ሰማየ ወምድረ",
+      "translit": "bäqädami gäbrä ʾƎgziʾabəḥer sämayä wämədrä",
+      "gloss": "In the beginning God made heaven and earth.",
+      "words": [
+        {
+          "w": "በቀዳሚ",
+          "g": "in the beginning"
+        },
+        {
+          "w": "ገብረ",
+          "g": "made"
+        },
+        {
+          "w": "እግዚአብሔር",
+          "g": "God (the Lord)"
+        },
+        {
+          "w": "ሰማየ",
+          "g": "heaven (object)"
+        },
+        {
+          "w": "ወምድረ",
+          "g": "and earth (object)"
+        }
+      ]
+    },
+    {
+      "source": "John 1:1",
+      "edition": "Ge'ez New Testament as in the Ethiopian Orthodox Tewahedo text; cf. T. P. Platt, Novum Testamentum ... Aethiopice (London, 1830)",
+      "text": "ቀዳሚሁ ቃል ውእቱ ወውእቱ ቃል ኀበ እግዚአብሔር ውእቱ ወእግዚአብሔር ውእቱ ቃል",
+      "translit": "qädamihu qal wəʾətu wäwəʾətu qal ḫabä ʾƎgziʾabəḥer wəʾətu wäʾƎgziʾabəḥer wəʾətu qal",
+      "gloss": "In the beginning was the Word, and the Word was with God, and God was the Word.",
+      "words": [
+        {
+          "w": "ቀዳሚሁ",
+          "g": "in the beginning"
+        },
+        {
+          "w": "ቃል",
+          "g": "word"
+        },
+        {
+          "w": "ውእቱ",
+          "g": "was (lit. he, it)"
+        },
+        {
+          "w": "ወውእቱ",
+          "g": "and that"
+        },
+        {
+          "w": "ቃል",
+          "g": "word"
+        },
+        {
+          "w": "ኀበ",
+          "g": "with, beside"
+        },
+        {
+          "w": "እግዚአብሔር",
+          "g": "God"
+        },
+        {
+          "w": "ውእቱ",
+          "g": "was"
+        },
+        {
+          "w": "ወእግዚአብሔር",
+          "g": "and God"
+        },
+        {
+          "w": "ውእቱ",
+          "g": "was"
+        },
+        {
+          "w": "ቃል",
+          "g": "the Word"
+        }
+      ]
+    }
+  ]
+}

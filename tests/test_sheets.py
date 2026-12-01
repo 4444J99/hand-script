@@ -1,4 +1,5 @@
 import tempfile
+import unicodedata
 import unittest
 from pathlib import Path
 
@@ -179,8 +180,164 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(side["阝"], "side form of 邑 / 阜")
         self.assertTrue(all(r["meaning"] for r in rads))
 
+    def test_hangul_jamo_blocks_and_preface(self):
+        d = scripts.load("hangul")
+        self.assertEqual(d["direction"], "ltr")
+        self.assertEqual(
+            "".join(x["lower"] for x in d["letters"]),
+            "ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ",
+        )
+        tense, blocks = sheets.supplements(d)
+        self.assertEqual(
+            "".join(x["lower"] for x in tense["letters"]), "ㄲㄸㅃㅆㅉㅐㅒㅔㅖㅘㅙㅚㅝㅞㅟㅢ"
+        )
+        # Every example block is exactly the Unicode composition of its jamo:
+        # U+AC00 + (initial x 21 + vowel) x 28 + final.
+        initials = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
+        vowels = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ"
+        finals = ["", *"ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ"]
+        self.assertEqual(len(d["blocks"]), len(blocks["letters"]))
+        for b in d["blocks"]:
+            jamo = b["jamo"] + [""] * (3 - len(b["jamo"]))
+            code = 0xAC00 + (initials.index(jamo[0]) * 21 + vowels.index(jamo[1])) * 28
+            self.assertEqual(chr(code + finals.index(jamo[2])), b["block"], b)
+            self.assertTrue(b["layout"])
+        self.assertIn("닭", {b["block"] for b in d["blocks"]})
+        texts = [c["text"] for c in d["copy_lines"]]
+        self.assertIn("나라의 말이 중국과 달라 문자와 서로 통하지 아니하므로", texts)
+        # The 1459 eonhae keeps arae-a (U+119E) as conjoining jamo.
+        self.assertTrue(texts[0].startswith("나랏말\u110a\u119e미 듕귁에 달아"))
+        self.assertIn("\u119e", texts[1])
+        html = sheets.letter_sheet(d)
+        self.assertIn("Syllable blocks", html)
+        self.assertIn("Building syllable blocks", html)
+        self.assertEqual(html.count('class="row"'), 24 + 16 + len(d["blocks"]))
+        self.assertIn("U+AC00", html)
+
+    def test_georgian_mkhedruli_33_in_unicode_order(self):
+        d = scripts.load("georgian")
+        lowers = [x["lower"] for x in d["letters"]]
+        self.assertEqual(lowers, [chr(c) for c in range(0x10D0, 0x10F1)])
+        self.assertTrue(all(not x["upper"] for x in d["letters"]), "Mkhedruli is unicameral")
+        names = [x["name"].split()[0] for x in d["letters"]]
+        self.assertEqual((names[0], names[9], names[-1]), ("ani", "k'ani", "hae"))
+        old = {x["lower"] for x in d["supplement"]["letters"]}
+        self.assertEqual(old, set("ჱჲჳჴჵ"))
+        texts = [c["text"] for c in d["copy_lines"]]
+        self.assertIn("რომელმან შექმნა სამყარო ძალითა მით ძლიერითა", texts)
+        self.assertIn("1712", d["copy_lines"][0]["edition"])
+        self.assertIn("ძლიერითა", sheets.copy_sheet(d))
+
+    def test_armenian_38_bicameral_letters(self):
+        d = scripts.load("armenian")
+        letters = d["letters"]
+        self.assertEqual(len(letters), 38)
+        self.assertEqual([x["lower"] for x in letters], [chr(c) for c in range(0x0561, 0x0587)])
+        for x in letters:
+            self.assertEqual(x["upper"], x["lower"].upper())
+            self.assertTrue(unicodedata.name(x["upper"]).startswith("ARMENIAN CAPITAL LETTER"))
+            self.assertEqual(x["practice"], [x["upper"], x["lower"]])
+        self.assertEqual(
+            (letters[0]["name"], letters[-2]["name"], letters[-1]["name"]), ("ayb", "o", "fe")
+        )
+        supp = {x["lower"] for x in d["supplement"]["letters"]}
+        self.assertEqual(supp, {"ու", "և"})
+        texts = [c["text"] for c in d["copy_lines"]]
+        self.assertIn("Ճանաչել զիմաստութիւն եւ զխրատ, իմանալ զբանս հանճարոյ", texts)
+        self.assertIn("Ի սկզբանէ արար Աստուած զերկինս եւ զերկիր", texts)
+        self.assertEqual(sheets.letter_sheet(d).count('class="row"'), 2 * 38 + 3)
+
+    def test_ethiopic_seven_vowel_orders(self):
+        d = scripts.load("ethiopic")
+        rows = d["letters"]
+        self.assertEqual(len(rows), 26)
+        self.assertEqual("".join(r["lower"] for r in rows[:4]) + rows[-1]["lower"], "ሀለሐመፐ")
+        suffixes = ["A", "U", "I", "AA", "EE", "E", "O"]
+        for r in rows + d["supplement"]["letters"]:
+            self.assertEqual(r["practice"], r["orders"])
+            self.assertEqual(len(r["orders"]), 7)
+            first = unicodedata.name(r["orders"][0]).removeprefix("ETHIOPIC SYLLABLE ")
+            stem = first[:-1]  # e.g. "B" from "BA"; "" for the glottal row "A"
+            for form, suffix in zip(r["orders"], suffixes, strict=True):
+                self.assertEqual(ord(form) - ord(r["orders"][0]), suffixes.index(suffix))
+                name = unicodedata.name(form)
+                self.assertTrue(name.endswith(" " + stem + suffix), (r["name"], name))
+            self.assertEqual(len(r["sound"].split()), 7)
+            self.assertEqual([lab.split()[0] for lab in r["labels"]], r["sound"].split(), r["name"])
+        self.assertEqual(len({r["lower"] for r in rows}), 26)
+        self.assertEqual(len(d["supplement"]["letters"]), 8)
+        texts = [c["text"] for c in d["copy_lines"]]
+        self.assertIn("በቀዳሚ ገብረ እግዚአብሔር ሰማየ ወምድረ", texts)
+        html = sheets.letter_sheet(d)
+        self.assertEqual(html.count('class="row"'), 7 * (26 + 8))
+        self.assertIn("The seven vowel orders", html)
+        self.assertIn("አ ቡ ጊ ዳ", html)
+        self.assertIn("bu (2nd order)", html)
+
+    def test_hanzi_first_100_link_to_kangxi_radicals(self):
+        d = scripts.load("hanzi")
+        hz = d["letters"]
+        self.assertEqual(len(hz), 100)
+        self.assertEqual([h["rank"] for h in hz], list(range(1, 101)))
+        self.assertEqual(len({h["lower"] for h in hz}), 100)
+        self.assertEqual("".join(h["lower"] for h in hz[:10]), "的一是不了在人有我他")
+        radicals = {r["number"]: r for r in scripts.load("kangxi-radicals")["letters"]}
+        for h in hz:
+            rad = h["radical"]
+            self.assertIn(rad["number"], radicals, h["lower"])
+            self.assertEqual(rad["kangxi"], radicals[rad["number"]]["lower"], h["lower"])
+            self.assertEqual(rad["meaning"], radicals[rad["number"]]["meaning"])
+            if not rad["simplified"]:
+                self.assertEqual(rad["form"], rad["kangxi"])
+            # The stroke-order parts add up to the Unihan total stroke count, and
+            # a single-stroke part is a CJK Strokes block character.
+            self.assertEqual(sum(p["strokes"] for p in h["parts"]), h["strokes"], h["lower"])
+            for p in h["parts"]:
+                if p.get("stroke") and p["part"] != "(bent stroke)":
+                    self.assertTrue(unicodedata.name(p["part"]).startswith("CJK STROKE"))
+            self.assertTrue(h["reading"] and h["gloss"] and h["stroke_order"])
+        by = {h["lower"]: h for h in hz}
+        for ch, strokes, rad in [
+            ("的", 8, 106),
+            ("一", 1, 1),
+            ("国", 8, 31),
+            ("说", 9, 149),
+            ("道", 12, 162),
+            ("想", 13, 61),
+            ("实", 8, 40),
+        ]:
+            self.assertEqual((by[ch]["strokes"], by[ch]["radical"]["number"]), (strokes, rad))
+        self.assertTrue(by["说"]["radical"]["simplified"])
+        self.assertEqual(by["说"]["radical"]["form"], "讠")
+        self.assertIn("辶(3)", by["这"]["stroke_order"])
+        self.assertIn("学而时习之 不亦说乎", [c["text"] for c in d["copy_lines"]])
+        html = sheets.letter_sheet(d)
+        self.assertEqual(html.count('class="row"'), 100)
+        self.assertEqual(html.count("<li>"), 100)
+
+    def test_new_scripts_cite_editions_and_gloss_word_for_word(self):
+        for sid in ("hangul", "georgian", "armenian", "ethiopic", "hanzi"):
+            d = scripts.load(sid)
+            self.assertIn(sid, scripts.available())
+            self.assertGreaterEqual(len(d["copy_lines"]), 2, sid)
+            self.assertTrue(d["notes"]["items"], sid)
+            for c in d["copy_lines"]:
+                self.assertTrue(c["edition"] and c["translit"] and c["words"], (sid, c))
+
     def test_founding_texts_have_word_glosses_and_editions(self):
-        for sid in ("cyrillic", "katakana", "hiragana", "kangxi-radicals", "arabic", "devanagari"):
+        for sid in (
+            "cyrillic",
+            "katakana",
+            "hiragana",
+            "kangxi-radicals",
+            "arabic",
+            "devanagari",
+            "hangul",
+            "georgian",
+            "armenian",
+            "ethiopic",
+            "hanzi",
+        ):
             for c in scripts.load(sid)["copy_lines"]:
                 self.assertTrue(c["source"] and c["text"] and c["gloss"] and c["edition"], sid)
                 pos = 0
@@ -244,6 +401,11 @@ class SheetTests(unittest.TestCase):
                             "latin",
                             "old-english",
                             "persian",
+                            "hangul",
+                            "georgian",
+                            "armenian",
+                            "ethiopic",
+                            "hanzi",
                         ]
                         for k in ("copy", "letters")
                     ]

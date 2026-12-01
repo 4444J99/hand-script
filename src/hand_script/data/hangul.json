@@ -1,0 +1,744 @@
+{
+  "id": "hangul",
+  "name": "Hangul",
+  "direction": "ltr",
+  "order": 12,
+  "font": "'Noto Serif CJK KR','Noto Serif KR','Nanum Myeongjo','Batang','Apple SD Gothic Neo',serif",
+  "reason": "Korean featural alphabet promulgated by King Sejong (Hunminjeongeum, 1446): 14 basic consonants and 10 basic vowels, built into square syllable blocks. Letter names are the South Korean ones.",
+  "letters": [
+    {
+      "upper": "",
+      "lower": "ㄱ",
+      "name": "giyeok",
+      "sound": "g / k",
+      "practice": [
+        "ㄱ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㄴ",
+      "name": "nieun",
+      "sound": "n",
+      "practice": [
+        "ㄴ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㄷ",
+      "name": "digeut",
+      "sound": "d / t",
+      "practice": [
+        "ㄷ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㄹ",
+      "name": "rieul",
+      "sound": "r / l",
+      "practice": [
+        "ㄹ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅁ",
+      "name": "mieum",
+      "sound": "m",
+      "practice": [
+        "ㅁ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅂ",
+      "name": "bieup",
+      "sound": "b / p",
+      "practice": [
+        "ㅂ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅅ",
+      "name": "siot",
+      "sound": "s",
+      "practice": [
+        "ㅅ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅇ",
+      "name": "ieung",
+      "sound": "silent as initial; ng as final",
+      "practice": [
+        "ㅇ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅈ",
+      "name": "jieut",
+      "sound": "j",
+      "practice": [
+        "ㅈ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅊ",
+      "name": "chieut",
+      "sound": "ch",
+      "practice": [
+        "ㅊ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅋ",
+      "name": "kieuk",
+      "sound": "k (aspirated)",
+      "practice": [
+        "ㅋ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅌ",
+      "name": "tieut",
+      "sound": "t (aspirated)",
+      "practice": [
+        "ㅌ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅍ",
+      "name": "pieup",
+      "sound": "p (aspirated)",
+      "practice": [
+        "ㅍ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅎ",
+      "name": "hieut",
+      "sound": "h",
+      "practice": [
+        "ㅎ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅏ",
+      "name": "a",
+      "sound": "a",
+      "practice": [
+        "ㅏ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅑ",
+      "name": "ya",
+      "sound": "ya",
+      "practice": [
+        "ㅑ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅓ",
+      "name": "eo",
+      "sound": "eo (open o, as in 'cot')",
+      "practice": [
+        "ㅓ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅕ",
+      "name": "yeo",
+      "sound": "yeo",
+      "practice": [
+        "ㅕ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅗ",
+      "name": "o",
+      "sound": "o",
+      "practice": [
+        "ㅗ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅛ",
+      "name": "yo",
+      "sound": "yo",
+      "practice": [
+        "ㅛ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅜ",
+      "name": "u",
+      "sound": "u",
+      "practice": [
+        "ㅜ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅠ",
+      "name": "yu",
+      "sound": "yu",
+      "practice": [
+        "ㅠ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅡ",
+      "name": "eu",
+      "sound": "eu (unrounded u)",
+      "practice": [
+        "ㅡ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ㅣ",
+      "name": "i",
+      "sound": "i",
+      "practice": [
+        "ㅣ"
+      ]
+    }
+  ],
+  "supplement": [
+    {
+      "title": "Tense consonants and compound vowels",
+      "letters": [
+        {
+          "upper": "",
+          "lower": "ㄲ",
+          "name": "ssang-giyeok",
+          "sound": "kk (tense)",
+          "practice": [
+            "ㄲ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㄸ",
+          "name": "ssang-digeut",
+          "sound": "tt (tense)",
+          "practice": [
+            "ㄸ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㅃ",
+          "name": "ssang-bieup",
+          "sound": "pp (tense)",
+          "practice": [
+            "ㅃ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㅆ",
+          "name": "ssang-siot",
+          "sound": "ss (tense)",
+          "practice": [
+            "ㅆ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㅉ",
+          "name": "ssang-jieut",
+          "sound": "jj (tense)",
+          "practice": [
+            "ㅉ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㅐ",
+          "name": "ae",
+          "sound": "ae = ㅏ + ㅣ",
+          "practice": [
+            "ㅐ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㅒ",
+          "name": "yae",
+          "sound": "yae = ㅑ + ㅣ",
+          "practice": [
+            "ㅒ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㅔ",
+          "name": "e",
+          "sound": "e = ㅓ + ㅣ",
+          "practice": [
+            "ㅔ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㅖ",
+          "name": "ye",
+          "sound": "ye = ㅕ + ㅣ",
+          "practice": [
+            "ㅖ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㅘ",
+          "name": "wa",
+          "sound": "wa = ㅗ + ㅏ",
+          "practice": [
+            "ㅘ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㅙ",
+          "name": "wae",
+          "sound": "wae = ㅗ + ㅐ",
+          "practice": [
+            "ㅙ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㅚ",
+          "name": "oe",
+          "sound": "oe = ㅗ + ㅣ",
+          "practice": [
+            "ㅚ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㅝ",
+          "name": "wo",
+          "sound": "wo = ㅜ + ㅓ",
+          "practice": [
+            "ㅝ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㅞ",
+          "name": "we",
+          "sound": "we = ㅜ + ㅔ",
+          "practice": [
+            "ㅞ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㅟ",
+          "name": "wi",
+          "sound": "wi = ㅜ + ㅣ",
+          "practice": [
+            "ㅟ"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "ㅢ",
+          "name": "ui",
+          "sound": "ui = ㅡ + ㅣ",
+          "practice": [
+            "ㅢ"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Syllable blocks",
+      "letters": [
+        {
+          "upper": "",
+          "lower": "아",
+          "name": "아",
+          "sound": "ㅇ + ㅏ",
+          "practice": [
+            "아"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "가",
+          "name": "가",
+          "sound": "ㄱ + ㅏ",
+          "practice": [
+            "가"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "고",
+          "name": "고",
+          "sound": "ㄱ + ㅗ",
+          "practice": [
+            "고"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "과",
+          "name": "과",
+          "sound": "ㄱ + ㅘ",
+          "practice": [
+            "과"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "각",
+          "name": "각",
+          "sound": "ㄱ + ㅏ + ㄱ",
+          "practice": [
+            "각"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "곡",
+          "name": "곡",
+          "sound": "ㄱ + ㅗ + ㄱ",
+          "practice": [
+            "곡"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "한",
+          "name": "한",
+          "sound": "ㅎ + ㅏ + ㄴ",
+          "practice": [
+            "한"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "글",
+          "name": "글",
+          "sound": "ㄱ + ㅡ + ㄹ",
+          "practice": [
+            "글"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "닭",
+          "name": "닭",
+          "sound": "ㄷ + ㅏ + ㄺ",
+          "practice": [
+            "닭"
+          ]
+        },
+        {
+          "upper": "",
+          "lower": "괜",
+          "name": "괜",
+          "sound": "ㄱ + ㅙ + ㄴ",
+          "practice": [
+            "괜"
+          ]
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "block": "아",
+      "jamo": [
+        "ㅇ",
+        "ㅏ"
+      ],
+      "layout": "vowel-initial syllable: silent ㅇ holds the initial slot"
+    },
+    {
+      "block": "가",
+      "jamo": [
+        "ㄱ",
+        "ㅏ"
+      ],
+      "layout": "vertical vowel: to the right of the initial"
+    },
+    {
+      "block": "고",
+      "jamo": [
+        "ㄱ",
+        "ㅗ"
+      ],
+      "layout": "horizontal vowel: below the initial"
+    },
+    {
+      "block": "과",
+      "jamo": [
+        "ㄱ",
+        "ㅘ"
+      ],
+      "layout": "compound vowel: horizontal part below, vertical part right"
+    },
+    {
+      "block": "각",
+      "jamo": [
+        "ㄱ",
+        "ㅏ",
+        "ㄱ"
+      ],
+      "layout": "final consonant (batchim) across the bottom"
+    },
+    {
+      "block": "곡",
+      "jamo": [
+        "ㄱ",
+        "ㅗ",
+        "ㄱ"
+      ],
+      "layout": "horizontal vowel stacked between initial and final"
+    },
+    {
+      "block": "한",
+      "jamo": [
+        "ㅎ",
+        "ㅏ",
+        "ㄴ"
+      ],
+      "layout": "initial, vertical vowel, final"
+    },
+    {
+      "block": "글",
+      "jamo": [
+        "ㄱ",
+        "ㅡ",
+        "ㄹ"
+      ],
+      "layout": "three stacked rows"
+    },
+    {
+      "block": "닭",
+      "jamo": [
+        "ㄷ",
+        "ㅏ",
+        "ㄺ"
+      ],
+      "layout": "double final consonant: both letters share the bottom"
+    },
+    {
+      "block": "괜",
+      "jamo": [
+        "ㄱ",
+        "ㅙ",
+        "ㄴ"
+      ],
+      "layout": "wrapping compound vowel with a final"
+    }
+  ],
+  "notes": {
+    "title": "Building syllable blocks",
+    "items": [
+      "Every syllable is written as one square block, and every block begins with a consonant; a syllable that starts with a vowel takes the silent ㅇ (아, 오).",
+      "Vertical vowels (ㅏ ㅑ ㅓ ㅕ ㅣ and ㅐ ㅒ ㅔ ㅖ) stand to the right of the initial consonant: 가, 너.",
+      "Horizontal vowels (ㅗ ㅛ ㅜ ㅠ ㅡ) sit under the initial consonant: 고, 누, 그.",
+      "Compound vowels that mix the two (ㅘ ㅙ ㅚ ㅝ ㅞ ㅟ ㅢ) wrap the initial: the horizontal part goes below it, the vertical part to the right: 과, 뭐, 의.",
+      "A final consonant (batchim) goes across the bottom of the block: 각, 곡, 한; a double final (ㄳ ㄵ ㄶ ㄺ ㄻ ㄼ ㄽ ㄾ ㄿ ㅀ ㅄ) puts both letters side by side there: 닭, 읽, 없.",
+      "Stroke order follows the block: initial, then vowel, then final; within each letter, top to bottom and left to right.",
+      "The letters shrink and reshape to fit the square: ㄱ before a vertical vowel bends its tail to the lower left (가), but stays square-cornered above a horizontal vowel (고).",
+      "Unicode precomposes all 11,172 modern blocks (19 initials x 21 vowels x 28 final slots, the first being 'none'): block = U+AC00 + (initial x 21 + vowel) x 28 + final.",
+      "The 1446 alphabet had 28 letters; four are obsolete: ㆆ (glottal stop), ㅿ (z-like), ㆁ (ng, later merged into ㅇ) and the vowel ㆍ (arae-a), which still appears in the 1459 preface below."
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "Hunminjeongeum, preface, opening sentence (King Sejong, 1446)",
+      "edition": "Hunminjeongeum eonhae, preface, in Worin seokbo vol. 1 (1459); Middle Korean spelling kept, interlinear Hanja and side-dot tone marks omitted",
+      "text": "나랏말ᄊᆞ미 듕귁에 달아 문ᄍᆞᆼ와로 서르 ᄉᆞᄆᆞᆺ디 아니ᄒᆞᆯᄊᆡ",
+      "translit": "nalasmalssomi tywungkwuykey tala mwunccongwalwo selu somosti aniholssoy",
+      "gloss": "The speech of our country differs from China's and does not fit the (Chinese) characters.",
+      "words": [
+        {
+          "w": "나랏말ᄊᆞ미",
+          "g": "the speech of the country (subject)"
+        },
+        {
+          "w": "듕귁에",
+          "g": "from China (中國)"
+        },
+        {
+          "w": "달아",
+          "g": "differs, and"
+        },
+        {
+          "w": "문ᄍᆞᆼ와로",
+          "g": "with the characters (文字)"
+        },
+        {
+          "w": "서르",
+          "g": "mutually"
+        },
+        {
+          "w": "ᄉᆞᄆᆞᆺ디",
+          "g": "fit, communicate"
+        },
+        {
+          "w": "아니ᄒᆞᆯᄊᆡ",
+          "g": "does not, therefore"
+        }
+      ],
+      "translit_note": "Yale romanization, letter by letter"
+    },
+    {
+      "source": "Hunminjeongeum, preface, the twenty-eight letters (King Sejong, 1446)",
+      "edition": "Hunminjeongeum eonhae, preface, in Worin seokbo vol. 1 (1459); Middle Korean spelling kept, interlinear Hanja and side-dot tone marks omitted",
+      "text": "내 이ᄅᆞᆯ 윙ᄒᆞ야 어엿비 너겨 새로 스믈여듧 ᄍᆞᆼᄅᆞᆯ ᄆᆡᇰᄀᆞ노니",
+      "translit": "nay ilol wuynghoya eyespi nekye saylwo sumulyetulp cconglol moyngkonwoni",
+      "gloss": "Pitying this, I have newly made twenty-eight letters.",
+      "words": [
+        {
+          "w": "내",
+          "g": "I"
+        },
+        {
+          "w": "이ᄅᆞᆯ",
+          "g": "this (object)"
+        },
+        {
+          "w": "윙ᄒᆞ야",
+          "g": "for the sake of (爲)"
+        },
+        {
+          "w": "어엿비",
+          "g": "pitiably"
+        },
+        {
+          "w": "너겨",
+          "g": "regarding"
+        },
+        {
+          "w": "새로",
+          "g": "newly"
+        },
+        {
+          "w": "스믈여듧",
+          "g": "twenty-eight"
+        },
+        {
+          "w": "ᄍᆞᆼᄅᆞᆯ",
+          "g": "letters (字, object)"
+        },
+        {
+          "w": "ᄆᆡᇰᄀᆞ노니",
+          "g": "make"
+        }
+      ],
+      "translit_note": "Yale romanization, letter by letter"
+    },
+    {
+      "source": "Hunminjeongeum, preface, opening sentence, modern Korean",
+      "edition": "The same preface in modern Korean spelling and grammar, a word-for-word modernization of the 1459 eonhae",
+      "text": "나라의 말이 중국과 달라 문자와 서로 통하지 아니하므로",
+      "gloss": "Because the language of our country differs from China's, it does not communicate with the (Chinese) characters.",
+      "words": [
+        {
+          "w": "나라의",
+          "g": "of the country"
+        },
+        {
+          "w": "말이",
+          "g": "speech (subject)"
+        },
+        {
+          "w": "중국과",
+          "g": "from China (lit. with China)"
+        },
+        {
+          "w": "달라",
+          "g": "differing"
+        },
+        {
+          "w": "문자와",
+          "g": "with the characters"
+        },
+        {
+          "w": "서로",
+          "g": "mutually"
+        },
+        {
+          "w": "통하지",
+          "g": "communicate"
+        },
+        {
+          "w": "아니하므로",
+          "g": "not, therefore"
+        }
+      ],
+      "translit": "nalauy mali cwungkwukkwa talla mwuncawa selo thonghaci anihamulo",
+      "translit_note": "Yale romanization, letter by letter"
+    },
+    {
+      "source": "Hunminjeongeum, preface, the twenty-eight letters, modern Korean",
+      "edition": "The same preface in modern Korean spelling and grammar, a word-for-word modernization of the 1459 eonhae",
+      "text": "내가 이를 가엾게 여겨 새로 스물여덟 자를 만드노니",
+      "gloss": "Pitying this, I have newly made twenty-eight letters.",
+      "words": [
+        {
+          "w": "내가",
+          "g": "I"
+        },
+        {
+          "w": "이를",
+          "g": "this (object)"
+        },
+        {
+          "w": "가엾게",
+          "g": "pitiable"
+        },
+        {
+          "w": "여겨",
+          "g": "regarding (it as)"
+        },
+        {
+          "w": "새로",
+          "g": "newly"
+        },
+        {
+          "w": "스물여덟",
+          "g": "twenty-eight"
+        },
+        {
+          "w": "자를",
+          "g": "letters (object)"
+        },
+        {
+          "w": "만드노니",
+          "g": "(I) make (literary ending)"
+        }
+      ],
+      "translit": "nayka ilul kayepskey yekye saylo sumwulyetelp calul mantunoni",
+      "translit_note": "Yale romanization, letter by letter"
+    }
+  ]
+}

@@ -25,8 +25,8 @@ def forms(script: dict) -> list[dict]:
     """Flatten a script's letters into one dict per written form."""
     out = []
     for letter in script["letters"]:
-        for f in letter["practice"]:
-            out.append({"form": f, "name": letter["name"], "sound": letter["sound"]})
+        for i, f in enumerate(letter["practice"]):
+            out.append({"form": f, "name": letter["name"], "sound": sheets.form_sound(letter, i)})
     return out
 
 

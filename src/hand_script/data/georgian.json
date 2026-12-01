@@ -1,0 +1,433 @@
+{
+  "id": "georgian",
+  "name": "Georgian (Mkhedruli)",
+  "direction": "ltr",
+  "order": 13,
+  "font": "'Noto Serif Georgian','Sylfaen','DejaVu Sans',serif",
+  "reason": "Mkhedruli, the everyday Georgian alphabet: 33 unicameral letters in the traditional order, one letter per sound, written on four lines with tall ascenders and descenders. Names are given in Latin and Georgian.",
+  "letters": [
+    {
+      "upper": "",
+      "lower": "ა",
+      "name": "ani ანი",
+      "sound": "a",
+      "practice": [
+        "ა"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ბ",
+      "name": "bani ბანი",
+      "sound": "b",
+      "practice": [
+        "ბ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "გ",
+      "name": "gani განი",
+      "sound": "g",
+      "practice": [
+        "გ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "დ",
+      "name": "doni დონი",
+      "sound": "d",
+      "practice": [
+        "დ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ე",
+      "name": "eni ენი",
+      "sound": "e",
+      "practice": [
+        "ე"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ვ",
+      "name": "vini ვინი",
+      "sound": "v",
+      "practice": [
+        "ვ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ზ",
+      "name": "zeni ზენი",
+      "sound": "z",
+      "practice": [
+        "ზ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "თ",
+      "name": "tani თანი",
+      "sound": "t (aspirated)",
+      "practice": [
+        "თ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ი",
+      "name": "ini ინი",
+      "sound": "i",
+      "practice": [
+        "ი"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "კ",
+      "name": "k'ani კანი",
+      "sound": "k' (ejective)",
+      "practice": [
+        "კ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ლ",
+      "name": "lasi ლასი",
+      "sound": "l",
+      "practice": [
+        "ლ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "მ",
+      "name": "mani მანი",
+      "sound": "m",
+      "practice": [
+        "მ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ნ",
+      "name": "nari ნარი",
+      "sound": "n",
+      "practice": [
+        "ნ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ო",
+      "name": "oni ონი",
+      "sound": "o",
+      "practice": [
+        "ო"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "პ",
+      "name": "p'ari პარი",
+      "sound": "p' (ejective)",
+      "practice": [
+        "პ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ჟ",
+      "name": "zhani ჟანი",
+      "sound": "zh",
+      "practice": [
+        "ჟ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "რ",
+      "name": "rae რაე",
+      "sound": "r",
+      "practice": [
+        "რ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ს",
+      "name": "sani სანი",
+      "sound": "s",
+      "practice": [
+        "ს"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ტ",
+      "name": "t'ari ტარი",
+      "sound": "t' (ejective)",
+      "practice": [
+        "ტ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "უ",
+      "name": "uni უნი",
+      "sound": "u",
+      "practice": [
+        "უ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ფ",
+      "name": "pari ფარი",
+      "sound": "p (aspirated)",
+      "practice": [
+        "ფ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ქ",
+      "name": "kani ქანი",
+      "sound": "k (aspirated)",
+      "practice": [
+        "ქ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ღ",
+      "name": "ghani ღანი",
+      "sound": "gh",
+      "practice": [
+        "ღ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ყ",
+      "name": "q'ari ყარი",
+      "sound": "q' (uvular ejective)",
+      "practice": [
+        "ყ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "შ",
+      "name": "shini შინი",
+      "sound": "sh",
+      "practice": [
+        "შ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ჩ",
+      "name": "chini ჩინი",
+      "sound": "ch (aspirated)",
+      "practice": [
+        "ჩ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ც",
+      "name": "tsani ცანი",
+      "sound": "ts (aspirated)",
+      "practice": [
+        "ც"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ძ",
+      "name": "dzili ძილი",
+      "sound": "dz",
+      "practice": [
+        "ძ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "წ",
+      "name": "ts'ili წილი",
+      "sound": "ts' (ejective)",
+      "practice": [
+        "წ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ჭ",
+      "name": "ch'ari ჭარი",
+      "sound": "ch' (ejective)",
+      "practice": [
+        "ჭ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ხ",
+      "name": "khani ხანი",
+      "sound": "kh",
+      "practice": [
+        "ხ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ჯ",
+      "name": "jani ჯანი",
+      "sound": "j",
+      "practice": [
+        "ჯ"
+      ]
+    },
+    {
+      "upper": "",
+      "lower": "ჰ",
+      "name": "hae ჰაე",
+      "sound": "h",
+      "practice": [
+        "ჰ"
+      ]
+    }
+  ],
+  "supplement": {
+    "title": "Obsolete letters (Old Georgian)",
+    "letters": [
+      {
+        "upper": "",
+        "lower": "ჱ",
+        "name": "he",
+        "sound": "ey (ē)",
+        "practice": [
+          "ჱ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ჲ",
+        "name": "hie",
+        "sound": "y",
+        "practice": [
+          "ჲ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ჳ",
+        "name": "vie",
+        "sound": "wi",
+        "practice": [
+          "ჳ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ჴ",
+        "name": "qar",
+        "sound": "q (uvular)",
+        "practice": [
+          "ჴ"
+        ]
+      },
+      {
+        "upper": "",
+        "lower": "ჵ",
+        "name": "hoe",
+        "sound": "ō",
+        "practice": [
+          "ჵ"
+        ]
+      }
+    ]
+  },
+  "notes": {
+    "title": "Writing Mkhedruli",
+    "items": [
+      "There are no capitals: a sentence starts with the same letter shapes.",
+      "Most letters fill the x-height band and many reach up (ბ ზ თ ლ ...) or down (გ დ ე ვ ...); use all four lines.",
+      "Several pairs differ only by a loop or a stroke (ბ / ზ, თ / ო, ს / ხ); say the name aloud while writing to keep them apart."
+    ]
+  },
+  "copy_lines": [
+    {
+      "source": "The Knight in the Panther's Skin 1.1-2 (Shota Rustaveli)",
+      "edition": "Shota Rustaveli, Vepkhistqaosani (The Knight in the Panther's Skin), stanza 1, editio princeps ed. Vakhtang VI (Tbilisi, 1712), in modern Mkhedruli spelling",
+      "text": "რომელმან შექმნა სამყარო ძალითა მით ძლიერითა",
+      "translit": "romelman shekmna samq'aro dzalita mit dzlierita",
+      "gloss": "He who created the universe by that mighty power,",
+      "words": [
+        {
+          "w": "რომელმან",
+          "g": "he who"
+        },
+        {
+          "w": "შექმნა",
+          "g": "created"
+        },
+        {
+          "w": "სამყარო",
+          "g": "the universe"
+        },
+        {
+          "w": "ძალითა",
+          "g": "by power"
+        },
+        {
+          "w": "მით",
+          "g": "that"
+        },
+        {
+          "w": "ძლიერითა",
+          "g": "mighty"
+        }
+      ]
+    },
+    {
+      "source": "The Knight in the Panther's Skin 1.2 (Shota Rustaveli)",
+      "edition": "Shota Rustaveli, Vepkhistqaosani (The Knight in the Panther's Skin), stanza 1, editio princeps ed. Vakhtang VI (Tbilisi, 1712), in modern Mkhedruli spelling",
+      "text": "ზეგარდმო არსნი სულითა ყვნა ზეცით მონაბერითა",
+      "translit": "zegardmo arsni sulita q'vna zetsit monaberita",
+      "gloss": "from on high made beings with souls breathed from heaven.",
+      "words": [
+        {
+          "w": "ზეგარდმო",
+          "g": "from on high"
+        },
+        {
+          "w": "არსნი",
+          "g": "beings"
+        },
+        {
+          "w": "სულითა",
+          "g": "with soul"
+        },
+        {
+          "w": "ყვნა",
+          "g": "made"
+        },
+        {
+          "w": "ზეცით",
+          "g": "from heaven"
+        },
+        {
+          "w": "მონაბერითა",
+          "g": "breathed"
+        }
+      ]
+    }
+  ]
+}
