@@ -31,6 +31,11 @@
         "tifinagh",
         "kanji"
       ]
+    },
+    "brahmic-branch": {
+      "source": "hand-script issue #28 (2026-12-01)",
+      "description": "Indic and Southeast Asian abugidas taken one at a time after Devanagari: Tamil (no head-line, no conjuncts), Tibetan (vertical stacks), Thai (tones, preposed vowels), then Bengali last, since it shares Devanagari's head-line regime and look-alike letters; check-interference flags Devanagari + Bengali run together.",
+      "scripts": ["devanagari", "tamil", "tibetan", "thai", "bengali"]
     }
   },
   "scripts": [
@@ -355,6 +360,78 @@
       "exemplars": [
         {"glyph": "ⴰ ⵉ ⵓ ⴻ", "name": "Vowels a, i, u, e", "value": "/a, i, u, ə/", "form_note": "Circle ⴰ, zigzag ⵉ, open cup ⵓ, neutral vowel ⴻ"},
         {"glyph": "ⵣ", "name": "Yaz", "value": "/z/", "form_note": "Emblematic Amazigh 'free person' glyph"}
+      ]
+    },
+    {
+      "id": "bengali",
+      "name": "Bengali (Bangla)",
+      "typology": "abugida",
+      "direction": "ltr",
+      "ruling": "head-line",
+      "interference_group": "brahmic-headline-abugida",
+      "unicode_blocks": ["Bengali"],
+      "inventory_summary": "11 independent vowels + 32 base consonants with inherent /ɔ/ + 7 supplementary signs (ড় ঢ় য় ৎ ং ঃ ঁ), dependent vowel signs (kar), hasanta (্) and conjuncts",
+      "encoded_unit": "akshara (orthographic syllable: consonant cluster + vowel)",
+      "cognitive_regime": "Same phonetic-grid consonant matrix as Devanagari under a head-line (matra), with several letters merged in modern pronunciation (ন/ণ, শ/ষ/স, জ/য) so spelling must be learned by eye",
+      "ductus_notes": "Draw the body, then the matra last across the word; i-, e- and oi-signs are written before the consonant, o and ou wrap round it; ra becomes reph above or ra-phala below in clusters. Several letters (ক ঘ ধ প) resemble their Devanagari cousins: run Bengali after Devanagari is stable, not alongside it.",
+      "exemplars": [
+        {"glyph": "অ আ ই উ এ ও", "name": "Independent vowels", "value": "/ɔ, a, i, u, e, o/", "form_note": "অ carries the inherent vowel heard as /ɔ/ in Bengali"},
+        {"glyph": "ক খ গ ঘ ঙ", "name": "Velar row", "value": "/kɔ, kʰɔ, ɡɔ, ɡʱɔ, ŋɔ/", "form_note": "Same five-column grid as Devanagari क ख ग घ ङ"},
+        {"glyph": "ক্ষ জ্ঞ", "name": "Conjuncts kṣa and jña", "value": "/kʰɔ, ɡɡɔ/", "form_note": "Ligatures whose spoken value differs from their parts"}
+      ]
+    },
+    {
+      "id": "tamil",
+      "name": "Tamil",
+      "typology": "abugida",
+      "direction": "ltr",
+      "ruling": "four-line",
+      "interference_group": "tamil-rounded-abugida",
+      "unicode_blocks": ["Tamil"],
+      "inventory_summary": "12 vowels (uyir) + 18 consonants (mey) + āytam (ஃ), 216 vowel-consonant combinations (uyirmey), plus 5 Grantha letters for loanwords",
+      "encoded_unit": "akshara (consonant + vowel sign, or consonant + pulli)",
+      "cognitive_regime": "Reduced consonant inventory: one letter covers voiced and voiceless stops by position; no conjuncts (pulli dot instead), but the u/ū signs fuse irregularly with each consonant",
+      "ductus_notes": "Rounded letters without a head-line, sitting on the base line; e-, ē- and ai-signs precede the consonant, o/ō/au take a sign on each side; learn the 18 fused u-forms and 18 ū-forms one by one.",
+      "exemplars": [
+        {"glyph": "அ ஆ இ ஈ உ ஊ", "name": "First six vowels (uyir)", "value": "/a, aː, i, iː, u, uː/", "form_note": "Long vowels add a stroke or loop to the short form"},
+        {"glyph": "க ங ச ஞ ட ண", "name": "Hard and soft consonants", "value": "/k, ŋ, tʃ, ɲ, ʈ, ɳ/", "form_note": "Vallinam (hard) and mellinam (soft) letters alternate in the traditional order"},
+        {"glyph": "க்", "name": "Pulli (mey)", "value": "/k/", "form_note": "Dot above removes the inherent vowel; Tamil writes clusters this way instead of conjuncts"}
+      ]
+    },
+    {
+      "id": "thai",
+      "name": "Thai",
+      "typology": "abugida",
+      "direction": "ltr",
+      "ruling": "four-line",
+      "interference_group": "thai-tonal-abugida",
+      "unicode_blocks": ["Thai"],
+      "inventory_summary": "44 consonants (2 obsolete) in mid, high and low classes + some 30 vowel forms built from signs placed around the consonant + 4 tone marks",
+      "encoded_unit": "syllable (initial consonant + vowel form + optional final + tone mark)",
+      "cognitive_regime": "Tone written through consonant class, tone mark and live/dead syllable type; vowels placed before, above, below and after the consonant; no spaces between words",
+      "ductus_notes": "Start most letters at the small head loop and keep it on the correct side (บ/ป, ด/ต, ผ/ฝ, พ/ฟ differ by one stroke); preposed vowels เ แ โ ไ ใ are written first; tone marks sit above any upper vowel.",
+      "exemplars": [
+        {"glyph": "ก ข ค", "name": "ko kai, kho khai, kho khwai", "value": "/k, kʰ, kʰ/", "form_note": "One mid-class and two aspirated letters of different classes: same sound, different tone rules"},
+        {"glyph": "เก แก โก", "name": "Preposed vowels on ko kai", "value": "/keː, kɛː, koː/", "form_note": "Written before the consonant, said after it"},
+        {"glyph": "ก่ ก้ ก๊ ก๋", "name": "Tone marks", "value": "mai ek, mai tho, mai tri, mai chattawa", "form_note": "Placed above the consonant"}
+      ]
+    },
+    {
+      "id": "tibetan",
+      "name": "Tibetan (U-chen)",
+      "typology": "abugida",
+      "direction": "ltr",
+      "ruling": "head-line",
+      "interference_group": "tibetan-stacked-abugida",
+      "unicode_blocks": ["Tibetan"],
+      "inventory_summary": "30 consonants with inherent /a/ + 4 vowel signs (i, u, e, o) + superscribed (r, l, s) and subscribed (y, r, l, w) letters forming vertical stacks; tsheg and shad punctuation",
+      "encoded_unit": "syllable (prefix + stacked root + vowel + suffixes, closed by tsheg)",
+      "cognitive_regime": "Vertical stacking around a root letter with a conservative classical spelling: many written letters are silent in modern speech",
+      "ductus_notes": "Write the short head stroke of each letter first and keep head-lines level; build a stack top to bottom (superscript, root, subscript, vowel); end every syllable with a tsheg ་ and each clause with a shad །.",
+      "exemplars": [
+        {"glyph": "ཀ ཁ ག ང", "name": "ka kha ga nga", "value": "/ka, kʰa, ɡa, ŋa/", "form_note": "First row of the four-letter chart"},
+        {"glyph": "ཀི ཀུ ཀེ ཀོ", "name": "Vowel signs on ka", "value": "/ki, ku, ke, ko/", "form_note": "i, e, o above the letter, u below"},
+        {"glyph": "རྒྱ", "name": "rgya", "value": "Wylie rgya", "form_note": "Superscribed ra, root ga, subscribed ya in one stack"}
       ]
     }
   ]

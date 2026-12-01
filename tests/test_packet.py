@@ -97,6 +97,11 @@ class PacketTests(unittest.TestCase):
                 "armenian",
                 "ethiopic",
                 "hanzi",
+                "bengali",
+                "tamil",
+                "thai",
+                "tibetan",
+                "cherokee",
             ):
                 self.assertIn(f"{sid}-week-2026-11-16.html", names)
 

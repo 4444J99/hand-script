@@ -1879,6 +1879,150 @@
       },
       "risk": "medium",
       "note": "Both circles; ዐ is an Ethiopic syllable."
+    },
+    {
+      "scripts": [
+        "devanagari",
+        "bengali"
+      ],
+      "a": {
+        "glyph": "व",
+        "value": "va /ʋ/"
+      },
+      "b": {
+        "glyph": "ব",
+        "value": "ba /b/"
+      },
+      "risk": "medium",
+      "note": "Both hang from the head-line with a closed body and a right stem; Bengali ব is b (Devanagari b is ब), and Bengali has no separate v letter."
+    },
+    {
+      "scripts": [
+        "devanagari",
+        "bengali"
+      ],
+      "a": {
+        "glyph": "क",
+        "value": "ka /k/"
+      },
+      "b": {
+        "glyph": "ক",
+        "value": "ka /k/"
+      },
+      "risk": "low",
+      "note": "Same letter, same value; the Bengali form is more angular."
+    },
+    {
+      "scripts": [
+        "devanagari",
+        "bengali"
+      ],
+      "a": {
+        "glyph": "घ",
+        "value": "gha /ɡʱ/"
+      },
+      "b": {
+        "glyph": "ঘ",
+        "value": "gha /ɡʱ/"
+      },
+      "risk": "low",
+      "note": "Same letter, same value, near-identical outline."
+    },
+    {
+      "scripts": [
+        "devanagari",
+        "bengali"
+      ],
+      "a": {
+        "glyph": "ध",
+        "value": "dha /d̪ʱ/"
+      },
+      "b": {
+        "glyph": "ধ",
+        "value": "dha /d̪ʱ/"
+      },
+      "risk": "low",
+      "note": "Same letter, same value."
+    },
+    {
+      "scripts": [
+        "devanagari",
+        "bengali"
+      ],
+      "a": {
+        "glyph": "प",
+        "value": "pa /p/"
+      },
+      "b": {
+        "glyph": "প",
+        "value": "pa /p/"
+      },
+      "risk": "low",
+      "note": "Same letter, same value; the Bengali form closes at the bottom left."
+    },
+    {
+      "scripts": [
+        "latin",
+        "tamil"
+      ],
+      "a": {
+        "glyph": "L",
+        "value": "/l/"
+      },
+      "b": {
+        "glyph": "ட",
+        "value": "ṭa /ʈ/"
+      },
+      "risk": "medium",
+      "note": "Tamil ட is an L-shaped stroke but reads retroflex ṭa."
+    },
+    {
+      "scripts": [
+        "latin",
+        "tamil"
+      ],
+      "a": {
+        "glyph": "u",
+        "value": "/u/"
+      },
+      "b": {
+        "glyph": "ப",
+        "value": "pa /p/"
+      },
+      "risk": "medium",
+      "note": "Tamil ப is a square-bottomed u shape but reads pa."
+    },
+    {
+      "scripts": [
+        "hangul",
+        "tamil"
+      ],
+      "a": {
+        "glyph": "ㄴ",
+        "value": "nieun /n/"
+      },
+      "b": {
+        "glyph": "ட",
+        "value": "ṭa /ʈ/"
+      },
+      "risk": "medium",
+      "note": "Both are a down-stroke turning right along the base; ㄴ is n, ட is ṭa."
+    },
+    {
+      "scripts": [
+        "hebrew",
+        "thai"
+      ],
+      "a": {
+        "glyph": "ח",
+        "value": "het /χ/"
+      },
+      "b": {
+        "glyph": "ก",
+        "value": "ko kai /k/"
+      },
+      "risk": "medium",
+      "note": "Thai ก is an arch like ח, with a small hook at the top left; it reads k."
     }
   ],
   "clear_pairs": [
@@ -2109,6 +2253,238 @@
     [
       "cherokee",
       "tifinagh"
+    ],
+    [
+      "latin",
+      "bengali"
+    ],
+    [
+      "latin",
+      "thai"
+    ],
+    [
+      "latin",
+      "tibetan"
+    ],
+    [
+      "greek",
+      "bengali"
+    ],
+    [
+      "greek",
+      "tamil"
+    ],
+    [
+      "greek",
+      "thai"
+    ],
+    [
+      "greek",
+      "tibetan"
+    ],
+    [
+      "cyrillic",
+      "bengali"
+    ],
+    [
+      "cyrillic",
+      "tamil"
+    ],
+    [
+      "cyrillic",
+      "thai"
+    ],
+    [
+      "cyrillic",
+      "tibetan"
+    ],
+    [
+      "hebrew",
+      "bengali"
+    ],
+    [
+      "hebrew",
+      "tamil"
+    ],
+    [
+      "hebrew",
+      "tibetan"
+    ],
+    [
+      "arabic",
+      "bengali"
+    ],
+    [
+      "arabic",
+      "tamil"
+    ],
+    [
+      "arabic",
+      "thai"
+    ],
+    [
+      "arabic",
+      "tibetan"
+    ],
+    [
+      "hangul",
+      "bengali"
+    ],
+    [
+      "hangul",
+      "thai"
+    ],
+    [
+      "hangul",
+      "tibetan"
+    ],
+    [
+      "devanagari",
+      "tamil"
+    ],
+    [
+      "devanagari",
+      "thai"
+    ],
+    [
+      "devanagari",
+      "tibetan"
+    ],
+    [
+      "kana",
+      "bengali"
+    ],
+    [
+      "kana",
+      "tamil"
+    ],
+    [
+      "kana",
+      "thai"
+    ],
+    [
+      "kana",
+      "tibetan"
+    ],
+    [
+      "kanji",
+      "bengali"
+    ],
+    [
+      "kanji",
+      "tamil"
+    ],
+    [
+      "kanji",
+      "thai"
+    ],
+    [
+      "kanji",
+      "tibetan"
+    ],
+    [
+      "georgian",
+      "bengali"
+    ],
+    [
+      "georgian",
+      "tamil"
+    ],
+    [
+      "georgian",
+      "thai"
+    ],
+    [
+      "georgian",
+      "tibetan"
+    ],
+    [
+      "armenian",
+      "bengali"
+    ],
+    [
+      "armenian",
+      "tamil"
+    ],
+    [
+      "armenian",
+      "thai"
+    ],
+    [
+      "armenian",
+      "tibetan"
+    ],
+    [
+      "ethiopic",
+      "bengali"
+    ],
+    [
+      "ethiopic",
+      "tamil"
+    ],
+    [
+      "ethiopic",
+      "thai"
+    ],
+    [
+      "ethiopic",
+      "tibetan"
+    ],
+    [
+      "cherokee",
+      "bengali"
+    ],
+    [
+      "cherokee",
+      "tamil"
+    ],
+    [
+      "cherokee",
+      "thai"
+    ],
+    [
+      "cherokee",
+      "tibetan"
+    ],
+    [
+      "tifinagh",
+      "bengali"
+    ],
+    [
+      "tifinagh",
+      "tamil"
+    ],
+    [
+      "tifinagh",
+      "thai"
+    ],
+    [
+      "tifinagh",
+      "tibetan"
+    ],
+    [
+      "bengali",
+      "tamil"
+    ],
+    [
+      "bengali",
+      "thai"
+    ],
+    [
+      "bengali",
+      "tibetan"
+    ],
+    [
+      "tamil",
+      "thai"
+    ],
+    [
+      "tamil",
+      "tibetan"
+    ],
+    [
+      "thai",
+      "tibetan"
     ]
   ]
 }

@@ -7,6 +7,7 @@ from hand_script import packet, scripts, sheets
 
 TATWEEL = "ـ"
 VIRAMA = "्"
+FORMS_SCRIPTS = ["arabic", "bengali", "devanagari", "hebrew", "tamil", "thai", "tibetan"]
 
 
 def _items(sid: str, section: int | None = None) -> list[dict]:
@@ -17,7 +18,7 @@ def _items(sid: str, section: int | None = None) -> list[dict]:
 
 
 def test_forms_tables_are_complete_and_cited() -> None:
-    for sid in ("devanagari", "arabic", "hebrew"):
+    for sid in FORMS_SCRIPTS:
         table = scripts.load(sid)["forms"]
         assert table["title"] and table["edition"], sid
         assert table["sections"], sid
@@ -28,9 +29,9 @@ def test_forms_tables_are_complete_and_cited() -> None:
         assert len(forms) == len(set(forms)), f"{sid} duplicate forms"
 
 
-def test_only_three_scripts_carry_forms() -> None:
+def test_only_these_scripts_carry_forms() -> None:
     have = [sid for sid in scripts.available() if scripts.load(sid).get("forms")]
-    assert have == ["arabic", "devanagari", "hebrew"]
+    assert have == FORMS_SCRIPTS
     assert sheets.form_items(scripts.load("greek")) == []
 
 
@@ -119,7 +120,7 @@ def test_hebrew_niqqud_dagesh_and_finals() -> None:
 
 
 def test_forms_sheet_rows_sections_and_direction() -> None:
-    for sid in ("devanagari", "arabic", "hebrew"):
+    for sid in FORMS_SCRIPTS:
         d = scripts.load(sid)
         html = sheets.forms_sheet(d)
         assert html.count('class="row"') == len(sheets.form_items(d)), sid
@@ -147,7 +148,7 @@ def test_week_forms_advance_wrap_and_review() -> None:
 
 def test_packet_has_forms_recall_and_answers() -> None:
     today = date(2026, 12, 1)
-    for sid in ("devanagari", "arabic", "hebrew"):
+    for sid in FORMS_SCRIPTS:
         d = scripts.load(sid)
         html = packet.packet(d, [], today)
         assert html.count("Forms recall: write each") == 7, sid

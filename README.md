@@ -21,38 +21,48 @@ and deterministic printable A4 HTML handwriting sheets.
 ### Repository Layout
 
 - `docs/perplexity/` — Verbatim preserved Space artifacts (`HS-M001-project-manifest.md`, `HS-M001-inventory.json`, `HS-F001-F002-preservation-report.md`) and `PROVENANCE.md` with verified SHA-256 digests.
-- `src/hand_script/data/` — Eight structured JSON registries, plus sixteen alphabet
-  data files (`arabic.json`, `armenian.json`, `cyrillic.json`, `devanagari.json`,
-  `ethiopic.json`, `georgian.json`, `greek.json`, `hangul.json`, `hanzi.json`,
-  `hebrew.json`, `hiragana.json`, `kangxi-radicals.json`, `katakana.json`,
-  `latin.json`, `old-english.json`, `persian.json`) with letter inventories for the
+- `src/hand_script/data/` — Eight structured JSON registries, plus twenty-one alphabet
+  data files (`arabic.json`, `armenian.json`, `bengali.json`, `cherokee.json`,
+  `cyrillic.json`, `devanagari.json`, `ethiopic.json`, `georgian.json`, `greek.json`,
+  `hangul.json`, `hanzi.json`, `hebrew.json`, `hiragana.json`, `kangxi-radicals.json`,
+  `katakana.json`, `latin.json`, `old-english.json`, `persian.json`, `tamil.json`,
+  `thai.json`, `tibetan.json`) with letter inventories for the
   printable sheets, log, and weekly packet below. Cyrillic carries the 33 Russian
   letters plus a Church Slavonic supplement (ѣ і ѳ ѵ ...); `kangxi-radicals.json`
   has all 214 radicals with number, meaning, and stroke count, plus the reduced
-  side-forms (氵 扌 忄 ...). Three files also carry a `forms` table, the forms a learner
+  side-forms (氵 扌 忄 ...). Seven files also carry a `forms` table, the forms a learner
   meets on the page beyond the bare letters, each with its cited edition: Devanagari vowel
   signs (mātrā) on क and 33 common conjuncts (क्ष ज्ञ त्र श्र ...); Arabic isolated,
   initial, medial and final forms of all 28 letters (the tatweel ـ marks the joining side;
   ا د ذ ر ز و join on the right only) with tāʾ marbūṭa, alif maqṣūra and the لا / الله
   ligatures; Hebrew niqqud on ב, dagesh in ב כ פ, the shin/sin dot, and the five final
-  forms. `hangul.json` has the 24 basic jamo, the tense consonants and compound
+  forms; Bengali vowel signs (kar) on ক, 20 conjuncts and the reph / phalā forms; Tamil
+  vowel signs on க, the u- and ū-signs fused with each of the 18 consonants, and the
+  pulli; Thai vowels around ก, tone marks by consonant class, and the other signs;
+  Tibetan vowel signs, the superscribed ra / la / sa and subscribed ya / ra / la / wa
+  stacks, tsheg and shad. `hangul.json` has the 24 basic jamo, the tense consonants and compound
   vowels, example syllable blocks (each checked against the Unicode composition
   formula) and the block-building rules; `georgian.json` the 33 Mkhedruli letters
   plus five obsolete ones; `armenian.json` the 38 bicameral letters plus ու and և;
   `ethiopic.json` the 26 Ge'ez consonants, each in all seven vowel orders, plus eight
   Amharic additions; `hanzi.json` the 100 most frequent characters (Jun Da, 2004)
   with Unihan 15.1 reading, stroke count and radical (linked to
-  `kangxi-radicals.json`) and a stroke-order description. A file may carry a list of
+  `kangxi-radicals.json`) and a stroke-order description; `bengali.json` the 11 vowels and 32 consonants
+  plus the nukta letters, khanda ta and vowel modifiers; `tamil.json` the 12 uyir and
+  18 mey letters plus āytam and Grantha; `thai.json` the 44 consonants with their
+  acrophonic names and mid / high / low class; `tibetan.json` the 30 U-chen letters
+  in Wylie; `cherokee.json` Sequoyah's 85 signs in Unicode order plus the obsolete
+  mv. A file may carry a list of
   `supplement` tables and a `notes` block, both printed on the letter sheet. Copy
   lines are founding-text passages with a translation,
   a word-for-word gloss (`words`), and the cited edition (`edition`):
   - `project_manifest.json` (`hand-script.manifest/1`): 12 native Perplexity threads, 3 imported ChatGPT exports, 3 SHA-256-verified repo documents, 3 audited unrecovered claims, and component status parity.
-  - `scripts.json` (`hand-script.scripts/1`): 14 writing systems typed under Daniels & Bright (1996) (`alphabet`, `abjad`, `abugida`, `syllabary`, `morphographic`, `featural`), 4 ruling geometries (`four-line`, `abjad-rtl`, `head-line`, `square-grid`), ductus notes, exemplar glyphs, and 3 coexisting sequencing tracks (`kanji-first-stack`, `greek-first-protocol`, `typological-distance`).
+  - `scripts.json` (`hand-script.scripts/1`): 18 writing systems typed under Daniels & Bright (1996) (`alphabet`, `abjad`, `abugida`, `syllabary`, `morphographic`, `featural`), 4 ruling geometries (`four-line`, `abjad-rtl`, `head-line`, `square-grid`), ductus notes, exemplar glyphs, and 4 coexisting sequencing tracks (`kanji-first-stack`, `greek-first-protocol`, `typological-distance`, and `brahmic-branch`, which takes Tamil, Tibetan, Thai and then Bengali one at a time after Devanagari).
   - `languages.json` (`hand-script.languages/1`): Comparative language and founding-text pathways across 9+ language families, separating Homeric vs Koine/Septuagint Greek and Classical Augustan vs Vulgate Latin, with an explicit boundary pointer to `4444J99/chaucer` for Middle English scansion.
   - `lexical_network.json` (`hand-script.lexical-network/1`): 25 concept clusters (the 5 archive clusters plus 20 cross-script concepts such as *mother*, *name*, *water*, *king*, *seven*), 339 nodes, 313 relationship-labeled edges (`cognate`, `word_formation`, `borrowing`, `translation`, `interpretation`, `comparison`), and 8 canonical opening passages for handwriting copying.
   - `founding_texts.json` (`hand-script.founding-texts/1`): one founding text for each of the 21 language pathways in `languages.json`, with a cited edition, public-domain status, and an opening (or representative) passage with transliteration, translation, and word-by-word gloss. Entries are `certain` or `needs-verification`, and every unverified entry says what to check.
-  - `study_resources.json` (`hand-script.study-resources/1`): one established digital exemplar (Unicode code chart or KanjiVG) and one fully cited paper source for each of the 14 writing systems, plus aliases for alphabet files (`persian` → `arabic`, `hiragana` → `kana`, ...).
-  - `lookalikes.json` (`hand-script.lookalikes/1`): 117 cross-script look-alike letter pairs rated `high` / `medium` / `low`. Each of the 91 script pairs either lists its look-alikes or is marked clear.
+  - `study_resources.json` (`hand-script.study-resources/1`): one established digital exemplar (Unicode code chart or KanjiVG) and one fully cited paper source for each of the 18 writing systems, plus aliases for alphabet files (`persian` → `arabic`, `hiragana` → `kana`, ...).
+  - `lookalikes.json` (`hand-script.lookalikes/1`): 126 cross-script look-alike letter pairs rated `high` / `medium` / `low`. Each of the 153 script pairs either lists its look-alikes or is marked clear.
   - `linguistics_canon.json` (`hand-script.linguistics-canon/1`): 28 recurring foundational works staged across `undergraduate`, `graduate`, and `doctoral` study and 11 subfields.
 - `src/hand_script/` — Core library and `hand-script` CLI:
   - `manifest.py`: Schema, UUID, and SHA-256 provenance verifier.
@@ -276,9 +286,10 @@ commands also accept `--json`; the render commands write to stdout when
 | `log summary` | Show totals, per-script totals, and streaks | Use `log --file PATH` before `add` or `summary` |
 
 `sheets` and `packet` take alphabet-data IDs (the JSON files with a `letters`
-table: `arabic`, `armenian`, `cyrillic`, `devanagari`, `ethiopic`, `georgian`,
-`greek`, `hangul`, `hanzi`, `hebrew`, `hiragana`, `kangxi-radicals`, `katakana`,
-`latin`, `old-english`, `persian`). `glyph-sheet`,
+table: `arabic`, `armenian`, `bengali`, `cherokee`, `cyrillic`, `devanagari`,
+`ethiopic`, `georgian`, `greek`, `hangul`, `hanzi`, `hebrew`, `hiragana`,
+`kangxi-radicals`, `katakana`, `latin`, `old-english`, `persian`, `tamil`, `thai`,
+`tibetan`). `glyph-sheet`,
 `plan-session`, and the validator commands take the typology IDs printed by
 `scripts`. `check-log` reads the Notebook Protocol format from `notebook.py`,
 not the append-only format written by `log add`. The log path for `log` and
@@ -300,10 +311,10 @@ Run the same checks locally before changing code:
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
-.venv/bin/pytest  # 98 tests
+.venv/bin/pytest  # 106 tests
 ```
 
-Last verified locally on one interpreter (97 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+Last verified locally on one interpreter (105 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public

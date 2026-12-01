@@ -78,7 +78,7 @@ def test_manifest_rejects_bad_uuid_or_digest_mismatch(tmp_path: Path) -> None:
 
 def test_script_catalog_typologies_and_tracks() -> None:
     cat = load_script_catalog()
-    assert len(cat.scripts) == 14
+    assert len(cat.scripts) == 18
     ids = set(cat.by_id())
     assert {
         "latin",

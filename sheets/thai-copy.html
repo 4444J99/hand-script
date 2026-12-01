@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Thai copy sheet</title><style>
+@page { size: A4; margin: 12mm; }
+* { box-sizing: border-box; }
+body { font-family: Helvetica, Arial, sans-serif; color: #222; margin: 0; }
+h1 { font-size: 16pt; margin: 0 0 2mm; }
+.sub { font-size: 9pt; color: #666; margin-bottom: 4mm; }
+.row { display: flex; align-items: center; border-bottom: 0.2mm solid #ddd;
+       page-break-inside: avoid; }
+.meta { width: 26mm; font-size: 8pt; line-height: 1.2; flex: none; }
+.meta b { font-size: 10pt; }
+.cells { display: flex; flex: 1; }
+.cells.rtl { flex-direction: row-reverse; }
+.cell { position: relative; width: 14mm; height: 14mm; flex: none;
+        border-left: 0.2mm solid #ccc; text-align: center;
+        font-size: 30pt; line-height: 14mm; }
+.cell i { position: absolute; left: 0; right: 0; height: 0;
+          border-top: 0.2mm solid #9bd; }
+.cell i.base { border-top: 0.35mm solid #47a; top: 10.5mm; }
+.cell i.mid { top: 6mm; border-top-style: dashed; }
+.cell i.top { top: 2mm; }
+.cell span { position: relative; color: #bbb; z-index: 1; }
+.cell.model span { color: #555; }
+.cell.blank span { color: transparent; }
+.copy { margin-bottom: 3mm; page-break-inside: avoid; }
+.copy .src { font-size: 8pt; color: #666; }
+.copy .gloss { font-size: 8pt; color: #888; font-style: italic; }
+.copy .ed { font-size: 7pt; color: #999; }
+.words { font-size: 8pt; color: #666; margin: 1mm 0 0; }
+.words span { display: inline-block; margin: 0 3mm 1mm 0; }
+.words b { font-weight: normal; color: #333; }
+h2.supp { font-size: 11pt; margin: 4mm 0 1mm; }
+ol.notes { font-size: 9pt; line-height: 1.35; margin: 1mm 0 0 5mm; padding: 0; }
+ol.notes li { margin-bottom: 1mm; page-break-inside: avoid; }
+.line { position: relative; height: 16mm; border-bottom: 0.35mm solid #47a; }
+.line::before { content: ""; position: absolute; left: 0; right: 0; top: 6mm;
+                border-top: 0.2mm dashed #9bd; }
+.line.model { font-size: 26pt; line-height: 16mm; color: #bbb;
+               white-space: nowrap; overflow: hidden; }
+.line.model.dark { color: #555; }
+
+.cell, .line.model { font-family: 'Noto Serif Thai','Thonburi','Tahoma',serif; }</style></head><body dir="ltr"><h1>Thai line copying</h1><div class="sub">Daily minimum: copy 3-5 lines by hand, slowly. Script first, grammar second, translation third.</div><div class="copy"><div class="src">Ramkhamhaeng Inscription, face 1, lines 1-2 (Sukhothai, 1292)</div><div class="line model dark">พ่อกูชื่อศรีอินทราทิตย์ แม่กูชื่อนางเสือง พี่กูชื่อบานเมือง</div><div class="line model">พ่อกูชื่อศรีอินทราทิตย์ แม่กูชื่อนางเสือง พี่กูชื่อบานเมือง</div><div class="line"></div><div class="line"></div><div class="gloss">My father&#x27;s name was Si Inthrathit, my mother&#x27;s name was Lady Sueang, my elder brother&#x27;s name was Ban Mueang.</div><div class="words"><span><b>พ่อ</b> father</span><span><b>กู</b> I, my (old familiar pronoun)</span><span><b>ชื่อ</b> is named</span><span><b>ศรีอินทราทิตย์</b> Si Inthrathit (Śrī Indrāditya)</span><span><b>แม่</b> mother</span><span><b>นางเสือง</b> Lady Sueang</span><span><b>พี่</b> elder sibling</span><span><b>บานเมือง</b> Ban Mueang</span></div><div class="ed">Inscription of King Ramkhamhaeng (Sukhothai Inscription no. 1), face 1, in the modern Thai transcription of George Cœdès, Recueil des inscriptions du Siam, vol. 1: Inscriptions de Sukhodaya (Bangkok: Bibliothèque nationale Vajirañāṇa, 1924); public domain</div></div><div class="copy"><div class="src">Ramkhamhaeng Inscription, face 1, lines 18-19 (Sukhothai, 1292)</div><div class="line model dark">เมืองสุโขทัยนี้ดี ในน้ำมีปลา ในนามีข้าว</div><div class="line model">เมืองสุโขทัยนี้ดี ในน้ำมีปลา ในนามีข้าว</div><div class="line"></div><div class="line"></div><div class="gloss">This land of Sukhothai is good: in the water there are fish, in the fields there is rice.</div><div class="words"><span><b>เมือง</b> city, land</span><span><b>สุโขทัย</b> Sukhothai</span><span><b>นี้</b> this</span><span><b>ดี</b> good</span><span><b>ใน</b> in</span><span><b>น้ำ</b> water</span><span><b>มี</b> there is, have</span><span><b>ปลา</b> fish</span><span><b>นา</b> rice field</span><span><b>ข้าว</b> rice</span></div><div class="ed">Inscription of King Ramkhamhaeng (Sukhothai Inscription no. 1), face 1, in the modern Thai transcription of George Cœdès, Recueil des inscriptions du Siam, vol. 1 (Bangkok, 1924); public domain</div></div></body></html>
