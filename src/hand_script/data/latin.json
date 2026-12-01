@@ -193,12 +193,14 @@
     {
       "source": "Aeneid 1.1",
       "text": "Arma virumque cano, Troiae qui primus ab oris",
-      "gloss": "I sing of arms and the man who first came from the shores of Troy"
+      "gloss": "I sing of arms and the man who first came from the shores of Troy",
+      "translit": "Arma virumque canō, Trōiae quī prīmus ab ōrīs"
     },
     {
       "source": "Gallic War 1.1",
       "text": "Gallia est omnis divisa in partes tres",
-      "gloss": "All Gaul is divided into three parts"
+      "gloss": "All Gaul is divided into three parts",
+      "translit": "Gallia est omnis dīvīsa in partēs trēs"
     }
   ]
 }

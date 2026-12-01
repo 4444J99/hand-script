@@ -9,17 +9,20 @@
     {
       "source": "Beowulf 1",
       "text": "Hƿæt ƿe Gardena in geardagum",
-      "gloss": "Listen! We have heard of the Spear-Danes in the days of old"
+      "gloss": "Listen! We have heard of the Spear-Danes in the days of old",
+      "translit": "Hwæt wē Gār-Dena in geār-dagum"
     },
     {
       "source": "Caedmon's Hymn 1",
       "text": "Nu sculon herigean heofonrices ƿeard",
-      "gloss": "Now we must praise the guardian of the heavenly kingdom"
+      "gloss": "Now we must praise the guardian of the heavenly kingdom",
+      "translit": "Nū sculon herigean heofonrīces weard"
     },
     {
       "source": "Lord's Prayer (West Saxon)",
       "text": "Fæder ure þu þe eart on heofonum",
-      "gloss": "Our Father, you who are in heaven"
+      "gloss": "Our Father, you who are in heaven",
+      "translit": "Fæder ūre þū þe eart on heofonum"
     }
   ],
   "letters": [

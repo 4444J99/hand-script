@@ -252,17 +252,20 @@
   {
    "source": "Iliad 1.1",
    "text": "μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος",
-   "gloss": "Sing, goddess, the wrath of Achilles son of Peleus"
+   "gloss": "Sing, goddess, the wrath of Achilles son of Peleus",
+   "translit": "mênin áeide theà Pēlēïádeō Akhilêos"
   },
   {
    "source": "Iliad 1.1 (plain)",
    "text": "μηνιν αειδε θεα Πηληιαδεω Αχιληος",
-   "gloss": "same line without diacritics, for first passes"
+   "gloss": "same line without diacritics, for first passes",
+   "translit": "mēnin aeide thea Pēlēiadeō Akhilēos"
   },
   {
    "source": "Odyssey 1.1 (opening)",
    "text": "ἄνδρα μοι ἔννεπε Μοῦσα πολύτροπον ὃς μάλα πολλὰ",
-   "gloss": "Tell me, Muse, of the man of many turns"
+   "gloss": "Tell me, Muse, of the man of many turns",
+   "translit": "ándra moi énnepe Moûsa polýtropon hòs mála pollà"
   }
  ]
 }

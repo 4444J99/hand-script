@@ -263,12 +263,14 @@
   {
    "source": "Quran 1:1",
    "text": "بسم الله الرحمن الرحيم",
-   "gloss": "In the name of God, the Compassionate, the Merciful"
+   "gloss": "In the name of God, the Compassionate, the Merciful",
+   "translit": "bismi llāhi r-raḥmāni r-raḥīm"
   },
   {
    "source": "Quran 1:2",
    "text": "الحمد لله رب العالمين",
-   "gloss": "Praise be to God, Lord of the worlds"
+   "gloss": "Praise be to God, Lord of the worlds",
+   "translit": "al-ḥamdu li-llāhi rabbi l-ʿālamīn"
   }
  ]
 }
