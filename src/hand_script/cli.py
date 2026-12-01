@@ -26,6 +26,7 @@ from hand_script import (
     packet,
     paper,
     plan,
+    reading,
     report,
     review,
     scripts,
@@ -285,6 +286,46 @@ def cmd_vocab(args: argparse.Namespace) -> int:
         return 0
     fn = vocabulary.self_test_sheet if args.test else vocabulary.word_list_sheet
     _write_output(_sheet(fn(data), args), args.output)
+    if args.output is not None:
+        print(args.output)
+    return 0
+
+
+def cmd_reading(args: argparse.Namespace) -> int:
+    """Write a script's reading-passage sheet (or every script's), print it as JSON, or
+    check the passages against the word lists."""
+    if args.check:
+        found = reading.audit()
+        for line in found:
+            print(line)
+        if not found:
+            n = sum(len(reading.entries(s)) for s in reading.scripts_with_word_lists())
+            print(f"reading passages: {n} passages, every word in its word list or flagged new")
+        return 1 if found else 0
+    if args.script is None:
+        print("hand-script reading: give a script id or 'all' (or --check)", file=sys.stderr)
+        return 2
+    ids = reading.scripts_with_word_lists() if args.script == "all" else [args.script]
+    for sid in ids:
+        if not reading.entries(sid):
+            print(f"hand-script reading: no reading passages for '{sid}'", file=sys.stderr)
+            return 2
+    if args.json:
+        payload = [reading.to_dict(sid) for sid in ids]
+        print(
+            json.dumps(
+                payload if args.script == "all" else payload[0], ensure_ascii=False, indent=2
+            )
+        )
+        return 0
+    if args.script == "all":
+        out = Path(args.out)
+        for sid in ids:
+            path = out / f"{sid}-reading.html"
+            _write_output(_sheet(reading.sheet(sid), args), path)
+            print(path)
+        return 0
+    _write_output(_sheet(reading.sheet(args.script), args), args.output)
     if args.output is not None:
         print(args.output)
     return 0
@@ -890,6 +931,21 @@ def build_parser() -> argparse.ArgumentParser:
     vc.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
     _add_paper(vc)
     vc.set_defaults(fn=cmd_vocab)
+    rd = sub.add_parser(
+        "reading",
+        help="reading passages: founding-text excerpts with transliteration, gloss, translation",
+    )
+    rd.add_argument("script", nargs="?", default=None, help="alphabet data id, or 'all'")
+    rd.add_argument("--json", action="store_true", help="print the passages as JSON")
+    rd.add_argument(
+        "--check",
+        action="store_true",
+        help="check every passage against its word list; exit 1 on a problem",
+    )
+    rd.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    rd.add_argument("--out", default="reading", help="output folder for 'all'")
+    _add_paper(rd)
+    rd.set_defaults(fn=cmd_reading)
     cf = sub.add_parser(
         "confusables",
         help="letters of one script a learner mixes up: list, tell-apart, minimal pairs, review",

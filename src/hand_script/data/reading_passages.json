@@ -1,0 +1,2654 @@
+{
+  "schema": "hand-script.reading-passages/1",
+  "scope": "Short public-domain reading passages from the founding texts of each alphabet data file with a founding-text word list: each passage with its source, cited edition, public-domain status, transliteration, word-for-word gloss and plain translation. A word not in the script's word list (`hand-script vocab`) carries \"new\": true.",
+  "scripts": {
+    "arabic": [
+      {
+        "source": "Quran 112:1-2",
+        "edition": "Quran, Cairo 1924 (King Fuad) edition, Hafs 'an 'Asim, consonantal text without vowel marks",
+        "public_domain": "public-domain",
+        "public_domain_note": "Seventh-century text; the 1924 Cairo edition is out of copyright.",
+        "text": "قل هو الله أحد الله الصمد",
+        "translit": "qul huwa llāhu aḥad allāhu ṣ-ṣamad",
+        "translation": "Say: He is God, One; God, the Eternal Refuge.",
+        "words": [
+          {
+            "w": "قل",
+            "g": "say (imperative)",
+            "new": true
+          },
+          {
+            "w": "هو",
+            "g": "he",
+            "new": true
+          },
+          {
+            "w": "الله",
+            "g": "God"
+          },
+          {
+            "w": "أحد",
+            "g": "one",
+            "new": true
+          },
+          {
+            "w": "الله",
+            "g": "God"
+          },
+          {
+            "w": "الصمد",
+            "g": "the Eternal Refuge (the one to whom all turn)",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Quran 112:3-4",
+        "edition": "Quran, Cairo 1924 (King Fuad) edition, Hafs 'an 'Asim, consonantal text without vowel marks",
+        "public_domain": "public-domain",
+        "public_domain_note": "Seventh-century text; the 1924 Cairo edition is out of copyright.",
+        "text": "لم يلد ولم يولد ولم يكن له كفوا أحد",
+        "translit": "lam yalid wa-lam yūlad wa-lam yakun lahū kufuwan aḥad",
+        "translation": "He did not beget and was not begotten, and there is none equal to Him.",
+        "words": [
+          {
+            "w": "لم",
+            "g": "not (with a past sense)",
+            "new": true
+          },
+          {
+            "w": "يلد",
+            "g": "he begot",
+            "new": true
+          },
+          {
+            "w": "ولم",
+            "g": "and not",
+            "new": true
+          },
+          {
+            "w": "يولد",
+            "g": "he was begotten",
+            "new": true
+          },
+          {
+            "w": "ولم",
+            "g": "and not",
+            "new": true
+          },
+          {
+            "w": "يكن",
+            "g": "is (jussive, after lam)",
+            "new": true
+          },
+          {
+            "w": "له",
+            "g": "to him",
+            "new": true
+          },
+          {
+            "w": "كفوا",
+            "g": "equal (accusative)",
+            "new": true
+          },
+          {
+            "w": "أحد",
+            "g": "anyone, one",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "armenian": [
+      {
+        "source": "Genesis 1:3",
+        "edition": "Classical Armenian Bible (Grabar), ed. Yovhannēs Zōhrapean (Venice, 1805); punctuation omitted",
+        "public_domain": "public-domain",
+        "public_domain_note": "Fifth-century translation; the 1805 edition is long out of copyright.",
+        "text": "Եւ ասէ Աստուած եղիցի լոյս եւ եղեւ լոյս",
+        "translit": "Ew asē Astuac ełicʻi loys ew ełew loys",
+        "translation": "And God said, Let there be light; and there was light.",
+        "words": [
+          {
+            "w": "Եւ",
+            "g": "and"
+          },
+          {
+            "w": "ասէ",
+            "g": "said (literally: says)",
+            "new": true
+          },
+          {
+            "w": "Աստուած",
+            "g": "God"
+          },
+          {
+            "w": "եղիցի",
+            "g": "let there be",
+            "new": true
+          },
+          {
+            "w": "լոյս",
+            "g": "light",
+            "new": true
+          },
+          {
+            "w": "եւ",
+            "g": "and"
+          },
+          {
+            "w": "եղեւ",
+            "g": "there was, it became",
+            "new": true
+          },
+          {
+            "w": "լոյս",
+            "g": "light",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Genesis 1:2 (first clause)",
+        "edition": "Classical Armenian Bible (Grabar), ed. Yovhannēs Zōhrapean (Venice, 1805); punctuation omitted",
+        "public_domain": "public-domain",
+        "public_domain_note": "Fifth-century translation; the 1805 edition is long out of copyright.",
+        "text": "Եւ երկիր էր աներեւոյթ եւ անպատրաստ",
+        "translit": "Ew erkir ēr anerewoytʻ ew anpatrast",
+        "translation": "And the earth was invisible and unformed.",
+        "words": [
+          {
+            "w": "Եւ",
+            "g": "and"
+          },
+          {
+            "w": "երկիր",
+            "g": "the earth",
+            "new": true
+          },
+          {
+            "w": "էր",
+            "g": "was",
+            "new": true
+          },
+          {
+            "w": "աներեւոյթ",
+            "g": "invisible (an- not, erewoytʻ visible)",
+            "new": true
+          },
+          {
+            "w": "եւ",
+            "g": "and"
+          },
+          {
+            "w": "անպատրաստ",
+            "g": "unready, unformed (an- not, patrast ready)",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "bengali": [
+      {
+        "source": "Gitanjali, song 1, lines 3-4 (Rabindranath Tagore)",
+        "edition": "Rabindranath Tagore, Gitanjali (Calcutta: Indian Publishing House, 1910), song 1, in modern spelling",
+        "public_domain": "public-domain",
+        "public_domain_note": "Published 1910; the author died in 1941.",
+        "text": "সকল অহংকার হে আমার ডুবাও চোখের জলে।",
+        "translit": "sôkol ôhôngkar he amar dubao chokher jôle",
+        "translation": "Drown all my pride, O, in the water of my eyes.",
+        "words": [
+          {
+            "w": "সকল",
+            "g": "all",
+            "new": true
+          },
+          {
+            "w": "অহংকার",
+            "g": "pride (ahaṃkāra)",
+            "new": true
+          },
+          {
+            "w": "হে",
+            "g": "O (vocative)"
+          },
+          {
+            "w": "আমার",
+            "g": "my"
+          },
+          {
+            "w": "ডুবাও",
+            "g": "drown (imperative)",
+            "new": true
+          },
+          {
+            "w": "চোখের",
+            "g": "of the eyes",
+            "new": true
+          },
+          {
+            "w": "জলে",
+            "g": "in the water (tears)",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Amar Shonar Bangla, line 2 (Rabindranath Tagore, 1905)",
+        "edition": "Rabindranath Tagore, 'Amar Shonar Bangla' (1905), second line as in the national anthem of Bangladesh (adopted 1972)",
+        "public_domain": "public-domain",
+        "public_domain_note": "Published 1905; the author died in 1941.",
+        "text": "চিরদিন তোমার আকাশ, তোমার বাতাস, আমার প্রাণে বাজায় বাঁশি।",
+        "translit": "chirodin tomar akash, tomar batash, amar prane bajay bãshi",
+        "translation": "For ever your sky, your air play the flute in my heart.",
+        "words": [
+          {
+            "w": "চিরদিন",
+            "g": "for ever (cira + din, all days)",
+            "new": true
+          },
+          {
+            "w": "তোমার",
+            "g": "your"
+          },
+          {
+            "w": "আকাশ",
+            "g": "sky",
+            "new": true
+          },
+          {
+            "w": "তোমার",
+            "g": "your"
+          },
+          {
+            "w": "বাতাস",
+            "g": "air, wind",
+            "new": true
+          },
+          {
+            "w": "আমার",
+            "g": "my"
+          },
+          {
+            "w": "প্রাণে",
+            "g": "in the heart, in the soul (prāṇa)",
+            "new": true
+          },
+          {
+            "w": "বাজায়",
+            "g": "play(s) (an instrument)",
+            "new": true
+          },
+          {
+            "w": "বাঁশি",
+            "g": "flute",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "cherokee": [
+      {
+        "source": "Great Seal of the Cherokee Nation, legend",
+        "edition": "Great Seal of the Cherokee Nation, adopted by act of the Cherokee National Council in the nineteenth century; the legend in the syllabary",
+        "public_domain": "public-domain",
+        "public_domain_note": "Nineteenth-century seal legend of a government; not subject to copyright.",
+        "text": "ᏣᎳᎩ ᎠᏰᎵ",
+        "translit": "tsalagi ayeli",
+        "translation": "Cherokee Nation.",
+        "words": [
+          {
+            "w": "ᏣᎳᎩ",
+            "g": "Cherokee (Tsalagi)"
+          },
+          {
+            "w": "ᎠᏰᎵ",
+            "g": "nation (literally: the centre, the middle)",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Matthew 6:9, Lord's Prayer continued (Cherokee New Testament)",
+        "edition": "Cherokee New Testament, tr. Samuel A. Worcester and Elias Boudinot (New York: American Bible Society, 1860), Matthew 6:9, as transcribed by the Cherokee Bible Project",
+        "public_domain": "public-domain",
+        "public_domain_note": "Published 1860; out of copyright.",
+        "text": "ᎦᎸᏉᏗᏳ ᎨᏎᏍᏗ ᏕᏣᏙᎥ",
+        "translit": "galvquodiyu gesesdi detsadov",
+        "translation": "hallowed be your name.",
+        "words": [
+          {
+            "w": "ᎦᎸᏉᏗᏳ",
+            "g": "honoured, holy",
+            "new": true
+          },
+          {
+            "w": "ᎨᏎᏍᏗ",
+            "g": "let it be",
+            "new": true
+          },
+          {
+            "w": "ᏕᏣᏙᎥ",
+            "g": "your name",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "coptic": [
+      {
+        "source": "John 1:2 (Sahidic Coptic)",
+        "edition": "G. W. Horner, The Coptic Version of the New Testament in the Southern Dialect (Oxford, 1911-1924), John 1:2; supralinear strokes over syllabic ⲛ and ⲙ left off",
+        "public_domain": "public-domain",
+        "public_domain_note": "Ancient translation; Horner's edition (1911-1924) is out of copyright.",
+        "text": "ⲡⲁⲓ ⲛⲉϥϣⲟⲟⲡ ϩⲛ ⲧⲉϩⲟⲩⲉⲓⲧⲉ ⲛⲛⲁϩⲣⲙ ⲡⲛⲟⲩⲧⲉ",
+        "translit": "pai nefšoop hn tehoueite nnahrm pnoute",
+        "translation": "This one was in the beginning with God.",
+        "words": [
+          {
+            "w": "ⲡⲁⲓ",
+            "g": "this one (masculine)",
+            "new": true
+          },
+          {
+            "w": "ⲛⲉϥϣⲟⲟⲡ",
+            "g": "he was"
+          },
+          {
+            "w": "ϩⲛ",
+            "g": "in"
+          },
+          {
+            "w": "ⲧⲉϩⲟⲩⲉⲓⲧⲉ",
+            "g": "the beginning"
+          },
+          {
+            "w": "ⲛⲛⲁϩⲣⲙ",
+            "g": "in the presence of"
+          },
+          {
+            "w": "ⲡⲛⲟⲩⲧⲉ",
+            "g": "God"
+          }
+        ]
+      },
+      {
+        "source": "John 1:3 (Sahidic Coptic, first clause)",
+        "edition": "G. W. Horner, The Coptic Version of the New Testament in the Southern Dialect (Oxford, 1911-1924), John 1:3; supralinear strokes over syllabic ⲛ and ⲙ left off",
+        "public_domain": "public-domain",
+        "public_domain_note": "Ancient translation; Horner's edition (1911-1924) is out of copyright.",
+        "text": "ⲛⲧⲁ ⲛⲕⲁ ⲛⲓⲙ ϣⲱⲡⲉ ⲉⲃⲟⲗ ϩⲓⲧⲟⲟⲧϥ",
+        "translit": "nta nka nim šōpe ebol hitootf",
+        "translation": "All things came into being through him.",
+        "words": [
+          {
+            "w": "ⲛⲧⲁ",
+            "g": "(it was that) ... did: second perfect",
+            "new": true
+          },
+          {
+            "w": "ⲛⲕⲁ",
+            "g": "the things (ⲛ- plural, ⲕⲁ thing)",
+            "new": true
+          },
+          {
+            "w": "ⲛⲓⲙ",
+            "g": "every, all",
+            "new": true
+          },
+          {
+            "w": "ϣⲱⲡⲉ",
+            "g": "come into being",
+            "new": true
+          },
+          {
+            "w": "ⲉⲃⲟⲗ",
+            "g": "out (with ϩⲓⲧⲟⲟⲧ: through)",
+            "new": true
+          },
+          {
+            "w": "ϩⲓⲧⲟⲟⲧϥ",
+            "g": "by his hand, through him (ϥ him)",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "cyrillic": [
+      {
+        "source": "Matthew 6:10 (Russian Synodal), second clause",
+        "edition": "Russian Synodal Bible, 1876 (public domain)",
+        "public_domain": "public-domain",
+        "public_domain_note": "Published 1876; out of copyright.",
+        "text": "да будет воля Твоя и на земле, как на небе",
+        "translit": "da budet volya Tvoya i na zemle, kak na nebe",
+        "translation": "thy will be done on earth, as it is in heaven.",
+        "words": [
+          {
+            "w": "да",
+            "g": "let"
+          },
+          {
+            "w": "будет",
+            "g": "be (will be)",
+            "new": true
+          },
+          {
+            "w": "воля",
+            "g": "will",
+            "new": true
+          },
+          {
+            "w": "Твоя",
+            "g": "thy (feminine)",
+            "new": true
+          },
+          {
+            "w": "и",
+            "g": "also, and"
+          },
+          {
+            "w": "на",
+            "g": "on"
+          },
+          {
+            "w": "земле",
+            "g": "earth (locative)",
+            "new": true
+          },
+          {
+            "w": "как",
+            "g": "as",
+            "new": true
+          },
+          {
+            "w": "на",
+            "g": "in, on"
+          },
+          {
+            "w": "небе",
+            "g": "heaven (locative)",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Eugene Onegin 1.1, lines 2-3 (Pushkin)",
+        "edition": "A. S. Pushkin, Евгений Онегин, 1833",
+        "public_domain": "public-domain",
+        "public_domain_note": "Published 1833; the author died in 1837.",
+        "text": "Когда не в шутку занемог, Он уважать себя заставил",
+        "translit": "Kogda ne v shutku zanemog, On uvazhat' sebya zastavil",
+        "translation": "when he fell ill in earnest, he made (all) respect him",
+        "words": [
+          {
+            "w": "Когда",
+            "g": "when",
+            "new": true
+          },
+          {
+            "w": "не",
+            "g": "not",
+            "new": true
+          },
+          {
+            "w": "в",
+            "g": "in"
+          },
+          {
+            "w": "шутку",
+            "g": "jest (accusative): not in jest, in earnest",
+            "new": true
+          },
+          {
+            "w": "занемог",
+            "g": "fell ill",
+            "new": true
+          },
+          {
+            "w": "Он",
+            "g": "he",
+            "new": true
+          },
+          {
+            "w": "уважать",
+            "g": "to respect",
+            "new": true
+          },
+          {
+            "w": "себя",
+            "g": "himself",
+            "new": true
+          },
+          {
+            "w": "заставил",
+            "g": "made, compelled",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "devanagari": [
+      {
+        "source": "Rigveda 1.1.2",
+        "edition": "Rigveda Samhita, Shakala recension, as in Max Müller's edition (1849-1874); accents omitted",
+        "public_domain": "public-domain",
+        "public_domain_note": "Ancient text; Max Müller's edition (1849-1874) is out of copyright.",
+        "text": "अग्निः पूर्वेभिर्ऋषिभिरीड्यो नूतनैरुत स देवाँ एह वक्षति",
+        "translit": "agniḥ pūrvebhir ṛṣibhir īḍyo nūtanair uta sa devām̐ eha vakṣati",
+        "translation": "Agni, worthy to be praised by the seers of old and by the new: may he bring the gods here.",
+        "words": [
+          {
+            "w": "अग्निः",
+            "g": "Agni, fire (nominative)",
+            "new": true
+          },
+          {
+            "w": "पूर्वेभिर्ऋषिभिरीड्यो",
+            "g": "by the former + seers + to be praised (pūrvebhiḥ ṛṣibhiḥ īḍyaḥ)",
+            "new": true
+          },
+          {
+            "w": "नूतनैरुत",
+            "g": "by the new ones + and also (nūtanaiḥ uta)",
+            "new": true
+          },
+          {
+            "w": "स",
+            "g": "he",
+            "new": true
+          },
+          {
+            "w": "देवाँ",
+            "g": "the gods (accusative)",
+            "new": true
+          },
+          {
+            "w": "एह",
+            "g": "here (ā + iha)",
+            "new": true
+          },
+          {
+            "w": "वक्षति",
+            "g": "may he bring",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Bhagavad Gita 1.2 (a-b)",
+        "edition": "Bhagavad Gita, critical text of the Bhandarkar Oriental Research Institute Mahabharata (Bhishmaparvan 23.2)",
+        "public_domain": "public-domain",
+        "public_domain_note": "Ancient text; the passage is quoted from the critical edition's reading.",
+        "text": "दृष्ट्वा तु पाण्डवानीकं व्यूढं दुर्योधनस्तदा",
+        "translit": "dṛṣṭvā tu pāṇḍavānīkaṃ vyūḍhaṃ duryodhanas tadā",
+        "translation": "Then, seeing the army of the Pandavas drawn up, Duryodhana ...",
+        "words": [
+          {
+            "w": "दृष्ट्वा",
+            "g": "having seen",
+            "new": true
+          },
+          {
+            "w": "तु",
+            "g": "but, then",
+            "new": true
+          },
+          {
+            "w": "पाण्डवानीकं",
+            "g": "the army of the Pandavas (pāṇḍava + anīka)",
+            "new": true
+          },
+          {
+            "w": "व्यूढं",
+            "g": "drawn up in array",
+            "new": true
+          },
+          {
+            "w": "दुर्योधनस्तदा",
+            "g": "Duryodhana + then (duryodhanaḥ tadā)",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "elder-futhark": [
+      {
+        "source": "Lindholm amulet (Sweden, 5th-6th c. AD), first line",
+        "edition": "W. Krause and H. Jankuhn, Die Runeninschriften im älteren Futhark (Göttingen, 1966); standard transliteration, word dividers shown as spaces",
+        "public_domain": "public-domain",
+        "public_domain_note": "Inscription of the fifth to sixth century; the runic text itself is ancient.",
+        "text": "ᛖᚲ ᛖᚱᛁᛚᚨᛉ ᛊᚨ ᚹᛁᛚᚨᚷᚨᛉ ᚺᚨᛏᛖᚲᚨ",
+        "translit": "ek erilaz sa wilagaz hateka",
+        "translation": "I am the erilaz (rune-master), the cunning one, I am called.",
+        "words": [
+          {
+            "w": "ᛖᚲ",
+            "g": "I"
+          },
+          {
+            "w": "ᛖᚱᛁᛚᚨᛉ",
+            "g": "erilaz, rune-master (a title)",
+            "new": true
+          },
+          {
+            "w": "ᛊᚨ",
+            "g": "the, that one",
+            "new": true
+          },
+          {
+            "w": "ᚹᛁᛚᚨᚷᚨᛉ",
+            "g": "cunning, crafty one",
+            "new": true
+          },
+          {
+            "w": "ᚺᚨᛏᛖᚲᚨ",
+            "g": "am called + I (hait-e-ka)",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Kjølevik stone (Norway, 5th c. AD)",
+        "edition": "W. Krause and H. Jankuhn, Die Runeninschriften im älteren Futhark (Göttingen, 1966); standard transliteration, word dividers shown as spaces",
+        "public_domain": "public-domain",
+        "public_domain_note": "Inscription of the fifth to sixth century; the runic text itself is ancient.",
+        "text": "ᚺᚨᛞᚢᛚᚨᛁᚲᚨᛉ ᛖᚲ ᚺᚨᚷᚢᛊᛏᚨᛞᚨᛉ ᚺᛚᚨᚨᛁᚹᛁᛞᛟ ᛗᚨᚷᚢ ᛗᛁᚾᛁᚾᛟ",
+        "translit": "hadulaikaz ek hagustadaz hlaaiwido magu minino",
+        "translation": "Hadulaikaz. I, Hagustaldaz, buried my son.",
+        "words": [
+          {
+            "w": "ᚺᚨᛞᚢᛚᚨᛁᚲᚨᛉ",
+            "g": "Hadulaikaz (name: 'battle-play')",
+            "new": true
+          },
+          {
+            "w": "ᛖᚲ",
+            "g": "I"
+          },
+          {
+            "w": "ᚺᚨᚷᚢᛊᛏᚨᛞᚨᛉ",
+            "g": "Hagustaldaz (name, or: young warrior)",
+            "new": true
+          },
+          {
+            "w": "ᚺᛚᚨᚨᛁᚹᛁᛞᛟ",
+            "g": "buried (laid in a mound)",
+            "new": true
+          },
+          {
+            "w": "ᛗᚨᚷᚢ",
+            "g": "son (accusative)",
+            "new": true
+          },
+          {
+            "w": "ᛗᛁᚾᛁᚾᛟ",
+            "g": "my",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "ethiopic": [
+      {
+        "source": "Genesis 1:3",
+        "edition": "Ge'ez Bible as in the Ethiopian Orthodox Tewahedo text; cf. A. Dillmann, Octateuchus Aethiopicus (Leipzig, 1853)",
+        "public_domain": "public-domain",
+        "public_domain_note": "Ancient translation; Dillmann's 1853 edition is out of copyright.",
+        "text": "ወይቤ እግዚአብሔር ለይኩን ብርሃን ወኮነ ብርሃን",
+        "translit": "wäyəbe ʾƎgziʾabəḥer läyəkun bərhan wäkonä bərhan",
+        "translation": "And God said, Let there be light; and there was light.",
+        "words": [
+          {
+            "w": "ወይቤ",
+            "g": "and (he) said",
+            "new": true
+          },
+          {
+            "w": "እግዚአብሔር",
+            "g": "God"
+          },
+          {
+            "w": "ለይኩን",
+            "g": "let there be",
+            "new": true
+          },
+          {
+            "w": "ብርሃን",
+            "g": "light",
+            "new": true
+          },
+          {
+            "w": "ወኮነ",
+            "g": "and there was",
+            "new": true
+          },
+          {
+            "w": "ብርሃን",
+            "g": "light",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Matthew 6:9, opening of the Lord's Prayer",
+        "edition": "Ge'ez New Testament as in the Ethiopian Orthodox Tewahedo text; cf. T. P. Platt, Novum Testamentum ... Aethiopice (London, 1830)",
+        "public_domain": "public-domain",
+        "public_domain_note": "Ancient translation; Platt's 1830 edition is out of copyright.",
+        "text": "አቡነ ዘበሰማያት ይትቀደስ ስምከ",
+        "translit": "ʾabunä zäbäsämayat yətqäddäs səməkä",
+        "translation": "Our Father who art in heaven, hallowed be thy name.",
+        "words": [
+          {
+            "w": "አቡነ",
+            "g": "our father",
+            "new": true
+          },
+          {
+            "w": "ዘበሰማያት",
+            "g": "who (art) in the heavens (zä- who, bä- in)",
+            "new": true
+          },
+          {
+            "w": "ይትቀደስ",
+            "g": "be hallowed",
+            "new": true
+          },
+          {
+            "w": "ስምከ",
+            "g": "thy name",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "georgian": [
+      {
+        "source": "The Knight in the Panther's Skin 1.3 (Shota Rustaveli)",
+        "edition": "Shota Rustaveli, Vepkhistqaosani (The Knight in the Panther's Skin), stanza 1, editio princeps ed. Vakhtang VI (Tbilisi, 1712), in modern Mkhedruli spelling",
+        "public_domain": "public-domain",
+        "public_domain_note": "Twelfth-century poem; the 1712 edition is long out of copyright.",
+        "text": "ჩვენ კაცთა მოგვცა ქვეყანა გვაქვს უთვალავი ფერითა",
+        "translit": "chven k'atsta mogvtsa kveq'ana gvakvs utvalavi perita",
+        "translation": "He gave the world to us men; we hold it with its countless colours.",
+        "words": [
+          {
+            "w": "ჩვენ",
+            "g": "to us",
+            "new": true
+          },
+          {
+            "w": "კაცთა",
+            "g": "men (plural: to us men)",
+            "new": true
+          },
+          {
+            "w": "მოგვცა",
+            "g": "gave (to us)",
+            "new": true
+          },
+          {
+            "w": "ქვეყანა",
+            "g": "the world, the land",
+            "new": true
+          },
+          {
+            "w": "გვაქვს",
+            "g": "we have (it)",
+            "new": true
+          },
+          {
+            "w": "უთვალავი",
+            "g": "countless",
+            "new": true
+          },
+          {
+            "w": "ფერითა",
+            "g": "with colours",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "The Knight in the Panther's Skin 1.4 (Shota Rustaveli)",
+        "edition": "Shota Rustaveli, Vepkhistqaosani (The Knight in the Panther's Skin), stanza 1, editio princeps ed. Vakhtang VI (Tbilisi, 1712), in modern Mkhedruli spelling",
+        "public_domain": "public-domain",
+        "public_domain_note": "Twelfth-century poem; the 1712 edition is long out of copyright.",
+        "text": "მისგან არს ყოვლი ხელმწიფე სახითა მის მიერითა",
+        "translit": "misgan ars q'ovli khelmts'ipe sakhita mis mierita",
+        "translation": "From Him is every sovereign, in the image He gave.",
+        "words": [
+          {
+            "w": "მისგან",
+            "g": "from him",
+            "new": true
+          },
+          {
+            "w": "არს",
+            "g": "is",
+            "new": true
+          },
+          {
+            "w": "ყოვლი",
+            "g": "every",
+            "new": true
+          },
+          {
+            "w": "ხელმწიფე",
+            "g": "sovereign, king",
+            "new": true
+          },
+          {
+            "w": "სახითა",
+            "g": "in the image, in the form",
+            "new": true
+          },
+          {
+            "w": "მის",
+            "g": "his",
+            "new": true
+          },
+          {
+            "w": "მიერითა",
+            "g": "given by him",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "greek": [
+      {
+        "source": "Odyssey 1.2",
+        "edition": "T. W. Allen (ed.), Homeri Opera III-IV: Odyssea, 2nd ed. (Oxford Classical Texts, Oxford, 1917-1919), punctuation omitted",
+        "public_domain": "public-domain",
+        "public_domain_note": "Archaic poem; the 1917-1919 edition is out of copyright.",
+        "text": "πλάγχθη ἐπεὶ Τροίης ἱερὸν πτολίεθρον ἔπερσε",
+        "translit": "plánkhthē epeì Troíēs hieròn ptolíethron éperse",
+        "translation": "(who) was driven far astray after he had sacked the holy citadel of Troy",
+        "words": [
+          {
+            "w": "πλάγχθη",
+            "g": "was driven astray, wandered",
+            "new": true
+          },
+          {
+            "w": "ἐπεὶ",
+            "g": "after, when",
+            "new": true
+          },
+          {
+            "w": "Τροίης",
+            "g": "of Troy (genitive)",
+            "new": true
+          },
+          {
+            "w": "ἱερὸν",
+            "g": "holy (accusative)",
+            "new": true
+          },
+          {
+            "w": "πτολίεθρον",
+            "g": "citadel, city (accusative)",
+            "new": true
+          },
+          {
+            "w": "ἔπερσε",
+            "g": "he sacked",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Iliad 1.7",
+        "edition": "D. B. Monro and T. W. Allen (eds.), Homeri Opera I-II: Ilias, 3rd ed. (Oxford Classical Texts, Oxford, 1920), punctuation omitted",
+        "public_domain": "public-domain",
+        "public_domain_note": "Archaic poem; the 1920 edition is out of copyright.",
+        "text": "Ἀτρεΐδης τε ἄναξ ἀνδρῶν καὶ δῖος Ἀχιλλεύς",
+        "translit": "Atreḯdēs te ánax andrôn kaì dîos Akhilleús",
+        "translation": "the son of Atreus, lord of men, and godlike Achilles",
+        "words": [
+          {
+            "w": "Ἀτρεΐδης",
+            "g": "the son of Atreus (Agamemnon)",
+            "new": true
+          },
+          {
+            "w": "τε",
+            "g": "both (with καὶ: and)",
+            "new": true
+          },
+          {
+            "w": "ἄναξ",
+            "g": "lord",
+            "new": true
+          },
+          {
+            "w": "ἀνδρῶν",
+            "g": "of men (genitive plural)",
+            "new": true
+          },
+          {
+            "w": "καὶ",
+            "g": "and",
+            "new": true
+          },
+          {
+            "w": "δῖος",
+            "g": "godlike, noble",
+            "new": true
+          },
+          {
+            "w": "Ἀχιλλεύς",
+            "g": "Achilles (nominative)",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "hangul": [
+      {
+        "source": "Hunminjeongeum, preface, the people's plight (first half), modern Korean",
+        "edition": "The same preface in modern Korean spelling and grammar, a word-for-word modernization of the 1459 eonhae",
+        "public_domain": "public-domain",
+        "public_domain_note": "The preface dates from 1446 and the eonhae from 1459; the modernization follows them word for word.",
+        "text": "이런 까닭으로 어리석은 백성이 이르고자 하는 바가 있어도",
+        "translit": "ilen kkatalkulo elisekun payksengi ilukoca hanun paka isseto",
+        "translation": "For this reason, even though the simple people have something they wish to say,",
+        "words": [
+          {
+            "w": "이런",
+            "g": "such, this",
+            "new": true
+          },
+          {
+            "w": "까닭으로",
+            "g": "for (this) reason",
+            "new": true
+          },
+          {
+            "w": "어리석은",
+            "g": "simple, ignorant",
+            "new": true
+          },
+          {
+            "w": "백성이",
+            "g": "the people (百姓, subject)",
+            "new": true
+          },
+          {
+            "w": "이르고자",
+            "g": "wishing to say",
+            "new": true
+          },
+          {
+            "w": "하는",
+            "g": "(that they) do",
+            "new": true
+          },
+          {
+            "w": "바가",
+            "g": "something, what (subject)",
+            "new": true
+          },
+          {
+            "w": "있어도",
+            "g": "even though there is",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Hunminjeongeum, preface, the people's plight (second half), modern Korean",
+        "edition": "The same preface in modern Korean spelling and grammar, a word-for-word modernization of the 1459 eonhae",
+        "public_domain": "public-domain",
+        "public_domain_note": "The preface dates from 1446 and the eonhae from 1459; the modernization follows them word for word.",
+        "text": "마침내 제 뜻을 능히 펴지 못하는 사람이 많으니라",
+        "translit": "machimnay cey ttusul nunghi phyeci moshanun salami manhunila",
+        "translation": "many in the end cannot express their meaning.",
+        "words": [
+          {
+            "w": "마침내",
+            "g": "in the end",
+            "new": true
+          },
+          {
+            "w": "제",
+            "g": "their own",
+            "new": true
+          },
+          {
+            "w": "뜻을",
+            "g": "meaning, intention (object)",
+            "new": true
+          },
+          {
+            "w": "능히",
+            "g": "ably, fully",
+            "new": true
+          },
+          {
+            "w": "펴지",
+            "g": "express, spread out",
+            "new": true
+          },
+          {
+            "w": "못하는",
+            "g": "who cannot",
+            "new": true
+          },
+          {
+            "w": "사람이",
+            "g": "people (subject)",
+            "new": true
+          },
+          {
+            "w": "많으니라",
+            "g": "are many (literary ending)",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Hunminjeongeum, preface, closing sentence, modern Korean",
+        "edition": "The same preface in modern Korean spelling and grammar, a word-for-word modernization of the 1459 eonhae",
+        "public_domain": "public-domain",
+        "public_domain_note": "The preface dates from 1446 and the eonhae from 1459; the modernization follows them word for word.",
+        "text": "사람마다 하여금 쉽게 익혀 날로 씀에 편안케 하고자 할 따름이니라",
+        "translit": "salammata hayekum swipkey ikhye nallo ssumey phyenankhey hakoca hal ttaluminila",
+        "translation": "I wish only that everyone learn them easily and use them with ease every day.",
+        "words": [
+          {
+            "w": "사람마다",
+            "g": "every person",
+            "new": true
+          },
+          {
+            "w": "하여금",
+            "g": "to cause (someone to)",
+            "new": true
+          },
+          {
+            "w": "쉽게",
+            "g": "easily",
+            "new": true
+          },
+          {
+            "w": "익혀",
+            "g": "learning (them)",
+            "new": true
+          },
+          {
+            "w": "날로",
+            "g": "daily",
+            "new": true
+          },
+          {
+            "w": "씀에",
+            "g": "in using",
+            "new": true
+          },
+          {
+            "w": "편안케",
+            "g": "comfortable, at ease (便安)",
+            "new": true
+          },
+          {
+            "w": "하고자",
+            "g": "wishing to make",
+            "new": true
+          },
+          {
+            "w": "할",
+            "g": "(that I) do",
+            "new": true
+          },
+          {
+            "w": "따름이니라",
+            "g": "it is only (literary ending)",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "hanzi": [
+      {
+        "source": "Analects 1.1 (Confucius), closing question, simplified characters",
+        "edition": "Lunyu, Warring States compilation, in the simplified characters of the 1986 General List of Simplified Chinese Characters",
+        "public_domain": "public-domain",
+        "public_domain_note": "Classical Chinese text, more than two thousand years old.",
+        "text": "人不知而不愠 不亦君子乎",
+        "translit": "rén bù zhī ér bù yùn, bù yì jūnzǐ hū",
+        "translation": "To be unresentful when others do not know you: is that not a gentleman?",
+        "words": [
+          {
+            "w": "人",
+            "g": "others, people",
+            "new": true
+          },
+          {
+            "w": "不",
+            "g": "not"
+          },
+          {
+            "w": "知",
+            "g": "know"
+          },
+          {
+            "w": "而",
+            "g": "and yet"
+          },
+          {
+            "w": "不",
+            "g": "not"
+          },
+          {
+            "w": "愠",
+            "g": "resent",
+            "new": true
+          },
+          {
+            "w": "不",
+            "g": "not"
+          },
+          {
+            "w": "亦",
+            "g": "also, indeed"
+          },
+          {
+            "w": "君子",
+            "g": "gentleman, noble person",
+            "new": true
+          },
+          {
+            "w": "乎",
+            "g": "question particle"
+          }
+        ]
+      },
+      {
+        "source": "Analects 1.1 (Confucius), second question, simplified characters",
+        "edition": "Lunyu, Warring States compilation, in the simplified characters of the 1986 General List of Simplified Chinese Characters",
+        "public_domain": "public-domain",
+        "public_domain_note": "Classical Chinese text, more than two thousand years old.",
+        "text": "有朋自远方来 不亦乐乎",
+        "translit": "yǒu péng zì yuǎn fāng lái, bù yì lè hū",
+        "translation": "To have friends come from far away: is that not a joy?",
+        "words": [
+          {
+            "w": "有",
+            "g": "have",
+            "new": true
+          },
+          {
+            "w": "朋",
+            "g": "friends",
+            "new": true
+          },
+          {
+            "w": "自",
+            "g": "from",
+            "new": true
+          },
+          {
+            "w": "远",
+            "g": "far",
+            "new": true
+          },
+          {
+            "w": "方",
+            "g": "places, quarters",
+            "new": true
+          },
+          {
+            "w": "来",
+            "g": "come",
+            "new": true
+          },
+          {
+            "w": "不",
+            "g": "not"
+          },
+          {
+            "w": "亦",
+            "g": "also, indeed"
+          },
+          {
+            "w": "乐",
+            "g": "joyful",
+            "new": true
+          },
+          {
+            "w": "乎",
+            "g": "question particle"
+          }
+        ]
+      },
+      {
+        "source": "Daodejing 1 (Laozi), second couplet, simplified characters",
+        "edition": "Daodejing, Wang Bi recension (3rd century), in the simplified characters of the 1986 General List of Simplified Chinese Characters",
+        "public_domain": "public-domain",
+        "public_domain_note": "Classical Chinese text, more than two thousand years old.",
+        "text": "无名天地之始 有名万物之母",
+        "translit": "wú míng tiān dì zhī shǐ, yǒu míng wàn wù zhī mǔ",
+        "translation": "The nameless is the beginning of heaven and earth; the named is the mother of the ten thousand things.",
+        "words": [
+          {
+            "w": "无",
+            "g": "without",
+            "new": true
+          },
+          {
+            "w": "名",
+            "g": "name"
+          },
+          {
+            "w": "天",
+            "g": "heaven",
+            "new": true
+          },
+          {
+            "w": "地",
+            "g": "earth",
+            "new": true
+          },
+          {
+            "w": "之",
+            "g": "(possessive particle) of"
+          },
+          {
+            "w": "始",
+            "g": "beginning",
+            "new": true
+          },
+          {
+            "w": "有",
+            "g": "having",
+            "new": true
+          },
+          {
+            "w": "名",
+            "g": "name"
+          },
+          {
+            "w": "万",
+            "g": "ten thousand",
+            "new": true
+          },
+          {
+            "w": "物",
+            "g": "things",
+            "new": true
+          },
+          {
+            "w": "之",
+            "g": "(possessive particle) of"
+          },
+          {
+            "w": "母",
+            "g": "mother",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "hebrew": [
+      {
+        "source": "Genesis 1:3",
+        "edition": "K. Elliger and W. Rudolph (eds.), Biblia Hebraica Stuttgartensia (Stuttgart: Deutsche Bibelgesellschaft, 1967-1977), consonantal text without vowel points or accents",
+        "public_domain": "public-domain",
+        "public_domain_note": "Ancient text; the consonantal text of the Hebrew Bible is not subject to copyright.",
+        "text": "ויאמר אלהים יהי אור ויהי אור",
+        "translit": "wayyōʾmer ʾĕlōhīm yəhī ʾōr wayəhī ʾōr",
+        "translation": "And God said, Let there be light; and there was light.",
+        "words": [
+          {
+            "w": "ויאמר",
+            "g": "and (he) said",
+            "new": true
+          },
+          {
+            "w": "אלהים",
+            "g": "God"
+          },
+          {
+            "w": "יהי",
+            "g": "let there be",
+            "new": true
+          },
+          {
+            "w": "אור",
+            "g": "light",
+            "new": true
+          },
+          {
+            "w": "ויהי",
+            "g": "and there was",
+            "new": true
+          },
+          {
+            "w": "אור",
+            "g": "light",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Genesis 1:2 (first clause)",
+        "edition": "K. Elliger and W. Rudolph (eds.), Biblia Hebraica Stuttgartensia (Stuttgart: Deutsche Bibelgesellschaft, 1967-1977), consonantal text without vowel points or accents",
+        "public_domain": "public-domain",
+        "public_domain_note": "Ancient text; the consonantal text of the Hebrew Bible is not subject to copyright.",
+        "text": "והארץ היתה תהו ובהו",
+        "translit": "wəhāʾāreṣ hāyətā tōhū wābōhū",
+        "translation": "And the earth was formless and void.",
+        "words": [
+          {
+            "w": "והארץ",
+            "g": "and the earth",
+            "new": true
+          },
+          {
+            "w": "היתה",
+            "g": "was",
+            "new": true
+          },
+          {
+            "w": "תהו",
+            "g": "formless, waste (tohu)",
+            "new": true
+          },
+          {
+            "w": "ובהו",
+            "g": "and void (bohu)",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "hiragana": [
+      {
+        "source": "Kokin Wakashū, kana preface, opening (Ki no Tsurayuki, 905)",
+        "edition": "Ki no Tsurayuki, kana preface to the Kokin Wakashū (905), as in Saeki Umetomo (ed.), Kokin wakashū, Nihon koten bungaku taikei 8 (Tokyo: Iwanami Shoten, 1958); written here wholly in hiragana, in the historical kana spelling",
+        "public_domain": "public-domain",
+        "public_domain_note": "Text of 905; ancient and out of copyright.",
+        "text": "やまとうたは ひとのこころを たねとして",
+        "translit": "yamato uta wa hito no kokoro o tane to shite",
+        "translation": "Japanese poetry takes the human heart as its seed",
+        "words": [
+          {
+            "w": "やまとうたは",
+            "g": "yamato uta wa: Japanese poetry (topic)",
+            "new": true
+          },
+          {
+            "w": "ひとの",
+            "g": "hito no: of people",
+            "new": true
+          },
+          {
+            "w": "こころを",
+            "g": "kokoro o: the heart (object)",
+            "new": true
+          },
+          {
+            "w": "たねとして",
+            "g": "tane to shite: as the seed",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Kokin Wakashū, kana preface, opening continued (Ki no Tsurayuki, 905)",
+        "edition": "Ki no Tsurayuki, kana preface to the Kokin Wakashū (905), as in Saeki Umetomo (ed.), Kokin wakashū, Nihon koten bungaku taikei 8 (Tokyo: Iwanami Shoten, 1958); written here wholly in hiragana, in the historical kana spelling",
+        "public_domain": "public-domain",
+        "public_domain_note": "Text of 905; ancient and out of copyright.",
+        "text": "よろづの ことのはとぞ なれりける",
+        "translit": "yorozu no koto no ha to zo narerikeru",
+        "translation": "and has grown into the myriad leaves of words.",
+        "words": [
+          {
+            "w": "よろづの",
+            "g": "yorozu no: of ten thousand, myriad",
+            "new": true
+          },
+          {
+            "w": "ことのはとぞ",
+            "g": "koto no ha to zo: into leaves of words (emphatic)",
+            "new": true
+          },
+          {
+            "w": "なれりける",
+            "g": "narerikeru: has become",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "kangxi-radicals": [
+      {
+        "source": "Daodejing 1 (Laozi), the name",
+        "edition": "Daodejing, received (Wang Bi) text",
+        "public_domain": "public-domain",
+        "public_domain_note": "Classical Chinese text, more than two thousand years old.",
+        "text": "名可名 非常名",
+        "translit": "míng kě míng, fēi cháng míng",
+        "translation": "The name that can be named is not the constant name.",
+        "words": [
+          {
+            "w": "名",
+            "g": "name",
+            "new": true
+          },
+          {
+            "w": "可",
+            "g": "can"
+          },
+          {
+            "w": "名",
+            "g": "be named",
+            "new": true
+          },
+          {
+            "w": "非",
+            "g": "is not"
+          },
+          {
+            "w": "常",
+            "g": "constant"
+          },
+          {
+            "w": "名",
+            "g": "name",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Analects 1.1 (Confucius), second question",
+        "edition": "Lunyu, Warring States compilation, traditional characters",
+        "public_domain": "public-domain",
+        "public_domain_note": "Classical Chinese text, more than two thousand years old.",
+        "text": "有朋自遠方來 不亦樂乎",
+        "translit": "yǒu péng zì yuǎn fāng lái, bù yì lè hū",
+        "translation": "To have friends come from far away: is that not a joy?",
+        "words": [
+          {
+            "w": "有",
+            "g": "have",
+            "new": true
+          },
+          {
+            "w": "朋",
+            "g": "friends",
+            "new": true
+          },
+          {
+            "w": "自",
+            "g": "from",
+            "new": true
+          },
+          {
+            "w": "遠",
+            "g": "far",
+            "new": true
+          },
+          {
+            "w": "方",
+            "g": "places, quarters",
+            "new": true
+          },
+          {
+            "w": "來",
+            "g": "come",
+            "new": true
+          },
+          {
+            "w": "不",
+            "g": "not"
+          },
+          {
+            "w": "亦",
+            "g": "also, indeed"
+          },
+          {
+            "w": "樂",
+            "g": "joyful",
+            "new": true
+          },
+          {
+            "w": "乎",
+            "g": "question particle"
+          }
+        ]
+      },
+      {
+        "source": "Thousand Character Classic 3-4 (Zhou Xingsi)",
+        "edition": "Qianziwen, 6th century, traditional characters",
+        "public_domain": "public-domain",
+        "public_domain_note": "Sixth-century text; ancient and out of copyright.",
+        "text": "日月盈昃 辰宿列張",
+        "translit": "rì yuè yíng zè, chén xiù liè zhāng",
+        "translation": "The sun and moon wax and wane; the stars and lunar lodges spread out in rows.",
+        "words": [
+          {
+            "w": "日",
+            "g": "sun",
+            "new": true
+          },
+          {
+            "w": "月",
+            "g": "moon",
+            "new": true
+          },
+          {
+            "w": "盈",
+            "g": "wax, grow full",
+            "new": true
+          },
+          {
+            "w": "昃",
+            "g": "decline (the sun past noon)",
+            "new": true
+          },
+          {
+            "w": "辰",
+            "g": "stars, heavenly bodies",
+            "new": true
+          },
+          {
+            "w": "宿",
+            "g": "lunar lodges (read xiù)",
+            "new": true
+          },
+          {
+            "w": "列",
+            "g": "in rows",
+            "new": true
+          },
+          {
+            "w": "張",
+            "g": "spread out",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "katakana": [
+      {
+        "source": "Hōjōki, opening (Kamo no Chōmei, 1212)",
+        "edition": "Kamo no Chōmei, Hōjōki (1212), opening, after the Daifukukō-ji manuscript (kanji and katakana); written here wholly in katakana, in the historical kana spelling",
+        "public_domain": "public-domain",
+        "public_domain_note": "Text of 1212; ancient and out of copyright.",
+        "text": "ユクカハノ ナガレハ タエズシテ",
+        "translit": "yuku kawa no nagare wa taezu shite",
+        "translation": "The flowing river's current never fails,",
+        "words": [
+          {
+            "w": "ユク",
+            "g": "yuku: flowing, passing",
+            "new": true
+          },
+          {
+            "w": "カハノ",
+            "g": "kaha no (kawa no): of the river",
+            "new": true
+          },
+          {
+            "w": "ナガレハ",
+            "g": "nagare wa: the current (topic)",
+            "new": true
+          },
+          {
+            "w": "タエズシテ",
+            "g": "taezu shite: does not cease, and",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Hōjōki, opening continued (Kamo no Chōmei, 1212)",
+        "edition": "Kamo no Chōmei, Hōjōki (1212), opening, after the Daifukukō-ji manuscript (kanji and katakana); written here wholly in katakana, in the historical kana spelling",
+        "public_domain": "public-domain",
+        "public_domain_note": "Text of 1212; ancient and out of copyright.",
+        "text": "シカモ モトノ ミヅニ アラズ",
+        "translit": "shikamo moto no mizu ni arazu",
+        "translation": "and yet it is never the same water.",
+        "words": [
+          {
+            "w": "シカモ",
+            "g": "shikamo: and yet",
+            "new": true
+          },
+          {
+            "w": "モトノ",
+            "g": "moto no: the former, the original",
+            "new": true
+          },
+          {
+            "w": "ミヅニ",
+            "g": "midzu ni (mizu ni): (the) water (ni: copula)",
+            "new": true
+          },
+          {
+            "w": "アラズ",
+            "g": "arazu: is not",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "latin": [
+      {
+        "source": "Gallic War 1.1, continued",
+        "edition": "R. du Pontet (ed.), C. Iuli Caesaris Commentariorum Libri VII de Bello Gallico (Oxford Classical Texts, Oxford, 1900)",
+        "public_domain": "public-domain",
+        "public_domain_note": "Classical text; the 1900 edition is out of copyright.",
+        "text": "tertiam qui ipsorum lingua Celtae, nostra Galli appellantur",
+        "translit": "tertiam quī ipsōrum linguā Celtae, nostrā Gallī appellantur",
+        "translation": "the third (is inhabited by those) who are called Celts in their own language, Gauls in ours",
+        "words": [
+          {
+            "w": "tertiam",
+            "g": "the third (part)",
+            "new": true
+          },
+          {
+            "w": "qui",
+            "g": "who"
+          },
+          {
+            "w": "ipsorum",
+            "g": "their own (literally: of themselves)",
+            "new": true
+          },
+          {
+            "w": "lingua",
+            "g": "in the language",
+            "new": true
+          },
+          {
+            "w": "Celtae",
+            "g": "Celts",
+            "new": true
+          },
+          {
+            "w": "nostra",
+            "g": "in our (language)",
+            "new": true
+          },
+          {
+            "w": "Galli",
+            "g": "Gauls",
+            "new": true
+          },
+          {
+            "w": "appellantur",
+            "g": "are called",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Aeneid 1.2",
+        "edition": "R. A. B. Mynors (ed.), P. Vergili Maronis Opera (Oxford Classical Texts, Oxford, 1969)",
+        "public_domain": "public-domain",
+        "public_domain_note": "Classical text, first century BC.",
+        "text": "Italiam, fato profugus, Laviniaque venit",
+        "translit": "Ītaliam, fātō profugus, Lāvīniaque vēnit",
+        "translation": "came to Italy, an exile by fate, and to the Lavinian (shores)",
+        "words": [
+          {
+            "w": "Italiam",
+            "g": "to Italy",
+            "new": true
+          },
+          {
+            "w": "fato",
+            "g": "by fate",
+            "new": true
+          },
+          {
+            "w": "profugus",
+            "g": "an exile, fleeing",
+            "new": true
+          },
+          {
+            "w": "Laviniaque",
+            "g": "and to the Lavinian (shores) (Lavinia + -que)",
+            "new": true
+          },
+          {
+            "w": "venit",
+            "g": "came",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Gallic War 1.1, the parts",
+        "edition": "R. du Pontet (ed.), C. Iuli Caesaris Commentariorum Libri VII de Bello Gallico (Oxford Classical Texts, Oxford, 1900)",
+        "public_domain": "public-domain",
+        "public_domain_note": "Classical text; the 1900 edition is out of copyright.",
+        "text": "quarum unam incolunt Belgae, aliam Aquitani",
+        "translit": "quārum ūnam incolunt Belgae, aliam Aquītānī",
+        "translation": "of which the Belgae inhabit one, the Aquitani another",
+        "words": [
+          {
+            "w": "quarum",
+            "g": "of which",
+            "new": true
+          },
+          {
+            "w": "unam",
+            "g": "one",
+            "new": true
+          },
+          {
+            "w": "incolunt",
+            "g": "inhabit",
+            "new": true
+          },
+          {
+            "w": "Belgae",
+            "g": "the Belgae",
+            "new": true
+          },
+          {
+            "w": "aliam",
+            "g": "another",
+            "new": true
+          },
+          {
+            "w": "Aquitani",
+            "g": "the Aquitani",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "ogham": [
+      {
+        "source": "St Dogmaels stone (Pembrokeshire, 5th-6th c. AD); the Latin on the stone reads SAGRANI FILI CVNOTAMI",
+        "edition": "R. A. S. Macalister, Corpus Inscriptionum Insularum Celticarum, vol. 1 (Dublin, 1945); read bottom to top on the stone; given here left to right between feather marks; reading confirmed by the Latin text on the same stone",
+        "public_domain": "public-domain",
+        "public_domain_note": "Early medieval inscription; the text on the stone is ancient.",
+        "text": "᚛ᚄᚐᚌᚏᚐᚌᚅᚔ ᚋᚐᚊᚔ ᚉᚒᚅᚐᚈᚐᚋᚔ᚜",
+        "translit": "SAGRAGNI MAQI CUNATAMI",
+        "translation": "(The stone) of Sagragnos, son of Cunatamos.",
+        "words": [
+          {
+            "w": "ᚄᚐᚌᚏᚐᚌᚅᚔ",
+            "g": "of Sagragnos (genitive)",
+            "new": true
+          },
+          {
+            "w": "ᚋᚐᚊᚔ",
+            "g": "of the son (genitive)",
+            "new": true
+          },
+          {
+            "w": "ᚉᚒᚅᚐᚈᚐᚋᚔ",
+            "g": "of Cunatamos (genitive)",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Rathcroghan cave lintel (Co. Roscommon, 5th-6th c. AD)",
+        "edition": "R. A. S. Macalister, Corpus Inscriptionum Insularum Celticarum, vol. 1 (Dublin, 1945); read bottom to top on the stone; given here left to right between feather marks",
+        "public_domain": "public-domain",
+        "public_domain_note": "Early medieval inscription; the text on the stone is ancient.",
+        "text": "᚛ᚃᚏᚐᚔᚉᚉᚔ ᚋᚐᚊᚔ ᚋᚓᚇᚃᚃᚔ᚜",
+        "translit": "VRAICCI MAQI MEDVVI",
+        "translation": "(The stone) of Fráech, son of Medb (or: of Medvos).",
+        "words": [
+          {
+            "w": "ᚃᚏᚐᚔᚉᚉᚔ",
+            "g": "of Fráech (genitive)",
+            "new": true
+          },
+          {
+            "w": "ᚋᚐᚊᚔ",
+            "g": "of the son (genitive)",
+            "new": true
+          },
+          {
+            "w": "ᚋᚓᚇᚃᚃᚔ",
+            "g": "of Medb, or of Medvos (genitive)",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "old-english": [
+      {
+        "source": "Lord's Prayer (West Saxon), continued",
+        "edition": "W. W. Skeat (ed.), The Gospel according to Saint Matthew in Anglo-Saxon and Northumbrian Versions (Cambridge, 1887), Matthew 6:10, with wynn for w and length marks omitted",
+        "public_domain": "public-domain",
+        "public_domain_note": "Old English text of the late tenth century; Skeat's 1887 edition is out of copyright.",
+        "text": "Geƿurþe ðin ƿilla on eorðan sƿa sƿa on heofonum",
+        "translit": "Gewurþe ðīn willa on eorðan swā swā on heofonum",
+        "translation": "Your will be done on earth as in heaven",
+        "words": [
+          {
+            "w": "Geƿurþe",
+            "g": "be done, come about (subjunctive)",
+            "new": true
+          },
+          {
+            "w": "ðin",
+            "g": "your",
+            "new": true
+          },
+          {
+            "w": "ƿilla",
+            "g": "will",
+            "new": true
+          },
+          {
+            "w": "on",
+            "g": "on"
+          },
+          {
+            "w": "eorðan",
+            "g": "earth (dative)",
+            "new": true
+          },
+          {
+            "w": "sƿa",
+            "g": "so",
+            "new": true
+          },
+          {
+            "w": "sƿa",
+            "g": "as (swa swa: just as)",
+            "new": true
+          },
+          {
+            "w": "on",
+            "g": "in"
+          },
+          {
+            "w": "heofonum",
+            "g": "the heavens (dative plural)"
+          }
+        ]
+      },
+      {
+        "source": "Lord's Prayer (West Saxon), the name and the kingdom",
+        "edition": "W. W. Skeat (ed.), The Gospel according to Saint Matthew in Anglo-Saxon and Northumbrian Versions (Cambridge, 1887), Matthew 6:9-10, with wynn for w and length marks omitted",
+        "public_domain": "public-domain",
+        "public_domain_note": "Old English text of the late tenth century; Skeat's 1887 edition is out of copyright.",
+        "text": "Si þin nama gehalgod to becume þin rice",
+        "translit": "Sī þīn nama gehālgod tō becume þīn rīce",
+        "translation": "Hallowed be your name; your kingdom come",
+        "words": [
+          {
+            "w": "Si",
+            "g": "be (subjunctive)",
+            "new": true
+          },
+          {
+            "w": "þin",
+            "g": "your",
+            "new": true
+          },
+          {
+            "w": "nama",
+            "g": "name",
+            "new": true
+          },
+          {
+            "w": "gehalgod",
+            "g": "hallowed",
+            "new": true
+          },
+          {
+            "w": "to",
+            "g": "(with becume) may ... come",
+            "new": true
+          },
+          {
+            "w": "becume",
+            "g": "come (subjunctive)",
+            "new": true
+          },
+          {
+            "w": "þin",
+            "g": "your",
+            "new": true
+          },
+          {
+            "w": "rice",
+            "g": "kingdom",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Beowulf 2-3",
+        "edition": "London, British Library, Cotton MS Vitellius A XV; line and word division as in R. D. Fulk, R. E. Bjork and J. D. Niles (eds.), Klaeber's Beowulf, 4th ed. (Toronto: University of Toronto Press, 2008)",
+        "public_domain": "public-domain",
+        "public_domain_note": "The poem is preserved in a manuscript of about 1000; the text is ancient.",
+        "text": "þeodcyninga þrym gefrunon hu ða æþelingas ellen fremedon",
+        "translit": "þēodcyninga þrym gefrūnon, hū ðā æþelingas ellen fremedon",
+        "translation": "(we) have heard of the glory of the people-kings, how the princes did deeds of courage",
+        "words": [
+          {
+            "w": "þeodcyninga",
+            "g": "of the people-kings (genitive plural)",
+            "new": true
+          },
+          {
+            "w": "þrym",
+            "g": "glory, might",
+            "new": true
+          },
+          {
+            "w": "gefrunon",
+            "g": "(we) have heard of",
+            "new": true
+          },
+          {
+            "w": "hu",
+            "g": "how",
+            "new": true
+          },
+          {
+            "w": "ða",
+            "g": "the",
+            "new": true
+          },
+          {
+            "w": "æþelingas",
+            "g": "princes, nobles",
+            "new": true
+          },
+          {
+            "w": "ellen",
+            "g": "courage, deeds of courage",
+            "new": true
+          },
+          {
+            "w": "fremedon",
+            "g": "performed",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "persian": [
+      {
+        "source": "Masnavi 1.1, second half-line (Rumi)",
+        "edition": "Common reading of Masnavi 1.1, as in the copy line; R. A. Nicholson (ed.), The Mathnawí of Jalálu'ddín Rúmí, vol. 1 (London: Luzac, 1925), has شکایت and حکایت the other way round",
+        "public_domain": "public-domain",
+        "public_domain_note": "Thirteenth-century poem; ancient and out of copyright.",
+        "text": "از جدایی‌ها شکایت می‌کند",
+        "translit": "az jodāyi-hā šekāyat mikonad",
+        "translation": "it complains of separations",
+        "words": [
+          {
+            "w": "از",
+            "g": "of, about (literally: from)"
+          },
+          {
+            "w": "جدایی‌ها",
+            "g": "separations",
+            "new": true
+          },
+          {
+            "w": "شکایت",
+            "g": "complaint",
+            "new": true
+          },
+          {
+            "w": "می‌کند",
+            "g": "it makes (with شکایت: complains)"
+          }
+        ]
+      },
+      {
+        "source": "Shahnameh, opening, second half-line (Ferdowsi)",
+        "edition": "Djalal Khaleghi-Motlagh (ed.), The Shahnameh (Book of Kings), vol. 1 (New York: Bibliotheca Persica, 1988)",
+        "public_domain": "public-domain",
+        "public_domain_note": "Poem completed in 1010; the text is ancient (only the editor's apparatus is recent).",
+        "text": "کزین برتر اندیشه برنگذرد",
+        "translit": "k-az in bartar andiše bar-nagzarad",
+        "translation": "beyond whom thought cannot pass",
+        "words": [
+          {
+            "w": "کزین",
+            "g": "than whom, beyond this (ke + az + in)",
+            "new": true
+          },
+          {
+            "w": "برتر",
+            "g": "higher",
+            "new": true
+          },
+          {
+            "w": "اندیشه",
+            "g": "thought",
+            "new": true
+          },
+          {
+            "w": "برنگذرد",
+            "g": "does not pass beyond",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Divan of Hafez, ghazal 1, second half-line",
+        "edition": "Muhammad Qazvini and Qasem Ghani (eds.), Divan-e Hafez (Tehran, 1941), ghazal 1",
+        "public_domain": "public-domain",
+        "public_domain_note": "Fourteenth-century poem; ancient and out of copyright.",
+        "text": "که عشق آسان نمود اول ولی افتاد مشکل‌ها",
+        "translit": "ke ʿešq āsān nemud avval vali oftād moškel-hā",
+        "translation": "for love seemed easy at first, but difficulties came",
+        "words": [
+          {
+            "w": "که",
+            "g": "for",
+            "new": true
+          },
+          {
+            "w": "عشق",
+            "g": "love",
+            "new": true
+          },
+          {
+            "w": "آسان",
+            "g": "easy",
+            "new": true
+          },
+          {
+            "w": "نمود",
+            "g": "seemed",
+            "new": true
+          },
+          {
+            "w": "اول",
+            "g": "at first",
+            "new": true
+          },
+          {
+            "w": "ولی",
+            "g": "but",
+            "new": true
+          },
+          {
+            "w": "افتاد",
+            "g": "fell, befell",
+            "new": true
+          },
+          {
+            "w": "مشکل‌ها",
+            "g": "difficulties",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "phoenician": [
+      {
+        "source": "Ahiram sarcophagus, line 2 (opening)",
+        "edition": "Ahiram sarcophagus inscription (Byblos, c. 1000 BC), KAI 1, line 2; text after H. Donner and W. Röllig, Kanaanäische und aramäische Inschriften (Wiesbaden, 1962-1964). Word dividers shown as spaces.",
+        "public_domain": "public-domain",
+        "public_domain_note": "Inscription of about 1000 BC; the text is ancient.",
+        "text": "𐤅𐤀𐤋 𐤌𐤋𐤊 𐤁𐤌𐤋𐤊𐤌 𐤅𐤎𐤊𐤍 𐤁𐤎𐤊𐤍𐤌",
+        "translit": "wʾl mlk bmlkm wskn bsknm",
+        "translation": "And if a king among kings, or a governor among governors,",
+        "words": [
+          {
+            "w": "𐤅𐤀𐤋",
+            "g": "and if (w- and, ʾl if)",
+            "new": true
+          },
+          {
+            "w": "𐤌𐤋𐤊",
+            "g": "king"
+          },
+          {
+            "w": "𐤁𐤌𐤋𐤊𐤌",
+            "g": "among kings (b- among)",
+            "new": true
+          },
+          {
+            "w": "𐤅𐤎𐤊𐤍",
+            "g": "or a governor (w- and, or)",
+            "new": true
+          },
+          {
+            "w": "𐤁𐤎𐤊𐤍𐤌",
+            "g": "among governors",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Ahiram sarcophagus, line 2 (continued)",
+        "edition": "Ahiram sarcophagus inscription (Byblos, c. 1000 BC), KAI 1, line 2; text after H. Donner and W. Röllig, Kanaanäische und aramäische Inschriften (Wiesbaden, 1962-1964). Word dividers shown as spaces.",
+        "public_domain": "public-domain",
+        "public_domain_note": "Inscription of about 1000 BC; the text is ancient.",
+        "text": "𐤅𐤕𐤌𐤀 𐤌𐤇𐤍𐤕 𐤏𐤋𐤉 𐤂𐤁𐤋 𐤅𐤉𐤂𐤋 𐤀𐤓𐤍 𐤆𐤍",
+        "translit": "wtmʾ mḥnt ʿly gbl wygl ʾrn zn",
+        "translation": "or a commander of an army comes up against Byblos and uncovers this coffin,",
+        "words": [
+          {
+            "w": "𐤅𐤕𐤌𐤀",
+            "g": "or a commander (w- and, or)",
+            "new": true
+          },
+          {
+            "w": "𐤌𐤇𐤍𐤕",
+            "g": "of an army (camp)",
+            "new": true
+          },
+          {
+            "w": "𐤏𐤋𐤉",
+            "g": "comes up (against)",
+            "new": true
+          },
+          {
+            "w": "𐤂𐤁𐤋",
+            "g": "Byblos (Gubla)"
+          },
+          {
+            "w": "𐤅𐤉𐤂𐤋",
+            "g": "and uncovers",
+            "new": true
+          },
+          {
+            "w": "𐤀𐤓𐤍",
+            "g": "coffin"
+          },
+          {
+            "w": "𐤆𐤍",
+            "g": "this",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "syriac": [
+      {
+        "source": "John 1:2 (Peshitta)",
+        "edition": "P. E. Pusey and G. H. Gwilliam, Tetraeuangelium Sanctum juxta simplicem Syrorum versionem (Oxford, 1901); unvocalised Estrangela",
+        "public_domain": "public-domain",
+        "public_domain_note": "Ancient translation; the 1823 and 1901 editions are out of copyright.",
+        "text": "ܗܢܐ ܐܝܬܘܗܝ ܗܘܐ ܒܪܫܝܬ ܠܘܬ ܐܠܗܐ",
+        "translit": "hānā ʾitawhy hwā b-rēšit lwāt ʾalāhā",
+        "translation": "This one was in the beginning with God.",
+        "words": [
+          {
+            "w": "ܗܢܐ",
+            "g": "this one",
+            "new": true
+          },
+          {
+            "w": "ܐܝܬܘܗܝ",
+            "g": "is (he)"
+          },
+          {
+            "w": "ܗܘܐ",
+            "g": "was"
+          },
+          {
+            "w": "ܒܪܫܝܬ",
+            "g": "in the beginning"
+          },
+          {
+            "w": "ܠܘܬ",
+            "g": "with"
+          },
+          {
+            "w": "ܐܠܗܐ",
+            "g": "God"
+          }
+        ]
+      },
+      {
+        "source": "Genesis 1:3 (Peshitta)",
+        "edition": "S. Lee, Vetus Testamentum Syriace (London, 1823); unvocalised Estrangela",
+        "public_domain": "public-domain",
+        "public_domain_note": "Ancient translation; the 1823 and 1901 editions are out of copyright.",
+        "text": "ܘܐܡܪ ܐܠܗܐ ܢܗܘܐ ܢܘܗܪܐ ܘܗܘܐ ܢܘܗܪܐ",
+        "translit": "w-ʾemar ʾalāhā nehwē nuhrā w-hwā nuhrā",
+        "translation": "And God said, Let there be light; and there was light.",
+        "words": [
+          {
+            "w": "ܘܐܡܪ",
+            "g": "and (he) said",
+            "new": true
+          },
+          {
+            "w": "ܐܠܗܐ",
+            "g": "God"
+          },
+          {
+            "w": "ܢܗܘܐ",
+            "g": "let there be",
+            "new": true
+          },
+          {
+            "w": "ܢܘܗܪܐ",
+            "g": "light",
+            "new": true
+          },
+          {
+            "w": "ܘܗܘܐ",
+            "g": "and there was",
+            "new": true
+          },
+          {
+            "w": "ܢܘܗܪܐ",
+            "g": "light",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Matthew 6:10 (Peshitta), the Lord's Prayer",
+        "edition": "P. E. Pusey and G. H. Gwilliam, Tetraeuangelium Sanctum juxta simplicem Syrorum versionem (Oxford, 1901); unvocalised Estrangela",
+        "public_domain": "public-domain",
+        "public_domain_note": "Ancient translation; the 1823 and 1901 editions are out of copyright.",
+        "text": "ܬܐܬܐ ܡܠܟܘܬܟ ܢܗܘܐ ܨܒܝܢܟ ܐܝܟܢܐ ܕܒܫܡܝܐ ܐܦ ܒܐܪܥܐ",
+        "translit": "tēʾtē malkutāk nehwē ṣebyānāk ʾaykannā d-ba-šmayyā ʾāp b-ʾarʿā",
+        "translation": "Thy kingdom come; thy will be done, as in heaven, so on earth.",
+        "words": [
+          {
+            "w": "ܬܐܬܐ",
+            "g": "let (it) come",
+            "new": true
+          },
+          {
+            "w": "ܡܠܟܘܬܟ",
+            "g": "thy kingdom",
+            "new": true
+          },
+          {
+            "w": "ܢܗܘܐ",
+            "g": "let (it) be",
+            "new": true
+          },
+          {
+            "w": "ܨܒܝܢܟ",
+            "g": "thy will",
+            "new": true
+          },
+          {
+            "w": "ܐܝܟܢܐ",
+            "g": "as",
+            "new": true
+          },
+          {
+            "w": "ܕܒܫܡܝܐ",
+            "g": "(that) in heaven (d- that, b- in)"
+          },
+          {
+            "w": "ܐܦ",
+            "g": "also",
+            "new": true
+          },
+          {
+            "w": "ܒܐܪܥܐ",
+            "g": "on earth (b- on)",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "tamil": [
+      {
+        "source": "Tirukkuṟaḷ 2 (Tiruvalluvar)",
+        "edition": "Tiruvalluvar, Tirukkuṟaḷ, kuṟaḷ 2, text as in G. U. Pope, The Sacred Kurral of Tiruvalluva-Nayanar (London: W. H. Allen, 1886)",
+        "public_domain": "public-domain",
+        "public_domain_note": "Classical Tamil text; Pope's 1886 edition is out of copyright.",
+        "text": "கற்றதனால் ஆய பயனென்கொல் வாலறிவன் நற்றாள் தொழாஅர் எனின்",
+        "translit": "kaṟṟataṉāl āya payaṉeṉkol vālaṟivaṉ naṟṟāḷ toḻāar eṉiṉ",
+        "translation": "What is the use of learning, if one does not worship the good feet of Him whose knowledge is pure?",
+        "words": [
+          {
+            "w": "கற்றதனால்",
+            "g": "by having learned",
+            "new": true
+          },
+          {
+            "w": "ஆய",
+            "g": "that comes",
+            "new": true
+          },
+          {
+            "w": "பயனென்கொல்",
+            "g": "what is the use (payaṉ + eṉ + kol)",
+            "new": true
+          },
+          {
+            "w": "வாலறிவன்",
+            "g": "of the One of pure knowledge (vāl + aṟivaṉ)",
+            "new": true
+          },
+          {
+            "w": "நற்றாள்",
+            "g": "good feet (nal + tāḷ)",
+            "new": true
+          },
+          {
+            "w": "தொழாஅர்",
+            "g": "do not worship",
+            "new": true
+          },
+          {
+            "w": "எனின்",
+            "g": "if",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Tirukkuṟaḷ 392 (Tiruvalluvar)",
+        "edition": "Tiruvalluvar, Tirukkuṟaḷ, kuṟaḷ 392, text as in G. U. Pope, The Sacred Kurral of Tiruvalluva-Nayanar (London: W. H. Allen, 1886) (chapter 40, Learning)",
+        "public_domain": "public-domain",
+        "public_domain_note": "Classical Tamil text; Pope's 1886 edition is out of copyright.",
+        "text": "எண்ணென்ப ஏனை எழுத்தென்ப இவ்விரண்டும் கண்ணென்ப வாழும் உயிர்க்கு",
+        "translit": "eṇṇeṉpa ēṉai eḻutteṉpa ivviraṇṭum kaṇṇeṉpa vāḻum uyirkku",
+        "translation": "Numbers, they say, and the other, letters, they say: these two, they say, are the eyes of living beings.",
+        "words": [
+          {
+            "w": "எண்ணென்ப",
+            "g": "numbers, they say (eṇ + eṉpa)",
+            "new": true
+          },
+          {
+            "w": "ஏனை",
+            "g": "the other",
+            "new": true
+          },
+          {
+            "w": "எழுத்தென்ப",
+            "g": "letters, they say (eḻuttu + eṉpa)",
+            "new": true
+          },
+          {
+            "w": "இவ்விரண்டும்",
+            "g": "these two (iv + iraṇṭum)",
+            "new": true
+          },
+          {
+            "w": "கண்ணென்ப",
+            "g": "eyes, they say (kaṇ + eṉpa)",
+            "new": true
+          },
+          {
+            "w": "வாழும்",
+            "g": "living",
+            "new": true
+          },
+          {
+            "w": "உயிர்க்கு",
+            "g": "to beings, to souls",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "thai": [
+      {
+        "source": "Ramkhamhaeng Inscription, face 1, continuing lines 18-19 (Sukhothai, 1292)",
+        "edition": "Inscription of King Ramkhamhaeng (Sukhothai Inscription no. 1), face 1, in the modern Thai transcription of George Cœdès, Recueil des inscriptions du Siam, vol. 1 (Bangkok, 1924)",
+        "public_domain": "public-domain",
+        "public_domain_note": "Inscription of 1292; Cœdès's 1924 transcription is out of copyright.",
+        "text": "เจ้าเมืองบ่เอาจกอบในไพร่ลู่ทาง",
+        "translit": "chao mueang bo ao chakop nai phrai lu thang",
+        "translation": "The lord of the land levies no toll on the people along the roads.",
+        "words": [
+          {
+            "w": "เจ้า",
+            "g": "lord",
+            "new": true
+          },
+          {
+            "w": "เมือง",
+            "g": "city, land"
+          },
+          {
+            "w": "บ่",
+            "g": "not",
+            "new": true
+          },
+          {
+            "w": "เอา",
+            "g": "take",
+            "new": true
+          },
+          {
+            "w": "จกอบ",
+            "g": "toll, duty",
+            "new": true
+          },
+          {
+            "w": "ใน",
+            "g": "in, on"
+          },
+          {
+            "w": "ไพร่",
+            "g": "commoners, subjects",
+            "new": true
+          },
+          {
+            "w": "ลู่ทาง",
+            "g": "along the roads",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Ramkhamhaeng Inscription, face 1, on trade, shortly after (Sukhothai, 1292)",
+        "edition": "Inscription of King Ramkhamhaeng (Sukhothai Inscription no. 1), face 1, in the modern Thai transcription of George Cœdès, Recueil des inscriptions du Siam, vol. 1 (Bangkok, 1924)",
+        "public_domain": "public-domain",
+        "public_domain_note": "Inscription of 1292; Cœdès's 1924 transcription is out of copyright.",
+        "text": "ใครจักใคร่ค้าช้างค้า ใครจักใคร่ค้าม้าค้า",
+        "translit": "khrai chak khrai kha chang kha khrai chak khrai kha ma kha",
+        "translation": "Whoever wants to trade in elephants, trades; whoever wants to trade in horses, trades.",
+        "words": [
+          {
+            "w": "ใคร",
+            "g": "whoever",
+            "new": true
+          },
+          {
+            "w": "จัก",
+            "g": "will",
+            "new": true
+          },
+          {
+            "w": "ใคร่",
+            "g": "wish, want",
+            "new": true
+          },
+          {
+            "w": "ค้า",
+            "g": "to trade",
+            "new": true
+          },
+          {
+            "w": "ช้าง",
+            "g": "elephant",
+            "new": true
+          },
+          {
+            "w": "ค้า",
+            "g": "trades",
+            "new": true
+          },
+          {
+            "w": "ใคร",
+            "g": "whoever",
+            "new": true
+          },
+          {
+            "w": "จัก",
+            "g": "will",
+            "new": true
+          },
+          {
+            "w": "ใคร่",
+            "g": "wish, want",
+            "new": true
+          },
+          {
+            "w": "ค้า",
+            "g": "to trade",
+            "new": true
+          },
+          {
+            "w": "ม้า",
+            "g": "horse",
+            "new": true
+          },
+          {
+            "w": "ค้า",
+            "g": "trades",
+            "new": true
+          }
+        ]
+      }
+    ],
+    "tibetan": [
+      {
+        "source": "Heart Sutra, opening (Kangyur, Toh. 21)",
+        "edition": "Bcom ldan 'das ma shes rab kyi pha rol tu phyin pa'i snying po, Derge Kangyur, Shes phyin section, Tōhoku no. 21",
+        "public_domain": "public-domain",
+        "public_domain_note": "Canonical translation of the eighth to ninth century; ancient and out of copyright.",
+        "text": "འདི་སྐད་བདག་གིས་ཐོས་པ་དུས་གཅིག་ན།",
+        "translit": "'di skad bdag gis thos pa dus gcig na /",
+        "translation": "Thus have I heard at one time.",
+        "words": [
+          {
+            "w": "འདི་སྐད",
+            "g": "thus (literally: this speech)",
+            "new": true
+          },
+          {
+            "w": "བདག",
+            "g": "I"
+          },
+          {
+            "w": "གིས",
+            "g": "by (agentive particle)",
+            "new": true
+          },
+          {
+            "w": "ཐོས་པ",
+            "g": "heard",
+            "new": true
+          },
+          {
+            "w": "དུས",
+            "g": "time",
+            "new": true
+          },
+          {
+            "w": "གཅིག",
+            "g": "one",
+            "new": true
+          },
+          {
+            "w": "ན",
+            "g": "at, in",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Refuge and bodhicitta verse, line 3 (attributed to Atiśa, 11th century)",
+        "edition": "Traditional refuge verse (sangs rgyas chos dang tshogs kyi mchog rnams la), attributed to Atiśa Dīpaṃkara Śrījñāna; standard liturgical text",
+        "public_domain": "public-domain",
+        "public_domain_note": "Eleventh-century verse; ancient and out of copyright.",
+        "text": "བདག་གིས་སྦྱིན་སོགས་བགྱིས་པའི་བསོད་ནམས་ཀྱིས།",
+        "translit": "bdag gis sbyin sogs bgyis pa'i bsod nams kyis /",
+        "translation": "By the merit of the giving and the rest that I have done,",
+        "words": [
+          {
+            "w": "བདག",
+            "g": "I"
+          },
+          {
+            "w": "གིས",
+            "g": "by (agentive particle)",
+            "new": true
+          },
+          {
+            "w": "སྦྱིན",
+            "g": "giving (generosity)",
+            "new": true
+          },
+          {
+            "w": "སོགས",
+            "g": "and so on",
+            "new": true
+          },
+          {
+            "w": "བགྱིས་པའི",
+            "g": "done (of what was done)",
+            "new": true
+          },
+          {
+            "w": "བསོད་ནམས",
+            "g": "merit",
+            "new": true
+          },
+          {
+            "w": "ཀྱིས",
+            "g": "by (instrumental particle)",
+            "new": true
+          }
+        ]
+      },
+      {
+        "source": "Refuge and bodhicitta verse, line 4 (attributed to Atiśa, 11th century)",
+        "edition": "Traditional refuge verse (sangs rgyas chos dang tshogs kyi mchog rnams la), attributed to Atiśa Dīpaṃkara Śrījñāna; standard liturgical text",
+        "public_domain": "public-domain",
+        "public_domain_note": "Eleventh-century verse; ancient and out of copyright.",
+        "text": "འགྲོ་ལ་ཕན་ཕྱིར་སངས་རྒྱས་འགྲུབ་པར་ཤོག །",
+        "translit": "'gro la phan phyir sangs rgyas 'grub par shog /",
+        "translation": "may I attain buddhahood for the benefit of beings.",
+        "words": [
+          {
+            "w": "འགྲོ",
+            "g": "beings (literally: goers)",
+            "new": true
+          },
+          {
+            "w": "ལ",
+            "g": "to, for"
+          },
+          {
+            "w": "ཕན",
+            "g": "benefit",
+            "new": true
+          },
+          {
+            "w": "ཕྱིར",
+            "g": "for the sake of",
+            "new": true
+          },
+          {
+            "w": "སངས་རྒྱས",
+            "g": "buddha"
+          },
+          {
+            "w": "འགྲུབ་པར",
+            "g": "to attain",
+            "new": true
+          },
+          {
+            "w": "ཤོག",
+            "g": "may it be",
+            "new": true
+          }
+        ]
+      }
+    ]
+  }
+}
