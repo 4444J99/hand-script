@@ -289,10 +289,10 @@ Run the same checks locally before changing code:
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
-.venv/bin/pytest  # 82 tests
+.venv/bin/pytest  # 92 tests
 ```
 
-Last verified locally on one interpreter (81 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+Last verified locally on one interpreter (91 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public
