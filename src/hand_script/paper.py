@@ -241,44 +241,87 @@ def _decls(body: str) -> dict[str, str]:
     return out
 
 
+_Compound = tuple[str | None, frozenset[str], frozenset[str], tuple[str, ...]]
+
+
+def _compound(text: str) -> _Compound | None:
+    m = _COMPOUND.match(text)
+    if not m or not text:
+        return None
+    tag = m.group(1) if m.group(1) not in (None, "*") else None
+    parts = re.findall(r"([.#])([\w-]+)", m.group(2))
+    classes = frozenset(n for k, n in parts if k == ".")
+    ids = frozenset(n for k, n in parts if k == "#")
+    attrs = tuple(a.strip() for a in re.findall(r"\[([^\]=]+)", m.group(2)))
+    return (tag, classes, ids, attrs)
+
+
+def _compound_matches(node: _Node, c: _Compound) -> bool:
+    tag, cls, ids, attrs = c
+    if tag is not None and tag != node.tag:
+        return False
+    if not cls <= node.classes:
+        return False
+    if ids and node.attrs.get("id") not in ids:
+        return False
+    return all(a in node.attrs for a in attrs)
+
+
 @dataclass
 class _Rule:
     selectors: list[str]
     decls: dict[str, str]
-    compiled: list[tuple[str | None, frozenset[str], frozenset[str], tuple[str, ...]]] | None = None
+    # Each selector as its compounds right to left, each with the combinator that
+    # links it to the next one leftwards (" " descendant, ">" child).
+    compiled: list[list[tuple[_Compound, str]]] | None = None
 
     def compile(self) -> None:
-        """Pre-parse the last compound of each selector (pseudo-class selectors never match)."""
+        """Pre-parse each selector; pseudo-classes and sibling combinators never match."""
         self.compiled = []
         for selector in self.selectors:
-            last = re.split(r"\s+|>|\+|~", selector.strip())[-1]
-            if not last or ":" in last:
+            sel = re.sub(r"\s*>\s*", " > ", selector.strip())
+            if ":" in sel or "+" in sel or "~" in sel:
                 continue
-            m = _COMPOUND.match(last)
-            if not m:
-                continue
-            tag = m.group(1) if m.group(1) not in (None, "*") else None
-            parts = re.findall(r"([.#])([\w-]+)", m.group(2))
-            classes = frozenset(n for k, n in parts if k == ".")
-            ids = frozenset(n for k, n in parts if k == "#")
-            attrs = tuple(a.strip() for a in re.findall(r"\[([^\]=]+)", m.group(2)))
-            self.compiled.append((tag, classes, ids, attrs))
+            tokens = sel.split()
+            chain: list[tuple[_Compound, str]] = []
+            combinator = " "
+            ok = True
+            for tok in reversed(tokens):
+                if tok == ">":
+                    combinator = ">"
+                    continue
+                c = _compound(tok)
+                if c is None:
+                    ok = False
+                    break
+                if chain:
+                    chain[-1] = (chain[-1][0], combinator)
+                chain.append((c, " "))
+                combinator = " "
+            if ok and chain:
+                self.compiled.append(chain)
 
     def matches(self, node: _Node) -> bool:
         if self.compiled is None:
             self.compile()
-        classes = node.classes
-        for tag, cls, ids, attrs in self.compiled or ():
-            if tag is not None and tag != node.tag:
-                continue
-            if not cls <= classes:
-                continue
-            if ids and node.attrs.get("id") not in ids:
-                continue
-            if any(a not in node.attrs for a in attrs):
-                continue
-            return True
+        return any(_chain_matches(node, chain) for chain in self.compiled or ())
+
+
+def _chain_matches(node: _Node, chain: list[tuple[_Compound, str]]) -> bool:
+    """Whether `node` matches a selector chain (right-most compound first)."""
+    (first, combinator), rest = chain[0], chain[1:]
+    if not _compound_matches(node, first):
         return False
+    if not rest:
+        return True
+    cur = node.parent
+    if combinator == ">":
+        return cur is not None and cur.tag != "#root" and _chain_matches(cur, rest)
+    while cur is not None and cur.tag != "#root":
+        if _chain_matches(cur, rest):
+            return True
+        cur = cur.parent
+    return False
 
 
 def _parse_css(css: str) -> tuple[list[_Rule], list[tuple[str, dict[str, str]]]]:
@@ -430,9 +473,13 @@ def _intrinsic_width(node: _Node) -> float | None:
     if node.tag == "svg":
         return length_mm(node.attrs.get("width", ""))
     if _is_flex_row(s):
-        widths = [_intrinsic_width(c) for c in node.children if c.tag != "#text"]
-        known = [w for w in widths if w is not None]
-        return sum(known) if known else None
+        items = [c for c in node.children if c.tag != "#text"]
+        known = [w for w in map(_intrinsic_width, items) if w is not None]
+        if not known:
+            return None
+        gap_value = s.get("column-gap") or (s.get("gap", "").split() or [""])[-1]
+        gap = length_mm(gap_value) or 0.0
+        return sum(known) + gap * max(len(items) - 1, 0)
     return None
 
 
@@ -461,10 +508,29 @@ def _page_problems(pages: list[tuple[str, dict[str, str]]], p: Paper) -> list[st
     if got is None or abs(got[0] - want[0]) > 0.5 or abs(got[1] - want[1]) > 0.5:
         problems.append(f"@page size {' '.join(size) or '(none)'} is not {p.name}")
     for prelude, d in pages:
-        margins = [length_mm(m) for m in d.get("margin", "").split()]
-        if not margins or any(m is None or m < MIN_MARGIN for m in margins):
+        if not d.get("margin") or min(_margins(d)) < MIN_MARGIN:
             problems.append(f"{prelude} margin {d.get('margin', '(none)')!r} under {MIN_MARGIN}mm")
     return problems
+
+
+def _margins(decls: dict[str, str]) -> tuple[float, float, float, float]:
+    """Top, right, bottom and left margins of an `@page` rule, in mm (0 if unknown)."""
+    vals = [length_mm(x) or 0.0 for x in decls.get("margin", "").split()][:4]
+    if not vals:
+        vals = [0.0]
+    top, right, bottom, left = {
+        1: lambda v: (v[0], v[0], v[0], v[0]),
+        2: lambda v: (v[0], v[1], v[0], v[1]),
+        3: lambda v: (v[0], v[1], v[2], v[1]),
+        4: lambda v: (v[0], v[1], v[2], v[3]),
+    }[len(vals)](vals)
+    sides = []
+    for side, value in zip(
+        ("top", "right", "bottom", "left"), (top, right, bottom, left), strict=True
+    ):
+        own = length_mm(decls.get(f"margin-{side}", ""))
+        sides.append(own if own is not None else value)
+    return (sides[0], sides[1], sides[2], sides[3])
 
 
 def audit(html: str, paper: str | Paper) -> list[str]:
@@ -474,13 +540,13 @@ def audit(html: str, paper: str | Paper) -> list[str]:
     tree.feed(html)
     rules, pages = _parse_css("\n".join(tree.css))
     problems = _page_problems(pages, p)
-    # The workbook's mirrored margins: the widest pair of side margins limits the width.
-    width = p.content_width
+    # The printable area left by the declared margins (the workbook's mirrored
+    # :left / :right rules included): the largest margins limit it.
+    width, height = p.content_width, p.content_height
     for _prelude, d in pages:
-        m = [length_mm(x) or 0.0 for x in d.get("margin", "").split()]
-        if len(m) == 4:
-            width = min(width, p.width - m[1] - m[3])
-    height = p.content_height
+        top, right, bottom, left = _margins(d)
+        width = min(width, p.width - left - right)
+        height = min(height, p.height - top - bottom)
     _style_tree(tree.root, rules)
     seen: set[str] = set()
 

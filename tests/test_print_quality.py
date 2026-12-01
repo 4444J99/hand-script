@@ -279,3 +279,36 @@ def test_workbook_keeps_its_own_papers() -> None:
     )
     assert set(action.choices) == {"a4", "letter", "both"}
     assert json.dumps(sorted(paper.PAPERS)) == '["a4", "letter"]'
+
+
+def test_audit_review_fixes() -> None:
+    # gaps between flex items count toward the row's width: 12 x 14 + 11 x 3 = 201 mm
+    gapped = _page(
+        ".row { display: flex; gap: 3mm; } .c { width: 14mm; }",
+        '<div class="row">' + '<div class="c"></div>' * 12 + "</div>",
+    )
+    assert any("201.0mm wide" in p for p in paper.audit(gapped, "a4"))
+    assert paper.audit(gapped.replace("gap: 3mm", "gap: 1mm"), "a4") == []
+    # a font scoped to one section does not cover text elsewhere
+    scoped = _page(
+        ".example p { font-family: 'Noto Sans Syriac', serif; }",
+        '<div class="example"><p>ܒܪܫܝܬ</p></div><p>ܒܪܫܝܬ</p>',
+    )
+    found = paper.audit(scoped, "a4")
+    assert found == ["p: syriac text in a font stack with no syriac font"]
+    child = _page(
+        ".example > p { font-family: 'Noto Sans Syriac', serif; }",
+        '<div class="example"><div><p>ܒܪܫܝܬ</p></div></div>',
+    )
+    assert any("syriac text" in p for p in paper.audit(child, "a4"))
+    # the declared margins set the printable area: 30 mm leaves 150 x 237 mm of A4
+    wide_margins = _page(
+        ".b { width: 180mm; height: 260mm; break-inside: avoid; }",
+        '<div class="b"></div>',
+        "@page { size: A4; margin: 30mm; }",
+    )
+    found = paper.audit(wide_margins, "a4")
+    assert any("over the 150.0mm printable width" in p for p in found)
+    assert any("over the 237.0mm printable height" in p for p in found)
+    sides = _page("", "", "@page { size: A4; margin: 12mm 12mm; margin-left: 4mm; }")
+    assert any("under 10.0mm" in p for p in paper.audit(sides, "a4"))
