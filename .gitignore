@@ -26,3 +26,6 @@ reports/
 
 # Generated workbooks (hand-script workbook)
 workbooks/
+
+# Generated static site (hand-script site)
+site/

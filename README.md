@@ -88,6 +88,9 @@ and deterministic printable A4 HTML handwriting sheets.
   - `report.py`: Read-only progress report from the practice log. It covers streaks, minutes and estimated pages per script, scripts not practised in the last 14 days, and a suggested next week built from the least-practised scripts. It reads the log through `log.read` only and refuses to write its page over the log.
   - `plan.py`: Dated 12-week study plan (`hand-script plan`). It is deterministic from the start date. It schedules a sequencing track's scripts by week under the interference rules, sets what to copy each day, pairs the stage's canon readings with weeks, and sets a checkpoint every seventh day. It renders a one-page wall chart and one detail page per week.
   - `daily.py`: Daily copy-and-translate page, deterministic from the date: one founding-text passage in one script (rotating through every alphabet data file), ruled copy lines, three recall prompts from 1, 3 and 7 days earlier, and a fold-under answer side with the transliteration, gloss and recall answers.
+  - `site.py`: Static offline site (`hand-script site`): every generated sheet,
+    workbook, daily page and reference chart in one folder, with an index by script and
+    by kind of sheet, a script-name search box, and a print button on each page.
   - `workbook.py`: Print-ready workbook, one bound document per script and paper size
     (A4, US Letter): cover with contents, letter chart, stroke order, practice pages,
     founding texts with the gloss facing the copy page, recall test, answer key, page numbers.
@@ -105,7 +108,7 @@ and deterministic printable A4 HTML handwriting sheets.
   - `study_resources.py`: Digital-exemplar and paper-source registry with citation formatting and coverage check.
   - `lookalikes.py`: Look-alike registry validator. It checks the Unicode character name of every glyph against its script, so a Latin `H` labelled Greek eta is rejected, and it checks that every script pair is covered. It also renders the "do not confuse" sheet. `check_interference` attaches these pairs to its report as `lookalikes`. It adds no warnings for them.
 - `sheets/` — Committed byte-deterministic HTML deliverables (`greek_alphabet.glyph.html`, `kanji_radicals.glyph.html`, `arabic_abjad.glyph.html`, `devanagari_abugida.glyph.html`, `opening_passages.practice.html`, `hand_script_atlas.html`), plus the letter and line-copy sheet for every alphabet data file (`<id>-letters.html`, `<id>-copy.html`) the forms sheet for each file with a `forms` table (`<id>-forms.html`), and the family tree of the alphabet (`phoenician-family-tree.html`), which a test keeps identical to `hand-script sheets all --out sheets`. One ruled exemplar sheet per Latin hand (`hand-<id>.html`) comes from `hand-script hand-sheet all --out sheets`.
-- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), and the workbook's page structure for every script on both papers (`test_workbook.py`).
+- `tests/` — `pytest` suites covering schema validation, SHA-256 provenance, cross-family cognate rejection, rendering gates, SVG geometry, sheet determinism, CLI subcommands, the log / packet / sheet / daily / report layers, the forms tables (`test_forms.py`) (the report tests use the fixture log `tests/fixtures/practice-log.jsonl`, never the real one), the cross-script layer (`test_cross_script.py`), the ancient scripts and the family tree (`test_ancient_scripts.py`), the 12-week plan (`test_plan.py`), the workbook's page structure for every script on both papers (`test_workbook.py`), and the static site's index completeness, links and determinism (`test_site.py`).
 
 ## Archive Audits & Design Guardrails
 
@@ -186,6 +189,34 @@ is byte-deterministic (`workbooks/` is git-ignored). Sections, in order:
   text and transliteration.
 
 Each page carries its number and section name at the outer foot.
+
+## Static site of every sheet
+
+```bash
+# Every sheet in one folder with a searchable index (default folder: site/, git-ignored)
+.venv/bin/hand-script site --out site
+.venv/bin/hand-script site --out site --date 2026-12-01
+```
+
+`site` writes, flat into one folder, every page the other commands make from the data:
+the letter, line-copy, forms and family-tree sheets of every alphabet data file, both
+workbooks (A4 and US Letter) of every file, one daily copy-and-translate page per file
+(the daily pages for the days from `--date` through one full rotation of the scripts),
+the exemplar glyph sheet of every writing system in `scripts.json`, the Latin hand
+sheets, one concept sheet per concept group, the "do not confuse" sheet, the atlas, the
+opening-passages sheet and the 12-week plan starting at `--date`. `index.html` lists
+them twice, by script and by kind of sheet, with a box that filters the list by script
+name (e.g. *runes*, *Bangla*, *kana*). Each page carries an *Index* link and a *Print*
+button in its top-right corner; both are hidden in print, so the printout is that of
+the command that makes the page. The packet and the progress report are left out,
+because they are built from the practice log, which `site` never reads.
+
+The site needs no server and no network: the pages and the index carry their CSS and
+the search script inline, and every link is to a file in the same folder. To use it,
+open `site/index.html` in a browser (double-click it, or `open site/index.html` on macOS,
+`xdg-open site/index.html` on Linux). The output depends only on the data and `--date`
+(default today), so two builds with the same date are byte-identical. The repository
+does not deploy GitHub Pages, so no Pages workflow is included.
 
 ## Progress report
 
@@ -392,6 +423,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `hands [ID]` | List the Latin hands, or show one with pen angle, proportions and the ductus of every letter | `--json` |
 | `hand-sheet ID\|all` | Write the ruled exemplar sheet(s) for a Latin hand, drawn to its proportions | `--out DIR` (default `sheets`), `--rows N` (default 6) |
 | `workbook [ID]` | Write the print-ready workbook (one HTML book per script and paper size) | `--all`, `--paper a4\|letter\|both` (default both), `--out DIR` (default `workbooks`) |
+| `site` | Write every sheet, workbook, daily page and reference chart into one folder with a searchable `index.html` | `--out DIR` (default `site`), `--date YYYY-MM-DD` (default today: first daily page and plan start) |
 | `sheets ID\|all` | Write letter, line-copy and (where a `forms` table exists) forms HTML sheets, plus the family-tree sheet for a file with a `descent` table | `--out DIR` (default `sheets`) |
 | `report` | Read-only progress report: prints it and writes a printable page | `--file LOG`, `--date YYYY-MM-DD`, `-o/--output FILE` (default `reports/practice-report-DATE.html`), `--focus N` (default 2), `--json` |
 | `plan` | Dated 12-week study plan: one-page wall chart plus one page per week | `--start YYYY-MM-DD` (default today), `--track ID`, `--stage undergraduate\|graduate\|doctoral\|all`, `--cap N` (default 2), `-o/--output FILE`, `--json` |
@@ -426,10 +458,10 @@ Run the same checks locally before changing code:
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
-.venv/bin/pytest  # 164 tests
+.venv/bin/pytest  # 176 tests
 ```
 
-Last verified locally on one interpreter (163 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+Last verified locally on one interpreter (175 passed, 1 skipped). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public
