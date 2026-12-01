@@ -28,6 +28,8 @@ import unicodedata
 from dataclasses import dataclass
 from html.parser import HTMLParser
 
+from hand_script import fonts
+
 MIN_MARGIN = 10.0  # mm: clear of the unprintable edge of common printers
 GENERIC = frozenset(
     {"serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui", "ui-serif"}
@@ -96,6 +98,11 @@ def cells_per_page(paper: str | Paper, row_mm: float = 14.0, per_row: int = 10) 
 _PAGE_RULE = re.compile(r"@page\s*\{[^{}]*\}")
 
 
+def strip_page_rules(html: str) -> str:
+    """The page without its plain `@page` rules: the same page on any paper."""
+    return _PAGE_RULE.sub("", html)
+
+
 def apply(html: str, paper: str | Paper) -> str:
     """The page with its plain `@page` rule set to `paper` (added if missing).
 
@@ -136,6 +143,7 @@ SCRIPT_FONTS: dict[str, tuple[str, ...]] = {
     "runic": ("Noto Sans Runic", "Segoe UI Historic"),
     "ogham": ("Noto Sans Ogham", "Segoe UI Historic"),
     "coptic": ("Noto Sans Coptic", "Antinoou"),
+    "tifinagh": ("Noto Sans Tifinagh", "Ebrima"),
     "han": (
         "Noto Serif CJK SC",
         "Noto Serif CJK JP",
@@ -170,11 +178,18 @@ FALLBACK_FONTS = (
     "'Noto Serif Devanagari','Noto Serif Bengali','Noto Serif Tamil','Noto Serif Thai',"
     "'Noto Serif Tibetan','Noto Serif Ethiopic','Noto Serif Georgian','Noto Serif Armenian',"
     "'Noto Sans Cherokee','Noto Sans Phoenician','Noto Sans Runic','Noto Sans Ogham',"
-    "'Noto Sans Coptic','Noto Serif CJK JP','Noto Serif CJK SC','Noto Serif CJK KR'"
+    "'Noto Sans Coptic','Noto Sans Tifinagh','Noto Serif CJK JP','Noto Serif CJK SC',"
+    "'Noto Serif CJK KR','Noto Sans Math','Noto Sans Symbols 2'"
 )
+
+# The `@font-face` rules for the shipped fonts (`hand_script.fonts`), at the head of
+# every page's stylesheet, so each family above draws from the file the glyph check
+# (`hand_script.glyphs`) verified.
+FONT_FACES = fonts.font_faces_css()
 
 _PREFIX_SCRIPT = (
     ("ARABIC", "arabic"),
+    ("EXTENDED ARABIC", "arabic"),
     ("HEBREW", "hebrew"),
     ("SYRIAC", "syriac"),
     ("DEVANAGARI", "devanagari"),
@@ -191,6 +206,7 @@ _PREFIX_SCRIPT = (
     ("RUNIC", "runic"),
     ("OGHAM", "ogham"),
     ("COPTIC", "coptic"),
+    ("TIFINAGH", "tifinagh"),
     ("CJK", "han"),
     ("KANGXI", "han"),
     ("IDEOGRAPHIC", "han"),
@@ -582,6 +598,38 @@ def audit(html: str, paper: str | Paper) -> list[str]:
         ):
             report(f"{label}: fixed-height block can be cut at a page break")
     return problems
+
+
+_UNRENDERED = frozenset({"style", "script", "title", "head", "meta"})
+
+
+def text_runs(html: str) -> list[tuple[str, str, str]]:
+    """`(text, font-family stack, element label)` for every run of text a page draws.
+
+    The stack is the one the run inherits through the page's print styles (an SVG
+    `font-family` attribute included); text in `<style>`, `<script>` and `<title>`
+    is not drawn and is left out.
+    """
+    tree = _Tree()
+    tree.feed(html)
+    rules, _pages = _parse_css("\n".join(tree.css))
+    _style_tree(tree.root, rules)
+    out = []
+    for node in _walk(tree.root):
+        parent = node.parent
+        if node.tag != "#text" or parent is None:
+            continue
+        if any(a.tag in _UNRENDERED for a in _ancestors(parent)):
+            continue
+        label = parent.tag + "".join(f".{c}" for c in sorted(parent.classes))
+        out.append((node.text, _inherited(parent, "font-family") or "", label))
+    return out
+
+
+def _ancestors(node: _Node | None):
+    while node is not None:
+        yield node
+        node = node.parent
 
 
 def _check_text(node: _Node, report) -> None:

@@ -200,9 +200,11 @@ class CliTests(unittest.TestCase):
     def test_workbook_command(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(cli.main(["workbook", "greek", "--paper", "a4", "--out", tmp]), 0)
-            self.assertEqual([p.name for p in Path(tmp).iterdir()], ["greek-workbook-a4.html"])
+            names = sorted(p.name for p in Path(tmp).iterdir())
+            self.assertEqual(names, ["fonts", "greek-workbook-a4.html"])  # with its fonts
             self.assertEqual(cli.main(["workbook", "--all", "--out", tmp]), 0)
-            self.assertEqual(len(list(Path(tmp).iterdir())), 2 * len(scripts.available()))
+            self.assertEqual(len(list(Path(tmp).glob("*.html"))), 2 * len(scripts.available()))
+            self.assertTrue((Path(tmp) / "fonts" / "OFL.txt").is_file())
             self.assertEqual(cli.main(["workbook", "--out", tmp]), 2)
             self.assertEqual(cli.main(["workbook", "greek", "--all", "--out", tmp]), 2)
             self.assertEqual(cli.main(["workbook", "nope", "--out", tmp]), 2)

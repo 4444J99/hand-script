@@ -40,6 +40,7 @@ from datetime import date
 from html import escape
 
 from hand_script import paper
+from hand_script.paper import FONT_FACES
 
 from . import joining, log, strokes
 from .study_resources import load_study_resources
@@ -602,6 +603,6 @@ def rubric_sheet(script: dict) -> str:
         "<!doctype html>\n"
         f'<html lang="en"><head><meta charset="utf-8">'
         f"<title>{escape(script['name'])} self-assessment rubric</title>"
-        f"<style>{_CSS}</style></head><body>{body}</body></html>\n"
+        f"<style>{FONT_FACES}{_CSS}</style></head><body>{body}</body></html>\n"
     )
     return page

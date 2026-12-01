@@ -3,7 +3,7 @@
   "name": "Latin",
   "direction": "ltr",
   "order": 2,
-  "font": "'Palatino Linotype','Times New Roman',serif",
+  "font": "'Palatino Linotype','Times New Roman','Noto Serif',serif",
   "reason": "Virgil, Cicero, the Vulgate: 26 bicameral letters. The Italian hand writes the same letters sloped and joined — one alphabet, two hands (roman print and italic cursive).",
   "translit_system": "Latin letters stand for themselves; the sound column gives the restored classical pronunciation",
   "word_division": "space",

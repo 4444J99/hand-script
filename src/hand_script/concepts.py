@@ -11,6 +11,7 @@ from hand_script.etymology import (
     LexicalNode,
     load_lexical_network,
 )
+from hand_script.paper import FONT_FACES
 from hand_script.practice import _SHEET_CSS, render_ruling_svg
 from hand_script.scripts import ScriptCatalog, load_script_catalog
 
@@ -194,7 +195,7 @@ def render_concept_sheet(
         "<head>\n"
         '  <meta charset="utf-8">\n'
         f"  <title>Hand-Script Concept Sheet — {html.escape(view.cluster.title)}</title>\n"
-        f"  <style>{_SHEET_CSS}{_CONCEPT_CSS}</style>\n"
+        f"  <style>{FONT_FACES}{_SHEET_CSS}{_CONCEPT_CSS}</style>\n"
         "</head>\n"
         "<body>\n"
         "<main>\n"

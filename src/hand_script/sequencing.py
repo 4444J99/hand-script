@@ -53,6 +53,7 @@ from datetime import date, timedelta
 from html import escape
 
 from hand_script import paper
+from hand_script.paper import FONT_FACES
 
 from . import assess, plan, report, scripts
 from .lookalikes import load_lookalikes
@@ -447,5 +448,5 @@ def render_next(n: NextStep) -> str:
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
         f"<title>Next step {escape(n.as_of.isoformat())}</title>"
-        f"<style>{_CSS}</style></head><body>{''.join(parts)}</body></html>\n"
+        f"<style>{FONT_FACES}{_CSS}</style></head><body>{''.join(parts)}</body></html>\n"
     )

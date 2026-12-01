@@ -61,6 +61,8 @@ from dataclasses import dataclass
 from functools import cache
 from html import escape
 
+from hand_script.paper import FONT_FACES
+
 from . import alphabet_schema, paper, plan
 from . import scripts as alphabet_data
 
@@ -1217,5 +1219,5 @@ def sheet(sid: str, grade: int = PASSAGES_GRADE) -> str:
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
         f"<title>{escape(doc['name'])} transliteration drills</title>"
-        f"<style>{_CSS}</style></head><body>{''.join(parts)}</body></html>\n"
+        f"<style>{FONT_FACES}{_CSS}</style></head><body>{''.join(parts)}</body></html>\n"
     )

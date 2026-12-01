@@ -3,7 +3,7 @@
   "name": "Kangxi radicals",
   "direction": "ltr",
   "order": 8,
-  "font": "'Hiragino Mincho ProN','Songti SC','Noto Serif CJK JP',serif",
+  "font": "'Hiragino Mincho ProN','Songti SC','Noto Serif CJK JP','Noto Serif CJK SC',serif",
   "reason": "Hanzi / kanji: the 214 radicals of the Kangxi Dictionary (1716), in dictionary order by stroke count, with the common reduced side-forms. Meanings are the Unicode Kangxi Radicals block names (U+2F00-U+2FD5).",
   "translit_system": "Hanyu Pinyin (ISO 7098:2015); readings from Unihan kMandarin (Unicode 14.0)",
   "word_division": "none",

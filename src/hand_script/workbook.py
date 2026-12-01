@@ -32,6 +32,7 @@ from dataclasses import dataclass
 from html import escape
 
 from hand_script import paper as paper_fonts
+from hand_script.paper import FONT_FACES
 
 from . import hands, scripts, sheets
 from .founding import load_founding_texts
@@ -933,7 +934,7 @@ def workbook(script: dict, paper: str = "a4") -> str:
         "<!doctype html>\n"
         f'<html lang="en"><head><meta charset="utf-8">'
         f"<title>{escape(script['name'])} workbook ({escape(p.name)})</title>"
-        f"<style>{css(script, p)}</style></head>"
+        f"<style>{FONT_FACES}{css(script, p)}</style></head>"
         f'<body data-paper="{p.id}">{"".join(_render_page(pg) for pg in pages)}</body></html>\n'
     )
 

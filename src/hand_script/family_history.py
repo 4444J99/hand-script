@@ -30,6 +30,8 @@ from functools import cache
 from html import escape
 from importlib import resources
 
+from hand_script.paper import FONT_FACES
+
 from . import paper
 from . import scripts as alphabet_data
 from .atlas import PRACTICE_TO_CATALOG
@@ -207,6 +209,7 @@ def direction(catalog_id: str) -> tuple[str, str]:
 BOX_W, BOX_H, GAP_X, GAP_Y = 21.0, 10.0, 2.0, 3.0  # mm
 FONT, LINE = 2.2, 2.2  # mm: label font size and line step; at most MAX_LINES lines
 MAX_LINES = 3
+LABEL_FONT = "Helvetica, Arial, 'Noto Serif', sans-serif"  # the tree's box labels
 MAX_WIDTH = 180.0  # mm: inside A4's 186 mm and US Letter's 190.5 mm printable width
 # One printed page. A table row takes about 5 mm and a tree level 13 mm, so a page's
 # load is its rows plus three per tree level. The heaviest family (Phoenician: 15 rows,
@@ -308,14 +311,14 @@ def tree_svg(family: Family) -> str:
         for line in lines:
             parts.append(
                 f'<text x="{_n(cx)}" y="{_n(y)}" font-size="{FONT}" text-anchor="middle" '
-                f'font-family="Helvetica, Arial, sans-serif">{escape(line)}</text>'
+                f'font-family="{LABEL_FONT}">{escape(line)}</text>'
             )
             y += LINE
         if n.date:
             parts.append(
                 f'<text x="{_n(cx)}" y="{_n(top + BOX_H - 0.7)}" font-size="1.9" '
                 f'text-anchor="middle" fill="#555" '
-                f'font-family="Helvetica, Arial, sans-serif">{escape(n.date)}</text>'
+                f'font-family="{LABEL_FONT}">{escape(n.date)}</text>'
             )
     parts.append("</svg>")
     return "".join(parts)
@@ -419,7 +422,7 @@ def render(family: Family) -> str:
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
         f"<title>{escape(family.name)}: history</title>"
-        f"<style>{_CSS}</style></head><body>{''.join(parts)}</body></html>\n"
+        f"<style>{FONT_FACES}{_CSS}</style></head><body>{''.join(parts)}</body></html>\n"
     )
 
 

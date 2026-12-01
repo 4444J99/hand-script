@@ -14,6 +14,7 @@ from hand_script.curriculum import (
 )
 from hand_script.etymology import LexicalNetwork, load_lexical_network
 from hand_script.manifest import ProjectManifest, load_manifest
+from hand_script.paper import FONT_FACES
 from hand_script.scripts import ScriptCatalog, load_script_catalog
 from hand_script.sheets import supplements
 
@@ -243,7 +244,7 @@ def render_atlas(
         "<head>\n"
         '  <meta charset="utf-8">\n'
         "  <title>Hand-Script Comparative Atlas</title>\n"
-        f"  <style>{_ATLAS_CSS}</style>\n"
+        f"  <style>{FONT_FACES}{_ATLAS_CSS}</style>\n"
         "</head>\n"
         "<body>\n"
         "<main>\n"

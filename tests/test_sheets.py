@@ -446,6 +446,7 @@ class SheetTests(unittest.TestCase):
                         )
                     ]
                     + ["phoenician-family-tree.html"]
+                    + ["fonts"]  # the shipped fonts the pages load
                 ),
             )
 

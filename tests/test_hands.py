@@ -169,4 +169,5 @@ def test_cli_hands_and_hand_sheet(capsys, tmp_path: Path) -> None:
     assert main(["hands", "nope"]) == 2
     capsys.readouterr()
     assert main(["hand-sheet", "all", "--out", str(tmp_path), "--rows", "3"]) == 0
-    assert sorted(p.name for p in tmp_path.iterdir()) == sorted(f"hand-{i}.html" for i in IDS)
+    names = sorted(p.name for p in tmp_path.iterdir())
+    assert names == sorted([*(f"hand-{i}.html" for i in IDS), "fonts"])  # fonts: the shipped faces

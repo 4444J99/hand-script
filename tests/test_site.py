@@ -16,6 +16,7 @@ from hand_script.scripts import load_script_catalog
 
 START = "2026-12-01"
 HREF = re.compile(r'href="([^"#]+)"')
+FONT_URL = re.compile(r"url\('([^')]+)'\)")  # the shipped fonts' @font-face sources
 
 
 class SiteTests(unittest.TestCase):
@@ -94,7 +95,7 @@ class SiteTests(unittest.TestCase):
                 self.assertTrue((self.out / name).is_file())
 
     def test_every_written_page_is_indexed_under_a_script_and_a_kind(self):
-        files = sorted(p.name for p in self.out.iterdir() if p.name != "index.html")
+        files = sorted(p.name for p in self.out.glob("*.html") if p.name != "index.html")
         by_script = self.index.split('id="by-script"', 1)[1].split('id="by-kind"', 1)[0]
         by_kind = self.index.split('id="by-kind"', 1)[1]
         for name in files:
@@ -103,8 +104,9 @@ class SiteTests(unittest.TestCase):
                 self.assertIn(f'href="{name}"', by_kind)
 
     def test_every_link_resolves_inside_the_site(self):
-        for page in sorted(self.out.iterdir()):
-            for href in HREF.findall(page.read_text(encoding="utf-8")):
+        for page in sorted(self.out.glob("*.html")):
+            text = page.read_text(encoding="utf-8")
+            for href in HREF.findall(text) + FONT_URL.findall(text):
                 if href.startswith(("http://", "https://")):
                     continue
                 with self.subTest(page=page.name, href=href):
@@ -112,12 +114,14 @@ class SiteTests(unittest.TestCase):
 
     def test_pages_load_nothing_from_the_network(self):
         external = re.compile(r'<(?:script|link|img|iframe)\b[^>]*(?:src|href)="(?:https?:)?//')
-        for page in sorted(self.out.iterdir()):
+        for page in sorted(self.out.glob("*.html")):
             with self.subTest(page=page.name):
-                self.assertIsNone(external.search(page.read_text(encoding="utf-8")))
+                text = page.read_text(encoding="utf-8")
+                self.assertIsNone(external.search(text))
+                self.assertFalse(re.search(r"url\(['\"]?(?:https?:)?//", text))
 
     def test_every_page_has_a_print_button_hidden_in_print(self):
-        for page in sorted(self.out.iterdir()):
+        for page in sorted(self.out.glob("*.html")):
             if page.name == "index.html":
                 continue
             text = page.read_text(encoding="utf-8")
@@ -149,8 +153,11 @@ class SiteTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             other = Path(tmp)
             site.build_site(other, date.fromisoformat(START))
-            ours = sorted(p.name for p in self.out.iterdir())
-            self.assertEqual(sorted(p.name for p in other.iterdir()), ours)
+            ours = sorted(str(p.relative_to(self.out)) for p in self.out.rglob("*") if p.is_file())
+            theirs = sorted(str(p.relative_to(other)) for p in other.rglob("*") if p.is_file())
+            self.assertEqual(theirs, ours)
+            self.assertIn("fonts/NotoSerif-Regular.ttf", ours)
+            self.assertIn("fonts/OFL.txt", ours)
             for name in ours:
                 with self.subTest(page=name):
                     self.assertEqual((other / name).read_bytes(), (self.out / name).read_bytes())

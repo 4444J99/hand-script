@@ -18,6 +18,7 @@ from importlib import resources
 from typing import Any
 
 from hand_script import paper
+from hand_script.paper import FONT_FACES
 
 EXPECTED_SCHEMA = "hand-script.hands/1"
 UNITS = ("nib widths", "x-heights")
@@ -368,5 +369,5 @@ def hand_sheet(hand: dict, rows: int = 6) -> str:
     return (
         "<!doctype html>\n"
         f'<html lang="en"><head><meta charset="utf-8"><title>{escape(hand["name"])} '
-        f"hand sheet</title><style>{CSS}</style></head><body>{body}</body></html>\n"
+        f"hand sheet</title><style>{FONT_FACES}{CSS}</style></head><body>{body}</body></html>\n"
     )

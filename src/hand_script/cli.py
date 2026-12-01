@@ -17,6 +17,8 @@ from hand_script import (
     conventions,
     daily,
     family_history,
+    fonts,
+    glyphs,
     hands,
     joining,
     log,
@@ -63,6 +65,8 @@ def _write_output(content: str, output_path: Path | None) -> None:
     else:
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(content, encoding="utf-8")
+        if content.lstrip()[:15].lower().startswith(("<!doctype html", "<html")):
+            fonts.install(output_path.parent)  # a page draws with the fonts beside it
 
 
 def _sheet(html: str, args: argparse.Namespace) -> str:
@@ -84,6 +88,7 @@ def cmd_sheets(args: argparse.Namespace) -> int:
     ids = scripts.available() if args.script == "all" else [args.script]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    fonts.install(out)
     for sid in ids:
         data = scripts.load(sid)
         for kind, fn in sheets.sheet_kinds(data):
@@ -98,6 +103,7 @@ def cmd_rubric(args: argparse.Namespace) -> int:
     ids = scripts.available() if args.script == "all" else [args.script]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    fonts.install(out)
     for sid in ids:
         path = out / f"{sid}-rubric.html"
         path.write_text(_sheet(assess.rubric_sheet(scripts.load(sid)), args), encoding="utf-8")
@@ -113,6 +119,7 @@ def cmd_workbook(args: argparse.Namespace) -> int:
     papers = list(workbook.PAPERS) if args.paper == "both" else [args.paper]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    fonts.install(out)
     for sid in ids:
         data = scripts.load(sid)
         for paper_id in papers:
@@ -149,6 +156,7 @@ def cmd_hand_sheet(args: argparse.Namespace) -> int:
     ids = [h["id"] for h in doc["hands"]] if args.hand == "all" else [args.hand]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    fonts.install(out)
     for hid in ids:
         path = out / f"hand-{hid}.html"
         sheet = hands.hand_sheet(hands.get_hand(hid, doc), rows=args.rows)
@@ -195,6 +203,7 @@ def cmd_packet(args: argparse.Namespace) -> int:
     ids = scripts.available() if args.script == "all" else [args.script]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    fonts.install(out)
     entries = log.read(_log_path(args))
     today = date.fromisoformat(args.date) if args.date else date.today()
     for sid in ids:
@@ -334,6 +343,22 @@ def cmd_family_history(args: argparse.Namespace) -> int:
     if args.output is not None:
         print(args.output)
     return 0
+
+
+def cmd_glyphs(args: argparse.Namespace) -> int:
+    """Check that every glyph on every page draws; print or write the account.
+
+    Exit status 1 when anything is missing, split from its base or in a wrong font.
+    """
+    problems = fonts.validate()
+    pages = glyphs.default_pages()
+    faults = glyphs.check_pages(pages)
+    _write_output(glyphs.report(pages), args.output)
+    if args.output is not None:
+        print(args.output)
+    for line in problems + [str(f) for f in faults]:
+        print(f"hand-script glyphs: {line}", file=sys.stderr)
+    return 1 if problems or faults else 0
 
 
 def cmd_typology_atlas(args: argparse.Namespace) -> int:
@@ -824,6 +849,14 @@ def build_parser() -> argparse.ArgumentParser:
     fh.add_argument("--out", default="sheets", help="output folder for 'all' (default sheets)")
     _add_paper(fh)
     fh.set_defaults(fn=cmd_family_history)
+    gl = sub.add_parser(
+        "glyphs",
+        help="check every glyph on every page draws in a shipped font (A4 and Letter)",
+    )
+    gl.add_argument(
+        "-o", "--output", type=Path, default=None, help="write the account (docs/GLYPHS.md)"
+    )
+    gl.set_defaults(fn=cmd_glyphs)
     ta = sub.add_parser(
         "typology-atlas",
         help="how each writing system works: one-page matrix, then a page per script (HTML)",

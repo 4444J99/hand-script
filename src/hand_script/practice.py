@@ -11,6 +11,7 @@ from hand_script.etymology import (
     load_lexical_network,
 )
 from hand_script.notebook import PROTOCOL_STEPS
+from hand_script.paper import FONT_FACES
 from hand_script.scripts import ScriptCatalog, ScriptSpec, load_script_catalog
 from hand_script.unicode_inspect import inspect_text
 
@@ -347,7 +348,7 @@ def render_glyph_sheet(
         "<head>\n"
         '  <meta charset="utf-8">\n'
         f"  <title>Hand-Script Glyph Sheet — {html.escape(spec.name)}</title>\n"
-        f"  <style>{_SHEET_CSS}</style>\n"
+        f"  <style>{FONT_FACES}{_SHEET_CSS}</style>\n"
         "</head>\n"
         "<body>\n"
         "<main>\n"
@@ -484,7 +485,7 @@ def render_practice_sheet(
         "<head>\n"
         '  <meta charset="utf-8">\n'
         "  <title>Hand-Script Canonical Passage Practice Sheet</title>\n"
-        f"  <style>{_SHEET_CSS}</style>\n"
+        f"  <style>{FONT_FACES}{_SHEET_CSS}</style>\n"
         "</head>\n"
         "<body>\n"
         "<main>\n"

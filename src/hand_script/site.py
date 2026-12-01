@@ -33,6 +33,7 @@ from hand_script import (
     confusables,
     daily,
     family_history,
+    fonts,
     hands,
     paper,
     plan,
@@ -46,6 +47,7 @@ from hand_script.atlas import render_atlas
 from hand_script.concepts import concept_view, render_concept_sheet
 from hand_script.etymology import load_lexical_network
 from hand_script.lookalikes import render_do_not_confuse_sheet
+from hand_script.paper import FONT_FACES
 from hand_script.practice import render_glyph_sheet, render_practice_sheet
 from hand_script.scripts import load_script_catalog
 from hand_script.study_resources import load_study_resources
@@ -437,7 +439,7 @@ def render_index(all_pages: list[Page], start: date) -> str:
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f"<title>hand-script sheets</title><style>{INDEX_CSS}</style></head><body>"
+        f"<title>hand-script sheets</title><style>{FONT_FACES}{INDEX_CSS}</style></head><body>"
         "<h1>hand-script sheets</h1>"
         f'<p class="lede">{len(all_pages)} printable pages, generated from the data files. '
         f"Daily pages and the plan start {start.isoformat()}. Open any page and use its "
@@ -459,7 +461,7 @@ def build_site(out: Path, start: date, paper_id: str = paper.DEFAULT) -> list[Pa
     """Write every page and `index.html` into `out`; return the written paths, index last.
 
     Every sheet is set for `paper_id` ('a4' or 'letter'); the workbooks, which come
-    in both sizes, keep their own.
+    in both sizes, keep their own. The shipped fonts go into `out/fonts/`.
     """
     paper.get(paper_id)
     out.mkdir(parents=True, exist_ok=True)
@@ -477,4 +479,5 @@ def build_site(out: Path, start: date, paper_id: str = paper.DEFAULT) -> list[Pa
     index = out / "index.html"
     index.write_text(render_index(all_pages, start), encoding="utf-8")
     written.append(index)
+    fonts.install(out)
     return written

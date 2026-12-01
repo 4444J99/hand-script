@@ -44,6 +44,8 @@ from dataclasses import dataclass
 from datetime import date
 from html import escape
 
+from hand_script.paper import FONT_FACES
+
 from . import paper, plan, report, scripts, sequencing, sheets
 
 MAX_REVIEW_SCRIPTS = 4
@@ -509,6 +511,6 @@ def render_today(t: Today) -> str:
     return (
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
-        f"<title>Today {t.day.isoformat()}</title><style>{_CSS}</style></head>"
+        f"<title>Today {t.day.isoformat()}</title><style>{FONT_FACES}{_CSS}</style></head>"
         f"<body>{_front(t)}{_key(t)}</body></html>\n"
     )

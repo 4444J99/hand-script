@@ -47,7 +47,7 @@
         ]
       },
       "scale_mm": 2.0,
-      "font": "'Cancellaresca Script','Palatino Linotype','Palatino',serif",
+      "font": "'Cancellaresca Script','Palatino Linotype','Palatino','Noto Serif',serif",
       "font_style": "italic",
       "sources": [
         "Ludovico degli Arrighi, La Operina (Rome, 1522)",
@@ -551,7 +551,7 @@
         ]
       },
       "scale_mm": 2.5,
-      "font": "'Junicode','Palatino Linotype','Palatino',serif",
+      "font": "'Junicode','Palatino Linotype','Palatino','Noto Serif',serif",
       "font_style": "normal",
       "sources": [
         "Edward Johnston, Writing & Illuminating, & Lettering (London: John Hogg, 1906)",
@@ -804,7 +804,7 @@
         ]
       },
       "scale_mm": 1.5,
-      "font": "'Junicode','Palatino Linotype',serif",
+      "font": "'Junicode','Palatino Linotype','Noto Serif',serif",
       "font_style": "normal",
       "sources": [
         "Giles E. Dawson and Laetitia Kennedy-Skipton, Elizabethan Handwriting 1500-1650: A Manual (New York: Norton, 1966)",
@@ -1075,7 +1075,7 @@
         ]
       },
       "scale_mm": 6.0,
-      "font": "'Brush Script MT','Segoe Script',cursive",
+      "font": "'Brush Script MT','Segoe Script','Noto Serif',cursive",
       "font_style": "normal",
       "sources": [
         "A. N. Palmer, The Palmer Method of Business Writing (New York: A. N. Palmer Company, 1915)"

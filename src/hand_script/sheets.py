@@ -6,6 +6,7 @@ from collections.abc import Callable
 from html import escape
 
 from hand_script import paper, strokes
+from hand_script.paper import FONT_FACES
 
 CSS = """
 @page { size: A4; margin: 12mm; }
@@ -65,7 +66,8 @@ def _page(title: str, body: str, direction: str, font: str, extra_css: str = "")
     return (
         "<!doctype html>\n"
         f'<html lang="en"><head><meta charset="utf-8"><title>{escape(title)}</title>'
-        f"<style>{CSS}\n.cell, .line.model {{ font-family: {font}; }}{extra_css}</style></head>"
+        f"<style>{FONT_FACES}{CSS}\n"
+        f".cell, .line.model {{ font-family: {font}; }}{extra_css}</style></head>"
         f'<body dir="ltr">{body}</body></html>\n'
     )
 

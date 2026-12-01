@@ -11,6 +11,7 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
+from hand_script.paper import FONT_FACES
 from hand_script.scripts import ScriptCatalog, load_script_catalog
 
 EXPECTED_SCHEMA = "hand-script.lookalikes/1"
@@ -351,7 +352,7 @@ def render_do_not_confuse_sheet(
         "<head>\n"
         '  <meta charset="utf-8">\n'
         "  <title>Hand-Script Do Not Confuse Sheet</title>\n"
-        f"  <style>{_SHEET_CSS}{_CONFUSE_CSS}</style>\n"
+        f"  <style>{FONT_FACES}{_SHEET_CSS}{_CONFUSE_CSS}</style>\n"
         "</head>\n"
         "<body>\n"
         "<main>\n"

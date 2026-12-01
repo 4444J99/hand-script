@@ -3,7 +3,7 @@
  "name": "Greek",
  "direction": "ltr",
  "order": 1,
- "font": "'Palatino Linotype','Times New Roman',serif",
+ "font": "'Palatino Linotype','Times New Roman','Noto Serif',serif",
  "reason": "Homer (Iliad, Odyssey): names, epithets, repeated phrases",
  "translit_system": "ALA-LC Romanization Tables: Greek (ancient and medieval), Library of Congress",
  "word_division": "space",

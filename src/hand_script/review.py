@@ -39,6 +39,8 @@ from datetime import date, timedelta
 from functools import cache
 from html import escape
 
+from hand_script.paper import FONT_FACES
+
 from . import alphabet_schema, joining, paper
 from . import scripts as alphabet_data
 from .atlas import PRACTICE_TO_CATALOG
@@ -361,7 +363,7 @@ def render(days: list[Day], seed: int = DEFAULT_SEED) -> str:
     return (
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
-        f"<title>{escape(title)}</title><style>{_CSS}</style></head>"
+        f"<title>{escape(title)}</title><style>{FONT_FACES}{_CSS}</style></head>"
         f"<body>{body}</body></html>\n"
     )
 

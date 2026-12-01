@@ -13,7 +13,8 @@ from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 
-from hand_script import paper
+from hand_script import fonts, paper
+from hand_script.paper import FONT_FACES
 
 from . import assess, log, scripts
 
@@ -355,7 +356,7 @@ def render_report(r: Report) -> str:
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
         f"<title>Practice report {escape(r.as_of.isoformat())}</title>"
-        f"<style>{_CSS}</style></head><body>{body}</body></html>\n"
+        f"<style>{FONT_FACES}{_CSS}</style></head><body>{body}</body></html>\n"
     )
     return paper.apply(page, sheet)
 
@@ -375,4 +376,5 @@ def write_report(html: str, output: Path, log_path: Path) -> Path:
         raise ValueError(f"refusing to write the report over the practice log {log_path}")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(html, encoding="utf-8")
+    fonts.install(output.parent)
     return output

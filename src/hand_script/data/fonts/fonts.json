@@ -1,0 +1,470 @@
+{
+  "schema": "hand-script.fonts/1",
+  "note": "Fonts shipped with the sheets. Rebuild with tools/build_fonts.py; every licence is the SIL Open Font License 1.1 in the named licence file.",
+  "fonts": [
+    {
+      "family": "Noto Serif",
+      "file": "NotoSerif-Regular.ttf",
+      "serves": [
+        "latin",
+        "greek",
+        "cyrillic"
+      ],
+      "version": "Version 2.015",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSerif/hinted/ttf/NotoSerif-Regular.ttf",
+      "source_sha256": "19e72cd8d595fae5bd74a5206f5d938512e1183d4fed7abb1ec1be1d7efa5f88",
+      "subset": null,
+      "sha256": "19e72cd8d595fae5bd74a5206f5d938512e1183d4fed7abb1ec1be1d7efa5f88",
+      "codepoints": 2965,
+      "local": [
+        "Noto Serif Regular",
+        "NotoSerif-Regular"
+      ]
+    },
+    {
+      "family": "Noto Naskh Arabic",
+      "file": "NotoNaskhArabic-Regular.ttf",
+      "serves": [
+        "arabic"
+      ],
+      "version": "Version 2.021",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoNaskhArabic/hinted/ttf/NotoNaskhArabic-Regular.ttf",
+      "source_sha256": "6f0a92031367b2f5a2078fe9d24f3433122b61a0bad57c423aad8f3c39aa2e6e",
+      "subset": null,
+      "sha256": "6f0a92031367b2f5a2078fe9d24f3433122b61a0bad57c423aad8f3c39aa2e6e",
+      "codepoints": 1249,
+      "local": [
+        "Noto Naskh Arabic Regular",
+        "NotoNaskhArabic-Regular"
+      ]
+    },
+    {
+      "family": "Noto Serif Hebrew",
+      "file": "NotoSerifHebrew-Regular.ttf",
+      "serves": [
+        "hebrew"
+      ],
+      "version": "Version 2.004",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/hebrew)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSerifHebrew/hinted/ttf/NotoSerifHebrew-Regular.ttf",
+      "source_sha256": "dfd5a6aefe97a99f68fe43388342913d50bb9fbf6d3afc4d2c7725661bc4a2b1",
+      "subset": null,
+      "sha256": "dfd5a6aefe97a99f68fe43388342913d50bb9fbf6d3afc4d2c7725661bc4a2b1",
+      "codepoints": 146,
+      "local": [
+        "Noto Serif Hebrew Regular",
+        "NotoSerifHebrew-Regular"
+      ]
+    },
+    {
+      "family": "Noto Sans Syriac",
+      "file": "NotoSansSyriac-Regular.ttf",
+      "serves": [
+        "syriac"
+      ],
+      "version": "Version 3.000",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/syriac)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansSyriac/hinted/ttf/NotoSansSyriac-Regular.ttf",
+      "source_sha256": "4440929bf1a47bb50179e8d8495641d208c63d607355e451f29ea2d3e5343290",
+      "subset": null,
+      "sha256": "4440929bf1a47bb50179e8d8495641d208c63d607355e451f29ea2d3e5343290",
+      "codepoints": 150,
+      "local": [
+        "Noto Sans Syriac Regular",
+        "NotoSansSyriac-Regular"
+      ]
+    },
+    {
+      "family": "Noto Serif Devanagari",
+      "file": "NotoSerifDevanagari-Regular.ttf",
+      "serves": [
+        "devanagari"
+      ],
+      "version": "Version 2.006",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSerifDevanagari/hinted/ttf/NotoSerifDevanagari-Regular.ttf",
+      "source_sha256": "e272d11d271c61a8d5d0f65764fd368ae53b9f9dabcce244a8941aa8f32ccc70",
+      "subset": null,
+      "sha256": "e272d11d271c61a8d5d0f65764fd368ae53b9f9dabcce244a8941aa8f32ccc70",
+      "codepoints": 282,
+      "local": [
+        "Noto Serif Devanagari Regular",
+        "NotoSerifDevanagari-Regular"
+      ]
+    },
+    {
+      "family": "Noto Serif Bengali",
+      "file": "NotoSerifBengali-Regular.ttf",
+      "serves": [
+        "bengali"
+      ],
+      "version": "Version 3.000",
+      "copyright": "Copyright 2025 The Noto Project Authors (https://github.com/notofonts/bengali)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSerifBengali/hinted/ttf/NotoSerifBengali-Regular.ttf",
+      "source_sha256": "c1743dce480147e4563e479ddc31d5ff6544372437428622a54c7c867c50f55b",
+      "subset": null,
+      "sha256": "c1743dce480147e4563e479ddc31d5ff6544372437428622a54c7c867c50f55b",
+      "codepoints": 173,
+      "local": [
+        "Noto Serif Bengali Regular",
+        "NotoSerifBengali-Regular"
+      ]
+    },
+    {
+      "family": "Noto Serif Tamil",
+      "file": "NotoSerifTamil-Regular.ttf",
+      "serves": [
+        "tamil"
+      ],
+      "version": "Version 2.004",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tamil)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSerifTamil/hinted/ttf/NotoSerifTamil-Regular.ttf",
+      "source_sha256": "8a8cb015a3afec2998e01aabcb42fb365994132d95dbc2150208b4fefd8dc2e4",
+      "subset": null,
+      "sha256": "8a8cb015a3afec2998e01aabcb42fb365994132d95dbc2150208b4fefd8dc2e4",
+      "codepoints": 147,
+      "local": [
+        "Noto Serif Tamil Regular",
+        "NotoSerifTamil-Regular"
+      ]
+    },
+    {
+      "family": "Noto Serif Thai",
+      "file": "NotoSerifThai-Regular.ttf",
+      "serves": [
+        "thai"
+      ],
+      "version": "Version 2.002",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSerifThai/hinted/ttf/NotoSerifThai-Regular.ttf",
+      "source_sha256": "747b5bb1fdd329850ddd3218d872a3d2a96ab0dd544f51e5300c6d1b12071b62",
+      "subset": null,
+      "sha256": "747b5bb1fdd329850ddd3218d872a3d2a96ab0dd544f51e5300c6d1b12071b62",
+      "codepoints": 101,
+      "local": [
+        "Noto Serif Thai Regular",
+        "NotoSerifThai-Regular"
+      ]
+    },
+    {
+      "family": "Noto Serif Tibetan",
+      "file": "NotoSerifTibetan-Regular.ttf",
+      "serves": [
+        "tibetan"
+      ],
+      "version": "Version 2.103",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tibetan)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSerifTibetan/hinted/ttf/NotoSerifTibetan-Regular.ttf",
+      "source_sha256": "ee97bf3dc56e813651db734c9f35f8f1d41e7e31acf5f7d893e64ad22b292446",
+      "subset": null,
+      "sha256": "ee97bf3dc56e813651db734c9f35f8f1d41e7e31acf5f7d893e64ad22b292446",
+      "codepoints": 223,
+      "local": [
+        "Noto Serif Tibetan Regular",
+        "NotoSerifTibetan-Regular"
+      ]
+    },
+    {
+      "family": "Noto Serif Ethiopic",
+      "file": "NotoSerifEthiopic-Regular.ttf",
+      "serves": [
+        "ethiopic"
+      ],
+      "version": "Version 2.102",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/ethiopic)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSerifEthiopic/hinted/ttf/NotoSerifEthiopic-Regular.ttf",
+      "source_sha256": "4d14f10b7436e762d41ddd9486acdc708744bf377a575d855b81b847b9590779",
+      "subset": null,
+      "sha256": "4d14f10b7436e762d41ddd9486acdc708744bf377a575d855b81b847b9590779",
+      "codepoints": 533,
+      "local": [
+        "Noto Serif Ethiopic Regular",
+        "NotoSerifEthiopic-Regular"
+      ]
+    },
+    {
+      "family": "Noto Serif Georgian",
+      "file": "NotoSerifGeorgian-Regular.ttf",
+      "serves": [
+        "georgian"
+      ],
+      "version": "Version 2.003",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/georgian)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSerifGeorgian/hinted/ttf/NotoSerifGeorgian-Regular.ttf",
+      "source_sha256": "e222862f34ad05bdf950de1049abf6149d250b9e27c1cc482dd645412afb64ff",
+      "subset": null,
+      "sha256": "e222862f34ad05bdf950de1049abf6149d250b9e27c1cc482dd645412afb64ff",
+      "codepoints": 186,
+      "local": [
+        "Noto Serif Georgian Regular",
+        "NotoSerifGeorgian-Regular"
+      ]
+    },
+    {
+      "family": "Noto Serif Armenian",
+      "file": "NotoSerifArmenian-Regular.ttf",
+      "serves": [
+        "armenian"
+      ],
+      "version": "Version 2.008",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/armenian)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSerifArmenian/hinted/ttf/NotoSerifArmenian-Regular.ttf",
+      "source_sha256": "6dc71b17c55d398c7cc88edeec527292ba1e0573b033ac2136c636ab36c27d76",
+      "subset": null,
+      "sha256": "6dc71b17c55d398c7cc88edeec527292ba1e0573b033ac2136c636ab36c27d76",
+      "codepoints": 105,
+      "local": [
+        "Noto Serif Armenian Regular",
+        "NotoSerifArmenian-Regular"
+      ]
+    },
+    {
+      "family": "Noto Sans Cherokee",
+      "file": "NotoSansCherokee-Regular.ttf",
+      "serves": [
+        "cherokee"
+      ],
+      "version": "Version 2.001",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/cherokee)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansCherokee/hinted/ttf/NotoSansCherokee-Regular.ttf",
+      "source_sha256": "c052352137ae8d283840a0e2991a675d47859d8fdbae5726d373d4f0d97a8c87",
+      "subset": null,
+      "sha256": "c052352137ae8d283840a0e2991a675d47859d8fdbae5726d373d4f0d97a8c87",
+      "codepoints": 186,
+      "local": [
+        "Noto Sans Cherokee Regular",
+        "NotoSansCherokee-Regular"
+      ]
+    },
+    {
+      "family": "Noto Sans Phoenician",
+      "file": "NotoSansPhoenician-Regular.ttf",
+      "serves": [
+        "phoenician"
+      ],
+      "version": "Version 2.001",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/phoenician)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansPhoenician/hinted/ttf/NotoSansPhoenician-Regular.ttf",
+      "source_sha256": "b878beb30d6cbd45eb3966e8409caa746ae1987c5fa9856d8e51a7ae36e82d80",
+      "subset": null,
+      "sha256": "b878beb30d6cbd45eb3966e8409caa746ae1987c5fa9856d8e51a7ae36e82d80",
+      "codepoints": 33,
+      "local": [
+        "Noto Sans Phoenician Regular",
+        "NotoSansPhoenician-Regular"
+      ]
+    },
+    {
+      "family": "Noto Sans Runic",
+      "file": "NotoSansRunic-Regular.ttf",
+      "serves": [
+        "runic"
+      ],
+      "version": "Version 2.002",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/runic)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansRunic/hinted/ttf/NotoSansRunic-Regular.ttf",
+      "source_sha256": "c43f941ef6c8a4f8217e7ffb332fce74f760140a7fd5919f86347e5e2a10b5c9",
+      "subset": null,
+      "sha256": "c43f941ef6c8a4f8217e7ffb332fce74f760140a7fd5919f86347e5e2a10b5c9",
+      "codepoints": 95,
+      "local": [
+        "Noto Sans Runic Regular",
+        "NotoSansRunic-Regular"
+      ]
+    },
+    {
+      "family": "Noto Sans Ogham",
+      "file": "NotoSansOgham-Regular.ttf",
+      "serves": [
+        "ogham"
+      ],
+      "version": "Version 2.001",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/ogham)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansOgham/hinted/ttf/NotoSansOgham-Regular.ttf",
+      "source_sha256": "5b3705f2dbc34a493eaa968af282456f319dd74cd230a61614d5b7f6baa31121",
+      "subset": null,
+      "sha256": "5b3705f2dbc34a493eaa968af282456f319dd74cd230a61614d5b7f6baa31121",
+      "codepoints": 33,
+      "local": [
+        "Noto Sans Ogham Regular",
+        "NotoSansOgham-Regular"
+      ]
+    },
+    {
+      "family": "Noto Sans Coptic",
+      "file": "NotoSansCoptic-Regular.ttf",
+      "serves": [
+        "coptic"
+      ],
+      "version": "Version 2.004",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/coptic)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansCoptic/hinted/ttf/NotoSansCoptic-Regular.ttf",
+      "source_sha256": "e70bd535d7e6cdf2346eab36ea76441059b18ee14d3243e85240b5e65eb0ad45",
+      "subset": null,
+      "sha256": "e70bd535d7e6cdf2346eab36ea76441059b18ee14d3243e85240b5e65eb0ad45",
+      "codepoints": 204,
+      "local": [
+        "Noto Sans Coptic Regular",
+        "NotoSansCoptic-Regular"
+      ]
+    },
+    {
+      "family": "Noto Sans Tifinagh",
+      "file": "NotoSansTifinagh-Regular.ttf",
+      "serves": [
+        "tifinagh"
+      ],
+      "version": "Version 2.006",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tifinagh)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansTifinagh/hinted/ttf/NotoSansTifinagh-Regular.ttf",
+      "source_sha256": "8058054786bc572007193988654d1ded342bc2538c2d91c50d1a7238ea1a99cc",
+      "subset": null,
+      "sha256": "8058054786bc572007193988654d1ded342bc2538c2d91c50d1a7238ea1a99cc",
+      "codepoints": 76,
+      "local": [
+        "Noto Sans Tifinagh Regular",
+        "NotoSansTifinagh-Regular"
+      ]
+    },
+    {
+      "family": "Noto Serif CJK JP",
+      "file": "NotoSerifCJKjp-Subset.otf",
+      "serves": [
+        "han",
+        "kana"
+      ],
+      "version": "Version 2.003",
+      "copyright": "© 2017-2024 Adobe (http://www.adobe.com/).",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL-CJK.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/SubsetOTF/JP/NotoSerifJP-Regular.otf",
+      "source_sha256": "2c9a12dbd4f2408c4610c7ee84a108b62d7236c3775baed618c64d9cb44b2f04",
+      "subset": "CJK characters in the data files and on the generated pages, plus the whole Kangxi radical, CJK radical supplement, CJK symbol and punctuation, kana, half/full-width and Hangul jamo blocks and the quotation marks, dashes and ellipsis; no Hangul (the Korean face draws it)",
+      "sha256": "4ee2539c33498c855dc3aa5bef10d41d26e63ed2f03748481bcab4eacc05ee94",
+      "codepoints": 1265,
+      "local": [
+        "Noto Serif JP",
+        "NotoSerifJP-Regular"
+      ]
+    },
+    {
+      "family": "Noto Serif CJK SC",
+      "file": "NotoSerifCJKsc-Subset.otf",
+      "serves": [
+        "han"
+      ],
+      "version": "Version 2.003",
+      "copyright": "© 2017-2024 Adobe (http://www.adobe.com/).",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL-CJK.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/SubsetOTF/SC/NotoSerifSC-Regular.otf",
+      "source_sha256": "e8f396decc1f0963a016a989c3d8852e863d1350996f573860a80767c83a1cd3",
+      "subset": "CJK characters in the data files and on the generated pages, plus the whole Kangxi radical, CJK radical supplement, CJK symbol and punctuation, kana, half/full-width and Hangul jamo blocks and the quotation marks, dashes and ellipsis; no Hangul (the Korean face draws it)",
+      "sha256": "a6c3dd7c31ba6aefb5fa24f4e00b2eda0456757458ec296a2e6ef0256b2090f3",
+      "codepoints": 1291,
+      "local": [
+        "Noto Serif SC",
+        "NotoSerifSC-Regular"
+      ]
+    },
+    {
+      "family": "Noto Serif CJK KR",
+      "file": "NotoSerifCJKkr-Subset.otf",
+      "serves": [
+        "hangul",
+        "han"
+      ],
+      "version": "Version 2.003",
+      "copyright": "© 2017-2024 Adobe (http://www.adobe.com/).",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL-CJK.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/SubsetOTF/KR/NotoSerifKR-Regular.otf",
+      "source_sha256": "5ea012e15cb7eacc1f680aee1703f3b164791b1443ea3e52b65080cca5d179cf",
+      "subset": "CJK characters in the data files and on the generated pages, plus the whole Kangxi radical, CJK radical supplement, CJK symbol and punctuation, kana, half/full-width and Hangul jamo blocks and the quotation marks, dashes and ellipsis",
+      "sha256": "db0c900cb9316f6e1a9403005b93da1abf7aec2994a086695e1af650c662f69c",
+      "codepoints": 1740,
+      "local": [
+        "Noto Serif KR",
+        "NotoSerifKR-Regular"
+      ]
+    },
+    {
+      "family": "Noto Sans Math",
+      "file": "NotoSansMath-Regular.ttf",
+      "serves": [
+        "symbols"
+      ],
+      "version": "Version 3.000",
+      "copyright": "Copyright 2022 Google LLC. All Rights Reserved.",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansMath/hinted/ttf/NotoSansMath-Regular.ttf",
+      "source_sha256": "d51afd5739c7ba6c44fcab35a88160e25dfb69a2d4ad0bd99533f8d894af1f96",
+      "subset": null,
+      "sha256": "d51afd5739c7ba6c44fcab35a88160e25dfb69a2d4ad0bd99533f8d894af1f96",
+      "codepoints": 2919,
+      "local": [
+        "Noto Sans Math Regular",
+        "NotoSansMath-Regular"
+      ]
+    },
+    {
+      "family": "Noto Sans Symbols 2",
+      "file": "NotoSansSymbols2-Regular.ttf",
+      "serves": [
+        "symbols"
+      ],
+      "version": "Version 2.008",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/symbols)",
+      "licence": "OFL-1.1",
+      "licence_file": "OFL.txt",
+      "source": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansSymbols2/hinted/ttf/NotoSansSymbols2-Regular.ttf",
+      "source_sha256": "c4a0a80f0041ce4be81e2478faad22776d23edb98ae3f0d19bd37044820ecf9d",
+      "subset": null,
+      "sha256": "c4a0a80f0041ce4be81e2478faad22776d23edb98ae3f0d19bd37044820ecf9d",
+      "codepoints": 2641,
+      "local": [
+        "Noto Sans Symbols 2 Regular",
+        "NotoSansSymbols2-Regular"
+      ]
+    }
+  ]
+}

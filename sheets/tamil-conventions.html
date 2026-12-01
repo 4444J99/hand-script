@@ -1,8 +1,31 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Tamil numerals, punctuation and dates</title><style>
+<html lang="en"><head><meta charset="utf-8"><title>Tamil numerals, punctuation and dates</title><style>@font-face { font-family: 'Noto Serif'; src: url('fonts/NotoSerif-Regular.ttf') format('truetype'), local('Noto Serif Regular'), local('NotoSerif-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Naskh Arabic'; src: url('fonts/NotoNaskhArabic-Regular.ttf') format('truetype'), local('Noto Naskh Arabic Regular'), local('NotoNaskhArabic-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Serif Hebrew'; src: url('fonts/NotoSerifHebrew-Regular.ttf') format('truetype'), local('Noto Serif Hebrew Regular'), local('NotoSerifHebrew-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Sans Syriac'; src: url('fonts/NotoSansSyriac-Regular.ttf') format('truetype'), local('Noto Sans Syriac Regular'), local('NotoSansSyriac-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Serif Devanagari'; src: url('fonts/NotoSerifDevanagari-Regular.ttf') format('truetype'), local('Noto Serif Devanagari Regular'), local('NotoSerifDevanagari-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Serif Bengali'; src: url('fonts/NotoSerifBengali-Regular.ttf') format('truetype'), local('Noto Serif Bengali Regular'), local('NotoSerifBengali-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Serif Tamil'; src: url('fonts/NotoSerifTamil-Regular.ttf') format('truetype'), local('Noto Serif Tamil Regular'), local('NotoSerifTamil-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Serif Thai'; src: url('fonts/NotoSerifThai-Regular.ttf') format('truetype'), local('Noto Serif Thai Regular'), local('NotoSerifThai-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Serif Tibetan'; src: url('fonts/NotoSerifTibetan-Regular.ttf') format('truetype'), local('Noto Serif Tibetan Regular'), local('NotoSerifTibetan-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Serif Ethiopic'; src: url('fonts/NotoSerifEthiopic-Regular.ttf') format('truetype'), local('Noto Serif Ethiopic Regular'), local('NotoSerifEthiopic-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Serif Georgian'; src: url('fonts/NotoSerifGeorgian-Regular.ttf') format('truetype'), local('Noto Serif Georgian Regular'), local('NotoSerifGeorgian-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Serif Armenian'; src: url('fonts/NotoSerifArmenian-Regular.ttf') format('truetype'), local('Noto Serif Armenian Regular'), local('NotoSerifArmenian-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Sans Cherokee'; src: url('fonts/NotoSansCherokee-Regular.ttf') format('truetype'), local('Noto Sans Cherokee Regular'), local('NotoSansCherokee-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Sans Phoenician'; src: url('fonts/NotoSansPhoenician-Regular.ttf') format('truetype'), local('Noto Sans Phoenician Regular'), local('NotoSansPhoenician-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Sans Runic'; src: url('fonts/NotoSansRunic-Regular.ttf') format('truetype'), local('Noto Sans Runic Regular'), local('NotoSansRunic-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Sans Ogham'; src: url('fonts/NotoSansOgham-Regular.ttf') format('truetype'), local('Noto Sans Ogham Regular'), local('NotoSansOgham-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Sans Coptic'; src: url('fonts/NotoSansCoptic-Regular.ttf') format('truetype'), local('Noto Sans Coptic Regular'), local('NotoSansCoptic-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Sans Tifinagh'; src: url('fonts/NotoSansTifinagh-Regular.ttf') format('truetype'), local('Noto Sans Tifinagh Regular'), local('NotoSansTifinagh-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Serif CJK JP'; src: url('fonts/NotoSerifCJKjp-Subset.otf') format('opentype'), local('Noto Serif JP'), local('NotoSerifJP-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Serif CJK SC'; src: url('fonts/NotoSerifCJKsc-Subset.otf') format('opentype'), local('Noto Serif SC'), local('NotoSerifSC-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Serif CJK KR'; src: url('fonts/NotoSerifCJKkr-Subset.otf') format('opentype'), local('Noto Serif KR'), local('NotoSerifKR-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Sans Math'; src: url('fonts/NotoSansMath-Regular.ttf') format('truetype'), local('Noto Sans Math Regular'), local('NotoSansMath-Regular'); font-display: block; }
+@font-face { font-family: 'Noto Sans Symbols 2'; src: url('fonts/NotoSansSymbols2-Regular.ttf') format('truetype'), local('Noto Sans Symbols 2 Regular'), local('NotoSansSymbols2-Regular'); font-display: block; }
+
 @page { size: A4; margin: 12mm; }
 * { box-sizing: border-box; }
-body { font-family: Helvetica, Arial, 'Noto Serif','Noto Naskh Arabic','Noto Serif Hebrew','Noto Sans Syriac','Noto Serif Devanagari','Noto Serif Bengali','Noto Serif Tamil','Noto Serif Thai','Noto Serif Tibetan','Noto Serif Ethiopic','Noto Serif Georgian','Noto Serif Armenian','Noto Sans Cherokee','Noto Sans Phoenician','Noto Sans Runic','Noto Sans Ogham','Noto Sans Coptic','Noto Serif CJK JP','Noto Serif CJK SC','Noto Serif CJK KR', sans-serif; color: #222; margin: 0; }
+body { font-family: Helvetica, Arial, 'Noto Serif','Noto Naskh Arabic','Noto Serif Hebrew','Noto Sans Syriac','Noto Serif Devanagari','Noto Serif Bengali','Noto Serif Tamil','Noto Serif Thai','Noto Serif Tibetan','Noto Serif Ethiopic','Noto Serif Georgian','Noto Serif Armenian','Noto Sans Cherokee','Noto Sans Phoenician','Noto Sans Runic','Noto Sans Ogham','Noto Sans Coptic','Noto Sans Tifinagh','Noto Serif CJK JP','Noto Serif CJK SC','Noto Serif CJK KR','Noto Sans Math','Noto Sans Symbols 2', sans-serif; color: #222; margin: 0; }
 h1 { font-size: 16pt; margin: 0 0 2mm; }
 .sub { font-size: 9pt; color: #666; margin-bottom: 4mm; }
 .row { display: flex; align-items: center; border-bottom: 0.2mm solid #ddd;
