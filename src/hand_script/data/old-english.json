@@ -7,6 +7,7 @@
   "reason": "Beowulf and Caedmon's Hymn in the insular hand: the Latin letters plus four that Latin lacks (æ, ð, þ, ƿ) and the insular g (ᵹ). Not Middle English; that stays in 4444J99/chaucer.",
   "translit_system": "Editorial practice of modern editions (e.g. Mitchell and Robinson, A Guide to Old English, 8th ed., 2012): letters as written, with wynn printed w and insular g printed g",
   "word_division": "space",
+  "stroke_source": "the broad-pen ductus of Edward Johnston, Writing & Illuminating, & Lettering (London: John Hogg, 1906), as recorded for the Carolingian and uncial hands in hands.json (stems before bowls and arches, each bowl or arch branching from its stem, round strokes anticlockwise from the top, top strokes and crossbars last), applied to the insular minuscule letter forms of Michelle P. Brown, A Guide to Western Historical Scripts from Antiquity to 1600 (London: British Library, 1990): round a and round-backed d, long-stemmed insular f, r and s, the c-shaped t, and the borrowed þ and ƿ",
   "copy_lines": [
     {
       "source": "Beowulf 1",
@@ -112,6 +113,10 @@
       "sound": "/ɑ/ short, /ɑː/ long (ā)",
       "translit": "a",
       "formation": "Latin a in the insular minuscule of Anglo-Saxon scribes.",
+      "stroke_paths": [
+        "M60 46 Q50 38 42 42 Q32 50 36 62 Q40 72 50 72 Q58 70 62 56",
+        "M62 40 L62 72"
+      ],
       "practice": [
         "A",
         "a"
@@ -124,6 +129,11 @@
       "sound": "/æ/ as in cat",
       "translit": "æ",
       "formation": "Ligature of a and e written as one letter; named æsc after the rune ᚫ.",
+      "stroke_paths": [
+        "M48 46 Q40 38 34 44 Q26 54 30 64 Q34 72 42 72 Q48 70 50 58",
+        "M50 40 L50 64 Q52 72 62 72 Q68 72 74 66",
+        "M50 50 Q58 38 68 42 Q74 50 62 56 L50 56"
+      ],
       "practice": [
         "Æ",
         "æ"
@@ -136,6 +146,10 @@
       "sound": "/b/",
       "translit": "b",
       "formation": "Latin b in insular minuscule: a tall stem with a bowl on the right.",
+      "stroke_paths": [
+        "M38 12 L38 72",
+        "M38 44 Q44 38 52 40 Q64 42 64 56 Q64 72 50 72 L38 72"
+      ],
       "practice": [
         "B",
         "b"
@@ -148,6 +162,10 @@
       "sound": "/k/, or /tʃ/ next to front vowels (cild = child)",
       "translit": "c",
       "formation": "Latin c in insular minuscule: a single open curve.",
+      "stroke_paths": [
+        "M58 40 Q38 40 36 56 Q36 72 50 72 Q58 72 62 66",
+        "M56 40 L64 44"
+      ],
       "practice": [
         "C",
         "c"
@@ -160,6 +178,10 @@
       "sound": "/d/",
       "translit": "d",
       "formation": "Latin d in insular minuscule, usually round-backed: a bowl whose stem curves back to the left (ꝺ).",
+      "stroke_paths": [
+        "M58 40 Q38 40 36 56 Q36 72 50 72 Q58 72 62 66",
+        "M40 16 Q60 20 62 44 L62 66 Q60 72 52 72"
+      ],
       "practice": [
         "D",
         "d"
@@ -172,6 +194,11 @@
       "sound": "/θ/ or /ð/ (th); same sound as thorn",
       "translit": "ð",
       "formation": "A round-backed d (ꝺ) with a stroke through its ascender; borrowed from Irish practice.",
+      "stroke_paths": [
+        "M58 40 Q38 40 36 56 Q36 72 50 72 Q58 72 62 66",
+        "M40 16 Q60 20 62 44 L62 66 Q60 72 52 72",
+        "M40 26 L60 22"
+      ],
       "practice": [
         "Ð",
         "ð"
@@ -184,6 +211,10 @@
       "sound": "/e/",
       "translit": "e",
       "formation": "Latin e in insular minuscule: a curve closed by a small loop at the top.",
+      "stroke_paths": [
+        "M58 40 Q38 40 36 56 Q36 72 50 72 Q58 72 62 66",
+        "M56 40 Q64 42 62 50 Q58 56 46 56"
+      ],
       "practice": [
         "E",
         "e"
@@ -196,6 +227,11 @@
       "sound": "/f/, /v/ between vowels",
       "translit": "f",
       "formation": "Insular f (ꝼ): the stem descends below the line and the crossbar lies on the line.",
+      "stroke_paths": [
+        "M44 40 L44 88",
+        "M44 40 Q54 38 62 42",
+        "M34 70 L58 70"
+      ],
       "practice": [
         "F",
         "f"
@@ -208,6 +244,10 @@
       "sound": "/g/ before back vowels",
       "translit": "g",
       "formation": "Carolingian g, with a closed bowl above a looped tail; late Anglo-Saxon scribes used it for Latin and ᵹ for English.",
+      "stroke_paths": [
+        "M58 42 Q50 38 42 42 Q36 50 42 58 Q50 62 58 56 Q62 48 58 42",
+        "M58 52 Q62 64 52 72 Q36 76 36 86 Q38 94 52 94 Q64 92 62 84"
+      ],
       "practice": [
         "G",
         "g"
@@ -220,6 +260,10 @@
       "sound": "/g/, /j/, /ɣ/; the Old English scribe's usual g",
       "translit": "g",
       "formation": "Insular g: a flat top stroke over a hooked tail; Middle English yogh ȝ grew from it.",
+      "stroke_paths": [
+        "M34 40 L64 40",
+        "M42 40 Q42 56 52 60 Q62 66 58 80 Q52 92 38 88"
+      ],
       "practice": [
         "Ᵹ",
         "ᵹ"
@@ -232,6 +276,10 @@
       "sound": "/h/, /x/ after a vowel",
       "translit": "h",
       "formation": "Latin h in insular minuscule: a tall stem with an arch on the right.",
+      "stroke_paths": [
+        "M36 12 L36 72",
+        "M36 44 Q44 38 52 40 Q62 42 62 54 L62 72"
+      ],
       "practice": [
         "H",
         "h"
@@ -244,6 +292,9 @@
       "sound": "/i/",
       "translit": "i",
       "formation": "Latin i in insular minuscule: a short minim, usually written without a dot.",
+      "stroke_paths": [
+        "M48 40 L48 68 Q50 73 56 70"
+      ],
       "practice": [
         "I",
         "i"
@@ -256,6 +307,9 @@
       "sound": "/l/",
       "translit": "l",
       "formation": "Latin l in insular minuscule: a single tall stem.",
+      "stroke_paths": [
+        "M46 12 L46 68 Q48 73 56 70"
+      ],
       "practice": [
         "L",
         "l"
@@ -268,6 +322,11 @@
       "sound": "/m/",
       "translit": "m",
       "formation": "Latin m in insular minuscule: three minims joined by arches.",
+      "stroke_paths": [
+        "M28 40 L28 72",
+        "M28 44 Q34 38 40 40 Q48 42 48 54 L48 72",
+        "M48 44 Q54 38 60 40 Q68 42 68 54 L68 72"
+      ],
       "practice": [
         "M",
         "m"
@@ -280,6 +339,10 @@
       "sound": "/n/",
       "translit": "n",
       "formation": "Latin n in insular minuscule: two minims joined by an arch.",
+      "stroke_paths": [
+        "M36 40 L36 72",
+        "M36 44 Q44 38 52 40 Q62 42 62 54 L62 72"
+      ],
       "practice": [
         "N",
         "n"
@@ -292,6 +355,10 @@
       "sound": "/o/",
       "translit": "o",
       "formation": "Latin o in insular minuscule: a round closed bowl.",
+      "stroke_paths": [
+        "M52 40 Q36 40 36 56 Q36 72 50 72",
+        "M52 40 Q64 42 64 56 Q64 72 50 72"
+      ],
       "practice": [
         "O",
         "o"
@@ -304,6 +371,10 @@
       "sound": "/p/",
       "translit": "p",
       "formation": "Latin p in insular minuscule: a descending stem with a round bowl (compare the pointed bowl of ƿ).",
+      "stroke_paths": [
+        "M38 40 L38 92",
+        "M38 44 Q44 38 52 40 Q64 42 64 56 Q64 72 50 72 L38 72"
+      ],
       "practice": [
         "P",
         "p"
@@ -316,6 +387,10 @@
       "sound": "/r/ (trilled)",
       "translit": "r",
       "formation": "Insular r (ꞃ): the stem descends below the line, with a shoulder on the right.",
+      "stroke_paths": [
+        "M40 40 L40 90",
+        "M40 44 Q50 38 58 42 Q62 48 60 60 Q64 70 70 72"
+      ],
       "practice": [
         "R",
         "r"
@@ -328,6 +403,10 @@
       "sound": "/s/, /z/ between vowels",
       "translit": "s",
       "formation": "Insular s (ꞅ): a long form descending below the line, unlike the round s of print.",
+      "stroke_paths": [
+        "M42 40 L42 90",
+        "M42 44 Q52 34 62 42 Q66 50 58 56"
+      ],
       "practice": [
         "S",
         "s"
@@ -340,6 +419,10 @@
       "sound": "/t/",
       "translit": "t",
       "formation": "Insular t (ꞇ): a crossbar over a short curved stem that does not rise above it.",
+      "stroke_paths": [
+        "M50 40 Q40 46 40 58 Q40 72 52 72 Q58 72 62 66",
+        "M32 40 L64 40"
+      ],
       "practice": [
         "T",
         "t"
@@ -352,6 +435,10 @@
       "sound": "/θ/ or /ð/ (th); runic in origin",
       "translit": "þ",
       "formation": "Borrowed from the rune thorn ᚦ: a stem rising above the line and descending below it, with a bowl on the right.",
+      "stroke_paths": [
+        "M38 12 L38 92",
+        "M38 42 Q46 38 54 40 Q64 44 64 54 Q62 66 50 66 L38 66"
+      ],
       "practice": [
         "Þ",
         "þ"
@@ -364,6 +451,10 @@
       "sound": "/u/",
       "translit": "u",
       "formation": "Latin u in insular minuscule: two minims joined at the foot.",
+      "stroke_paths": [
+        "M36 40 L36 62 Q38 72 48 72 Q58 70 62 60",
+        "M62 40 L62 72"
+      ],
       "practice": [
         "U",
         "u"
@@ -376,6 +467,10 @@
       "sound": "/w/; runic in origin, looks like p",
       "translit": "w",
       "formation": "Borrowed from the rune wynn ᚹ: a descending stem with a pointed, triangular bowl (compare the round bowl of p).",
+      "stroke_paths": [
+        "M38 36 L38 92",
+        "M38 42 Q54 42 62 48 L38 68"
+      ],
       "practice": [
         "Ƿ",
         "ƿ"
@@ -388,6 +483,10 @@
       "sound": "/ks/",
       "translit": "x",
       "formation": "Latin x in insular minuscule: two crossing strokes, one often descending below the line.",
+      "stroke_paths": [
+        "M36 40 L64 72",
+        "M64 40 L36 90"
+      ],
       "practice": [
         "X",
         "x"
@@ -400,6 +499,10 @@
       "sound": "/y/ (rounded i, as French u)",
       "translit": "y",
       "formation": "Latin y in insular minuscule, often written with a dot above it.",
+      "stroke_paths": [
+        "M36 40 L50 72",
+        "M64 40 L42 92"
+      ],
       "practice": [
         "Y",
         "y"

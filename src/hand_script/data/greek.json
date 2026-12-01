@@ -7,6 +7,7 @@
  "reason": "Homer (Iliad, Odyssey): names, epithets, repeated phrases",
  "translit_system": "ALA-LC Romanization Tables: Greek (ancient and medieval), Library of Congress",
  "word_division": "space",
+ "stroke_source": "the lowercase handwriting taught in Greek primary schools (Ministry of Education first-grade primer, Γλώσσα Α΄ Δημοτικού, 2006): each letter starts at its top, most are written without a pen lift, round letters and bowls run anticlockwise from the top right (σ ends in its bar, drawn to the right), stems run top to bottom and bars left to right; a bowl or arch on the right of a stem (β η μ ρ) branches from the stem after it is drawn; the bar of τ comes before its stem, as the bar of π is drawn with its right leg after the left one; the stems of φ and ψ come after the bowl and the cup",
  "marks": [
   {
    "char": "̓",
@@ -45,6 +46,9 @@
    "sound": "a",
    "translit": "a",
    "formation": "From Phoenician 𐤀 ʾālep; the consonant sign was reused for the vowel a.",
+   "stroke_paths": [
+    "M60 44 Q50 36 40 44 Q32 56 38 68 Q46 76 54 66 Q60 56 63 40 L64 64 Q66 72 72 70"
+   ],
    "practice": [
     "Α",
     "α"
@@ -57,6 +61,10 @@
    "sound": "b",
    "translit": "b",
    "formation": "From Phoenician 𐤁 bēt.",
+   "stroke_paths": [
+    "M38 26 L38 92",
+    "M38 26 Q40 12 50 12 Q62 14 60 26 Q58 38 46 40 Q64 42 64 56 Q64 72 50 72 Q42 72 38 66"
+   ],
    "practice": [
     "Β",
     "β"
@@ -69,6 +77,9 @@
    "sound": "g",
    "translit": "g",
    "formation": "From Phoenician 𐤂 gīml.",
+   "stroke_paths": [
+    "M30 42 Q40 38 46 54 L50 76 Q52 92 46 92 Q40 92 46 78 L64 40"
+   ],
    "practice": [
     "Γ",
     "γ"
@@ -81,6 +92,9 @@
    "sound": "d",
    "translit": "d",
    "formation": "From Phoenician 𐤃 dālet.",
+   "stroke_paths": [
+    "M62 16 Q54 10 44 14 Q36 20 46 30 Q62 40 62 56 Q62 72 50 72 Q36 72 36 56 Q36 42 52 36"
+   ],
    "practice": [
     "Δ",
     "δ"
@@ -93,6 +107,9 @@
    "sound": "e (short)",
    "translit": "e",
    "formation": "From Phoenician 𐤄 hē; the consonant sign was reused for the vowel e.",
+   "stroke_paths": [
+    "M60 44 Q52 38 44 40 Q36 44 40 52 Q44 56 52 56 Q40 56 38 64 Q38 72 50 72 Q58 72 62 66"
+   ],
    "practice": [
     "Ε",
     "ε"
@@ -105,6 +122,9 @@
    "sound": "z / zd",
    "translit": "z",
    "formation": "From Phoenician 𐤆 zayin.",
+   "stroke_paths": [
+    "M44 14 Q50 18 60 16 Q40 30 36 50 Q34 70 50 72 Q60 74 58 84 Q56 92 50 92"
+   ],
    "practice": [
     "Ζ",
     "ζ"
@@ -117,6 +137,10 @@
    "sound": "e (long)",
    "translit": "ē",
    "formation": "From Phoenician 𐤇 ḥēt; in Ionic the sign was reused for long ē.",
+   "stroke_paths": [
+    "M34 40 L34 72",
+    "M34 54 Q40 40 50 40 Q62 40 62 52 L62 92"
+   ],
    "practice": [
     "Η",
     "η"
@@ -129,6 +153,10 @@
    "sound": "th",
    "translit": "th",
    "formation": "From Phoenician 𐤈 ṭēt.",
+   "stroke_paths": [
+    "M50 12 Q36 14 36 42 Q36 72 50 72 Q64 72 64 42 Q64 12 50 12",
+    "M38 42 L62 42"
+   ],
    "practice": [
     "Θ",
     "θ"
@@ -141,6 +169,9 @@
    "sound": "i",
    "translit": "i",
    "formation": "From Phoenician 𐤉 yōd; the consonant sign was reused for the vowel i.",
+   "stroke_paths": [
+    "M46 40 L46 66 Q48 72 56 70"
+   ],
    "practice": [
     "Ι",
     "ι"
@@ -153,6 +184,10 @@
    "sound": "k",
    "translit": "k",
    "formation": "From Phoenician 𐤊 kap.",
+   "stroke_paths": [
+    "M38 40 L38 72",
+    "M62 40 L38 58 L62 72"
+   ],
    "practice": [
     "Κ",
     "κ"
@@ -165,6 +200,10 @@
    "sound": "l",
    "translit": "l",
    "formation": "From Phoenician 𐤋 lāmed.",
+   "stroke_paths": [
+    "M36 12 L64 72",
+    "M50 42 L36 72"
+   ],
    "practice": [
     "Λ",
     "λ"
@@ -177,6 +216,10 @@
    "sound": "m",
    "translit": "m",
    "formation": "From Phoenician 𐤌 mēm.",
+   "stroke_paths": [
+    "M36 40 L36 92",
+    "M36 62 Q38 72 47 72 Q58 70 60 40 L60 66 Q62 72 68 70"
+   ],
    "practice": [
     "Μ",
     "μ"
@@ -189,6 +232,9 @@
    "sound": "n",
    "translit": "n",
    "formation": "From Phoenician 𐤍 nūn.",
+   "stroke_paths": [
+    "M34 40 Q40 52 46 72 Q60 56 64 40"
+   ],
    "practice": [
     "Ν",
     "ν"
@@ -201,6 +247,9 @@
    "sound": "x",
    "translit": "x",
    "formation": "From Phoenician 𐤎 sāmek, taken for the cluster ks.",
+   "stroke_paths": [
+    "M44 14 Q52 18 60 14 Q44 18 42 26 Q42 36 54 36 Q36 40 38 54 Q40 70 54 72 Q62 76 58 84 Q56 92 50 92"
+   ],
    "practice": [
     "Ξ",
     "ξ"
@@ -213,6 +262,9 @@
    "sound": "o (short)",
    "translit": "o",
    "formation": "From Phoenician 𐤏 ʿayin; the consonant sign was reused for the vowel o.",
+   "stroke_paths": [
+    "M50 40 Q36 40 36 56 Q36 72 50 72 Q64 72 64 56 Q64 40 50 40"
+   ],
    "practice": [
     "Ο",
     "ο"
@@ -225,6 +277,10 @@
    "sound": "p",
    "translit": "p",
    "formation": "From Phoenician 𐤐 pē.",
+   "stroke_paths": [
+    "M38 40 L38 72",
+    "M38 40 L62 40 L62 68 Q64 73 70 70"
+   ],
    "practice": [
     "Π",
     "π"
@@ -237,6 +293,10 @@
    "sound": "r",
    "translit": "r (rh at the start of a word)",
    "formation": "From Phoenician 𐤓 rēš.",
+   "stroke_paths": [
+    "M38 48 L38 92",
+    "M38 52 Q40 40 50 40 Q64 40 64 56 Q64 72 50 72 Q42 72 38 66"
+   ],
    "practice": [
     "Ρ",
     "ρ"
@@ -249,6 +309,9 @@
    "sound": "s (ς at word end)",
    "translit": "s",
    "formation": "From Phoenician 𐤔 šīn.",
+   "stroke_paths": [
+    "M52 40 Q36 40 36 56 Q36 72 50 72 Q64 72 64 56 Q64 42 52 40 L68 40"
+   ],
    "practice": [
     "Σ",
     "σ",
@@ -262,6 +325,10 @@
    "sound": "t",
    "translit": "t",
    "formation": "From Phoenician 𐤕 tāw.",
+   "stroke_paths": [
+    "M34 40 L64 40",
+    "M48 40 L48 66 Q50 72 58 70"
+   ],
    "practice": [
     "Τ",
     "τ"
@@ -274,6 +341,9 @@
    "sound": "u / y",
    "translit": "y (u in diphthongs)",
    "formation": "From Phoenician 𐤅 wāw, a Greek development of the same letter as the obsolete digamma Ϝ.",
+   "stroke_paths": [
+    "M34 40 Q36 46 36 56 Q36 72 50 72 Q64 72 64 52 Q64 44 60 40"
+   ],
    "practice": [
     "Υ",
     "υ"
@@ -286,6 +356,10 @@
    "sound": "ph",
    "translit": "ph",
    "formation": "A Greek addition with no Phoenician model (origin disputed), placed after Υ.",
+   "stroke_paths": [
+    "M50 40 Q34 40 34 56 Q34 72 50 72 Q66 72 66 56 Q66 40 50 40",
+    "M50 24 L50 92"
+   ],
    "practice": [
     "Φ",
     "φ"
@@ -298,6 +372,10 @@
    "sound": "kh",
    "translit": "ch",
    "formation": "A Greek addition with no Phoenician model (origin disputed), placed after Φ.",
+   "stroke_paths": [
+    "M34 40 L66 92",
+    "M66 40 L34 92"
+   ],
    "practice": [
     "Χ",
     "χ"
@@ -310,6 +388,10 @@
    "sound": "ps",
    "translit": "ps",
    "formation": "A Greek addition with no Phoenician model (origin disputed), placed after Χ.",
+   "stroke_paths": [
+    "M32 40 Q32 70 50 72 Q68 70 68 40",
+    "M50 24 L50 92"
+   ],
    "practice": [
     "Ψ",
     "ψ"
@@ -322,6 +404,9 @@
    "sound": "o (long)",
    "translit": "ō",
    "formation": "An Ionic addition: O opened at the bottom, for long ō; it closes the alphabet.",
+   "stroke_paths": [
+    "M38 42 Q30 52 34 64 Q38 72 44 72 Q50 72 50 58 Q50 72 56 72 Q62 72 66 64 Q70 52 62 42"
+   ],
    "practice": [
     "Ω",
     "ω"

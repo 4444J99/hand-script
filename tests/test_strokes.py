@@ -8,7 +8,7 @@ import unittest
 import xml.etree.ElementTree as ET
 
 from hand_script import alphabet_schema as A
-from hand_script import scripts, sheets, strokes
+from hand_script import hands, scripts, sheets, strokes
 
 # Standard stroke counts: katakana as taught in Japanese primary schools, Hangul jamo as
 # taught in Korean primary schools.
@@ -190,7 +190,16 @@ class StrokeDataTests(unittest.TestCase):
                 self.assertEqual(carries, strokes.has_strokes(doc))
         self.assertEqual(
             sorted(s for s in scripts.available() if strokes.has_strokes(scripts.load(s))),
-            ["hangul", "hanzi", "hiragana", "katakana"],
+            [
+                "cyrillic",
+                "greek",
+                "hangul",
+                "hanzi",
+                "hiragana",
+                "katakana",
+                "latin",
+                "old-english",
+            ],
         )
 
 
@@ -264,6 +273,151 @@ class HanziStrokeTests(unittest.TestCase):
         self.assertEqual([t.text for t in root.iter(ns + "text")], [str(i) for i in range(1, 14)])
 
 
+# Issue #91: Greek, Latin, Cyrillic and Old English. Latin follows the italic ductus of
+# hands.json; Old English the Carolingian ductus of hands.json for the letters it shares
+# with it, and the insular forms below. Greek and Cyrillic follow the rules their
+# `stroke_source` states; these are the counts those rules give.
+GREEK_COUNTS = dict(
+    zip(
+        "αβγδεζηθικλμνξοπρστυφχψω",
+        [1, 2, 1, 1, 1, 1, 2, 2, 1, 2, 2, 2, 1, 1, 1, 2, 2, 1, 2, 1, 2, 2, 2, 1],
+        strict=True,
+    )
+)
+CYRILLIC_COUNTS = dict(
+    zip(
+        "абвгдеёжзийклмнопрстуфхцчшщъыьэюяѣіѳѵѡѯѱѕꙋѧ",
+        [
+            *(2, 1, 2, 2, 3, 1, 3, 3, 1, 3, 4, 2, 2, 3, 3, 1, 2, 2, 1, 2, 2, 2),
+            *(2, 2, 2, 3, 3, 2, 2, 1, 2, 3, 3, 2, 2, 2, 1, 1, 2, 2, 1, 3, 3),
+        ],
+        strict=True,
+    )
+)
+# Insular forms with no Carolingian counterpart in hands.json, or a different shape:
+# round a, æ, round-backed d and ð, insular f, ᵹ, r, s and t, þ and ƿ.
+OLD_ENGLISH_INSULAR_COUNTS = {
+    "a": 2,
+    "æ": 3,
+    "d": 2,
+    "ð": 3,
+    "f": 3,
+    "ᵹ": 2,
+    "r": 2,
+    "s": 2,
+    "t": 2,
+    "þ": 2,
+    "ƿ": 2,
+}
+# A letter with a mark is its base letter's strokes, then the marks.
+WITH_MARKS = {"cyrillic": {"ё": ("е", 2), "й": ("и", 1)}}
+
+
+def _ductus(hand_id):
+    hand = hands.get_hand(hand_id)
+    return {x["letter"]: len(x["strokes"]) for x in hand["letters"]}
+
+
+class EuropeanStrokeTests(unittest.TestCase):
+    """Greek, Latin, Cyrillic and Old English (issue #91)."""
+
+    SCRIPTS = ("greek", "latin", "cyrillic", "old-english")
+
+    def test_every_letter_is_drawn_and_the_source_is_cited(self):
+        for sid in self.SCRIPTS:
+            doc = scripts.load(sid)
+            with self.subTest(script=sid):
+                self.assertTrue(strokes.has_strokes(doc))
+                self.assertEqual(A.validate(doc, sid), [])
+            for table, letter in A.letter_entries(doc):
+                with self.subTest(script=sid, table=table, letter=letter["lower"]):
+                    self.assertTrue(letter.get("stroke_paths"))
+                    for path in letter["stroke_paths"]:
+                        strokes.parse(path)
+
+    def test_latin_follows_the_italic_ductus(self):
+        ductus = _ductus("italic")
+        for ch, letter in _letters("latin").items():
+            with self.subTest(letter=ch):
+                self.assertEqual(len(letter["stroke_paths"]), ductus[ch])
+                # The formation note already numbers the italic strokes.
+                n = ductus[ch]
+                self.assertIn(f"{n} stroke{'s' if n > 1 else ''}, as numbered", letter["formation"])
+
+    def test_old_english_follows_the_broad_pen_ductus(self):
+        carolingian = _ductus("carolingian")
+        letters = _letters("old-english")
+        for ch, letter in letters.items():
+            want = OLD_ENGLISH_INSULAR_COUNTS.get(ch, carolingian.get(ch))
+            with self.subTest(letter=ch):
+                self.assertIsNotNone(want, "every letter is insular or in the Carolingian ductus")
+                self.assertEqual(len(letter["stroke_paths"]), want)
+        # ð is the round-backed d with a stroke through its ascender, written last.
+        self.assertEqual(letters["ð"]["stroke_paths"][:2], letters["d"]["stroke_paths"])
+        self.assertIn("Johnston", scripts.load("old-english")["stroke_source"])
+
+    def test_greek_and_cyrillic_counts(self):
+        for sid, counts in (("greek", GREEK_COUNTS), ("cyrillic", CYRILLIC_COUNTS)):
+            letters = _letters(sid)
+            self.assertEqual(set(letters), set(counts))
+            for ch, n in counts.items():
+                with self.subTest(script=sid, letter=ch):
+                    self.assertEqual(len(letters[ch]["stroke_paths"]), n)
+
+    def test_marked_letters_are_their_base_then_the_marks(self):
+        for sid, table in WITH_MARKS.items():
+            letters = _letters(sid)
+            for ch, (base, marks) in table.items():
+                with self.subTest(script=sid, letter=ch):
+                    paths, base_paths = letters[ch]["stroke_paths"], letters[base]["stroke_paths"]
+                    self.assertEqual(paths[: len(base_paths)], base_paths)
+                    self.assertEqual(len(paths), len(base_paths) + marks)
+                    # The marks sit above the waistline.
+                    for path in paths[len(base_paths) :]:
+                        self.assertLess(strokes.start_point(path)[1], 40)
+
+    def test_straight_strokes_run_left_to_right_and_down(self):
+        # A stroke that is a single straight line runs left to right when level and
+        # top to bottom when upright: crossbars, stems, the bars of τ and т.
+        for sid in self.SCRIPTS:
+            for ch, letter in _letters(sid).items():
+                for path in letter["stroke_paths"]:
+                    segs = strokes.parse(path)
+                    if len(segs) != 2 or segs[1][0] != "L":
+                        continue
+                    (x0, y0), (x1, y1) = segs[0][1], segs[1][1]
+                    with self.subTest(script=sid, letter=ch, path=path):
+                        if y1 == y0:
+                            self.assertGreater(x1, x0)
+                        if x1 == x0:
+                            self.assertGreater(y1, y0)
+
+    def test_letters_keep_to_the_guide_lines(self):
+        # Ascender 12, waistline 40, baseline 72, descender 92 on the 100 x 100 grid:
+        # nothing is drawn above 10 or below 94.
+        for sid in self.SCRIPTS:
+            for ch, letter in _letters(sid).items():
+                ys = [
+                    v
+                    for path in letter["stroke_paths"]
+                    for _, nums in strokes.parse(path)
+                    for v in nums[1::2]
+                ]
+                with self.subTest(script=sid, letter=ch):
+                    self.assertGreaterEqual(min(ys), 10)
+                    self.assertLessEqual(max(ys), 94)
+
+    def test_letter_sheets_draw_every_letter(self):
+        for sid in self.SCRIPTS:
+            doc = scripts.load(sid)
+            html = sheets.letter_sheet(doc)
+            n = sum(1 for _ in A.letter_entries(doc))
+            with self.subTest(script=sid):
+                self.assertEqual(html.count('<div class="diagram">'), n)
+                self.assertNotIn(strokes.NOT_DRAWN, html)
+                self.assertIn("Stroke-order diagrams above each letter", html)
+
+
 class PathTests(unittest.TestCase):
     def test_parse_accepts_lines_and_curves(self):
         segs = strokes.parse("M10 20 L30 40 Q50 60 70 80")
@@ -292,6 +446,7 @@ class PathTests(unittest.TestCase):
         doc["letters"][0]["stroke_paths"] = ["M10 10 L200 10"]
         self.assertTrue(any("stroke_paths[0]" in e for e in A.validate(doc, "katakana")))
         greek = copy.deepcopy(scripts.load("greek"))
+        del greek["stroke_source"]
         greek["letters"][0]["stroke_paths"] = ["M10 10 L20 20"]
         self.assertTrue(any("no 'stroke_source'" in e for e in A.validate(greek, "greek")))
 

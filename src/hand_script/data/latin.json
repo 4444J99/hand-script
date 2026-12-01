@@ -7,6 +7,7 @@
   "reason": "Virgil, Cicero, the Vulgate: 26 bicameral letters. The Italian hand writes the same letters sloped and joined — one alphabet, two hands (roman print and italic cursive).",
   "translit_system": "Latin letters stand for themselves; the sound column gives the restored classical pronunciation",
   "word_division": "space",
+  "stroke_source": "the italic (chancery cursive) ductus of hands.json, after Ludovico degli Arrighi, La Operina (Rome, 1522) and Alfred Fairbank, A Handwriting Manual (Leicester: Dryad Press, 1932): each lowercase letter is drawn in the strokes, order and direction of the italic hand sheet",
   "punctuation": [
     {
       "char": ",",
@@ -21,6 +22,10 @@
       "sound": "/a/",
       "translit": "a",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): narrow, pointed oval bowl joined to a straight stem; the model for the a-family (d g q u y); 2 strokes, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M62 44 Q52 36 42 42 Q32 52 37 66 Q44 76 55 67 Q61 58 62 40",
+        "M62 40 L62 68 Q64 73 70 70"
+      ],
       "practice": ["A", "a"]
     },
     {
@@ -30,6 +35,10 @@
       "sound": "/b/",
       "translit": "b",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): ascender stem with a bowl branching from low on the stem; 2 strokes, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M36 12 L36 72",
+        "M36 60 Q42 40 54 40 Q66 42 64 58 Q62 72 50 72 Q42 72 36 70"
+      ],
       "practice": ["B", "b"]
     },
     {
@@ -39,6 +48,9 @@
       "sound": "/k/ (always hard, as in cat)",
       "translit": "c",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the left half of o, with a short flat top; 1 stroke, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M64 46 Q56 38 46 40 Q34 46 36 60 Q38 72 50 72 Q58 72 64 66"
+      ],
       "practice": ["C", "c"]
     },
     {
@@ -48,6 +60,10 @@
       "sound": "/d/",
       "translit": "d",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the a-bowl with an ascender stem; 2 strokes, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M62 44 Q52 36 42 42 Q32 52 37 66 Q44 76 55 67 Q61 58 62 40",
+        "M62 12 L62 68 Q64 73 70 70"
+      ],
       "practice": ["D", "d"]
     },
     {
@@ -57,6 +73,9 @@
       "sound": "/e/",
       "translit": "e",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): small closed eye in the upper half; the bowl follows the oval of o; 1 stroke, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M38 56 Q50 56 60 48 Q58 38 48 40 Q36 44 36 58 Q38 72 50 72 Q58 72 64 66"
+      ],
       "practice": ["E", "e"]
     },
     {
@@ -66,6 +85,10 @@
       "sound": "/f/",
       "translit": "f",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): chancery f: a single stem from near the ascender line to the descender line, with an arched head; 2 strokes, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M42 20 Q46 10 54 12 Q60 14 58 22 L52 86 Q48 94 38 91",
+        "M40 40 L64 40"
+      ],
       "practice": ["F", "f"]
     },
     {
@@ -75,6 +98,10 @@
       "sound": "/ɡ/ (always hard, as in go)",
       "translit": "g",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the a-bowl with a descending stem turning left; 2 strokes, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M62 44 Q52 36 42 42 Q32 52 37 66 Q44 76 55 67 Q61 58 62 40",
+        "M62 40 L62 84 Q60 94 48 93 L38 91"
+      ],
       "practice": ["G", "g"]
     },
     {
@@ -84,6 +111,10 @@
       "sound": "/h/",
       "translit": "h",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): ascender stem with an arch branching from low on the stem; 2 strokes, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M36 12 L36 72",
+        "M36 56 Q44 40 54 40 Q62 40 62 52 L62 68 Q64 73 70 70"
+      ],
       "practice": ["H", "h"]
     },
     {
@@ -93,6 +124,10 @@
       "sound": "/iː/ (vowel); consonant /j/ as in yam",
       "translit": "i",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): a single minim with a dot; 2 strokes, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M48 40 L48 68 Q50 73 56 70",
+        "M48 27 L48 31"
+      ],
       "practice": ["I", "i"]
     },
     {
@@ -102,6 +137,10 @@
       "sound": "/j/ (consonantal i; medieval letter)",
       "translit": "j",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): a minim continued below the baseline, with a dot; 2 strokes, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M52 40 L52 86 Q50 94 38 91",
+        "M52 27 L52 31"
+      ],
       "practice": ["J", "j"]
     },
     {
@@ -111,6 +150,10 @@
       "sound": "/k/ (rare; mostly in Kalendae)",
       "translit": "k",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): ascender stem with a small looped bowl and a leg; 2 strokes, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M36 12 L36 72",
+        "M36 58 Q46 38 56 42 Q62 50 50 54 L38 56 Q50 60 56 69 Q60 73 66 70"
+      ],
       "practice": ["K", "k"]
     },
     {
@@ -120,6 +163,9 @@
       "sound": "/l/",
       "translit": "l",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): a single ascender stem; 1 stroke, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M46 12 L46 68 Q48 73 56 70"
+      ],
       "practice": ["L", "l"]
     },
     {
@@ -129,6 +175,9 @@
       "sound": "/m/",
       "translit": "m",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): two arches branching from the stems, written without a pen lift; 1 stroke, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M28 40 L28 72 L28 54 Q34 40 41 40 Q49 40 49 52 L49 72 L49 54 Q55 40 62 40 Q70 40 70 52 L70 68 Q72 73 77 70"
+      ],
       "practice": ["M", "m"]
     },
     {
@@ -138,6 +187,9 @@
       "sound": "/n/",
       "translit": "n",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): one arch branching from the stem; 1 stroke, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M36 40 L36 72 L36 54 Q44 40 52 40 Q62 40 62 52 L62 68 Q64 73 70 70"
+      ],
       "practice": ["N", "n"]
     },
     {
@@ -147,6 +199,9 @@
       "sound": "/o/",
       "translit": "o",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): narrow oval, the same width as the bowl of a; 1 stroke, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M60 46 Q52 38 44 41 Q34 48 36 60 Q38 72 50 72 Q62 70 63 56 Q64 46 56 41"
+      ],
       "practice": ["O", "o"]
     },
     {
@@ -156,6 +211,10 @@
       "sound": "/p/",
       "translit": "p",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): descending stem with a bowl closing at the baseline; 2 strokes, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M38 40 L38 92",
+        "M38 44 Q46 38 54 40 Q66 44 64 58 Q62 72 50 72 Q42 72 38 68"
+      ],
       "practice": ["P", "p"]
     },
     {
@@ -165,6 +224,10 @@
       "sound": "/k/ (always before u)",
       "translit": "q",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the a-bowl with a straight descending stem; 2 strokes, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M62 44 Q52 36 42 42 Q32 52 37 66 Q44 76 55 67 Q61 58 62 40",
+        "M62 40 L62 92"
+      ],
       "practice": ["Q", "q"]
     },
     {
@@ -174,6 +237,9 @@
       "sound": "/r/ (tapped)",
       "translit": "r",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): a minim with a short branching shoulder; 1 stroke, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M40 40 L40 72 L40 54 Q46 42 54 40 Q60 40 64 44"
+      ],
       "practice": ["R", "r"]
     },
     {
@@ -183,6 +249,9 @@
       "sound": "/s/",
       "translit": "s",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): narrow s with a diagonal spine; 1 stroke, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M62 44 Q54 38 46 40 Q38 44 42 52 L58 60 Q64 68 54 72 Q44 74 36 68"
+      ],
       "practice": ["S", "s"]
     },
     {
@@ -192,6 +261,10 @@
       "sound": "/t/",
       "translit": "t",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): short stem rising a little above the waistline, with a crossbar; 2 strokes, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M48 26 L48 68 Q50 73 58 70",
+        "M38 40 L60 40"
+      ],
       "practice": ["T", "t"]
     },
     {
@@ -201,6 +274,10 @@
       "sound": "/uː/ (vowel); consonant /w/ as in wine",
       "translit": "u",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the inverted n: a minim turning into a stem; 2 strokes, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M36 40 L36 62 Q38 72 47 72 Q58 70 62 40",
+        "M62 40 L62 68 Q64 73 70 70"
+      ],
       "practice": ["U", "u"]
     },
     {
@@ -210,6 +287,9 @@
       "sound": "/w/ in classical Latin; /v/ in later pronunciation",
       "translit": "v",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): two diagonals meeting in a point on the baseline; 1 stroke, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M36 40 L50 72 L64 40"
+      ],
       "practice": ["V", "v"]
     },
     {
@@ -219,6 +299,9 @@
       "sound": "/w/ (double-u, medieval letter)",
       "translit": "w",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): two v shapes; 1 stroke, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M28 40 L38 72 L50 40 L62 72 L72 40"
+      ],
       "practice": ["W", "w"]
     },
     {
@@ -228,6 +311,10 @@
       "sound": "/ks/",
       "translit": "x",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): two crossing diagonals; 2 strokes, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M38 40 L62 72",
+        "M62 40 L38 72"
+      ],
       "practice": ["X", "x"]
     },
     {
@@ -237,6 +324,10 @@
       "sound": "/y/ (Greek loans)",
       "translit": "y",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): the u shape with a descending stem turning left; 2 strokes, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M36 40 L36 62 Q38 72 47 72 Q58 70 62 40",
+        "M62 40 L62 84 Q60 94 48 93 L38 91"
+      ],
       "practice": ["Y", "y"]
     },
     {
@@ -246,6 +337,9 @@
       "sound": "/z/ (Greek loans)",
       "translit": "z",
       "formation": "Lowercase in the italic hand (Arrighi, La Operina, 1522): flat top, diagonal, flat base; 1 stroke, as numbered on the italic hand sheet.",
+      "stroke_paths": [
+        "M38 40 L62 40 L38 72 L62 72"
+      ],
       "practice": ["Z", "z"]
     }
   ],

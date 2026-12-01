@@ -7,6 +7,7 @@
   "reason": "Russian civil script: the 33 letters of modern Russian, with the Church Slavonic letters that the 1708 civil script and the 1918 reform dropped listed as a supplement for reading the Slavonic Bible.",
   "translit_system": "ISO 9:1995, Transliteration of Cyrillic characters into Latin characters",
   "word_division": "space",
+  "stroke_source": "the printed (block) letter forms the sheets show, drawn by the rules of Russian primary-school letter writing (Russian Ministry of Education primers, V. G. Goretsky et al., Azbuka, 1st grade): a letter starts at its top left, stems run top to bottom and bars left to right, the left stem of и й м н п ц ш щ comes first, round letters and bowls run anticlockwise from the top right, a bowl on the right of a stem (в р ъ ы ь ѣ) is drawn from the stem, the bar of т comes before its stem, and dots and the breve come last (ё = е + two dots, й = и + breve); schools also teach cursive (propisi), whose joined forms are not drawn here",
   "punctuation": [
     {
       "char": ",",
@@ -29,6 +30,10 @@
       "sound": "a",
       "translit": "a",
       "formation": "From Greek Α.",
+      "stroke_paths": [
+        "M38 46 Q44 38 52 40 Q62 42 62 52 L62 72",
+        "M62 54 Q40 52 38 62 Q38 72 48 72 Q58 72 62 64"
+      ],
       "practice": [
         "А",
         "а"
@@ -41,6 +46,9 @@
       "sound": "b",
       "translit": "b",
       "formation": "From Greek Β, given a new shape for b once В had taken the Greek letter's value v.",
+      "stroke_paths": [
+        "M62 14 Q48 12 42 20 Q38 28 38 52 Q38 72 50 72 Q62 72 62 58 Q62 44 50 44 Q42 44 38 52"
+      ],
       "practice": [
         "Б",
         "б"
@@ -53,6 +61,10 @@
       "sound": "v",
       "translit": "v",
       "formation": "From Greek Β, read v as in Byzantine Greek.",
+      "stroke_paths": [
+        "M38 40 L38 72",
+        "M38 40 L52 40 Q60 40 60 48 Q60 55 50 56 Q62 57 62 64 Q62 72 52 72 L38 72"
+      ],
       "practice": [
         "В",
         "в"
@@ -65,6 +77,10 @@
       "sound": "g",
       "translit": "g",
       "formation": "From Greek Γ.",
+      "stroke_paths": [
+        "M40 40 L40 72",
+        "M40 40 L62 40"
+      ],
       "practice": [
         "Г",
         "г"
@@ -77,6 +93,11 @@
       "sound": "d",
       "translit": "d",
       "formation": "From Greek Δ, with feet added below the line.",
+      "stroke_paths": [
+        "M42 40 Q42 62 34 72",
+        "M42 40 L60 40 L60 72",
+        "M28 84 L28 72 L66 72 L66 84"
+      ],
       "practice": [
         "Д",
         "д"
@@ -89,6 +110,9 @@
       "sound": "ye / e",
       "translit": "e",
       "formation": "From Greek Ε.",
+      "stroke_paths": [
+        "M38 56 L62 56 Q62 40 50 40 Q36 40 36 56 Q36 72 50 72 Q58 72 62 66"
+      ],
       "practice": [
         "Е",
         "е"
@@ -101,6 +125,11 @@
       "sound": "yo",
       "translit": "ë",
       "formation": "Е with a diaeresis for the sound yo, proposed in 1783.",
+      "stroke_paths": [
+        "M38 56 L62 56 Q62 40 50 40 Q36 40 36 56 Q36 72 50 72 Q58 72 62 66",
+        "M44 28 L44 31",
+        "M56 28 L56 31"
+      ],
       "practice": [
         "Ё",
         "ё"
@@ -113,6 +142,11 @@
       "sound": "zh",
       "translit": "ž",
       "formation": "From the Glagolitic letter Ⰶ; Greek had no letter for zh.",
+      "stroke_paths": [
+        "M30 40 L48 56 L30 72",
+        "M50 40 L50 72",
+        "M70 40 L52 56 L70 72"
+      ],
       "practice": [
         "Ж",
         "ж"
@@ -125,6 +159,9 @@
       "sound": "z",
       "translit": "z",
       "formation": "From Greek Ζ.",
+      "stroke_paths": [
+        "M38 46 Q46 38 54 40 Q62 42 62 48 Q62 55 50 56 Q62 57 63 64 Q62 72 50 72 Q42 72 36 66"
+      ],
       "practice": [
         "З",
         "з"
@@ -137,6 +174,11 @@
       "sound": "i",
       "translit": "i",
       "formation": "From Greek Η, read i as in Byzantine Greek.",
+      "stroke_paths": [
+        "M38 40 L38 72",
+        "M62 40 L38 72",
+        "M62 40 L62 72"
+      ],
       "practice": [
         "И",
         "и"
@@ -149,6 +191,12 @@
       "sound": "y (as in boy)",
       "translit": "j",
       "formation": "И with a breve (short i).",
+      "stroke_paths": [
+        "M38 40 L38 72",
+        "M62 40 L38 72",
+        "M62 40 L62 72",
+        "M44 26 Q50 34 56 26"
+      ],
       "practice": [
         "Й",
         "й"
@@ -161,6 +209,10 @@
       "sound": "k",
       "translit": "k",
       "formation": "From Greek Κ.",
+      "stroke_paths": [
+        "M38 40 L38 72",
+        "M62 40 L40 56 L62 72"
+      ],
       "practice": [
         "К",
         "к"
@@ -173,6 +225,10 @@
       "sound": "l",
       "translit": "l",
       "formation": "From Greek Λ.",
+      "stroke_paths": [
+        "M42 40 Q42 66 32 72",
+        "M42 40 L62 40 L62 72"
+      ],
       "practice": [
         "Л",
         "л"
@@ -185,6 +241,11 @@
       "sound": "m",
       "translit": "m",
       "formation": "From Greek Μ.",
+      "stroke_paths": [
+        "M32 40 L32 72",
+        "M32 40 L50 64 L68 40",
+        "M68 40 L68 72"
+      ],
       "practice": [
         "М",
         "м"
@@ -197,6 +258,11 @@
       "sound": "n",
       "translit": "n",
       "formation": "From Greek Ν, its slanting stroke made level.",
+      "stroke_paths": [
+        "M38 40 L38 72",
+        "M62 40 L62 72",
+        "M38 56 L62 56"
+      ],
       "practice": [
         "Н",
         "н"
@@ -209,6 +275,9 @@
       "sound": "o",
       "translit": "o",
       "formation": "From Greek Ο.",
+      "stroke_paths": [
+        "M50 40 Q36 40 36 56 Q36 72 50 72 Q64 72 64 56 Q64 40 50 40"
+      ],
       "practice": [
         "О",
         "о"
@@ -221,6 +290,10 @@
       "sound": "p",
       "translit": "p",
       "formation": "From Greek Π.",
+      "stroke_paths": [
+        "M38 40 L38 72",
+        "M38 40 L62 40 L62 72"
+      ],
       "practice": [
         "П",
         "п"
@@ -233,6 +306,10 @@
       "sound": "r (trilled)",
       "translit": "r",
       "formation": "From Greek Ρ.",
+      "stroke_paths": [
+        "M38 40 L38 92",
+        "M38 40 L50 40 Q64 40 64 54 Q64 68 50 68 L38 68"
+      ],
       "practice": [
         "Р",
         "р"
@@ -245,6 +322,9 @@
       "sound": "s",
       "translit": "s",
       "formation": "From the lunate Greek sigma Ϲ.",
+      "stroke_paths": [
+        "M62 46 Q56 40 50 40 Q36 40 36 56 Q36 72 50 72 Q58 72 62 66"
+      ],
       "practice": [
         "С",
         "с"
@@ -257,6 +337,10 @@
       "sound": "t",
       "translit": "t",
       "formation": "From Greek Τ.",
+      "stroke_paths": [
+        "M34 40 L66 40",
+        "M50 40 L50 72"
+      ],
       "practice": [
         "Т",
         "т"
@@ -269,6 +353,10 @@
       "sound": "u",
       "translit": "u",
       "formation": "From the ligature of Greek ο and υ (ОУ, Ꙋ), reduced to its second part.",
+      "stroke_paths": [
+        "M34 40 L51 70",
+        "M66 40 L50 76 Q44 92 34 90"
+      ],
       "practice": [
         "У",
         "у"
@@ -281,6 +369,10 @@
       "sound": "f",
       "translit": "f",
       "formation": "From Greek Φ.",
+      "stroke_paths": [
+        "M50 40 Q32 40 32 56 Q32 72 50 72 Q68 72 68 56 Q68 40 50 40",
+        "M50 14 L50 92"
+      ],
       "practice": [
         "Ф",
         "ф"
@@ -293,6 +385,10 @@
       "sound": "kh",
       "translit": "h",
       "formation": "From Greek Χ.",
+      "stroke_paths": [
+        "M36 40 L64 72",
+        "M64 40 L36 72"
+      ],
       "practice": [
         "Х",
         "х"
@@ -305,6 +401,10 @@
       "sound": "ts",
       "translit": "c",
       "formation": "From the Glagolitic letter Ⱌ; Greek had no letter for ts.",
+      "stroke_paths": [
+        "M38 40 L38 72 L66 72 L66 86",
+        "M60 40 L60 72"
+      ],
       "practice": [
         "Ц",
         "ц"
@@ -317,6 +417,10 @@
       "sound": "ch",
       "translit": "č",
       "formation": "From the Glagolitic letter Ⱍ; Greek had no letter for ch.",
+      "stroke_paths": [
+        "M38 40 L38 52 Q38 60 50 60 L62 58",
+        "M62 40 L62 72"
+      ],
       "practice": [
         "Ч",
         "ч"
@@ -329,6 +433,11 @@
       "sound": "sh",
       "translit": "š",
       "formation": "From the Glagolitic letter Ⱎ; Greek had no letter for sh.",
+      "stroke_paths": [
+        "M30 40 L30 72 L70 72",
+        "M50 40 L50 72",
+        "M70 40 L70 72"
+      ],
       "practice": [
         "Ш",
         "ш"
@@ -341,6 +450,11 @@
       "sound": "shch (long soft sh)",
       "translit": "ŝ",
       "formation": "From the Glagolitic letter Ⱋ: ш with a tail below the line.",
+      "stroke_paths": [
+        "M30 40 L30 72 L74 72 L74 86",
+        "M50 40 L50 72",
+        "M68 40 L68 72"
+      ],
       "practice": [
         "Щ",
         "щ"
@@ -353,6 +467,10 @@
       "sound": "no sound; separates",
       "translit": "ʺ",
       "formation": "From the Glagolitic letter Ⱏ (yer).",
+      "stroke_paths": [
+        "M30 40 L40 40",
+        "M40 40 L40 72 L54 72 Q64 72 64 63 Q64 54 54 54 L40 54"
+      ],
       "practice": [
         "Ъ",
         "ъ"
@@ -365,6 +483,10 @@
       "sound": "y (close central i)",
       "translit": "y",
       "formation": "Ligature of ъ and і (ЪІ), written as one letter.",
+      "stroke_paths": [
+        "M32 40 L32 72 L44 72 Q54 72 54 63 Q54 54 44 54 L32 54",
+        "M68 40 L68 72"
+      ],
       "practice": [
         "Ы",
         "ы"
@@ -377,6 +499,9 @@
       "sound": "no sound; softens",
       "translit": "ʹ",
       "formation": "From the Glagolitic letter Ⱐ (yer).",
+      "stroke_paths": [
+        "M40 40 L40 72 L54 72 Q64 72 64 63 Q64 54 54 54 L40 54"
+      ],
       "practice": [
         "Ь",
         "ь"
@@ -389,6 +514,10 @@
       "sound": "e",
       "translit": "è",
       "formation": "A reversed Є, adopted in the civil type of 1708.",
+      "stroke_paths": [
+        "M38 46 Q44 40 50 40 Q64 40 64 56 Q64 72 50 72 Q42 72 38 66",
+        "M46 56 L64 56"
+      ],
       "practice": [
         "Э",
         "э"
@@ -401,6 +530,11 @@
       "sound": "yu",
       "translit": "û",
       "formation": "Ligature of і and the ОУ ligature (ІОУ), written as one letter.",
+      "stroke_paths": [
+        "M32 40 L32 72",
+        "M32 56 L44 56",
+        "M57 40 Q44 40 44 56 Q44 72 57 72 Q70 72 70 56 Q70 40 57 40"
+      ],
       "practice": [
         "Ю",
         "ю"
@@ -413,6 +547,11 @@
       "sound": "ya",
       "translit": "â",
       "formation": "From the cursive form of ѧ, adopted in the civil type of 1708.",
+      "stroke_paths": [
+        "M62 40 L62 72",
+        "M62 40 L48 40 Q38 40 38 48 Q38 56 48 56 L62 56",
+        "M50 56 L36 72"
+      ],
       "practice": [
         "Я",
         "я"
@@ -430,6 +569,10 @@
         "sound": "e; merged with е in the 1918 reform",
         "translit": "ě",
         "formation": "From the Glagolitic letter Ⱑ (yat).",
+        "stroke_paths": [
+          "M40 20 L40 72 L54 72 Q64 72 64 63 Q64 54 54 54 L40 54",
+          "M30 32 L52 32"
+        ],
         "practice": [
           "Ѣ",
           "ѣ"
@@ -442,6 +585,10 @@
         "sound": "i; before vowels in pre-1918 spelling",
         "translit": "ì",
         "formation": "From Greek Ι.",
+        "stroke_paths": [
+          "M50 40 L50 72",
+          "M50 27 L50 31"
+        ],
         "practice": [
           "І",
           "і"
@@ -454,6 +601,10 @@
         "sound": "f; from Greek theta",
         "translit": "f̀",
         "formation": "From Greek Θ, kept for Greek words.",
+        "stroke_paths": [
+          "M50 40 Q36 40 36 56 Q36 72 50 72 Q64 72 64 56 Q64 40 50 40",
+          "M38 56 L62 56"
+        ],
         "practice": [
           "Ѳ",
           "ѳ"
@@ -466,6 +617,9 @@
         "sound": "i / v; from Greek upsilon",
         "translit": "ỳ",
         "formation": "From Greek Υ, kept for Greek words.",
+        "stroke_paths": [
+          "M34 40 L50 72 L60 44 Q62 40 68 40"
+        ],
         "practice": [
           "Ѵ",
           "ѵ"
@@ -478,6 +632,9 @@
         "sound": "o",
         "translit": "ō",
         "formation": "From Greek ω.",
+        "stroke_paths": [
+          "M38 42 Q30 52 34 64 Q38 72 44 72 Q50 72 50 58 Q50 72 56 72 Q62 72 66 64 Q70 52 62 42"
+        ],
         "practice": [
           "Ѡ",
           "ѡ"
@@ -490,6 +647,10 @@
         "sound": "ks",
         "translit": "ks",
         "formation": "From Greek Ξ, kept for Greek words.",
+        "stroke_paths": [
+          "M42 26 Q50 34 58 26",
+          "M38 46 Q46 38 54 40 Q62 42 62 48 Q62 55 50 56 Q62 57 63 64 Q62 72 50 72 Q42 74 44 82 Q46 90 56 92"
+        ],
         "practice": [
           "Ѯ",
           "ѯ"
@@ -502,6 +663,10 @@
         "sound": "ps",
         "translit": "ps",
         "formation": "From Greek Ψ, kept for Greek words.",
+        "stroke_paths": [
+          "M32 40 Q32 70 50 72 Q68 70 68 40",
+          "M50 24 L50 92"
+        ],
         "practice": [
           "Ѱ",
           "ѱ"
@@ -514,6 +679,9 @@
         "sound": "z (earlier dz)",
         "translit": "ẑ",
         "formation": "From the Greek numeral sign stigma Ϛ (value 6).",
+        "stroke_paths": [
+          "M62 44 Q54 38 46 40 Q38 44 42 52 L58 60 Q64 68 54 72 Q44 74 36 68"
+        ],
         "practice": [
           "Ѕ",
           "ѕ"
@@ -526,6 +694,11 @@
         "sound": "u",
         "translit": "u",
         "formation": "The ОУ ligature written with у under о, as one letter.",
+        "stroke_paths": [
+          "M50 36 Q40 36 40 45 Q40 54 50 54 Q60 54 60 45 Q60 36 50 36",
+          "M38 58 L50 78",
+          "M62 58 L50 82 Q44 94 34 92"
+        ],
         "practice": [
           "Ꙋ",
           "ꙋ"
@@ -538,6 +711,11 @@
         "sound": "ya in Church Slavonic",
         "translit": "ę",
         "formation": "From the Glagolitic letter Ⱔ (little yus).",
+        "stroke_paths": [
+          "M50 40 L32 72",
+          "M50 40 L68 72",
+          "M50 56 L50 72"
+        ],
         "practice": [
           "Ѧ",
           "ѧ"
