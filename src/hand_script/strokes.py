@@ -105,6 +105,61 @@ def _label(path: str, index: int) -> tuple[float, float]:
     return min(max(x, 2), GRID - 2), min(max(y, 8), GRID + 2)
 
 
+# Where else a number may go when its first spot is taken: offsets from the stroke's
+# start point, tried in this order (beside, above, below, then the diagonals, nearer first).
+_AROUND = [
+    (-8, 4),
+    (8, 4),
+    (0, -5),
+    (0, 12),
+    (-8, -3),
+    (8, -3),
+    (-8, 11),
+    (8, 11),
+    (-14, 4),
+    (14, 4),
+    (0, -11),
+    (0, 18),
+    (-13, -6),
+    (13, -6),
+    (-13, 14),
+    (13, 14),
+]
+
+
+def label_box(x: float, y: float, index: int) -> tuple[float, float, float, float]:
+    """The box a stroke number covers (left, top, right, bottom), its text at `x`, `y`."""
+    half = 3.3 * len(str(index))
+    return x - half, y - 8.2, x + half, y + 0.6
+
+
+def _overlaps(a: tuple[float, ...], b: tuple[float, ...]) -> bool:
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+def label_positions(paths: list[str]) -> list[tuple[float, float]]:
+    """Where each stroke number goes, in writing order, no number covering another.
+
+    A number takes its spot behind the stroke's start (`_label`) unless an earlier number
+    already covers it; then the first free spot around the start, from `_AROUND`. Only
+    if every spot is taken does it keep its first one.
+    """
+    placed: list[tuple[float, float, float, float]] = []
+    out = []
+    for i, path in enumerate(paths, start=1):
+        sx, sy = start_point(path)
+        spots = [_label(path, i)] + [
+            (min(max(sx + ox, 2), GRID - 2), min(max(sy + oy, 8), GRID + 2)) for ox, oy in _AROUND
+        ]
+        x, y = next(
+            (p for p in spots if not any(_overlaps(label_box(*p, i), b) for b in placed)),
+            spots[0],
+        )
+        placed.append(label_box(x, y, i))
+        out.append((x, y))
+    return out
+
+
 def diagram(paths: list[str], label: str = "", size_mm: float = 20.0) -> str:
     """The numbered stroke-order diagram of one letter as an inline SVG element."""
     parts = []
@@ -112,9 +167,8 @@ def diagram(paths: list[str], label: str = "", size_mm: float = 20.0) -> str:
         d = " ".join(f"{cmd} {' '.join(_n(v) for v in nums)}" for cmd, nums in parse(path))
         parts.append(f'<path d="{d}"/>')
     marks = []
-    for i, path in enumerate(paths, start=1):
+    for i, (path, (lx, ly)) in enumerate(zip(paths, label_positions(paths), strict=True), start=1):
         sx, sy = start_point(path)
-        lx, ly = _label(path, i)
         marks.append(
             f'<circle cx="{_n(sx)}" cy="{_n(sy)}" r="2.6"/>'
             f'<polygon points="{_arrow(path)}"/>'
