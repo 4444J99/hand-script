@@ -36,6 +36,8 @@ from .atlas import PRACTICE_TO_CATALOG
 from .conventions import _isolate_rtl as isolate_rtl
 from .scripts import load_script_catalog
 
+SVG_FONT = "Helvetica, Arial, 'Noto Sans', sans-serif"  # the tree's labels
+
 SCHEMA = "hand-script.script-families/1"
 TREE_SOURCE = "naveh"  # the source of the tree taken from phoenician.json
 RTL_CLASSES = frozenset({"R", "AL"})
@@ -308,14 +310,14 @@ def tree_svg(family: Family) -> str:
         for line in lines:
             parts.append(
                 f'<text x="{_n(cx)}" y="{_n(y)}" font-size="{FONT}" text-anchor="middle" '
-                f'font-family="Helvetica, Arial, sans-serif">{escape(line)}</text>'
+                f'font-family="{SVG_FONT}">{escape(line)}</text>'
             )
             y += LINE
         if n.date:
             parts.append(
                 f'<text x="{_n(cx)}" y="{_n(top + BOX_H - 0.7)}" font-size="1.9" '
                 f'text-anchor="middle" fill="#555" '
-                f'font-family="Helvetica, Arial, sans-serif">{escape(n.date)}</text>'
+                f'font-family="{SVG_FONT}">{escape(n.date)}</text>'
             )
     parts.append("</svg>")
     return "".join(parts)
@@ -342,7 +344,7 @@ td.s { width: 7mm; } td.s sup { font-size: 7.5pt; vertical-align: baseline; }
 ol.refs { font-size: 7.5pt; padding-left: 5mm; margin: 0; }
 .back { font-size: 7.5pt; color: #555; }
 """
-_CSS = _CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
+_CSS = paper.page_css(_CSS)
 NONE = "-"
 
 

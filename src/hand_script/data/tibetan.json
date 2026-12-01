@@ -3,7 +3,7 @@
   "name": "Tibetan (U-chen)",
   "direction": "ltr",
   "order": 20,
-  "font": "'Noto Serif Tibetan','Jomolhari','Microsoft Himalaya',serif",
+  "font": "'Noto Serif Tibetan','Jomolhari','Microsoft Himalaya','Noto Serif',serif",
   "reason": "Tibetan U-chen ('headed') script: 30 consonants in four-letter rows, each with the inherent vowel a, hung from a head-line. Syllables are built as vertical stacks and separated by the tsheg dot. Names and sounds use Wylie transliteration of Classical Tibetan spelling.",
   "translit_system": "Extended Wylie transliteration (Tibetan and Himalayan Library), after T. Wylie, Harvard Journal of Asiatic Studies 22 (1959)",
   "word_division": "none",

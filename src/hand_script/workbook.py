@@ -782,6 +782,7 @@ html, body {{ margin: 0; padding: 0; background: #fff; }}
 body {{ font-family: Helvetica, Arial, {paper_fonts.FALLBACK_FONTS}, sans-serif; color: #222;
        -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
 .s, .cell, .rl {{ font-family: {script["font"]}; }}
+{paper_fonts.MONO_RULE}
 .page {{ position: relative; width: {p.content_width:.2f}mm; height: {page_height(p):.2f}mm;
          overflow: hidden; break-after: page; page-break-after: always; }}
 .page:last-child {{ break-after: auto; page-break-after: auto; }}

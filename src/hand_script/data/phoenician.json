@@ -3,7 +3,7 @@
   "name": "Phoenician",
   "direction": "rtl",
   "order": 17,
-  "font": "'Noto Sans Phoenician','Segoe UI Historic',serif",
+  "font": "'Noto Sans Phoenician','Segoe UI Historic','Noto Serif',serif",
   "reason": "The 22-letter consonantal alphabet of Byblos, Tyre and Sidon, written right to left; the ancestor of the Greek, Latin, Hebrew, Syriac and Arabic letters. Names are the standard reconstructions; each letter row records which letters descend from it.",
   "translit_system": "Standard Semitist transliteration of the 22 consonants, as in P. T. Daniels and W. Bright (eds.), The World's Writing Systems (Oxford, 1996)",
   "word_division": "space",

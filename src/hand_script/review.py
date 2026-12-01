@@ -312,7 +312,7 @@ section.day:first-of-type { break-before: auto; page-break-before: auto; }
 .key .a .t { flex: 1; font-size: 8.5pt; }
 .key h2 { font-size: 11pt; margin: 3mm 0 1mm; }
 """
-_CSS = _CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
+_CSS = paper.page_css(_CSS)
 _KINDS = {"lookalike": "look-alike pair", "joining": "joining", "letter": "letter"}
 
 

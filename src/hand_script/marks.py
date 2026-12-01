@@ -19,8 +19,9 @@ when no founding-text word does). The sheet closes with the font check.
 The font check (`check_fonts`) runs `fontcheck.check` on every combination in the face
 the sheet prints it in (`font`, first in the sheet's stack) at the sheet's size, and
 records how each is drawn and which ones the font cannot draw in
-`data/marks_rendering.json`. The faces are fetched by `fetch_fonts` from pinned Noto
-releases (`FONT_SOURCES`, verified by SHA-256); the record names each face's version
+`data/marks_rendering.json`. The faces come from the font registry (`fonts.json`,
+`FONT_SOURCES`): `fetch_fonts` downloads them from pinned Noto commits, verified by
+SHA-256; the record names each face's version
 and digest and a digest of each script's combinations, so a change to the data that
 is not re-checked is caught by the tests.
 """
@@ -31,7 +32,6 @@ import hashlib
 import json
 import re
 import unicodedata
-import urllib.request
 from dataclasses import dataclass
 from functools import cache
 from html import escape
@@ -87,76 +87,16 @@ COPY_WORDS = 4  # words on a mark's copy line at most
 COPY_CHARS = 30  # and characters (code points) on it
 DRILL_LINE = 8  # combinations on a drill-made copy line
 
-_PIN = "7a35fe3411ec512a8a0ed9f9e7ace74a24ea3444"
-_NOTO = f"https://raw.githubusercontent.com/notofonts/notofonts.github.io/{_PIN}/fonts"
-_CJK = (
-    "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c"
-)
+
+def _sources() -> dict[str, tuple[str, str, str]]:
+    from hand_script import fonts
+
+    return {f["family"]: (f["file"], f["url"], f["sha256"]) for f in fonts.load()["faces"]}
 
 
-def _noto(name: str) -> str:
-    return f"{_NOTO}/{name}/hinted/ttf/{name}-Regular.ttf"
-
-
-# The face each script's combinations are printed in and checked against: file name,
-# pinned download URL, SHA-256 of the file.
-FONT_SOURCES: dict[str, tuple[str, str, str]] = {
-    "Noto Serif": (
-        "NotoSerif-Regular.ttf",
-        _noto("NotoSerif"),
-        "19e72cd8d595fae5bd74a5206f5d938512e1183d4fed7abb1ec1be1d7efa5f88",
-    ),
-    "Noto Serif Hebrew": (
-        "NotoSerifHebrew-Regular.ttf",
-        _noto("NotoSerifHebrew"),
-        "dfd5a6aefe97a99f68fe43388342913d50bb9fbf6d3afc4d2c7725661bc4a2b1",
-    ),
-    "Noto Naskh Arabic": (
-        "NotoNaskhArabic-Regular.ttf",
-        _noto("NotoNaskhArabic"),
-        "6f0a92031367b2f5a2078fe9d24f3433122b61a0bad57c423aad8f3c39aa2e6e",
-    ),
-    "Noto Sans Syriac": (
-        "NotoSansSyriac-Regular.ttf",
-        _noto("NotoSansSyriac"),
-        "4440929bf1a47bb50179e8d8495641d208c63d607355e451f29ea2d3e5343290",
-    ),
-    "Noto Serif Devanagari": (
-        "NotoSerifDevanagari-Regular.ttf",
-        _noto("NotoSerifDevanagari"),
-        "e272d11d271c61a8d5d0f65764fd368ae53b9f9dabcce244a8941aa8f32ccc70",
-    ),
-    "Noto Serif Bengali": (
-        "NotoSerifBengali-Regular.ttf",
-        _noto("NotoSerifBengali"),
-        "c1743dce480147e4563e479ddc31d5ff6544372437428622a54c7c867c50f55b",
-    ),
-    "Noto Serif Tamil": (
-        "NotoSerifTamil-Regular.ttf",
-        _noto("NotoSerifTamil"),
-        "8a8cb015a3afec2998e01aabcb42fb365994132d95dbc2150208b4fefd8dc2e4",
-    ),
-    "Noto Serif Thai": (
-        "NotoSerifThai-Regular.ttf",
-        _noto("NotoSerifThai"),
-        "747b5bb1fdd329850ddd3218d872a3d2a96ab0dd544f51e5300c6d1b12071b62",
-    ),
-    "Noto Serif Tibetan": (
-        "NotoSerifTibetan-Regular.ttf",
-        _noto("NotoSerifTibetan"),
-        "ee97bf3dc56e813651db734c9f35f8f1d41e7e31acf5f7d893e64ad22b292446",
-    ),
-    "Noto Sans Coptic": (
-        "NotoSansCoptic-Regular.ttf",
-        _noto("NotoSansCoptic"),
-        "e70bd535d7e6cdf2346eab36ea76441059b18ee14d3243e85240b5e65eb0ad45",
-    ),
-    "Noto Serif JP": (
-        "NotoSerifJP-Regular.otf",
-        f"{_CJK}/Serif/SubsetOTF/JP/NotoSerifJP-Regular.otf",
-        "2c9a12dbd4f2408c4610c7ee84a108b62d7236c3775baed618c64d9cb44b2f04",
-    ),
-}
+# The faces of the font registry (`fonts.json`): family -> (file name, pinned download
+# URL, SHA-256). Each script's combinations are printed in and checked against one.
+FONT_SOURCES: dict[str, tuple[str, str, str]] = _sources()
 DEFAULT_FONT_DIR = "fonts"  # git-ignored cache, or $HAND_SCRIPT_FONTS
 
 
@@ -482,46 +422,24 @@ def copy_line(script: dict, entry: dict, mark: dict) -> tuple[str, str]:
 
 def font_dir(path: str | Path | None = None) -> Path:
     """The folder holding the checked faces: `path`, else $HAND_SCRIPT_FONTS, else fonts/."""
-    import os
+    from hand_script import fonts
 
-    return Path(path or os.environ.get("HAND_SCRIPT_FONTS") or DEFAULT_FONT_DIR)
+    return fonts.font_dir(path)
 
 
 def font_files(directory: str | Path | None = None) -> dict[str, Path]:
-    """Face -> file path for every face of `FONT_SOURCES` present in the font folder with
-    the pinned SHA-256."""
-    d = font_dir(directory)
-    out = {}
-    for face, (name, _url, sha) in FONT_SOURCES.items():
-        p = d / name
-        if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() == sha:
-            out[face] = p
-    return out
+    """Face -> file path for every face of the font registry present in the font folder
+    with its pinned SHA-256."""
+    from hand_script import fonts
+
+    return fonts.font_files(directory)
 
 
 def fetch_fonts(directory: str | Path | None = None) -> list[str]:
-    """Download every face of `FONT_SOURCES` missing from the font folder, verifying each
-    file's SHA-256; returns a line per face.
+    """Download the faces the marks sheets are checked in (`fonts.fetch`)."""
+    from hand_script import fonts
 
-    Raises:
-        MarksError: If a download does not match its pinned digest.
-    """
-    d = font_dir(directory)
-    d.mkdir(parents=True, exist_ok=True)
-    have = font_files(d)
-    lines = []
-    for face, (name, url, sha) in FONT_SOURCES.items():
-        if face in have:
-            lines.append(f"{face}: {name} present")
-            continue
-        with urllib.request.urlopen(url, timeout=60) as resp:
-            data = resp.read()
-        got = hashlib.sha256(data).hexdigest()
-        if got != sha:
-            raise MarksError(f"{name}: SHA-256 {got} is not the pinned {sha}")
-        (d / name).write_bytes(data)
-        lines.append(f"{face}: {name} fetched ({len(data):,} bytes)")
-    return lines
+    return fonts.fetch(directory, only=sorted({e["font"] for e in load()["scripts"]}))
 
 
 def check_script(script: dict, font: fontcheck.Font) -> dict:

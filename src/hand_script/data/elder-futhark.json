@@ -3,7 +3,7 @@
   "name": "Elder Futhark (runes)",
   "direction": "ltr",
   "order": 18,
-  "font": "'Noto Sans Runic','Segoe UI Historic',serif",
+  "font": "'Noto Sans Runic','Segoe UI Historic','Noto Serif',serif",
   "reason": "The 24 runes of the oldest Germanic inscriptions (2nd-8th c. AD), in three groups (ættir) of eight, named for the first six: f u þ a r k. Names are the reconstructed Proto-Germanic forms.",
   "translit_system": "Standard runological transliteration, as in M. P. Barnes, Runes: A Handbook (Woodbridge, 2012)",
   "word_division": "space",

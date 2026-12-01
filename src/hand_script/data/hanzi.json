@@ -3,7 +3,7 @@
   "name": "Hanzi",
   "direction": "ltr",
   "order": 16,
-  "font": "'Noto Serif SC','Songti SC','SimSun','Noto Serif CJK SC',serif",
+  "font": "'Noto Serif SC','Songti SC','SimSun','Noto Serif CJK SC','Noto Serif',serif",
   "reason": "The 100 most frequent Chinese characters (simplified), ranked by Jun Da's Modern Chinese Character Frequency List (2004). Readings, stroke counts and radicals from the Unicode Unihan database 15.1 (kMandarin, kTotalStrokes, kRSUnicode); each radical links to its entry in the Kangxi radicals sheet.",
   "translit_system": "Hanyu Pinyin (ISO 7098:2015); readings from Unihan kMandarin",
   "word_division": "none",

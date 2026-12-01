@@ -3,7 +3,7 @@
   "name": "Hangul",
   "direction": "ltr",
   "order": 12,
-  "font": "'Noto Serif CJK KR','Noto Serif KR','Nanum Myeongjo','Batang','Apple SD Gothic Neo',serif",
+  "font": "'Noto Serif CJK KR','Noto Serif KR','Nanum Myeongjo','Batang','Apple SD Gothic Neo','Noto Serif',serif",
   "reason": "Korean featural alphabet promulgated by King Sejong (Hunminjeongeum, 1446): 14 basic consonants and 10 basic vowels, built into square syllable blocks. Letter names are the South Korean ones.",
   "translit_system": "Revised Romanization of Korean (Ministry of Culture and Tourism, Republic of Korea, 2000)",
   "word_division": "space",

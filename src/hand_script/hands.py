@@ -328,7 +328,7 @@ table.spec th { text-align: left; padding-right: 3mm; color: #666; font-weight: 
 .ed { font-size: 7pt; color: #999; }
 .rows { page-break-before: always; }
 """
-CSS = CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
+CSS = paper.page_css(CSS)
 
 
 def hand_sheet(hand: dict, rows: int = 6) -> str:

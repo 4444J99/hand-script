@@ -170,8 +170,20 @@ FALLBACK_FONTS = (
     "'Noto Serif Devanagari','Noto Serif Bengali','Noto Serif Tamil','Noto Serif Thai',"
     "'Noto Serif Tibetan','Noto Serif Ethiopic','Noto Serif Georgian','Noto Serif Armenian',"
     "'Noto Sans Cherokee','Noto Sans Phoenician','Noto Sans Runic','Noto Sans Ogham',"
-    "'Noto Sans Coptic','Noto Serif CJK JP','Noto Serif CJK SC','Noto Serif CJK KR'"
+    "'Noto Sans Coptic','Noto Serif CJK JP','Noto Serif CJK SC','Noto Serif CJK KR',"
+    "'Noto Serif JP','Noto Serif SC','Noto Serif KR','Noto Sans Symbols 2','Noto Sans Tifinagh'"
 )
+
+# The browser sets code, kbd, samp and pre in its own `monospace`, which no shipped face
+# answers to: every page sets them in a monospace stack ending in Noto Sans Mono.
+MONO_FONTS = '"SFMono-Regular", Consolas, "Liberation Mono", "Noto Sans Mono", monospace'
+MONO_RULE = f"code, kbd, samp, pre, tt {{ font-family: {MONO_FONTS}; }}"
+
+
+def page_css(css: str) -> str:
+    """A page stylesheet with `FALLBACK_FONTS` filled in and the monospace rule added."""
+    return css.replace("FALLBACK_FONTS", FALLBACK_FONTS) + "\n" + MONO_RULE + "\n"
+
 
 _PREFIX_SCRIPT = (
     ("ARABIC", "arabic"),

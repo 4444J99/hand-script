@@ -977,7 +977,7 @@
       "model": "cursive",
       "hand": "Modern cursive (the joined school and business hand of hands.json)",
       "hand_id": "modern-cursive",
-      "font": "'Brush Script MT','Segoe Script',cursive",
+      "font": "'Brush Script MT','Segoe Script','Noto Serif',cursive",
       "font_style": "normal",
       "sources": [
         "A. N. Palmer, The Palmer Method of Business Writing (New York: A. N. Palmer Company, 1915)"

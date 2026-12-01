@@ -85,7 +85,7 @@ section.glyph-card, section.passage-card {
   padding-right: 6px;
 }
 .codepoints, .badge {
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", "Noto Sans Mono", monospace;
   font-size: 8pt;
   color: #444444;
   background: #f0eee8;
@@ -137,7 +137,7 @@ svg.ruling {
   main { max-width: none; border: none; padding: 0; }
 }
 """
-_SHEET_CSS = _SHEET_CSS.replace("FALLBACK_FONTS", paper.FALLBACK_FONTS)
+_SHEET_CSS = paper.page_css(_SHEET_CSS)
 
 
 def _dir_attr(script: ScriptSpec) -> str:

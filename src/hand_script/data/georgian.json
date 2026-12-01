@@ -3,7 +3,7 @@
   "name": "Georgian (Mkhedruli)",
   "direction": "ltr",
   "order": 13,
-  "font": "'Noto Serif Georgian','Sylfaen','DejaVu Sans',serif",
+  "font": "'Noto Serif Georgian','Sylfaen','DejaVu Sans','Noto Serif',serif",
   "reason": "Mkhedruli, the everyday Georgian alphabet: 33 unicameral letters in the traditional order, one letter per sound, written on four lines with tall ascenders and descenders. Names are given in Latin and Georgian.",
   "translit_system": "National system for the romanization of Georgian (Georgia, 2002)",
   "word_division": "space",

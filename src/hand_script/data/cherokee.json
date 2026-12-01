@@ -3,7 +3,7 @@
   "name": "Cherokee Syllabary",
   "direction": "ltr",
   "order": 21,
-  "font": "'Noto Sans Cherokee','Plantagenet Cherokee','Euphemia UCAS',serif",
+  "font": "'Noto Sans Cherokee','Plantagenet Cherokee','Euphemia UCAS','Noto Serif',serif",
   "reason": "Sequoyah's syllabary (completed 1821): 85 signs, six vowels a e i o u v and consonant + vowel syllables, in the Unicode chart order (rows by consonant). Many shapes look like Latin, Greek or Cyrillic letters but carry unrelated values; names are the standard transliteration.",
   "translit_system": "Romanization of the Cherokee syllabary as in the Unicode character names (Unicode 14.0, Cherokee block)",
   "word_division": "space",

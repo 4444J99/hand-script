@@ -130,7 +130,7 @@ def diagram(paths: list[str], label: str = "", size_mm: float = 20.0) -> str:
         'stroke-dasharray="3 3" fill="none"/>'
         '<g fill="none" stroke="#9a9a9a" stroke-width="5" stroke-linecap="round" '
         f'stroke-linejoin="round">{"".join(parts)}</g>'
-        '<g fill="#c0392b" stroke="none" font-family="Helvetica, Arial, sans-serif" '
+        '<g fill="#c0392b" stroke="none" font-family="Helvetica, Arial, \'Noto Sans\', sans-serif" '
         f'font-size="11" font-weight="bold" text-anchor="middle">{"".join(marks)}</g>'
         "</svg>"
     )

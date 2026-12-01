@@ -3,7 +3,7 @@
  "name": "Hiragana",
  "direction": "ltr",
  "order": 9,
- "font": "'Hiragino Mincho ProN','Hiragino Sans','Noto Serif CJK JP',serif",
+ "font": "'Hiragino Mincho ProN','Hiragino Sans','Noto Serif CJK JP','Noto Serif JP','Noto Serif',serif",
  "reason": "Kana: the basic 46 syllables, then Japanese reading",
  "translit_system": "Modified Hepburn romanization (Kenkyusha's New Japanese-English Dictionary, 3rd ed., 1954)",
  "word_division": "none",

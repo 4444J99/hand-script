@@ -17,6 +17,8 @@ from hand_script import (
     conventions,
     daily,
     family_history,
+    fonts,
+    glyphs,
     hands,
     joining,
     log,
@@ -464,6 +466,57 @@ def cmd_joining(args: argparse.Namespace) -> int:
     else:
         _write_output("\n".join(joining.format_entry(e) for e in entries), None)
     return 0
+
+
+def cmd_fonts(args: argparse.Namespace) -> int:
+    """List the registered faces; fetch them; or rebuild their coverage from the files."""
+    if args.fetch:
+        for line in fonts.fetch(args.font_dir):
+            print(line)
+    if args.coverage:
+        record = fonts.coverage_record(args.font_dir)
+        if args.write:
+            fonts.REGISTRY_PATH.write_text(fonts.dump(record), encoding="utf-8")
+            print(fonts.REGISTRY_PATH)
+        elif record != fonts.load():
+            print("the recorded coverage differs from the font files: rerun with --write")
+            return 1
+        else:
+            print(f"coverage of all {len(record['faces'])} faces matches the font files")
+        return 0
+    if args.fetch:
+        return 0
+    faces = fonts.load()["faces"]
+    if args.json:
+        _write_output(json.dumps(faces, indent=2, ensure_ascii=False), None)
+        return 0
+    for f in faces:
+        n = sum(b - a + 1 for a, b in fonts.parse_ranges(f["covers"]))
+        print(f"{f['family']} {f['version']} ({f['license']}): {f['file']}, {n:,} code points")
+    return 0
+
+
+def cmd_glyphs(args: argparse.Namespace) -> int:
+    """Check that every glyph on every page is drawn by a registered face of its stack."""
+    results = glyphs.check_all()
+    if args.json:
+        out = {
+            r.paper: {
+                "pages": r.pages,
+                "problems": [asdict(p) for p in r.problems],
+            }
+            for r in results
+        }
+        _write_output(json.dumps(out, indent=2, ensure_ascii=False), None)
+    else:
+        for line in glyphs.summary(results):
+            print(line)
+    if args.write:
+        path = Path(args.write)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(glyphs.render_markdown(results), encoding="utf-8")
+        print(path)
+    return 1 if any(r.problems for r in results) else 0
 
 
 def cmd_marks(args: argparse.Namespace) -> int:
@@ -1023,6 +1076,37 @@ def build_parser() -> argparse.ArgumentParser:
     p_jn.add_argument("--json", action="store_true", help="Emit JSON output")
     p_jn.add_argument("--audit", action="store_true", help="check the joining data")
     p_jn.set_defaults(fn=cmd_joining)
+    p_fo = sub.add_parser(
+        "fonts", help="the open-licence faces the sheets name: list, fetch, check coverage"
+    )
+    p_fo.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_fo.add_argument("--fetch", action="store_true", help="download every face (pinned)")
+    p_fo.add_argument(
+        "--coverage",
+        action="store_true",
+        help="read each face's cmap; exit 1 if the recorded coverage differs",
+    )
+    p_fo.add_argument("--write", action="store_true", help="with --coverage: update fonts.json")
+    p_fo.add_argument(
+        "--font-dir",
+        default=None,
+        help="folder of the faces (default $HAND_SCRIPT_FONTS or fonts/)",
+    )
+    p_fo.set_defaults(fn=cmd_fonts)
+    p_gl = sub.add_parser(
+        "glyphs",
+        help="check that every glyph on every page, at A4 and Letter, is drawn by a "
+        "registered face of its font stack (exit 1 if not)",
+    )
+    p_gl.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_gl.add_argument(
+        "--write",
+        nargs="?",
+        const="docs/GLYPHS.md",
+        default=None,
+        help="also write the report (default docs/GLYPHS.md)",
+    )
+    p_gl.set_defaults(fn=cmd_glyphs)
     p_mk = sub.add_parser(
         "marks",
         help="marks above and below: every vowel sign, point, diacritic and tone mark on "

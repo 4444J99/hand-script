@@ -3,7 +3,7 @@
   "name": "Ogham",
   "direction": "ltr",
   "order": 19,
-  "font": "'Noto Sans Ogham','Segoe UI Historic',serif",
+  "font": "'Noto Sans Ogham','Segoe UI Historic','Noto Serif',serif",
   "reason": "The early Irish alphabet of strokes and notches on a stemline (4th-7th c. AD), in four groups (aicmí) of five. Names are the Modern Irish spellings used by Unicode; sounds are the Old Irish values, with the Primitive Irish value where it differs.",
   "translit_system": "Letter values of the medieval Irish manuscript tradition (Auraicept na nÉces), as tabulated in D. McManus, A Guide to Ogam (Maynooth, 1991)",
   "word_division": "space",
