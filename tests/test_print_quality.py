@@ -10,7 +10,18 @@ from pathlib import Path
 
 import pytest
 
-from hand_script import cli, log, packet, paper, report, review, scripts, sequencing, site
+from hand_script import (
+    cli,
+    log,
+    packet,
+    paper,
+    report,
+    review,
+    scripts,
+    sequencing,
+    site,
+    today,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_LOG = ROOT / "tests" / "fixtures" / "practice-log.jsonl"
@@ -29,6 +40,7 @@ def all_pages() -> tuple[tuple[str, str, str], ...]:
     step = sequencing.next_step(entries, START)
     out.append(("next", "next", sequencing.render_next(step)))
     out.append(("review", "review", review.review(START, 7)))
+    out.append(("today", "today", today.render_today(today.build_today(entries, START))))
     return tuple(out)
 
 
@@ -61,7 +73,7 @@ def test_every_default_sheet_declares_its_a4_page() -> None:
 def test_pages_cover_every_kind_of_sheet() -> None:
     kinds = {kind for _, kind, _ in all_pages()}
     assert {k for k, _ in site.KINDS} <= kinds
-    assert {"packet", "report", "next", "review"} <= kinds
+    assert {"packet", "report", "next", "review", "today"} <= kinds
 
 
 # --- the paper sizes ------------------------------------------------------------------
@@ -236,6 +248,10 @@ COMMANDS = [
     ),
     (
         ["next", "--file", str(FIXTURE_LOG), "--date", "2026-12-01", "-o", "{d}/out.html"],
+        "out.html",
+    ),
+    (
+        ["today", "--file", str(FIXTURE_LOG), "--date", "2026-12-01", "-o", "{d}/out.html"],
         "out.html",
     ),
 ]

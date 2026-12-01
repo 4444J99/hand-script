@@ -29,6 +29,7 @@ from hand_script import (
     sequencing,
     sheets,
     site,
+    today,
     translate,
     transliterate,
     typology_atlas,
@@ -507,6 +508,24 @@ def cmd_next(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_today(args: argparse.Namespace) -> int:
+    """Write today's practice page and answer key from the plan, the review queue and the log."""
+    log_path = _log_path(args)
+    day = date.fromisoformat(args.date) if args.date else date.today()
+    start = date.fromisoformat(args.start) if args.start else None
+    t = today.build_today(
+        log.read(log_path), day, start=start, track=args.track, stage=args.stage, cap=args.cap
+    )
+    out = args.output or Path("reports") / f"today-{day.isoformat()}.html"
+    report.write_report(_sheet(today.render_today(t), args), out, log_path)
+    if args.json:
+        print(json.dumps(asdict(t), indent=2, default=str, ensure_ascii=False))
+    else:
+        print(today.format_today(t))
+    print(out)
+    return 0
+
+
 def cmd_report(args: argparse.Namespace) -> int:
     """Print the progress report and write it as a printable page; never writes the log."""
     log_path = _log_path(args)
@@ -863,6 +882,38 @@ def build_parser() -> argparse.ArgumentParser:
     nx.add_argument("--json", action="store_true", help="Emit JSON instead of text")
     _add_paper(nx)
     nx.set_defaults(fn=cmd_next)
+    td = sub.add_parser(
+        "today",
+        help="today's page: new letters from the plan, review due, a copy-and-translate line",
+    )
+    td.add_argument("--file", help="log path (default data/practice-log.jsonl or $HAND_SCRIPT_LOG)")
+    td.add_argument("--date", help="the day, YYYY-MM-DD (default today)")
+    td.add_argument(
+        "--start", help="first day of the plan, YYYY-MM-DD (default the first logged day)"
+    )
+    td.add_argument(
+        "--track",
+        default=plan.DEFAULT_TRACK,
+        help=f"sequencing track (default {plan.DEFAULT_TRACK})",
+    )
+    td.add_argument(
+        "--stage",
+        default=plan.DEFAULT_STAGE,
+        help=f"canon stage of the plan's readings, or 'all' (default {plan.DEFAULT_STAGE})",
+    )
+    td.add_argument(
+        "--cap", type=int, default=plan.DEFAULT_CAP, help="new scripts active at once (default 2)"
+    )
+    td.add_argument(
+        "-o",
+        "--output",
+        type=Path,
+        default=None,
+        help="HTML path (default reports/today-DATE.html)",
+    )
+    td.add_argument("--json", action="store_true", help="Emit JSON instead of text")
+    _add_paper(td)
+    td.set_defaults(fn=cmd_today)
     lg = sub.add_parser("log", help="practice log")
     lg.add_argument("--file", help="log path (default data/practice-log.jsonl or $HAND_SCRIPT_LOG)")
     ls = lg.add_subparsers(dest="log_cmd", required=True)
