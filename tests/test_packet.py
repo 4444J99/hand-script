@@ -1,6 +1,7 @@
 import tempfile
 import unittest
 from datetime import date
+from html import escape
 from pathlib import Path
 
 from hand_script import cli, log, packet, scripts
@@ -40,6 +41,21 @@ class PacketTests(unittest.TestCase):
         self.assertIn("Level 1", low)
         self.assertNotIn("Check against:", low)
 
+    def test_answer_key_and_translate_line_for_every_script(self):
+        today = date(2026, 11, 18)
+        for sid in scripts.available():
+            d = scripts.load(sid)
+            html = packet.packet(d, [], today)
+            self.assertEqual(html.count("Answer key"), 1, sid)
+            self.assertEqual(html.count("Translate:"), 7, sid)
+            key = html.split("Answer key", 1)[1]
+            for c in d["copy_lines"][:7]:
+                self.assertIn(escape(c["gloss"]), key, sid)
+            days = packet.week_letters(d, 0)
+            self.assertIn(escape(days[0][0]["form"]), key, sid)
+        cyr = packet.packet(scripts.load("cyrillic"), [], today)
+        self.assertIn('class="words"', cyr.split("Answer key", 1)[1])
+
     def test_rtl_packet(self):
         html = packet.packet(scripts.load("arabic"), [], date(2026, 11, 16))
         self.assertIn("cells rtl", html)
@@ -66,6 +82,8 @@ class PacketTests(unittest.TestCase):
             self.assertIn("greek-week-2026-11-16.html", names)
             self.assertIn("latin-week-2026-11-16.html", names)
             self.assertIn("old-english-week-2026-11-16.html", names)
+            for sid in ("cyrillic", "katakana", "kangxi-radicals"):
+                self.assertIn(f"{sid}-week-2026-11-16.html", names)
 
 
 if __name__ == "__main__":

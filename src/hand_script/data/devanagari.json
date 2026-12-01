@@ -405,10 +405,96 @@
  ],
  "copy_lines": [
   {
-   "source": "Rigveda 1.1.1",
+   "source": "Rigveda 1.1.1 (padas a-b)",
+   "edition": "Rigveda Samhita, Shakala recension, as in Max Müller's edition (1849-1874, public domain)",
    "text": "अग्निमीळे पुरोहितं यज्ञस्य देवमृत्विजम्",
+   "translit": "agnim īḷe purohitaṃ yajñasya devam ṛtvijam",
    "gloss": "I praise Agni, the household priest, divine minister of the sacrifice",
-   "translit": "agnim īḷe purohitaṃ yajñasya devam ṛtvijam"
+   "words": [
+    {
+     "w": "अग्निमीळे",
+     "g": "Agni (accusative) + I praise (agnim īḷe)"
+    },
+    {
+     "w": "पुरोहितं",
+     "g": "placed in front, household priest"
+    },
+    {
+     "w": "यज्ञस्य",
+     "g": "of the sacrifice"
+    },
+    {
+     "w": "देवमृत्विजम्",
+     "g": "god + ministrant priest (devam ṛtvijam)"
+    }
+   ]
+  },
+  {
+   "source": "Rigveda 1.1.1 (pada c)",
+   "edition": "Rigveda Samhita, Shakala recension, as in Max Müller's edition (1849-1874, public domain)",
+   "text": "होतारं रत्नधातमम्",
+   "translit": "hotāraṃ ratnadhātamam",
+   "gloss": "the invoker, most generous giver of treasure",
+   "words": [
+    {
+     "w": "होतारं",
+     "g": "the invoker (hotṛ priest), accusative"
+    },
+    {
+     "w": "रत्नधातमम्",
+     "g": "most bestowing of treasure"
+    }
+   ]
+  },
+  {
+   "source": "Bhagavad Gita 1.1 (a-b)",
+   "edition": "Bhagavad Gita, critical text of the Bhandarkar Oriental Research Institute Mahabharata (Bhishmaparvan 23.1)",
+   "text": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः",
+   "translit": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ",
+   "gloss": "On the field of dharma, the field of the Kurus, gathered and eager to fight,",
+   "words": [
+    {
+     "w": "धर्मक्षेत्रे",
+     "g": "on the field of dharma"
+    },
+    {
+     "w": "कुरुक्षेत्रे",
+     "g": "on the field of the Kurus"
+    },
+    {
+     "w": "समवेता",
+     "g": "assembled"
+    },
+    {
+     "w": "युयुत्सवः",
+     "g": "desiring to fight"
+    }
+   ]
+  },
+  {
+   "source": "Bhagavad Gita 1.1 (c-d)",
+   "edition": "Bhagavad Gita, critical text of the Bhandarkar Oriental Research Institute Mahabharata (Bhishmaparvan 23.1)",
+   "text": "मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय",
+   "translit": "māmakāḥ pāṇḍavāś caiva kim akurvata sañjaya",
+   "gloss": "my sons and the sons of Pandu: what did they do, Sanjaya?",
+   "words": [
+    {
+     "w": "मामकाः",
+     "g": "mine (my sons)"
+    },
+    {
+     "w": "पाण्डवाश्चैव",
+     "g": "the Pandavas + and + indeed (pāṇḍavāḥ ca eva)"
+    },
+    {
+     "w": "किमकुर्वत",
+     "g": "what + did they do (kim akurvata)"
+    },
+    {
+     "w": "सञ्जय",
+     "g": "O Sanjaya"
+    }
+   ]
   }
  ]
 }

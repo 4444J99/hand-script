@@ -262,15 +262,191 @@
  "copy_lines": [
   {
    "source": "Quran 1:1",
+   "edition": "Quran, Cairo 1924 (King Fuad) edition, Hafs 'an 'Asim, consonantal text without vowel marks",
    "text": "بسم الله الرحمن الرحيم",
+   "translit": "bismi llāhi r-raḥmāni r-raḥīm",
    "gloss": "In the name of God, the Compassionate, the Merciful",
-   "translit": "bismi llāhi r-raḥmāni r-raḥīm"
+   "words": [
+    {
+     "w": "بسم",
+     "g": "in (the) name (of)"
+    },
+    {
+     "w": "الله",
+     "g": "God"
+    },
+    {
+     "w": "الرحمن",
+     "g": "the Compassionate"
+    },
+    {
+     "w": "الرحيم",
+     "g": "the Merciful"
+    }
+   ]
   },
   {
    "source": "Quran 1:2",
+   "edition": "Quran, Cairo 1924 (King Fuad) edition, Hafs 'an 'Asim, consonantal text without vowel marks",
    "text": "الحمد لله رب العالمين",
+   "translit": "al-ḥamdu li-llāhi rabbi l-ʿālamīn",
    "gloss": "Praise be to God, Lord of the worlds",
-   "translit": "al-ḥamdu li-llāhi rabbi l-ʿālamīn"
+   "words": [
+    {
+     "w": "الحمد",
+     "g": "the praise"
+    },
+    {
+     "w": "لله",
+     "g": "(belongs) to God"
+    },
+    {
+     "w": "رب",
+     "g": "Lord"
+    },
+    {
+     "w": "العالمين",
+     "g": "(of) the worlds"
+    }
+   ]
+  },
+  {
+   "source": "Quran 1:3",
+   "edition": "Quran, Cairo 1924 (King Fuad) edition, Hafs 'an 'Asim, consonantal text without vowel marks",
+   "text": "الرحمن الرحيم",
+   "translit": "ar-raḥmāni r-raḥīm",
+   "gloss": "the Compassionate, the Merciful",
+   "words": [
+    {
+     "w": "الرحمن",
+     "g": "the Compassionate"
+    },
+    {
+     "w": "الرحيم",
+     "g": "the Merciful"
+    }
+   ]
+  },
+  {
+   "source": "Quran 1:4",
+   "edition": "Quran, Cairo 1924 (King Fuad) edition, Hafs 'an 'Asim, consonantal text without vowel marks",
+   "text": "مالك يوم الدين",
+   "translit": "māliki yawmi d-dīn",
+   "gloss": "Master of the Day of Judgment",
+   "words": [
+    {
+     "w": "مالك",
+     "g": "Master, Owner"
+    },
+    {
+     "w": "يوم",
+     "g": "(of the) day"
+    },
+    {
+     "w": "الدين",
+     "g": "(of) judgment"
+    }
+   ]
+  },
+  {
+   "source": "Quran 1:5",
+   "edition": "Quran, Cairo 1924 (King Fuad) edition, Hafs 'an 'Asim, consonantal text without vowel marks",
+   "text": "إياك نعبد وإياك نستعين",
+   "translit": "iyyāka naʿbudu wa-iyyāka nastaʿīn",
+   "gloss": "You alone we worship, and You alone we ask for help",
+   "words": [
+    {
+     "w": "إياك",
+     "g": "you alone"
+    },
+    {
+     "w": "نعبد",
+     "g": "we worship"
+    },
+    {
+     "w": "وإياك",
+     "g": "and you alone"
+    },
+    {
+     "w": "نستعين",
+     "g": "we ask for help"
+    }
+   ]
+  },
+  {
+   "source": "Quran 1:6",
+   "edition": "Quran, Cairo 1924 (King Fuad) edition, Hafs 'an 'Asim, consonantal text without vowel marks",
+   "text": "اهدنا الصراط المستقيم",
+   "translit": "ihdinā ṣ-ṣirāṭa l-mustaqīm",
+   "gloss": "Guide us on the straight path",
+   "words": [
+    {
+     "w": "اهدنا",
+     "g": "guide us"
+    },
+    {
+     "w": "الصراط",
+     "g": "(to) the path"
+    },
+    {
+     "w": "المستقيم",
+     "g": "the straight"
+    }
+   ]
+  },
+  {
+   "source": "Quran 1:7 (first half)",
+   "edition": "Quran, Cairo 1924 (King Fuad) edition, Hafs 'an 'Asim, consonantal text without vowel marks",
+   "text": "صراط الذين أنعمت عليهم",
+   "translit": "ṣirāṭa lladhīna anʿamta ʿalayhim",
+   "gloss": "the path of those You have favoured",
+   "words": [
+    {
+     "w": "صراط",
+     "g": "(the) path (of)"
+    },
+    {
+     "w": "الذين",
+     "g": "those whom"
+    },
+    {
+     "w": "أنعمت",
+     "g": "you have favoured"
+    },
+    {
+     "w": "عليهم",
+     "g": "upon them"
+    }
+   ]
+  },
+  {
+   "source": "Quran 1:7 (second half)",
+   "edition": "Quran, Cairo 1924 (King Fuad) edition, Hafs 'an 'Asim, consonantal text without vowel marks",
+   "text": "غير المغضوب عليهم ولا الضالين",
+   "translit": "ghayri l-maghḍūbi ʿalayhim wa-lā ḍ-ḍāllīn",
+   "gloss": "not of those who incur wrath, nor of those who go astray",
+   "words": [
+    {
+     "w": "غير",
+     "g": "not"
+    },
+    {
+     "w": "المغضوب",
+     "g": "(those) incurring wrath"
+    },
+    {
+     "w": "عليهم",
+     "g": "upon them"
+    },
+    {
+     "w": "ولا",
+     "g": "and not"
+    },
+    {
+     "w": "الضالين",
+     "g": "those who go astray"
+    }
+   ]
   }
  ]
 }

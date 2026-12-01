@@ -104,6 +104,117 @@ class SheetTests(unittest.TestCase):
         self.assertIn("پ", sheets.letter_sheet(d))
         self.assertIn("بشنو", sheets.copy_sheet(d))
 
+    def test_cyrillic_russian_letters_and_church_slavonic_supplement(self):
+        d = scripts.load("cyrillic")
+        self.assertEqual(d["direction"], "ltr")
+        self.assertEqual(len(d["letters"]), 33)
+        self.assertEqual(
+            "".join(letter["lower"] for letter in d["letters"]),
+            "абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
+        )
+        self.assertTrue(all(letter["upper"] == letter["lower"].upper() for letter in d["letters"]))
+        slavonic = {letter["lower"] for letter in d["supplement"]["letters"]}
+        self.assertTrue({"ѣ", "і", "ѳ", "ѵ"} <= slavonic)
+        self.assertFalse(slavonic & {letter["lower"] for letter in d["letters"]})
+        texts = [c["text"] for c in d["copy_lines"]]
+        self.assertIn("В начале было Слово, и Слово было у Бога, и Слово было Бог.", texts)
+        self.assertIn("Въ началѣ бѣ Слово, и Слово бѣ къ Богу, и Богъ бѣ Слово.", texts)
+        html = sheets.letter_sheet(d)
+        self.assertIn("Church Slavonic letters", html)
+        self.assertEqual(html.count('class="row"'), 2 * (33 + len(slavonic)))
+        self.assertIn("началѣ", sheets.copy_sheet(d))
+
+    def test_katakana_parallels_hiragana(self):
+        k, h = scripts.load("katakana"), scripts.load("hiragana")
+        self.assertEqual(len(k["letters"]), 46)
+        self.assertEqual(
+            [letter["name"] for letter in k["letters"]], [letter["name"] for letter in h["letters"]]
+        )
+        for kl, hl in zip(k["letters"], h["letters"], strict=True):
+            # Katakana sits exactly 0x60 above hiragana in Unicode.
+            self.assertEqual(ord(kl["lower"]) - ord(hl["lower"]), 0x60, kl["name"])
+        self.assertIn("イロハニホヘト チリヌルヲ", [c["text"] for c in k["copy_lines"]])
+        self.assertIn("ヰ", sheets.letter_sheet(k))
+
+    def test_hiragana_full_iroha(self):
+        h = scripts.load("hiragana")
+        poem = "".join(c["text"] for c in h["copy_lines"]).replace(" ", "")
+        self.assertEqual(len(poem), 47)
+        self.assertEqual(len(set(poem)), 47, "the Iroha uses every kana exactly once")
+        basic = {letter["lower"] for letter in h["letters"]} - {"ん"}
+        archaic = {letter["lower"] for letter in h["supplement"]["letters"]}
+        self.assertEqual(set(poem), basic | archaic)
+
+    def test_kangxi_radicals_214_with_meaning_and_strokes(self):
+        d = scripts.load("kangxi-radicals")
+        rads = d["letters"]
+        self.assertEqual(len(rads), 214)
+        self.assertEqual([r["number"] for r in rads], list(range(1, 215)))
+        self.assertEqual(len({r["lower"] for r in rads}), 214)
+        strokes = [r["strokes"] for r in rads]
+        self.assertEqual(strokes, sorted(strokes))
+        self.assertEqual((strokes[0], strokes[-1]), (1, 17))
+        by_n = {r["number"]: r for r in rads}
+        for n, ch, meaning, k in [
+            (1, "一", "one", 1),
+            (9, "人", "man", 2),
+            (30, "口", "mouth", 3),
+            (61, "心", "heart", 4),
+            (85, "水", "water", 4),
+            (96, "玉", "jade", 5),
+            (120, "糸", "silk", 6),
+            (149, "言", "speech", 7),
+            (167, "金", "gold", 8),
+            (184, "食", "eat", 9),
+            (196, "鳥", "bird", 11),
+            (212, "龍", "dragon", 16),
+            (214, "龠", "flute", 17),
+        ]:
+            self.assertEqual(
+                (by_n[n]["lower"], by_n[n]["meaning"], by_n[n]["strokes"]), (ch, meaning, k)
+            )
+        self.assertEqual(by_n[85]["variants"], ["氵"])
+        side = {r["lower"]: r["sound"] for r in d["supplement"]["letters"]}
+        self.assertEqual(side["氵"], "side form of 水")
+        self.assertEqual(side["阝"], "side form of 邑 / 阜")
+        self.assertTrue(all(r["meaning"] for r in rads))
+
+    def test_founding_texts_have_word_glosses_and_editions(self):
+        for sid in ("cyrillic", "katakana", "hiragana", "kangxi-radicals", "arabic", "devanagari"):
+            for c in scripts.load(sid)["copy_lines"]:
+                self.assertTrue(c["source"] and c["text"] and c["gloss"] and c["edition"], sid)
+                pos = 0
+                for w in c["words"]:
+                    self.assertTrue(w["g"], (sid, w))
+                    i = c["text"].find(w["w"], pos)
+                    self.assertGreaterEqual(i, 0, f"{sid}: {w['w']!r} not in order")
+                    pos = i + len(w["w"])
+        ar = [c["text"] for c in scripts.load("arabic")["copy_lines"]]
+        self.assertIn("مالك يوم الدين", ar)
+        self.assertEqual(len(ar), 8)
+        dv = [c["text"] for c in scripts.load("devanagari")["copy_lines"]]
+        self.assertIn("होतारं रत्नधातमम्", dv)
+        self.assertIn("धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः", dv)
+        html = sheets.copy_sheet(scripts.load("arabic"))
+        self.assertIn('class="words"', html)
+        self.assertIn("Cairo 1924", html)
+
+    def test_every_script_has_glossed_copy_lines(self):
+        for sid in scripts.available():
+            d = scripts.load(sid)
+            self.assertTrue(d["copy_lines"], sid)
+            for c in d["copy_lines"]:
+                self.assertTrue(c["source"] and c["text"] and c["gloss"], sid)
+
+    def test_committed_sheets_match_generator(self):
+        root = Path(__file__).resolve().parents[1] / "sheets"
+        for sid in scripts.available():
+            data = scripts.load(sid)
+            for kind, fn in (("letters", sheets.letter_sheet), ("copy", sheets.copy_sheet)):
+                path = root / f"{sid}-{kind}.html"
+                self.assertTrue(path.is_file(), f"missing {path.name}; run hand-script sheets all")
+                self.assertEqual(path.read_text(encoding="utf-8"), fn(data), path.name)
+
     def test_arabic_names_distinct(self):
         names = [letter["name"] for letter in scripts.load("arabic")["letters"]]
         self.assertEqual(len(set(names)), 28)
@@ -126,6 +237,9 @@ class SheetTests(unittest.TestCase):
                         "greek",
                         "hebrew",
                         "hiragana",
+                        "cyrillic",
+                        "kangxi-radicals",
+                        "katakana",
                         "latin",
                         "old-english",
                         "persian",

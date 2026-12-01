@@ -423,10 +423,123 @@
  ],
  "copy_lines": [
   {
-   "source": "Iroha poem, lines 1-2 (public domain, Heian period)",
+   "source": "Iroha poem, lines 1-2",
+   "edition": "Iroha poem, Heian period (public domain); text as in the Konkōmyō-saishōō-kyō ongi (1079), written without voicing marks",
    "text": "いろはにほへと ちりぬるを",
-   "gloss": "Though the colour is fragrant, it scatters",
-   "translit": "i ro ha ni ho he to / chi ri nu ru wo (read: iro wa nioedo chirinuru o)"
+   "translit": "i ro ha ni ho he to / chi ri nu ru wo (read: iro wa nioedo chirinuru o)",
+   "gloss": "Though the colours are fragrant they scatter",
+   "words": [
+    {
+     "w": "いろは",
+     "g": "iro wa: colour (topic)"
+    },
+    {
+     "w": "にほへと",
+     "g": "nioedo: though fragrant"
+    },
+    {
+     "w": "ちりぬるを",
+     "g": "chirinuru o: have scattered, and yet"
+    }
+   ]
+  },
+  {
+   "source": "Iroha poem, lines 3-4",
+   "edition": "Iroha poem, Heian period (public domain); text as in the Konkōmyō-saishōō-kyō ongi (1079), written without voicing marks",
+   "text": "わかよたれそ つねならむ",
+   "translit": "wa ka yo ta re so / tsu ne na ra mu (read: waga yo tare zo tsune naramu)",
+   "gloss": "in this world of ours, who will last for ever?",
+   "words": [
+    {
+     "w": "わかよ",
+     "g": "waga yo: our world"
+    },
+    {
+     "w": "たれそ",
+     "g": "tare zo: who"
+    },
+    {
+     "w": "つねならむ",
+     "g": "tsune naramu: will be constant"
+    }
+   ]
+  },
+  {
+   "source": "Iroha poem, lines 5-6",
+   "edition": "Iroha poem, Heian period (public domain); text as in the Konkōmyō-saishōō-kyō ongi (1079), written without voicing marks",
+   "text": "うゐのおくやま けふこえて",
+   "translit": "u wi no o ku ya ma / ke fu ko e te (read: ui no okuyama kyō koete)",
+   "gloss": "The deep mountains of transience crossing today,",
+   "words": [
+    {
+     "w": "うゐの",
+     "g": "ui no: of conditioned (impermanent) existence"
+    },
+    {
+     "w": "おくやま",
+     "g": "okuyama: deep mountains"
+    },
+    {
+     "w": "けふ",
+     "g": "kefu (kyō): today"
+    },
+    {
+     "w": "こえて",
+     "g": "koete: crossing"
+    }
+   ]
+  },
+  {
+   "source": "Iroha poem, lines 7-8",
+   "edition": "Iroha poem, Heian period (public domain); text as in the Konkōmyō-saishōō-kyō ongi (1079), written without voicing marks",
+   "text": "あさきゆめみし ゑひもせす",
+   "translit": "a sa ki yu me mi shi / we hi mo se su (read: asaki yume miji ei mo sezu)",
+   "gloss": "we shall see no shallow dreams nor be drunk.",
+   "words": [
+    {
+     "w": "あさき",
+     "g": "asaki: shallow"
+    },
+    {
+     "w": "ゆめ",
+     "g": "yume: dreams"
+    },
+    {
+     "w": "みし",
+     "g": "miji: will not see"
+    },
+    {
+     "w": "ゑひも",
+     "g": "ehi mo: drunkenness, either"
+    },
+    {
+     "w": "せす",
+     "g": "sezu: will not do"
+    }
+   ]
   }
- ]
+ ],
+ "supplement": {
+  "title": "Archaic kana used in the Iroha (no longer in standard use)",
+  "letters": [
+   {
+    "upper": "",
+    "lower": "ゐ",
+    "name": "wi",
+    "sound": "i (historically wi)",
+    "practice": [
+     "ゐ"
+    ]
+   },
+   {
+    "upper": "",
+    "lower": "ゑ",
+    "name": "we",
+    "sound": "e (historically we)",
+    "practice": [
+     "ゑ"
+    ]
+   }
+  ]
+ }
 }

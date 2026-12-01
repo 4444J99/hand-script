@@ -50,8 +50,9 @@ the owner's "minutes or characters practiced" metric and the 10-minute daily min
 3. Arabic, Devanagari, Hiragana sheets (data files only) — shipped PR 4.
 4. Latin data file (26 bicameral letters, Aeneid 1.1 and Gallic War 1.1 copy lines) + printable Latin/Italian-hand sheet + tests — shipped PR 11.
 5. Old English insular letters (25 letters incl. æ ð þ ƿ and insular ᵹ; Beowulf 1, Caedmon's Hymn, Lord's Prayer copy lines) + printable sheets (generated, git-ignored: `hand-script sheets old-english`) + tests — shipped PR 12.
-6. Persian (32 letters: Arabic base plus پ چ ژ گ and Persian ک ی; Shahnameh, Masnavi, Hafez copy lines) + printable sheets (`hand-script sheets persian`) + tests — this run.
+6. Persian (32 letters: Arabic base plus پ چ ژ گ and Persian ک ی; Shahnameh, Masnavi, Hafez copy lines) + printable sheets (`hand-script sheets persian`) + tests — shipped PR 14.
+7. Cyrillic (33 Russian letters + Church Slavonic supplement ѣ і ѳ ѵ ѡ ѯ ѱ ѕ ꙋ ѧ; John 1:1 Synodal and Slavonic, Matthew 6:9, Onegin 1.1), katakana (46 + archaic ヰ ヱ; full Iroha), the 214 Kangxi radicals (number, Unicode meaning, stroke count, 14 side-forms; Qianziwen, Analects 1.1, Daodejing 1), and fuller founding passages for Arabic (al-Fatiha 1-7), Devanagari (Rigveda 1.1.1 complete, Bhagavad Gita 1.1) and Hiragana (the whole Iroha). Every new copy line has a word-for-word gloss (`words`) and a cited edition (`edition`). The weekly packet now has a daily translate line and a closing answer-key page for every script. Printable sheets for every alphabet file are committed under `sheets/` again (owner's ask in issue 15, superseding the git-ignore of PR 13) and a test keeps them identical to the generator — issue 15.
 
-Next slice (open): Italian chancery-hand model lines, then Cyrillic and katakana/kanji-radical packet data; then extend `sheets all` / `packet all` coverage check for every script.
+Next slice (open): Italian chancery-hand model lines; Greek, Hebrew, Latin, Old English and Persian copy lines still lack word-for-word glosses.
 
 Out of scope for now: translation workflow, audio, OCR/feedback on scans.

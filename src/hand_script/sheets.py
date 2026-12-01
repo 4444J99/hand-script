@@ -30,6 +30,11 @@ h1 { font-size: 16pt; margin: 0 0 2mm; }
 .copy { margin-bottom: 3mm; page-break-inside: avoid; }
 .copy .src { font-size: 8pt; color: #666; }
 .copy .gloss { font-size: 8pt; color: #888; font-style: italic; }
+.copy .ed { font-size: 7pt; color: #999; }
+.words { font-size: 8pt; color: #666; margin: 1mm 0 0; }
+.words span { display: inline-block; margin: 0 3mm 1mm 0; }
+.words b { font-weight: normal; color: #333; }
+h2.supp { font-size: 11pt; margin: 4mm 0 1mm; }
 .line { position: relative; height: 16mm; border-bottom: 0.35mm solid #47a; }
 .line::before { content: ""; position: absolute; left: 0; right: 0; top: 6mm;
                 border-top: 0.2mm dashed #9bd; }
@@ -54,11 +59,18 @@ def _cell(char: str, kind: str) -> str:
     return f'<div class="cell {kind}">{GUIDES}<span>{escape(char)}</span></div>'
 
 
-def letter_sheet(script: dict, ghosts: int = 2, blanks: int = 8) -> str:
-    """One row per letter form: a dark model, `ghosts` light copies, then blanks."""
-    rtl = script["direction"] == "rtl"
+def word_gloss(item: dict) -> str:
+    """Word-for-word gloss of a copy line as HTML, or "" when the line has none."""
+    words = item.get("words") or []
+    if not words:
+        return ""
+    spans = "".join(f"<span><b>{escape(w['w'])}</b> {escape(w['g'])}</span>" for w in words)
+    return f'<div class="words">{spans}</div>'
+
+
+def _letter_rows(letters: list[dict], rtl: bool, ghosts: int, blanks: int) -> list[str]:
     rows = []
-    for letter in script["letters"]:
+    for letter in letters:
         for form in letter["practice"]:
             cells = [_cell(form, "model")]
             cells += [_cell(form, "ghost") for _ in range(ghosts)]
@@ -68,6 +80,21 @@ def letter_sheet(script: dict, ghosts: int = 2, blanks: int = 8) -> str:
                 f'<div class="row"><div class="meta">{meta}</div>'
                 f'<div class="cells{" rtl" if rtl else ""}">{"".join(cells)}</div></div>'
             )
+    return rows
+
+
+def letter_sheet(script: dict, ghosts: int = 2, blanks: int = 8) -> str:
+    """One row per letter form: a dark model, `ghosts` light copies, then blanks.
+
+    An optional `supplement` (`{"title": ..., "letters": [...]}`) is printed after
+    the main table under its own heading, e.g. Church Slavonic letters or archaic kana.
+    """
+    rtl = script["direction"] == "rtl"
+    rows = _letter_rows(script["letters"], rtl, ghosts, blanks)
+    supp = script.get("supplement")
+    if supp:
+        rows.append(f'<h2 class="supp">{escape(supp["title"])}</h2>')
+        rows += _letter_rows(supp["letters"], rtl, ghosts, blanks)
     head = (
         f"<h1>{escape(script['name'])} letters</h1>"
         f'<div class="sub">{escape(script["reason"])} &middot; trace the model, '
@@ -91,7 +118,10 @@ def copy_sheet(script: dict, blank_lines: int = 2) -> str:
             f'<div class="line model dark"{style}>{text}</div>'
             f'<div class="line model"{style}>{text}</div>'
             + '<div class="line"></div>' * blank_lines
-            + f'<div class="gloss">{escape(item["gloss"])}</div></div>'
+            + f'<div class="gloss">{escape(item["gloss"])}</div>'
+            + word_gloss(item)
+            + (f'<div class="ed">{escape(item["edition"])}</div>' if item.get("edition") else "")
+            + "</div>"
         )
     head = (
         f"<h1>{escape(script['name'])} line copying</h1>"
