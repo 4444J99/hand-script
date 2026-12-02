@@ -4,7 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "hand-script"
-version = "0.1.0"
+# The version lives in src/hand_script/__init__.py (__version__); hatch reads it.
+dynamic = ["version"]
 description = "Handwriting practice, writing-system typology, relationship-labeled lexical study, and script-learning sheets"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -14,10 +15,13 @@ license = { text = "Proprietary - owner decision pending" }
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["hatchling>=1.24", "pytest>=8", "ruff>=0.6"]
 
 [project.scripts]
 hand-script = "hand_script.cli:main"
+
+[tool.hatch.version]
+path = "src/hand_script/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/hand_script"]
