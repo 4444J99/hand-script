@@ -298,7 +298,10 @@ separate part) is drawn too, as are the 26 Latin letters (the italic ductus of
 `hands.json`), the 25 Old English letters (Johnston's broad-pen ductus applied to the
 insular forms), the 24 Greek letters (Greek school handwriting) and the 43 Cyrillic
 letters, Church Slavonic included (the printed forms, by the rules of Russian school
-letter writing). Each file names its source in `stroke_source`, printed on the sheet.
+letter writing), the 40 Armenian letters with ու and և (the first-grade *Aybbenaran*), the
+38 Mkhedruli letters with the five obsolete ones (Gogebashvili's primer *Deda Ena*) and the
+34 Ethiopic first-order forms with the Amharic additions (the Ethiopian Ministry of
+Education's Amharic first-grade textbook). Each file names its source in `stroke_source`, printed on the sheet.
 Letters of those files without a recorded order are marked *not yet drawn*, and the
 sheets of every other script say that their diagrams are not yet drawn.
 
@@ -1075,7 +1078,7 @@ consistent), shows a drawn good and poor example, and has a box for the score:
   with its ligatures), worded for the joining model.
 
 The examples are generated, not photographed. Where the data file has stroke data
-(katakana, hiragana, Hangul, Hebrew, Arabic, Persian, Syriac, Latin, Old English, Greek, Cyrillic) they are drawn from `stroke_paths`: four letters placed
+(katakana, hiragana, Hangul, Hebrew, Arabic, Persian, Syriac, Latin, Old English, Greek, Cyrillic, Armenian, Georgian, Ethiopic) they are drawn from `stroke_paths`: four letters placed
 evenly on guide lines, then the same four scaled out of proportion, sheared to
 different slants, or crowded and spread; for stroke order, a letter's numbered
 diagram beside the same strokes in reverse order, each run backwards. The other files

@@ -25,7 +25,7 @@ NOT_DRAWN = "Stroke order: not yet drawn"
 # Files whose paths are drawn on writing lines (ascender 12, waistline 40, baseline 72,
 # descender 92), small letters between waistline and baseline, rather than filling the
 # cell as the kana, Hangul, Hanzi and the Brahmic letters do.
-LINED = frozenset({"cyrillic", "greek", "latin", "old-english"})
+LINED = frozenset({"armenian", "cyrillic", "georgian", "greek", "latin", "old-english"})
 LINED_BASELINE = 72.0
 
 

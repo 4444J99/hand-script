@@ -337,9 +337,9 @@ class StrokeDataTests(unittest.TestCase):
         self.assertEqual(
             sorted(s for s in scripts.available() if strokes.has_strokes(scripts.load(s))),
             [
-                *("arabic", "bengali", "cyrillic", "devanagari", "greek", "hangul", "hanzi"),
-                *("hebrew", "hiragana", "katakana", "latin", "old-english", "persian"),
-                *("syriac", "tamil"),
+                *("arabic", "armenian", "bengali", "cyrillic", "devanagari", "ethiopic"),
+                *("georgian", "greek", "hangul", "hanzi", "hebrew", "hiragana", "katakana"),
+                *("latin", "old-english", "persian", "syriac", "tamil"),
             ],
         )
 
@@ -556,7 +556,7 @@ class EuropeanStrokeTests(unittest.TestCase):
             html = assess.rubric_sheet(scripts.load(sid))
             with self.subTest(script=sid):
                 self.assertIn("translate(50 90) scale(0.7) translate(-50 -72)", html)
-        self.assertEqual(strokes.LINED, frozenset(self.SCRIPTS))
+        self.assertEqual(strokes.LINED, frozenset((*self.SCRIPTS, *CAUCASIAN)))
         # Files that fill the cell (kana, Brahmic letters) are drawn as before.
         for sid in ("katakana", "devanagari"):
             self.assertNotIn("translate(-50 -72)", assess.rubric_sheet(scripts.load(sid)))
@@ -858,6 +858,168 @@ class SheetTests(unittest.TestCase):
             with self.subTest(script=sid):
                 self.assertIn("Stroke-order diagrams: not yet drawn for this script", html)
                 self.assertNotIn("<svg", html)
+
+
+# --- Armenian, Georgian and Ethiopic (issue #109) ---------------------------------------
+
+# Armenian small letters by the Aybbenaran rules the file cites: a stem first, an arch or
+# bowl springing from it a second stroke, a u-shape one stroke, crossbars and ticks last.
+ARMENIAN_COUNTS = {
+    **dict(
+        zip(
+            "աբգդեզէըթժիլխծկհձղճմյնշոչպջռսվտրցւփքօֆև",
+            [
+                *(1, 2, 2, 3, 2, 2, 2, 2, 2, 3, 2, 1, 2, 1, 1, 2, 2, 2, 1, 1),
+                *(1, 1, 1, 2, 1, 1, 2, 2, 1, 2, 1, 2, 1, 1, 2, 3, 1, 2, 1),
+            ],
+            strict=True,
+        )
+    ),
+    "ու": 3,
+}
+# An Armenian letter whose first stroke is its stem: one straight stroke, top to bottom.
+ARMENIAN_STEM_FIRST = (*"բդեթիխղոռրք", "ու")
+# Georgian (Deda Ena): one continuous stroke, except the separate crossing strokes the
+# file's stroke_source names, written last.
+GEORGIAN_TWO_STROKES = {"ჭ", "ჯ", "ჵ"}
+# Ethiopic first-order forms by the Ministry of Education primer the file cites.
+ETHIOPIC_COUNTS = dict(
+    zip(
+        "ሀለሐመሠረሰቀበተኀነአከወዐዘየደገጠጰጸፀፈፐ",
+        [1, 2, 2, 3, 1, 1, 2, 3, 1, 2, 1, 2, 2, 3, 2, 1, 3, 2, 2, 1, 1, 4, 3, 2, 2, 2],
+        strict=True,
+    )
+)
+# Each Amharic letter is its base letter's strokes, then the bar that marks it.
+AMHARIC_BASES = {
+    "ሸ": "ሰ",
+    "ቸ": "ተ",
+    "ኘ": "ነ",
+    "ኸ": "ከ",
+    "ዠ": "ዘ",
+    "ጀ": "ደ",
+    "ጨ": "ጠ",
+    "ቨ": "በ",
+}
+CAUCASIAN = ("armenian", "georgian")
+PRIMERS = {"armenian": "Aybbenaran", "georgian": "Deda Ena", "ethiopic": "Ministry of Education"}
+
+
+class ArmenianGeorgianEthiopicStrokeTests(unittest.TestCase):
+    """Armenian, Georgian and Ethiopic (issue #109)."""
+
+    SCRIPTS = (*CAUCASIAN, "ethiopic")
+
+    def test_every_letter_has_paths_on_the_grid_and_the_primer_is_cited(self):
+        for sid in self.SCRIPTS:
+            doc = scripts.load(sid)
+            with self.subTest(script=sid):
+                self.assertTrue(strokes.has_strokes(doc))
+                self.assertIn(PRIMERS[sid], doc["stroke_source"])
+                self.assertEqual(A.validate(doc, sid), [])
+            entries = list(A.letter_entries(doc))
+            self.assertTrue(any(table != "letters" for table, _ in entries), sid)
+            for table, letter in entries:
+                with self.subTest(script=sid, table=table, letter=letter["lower"]):
+                    self.assertTrue(letter.get("stroke_paths"))
+                    for path in letter["stroke_paths"]:
+                        for _, nums in strokes.parse(path):
+                            self.assertTrue(all(0 <= v <= strokes.GRID for v in nums))
+
+    def test_armenian_counts_follow_the_primer_rules(self):
+        letters = _letters("armenian")
+        self.assertEqual(set(letters), set(ARMENIAN_COUNTS))
+        for ch, n in ARMENIAN_COUNTS.items():
+            with self.subTest(letter=ch):
+                self.assertEqual(len(letters[ch]["stroke_paths"]), n)
+        for ch in ARMENIAN_STEM_FIRST:
+            first = letters[ch]["stroke_paths"][0]
+            (x0, y0), (x1, y1) = (nums[-2:] for _, nums in strokes.parse(first)[:2])
+            with self.subTest(letter=ch):
+                self.assertEqual(len(strokes.parse(first)), 2)
+                self.assertEqual(x0, x1)
+                self.assertGreater(y1, y0)
+        # The digraph ու is ո and then ւ, each in its own strokes.
+        self.assertEqual(len(letters["ու"]["stroke_paths"]), 3)
+
+    def test_georgian_letters_are_one_stroke_unless_a_stroke_crosses(self):
+        letters = _letters("georgian")
+        self.assertEqual(len(letters), 38)
+        for ch, letter in letters.items():
+            with self.subTest(letter=ch):
+                want = 2 if ch in GEORGIAN_TWO_STROKES else 1
+                self.assertEqual(len(letter["stroke_paths"]), want)
+        for ch in GEORGIAN_TWO_STROKES:
+            self.assertIn(ch, scripts.load("georgian")["stroke_source"])
+
+    def test_ethiopic_counts_and_amharic_letters_are_base_then_bar(self):
+        letters = _letters("ethiopic")
+        self.assertEqual(set(letters), set(ETHIOPIC_COUNTS) | set(AMHARIC_BASES))
+        for ch, n in ETHIOPIC_COUNTS.items():
+            with self.subTest(letter=ch):
+                self.assertEqual(len(letters[ch]["stroke_paths"]), n)
+        source = scripts.load("ethiopic")["stroke_source"]
+        for ch, base in AMHARIC_BASES.items():
+            paths, base_paths = letters[ch]["stroke_paths"], letters[base]["stroke_paths"]
+            with self.subTest(letter=ch):
+                self.assertIn(f"{ch} from {base}", source)
+                self.assertEqual(paths[:-1], base_paths)
+                bar = strokes.parse(paths[-1])
+                self.assertEqual(len(bar), 2)
+                self.assertEqual(bar[0][1][1], bar[1][1][1])  # level
+                self.assertGreater(bar[1][1][0], bar[0][1][0])  # drawn left to right
+
+    def test_straight_strokes_run_left_to_right_and_down(self):
+        for sid in self.SCRIPTS:
+            for ch, letter in _letters(sid).items():
+                for path in letter["stroke_paths"]:
+                    segs = strokes.parse(path)
+                    if len(segs) != 2 or segs[1][0] != "L":
+                        continue
+                    (x0, y0), (x1, y1) = segs[0][1], segs[1][1]
+                    with self.subTest(script=sid, letter=ch, path=path):
+                        if y1 == y0:
+                            self.assertGreater(x1, x0)
+                        if x1 == x0:
+                            self.assertGreater(y1, y0)
+
+    def test_lined_letters_keep_to_the_guide_lines(self):
+        # Armenian and Georgian small letters sit on the writing lines (waistline 40,
+        # baseline 72): every letter reaches the baseline band, nothing above 10 or below 94.
+        for sid in CAUCASIAN:
+            self.assertIn(sid, strokes.LINED)
+            for ch, letter in _letters(sid).items():
+                ys = [
+                    v
+                    for path in letter["stroke_paths"]
+                    for _, nums in strokes.parse(path)
+                    for v in nums[1::2]
+                ]
+                with self.subTest(script=sid, letter=ch):
+                    self.assertGreaterEqual(min(ys), 10)
+                    self.assertLessEqual(max(ys), 94)
+                    self.assertGreaterEqual(max(ys), 66)
+        self.assertNotIn("ethiopic", strokes.LINED)
+
+    def test_letter_and_rubric_sheets_draw_every_letter(self):
+        from hand_script import assess
+
+        for sid in self.SCRIPTS:
+            doc = scripts.load(sid)
+            html = sheets.letter_sheet(doc)
+            n = sum(1 for _ in A.letter_entries(doc))
+            with self.subTest(script=sid):
+                self.assertEqual(html.count('<div class="diagram">'), n)
+                self.assertNotIn(strokes.NOT_DRAWN, html)
+                self.assertNotIn("not yet drawn for this script", html)
+                self.assertIn("Source: " + escape(doc["stroke_source"].split(",")[0]), html)
+                self.assertIn("Examples drawn from the stroke data", assess.rubric_sheet(doc))
+
+    def test_diagrams_are_deterministic(self):
+        for sid in self.SCRIPTS:
+            doc = scripts.load(sid)
+            with self.subTest(script=sid):
+                self.assertEqual(sheets.letter_sheet(doc), sheets.letter_sheet(copy.deepcopy(doc)))
 
 
 if __name__ == "__main__":

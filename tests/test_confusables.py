@@ -366,3 +366,11 @@ def test_cli_log_add_records_confused(tmp_path: Path, capsys) -> None:
     assert log.read(path)[0]["confused"] == ["シ/ツ", "ソ/ン"]
     assert cli.main([*argv, "--confused", "シツ"]) == 2
     assert len(log.read(path)) == 1
+
+
+def test_ethiopic_has_no_computed_shape_sets() -> None:
+    # Drawn in issue #109, but its legs and arches pair off letters no learner confuses.
+    assert strokes.has_strokes(scripts.load("ethiopic"))
+    found = confusables.sets(scripts.load("ethiopic"))
+    assert found
+    assert not any(s.basis == "strokes" for s in found)
