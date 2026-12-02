@@ -54,6 +54,8 @@ def test_coverage_lookup() -> None:
     assert fonts.covers("Noto Serif Hebrew", ord("א"))
     assert fonts.covers("Noto Serif KR", ord("한"))
     assert fonts.covers("Noto Sans Tifinagh", ord("ⴰ"))
+    # The Glagolitic letters that Cyrillic formation notes name (Ⰶ for ж ...).
+    assert fonts.covers("Noto Sans Glagolitic", ord("Ⰶ"))
     assert not fonts.covers("Noto Sans Runic", 0x10FFFF)
     with pytest.raises(KeyError):
         fonts.face("Comic Sans")

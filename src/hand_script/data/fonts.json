@@ -203,6 +203,16 @@
       "covers": "0 D 20 A0 301-302 304 306-309 323 331 200C-200D 202E 25CC 2D30-2D67 2D6F-2D70 2D7F"
     },
     {
+      "family": "Noto Sans Glagolitic",
+      "file": "NotoSansGlagolitic-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/7a35fe3411ec512a8a0ed9f9e7ace74a24ea3444/fonts/NotoSansGlagolitic/hinted/ttf/NotoSansGlagolitic-Regular.ttf",
+      "sha256": "bb00b6d9cacbab378ef11b1f83250495cd7b6503d143c75d90b1efafa76c691e",
+      "version": "2.004",
+      "license": "OFL-1.1",
+      "license_url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/7a35fe3411ec512a8a0ed9f9e7ace74a24ea3444/fonts/LICENSE",
+      "covers": "0 D 20 A0 303 305 483-484 487 25CC 2C00-2C2E 2C30-2C5E A66F FE24-FE26 FE2E-FE2F 1E000-1E006 1E008-1E018 1E01B-1E021 1E023-1E024 1E026-1E02A"
+    },
+    {
       "family": "Noto Serif JP",
       "file": "NotoSerifJP-Regular.otf",
       "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Serif/SubsetOTF/JP/NotoSerifJP-Regular.otf",

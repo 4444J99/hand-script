@@ -104,17 +104,18 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
 
     The numeral systems are Roman (Latin, Italian, Old English), alphabetic (Greek, Church Slavonic, Hebrew, Syriac, Coptic, Georgian, Armenian, Arabic abjad), positional digits (Western digits for Italian, Arabic-Indic, Persian, Devanagari, Bengali, Tamil, Thai, Tibetan) and multiplicative (Chinese, Japanese, Sino-Korean, Ge'ez, traditional Tamil). The others are Phoenician number signs, the runic golden numbers, and Cherokee number words; Ogham has no numerals.
   - `inventory_standards.json` (`hand-script.inventory-standards/1`): the cited standard inventory of every alphabet data file (its letter count, and its count with the supplements where the standard counts them) and of every numeral system in `writing_conventions.json` (the values its signs cover). `tests/test_data_quality.py` checks the data against it.
-  - `joining.json` (`hand-script.joining/1`): how letters join in the six scripts written
+  - `joining.json` (`hand-script.joining/1`): how letters join in the seven scripts written
     joined. Arabic, Persian and Syriac give every letter's joining class (both sides, the
     letter before only, or neither), from which its isolated, initial, medial and final
     forms are drawn. Devanagari gives how each consonant joins the next under the headline:
     half form, shortened curl (क फ), stacked (ङ छ ट ठ ड ढ द ह) or reph and rakar (र), and
-    the letters with a broken headline (ध, भ). The Latin modern cursive and Russian cursive
-    give each lowercase letter's entry, exit, pen lifts and cursive shape where the cited
-    manual records one. Each script also lists its common ligatures (lām-alif, الله; क्ष ज्ञ
+    the letters with a broken headline (ध, भ). The Latin modern cursive, the Italian school
+    cursive (*corsivo*: Villa's high and low joins, Venturelli's letter families, the
+    accents of à è é ì ò ù written after the word) and Russian cursive give each lowercase
+    letter's entry, exit, pen lifts and cursive shape where the cited manual records one. Each script also lists its common ligatures (lām-alif, الله; क्ष ज्ञ
     त्र श्र; æ œ &; ꙋ ѿ) and 10-20 word-length drills, every word taken from the file's own
     copy lines. Only what the cited sources establish is recorded: Syriac lists no ligature,
-    Cyrillic records no exit heights. Old English has a seventh entry, of its own model
+    Cyrillic records no exit heights. Old English has an eighth entry, of its own model
     (`separate`): the insular minuscule is written letter by letter, and each letter lists
     the ligatures it enters, the only joins the cited palaeography (W. Keller,
     *Angelsächsische Palaeographie*, 1906, pp. 29 and 49) records: æ and ę for a + e; i drawn
@@ -201,7 +202,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
     (`<id>-joining.html`). `pieces` splits an Arabic, Persian or Syriac word into its joined
     pieces and gives each letter's positional form (a zero width non-joiner breaks the join);
     `conjuncts` names each Devanagari conjunct (half form, ligature, reph, rakar, stacked);
-    `cursive_notes` gives a Latin or Cyrillic word's waistline joins, hook starts and pen
+    `cursive_notes` gives a Latin, Italian or Cyrillic word's waistline joins, hook starts and pen
     lifts. `audit` checks every joining class against the Unicode Arabic presentation forms
     and Syriac's `joins_left`, the Latin entries against the modern cursive hand in
     `hands.json`, every ligature's Unicode name, and that every drill word is in its passage.
@@ -297,7 +298,9 @@ Script*: body, then vertical, then the headstroke last), Bengali (*Adarsha Lipi*
 same order, the matra full, half or absent as each letter's formation note says) and Tamil
 (the first-standard Tamil reader: one continuous stroke, lifting the pen only for a
 separate part) is drawn too, as are the 26 Latin letters (the italic ductus of
-`hands.json`), the 25 Old English letters (Johnston's broad-pen ductus applied to the
+`hands.json`), the 32 Italian letters, loan letters and accented vowels included (the
+school cursive of Venturelli's model, each letter one stroke from entry to exit, an
+accented vowel its base letter then the accent), the 25 Old English letters (Johnston's broad-pen ductus applied to the
 insular forms), the 24 Greek letters (Greek school handwriting) and the 43 Cyrillic
 letters, Church Slavonic included (the printed forms, by the rules of Russian school
 letter writing), the 40 Armenian letters with ու and և (the first-grade *Aybbenaran*), the
@@ -425,7 +428,7 @@ audits every key at A4 and US Letter.
 ```
 
 `sheets` writes `<id>-joining.html` for Arabic, Persian, Syriac, Devanagari, Latin,
-Cyrillic and Old English, and the committed copies in `sheets/` are kept identical to it by the tests. Each
+Italian, Cyrillic and Old English, and the committed copies in `sheets/` are kept identical to it by the tests. Each
 sheet has the rules for how the script joins, with its sources; one row per letter with
 its connected forms (each model beside a blank cell to write it in); the letters that do
 not join the next letter, the consonants with no half form or the pen lifts; the ligatures;
@@ -516,8 +519,9 @@ The first run found some 2,000 character-and-stack pairs that fell through to sy
 
 Each stack now ends in a registered face: Noto Serif after every script stack, Noto Serif
 JP / SC / KR beside the CJK names, Noto Sans Mono for `code` (`paper.MONO_RULE` on every
-page), Noto Sans for the SVG labels and the index, and Noto Sans Tifinagh and Symbols 2 in
-the fallback list. Nothing is left undrawable: `docs/GLYPHS.md` lists the faces with their
+page), Noto Sans for the SVG labels and the index, and Noto Sans Tifinagh, Symbols 2 and
+Glagolitic (for the Glagolitic letters the Cyrillic formation notes name) in the fallback
+list. Nothing is left undrawable: `docs/GLYPHS.md` lists the faces with their
 licences, and per script the pages, the distinct clusters and the faces that draw them.
 Rendering the committed sheets in Chromium with the registry faces installed confirms it: the
 only other fonts it used were the system faces that the stacks themselves name (Liberation for
@@ -1084,11 +1088,11 @@ consistent), shows a drawn good and poor example, and has a box for the score:
   them (the scripts written without spaces are scored on even cells only).
 - **Stroke order.** The recorded order and direction.
 - **Joins.** Only for the scripts `joining.json` covers (Arabic, Persian, Syriac,
-  Devanagari, Latin and Cyrillic cursive, and the Old English insular hand, written apart
+  Devanagari, Latin, Italian and Cyrillic cursive, and the Old English insular hand, written apart
   with its ligatures), worded for the joining model.
 
 The examples are generated, not photographed. Where the data file has stroke data
-(katakana, hiragana, Hangul, Hebrew, Arabic, Persian, Syriac, Latin, Old English, Greek, Cyrillic, Armenian, Georgian, Ethiopic, Elder Futhark, Ogham, Coptic, the Hanzi and Kangxi radicals) they are drawn from `stroke_paths`: four letters placed
+(katakana, hiragana, Hangul, Hebrew, Arabic, Persian, Syriac, Latin, Italian, Old English, Greek, Cyrillic, Armenian, Georgian, Ethiopic, Elder Futhark, Ogham, Coptic, the Hanzi and Kangxi radicals) they are drawn from `stroke_paths`: four letters placed
 evenly on guide lines, then the same four scaled out of proportion, sheared to
 different slants, or crowded and spread; for stroke order, a letter's numbered
 diagram beside the same strokes in reverse order, each run backwards. The other files

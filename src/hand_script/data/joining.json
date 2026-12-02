@@ -1207,6 +1207,253 @@
       ]
     },
     {
+      "script": "italian",
+      "model": "cursive",
+      "hand": "Corsivo, the joined school cursive taught in Italian primary schools",
+      "font": "'Brush Script MT','Segoe Script','Noto Serif',cursive",
+      "font_style": "normal",
+      "sources": [
+        "Paolo Villa, Corsivo: come scriverlo a mano in italiano, schede didattiche con esempi di legatura e consigli, 1st ed. (Wikimedia Commons, 2025), pp. 1-8: the entry and exit joins (legature d'entrata e d'uscita), high and low",
+        "Alessandra Venturelli, Corso di formazione 'Il gesto grafico che prepara alla scrittura': materiale per gli insegnanti (a.s. 2011/2012), pp. 4-5: the rules of cursive writing and the model of the lowercase cursive (Metodo Venturelli)",
+        "L. Serianni, Grammatica italiana (Turin: UTET, 1988), ch. I: the written accent on a word's last vowel"
+      ],
+      "notes": [
+        "Every lowercase letter is joined to the next within a word: the join that enters a letter is the exit of the letter before it (Villa).",
+        "Exits are at two heights. Most letters leave low, from the baseline; b, o, v and w are the only letters that leave high, along the waistline (Villa: 'bOovw alta in uscita'). An o that leaves low reads as a.",
+        "After a high exit the next letter starts at the waistline: the join runs straight across into it with no upstroke (bo, ol, vi, we).",
+        "a, c, d, g, o and q start at the waistline and run anticlockwise round their oval (Venturelli's oval family): after a low exit, run the join up to the waistline first.",
+        "m, n, v, x and z start with an arch over to the right (Venturelli's arch family, arcata). At the start of a word b, h, k, m, n, r, v, w, x and z take a high entry stroke, the rest a low one (Villa).",
+        "The dots of i and j, the bar of t, the second stroke of x and the accent of à è é ì ò ù are written after the whole word, so the pen does not stop inside it. Italian spelling requires the accent only on a word's last vowel (città, perché, più; Serianni), so it is normally the last stroke of the word; on ì it takes the place of the dot.",
+        "Where this hand differs from the Latin entry (Palmer's business hand): c begins at the waistline with the oval letters (Venturelli's oval family), where Palmer starts it with an upstroke and a hook; p is open, the arch of n on a descending stem, where Palmer closes a bowl; q drops a straight stem with no loop; y begins with the garland of u, not an overcurve.",
+        "Capitals join only the lowercase letter after them, never another capital, and leave low, except O, which leaves high so as not to read as A (Villa). Joins are recorded here for the lowercase letters only."
+      ],
+      "letters": [
+        {
+          "letter": "a",
+          "entry": "oval",
+          "exit": "baseline"
+        },
+        {
+          "letter": "b",
+          "entry": "upstroke",
+          "exit": "waistline"
+        },
+        {
+          "letter": "c",
+          "entry": "oval",
+          "exit": "baseline"
+        },
+        {
+          "letter": "d",
+          "entry": "oval",
+          "exit": "baseline"
+        },
+        {
+          "letter": "e",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "f",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "g",
+          "entry": "oval",
+          "exit": "baseline"
+        },
+        {
+          "letter": "h",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "i",
+          "entry": "upstroke",
+          "exit": "baseline",
+          "lift": "dot"
+        },
+        {
+          "letter": "j",
+          "entry": "upstroke",
+          "exit": "baseline",
+          "lift": "dot"
+        },
+        {
+          "letter": "k",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "l",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "m",
+          "entry": "overcurve",
+          "exit": "baseline"
+        },
+        {
+          "letter": "n",
+          "entry": "overcurve",
+          "exit": "baseline"
+        },
+        {
+          "letter": "o",
+          "entry": "oval",
+          "exit": "waistline"
+        },
+        {
+          "letter": "p",
+          "entry": "upstroke",
+          "exit": "baseline",
+          "shape": "open p: the arch of n on a descending stem, not closed into a bowl"
+        },
+        {
+          "letter": "q",
+          "entry": "oval",
+          "exit": "baseline",
+          "shape": "straight descender with no loop, back up the stem into the exit"
+        },
+        {
+          "letter": "r",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "s",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "t",
+          "entry": "upstroke",
+          "exit": "baseline",
+          "lift": "crossbar"
+        },
+        {
+          "letter": "u",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "v",
+          "entry": "overcurve",
+          "exit": "waistline"
+        },
+        {
+          "letter": "w",
+          "entry": "upstroke",
+          "exit": "waistline"
+        },
+        {
+          "letter": "x",
+          "entry": "overcurve",
+          "exit": "baseline",
+          "lift": "cross-stroke"
+        },
+        {
+          "letter": "y",
+          "entry": "upstroke",
+          "exit": "baseline"
+        },
+        {
+          "letter": "z",
+          "entry": "overcurve",
+          "exit": "baseline"
+        },
+        {
+          "letter": "à",
+          "entry": "oval",
+          "exit": "baseline",
+          "lift": "grave accent"
+        },
+        {
+          "letter": "è",
+          "entry": "upstroke",
+          "exit": "baseline",
+          "lift": "grave accent"
+        },
+        {
+          "letter": "é",
+          "entry": "upstroke",
+          "exit": "baseline",
+          "lift": "acute accent"
+        },
+        {
+          "letter": "ì",
+          "entry": "upstroke",
+          "exit": "baseline",
+          "lift": "grave accent"
+        },
+        {
+          "letter": "ò",
+          "entry": "oval",
+          "exit": "waistline",
+          "lift": "grave accent"
+        },
+        {
+          "letter": "ù",
+          "entry": "upstroke",
+          "exit": "baseline",
+          "lift": "grave accent"
+        }
+      ],
+      "ligatures": [],
+      "drills": [
+        {
+          "word": "mezzo",
+          "source": "Inferno 1.1"
+        },
+        {
+          "word": "cammin",
+          "source": "Inferno 1.1"
+        },
+        {
+          "word": "nostra",
+          "source": "Inferno 1.1"
+        },
+        {
+          "word": "vita",
+          "source": "Inferno 1.1"
+        },
+        {
+          "word": "città",
+          "source": "Inferno 3.1"
+        },
+        {
+          "word": "dolente",
+          "source": "Inferno 3.1"
+        },
+        {
+          "word": "più",
+          "source": "Paradiso 1.3"
+        },
+        {
+          "word": "altrove",
+          "source": "Paradiso 1.3"
+        },
+        {
+          "word": "sparse",
+          "source": "Petrarch, Canzoniere 1.1"
+        },
+        {
+          "word": "suono",
+          "source": "Petrarch, Canzoniere 1.1"
+        },
+        {
+          "word": "lago",
+          "source": "Manzoni, I promessi sposi 1"
+        },
+        {
+          "word": "volge",
+          "source": "Manzoni, I promessi sposi 1"
+        }
+      ]
+    },
+    {
       "script": "cyrillic",
       "model": "cursive",
       "hand": "Russian cursive (the joined handwriting taught in Russian schools)",

@@ -12,7 +12,10 @@ import pytest
 
 from hand_script import cli, joining, scripts, sheets, site
 
-JOINED = ["arabic", "persian", "syriac", "devanagari", "latin", "cyrillic", "old-english"]
+JOINED = [
+    *("arabic", "persian", "syriac", "devanagari", "latin", "italian", "cyrillic"),
+    "old-english",
+]
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -40,6 +43,7 @@ def test_models() -> None:
         "syriac": "positional",
         "devanagari": "headline",
         "latin": "cursive",
+        "italian": "cursive",
         "cyrillic": "cursive",
         "old-english": "separate",
     }
@@ -185,6 +189,47 @@ def test_latin_cursive_agrees_with_modern_cursive_hand() -> None:
     assert "after the word: dot of i" in joining.cursive_notes("divisa", e)
     assert joining.cursive_notes("cano", e) == ["up to the waistline into the oval: ca, no"]
     assert joining.cursive_notes("est", e) == ["after the word: crossbar of t"]
+
+
+def test_italian_corsivo() -> None:
+    # Issue #114: the Italian school cursive, from Villa's joins and Venturelli's model.
+    e = entry("italian")
+    table = {x["letter"]: x for x in e["letters"]}
+    script = scripts.load("italian")
+    letters = [x["lower"] for x in script["letters"]]
+    for supp in script["supplement"]:
+        letters += [x["lower"] for x in supp["letters"]]
+    assert set(table) == set(letters)
+    # Only b, o, v and w leave high (Villa: "bOovw alta in uscita").
+    assert {c for c, x in table.items() if x["exit"] == "waistline"} == set("bovw") | {"ò"}
+    assert {c for c, x in table.items() if x["entry"] == "oval"} == set("acdgoq") | set("àò")
+    assert {c for c, x in table.items() if x["entry"] == "overcurve"} == set("mnvxz")
+    assert {c for c, x in table.items() if "lift" in x} == set("ijtx") | set("àèéìòù")
+    # An accented vowel joins as its base letter does, and its accent waits for the word.
+    for ch, base in zip("àèéìòù", "aeeiou", strict=True):
+        assert (table[ch]["entry"], table[ch]["exit"]) == (
+            table[base]["entry"],
+            table[base]["exit"],
+        )
+        kind = "acute" if ch == "é" else "grave"
+        assert table[ch]["lift"] == f"{kind} accent"
+    assert joining.cursive_notes("città", e) == [
+        "up to the waistline into the oval: tà",
+        "after the word: dot of i, crossbar of t, grave accent of à",
+    ]
+    assert joining.cursive_notes("altrove", e)[0] == "waistline joins: ov, ve"
+    assert "cursive shapes: p" in joining.cursive_notes("più", e)
+    assert any("Villa" in s for s in e["sources"])
+    assert any("Venturelli" in s for s in e["sources"])
+    # The differences from the Latin (Palmer) entry are stated, not silent.
+    latin = {x["letter"]: x for x in entry("latin")["letters"]}
+    differ = sorted(c for c in latin if latin[c] != table[c])
+    assert differ == ["c", "p", "q", "y"]
+    note = next(n for n in e["notes"] if "differs from the Latin entry" in n)
+    for c in differ:
+        assert f"; {c} " in note or f": {c} " in note
+    html = joining.joining_sheet(script)
+    assert "Corsivo" in html and "No ligature is listed" in html
 
 
 def test_cyrillic_cursive() -> None:

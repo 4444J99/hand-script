@@ -472,6 +472,7 @@ class SheetTests(unittest.TestCase):
                             "syriac",
                             "devanagari",
                             "latin",
+                            "italian",
                             "cyrillic",
                             "old-english",
                         )
