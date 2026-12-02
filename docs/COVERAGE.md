@@ -42,7 +42,7 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
 - **hanzi**: complete
 - **hebrew**: complete
 - **hiragana**: complete
-- **italian**: joining data: neither joining.json nor the scripts.json entry 'latin' records how its letters join; stroke diagram: none drawn (0 of 32 letters)
+- **italian**: complete
 - **kangxi-radicals**: complete
 - **katakana**: complete
 - **latin**: complete
@@ -254,6 +254,29 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
   every count, that each path parses on the grid, and that an entry that is also a Hanzi
   has its strokes, starting points and directions.
 
+## Filled in this pass (issue #114)
+
+- **italian, joining data and stroke diagrams.** Italian is written joined in the school
+  cursive (*corsivo*), not in the italic hand of `latin.json`, so both gaps are filled
+  from Italian school-cursive sources.
+  - Joining: `joining.json` has an `italian` entry (model `cursive`), so
+    `italian-joining.html` is generated. The joins follow Paolo Villa, *Corsivo: come
+    scriverlo a mano in italiano* (Wikimedia Commons, 2025): every exit is low except
+    those of b, o, v and w, which leave high along the waistline. The letter families
+    and starts follow Alessandra Venturelli's model of the lowercase *corsivo* (course
+    materials, 2011/2012, pp. 4-5): a c d g o q start their oval at the waistline, m n v
+    x z start with an arch. The dots of i and j, the bar of t, the second stroke of x
+    and the accents of à è é ì ò ù are written after the word. Where this hand differs
+    from the Latin entry (c, p, q and y), the entry's notes say so.
+  - Stroke diagrams: all 32 letters of `italian.json` (21 letters, 5 loan letters, 6
+    accented vowels) carry `stroke_paths`, drawn for this repository on writing lines
+    from Venturelli's model, and the file names it in `stroke_source`. Each letter is one
+    stroke from its entry to its exit; i, j, t and x take a second stroke. An accented
+    vowel is its base letter's strokes and then the accent; on ì the accent takes the
+    place of the dot. `tests/test_strokes.py` checks this against the base letter's
+    paths. Each formation note now describes the *corsivo* letter and says how the
+    italic letter of `latin.json` and the italic hand sheet differs.
+
 ## Left open, and why
 
 - **Stroke diagrams for the other scripts.** These are drawn only where a standard order
@@ -265,8 +288,8 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
     orders that vary by country, school and hand. They stay undrawn until a single cited
     standard is chosen for each one. Latin, Old English, Greek and Cyrillic (issue #91),
     Hebrew, Arabic, Persian and Syriac (issue #92), Armenian, Georgian and Ethiopic
-    (issue #109), Thai and Tibetan (issue #110) and Elder Futhark, Ogham and Coptic
-    (issue #111) now have one.
+    (issue #109), Thai and Tibetan (issue #110), Elder Futhark, Ogham and Coptic
+    (issue #111) and Italian (issue #114) now have one.
   - Phoenician (issue #111) has no cited stroke order and is not drawn. The search looked
     for a teaching grammar, primer or handwriting guide that gives the order of the
     strokes of the 22 letters, and found none: the alphabet guides show the letter shapes

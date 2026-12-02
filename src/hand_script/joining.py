@@ -11,7 +11,7 @@ whose script is written joined. Each entry names its joining `model`:
   (``stem``: drops its stem for a half form; ``hook``: क and फ shorten their curl;
   ``none``: no stem, so stacked or written with the virama; ``ra``: reph and rakar),
   and the letters whose headline is broken.
-- ``cursive`` (the Latin and Cyrillic cursive hands): each lowercase letter's entry,
+- ``cursive`` (the Latin, Italian and Cyrillic cursive hands): each lowercase letter's entry,
   exit, pen lift (dots and bars added after the word) and cursive shape, where known.
 - ``separate`` (the insular minuscule of Old English): a set hand whose letters are
   written apart. Each letter lists the ligatures it enters (`joins_in`), the only places
@@ -42,7 +42,10 @@ ENTRIES = frozenset({"upstroke", "overcurve", "oval", "hook"})
 EXITS = frozenset({"baseline", "waistline"})
 # The alphabet data files that must have an entry: the scripts written joined, and Old
 # English, whose insular hand is written apart but joins in its ligatures.
-REQUIRED = ("arabic", "persian", "syriac", "devanagari", "latin", "cyrillic", "old-english")
+REQUIRED = (
+    *("arabic", "persian", "syriac", "devanagari", "latin", "italian", "cyrillic"),
+    "old-english",
+)
 
 TATWEEL = "ـ"
 ZWJ = "‍"
@@ -387,7 +390,7 @@ def headline_notes(word: str, entry: dict) -> list[str]:
     return notes
 
 
-# --- cursive hands (Latin, Cyrillic) --------------------------------------------------
+# --- cursive hands (Latin, Italian, Cyrillic) ------------------------------------------
 
 
 def cursive_notes(word: str, entry: dict) -> list[str]:

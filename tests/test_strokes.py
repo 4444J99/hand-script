@@ -340,8 +340,8 @@ class StrokeDataTests(unittest.TestCase):
             [
                 *("arabic", "armenian", "bengali", "coptic", "cyrillic", "devanagari"),
                 *("elder-futhark", "ethiopic", "georgian", "greek", "hangul", "hanzi"),
-                *("hebrew", "hiragana", "kangxi-radicals", "katakana", "latin", "ogham"),
-                "old-english",
+                *("hebrew", "hiragana", "italian", "kangxi-radicals", "katakana", "latin"),
+                *("ogham", "old-english"),
                 *("persian", "syriac", "tamil", "thai", "tibetan"),
             ],
         )
@@ -463,9 +463,9 @@ def _ductus(hand_id):
 
 
 class EuropeanStrokeTests(unittest.TestCase):
-    """Greek, Latin, Cyrillic and Old English (issue #91)."""
+    """Greek, Latin, Cyrillic and Old English (issue #91), and Italian (issue #114)."""
 
-    SCRIPTS = ("greek", "latin", "cyrillic", "old-english")
+    SCRIPTS = ("greek", "latin", "italian", "cyrillic", "old-english")
 
     def test_every_letter_is_drawn_and_the_source_is_cited(self):
         for sid in self.SCRIPTS:
@@ -585,6 +585,105 @@ class EuropeanStrokeTests(unittest.TestCase):
 
 
 # --- Devanagari, Bengali and Tamil (issue #93) --------------------------------------------
+
+# Issue #114: Italian in the school cursive (corsivo) of the Venturelli model. Each letter
+# is one stroke from its entry to its exit; the dots of i and j, the bar of t and the
+# second stroke of x are written after the word. An accented vowel is its base letter's
+# strokes and then the accent, which on ì takes the place of the dot.
+ITALIAN_LIFTS = {"i": 2, "j": 2, "t": 2, "x": 2}
+ITALIAN_ACCENTS = {
+    "à": ("a", "grave"),
+    "è": ("e", "grave"),
+    "é": ("e", "acute"),
+    "ì": ("i", "grave"),
+    "ò": ("o", "grave"),
+    "ù": ("u", "grave"),
+}
+
+
+class ItalianStrokeTests(unittest.TestCase):
+    """Italian corsivo (issue #114)."""
+
+    def setUp(self):
+        self.doc = scripts.load("italian")
+        self.letters = _letters("italian")
+
+    def test_every_letter_is_drawn_from_the_cited_model(self):
+        self.assertEqual(len(self.letters), 32)
+        for ch, letter in self.letters.items():
+            with self.subTest(letter=ch):
+                self.assertTrue(letter.get("stroke_paths"))
+        source = self.doc["stroke_source"]
+        self.assertIn("Venturelli", source)
+        self.assertIn("corsivo", source)
+        self.assertIn("not taken from a font", source)
+
+    def test_stroke_counts(self):
+        for ch, letter in self.letters.items():
+            if ch in ITALIAN_ACCENTS:
+                continue
+            with self.subTest(letter=ch):
+                self.assertEqual(len(letter["stroke_paths"]), ITALIAN_LIFTS.get(ch, 1))
+
+    def test_accented_vowels_are_the_base_letter_then_the_accent(self):
+        for ch, (base, kind) in ITALIAN_ACCENTS.items():
+            paths = self.letters[ch]["stroke_paths"]
+            base_paths = self.letters[base]["stroke_paths"]
+            with self.subTest(letter=ch):
+                if base == "i":
+                    # The accent replaces the dot: the body of i, then the accent.
+                    self.assertTrue(_is_dot(base_paths[1]))
+                    self.assertEqual(paths, [base_paths[0], paths[-1]])
+                else:
+                    self.assertEqual(paths[:-1], base_paths)
+                    self.assertEqual(len(paths), len(base_paths) + 1)
+                accent = strokes.parse(paths[-1])
+                self.assertEqual([c for c, _ in accent], ["M", "L"])
+                (x0, y0), (x1, y1) = accent[0][1], accent[1][1]
+                self.assertGreater(x1, x0, "written left to right")
+                self.assertLess(max(y0, y1), 40, "above the waistline")
+                if kind == "grave":
+                    self.assertGreater(y1, y0, "the grave runs down to the right")
+                else:
+                    self.assertLess(y1, y0, "the acute rises to the right")
+                self.assertIn(f"the {kind} accent", self.letters[ch]["formation"])
+                self.assertIn("after the whole word", self.letters[ch]["formation"])
+
+    def test_starts_and_exits_agree_with_the_joining_data(self):
+        # Oval letters start under the waistline; the others start from the baseline.
+        # High exits (b o v w) end on the waistline; the others leave low.
+        from hand_script import joining
+
+        table = {x["letter"]: x for x in joining.for_script("italian")["letters"]}
+        for ch, letter in self.letters.items():
+            body = letter["stroke_paths"][0]
+            _, sy = strokes.start_point(body)
+            (_, ey), _ = strokes.end_direction(body)
+            with self.subTest(letter=ch):
+                if table[ch]["entry"] == "oval":
+                    self.assertLessEqual(sy, 46)
+                else:
+                    self.assertGreaterEqual(sy, 68)
+                if table[ch]["exit"] == "waistline":
+                    self.assertLessEqual(ey, 42)
+                else:
+                    self.assertGreaterEqual(ey, 60)
+                n = len(letter["stroke_paths"])
+                self.assertEqual("lift" in table[ch], n > 1)
+
+    def test_formation_notes_count_the_strokes_and_name_the_italic_difference(self):
+        italic = _ductus("italic")
+        for ch, letter in self.letters.items():
+            if ch in ITALIAN_ACCENTS:
+                continue
+            n, k = len(letter["stroke_paths"]), italic[ch]
+            note = letter["formation"]
+            with self.subTest(letter=ch):
+                self.assertTrue(note.startswith("School cursive (corsivo, Venturelli's model)"))
+                self.assertIn(f"; {n} stroke{'s' if n > 1 else ''}, as drawn.", note)
+                self.assertIn("The italic hand of latin.json", note)
+                self.assertTrue(note.endswith(f"; {k} stroke{'s' if k > 1 else ''}."))
+
 
 HEADLINE_Y = {"devanagari": 27.0, "bengali": 25.0}
 # Tamil letters drawn in more than one stroke: the pen lifts the file's stroke_source names

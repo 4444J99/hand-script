@@ -171,7 +171,8 @@ FALLBACK_FONTS = (
     "'Noto Serif Tibetan','Noto Serif Ethiopic','Noto Serif Georgian','Noto Serif Armenian',"
     "'Noto Sans Cherokee','Noto Sans Phoenician','Noto Sans Runic','Noto Sans Ogham',"
     "'Noto Sans Coptic','Noto Serif CJK JP','Noto Serif CJK SC','Noto Serif CJK KR',"
-    "'Noto Serif JP','Noto Serif SC','Noto Serif KR','Noto Sans Symbols 2','Noto Sans Tifinagh'"
+    "'Noto Serif JP','Noto Serif SC','Noto Serif KR','Noto Sans Symbols 2','Noto Sans Tifinagh',"
+    "'Noto Sans Glagolitic'"
 )
 
 # The browser sets code, kbd, samp and pre in its own `monospace`, which no shipped face
