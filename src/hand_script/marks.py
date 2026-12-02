@@ -397,6 +397,7 @@ def copy_line(script: dict, entry: dict, mark: dict) -> tuple[str, str]:
     drill.
     """
     ch = mark["mark"]
+    decomposed_mark = unicodedata.normalize("NFD", ch)
     sep = separator(script)
     sources = [(line["text"], line["source"]) for line in entry["vocalized"]]
     sources += [(line["text"], line["source"]) for line in script["copy_lines"]]
@@ -404,7 +405,7 @@ def copy_line(script: dict, entry: dict, mark: dict) -> tuple[str, str]:
     used: list[str] = []
     for text, source in sources:
         for word in _tokens(text, sep):
-            if ch not in unicodedata.normalize("NFD", word) or word in words:
+            if decomposed_mark not in unicodedata.normalize("NFD", word) or word in words:
                 continue
             if len(sep.join([*words, word])) > COPY_CHARS or len(words) >= COPY_WORDS:
                 continue

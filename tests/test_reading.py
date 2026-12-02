@@ -268,10 +268,12 @@ def test_every_reading_sheet_is_on_the_site_and_tagged() -> None:
         text = unicodedata.normalize("NFC", "\n".join(e["text"] for e in reading.entries(sid)))
         forms = dict(site.inventory(sid))
         for letter in tags.letters:
-            assert any(f in text for f in forms[letter]), (sid, letter.glyph)
-    # Letters are matched as written, so Hangul blocks tag no jamo (as on its copy sheet).
+            direct = any(f in text for f in forms[letter])
+            composed_hangul = sid == "hangul" and any(
+                unicodedata.normalize("NFKD", f) in unicodedata.normalize("NFD", text)
+                for f in forms[letter]
+            )
+            assert direct or composed_hangul, (sid, letter.glyph)
+    # Compatibility jamo are matched inside the syllable blocks used by the passages.
     assert site.tags(pages["greek-reading.html"]).letters
-    assert (
-        site.tags(pages["hangul-reading.html"]).letters
-        == site.tags(pages["hangul-copy.html"]).letters
-    )
+    assert any(x.glyph == "ㄴ" for x in site.tags(pages["hangul-reading.html"]).letters)

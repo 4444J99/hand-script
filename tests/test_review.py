@@ -92,6 +92,10 @@ def test_joining_answers_follow_the_joining_data() -> None:
     assert [it.prompt.split(" form")[0] for it in dal] == ["the final"]
     deva = review.joining_pool("devanagari")
     assert any(it.answer == "क्ष" for it in deva)
+    assert next(it for it in deva if it.answer == "र्क").prompt.endswith("ka after it")
+    cyrillic = review.joining_pool("cyrillic")
+    assert all(it.font and it.font_style == "italic" for it in cyrillic)
+    assert "font-style:italic" in review.render([review.Day(START, (cyrillic[-1],))])
     assert review.joining_pool("greek") == ()
 
 
@@ -102,6 +106,13 @@ def test_letter_answers_are_letters_of_the_file() -> None:
         for it in review.letter_pool(sid):
             assert it.answer in forms
             assert it.script == doc["name"]
+        for letter, item in zip(doc["letters"], review.letter_pool(sid), strict=True):
+            assert item.prompt == f"{letter['name']}: {letter['sound']}"
+
+    latin = review.letter_pool("latin")
+    assert latin[0].prompt == "a: /a/"
+    assert latin[1].prompt == "b: /b/"
+    assert latin[2].prompt.endswith("as in cat)")
 
 
 def test_answer_key_is_on_its_own_pages_after_the_days() -> None:

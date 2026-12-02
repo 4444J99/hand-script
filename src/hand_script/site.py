@@ -303,7 +303,9 @@ def inventory(sid: str) -> tuple[tuple[Letter, tuple[str, ...]], ...]:
     """Each letter of an alphabet data file with the forms that count as writing it."""
     if sid not in _INVENTORY:
         out = []
-        for entry in scripts.load(sid)["letters"]:
+        data = scripts.load(sid)
+        entries = [data["letters"], *(s["letters"] for s in sheets.supplements(data))]
+        for entry in (letter for table in entries for letter in table):
             forms = tuple(
                 dict.fromkeys(
                     _nfc(f)
@@ -333,8 +335,20 @@ def tags(page: Page) -> Tags:
     for g in page.groups:
         if g not in data_files:
             continue
+        source_nfd = unicodedata.normalize("NFD", source)
         for letter, forms in inventory(g):
-            if page.kind in WHOLE_INVENTORY or any(f in source for f in forms):
+            matches = any(f in source for f in forms)
+            if g == "hangul" and not matches:
+                # Compatibility letters decompose to a single initial jamo.  Match that
+                # component and its final-position counterpart, but never decompose a
+                # complete syllable entry (아 must not match the start of 안).
+                components = []
+                for form in forms:
+                    component = unicodedata.normalize("NFKD", form)
+                    if len(component) == 1 and "HANGUL" in unicodedata.name(component, ""):
+                        components.extend(_hangul_positions(component))
+                matches = any(component in source_nfd for component in components)
+            if page.kind in WHOLE_INVENTORY or matches:
                 letters.append(letter)
     return Tags(
         page.groups,
@@ -342,6 +356,19 @@ def tags(page: Page) -> Tags:
         PAGE_EXERCISE.get(page.filename, KIND_EXERCISE[page.kind]),
         PAGE_STAGES.get(page.filename, KIND_STAGES[page.kind]),
     )
+
+
+def _hangul_positions(component: str) -> tuple[str, ...]:
+    """The initial and final jamo encoded for one compatibility-jamo component."""
+    name = unicodedata.name(component, "")
+    stem = re.sub(r"^HANGUL (?:LETTER|CHOSEONG|JONGSEONG) ", "", name)
+    found = [component]
+    for start, end in ((0x1100, 0x115F), (0x11A8, 0x11FF)):
+        for codepoint in range(start, end + 1):
+            candidate = chr(codepoint)
+            if unicodedata.name(candidate, "").endswith(" " + stem):
+                found.append(candidate)
+    return tuple(dict.fromkeys(found))
 
 
 def _strings(node: object, keys: frozenset[str]) -> list[str]:
