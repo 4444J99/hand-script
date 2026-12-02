@@ -30,7 +30,7 @@ def test_registry_is_valid_open_licensed_and_pinned() -> None:
     doc = fonts.load()
     assert fonts.validate(doc) == []
     faces = doc["faces"]
-    assert len(faces) == 24
+    assert len(faces) == 25
     for f in faces:
         assert f["license"] == "OFL-1.1"
         assert "/LICENSE" in f["license_url"]
