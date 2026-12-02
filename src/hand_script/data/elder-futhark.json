@@ -7,6 +7,7 @@
   "reason": "The 24 runes of the oldest Germanic inscriptions (2nd-8th c. AD), in three groups (ættir) of eight, named for the first six: f u þ a r k. Names are the reconstructed Proto-Germanic forms.",
   "translit_system": "Standard runological transliteration, as in M. P. Barnes, Runes: A Handbook (Woodbridge, 2012)",
   "word_division": "space",
+  "stroke_source": "the rune forms of M. P. Barnes, Runes: A Handbook (Woodbridge, 2012), cut in the mainstaffs-first order that Jan Meijer, 'Mainstaffs first?', Arkiv för nordisk filologi 122 (2007), 15-42, traces in runic inscriptions: the main staves first, then the twigs (branches); a stave is cut from the top down, two staves left before right, and the twigs follow from the top of the rune down, each cut away from the stave it leaves; a rune without a stave (ᚲ ᚷ ᛃ ᛊ ᛜ ᛟ) is cut from its top-left part, a bowl, flag or angle in one cut",
   "letters": [
     {
       "upper": "",
@@ -17,6 +18,11 @@
       "formation": "A stave with two twigs rising to the right from its upper half. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 1,
       "unicode": "RUNIC LETTER FEHU FEOH FE F",
+      "stroke_paths": [
+        "M36 15 L36 85",
+        "M36 32 L64 14",
+        "M36 52 L64 34"
+      ],
       "practice": [
         "ᚠ"
       ]
@@ -30,6 +36,10 @@
       "formation": "A stave with a branch slanting from its top down to the right, nearly to the foot of the line. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 1,
       "unicode": "RUNIC LETTER URUZ UR U",
+      "stroke_paths": [
+        "M36 15 L36 85",
+        "M36 15 L64 34 L64 85"
+      ],
       "practice": [
         "ᚢ"
       ]
@@ -43,6 +53,10 @@
       "formation": "A stave with a pointed bump (a triangle) on its right side at mid-height. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 1,
       "unicode": "RUNIC LETTER THURISAZ THURS THORN",
+      "stroke_paths": [
+        "M38 15 L38 85",
+        "M38 34 L62 50 L38 66"
+      ],
       "practice": [
         "ᚦ"
       ]
@@ -56,6 +70,11 @@
       "formation": "A stave with two twigs slanting down to the right from its upper half. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 1,
       "unicode": "RUNIC LETTER ANSUZ A",
+      "stroke_paths": [
+        "M36 15 L36 85",
+        "M36 18 L64 36",
+        "M36 38 L64 56"
+      ],
       "practice": [
         "ᚨ"
       ]
@@ -69,6 +88,10 @@
       "formation": "A stave with a pointed bowl at its upper right and a leg slanting from the bowl down to the right. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 1,
       "unicode": "RUNIC LETTER RAIDO RAD REID R",
+      "stroke_paths": [
+        "M36 15 L36 85",
+        "M36 15 L62 32 L36 50 L64 85"
+      ],
       "practice": [
         "ᚱ"
       ]
@@ -82,6 +105,9 @@
       "formation": "A small angle open to the right, set in the upper half of the line; it has no stave. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 1,
       "unicode": "RUNIC LETTER KAUNA",
+      "stroke_paths": [
+        "M62 18 L38 34 L62 50"
+      ],
       "practice": [
         "ᚲ"
       ]
@@ -95,6 +121,10 @@
       "formation": "Two diagonal strokes crossing (X); it has no stave. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 1,
       "unicode": "RUNIC LETTER GEBO GYFU G",
+      "stroke_paths": [
+        "M30 15 L70 85",
+        "M70 15 L30 85"
+      ],
       "practice": [
         "ᚷ"
       ]
@@ -108,6 +138,10 @@
       "formation": "A stave with a pointed flag (a triangle) at its upper right. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 1,
       "unicode": "RUNIC LETTER WUNJO WYNN W",
+      "stroke_paths": [
+        "M38 15 L38 85",
+        "M38 15 L62 30 L38 45"
+      ],
       "practice": [
         "ᚹ"
       ]
@@ -121,6 +155,11 @@
       "formation": "Two staves joined by a diagonal crossbar. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 2,
       "unicode": "RUNIC LETTER HAGLAZ H",
+      "stroke_paths": [
+        "M32 15 L32 85",
+        "M68 15 L68 85",
+        "M32 38 L68 62"
+      ],
       "practice": [
         "ᚺ"
       ]
@@ -134,6 +173,10 @@
       "formation": "A stave crossed by a short diagonal twig at mid-height. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 2,
       "unicode": "RUNIC LETTER NAUDIZ NYD NAUD N",
+      "stroke_paths": [
+        "M50 15 L50 85",
+        "M36 40 L64 60"
+      ],
       "practice": [
         "ᚾ"
       ]
@@ -147,6 +190,9 @@
       "formation": "A single stave. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 2,
       "unicode": "RUNIC LETTER ISAZ IS ISS I",
+      "stroke_paths": [
+        "M50 15 L50 85"
+      ],
       "practice": [
         "ᛁ"
       ]
@@ -160,6 +206,10 @@
       "formation": "Two angles set against each other, offset one above the other; it has no stave. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 2,
       "unicode": "RUNIC LETTER JERAN J",
+      "stroke_paths": [
+        "M30 20 L48 37 L30 54",
+        "M70 46 L52 63 L70 80"
+      ],
       "practice": [
         "ᛃ"
       ]
@@ -173,6 +223,11 @@
       "formation": "A stave with a twig slanting down from its top on the right and up from its foot on the left. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 2,
       "unicode": "RUNIC LETTER IWAZ EOH",
+      "stroke_paths": [
+        "M50 15 L50 85",
+        "M50 15 L68 32",
+        "M50 85 L32 68"
+      ],
       "practice": [
         "ᛇ"
       ]
@@ -186,6 +241,11 @@
       "formation": "A stave with two twigs opening to the right at top and foot, bent in like a cup on its side. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 2,
       "unicode": "RUNIC LETTER PERTHO PEORTH P",
+      "stroke_paths": [
+        "M36 15 L36 85",
+        "M36 15 L62 30 L62 44",
+        "M36 85 L62 70 L62 56"
+      ],
       "practice": [
         "ᛈ"
       ]
@@ -199,6 +259,11 @@
       "formation": "A stave with two twigs rising from its middle to left and right. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 2,
       "unicode": "RUNIC LETTER ALGIZ EOLHX",
+      "stroke_paths": [
+        "M50 15 L50 85",
+        "M50 45 L28 20",
+        "M50 45 L72 20"
+      ],
       "practice": [
         "ᛉ"
       ]
@@ -212,6 +277,11 @@
       "formation": "A zigzag of three or more strokes, like lightning; it has no full stave. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 2,
       "unicode": "RUNIC LETTER SOWILO S",
+      "stroke_paths": [
+        "M62 15 L38 38",
+        "M38 38 L62 62",
+        "M62 62 L38 85"
+      ],
       "practice": [
         "ᛊ"
       ]
@@ -225,6 +295,11 @@
       "formation": "A stave with two twigs slanting down from its top, like an arrowhead. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 3,
       "unicode": "RUNIC LETTER TIWAZ TIR TYR T",
+      "stroke_paths": [
+        "M50 15 L50 85",
+        "M50 15 L30 36",
+        "M50 15 L70 36"
+      ],
       "practice": [
         "ᛏ"
       ]
@@ -238,6 +313,11 @@
       "formation": "A stave with two pointed bowls on its right, like a B. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 3,
       "unicode": "RUNIC LETTER BERKANAN BEORC BJARKAN B",
+      "stroke_paths": [
+        "M36 15 L36 85",
+        "M36 15 L62 32 L36 50",
+        "M36 50 L62 68 L36 85"
+      ],
       "practice": [
         "ᛒ"
       ]
@@ -251,6 +331,11 @@
       "formation": "Two staves joined at their tops by a V (like M). Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 3,
       "unicode": "RUNIC LETTER EHWAZ EH E",
+      "stroke_paths": [
+        "M30 15 L30 85",
+        "M70 15 L70 85",
+        "M30 15 L50 40 L70 15"
+      ],
       "practice": [
         "ᛖ"
       ]
@@ -264,6 +349,12 @@
       "formation": "Two staves joined by two diagonals crossing in their upper half. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 3,
       "unicode": "RUNIC LETTER MANNAZ MAN M",
+      "stroke_paths": [
+        "M30 15 L30 85",
+        "M70 15 L70 85",
+        "M30 15 L70 48",
+        "M70 15 L30 48"
+      ],
       "practice": [
         "ᛗ"
       ]
@@ -277,6 +368,10 @@
       "formation": "A stave with one twig slanting down to the right from its top. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 3,
       "unicode": "RUNIC LETTER LAUKAZ LAGU LOGR L",
+      "stroke_paths": [
+        "M40 15 L40 85",
+        "M40 15 L64 36"
+      ],
       "practice": [
         "ᛚ"
       ]
@@ -290,6 +385,10 @@
       "formation": "A small diamond set in the upper part of the line; it has no stave. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 3,
       "unicode": "RUNIC LETTER INGWAZ",
+      "stroke_paths": [
+        "M50 15 L66 33 L50 51",
+        "M50 15 L34 33 L50 51"
+      ],
       "practice": [
         "ᛜ"
       ]
@@ -303,6 +402,12 @@
       "formation": "Two staves joined by two diagonals crossing between them. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 3,
       "unicode": "RUNIC LETTER DAGAZ DAEG D",
+      "stroke_paths": [
+        "M30 15 L30 85",
+        "M70 15 L70 85",
+        "M30 15 L70 85",
+        "M70 15 L30 85"
+      ],
       "practice": [
         "ᛞ"
       ]
@@ -316,6 +421,10 @@
       "formation": "A diamond standing on two legs that cross below it. Cut with straight staves and twigs, with no horizontal strokes.",
       "aett": 3,
       "unicode": "RUNIC LETTER OTHALAN ETHEL O",
+      "stroke_paths": [
+        "M50 15 L30 38 L68 85",
+        "M50 15 L70 38 L32 85"
+      ],
       "practice": [
         "ᛟ"
       ]

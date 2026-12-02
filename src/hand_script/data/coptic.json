@@ -7,6 +7,7 @@
   "reason": "The last stage of Egyptian written in Greek letters plus six letters taken from Demotic (ϣ ϥ ϩ ϫ ϭ ϯ): 30 letters in the Sahidic dialect, bicameral in print. Names follow the common Greek names, with the Unicode name in brackets where it differs.",
   "translit_system": "Egyptological convention for Coptic: the Greek letters by their Greek values, the letters from Demotic as ϣ š, ϥ f, ϧ x, ϩ h, ϫ j, ϭ č, ϯ ti",
   "word_division": "space",
+  "stroke_source": "Edward Johnston's broad-pen uncial ductus, Writing & Illuminating, & Lettering (London, 1906), as hands.json records it for the uncial hand, applied to the Coptic uncial letter forms of the Unicode Coptic block (U+2C80-U+2CFF) and B. Layton, Coptic in 20 Lessons (Leuven, 2007), lesson 1: stems run top to bottom and are drawn before the bowls, arms and arches that branch from them; a round letter is two halves from the top, the left anticlockwise and the right clockwise (ⲟ, ⲑ, ⲫ, ⲱ); the open round letters (ⲉ, ⲥ) are a curve from the top anticlockwise and then a short separate top; diagonals run from the top, the left one first; crossbars and flat tops come last, drawn left to right, except the top of ⲝ and ϫ, which the rest of the letter hangs from; ϩ, ϭ and ϧ, cursive in shape, are one stroke each",
   "letters": [
     {
       "upper": "Ⲁ",
@@ -17,6 +18,10 @@
       "formation": "From the Greek uncial Α.",
       "unicode": "COPTIC SMALL LETTER ALFA",
       "from_demotic": false,
+      "stroke_paths": [
+        "M38 20 Q58 40 70 80",
+        "M58 48 Q34 48 32 66 Q32 80 46 80 Q58 79 66 72"
+      ],
       "practice": [
         "Ⲁ",
         "ⲁ"
@@ -31,6 +36,10 @@
       "formation": "From the Greek uncial Β.",
       "unicode": "COPTIC SMALL LETTER VIDA",
       "from_demotic": false,
+      "stroke_paths": [
+        "M34 20 L34 80",
+        "M34 20 Q64 20 62 35 Q60 49 36 50 Q68 52 66 66 Q64 80 34 80"
+      ],
       "practice": [
         "Ⲃ",
         "ⲃ"
@@ -45,6 +54,10 @@
       "formation": "From the Greek uncial Γ.",
       "unicode": "COPTIC SMALL LETTER GAMMA",
       "from_demotic": false,
+      "stroke_paths": [
+        "M36 20 L36 80",
+        "M36 20 L70 20"
+      ],
       "practice": [
         "Ⲅ",
         "ⲅ"
@@ -59,6 +72,11 @@
       "formation": "From the Greek uncial Δ.",
       "unicode": "COPTIC SMALL LETTER DALDA",
       "from_demotic": false,
+      "stroke_paths": [
+        "M50 20 L28 80",
+        "M50 20 L72 80",
+        "M28 80 L72 80"
+      ],
       "practice": [
         "Ⲇ",
         "ⲇ"
@@ -73,6 +91,11 @@
       "formation": "From the Greek uncial Ε.",
       "unicode": "COPTIC SMALL LETTER EIE",
       "from_demotic": false,
+      "stroke_paths": [
+        "M52 20 Q28 22 27 50 Q28 80 52 80 Q62 80 70 72",
+        "M52 20 Q64 20 70 28",
+        "M28 50 L58 50"
+      ],
       "practice": [
         "Ⲉ",
         "ⲉ"
@@ -87,6 +110,11 @@
       "formation": "From the Greek uncial Ζ.",
       "unicode": "COPTIC SMALL LETTER ZATA",
       "from_demotic": false,
+      "stroke_paths": [
+        "M32 22 L68 22",
+        "M68 22 L32 78",
+        "M32 78 L68 78"
+      ],
       "practice": [
         "Ⲍ",
         "ⲍ"
@@ -101,6 +129,11 @@
       "formation": "From the Greek uncial Η.",
       "unicode": "COPTIC SMALL LETTER HATE",
       "from_demotic": false,
+      "stroke_paths": [
+        "M32 20 L32 80",
+        "M68 20 L68 80",
+        "M32 50 L68 50"
+      ],
       "practice": [
         "Ⲏ",
         "ⲏ"
@@ -115,6 +148,11 @@
       "formation": "From the Greek uncial Θ.",
       "unicode": "COPTIC SMALL LETTER THETHE",
       "from_demotic": false,
+      "stroke_paths": [
+        "M50 20 Q26 20 26 50 Q26 80 50 80",
+        "M50 20 Q74 20 74 50 Q74 80 50 80",
+        "M30 50 L70 50"
+      ],
       "practice": [
         "Ⲑ",
         "ⲑ"
@@ -129,6 +167,9 @@
       "formation": "From the Greek uncial Ι.",
       "unicode": "COPTIC SMALL LETTER IAUDA",
       "from_demotic": false,
+      "stroke_paths": [
+        "M50 20 L50 80"
+      ],
       "practice": [
         "Ⲓ",
         "ⲓ"
@@ -143,6 +184,11 @@
       "formation": "From the Greek uncial Κ.",
       "unicode": "COPTIC SMALL LETTER KAPA",
       "from_demotic": false,
+      "stroke_paths": [
+        "M34 20 L34 80",
+        "M66 20 L36 52",
+        "M42 46 L68 80"
+      ],
       "practice": [
         "Ⲕ",
         "ⲕ"
@@ -157,6 +203,10 @@
       "formation": "From the Greek uncial Λ.",
       "unicode": "COPTIC SMALL LETTER LAULA",
       "from_demotic": false,
+      "stroke_paths": [
+        "M34 20 L70 80",
+        "M52 50 L30 80"
+      ],
       "practice": [
         "Ⲗ",
         "ⲗ"
@@ -171,6 +221,11 @@
       "formation": "From the Greek uncial Μ.",
       "unicode": "COPTIC SMALL LETTER MI",
       "from_demotic": false,
+      "stroke_paths": [
+        "M28 20 L28 80",
+        "M28 20 L50 60 L72 20",
+        "M72 20 L72 80"
+      ],
       "practice": [
         "Ⲙ",
         "ⲙ"
@@ -185,6 +240,11 @@
       "formation": "From the Greek uncial Ν.",
       "unicode": "COPTIC SMALL LETTER NI",
       "from_demotic": false,
+      "stroke_paths": [
+        "M32 20 L32 80",
+        "M32 20 L68 80",
+        "M68 20 L68 80"
+      ],
       "practice": [
         "Ⲛ",
         "ⲛ"
@@ -199,6 +259,10 @@
       "formation": "From the Greek uncial Ξ.",
       "unicode": "COPTIC SMALL LETTER KSI",
       "from_demotic": false,
+      "stroke_paths": [
+        "M32 20 L68 20",
+        "M36 32 Q62 30 60 44 Q58 52 46 52 Q64 54 64 68 Q62 82 36 80"
+      ],
       "practice": [
         "Ⲝ",
         "ⲝ"
@@ -213,6 +277,10 @@
       "formation": "From the Greek uncial Ο.",
       "unicode": "COPTIC SMALL LETTER O",
       "from_demotic": false,
+      "stroke_paths": [
+        "M50 20 Q26 20 26 50 Q26 80 50 80",
+        "M50 20 Q74 20 74 50 Q74 80 50 80"
+      ],
       "practice": [
         "Ⲟ",
         "ⲟ"
@@ -227,6 +295,11 @@
       "formation": "From the Greek uncial Π.",
       "unicode": "COPTIC SMALL LETTER PI",
       "from_demotic": false,
+      "stroke_paths": [
+        "M34 22 L34 80",
+        "M66 22 L66 80",
+        "M24 22 L76 22"
+      ],
       "practice": [
         "Ⲡ",
         "ⲡ"
@@ -241,6 +314,10 @@
       "formation": "From the Greek uncial Ρ.",
       "unicode": "COPTIC SMALL LETTER RO",
       "from_demotic": false,
+      "stroke_paths": [
+        "M34 20 L34 92",
+        "M34 20 Q66 20 66 36 Q66 52 34 52"
+      ],
       "practice": [
         "Ⲣ",
         "ⲣ"
@@ -255,6 +332,10 @@
       "formation": "From the Greek uncial Σ.",
       "unicode": "COPTIC SMALL LETTER SIMA",
       "from_demotic": false,
+      "stroke_paths": [
+        "M52 20 Q26 22 26 50 Q26 80 52 80 Q62 80 70 72",
+        "M52 20 Q64 20 70 28"
+      ],
       "practice": [
         "Ⲥ",
         "ⲥ"
@@ -269,6 +350,10 @@
       "formation": "From the Greek uncial Τ.",
       "unicode": "COPTIC SMALL LETTER TAU",
       "from_demotic": false,
+      "stroke_paths": [
+        "M50 22 L50 80",
+        "M24 26 Q50 16 76 26"
+      ],
       "practice": [
         "Ⲧ",
         "ⲧ"
@@ -283,6 +368,10 @@
       "formation": "From the Greek uncial Υ.",
       "unicode": "COPTIC SMALL LETTER UA",
       "from_demotic": false,
+      "stroke_paths": [
+        "M28 20 L50 50",
+        "M72 20 L50 50 L50 80"
+      ],
       "practice": [
         "Ⲩ",
         "ⲩ"
@@ -297,6 +386,11 @@
       "formation": "From the Greek uncial Φ.",
       "unicode": "COPTIC SMALL LETTER FI",
       "from_demotic": false,
+      "stroke_paths": [
+        "M50 30 Q24 30 24 50 Q24 70 50 70",
+        "M50 30 Q76 30 76 50 Q76 70 50 70",
+        "M50 10 L50 90"
+      ],
       "practice": [
         "Ⲫ",
         "ⲫ"
@@ -311,6 +405,10 @@
       "formation": "From the Greek uncial Χ.",
       "unicode": "COPTIC SMALL LETTER KHI",
       "from_demotic": false,
+      "stroke_paths": [
+        "M30 20 L70 80",
+        "M70 20 L30 80"
+      ],
       "practice": [
         "Ⲭ",
         "ⲭ"
@@ -325,6 +423,10 @@
       "formation": "From the Greek uncial Ψ.",
       "unicode": "COPTIC SMALL LETTER PSI",
       "from_demotic": false,
+      "stroke_paths": [
+        "M24 22 Q26 56 50 58 Q74 56 76 22",
+        "M50 10 L50 90"
+      ],
       "practice": [
         "Ⲯ",
         "ⲯ"
@@ -339,6 +441,10 @@
       "formation": "From the Greek uncial Ω.",
       "unicode": "COPTIC SMALL LETTER OOU",
       "from_demotic": false,
+      "stroke_paths": [
+        "M30 24 Q20 80 40 80 Q50 78 50 54",
+        "M70 24 Q80 80 60 80 Q50 78 50 54"
+      ],
       "practice": [
         "Ⲱ",
         "ⲱ"
@@ -353,6 +459,10 @@
       "formation": "One of the letters taken from Demotic, the cursive of Egyptian, for the sound š that Greek lacks.",
       "unicode": "COPTIC SMALL LETTER SHEI",
       "from_demotic": true,
+      "stroke_paths": [
+        "M28 22 L28 70 Q28 80 38 80 L62 80 Q72 80 72 70 L72 22",
+        "M50 22 L50 80"
+      ],
       "practice": [
         "Ϣ",
         "ϣ"
@@ -367,6 +477,10 @@
       "formation": "One of the letters taken from Demotic, the cursive of Egyptian, for the sound f that Greek lacks.",
       "unicode": "COPTIC SMALL LETTER FEI",
       "from_demotic": true,
+      "stroke_paths": [
+        "M34 20 Q30 48 48 50 L64 50",
+        "M64 20 L64 90"
+      ],
       "practice": [
         "Ϥ",
         "ϥ"
@@ -381,6 +495,9 @@
       "formation": "One of the letters taken from Demotic, the cursive of Egyptian, for the sound h that Greek lacks.",
       "unicode": "COPTIC SMALL LETTER HORI",
       "from_demotic": true,
+      "stroke_paths": [
+        "M32 32 Q38 18 54 20 Q70 24 64 40 Q56 54 38 60 Q26 68 34 76 Q46 84 70 78"
+      ],
       "practice": [
         "Ϩ",
         "ϩ"
@@ -395,6 +512,11 @@
       "formation": "One of the letters taken from Demotic, the cursive of Egyptian, for the sound j that Greek lacks.",
       "unicode": "COPTIC SMALL LETTER GANGIA",
       "from_demotic": true,
+      "stroke_paths": [
+        "M28 22 L72 22",
+        "M32 22 L70 80",
+        "M68 22 L30 80"
+      ],
       "practice": [
         "Ϫ",
         "ϫ"
@@ -409,6 +531,9 @@
       "formation": "One of the letters taken from Demotic, the cursive of Egyptian, for the sound č that Greek lacks.",
       "unicode": "COPTIC SMALL LETTER SHIMA",
       "from_demotic": true,
+      "stroke_paths": [
+        "M68 22 Q46 18 36 40 Q26 62 36 76 Q46 84 60 78 Q70 70 64 58 Q56 48 40 56"
+      ],
       "practice": [
         "Ϭ",
         "ϭ"
@@ -423,6 +548,11 @@
       "formation": "One of the letters taken from Demotic, the cursive of Egyptian, for the sound ti that Greek lacks.",
       "unicode": "COPTIC SMALL LETTER DEI",
       "from_demotic": true,
+      "stroke_paths": [
+        "M50 26 L50 82",
+        "M28 44 L72 44",
+        "M36 18 Q50 30 64 18"
+      ],
       "practice": [
         "Ϯ",
         "ϯ"
@@ -441,6 +571,9 @@
         "formation": "One of the letters taken from Demotic, the cursive of Egyptian, for the sound x that Greek lacks.",
         "unicode": "COPTIC SMALL LETTER KHEI",
         "from_demotic": true,
+        "stroke_paths": [
+          "M54 30 Q30 40 30 24 Q34 12 48 14 Q66 16 62 34 Q58 50 40 60 Q24 70 32 80 Q42 88 70 80"
+        ],
         "practice": [
           "Ϧ",
           "ϧ"
