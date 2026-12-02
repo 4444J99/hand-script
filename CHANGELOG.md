@@ -1,0 +1,140 @@
+# Changelog
+
+All notable changes to hand-script are recorded here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). Each item names the
+pull request that brought it in.
+
+## [Unreleased]
+
+### Added
+
+- A tested wheel: `tests/test_packaging.py` builds the wheel with hatchling, checks that
+  every data file and licence is in it, that the `hand-script` console script is declared
+  and that its version is the package's, then installs it into a fresh virtual environment
+  and runs `--version`, `sheets` and `reading all` outside the repository (#115).
+- This changelog and a "Releasing" section in the README (#115).
+
+### Changed
+
+- The version has one source, `hand_script.__version__`; `pyproject.toml` reads it through
+  hatch's dynamic version, and `hatchling` is part of the `dev` extra (#115).
+
+## [0.1.0] - unreleased
+
+The first version. Its date is set when the owner releases it.
+
+### Foundation
+
+- Workbench: writing-system registry and sequencing tracks, interference check, Unicode
+  inspection, comparative language map, linguistics canon, typed lexical network,
+  six-step notebook practice plan, rendering-record gate, SHA-256 manifest of preserved
+  files, glyph and practice sheets and the comparative atlas, with the `hand-script`
+  console script (#1).
+- Project plan and the first printable Greek and Hebrew practice sheets (#2).
+- Planning notes: the PR and issue evolution report (#7); generated sheets are not
+  committed (#13).
+
+### Alphabet data and practice sheets
+
+- Arabic, Devanagari and Hiragana sheets (#4).
+- Latin, with copy lines from the founding texts (#11).
+- Old English insular letters (#12).
+- Persian (#14).
+- Cyrillic, Katakana and the 214 Kangxi radicals (#19).
+- Devanagari conjuncts and vowel signs, Arabic positional forms and Hebrew niqqud: the
+  `forms` tables and their drills (#24).
+- Hangul, Georgian, Armenian, Ge'ez and the first 100 Hanzi (#26).
+- Bengali, Tamil, Thai, Tibetan and the Cherokee syllabary (#30).
+- Phoenician, Elder Futhark, Ogham, Coptic and Syriac, with the family tree of the
+  alphabet (#31).
+- Corrections to the Cherokee copy line and the Thai live/dead syllable rule (#33).
+- Italian: accented vowels, conventions, reading passages and its italic-hand link (#104).
+- The remaining non-stroke coverage gaps: Old English joining, the Masnavi edition and
+  Tifinagh (#107).
+
+### Data quality and coverage
+
+- Data-quality suite and a schema for every alphabet file (#45).
+- Second data-quality pass: cited standard inventories, complete numerals and
+  punctuation, every letter drawn (#88).
+- Per-script coverage list, kept identical to `docs/COVERAGE.md`, with the certain gaps
+  filled (#61).
+
+### Stroke-order diagrams
+
+- Numbered SVG stroke-order diagrams on the letter sheets (#46).
+- Devanagari, Bengali and Tamil (#99); all 107 Hanzi (#100); Greek, Latin, Cyrillic and
+  Old English (#101); Hebrew, Arabic, Persian and Syriac (#105); Thai and Tibetan (#117);
+  Elder Futhark, Ogham and Coptic, with Phoenician left open (#118); Armenian, Georgian
+  and Ethiopic (#119); all 245 Kangxi radical entries (#120); Italian corsivo, with its
+  joining data (#125).
+- Cherokee recorded as open: no cited numbered-stroke source (#121).
+
+### Practice log, packets and progress
+
+- Append-only practice log with summaries and streaks (`log`) (#3).
+- Weekly practice packet with a progress summary and graded drills (`packet`) (#5), and
+  the answer key for its level-3 recall drills (#6, #19).
+- Read-only progress report from the log (`report`) (#25).
+- What to start, review and drill next, from the log (`next`) (#50).
+- Today's page from the plan, the review queue and the log (`today`) (#75).
+- Self-assessment rubric per script; its scores feed `report` and `next` (`rubric`,
+  `log add --score`) (#73).
+
+### Plans, daily pages and workbooks
+
+- Daily copy-and-translate page (`daily`) (#18).
+- Dated 12-week study plan (`plan`) (#37).
+- Print-ready workbook per script for A4 and US Letter (`workbook`) (#38).
+- Mixed-script review pages (`review --days N`) (#62).
+
+### Reading, translation and vocabulary
+
+- Glossed founding texts (#19).
+- Three-stage gloss-it-yourself translation sheets (`translate`) (#49).
+- Vocabulary from the founding texts: a word list per script (`vocab`) (#57).
+- Reading passages: founding-text excerpts with a line-by-line gloss (`reading`) (#89).
+- Transliteration both ways: graded drills from the founding texts (`transliterate`)
+  (#67).
+
+### Writing conventions and letter shapes
+
+- Numerals, punctuation and dates in every script (`conventions`) (#41), with fixes to the
+  Coptic era offsets and digit-by-digit CJK years (#43).
+- Latin hands: italic, uncial, Carolingian, secretary and modern cursive (`hands`,
+  `hand-sheet`) (#32).
+- Cursive and connected forms: how letters join (`joining`) (#53).
+- Marks above and below: every combining mark on every base, with a font check (`marks`)
+  (#76).
+- Confusable letters: tell-apart, minimal pairs and a log-weighted review per script
+  (`confusables`) (#68).
+
+### Cross-script layer and typology
+
+- Founding texts, the 25-concept roots map, study resources and look-alike letters
+  (`founding-texts`, `concept`, `resources`, `lookalikes`, `do-not-confuse`) (#23).
+- Typology atlas: how each writing system works, as a printable comparison
+  (`typology-atlas`) (#58).
+- A sourced one-page history per script family (`family-history`) (#72).
+
+### Printing, fonts and the static site
+
+- Print quality: every sheet checked at US Letter and A4, and `--paper` on every sheet
+  command (#54).
+- Answer keys: a self-check sheet for every exercise (#66).
+- Static offline site of every sheet (`site`) (#42), with an index to find any sheet by
+  script, letter, exercise type or plan stage (#80) and its tag fixes (#84).
+- Glyph check: every glyph on every sheet is drawn by a shippable, open-licence face
+  (`glyphs`, `fonts`) (#81).
+- The open-licence fonts bundled with the static site (`site --fonts`) (#102).
+
+### Documentation and tests
+
+- README usage aligned with the code (#8).
+- Unit tests for the triage-corpus ranking (#9).
+- Docstrings on every public function and class (#10).
+- Getting-started guide for a new learner, every command tested (#106).
+
+[Unreleased]: https://github.com/4444J99/hand-script/commits/main
+[0.1.0]: https://github.com/4444J99/hand-script/commits/main
