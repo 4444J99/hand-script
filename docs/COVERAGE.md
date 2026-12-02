@@ -43,7 +43,7 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
 - **hebrew**: complete
 - **hiragana**: complete
 - **italian**: joining data: neither joining.json nor the scripts.json entry 'latin' records how its letters join; stroke diagram: none drawn (0 of 32 letters)
-- **kangxi-radicals**: stroke diagram: none drawn (0 of 245 letters)
+- **kangxi-radicals**: complete
 - **katakana**: complete
 - **latin**: complete
 - **ogham**: complete
@@ -239,13 +239,28 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
     flat tops come last. The six Demotic letters and Bohairic ϧ follow the same rules;
     ϩ, ϭ and ϧ are one stroke each.
 
+## Filled in this pass (issue #112)
+
+- **Stroke diagrams for the Kangxi radicals.** All 245 entries of `kangxi-radicals.json`
+  now carry `stroke_paths`: the 214 radicals, the 14 side forms (亻 刂 忄 扌 攵 氵 灬 犭
+  礻 罒 艹 衤 辶 阝) and the 17 copy-line characters that are not radicals. The file names
+  the standard `hanzi.json` already follows in `stroke_source`, the PRC standard order of
+  GB 13000.1 字符集汉字笔顺规范 (1997), which covers the traditional forms the radicals are
+  written in. Each radical has its Kangxi Dictionary count of paths (`strokes`), and each
+  supplement entry has the Unihan count its formation note gives. The 24 entries that are
+  also Hanzi (人 大 子 小 心 ... 道) are drawn as `hanzi.json` draws them; the side forms and
+  the other characters are built from the radicals' strokes. The paths were drawn for this
+  repository, not copied from KanjiVG or other path data. `tests/test_strokes.py` checks
+  every count, that each path parses on the grid, and that an entry that is also a Hanzi
+  has its strokes, starting points and directions.
+
 ## Left open, and why
 
 - **Stroke diagrams for the other scripts.** These are drawn only where a standard order
   is well established.
   - Chinese has one: the Ministry of Education's standard stroke order (现代汉语通用字笔顺规范,
-    1997). The 107 Hanzi are drawn from it (issue #94); the 245 Kangxi entries are not
-    yet drawn. That is a matter of size, not certainty, and it is the largest gap left.
+    1997). The 107 Hanzi (issue #94) and the 245 Kangxi entries (issue #112) are drawn
+    from it.
   - The other alphabets, abjads and abugidas (Hebrew, Arabic and the rest) have stroke
     orders that vary by country, school and hand. They stay undrawn until a single cited
     standard is chosen for each one. Latin, Old English, Greek and Cyrillic (issue #91),

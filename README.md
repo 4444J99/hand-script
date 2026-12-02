@@ -288,7 +288,9 @@ well established: so far the katakana and hiragana (Japanese school order), the 
 jamo, double consonants, compound vowels, final clusters and syllable blocks (Korean
 school order: top to bottom, left to right), all 107 Hanzi (the PRC standard order of
 GB 13000.1 字符集汉字笔顺规范 and 现代汉语通用字笔顺规范, 1997; each character has its
-Unihan stroke count of paths, in the order its `stroke_order` note gives). A number is
+Unihan stroke count of paths, in the order its `stroke_order` note gives) and all 245
+Kangxi entries, the 214 radicals with their side forms and the copy-line characters (the
+same standard; each radical has its Kangxi Dictionary count of paths). A number is
 placed behind its stroke's start, or beside it when an earlier number already takes that
 spot, so no two numbers overlap. Every letter of Devanagari (R. Snell, *Beginner's Hindi
 Script*: body, then vertical, then the headstroke last), Bengali (*Adarsha Lipi*, in the
@@ -1086,7 +1088,7 @@ consistent), shows a drawn good and poor example, and has a box for the score:
   with its ligatures), worded for the joining model.
 
 The examples are generated, not photographed. Where the data file has stroke data
-(katakana, hiragana, Hangul, Hebrew, Arabic, Persian, Syriac, Latin, Old English, Greek, Cyrillic, Armenian, Georgian, Ethiopic, Elder Futhark, Ogham, Coptic) they are drawn from `stroke_paths`: four letters placed
+(katakana, hiragana, Hangul, Hebrew, Arabic, Persian, Syriac, Latin, Old English, Greek, Cyrillic, Armenian, Georgian, Ethiopic, Elder Futhark, Ogham, Coptic, the Hanzi and Kangxi radicals) they are drawn from `stroke_paths`: four letters placed
 evenly on guide lines, then the same four scaled out of proportion, sheared to
 different slants, or crowded and spread; for stroke order, a letter's numbered
 diagram beside the same strokes in reverse order, each run backwards. The other files
