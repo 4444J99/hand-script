@@ -15,7 +15,7 @@ license = { text = "Proprietary - owner decision pending" }
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["hatchling>=1.24", "pytest>=8", "ruff>=0.6"]
+dev = ["hatchling>=1.24", "pytest>=8", "pytest-xdist>=3.5", "ruff>=0.6"]
 
 [project.scripts]
 hand-script = "hand_script.cli:main"
@@ -28,7 +28,10 @@ packages = ["src/hand_script"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers"
+# -n auto: one worker per core (pytest-xdist, in the dev extra). --dist loadscope sends
+# a module's test functions, and a class's methods, to one worker, so the caches they
+# share (glyphs.check_all, the print-audit pages) and each setUpClass build are made once.
+addopts = "-ra --strict-markers -n auto --dist loadscope"
 
 [tool.ruff]
 line-length = 100

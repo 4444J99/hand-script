@@ -1269,7 +1269,20 @@ Run the same checks locally before changing code:
 .venv/bin/pytest
 ```
 
-Last verified locally on one interpreter (1199 passed, 4 skipped, without the Noto faces of `hand-script fonts --fetch`: the two checks against the font files are skipped then, as are the triage suite and the getting-started guide's `fonts --fetch`, which needs the network). `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+`pytest` runs in parallel, one worker per core: `pyproject.toml` passes
+`-n auto --dist loadscope` to pytest-xdist (in the `dev` extra). `loadscope` keeps a
+module's test functions, and a class's methods, on one worker, so what they share is
+made once. `tests/conftest.py` keeps `site.pages(start)` (every page of the site, the
+costliest generation) once per test process; the two build-twice tests (`test_site.py`,
+`test_site_fonts.py`) still make their second build afresh. Run `.venv/bin/pytest -n 0`
+for one process (for `--pdb` or a single test); add `--durations=40` to see the slowest.
+
+Last verified 2026-12-02 on a 4-core machine, one interpreter (Python 3.12): the whole gate
+took 222 s of wall time, `pytest` 1324 passed, 4 skipped, 15829 subtests passed in 221 s
+(it was 1008 s before the cache and the workers), without the Noto faces of
+`hand-script fonts --fetch`: the two checks against the font files are skipped then, as
+are the triage suite and the getting-started guide's `fonts --fetch`, which needs the
+network. `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public

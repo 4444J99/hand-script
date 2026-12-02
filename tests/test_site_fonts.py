@@ -15,6 +15,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
+from conftest import uncached_site_pages
 from hand_script import cli, fonts, glyphs, paper, site, site_fonts
 
 START = "2026-12-01"
@@ -138,7 +139,8 @@ class BundledSiteTests(unittest.TestCase):
     def test_two_builds_are_byte_identical(self):
         with tempfile.TemporaryDirectory() as tmp:
             other = Path(tmp) / "site"
-            build(other, self.font_dir, self.registry)
+            with uncached_site_pages():  # a second, independent computation of every page
+                build(other, self.font_dir, self.registry)
             ours = sorted(str(p.relative_to(self.out)) for p in self.out.rglob("*"))
             theirs = sorted(str(p.relative_to(other)) for p in other.rglob("*"))
             self.assertEqual(theirs, ours)

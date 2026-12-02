@@ -19,6 +19,10 @@ pull request that brought it in.
 
 - The version has one source, `hand_script.__version__`; `pyproject.toml` reads it through
   hatch's dynamic version, and `hatchling` is part of the `dev` extra (#115).
+- The test gate runs in under four minutes on four cores instead of about seventeen:
+  `tests/conftest.py` computes the site's pages once per test process, and `pytest` runs
+  on one pytest-xdist worker per core (`-n auto --dist loadscope`); no test is dropped,
+  skipped or loosened (#116).
 
 ## [0.1.0] - unreleased
 
