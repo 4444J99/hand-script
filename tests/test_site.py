@@ -11,6 +11,7 @@ from datetime import date, timedelta
 from html import escape, unescape
 from pathlib import Path
 
+from conftest import uncached_site_pages
 from hand_script import cli, confusables, daily, hands, paper, scripts, sheets, site, workbook
 from hand_script.etymology import load_lexical_network
 from hand_script.scripts import load_script_catalog
@@ -149,7 +150,8 @@ class SiteTests(unittest.TestCase):
     def test_build_is_deterministic(self):
         with tempfile.TemporaryDirectory() as tmp:
             other = Path(tmp)
-            site.build_site(other, date.fromisoformat(START))
+            with uncached_site_pages():  # a second, independent computation of every page
+                site.build_site(other, date.fromisoformat(START))
             ours = sorted(p.name for p in self.out.iterdir())
             self.assertEqual(sorted(p.name for p in other.iterdir()), ours)
             for name in ours:
