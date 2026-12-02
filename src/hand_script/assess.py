@@ -71,6 +71,12 @@ _POOR_SCALE = ((1.0, 1.0), (1.25, 0.66), (0.8, 1.2), (1.1, 0.84))  # (x, y)
 _POOR_SKEW = (-14.0, 9.0, -3.0, 16.0)  # degrees
 _POOR_STEP = (0.0, 76.0, 252.0, 326.0)  # left edges of the cells: crowded, then loose
 _BASE = 90.0  # baseline of a cell
+# Stroke paths of the files in strokes.LINED are drawn on writing lines rather than
+# filling the cell: they are scaled by _LINED_SCALE about their own baseline and set on
+# the cell's baseline, so the descenders still fit.
+_LINED_BASE = strokes.LINED_BASELINE
+_LINED_SCALE = 0.7
+_LINED_BELOW = 16.0  # extra room under a lined row's cells
 _TOP = 10.0  # top guide line of a cell
 _JOIN_STEP = 64.0  # advance of one letter in the cut-apart joins example
 _JOIN_SIZE = 54.0
@@ -337,16 +343,27 @@ def _n(v: float) -> str:
     return f"{v:.2f}".rstrip("0").rstrip(".")
 
 
-def _glyph(letter: dict) -> str:
-    """One letter in a 100 x 100 cell: its strokes, or its exemplar glyph."""
+def _glyph(letter: dict, lined: bool = False) -> str:
+    """One letter in a 100 x 100 cell: its strokes, or its exemplar glyph.
+
+    With `lined`, the paths are on writing lines (`_LINED_BASE`) and are moved so that
+    their baseline sits on the cell's baseline.
+    """
     paths = letter.get("stroke_paths")
     if paths:
         d = " ".join(
             " ".join(f"{cmd} {' '.join(_n(v) for v in nums)}" for cmd, nums in strokes.parse(p))
             for p in paths
         )
+        width, move = 6.0, ""
+        if lined:
+            width = 6 / _LINED_SCALE
+            move = (
+                f' transform="translate(50 {_n(_BASE)}) scale({_n(_LINED_SCALE)}) '
+                f'translate(-50 -{_n(_LINED_BASE)})"'
+            )
         return (
-            f'<path d="{d}" fill="none" stroke="#222" stroke-width="6" '
+            f'<path d="{d}"{move} fill="none" stroke="#222" stroke-width="{_n(width)}" '
             'stroke-linecap="round" stroke-linejoin="round"/>'
         )
     return (
@@ -365,12 +382,17 @@ def _guides(width: float) -> str:
     )
 
 
-def _svg(width: float, body: str, font: str, label: str, rtl: bool = False) -> str:
+def _svg(
+    width: float, body: str, font: str, label: str, rtl: bool = False, below: float = 0.0
+) -> str:
+    """An example row as SVG; `below` adds room under the cells for descenders."""
+    height = 108 + below
     w_mm = min(width * _MM_PER_UNIT, _EX_MAX_MM)
-    h_mm = w_mm * 108 / (width + 8)
+    h_mm = w_mm * height / (width + 8)
     direction = ' direction="rtl"' if rtl else ""
     return (
-        f'<svg class="ex" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 {_n(width + 8)} 108" '
+        f'<svg class="ex" xmlns="http://www.w3.org/2000/svg" '
+        f'viewBox="-4 -4 {_n(width + 8)} {_n(height)}" '
         f'width="{_n(w_mm)}mm" height="{_n(h_mm)}mm" role="img" '
         f'font-family="{escape(font)}"{direction}>'
         f"<title>{escape(label)}</title>{body}</svg>"
@@ -380,6 +402,7 @@ def _svg(width: float, body: str, font: str, label: str, rtl: bool = False) -> s
 def _row(script: dict, letters: list[dict], kind: str) -> str:
     """Four letters on guide lines: evenly (`good`) or with one criterion's distortion."""
     rtl = script["direction"] == "rtl"
+    lined = script["id"] in strokes.LINED
     width = _N * _CELL + (_N - 1) * _GAP
     parts = [_guides(width)]
     for i, letter in enumerate(letters):
@@ -398,8 +421,12 @@ def _row(script: dict, letters: list[dict], kind: str) -> str:
             f"translate({_n(x + 50)} {_n(_BASE)}) skewX({_n(skew)}) scale({_n(sx)} {_n(sy)}) "
             f"translate(-50 -{_n(_BASE)})"
         )
-        parts.append(f'<g transform="{transform}">{_glyph(letter)}</g>')
-    return _svg(width, "".join(parts), script["font"], f"{kind}: {len(letters)} letters", rtl)
+        parts.append(f'<g transform="{transform}">{_glyph(letter, lined)}</g>')
+    # A lined descender (92) lands at most (92 - 72) * _LINED_SCALE * 1.2 below the baseline,
+    # plus half a stroke: _LINED_BELOW keeps it inside the drawing.
+    below = _LINED_BELOW if lined else 0.0
+    label = f"{kind}: {len(letters)} letters"
+    return _svg(width, "".join(parts), script["font"], label, rtl, below)
 
 
 def reverse_path(path: str) -> str:

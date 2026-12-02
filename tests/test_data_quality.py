@@ -255,6 +255,10 @@ class ValidatorTests(unittest.TestCase):
         hiragana = copy.deepcopy(FILES["hiragana"])
         del hiragana["letters"][0]["stroke_paths"]
         self.assertEqual(len(A.stroke_problems(hiragana)), 1)
+        # Greek with its stroke data removed, then one letter drawn: the other 23 are flagged.
+        del self.greek["stroke_source"]
+        for letter in self.greek["letters"]:
+            letter.pop("stroke_paths", None)
         self.greek["letters"][0]["stroke_paths"] = ["M10 10 L90 90"]
         self.assertEqual(len(A.stroke_problems(self.greek)), 23)
         del self.greek["letters"][0]["stroke_paths"]

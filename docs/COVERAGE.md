@@ -32,12 +32,12 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
 - **bengali**: complete
 - **cherokee**: stroke diagram: none drawn (0 of 86 letters)
 - **coptic**: stroke diagram: none drawn (0 of 31 letters)
-- **cyrillic**: stroke diagram: none drawn (0 of 43 letters)
+- **cyrillic**: complete
 - **devanagari**: complete
 - **elder-futhark**: stroke diagram: none drawn (0 of 24 letters)
 - **ethiopic**: stroke diagram: none drawn (0 of 34 letters)
 - **georgian**: stroke diagram: none drawn (0 of 38 letters)
-- **greek**: stroke diagram: none drawn (0 of 24 letters)
+- **greek**: complete
 - **hangul**: complete
 - **hanzi**: complete
 - **hebrew**: complete
@@ -45,9 +45,9 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
 - **italian**: joining data: neither joining.json nor the scripts.json entry 'latin' records how its letters join; stroke diagram: none drawn (0 of 32 letters)
 - **kangxi-radicals**: stroke diagram: none drawn (0 of 245 letters)
 - **katakana**: complete
-- **latin**: stroke diagram: none drawn (0 of 26 letters)
+- **latin**: complete
 - **ogham**: stroke diagram: none drawn (0 of 26 letters)
-- **old-english**: stroke diagram: none drawn (0 of 25 letters)
+- **old-english**: complete
 - **persian**: complete
 - **phoenician**: stroke diagram: none drawn (0 of 22 letters)
 - **syriac**: complete
@@ -144,6 +144,26 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
   ⵏ cites the same section of the Unicode Standard. The typology atlas now reports its
   case and numerals.
 
+## Filled in this pass (issue #91)
+
+- **Stroke diagrams for Latin, Old English, Greek and Cyrillic.** Every letter of the four
+  files now has `stroke_paths`, and each file names the order it follows in
+  `stroke_source`. `tests/test_strokes.py` checks the counts.
+  - `latin`: the italic ductus already numbered in `hands.json` (Arrighi 1522, Fairbank
+    1932). Every letter has the strokes, order and direction of the italic hand sheet,
+    which its formation note already counted.
+  - `old-english`: Johnston's broad-pen ductus (1906), as `hands.json` records it for the
+    Carolingian hand, applied to the insular forms in Brown's *Guide to Western
+    Historical Scripts* (1990). Letters shared with the Carolingian hand have its stroke
+    count. The insular forms (round a, æ, round-backed d and ð, f, ᵹ, r, s, t, þ, ƿ)
+    follow the same rules: stems before bowls, crossbars last.
+  - `greek`: the lowercase handwriting of Greek primary schools. Most letters take one
+    stroke; a bowl or arch to the right of a stem (β η μ ρ) branches from the stem
+    after it.
+  - `cyrillic`: the printed forms the sheets show, drawn by the rules of Russian school
+    letter writing. Ё is е plus two dots, й is и plus a breve. The cursive school forms
+    (propisi) are not drawn.
+
 ## Left open, and why
 
 - **Stroke diagrams for the other scripts.** These are drawn only where a standard order
@@ -151,7 +171,7 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
   - Chinese has one: the Ministry of Education's standard stroke order (现代汉语通用字笔顺规范,
     1997). The 107 Hanzi are drawn from it (issue #94); the 245 Kangxi entries are not
     yet drawn. That is a matter of size, not certainty, and it is the largest gap left.
-  - The other alphabets, abjads and abugidas (Latin, Greek, Cyrillic, Hebrew, Arabic and
-    the rest) have stroke orders that vary by country, school and hand. They stay undrawn
-    until a single cited standard is chosen for each one.
-  - The Latin italic ductus is already numbered in `hands.json`.
+  - The other alphabets, abjads and abugidas (Hebrew, Arabic and the rest) have stroke
+    orders that vary by country, school and hand. They stay undrawn until a single cited
+    standard is chosen for each one; Latin, Old English, Greek and Cyrillic now have one
+    (issue #91, above).
