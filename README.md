@@ -298,7 +298,11 @@ separate part) is drawn too, as are the 26 Latin letters (the italic ductus of
 `hands.json`), the 25 Old English letters (Johnston's broad-pen ductus applied to the
 insular forms), the 24 Greek letters (Greek school handwriting) and the 43 Cyrillic
 letters, Church Slavonic included (the printed forms, by the rules of Russian school
-letter writing). Each file names its source in `stroke_source`, printed on the sheet.
+letter writing). The 44 Thai consonants (the Ministry of Education round-head model:
+each begun at its head loop, ก and ธ having none) and the 30 Tibetan U-chen letters (the
+Tibetan Language Institute chart: the head line first, each later stroke growing out of
+one already drawn) are drawn too. Each file names its source in `stroke_source`, printed
+on the sheet.
 Letters of those files without a recorded order are marked *not yet drawn*, and the
 sheets of every other script say that their diagrams are not yet drawn.
 

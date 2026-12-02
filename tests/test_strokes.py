@@ -128,7 +128,8 @@ def _letters(sid):
 
 # Written left to right, top to bottom; the right-to-left files have their own rules.
 EAST_ASIAN = ("katakana", "hiragana", "hangul", "hanzi")
-DRAWN = (*EAST_ASIAN, *RTL_FILES)
+HEAD_FILES = ("thai", "tibetan")
+DRAWN = (*EAST_ASIAN, *RTL_FILES, *HEAD_FILES)
 
 
 def _hanzi_count(letter):
@@ -339,7 +340,7 @@ class StrokeDataTests(unittest.TestCase):
             [
                 *("arabic", "bengali", "cyrillic", "devanagari", "greek", "hangul", "hanzi"),
                 *("hebrew", "hiragana", "katakana", "latin", "old-english", "persian"),
-                *("syriac", "tamil"),
+                *("syriac", "tamil", "thai", "tibetan"),
             ],
         )
 
@@ -718,6 +719,199 @@ class BrahmicStrokeTests(unittest.TestCase):
 
     def test_sheets_show_the_diagrams(self):
         for sid in ("devanagari", "bengali", "tamil"):
+            doc = scripts.load(sid)
+            html = sheets.letter_sheet(doc)
+            with self.subTest(script=sid):
+                self.assertNotIn(strokes.NOT_DRAWN, html)
+                n = sum(1 for _ in A.letter_entries(doc))
+                self.assertEqual(html.count('<svg class="strokes"'), n)
+                self.assertIn(escape(doc["stroke_source"]), html)
+
+
+# Thai: the head groups of the Ministry of Education model, as the file's stroke_source lists
+# them, and the letters whose line from the head is a slanting curve.
+THAI_HEADS = {
+    "inward loop (หัวเข้า)": "งฌญฒณดตถผฝยลวสอฮ",
+    "outward loop (หัวออก)": "คฅจฉฎฏฐทนบปพฟภมรศษหฬ",
+    "two-tiered loop (หัวสองชั้น)": "ขช",
+    "loop with a notched top (หัวหยัก)": "ฃซฆฑ",
+}
+THAI_SLANTING = "คฅจฐฒดตลศส"
+# Tibetan: the letters the Tibetan Language Institute chart draws, with its stroke counts.
+TLI_COUNTS = {"ཀ": 4, "ཁ": 4, "ག": 4, "ང": 3, "ཅ": 3, "ཆ": 3, "ཇ": 4, "ཉ": 4}
+TIBETAN_HEAD_Y = 24.0
+COUNT_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
+
+
+def _region(x, y):
+    """The place on the grid a formation note names: upper / middle / lower, left / right."""
+    v = "upper" if y < 46 else "lower" if y > 58 else "middle"
+    h = "left" if x < 46 else "right" if x > 54 else "centre"
+    if h == "centre":
+        return "centre" if v == "middle" else f"{v} centre"
+    return f"{v} {h}"
+
+
+def _pairs(nums):
+    return list(zip(nums[0::2], nums[1::2], strict=True))
+
+
+def _samples(path, n=12):
+    """Points along a path: its segment ends and n points on each curve."""
+    segs = strokes.parse(path)
+    out, (x, y) = [segs[0][1]], segs[0][1]
+    for cmd, nums in segs[1:]:
+        if cmd == "Q":
+            cx, cy, ex, ey = nums
+            for i in range(1, n + 1):
+                t = i / n
+                out.append(
+                    (
+                        (1 - t) ** 2 * x + 2 * (1 - t) * t * cx + t * t * ex,
+                        (1 - t) ** 2 * y + 2 * (1 - t) * t * cy + t * t * ey,
+                    )
+                )
+        else:
+            steps = max(1, int(math.hypot(nums[0] - x, nums[1] - y) // 2))
+            for i in range(1, steps + 1):
+                out.append((x + (nums[0] - x) * i / steps, y + (nums[1] - y) * i / steps))
+        x, y = nums[-2:]
+    return out
+
+
+class ThaiTibetanStrokeTests(unittest.TestCase):
+    """Thai begun at the head loop; Tibetan U-chen hung from the head line (issue #110)."""
+
+    def test_every_letter_is_drawn_on_the_grid_and_cites_its_model(self):
+        cited = {"thai": "กระทรวงศึกษาธิการ", "tibetan": "Tibetan Language Institute"}
+        for sid in HEAD_FILES:
+            doc = scripts.load(sid)
+            self.assertIn(cited[sid], doc["stroke_source"])
+            entries = [x for _, x in A.letter_entries(doc)]
+            self.assertEqual(len(entries), {"thai": 44, "tibetan": 30}[sid])
+            for letter in entries:
+                with self.subTest(script=sid, letter=letter["lower"]):
+                    self.assertTrue(letter.get("stroke_paths"))
+                    for path in letter["stroke_paths"]:
+                        strokes.parse(path)  # raises on a path off the 100 x 100 grid
+
+    def test_thai_head_groups_agree_with_the_source(self):
+        source = scripts.load("thai")["stroke_source"]
+        for kind, chars in THAI_HEADS.items():
+            self.assertIn(" ".join(chars), source, kind)
+        self.assertIn(" ".join(THAI_SLANTING), source)
+        self.assertIn("except ก and ธ", source)
+        letters = _letters("thai")
+        grouped = "".join(THAI_HEADS.values())
+        self.assertEqual(sorted(grouped + "กธ"), sorted(letters))
+        for kind, chars in THAI_HEADS.items():
+            for ch in chars:
+                self.assertIn(f"the head, a {kind}", letters[ch]["formation"].replace("an ", "a "))
+
+    def test_thai_first_path_starts_at_the_head_loop_the_note_places(self):
+        place = re.compile(
+            r"Begin at the head, an? .+? at the (upper|middle|lower)?\s?(left|right|centre)"
+        )
+        for ch, letter in _letters("thai").items():
+            note, first = letter["formation"], letter["stroke_paths"][0]
+            with self.subTest(letter=ch):
+                if ch in "กธ":
+                    self.assertIn("No head", note)
+                    self.assertNotIn("Begin at the head", note)
+                    continue
+                m = place.search(note)
+                self.assertIsNotNone(m, "the note places the head")
+                named = " ".join(p for p in m.groups() if p)
+                self.assertEqual(_region(*strokes.start_point(first)), named)
+                # The head is a small closed loop: the pen comes back to where it started
+                # within the first few segments, and the loop is small.
+                segs = strokes.parse(first)
+                start = segs[0][1]
+                back = [i for i, (_, nums) in enumerate(segs[1:7], 1) if nums[-2:] == start]
+                self.assertTrue(back, "the first path closes a loop at its start")
+                loop = [p for _, nums in segs[: back[0] + 1] for p in _pairs(nums)]
+                xs, ys = zip(*loop, strict=True)
+                self.assertLessEqual(max(xs) - min(xs), 12)
+                self.assertLessEqual(max(ys) - min(ys), 12)
+
+    def test_thai_line_from_the_head_runs_as_the_note_says(self):
+        for ch, letter in _letters("thai").items():
+            if ch in "กธ":
+                continue
+            segs = strokes.parse(letter["stroke_paths"][0])
+            start = segs[0][1]
+            i = next(i for i, (_, nums) in enumerate(segs[1:], 1) if nums[-2:] == start)
+            dx = segs[i + 1][1][-2] - start[0]
+            dy = segs[i + 1][1][-1] - start[1]
+            with self.subTest(letter=ch):
+                slanting = "the line from the head is a slanting curve" in letter["formation"]
+                self.assertEqual(slanting, ch in THAI_SLANTING)
+                if slanting:
+                    self.assertGreater(abs(dx), 0.3 * abs(dy))
+                    self.assertEqual(segs[i + 1][0], "Q", "a curve")
+                else:
+                    self.assertIn("the line from the head is upright", letter["formation"])
+                    self.assertLessEqual(abs(dx), 0.3 * abs(dy))
+
+    def test_thai_stroke_count_is_the_noted_count(self):
+        for ch, letter in _letters("thai").items():
+            m = re.search(r"(one|two) strokes?", letter["formation"])
+            with self.subTest(letter=ch):
+                self.assertIsNotNone(m)
+                self.assertEqual(len(letter["stroke_paths"]), COUNT_WORDS[m.group(1)])
+        source = scripts.load("thai")["stroke_source"]
+        lifted = {ch for ch, x in _letters("thai").items() if len(x["stroke_paths"]) > 1}
+        self.assertEqual(lifted, set("ญฐษ"))
+        self.assertIn("the foot (เชิง) of ญ and ฐ and the inner stroke (ไส้) of ษ", source)
+
+    def test_thai_tails_of_po_fo_rise_straight(self):
+        letters = _letters("thai")
+        for ch in "ปฝฟ":
+            cmd, nums = strokes.parse(letters[ch]["stroke_paths"][0])[-1]
+            with self.subTest(letter=ch):
+                self.assertEqual(cmd, "L", "the tail is straight")
+                self.assertLess(nums[1], 30, "and rises above the body")
+
+    def test_tibetan_head_line_first_and_counts(self):
+        for ch, letter in _letters("tibetan").items():
+            paths = letter["stroke_paths"]
+            segs = strokes.parse(paths[0])
+            (x0, y0), (cmd, (x1, y1)) = segs[0][1], segs[1]
+            m = re.search(r"Written in (\w+) strokes?", letter["formation"])
+            with self.subTest(letter=ch):
+                self.assertEqual((len(segs), cmd), (2, "L"), "the head line is one straight stroke")
+                self.assertEqual((y0, y1), (TIBETAN_HEAD_Y, TIBETAN_HEAD_Y))
+                self.assertGreater(x1, x0, "drawn left to right")
+                self.assertIsNotNone(m, "the note gives the count")
+                self.assertEqual(len(paths), COUNT_WORDS[m.group(1)])
+                if ch in TLI_COUNTS:
+                    self.assertEqual(len(paths), TLI_COUNTS[ch], "the chart's count")
+                    self.assertIn("Tibetan Language Institute chart", letter["formation"])
+                for path in paths:
+                    top = min(y for _, y in _points(path))
+                    self.assertGreaterEqual(top, TIBETAN_HEAD_Y - 12, "hangs from the line")
+
+    def test_tibetan_each_stroke_grows_out_of_one_already_drawn(self):
+        for ch, letter in _letters("tibetan").items():
+            paths = letter["stroke_paths"]
+            for k in range(1, len(paths)):
+                sx, sy = strokes.start_point(paths[k])
+                drawn = [p for path in paths[:k] for p in _samples(path)]
+                near = min(math.hypot(sx - x, sy - y) for x, y in drawn)
+                with self.subTest(letter=ch, stroke=k + 1):
+                    self.assertTrue(sy <= TIBETAN_HEAD_Y + 2 or near <= 3, (sx, sy, near))
+
+    def test_tibetan_flagged_letters_are_their_base_plus_the_flag(self):
+        letters = _letters("tibetan")
+        for base, flagged in (("ཅ", "ཙ"), ("ཆ", "ཚ"), ("ཇ", "ཛ")):
+            with self.subTest(letter=flagged):
+                paths = letters[flagged]["stroke_paths"]
+                self.assertEqual(paths[:-1], letters[base]["stroke_paths"])
+                (_, ey), _ = strokes.end_direction(paths[-1])
+                self.assertLess(ey, TIBETAN_HEAD_Y, "the flag rises above the head line")
+
+    def test_sheets_show_the_diagrams(self):
+        for sid in HEAD_FILES:
             doc = scripts.load(sid)
             html = sheets.letter_sheet(doc)
             with self.subTest(script=sid):

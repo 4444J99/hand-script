@@ -7,6 +7,7 @@
   "reason": "Thai script: 44 consonants in traditional order, each named by an acrophonic word (ko kai, 'chicken'), and sorted into mid, high and low classes that, with the tone marks, fix each syllable's tone. Sounds are initial values in RTGS spelling, with the class.",
   "translit_system": "Royal Thai General System of Transcription (RTGS), Royal Institute of Thailand, 1999: value as an initial consonant",
   "word_division": "none",
+  "stroke_source": "Thai Ministry of Education round-head model (แบบตัวอักษรกระทรวงศึกษาธิการ, หัวกลมตัวมน), which the Department of Curriculum and Instruction Development adapted from the letters of Khun Samrit Wannakan for the handwriting exercises of all primary schools from 1977 (B.E. 2520), as its rules are set out for teachers by TruePlookpanya (การคัดลายมือตามแบบตัวอักษรของกระทรวงศึกษาธิการ, 2018) and in its grade 2 Thai lesson พยัญชนะไทย (indicator ท 4.1 ป.2/1, 2021): every consonant is begun at its head, a small loop, except ก and ธ, which have none; the head is inward (ง ฌ ญ ฒ ณ ด ต ถ ผ ฝ ย ล ว ส อ ฮ), outward (ค ฅ จ ฉ ฎ ฏ ฐ ท น บ ป พ ฟ ภ ม ร ศ ษ ห ฬ), two-tiered (ข ช) or notched (ฃ ซ ฆ ฑ); the line drawn from the head is upright except in ค ฅ จ ฐ ฒ ด ต ล ศ ส, where it is a slanting curve; the tails of ป ฝ ฟ are straight. Each letter is one stroke from its head, the pen lifted only for the foot (เชิง) of ญ and ฐ and the inner stroke (ไส้) of ษ. Paths drawn for this repository, with the body between y 30 and the baseline at y 74",
   "letters": [
     {
       "upper": "",
@@ -14,7 +15,10 @@
       "name": "ko kai (chicken)",
       "sound": "k (mid class)",
       "translit": "k",
-      "formation": "Consonant of the mid class, written between the baseline and the x-height.",
+      "formation": "Consonant of the mid class, written between the baseline and the x-height. No head: ก and ธ are the two consonants written without one, so the pen starts at the foot of the left stroke; one stroke.",
+      "stroke_paths": [
+        "M36 74 L36 42 Q36 30 50 30 Q66 30 66 44 L66 74"
+      ],
       "practice": [
         "ก"
       ]
@@ -25,7 +29,10 @@
       "name": "kho khai (egg)",
       "sound": "kh (high class)",
       "translit": "kh",
-      "formation": "Consonant of the high class, written between the baseline and the x-height.",
+      "formation": "Consonant of the high class, written between the baseline and the x-height. Begin at the head, a two-tiered loop (หัวสองชั้น) at the upper left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M41 40 Q41 36 37 36 Q33 36 33 40 Q33 44 37 44 Q41 44 41 40 L40 31 L41 36 L41 68 Q41 74 47 74 L60 74 Q66 74 66 68 L66 30"
+      ],
       "practice": [
         "ข"
       ]
@@ -36,7 +43,10 @@
       "name": "kho khuat (bottle), obsolete",
       "sound": "kh (high class)",
       "translit": "kh",
-      "formation": "Consonant of the high class. Written as ข with a notch in the top.",
+      "formation": "Consonant of the high class. Written as ข with a notch in the top. Begin at the head, a loop with a notched top (หัวหยัก) at the upper left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M41 40 Q41 36 37 36 Q33 36 33 40 Q33 44 37 44 Q41 44 41 40 L40 31 L41 35 L44 31 L44 68 Q44 74 50 74 L60 74 Q66 74 66 68 L66 30"
+      ],
       "practice": [
         "ฃ"
       ]
@@ -47,7 +57,10 @@
       "name": "kho khwai (buffalo)",
       "sound": "kh (low class)",
       "translit": "kh",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, an outward loop (หัวออก) at the centre; the line from the head is a slanting curve; one stroke from the head.",
+      "stroke_paths": [
+        "M46 54 Q46 50 50 50 Q54 50 54 54 Q54 58 50 58 Q46 58 46 54 Q40 62 36 74 Q33 56 36 42 Q39 30 52 30 Q66 30 66 44 L66 74"
+      ],
       "practice": [
         "ค"
       ]
@@ -58,7 +71,10 @@
       "name": "kho khon (person), obsolete",
       "sound": "kh (low class)",
       "translit": "kh",
-      "formation": "Consonant of the low class. Written as ค with a notch in the top.",
+      "formation": "Consonant of the low class. Written as ค with a notch in the top. Begin at the head, an outward loop (หัวออก) at the centre; the line from the head is a slanting curve; one stroke from the head.",
+      "stroke_paths": [
+        "M46 54 Q46 50 50 50 Q54 50 54 54 Q54 58 50 58 Q46 58 46 54 Q40 62 36 74 Q33 56 36 40 L42 31 L46 36 L52 30 Q66 30 66 44 L66 74"
+      ],
       "practice": [
         "ฅ"
       ]
@@ -69,7 +85,10 @@
       "name": "kho rakhang (bell)",
       "sound": "kh (low class)",
       "translit": "kh",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, a loop with a notched top (หัวหยัก) at the lower left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M42 66 Q42 70 38 70 Q34 70 34 66 Q34 62 38 62 Q42 62 42 66 L42 42 L38 34 L42 31 L45 35 L45 68 Q45 74 51 74 L60 74 Q66 74 66 68 L66 30"
+      ],
       "practice": [
         "ฆ"
       ]
@@ -80,7 +99,10 @@
       "name": "ngo ngu (snake)",
       "sound": "ng (low class)",
       "translit": "ng",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, an inward loop (หัวเข้า) at the upper right; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M58 38 Q58 34 62 34 Q66 34 66 38 Q66 42 62 42 Q58 42 58 38 L58 72 Q58 74 54 72 L38 46"
+      ],
       "practice": [
         "ง"
       ]
@@ -91,7 +113,10 @@
       "name": "cho chan (plate)",
       "sound": "ch (unaspirated) (mid class)",
       "translit": "ch",
-      "formation": "Consonant of the mid class, written between the baseline and the x-height.",
+      "formation": "Consonant of the mid class, written between the baseline and the x-height. Begin at the head, an outward loop (หัวออก) at the centre; the line from the head is a slanting curve; one stroke from the head.",
+      "stroke_paths": [
+        "M48 54 Q48 58 44 58 Q40 58 40 54 Q40 50 44 50 Q48 50 48 54 Q48 62 56 74 Q66 72 66 52 Q66 30 50 30 Q38 30 36 42"
+      ],
       "practice": [
         "จ"
       ]
@@ -102,7 +127,10 @@
       "name": "cho ching (cymbals)",
       "sound": "ch (high class)",
       "translit": "ch",
-      "formation": "Consonant of the high class, written between the baseline and the x-height.",
+      "formation": "Consonant of the high class, written between the baseline and the x-height. Begin at the head, an outward loop (หัวออก) at the centre; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M48 54 Q48 58 44 58 Q40 58 40 54 Q40 50 44 50 Q48 50 48 54 Q48 64 50 74 L60 74 Q66 74 66 70 Q66 64 60 66 Q58 70 64 68 Q66 62 66 52 Q66 30 50 30 Q38 30 36 42"
+      ],
       "practice": [
         "ฉ"
       ]
@@ -113,7 +141,10 @@
       "name": "cho chang (elephant)",
       "sound": "ch (low class)",
       "translit": "ch",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, a two-tiered loop (หัวสองชั้น) at the upper left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M41 40 Q41 36 37 36 Q33 36 33 40 Q33 44 37 44 Q41 44 41 40 L40 31 L41 36 L41 68 Q41 74 47 74 L58 74 Q64 74 64 68 L64 34 Q64 31 68 30"
+      ],
       "practice": [
         "ช"
       ]
@@ -124,7 +155,10 @@
       "name": "so so (chain)",
       "sound": "s (low class)",
       "translit": "s",
-      "formation": "Consonant of the low class. Written as ช with a notch in the top.",
+      "formation": "Consonant of the low class. Written as ช with a notch in the top. Begin at the head, a loop with a notched top (หัวหยัก) at the upper left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M41 40 Q41 36 37 36 Q33 36 33 40 Q33 44 37 44 Q41 44 41 40 L40 31 L41 35 L44 31 L44 68 Q44 74 50 74 L58 74 Q64 74 64 68 L64 34 Q64 31 68 30"
+      ],
       "practice": [
         "ซ"
       ]
@@ -135,7 +169,10 @@
       "name": "cho choe (tree)",
       "sound": "ch (low class)",
       "translit": "ch",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, an inward loop (หัวเข้า) at the lower left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M35 66 Q35 70 31 70 Q27 70 27 66 Q27 62 31 62 Q35 62 35 66 L35 42 Q35 30 45 30 Q54 30 54 42 L54 74 L61 66 L68 74 L68 30"
+      ],
       "practice": [
         "ฌ"
       ]
@@ -146,7 +183,11 @@
       "name": "yo ying (woman)",
       "sound": "y; final n (low class)",
       "translit": "y",
-      "formation": "Consonant of the low class. A tail descends below the baseline; it is dropped when a vowel is written below.",
+      "formation": "Consonant of the low class. A tail descends below the baseline; it is dropped when a vowel is written below. Begin at the head, an inward loop (หัวเข้า) at the lower left; the line from the head is upright; two strokes: the body from the head, then the foot (เชิง) below it.",
+      "stroke_paths": [
+        "M35 66 Q35 70 31 70 Q27 70 27 66 Q27 62 31 62 Q35 62 35 66 L35 42 Q35 30 45 30 Q54 30 54 42 L54 68 Q54 74 60 74 Q68 74 68 68 L68 30",
+        "M48 90 Q60 88 70 80"
+      ],
       "practice": [
         "ญ"
       ]
@@ -157,7 +198,10 @@
       "name": "do chada (headdress)",
       "sound": "d (mid class)",
       "translit": "d",
-      "formation": "Consonant of the mid class. A tail descends below the baseline.",
+      "formation": "Consonant of the mid class. A tail descends below the baseline. Begin at the head, an outward loop (หัวออก) at the middle left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M40 58 Q36 58 36 54 Q36 50 40 50 Q44 50 44 54 Q44 58 40 58 L40 74 Q32 56 36 42 Q40 30 52 30 Q66 30 66 44 L66 94 Q56 96 46 94 Q38 90 44 84"
+      ],
       "practice": [
         "ฎ"
       ]
@@ -168,7 +212,10 @@
       "name": "to patak (goad)",
       "sound": "t (unaspirated) (mid class)",
       "translit": "t",
-      "formation": "Consonant of the mid class. Written as ฎ with a notch in the top; like ฎ it has a tail below the baseline.",
+      "formation": "Consonant of the mid class. Written as ฎ with a notch in the top; like ฎ it has a tail below the baseline. Begin at the head, an outward loop (หัวออก) at the middle left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M40 58 Q36 58 36 54 Q36 50 40 50 Q44 50 44 54 Q44 58 40 58 L40 74 Q32 56 36 42 L42 31 L46 36 L52 30 Q66 30 66 44 L66 94 L60 86 L54 94 L46 94 Q38 90 44 84"
+      ],
       "practice": [
         "ฏ"
       ]
@@ -179,7 +226,11 @@
       "name": "tho than (pedestal)",
       "sound": "th (high class)",
       "translit": "th",
-      "formation": "Consonant of the high class. A tail descends below the baseline; it is dropped when a vowel is written below.",
+      "formation": "Consonant of the high class. A tail descends below the baseline; it is dropped when a vowel is written below. Begin at the head, an outward loop (หัวออก) at the lower centre; the line from the head is a slanting curve; two strokes: the body from the head, then the foot (เชิง) below it.",
+      "stroke_paths": [
+        "M48 64 Q48 68 44 68 Q40 68 40 64 Q40 60 44 60 Q48 60 48 64 Q50 56 40 48 Q34 40 44 34 Q56 30 64 34 Q52 36 52 44 Q60 44 64 52 Q66 62 56 66",
+        "M40 92 Q36 82 46 84 L50 92 L56 84 L62 92 L64 80"
+      ],
       "practice": [
         "ฐ"
       ]
@@ -190,7 +241,10 @@
       "name": "tho montho (Montho)",
       "sound": "th / d (low class)",
       "translit": "th",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, a loop with a notched top (หัวหยัก) at the upper left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M41 40 Q41 36 37 36 Q33 36 33 40 Q33 44 37 44 Q41 44 41 40 L40 31 L41 35 L44 31 L44 74 L55 64 L66 74 L66 30"
+      ],
       "practice": [
         "ฑ"
       ]
@@ -201,7 +255,10 @@
       "name": "tho phuthao (elder)",
       "sound": "th (low class)",
       "translit": "th",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, an inward loop (หัวเข้า) at the middle left; the line from the head is a slanting curve; one stroke from the head.",
+      "stroke_paths": [
+        "M36 54 Q36 50 40 50 Q44 50 44 54 Q44 58 40 58 Q36 58 36 54 Q32 62 28 74 Q26 56 30 42 Q34 30 42 30 Q52 30 52 42 L52 74 L60 66 L68 74 L68 30"
+      ],
       "practice": [
         "ฒ"
       ]
@@ -212,7 +269,10 @@
       "name": "no nen (novice monk)",
       "sound": "n (low class)",
       "translit": "n",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, an inward loop (หัวเข้า) at the lower left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M35 66 Q35 70 31 70 Q27 70 27 66 Q27 62 31 62 Q35 62 35 66 L35 42 Q35 30 45 30 Q54 30 54 42 L54 72 Q60 66 64 68 Q68 74 64 74 Q60 74 62 70"
+      ],
       "practice": [
         "ณ"
       ]
@@ -223,7 +283,10 @@
       "name": "do dek (child)",
       "sound": "d (mid class)",
       "translit": "d",
-      "formation": "Consonant of the mid class, written between the baseline and the x-height.",
+      "formation": "Consonant of the mid class, written between the baseline and the x-height. Begin at the head, an inward loop (หัวเข้า) at the centre; the line from the head is a slanting curve; one stroke from the head.",
+      "stroke_paths": [
+        "M46 54 Q46 50 50 50 Q54 50 54 54 Q54 58 50 58 Q46 58 46 54 Q40 62 38 74 Q32 56 36 42 Q40 30 52 30 Q66 30 66 44 L66 74"
+      ],
       "practice": [
         "ด"
       ]
@@ -234,7 +297,10 @@
       "name": "to tao (turtle)",
       "sound": "t (unaspirated) (mid class)",
       "translit": "t",
-      "formation": "Consonant of the mid class. Written as ด with a notch in the top.",
+      "formation": "Consonant of the mid class. Written as ด with a notch in the top. Begin at the head, an inward loop (หัวเข้า) at the centre; the line from the head is a slanting curve; one stroke from the head.",
+      "stroke_paths": [
+        "M46 54 Q46 50 50 50 Q54 50 54 54 Q54 58 50 58 Q46 58 46 54 Q40 62 38 74 Q32 56 36 42 L42 31 L48 38 L54 30 Q66 32 66 44 L66 74"
+      ],
       "practice": [
         "ต"
       ]
@@ -245,7 +311,10 @@
       "name": "tho thung (sack)",
       "sound": "th (high class)",
       "translit": "th",
-      "formation": "Consonant of the high class, written between the baseline and the x-height.",
+      "formation": "Consonant of the high class, written between the baseline and the x-height. Begin at the head, an inward loop (หัวเข้า) at the lower left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M44 66 Q44 70 40 70 Q36 70 36 66 Q36 62 40 62 Q44 62 44 66 L44 52 Q36 52 36 44 Q36 30 52 30 Q66 30 66 44 L66 74"
+      ],
       "practice": [
         "ถ"
       ]
@@ -256,7 +325,10 @@
       "name": "tho thahan (soldier)",
       "sound": "th (low class)",
       "translit": "th",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, an outward loop (หัวออก) at the upper left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M41 40 Q41 36 37 36 Q33 36 33 40 Q33 44 37 44 Q41 44 41 40 L40 31 L41 35 L44 31 L44 74 L44 46 Q44 30 56 30 Q66 32 66 44 L66 74"
+      ],
       "practice": [
         "ท"
       ]
@@ -267,7 +339,10 @@
       "name": "tho thong (flag)",
       "sound": "th (low class)",
       "translit": "th",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. No head: ก and ธ are the two consonants written without one, so the pen starts at the notched top at the left; one stroke.",
+      "stroke_paths": [
+        "M36 36 L40 30 L44 34 L48 30 L66 30 Q52 34 52 46 Q60 46 64 54 Q66 62 64 70 Q62 74 56 74 L38 74 L38 50"
+      ],
       "practice": [
         "ธ"
       ]
@@ -278,7 +353,10 @@
       "name": "no nu (mouse)",
       "sound": "n (low class)",
       "translit": "n",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, an outward loop (หัวออก) at the upper left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M42 40 Q42 36 38 36 Q34 36 34 40 Q34 44 38 44 Q42 44 42 40 L42 74 L56 62 Q62 58 66 62 Q68 68 64 70 Q60 70 60 66 L60 30"
+      ],
       "practice": [
         "น"
       ]
@@ -289,7 +367,10 @@
       "name": "bo baimai (leaf)",
       "sound": "b (mid class)",
       "translit": "b",
-      "formation": "Consonant of the mid class, written between the baseline and the x-height.",
+      "formation": "Consonant of the mid class, written between the baseline and the x-height. Begin at the head, an outward loop (หัวออก) at the upper left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M42 40 Q42 36 38 36 Q34 36 34 40 Q34 44 38 44 Q42 44 42 40 L42 68 Q42 74 48 74 L60 74 Q66 74 66 68 L66 30"
+      ],
       "practice": [
         "บ"
       ]
@@ -300,7 +381,10 @@
       "name": "po pla (fish)",
       "sound": "p (unaspirated) (mid class)",
       "translit": "p",
-      "formation": "Consonant of the mid class. Written as บ with its stem rising above the x-height.",
+      "formation": "Consonant of the mid class. Written as บ with its stem rising above the x-height. Begin at the head, an outward loop (หัวออก) at the upper left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M42 40 Q42 36 38 36 Q34 36 34 40 Q34 44 38 44 Q42 44 42 40 L42 68 Q42 74 48 74 L60 74 Q66 74 66 68 L66 12"
+      ],
       "practice": [
         "ป"
       ]
@@ -311,7 +395,10 @@
       "name": "pho phueng (bee)",
       "sound": "ph (high class)",
       "translit": "ph",
-      "formation": "Consonant of the high class, written between the baseline and the x-height.",
+      "formation": "Consonant of the high class, written between the baseline and the x-height. Begin at the head, an inward loop (หัวเข้า) at the upper left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M42 40 Q42 44 38 44 Q34 44 34 40 Q34 36 38 36 Q42 36 42 40 L42 74 L54 52 L66 74 L66 30"
+      ],
       "practice": [
         "ผ"
       ]
@@ -322,7 +409,10 @@
       "name": "fo fa (lid)",
       "sound": "f (high class)",
       "translit": "f",
-      "formation": "Consonant of the high class. Written as ผ with its stem rising above the x-height.",
+      "formation": "Consonant of the high class. Written as ผ with its stem rising above the x-height. Begin at the head, an inward loop (หัวเข้า) at the upper left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M42 40 Q42 44 38 44 Q34 44 34 40 Q34 36 38 36 Q42 36 42 40 L42 74 L54 52 L66 74 L66 12"
+      ],
       "practice": [
         "ฝ"
       ]
@@ -333,7 +423,10 @@
       "name": "pho phan (tray)",
       "sound": "ph (low class)",
       "translit": "ph",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, an outward loop (หัวออก) at the upper left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M40 40 Q40 36 36 36 Q32 36 32 40 Q32 44 36 44 Q40 44 40 40 L40 74 L50 52 L60 74 L66 30"
+      ],
       "practice": [
         "พ"
       ]
@@ -344,7 +437,10 @@
       "name": "fo fan (teeth)",
       "sound": "f (low class)",
       "translit": "f",
-      "formation": "Consonant of the low class. Written as พ with its stem rising above the x-height.",
+      "formation": "Consonant of the low class. Written as พ with its stem rising above the x-height. Begin at the head, an outward loop (หัวออก) at the upper left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M40 40 Q40 36 36 36 Q32 36 32 40 Q32 44 36 44 Q40 44 40 40 L40 74 L50 52 L60 74 L66 12"
+      ],
       "practice": [
         "ฟ"
       ]
@@ -355,7 +451,10 @@
       "name": "pho samphao (junk boat)",
       "sound": "ph (low class)",
       "translit": "ph",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, an outward loop (หัวออก) at the lower left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M44 66 Q44 70 40 70 Q36 70 36 66 Q36 62 40 62 Q44 62 44 66 L44 52 Q36 52 36 44 Q36 30 52 30 Q66 30 66 44 L66 74"
+      ],
       "practice": [
         "ภ"
       ]
@@ -366,7 +465,10 @@
       "name": "mo ma (horse)",
       "sound": "m (low class)",
       "translit": "m",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, an outward loop (หัวออก) at the lower left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M38 64 Q38 68 34 68 Q30 68 30 64 Q30 60 34 60 Q38 60 38 64 L38 30 L38 74 L58 64 L66 74 L66 30"
+      ],
       "practice": [
         "ม"
       ]
@@ -377,7 +479,10 @@
       "name": "yo yak (giant)",
       "sound": "y (low class)",
       "translit": "y",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, an inward loop (หัวเข้า) at the upper left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M42 40 Q42 36 38 36 Q34 36 34 40 Q34 44 38 44 Q42 44 42 40 L42 56 L58 52 L42 56 L42 68 Q42 74 48 74 L60 74 Q66 74 66 68 L66 30"
+      ],
       "practice": [
         "ย"
       ]
@@ -388,7 +493,10 @@
       "name": "ro ruea (boat)",
       "sound": "r (low class)",
       "translit": "r",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, an outward loop (หัวออก) at the lower centre; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M52 66 Q52 70 48 70 Q44 70 44 66 Q44 62 48 62 Q52 62 52 66 L52 56 Q54 50 44 46 Q36 42 42 36 Q48 30 60 30 Q66 30 64 34"
+      ],
       "practice": [
         "ร"
       ]
@@ -399,7 +507,10 @@
       "name": "lo ling (monkey)",
       "sound": "l (low class)",
       "translit": "l",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, an inward loop (หัวเข้า) at the lower left; the line from the head is a slanting curve; one stroke from the head.",
+      "stroke_paths": [
+        "M44 66 Q44 70 40 70 Q36 70 36 66 Q36 62 40 62 Q44 62 44 66 Q44 50 36 42 Q38 30 52 30 Q66 30 66 44 L66 74"
+      ],
       "practice": [
         "ล"
       ]
@@ -410,7 +521,10 @@
       "name": "wo waen (ring)",
       "sound": "w (low class)",
       "translit": "w",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, an inward loop (หัวเข้า) at the lower right; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M56 66 Q56 70 52 70 Q48 70 48 66 Q48 62 52 62 Q56 62 56 66 L56 54 Q64 48 64 42 Q62 30 50 30 Q40 30 38 40"
+      ],
       "practice": [
         "ว"
       ]
@@ -421,7 +535,10 @@
       "name": "so sala (pavilion)",
       "sound": "s (high class)",
       "translit": "s",
-      "formation": "Consonant of the high class, written between the baseline and the x-height.",
+      "formation": "Consonant of the high class, written between the baseline and the x-height. Begin at the head, an outward loop (หัวออก) at the centre; the line from the head is a slanting curve; one stroke from the head.",
+      "stroke_paths": [
+        "M46 54 Q46 50 50 50 Q54 50 54 54 Q54 58 50 58 Q46 58 46 54 Q40 62 36 74 Q33 56 36 42 Q39 30 52 30 Q62 30 70 24 L66 34 L66 74"
+      ],
       "practice": [
         "ศ"
       ]
@@ -432,7 +549,11 @@
       "name": "so ruesi (hermit)",
       "sound": "s (high class)",
       "translit": "s",
-      "formation": "Consonant of the high class, written between the baseline and the x-height.",
+      "formation": "Consonant of the high class, written between the baseline and the x-height. Begin at the head, an outward loop (หัวออก) at the upper left; the line from the head is upright; two strokes: the body from the head, then the inner stroke (ไส้).",
+      "stroke_paths": [
+        "M40 40 Q40 36 36 36 Q32 36 32 40 Q32 44 36 44 Q40 44 40 40 L40 74 L50 52 L60 74 L66 30",
+        "M44 60 L64 48"
+      ],
       "practice": [
         "ษ"
       ]
@@ -443,7 +564,10 @@
       "name": "so suea (tiger)",
       "sound": "s (high class)",
       "translit": "s",
-      "formation": "Consonant of the high class, written between the baseline and the x-height.",
+      "formation": "Consonant of the high class, written between the baseline and the x-height. Begin at the head, an inward loop (หัวเข้า) at the lower left; the line from the head is a slanting curve; one stroke from the head.",
+      "stroke_paths": [
+        "M44 66 Q44 70 40 70 Q36 70 36 66 Q36 62 40 62 Q44 62 44 66 Q44 50 36 42 Q38 30 52 30 Q62 30 70 24 L66 34 L66 74"
+      ],
       "practice": [
         "ส"
       ]
@@ -454,7 +578,10 @@
       "name": "ho hip (chest)",
       "sound": "h (high class)",
       "translit": "h",
-      "formation": "Consonant of the high class, written between the baseline and the x-height.",
+      "formation": "Consonant of the high class, written between the baseline and the x-height. Begin at the head, an outward loop (หัวออก) at the upper left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M42 40 Q42 36 38 36 Q34 36 34 40 Q34 44 38 44 Q42 44 42 40 L42 74 L60 50 Q60 38 66 38 Q70 40 66 44 Q62 46 62 52 L62 74"
+      ],
       "practice": [
         "ห"
       ]
@@ -465,7 +592,10 @@
       "name": "lo chula (kite)",
       "sound": "l (low class)",
       "translit": "l",
-      "formation": "Consonant of the low class. Its stem rises above the x-height.",
+      "formation": "Consonant of the low class. Its stem rises above the x-height. Begin at the head, an outward loop (หัวออก) at the upper left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M42 40 Q42 36 38 36 Q34 36 34 40 Q34 44 38 44 Q42 44 42 40 L42 74 L50 56 L58 74 L66 30 L60 20 L64 14"
+      ],
       "practice": [
         "ฬ"
       ]
@@ -476,7 +606,10 @@
       "name": "o ang (basin)",
       "sound": "glottal stop / vowel carrier (mid class)",
       "translit": "(none: a silent initial; RTGS writes only the vowel)",
-      "formation": "Consonant of the mid class, written between the baseline and the x-height.",
+      "formation": "Consonant of the mid class, written between the baseline and the x-height. Begin at the head, an inward loop (หัวเข้า) at the middle left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M44 46 Q44 42 48 42 Q52 42 52 46 Q52 50 48 50 Q44 50 44 46 L44 34 Q44 30 52 30 Q64 30 64 44 L64 74 L42 74 Q38 74 38 68 L38 46"
+      ],
       "practice": [
         "อ"
       ]
@@ -487,7 +620,10 @@
       "name": "ho nokhuk (owl)",
       "sound": "h (low class)",
       "translit": "h",
-      "formation": "Consonant of the low class, written between the baseline and the x-height.",
+      "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, an inward loop (หัวเข้า) at the middle left; the line from the head is upright; one stroke from the head.",
+      "stroke_paths": [
+        "M44 46 Q44 42 48 42 Q52 42 52 46 Q52 50 48 50 Q44 50 44 46 L44 34 Q44 30 50 30 L54 36 L58 30 Q64 30 64 44 L64 74 L42 74 Q38 74 38 68 L38 46"
+      ],
       "practice": [
         "ฮ"
       ]
