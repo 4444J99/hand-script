@@ -140,8 +140,9 @@ def _span(text: str, script: dict | None) -> str:
 
 
 def _line_style(script: dict) -> str:
+    size = min(26.0, max(10.0, 26.0 * 30 / max(30, len(script.get("_text", "")))))
     rtl = ";direction:rtl;text-align:right" if script["direction"] == "rtl" else ""
-    return f' style="font-family:{escape(script["font"])}{rtl}"'
+    return f' style="font-family:{escape(script["font"])};font-size:{size:.1f}pt{rtl}"'
 
 
 def day_section(day: date, rot: list[dict] | None = None) -> str:
@@ -149,7 +150,7 @@ def day_section(day: date, rot: list[dict] | None = None) -> str:
     rot = rot if rot is not None else rotation()
     today = pick(day, rot)
     script, p = today["script"], today["passage"]
-    style = _line_style(script)
+    style = _line_style({**script, "_text": p["text"]})
     text = escape(p["text"])
     parts = [
         f"<h1>{escape(script['name'])} - {day.strftime('%a %d %b %Y')}</h1>",

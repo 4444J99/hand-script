@@ -160,12 +160,15 @@ def ruled_rows(hand: dict, rows: int, texts: list[str] | None = None) -> str:
 
     Every row has the ascender line, waistline, baseline and descender line, slant
     guides at the hand's nominal slant every 12 mm, and, for broad-pen hands, a
-    pen-angle mark in the left margin. `texts[i]`, if given, is printed as a light
-    model on row `i` (see `wrap`).
+    pen-angle mark in the left margin. ``texts`` remains accepted for API compatibility,
+    but is deliberately not rendered: an unavailable specialty font must never turn an
+    ordinary fallback face into a copying model.
     """
     off = line_offsets(hand)
     row_h = off["descender"] + ROW_GAP
     height = rows * row_h
+    if height > paper.get("a4").content_height:
+        raise ValueError(f"{rows} rows do not fit on an A4 page at {hand['name']} scale")
     slant = math.tan(math.radians(hand["slant_deg"]["nominal"]))
     parts = [
         f'<svg class="hand-rows" width="{_f(PAGE_W)}mm" height="{_f(height)}mm" '
@@ -200,13 +203,6 @@ def ruled_rows(hand: dict, rows: int, texts: list[str] | None = None) -> str:
                 f'<line class="g-pen" x1="{_f(x1)}" y1="{_f(y1)}" '
                 f'x2="{_f(x1 + length * math.cos(a))}" y2="{_f(y1 - length * math.sin(a))}" '
                 f'stroke="#c66" stroke-width="0.35"/>'
-            )
-        if texts and r < len(texts):
-            style = "italic" if hand.get("font_style") == "italic" else "normal"
-            parts.append(
-                f'<text x="8" y="{_f(y["base"])}" font-family="{escape(hand["font"])}" '
-                f'font-style="{style}" font-size="{_f(font_size(hand))}" fill="#bbb">'
-                f"{escape(texts[r])}</text>"
             )
     parts.append("</svg>")
     return "".join(parts)
@@ -377,11 +373,14 @@ def hand_sheet(hand: dict, rows: int = 6) -> str:
         f'<div class="top"><div><table class="spec">{spec}</table>{sources}</div>'
         f"{nib_ladder(hand)}</div>"
         f"<h2>Letter forms and ductus</h2>"
-        f'<div class="sub">Strokes in writing order. Lines: ascender line, waistline, '
-        f"baseline, descender line.</div>"
+        f'<div class="sub">Strokes in writing order. Letter glyphs and passage text are labels, '
+        f"not copying models: ordinary font fallback may not reproduce this historical hand. "
+        f"Follow the cited form descriptions and ductus on the blank ruled lines. Lines: ascender "
+        f"line, waistline, baseline, descender line.</div>"
         f'<div class="ductus">{ductus}</div>'
         f'<section class="rows"><h2>Copy: {escape(c["source"])}</h2>'
-        f'<div class="copy">{ruled_rows(hand, len(model), model)}'
+        f'<div class="copy"><div class="reference-text">{escape(c["text"])}</div>'
+        f"{ruled_rows(hand, len(model))}"
         f'<div class="gloss">{escape(c["gloss"])}</div>'
         f'<div class="ed">{escape(c["edition"])}</div></div>'
         f"<h2>Practice rows</h2>{ruled_rows(hand, rows)}</section>"

@@ -686,7 +686,7 @@ def cmd_report(args: argparse.Namespace) -> int:
         print(json.dumps(asdict(rep), indent=2, default=str))
     else:
         print(report.format_report(rep))
-    print(out)
+        print(out)
     return 0
 
 

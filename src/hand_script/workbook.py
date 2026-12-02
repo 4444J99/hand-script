@@ -492,7 +492,7 @@ def ruled_lines(kind: str, count: int, rtl: bool, paper: Paper, texts=(), ghost=
         n = int(paper.content_width // CELL)
         rows = []
         for i in range(count):
-            chars = list(texts[i]) if i < len(texts) else []
+            chars = _graphemes(texts[i]) if i < len(texts) else []
             kind_ = "ghost" if ghost else "model"
             cells = [sheets._cell(c, kind_ if c.strip() else "blank") for c in chars[:n]]
             cells += [sheets._cell("", "blank")] * (n - len(cells))
@@ -505,6 +505,23 @@ def ruled_lines(kind: str, count: int, rtl: bool, paper: Paper, texts=(), ghost=
         tone = " ghost" if ghost else " dark"
         out.append(f'<div class="rl {kind}{tone if t else ""}"{d}><span>{t}</span></div>')
     return "".join(out)
+
+
+def _is_jamo(ch: str) -> bool:
+    cp = ord(ch)
+    return 0x1100 <= cp <= 0x11FF or 0xA960 <= cp <= 0xA97F or 0xD7B0 <= cp <= 0xD7FF
+
+
+def _graphemes(text: str) -> list[str]:
+    """Visible cells, including one conjoining-jamo syllable per cell."""
+    out: list[str] = []
+    for ch in text:
+        mark = unicodedata.combining(ch) or unicodedata.category(ch).startswith("M")
+        if out and (mark or (_is_jamo(ch) and _is_jamo(out[-1][-1]))):
+            out[-1] += ch
+        else:
+            out.append(ch)
+    return out
 
 
 def _rule_h(kind: str) -> float:
@@ -856,6 +873,10 @@ p {{ margin: 0; line-height: {LINE_HEIGHT}; }}
 .grid {{ display: flex; height: {CELL}mm; overflow: hidden; }}
 .grid .cell {{ border-bottom: 0.2mm solid #ccc; }}
 .grid .cell {{ font-size: 24pt; }}
+.grid .cell i.top, .grid .cell i.base {{ display: none; }}
+.grid .cell i.mid {{ top: 7mm; border-top: 0.2mm dashed #9bd; }}
+.grid .cell::after {{ content: ""; position: absolute; top: 0; bottom: 0; left: 7mm;
+                      border-left: 0.2mm dashed #9bd; }}
 .srcline {{ font-size: 10pt; font-weight: bold; }}
 .srcline.one {{ line-height: {SRCLINE_H}mm; white-space: nowrap; overflow: hidden;
                 text-overflow: ellipsis; }}

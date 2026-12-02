@@ -17,6 +17,14 @@ def _built(sid, paper):
 
 
 class GeometryTests(unittest.TestCase):
+    def test_square_grid_clusters_jamo_and_draws_tianzige_cross(self):
+        html = workbook.ruled_lines("square-grid", 1, False, workbook.PAPERS["a4"], ["ᄍᆞᆼ"])
+        self.assertIn(">ᄍᆞᆼ</span>", html)
+        self.assertEqual(html.count('class="cell model"'), 1)
+        self.assertIn(
+            ".grid .cell::after", workbook.css(scripts.load("hanzi"), workbook.PAPERS["a4"])
+        )
+
     def test_paper_sizes_follow_the_standards(self):
         a4, letter = workbook.PAPERS["a4"], workbook.PAPERS["letter"]
         self.assertEqual((a4.width, a4.height), (210, 297))

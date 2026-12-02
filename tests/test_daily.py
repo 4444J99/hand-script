@@ -31,6 +31,19 @@ class DailyTests(unittest.TestCase):
         self.assertIn("Ovid, Metamorphoses 1.1-2", [p["source"] for p in latin])
         self.assertTrue(all(p["translit"] and p["gloss"] for p in greek + latin))
 
+    def test_long_models_are_scaled_and_plain_greek_has_a_translation(self):
+        rot = daily.rotation()
+        long_day = next(
+            date(2026, 1, 1) + timedelta(days=i)
+            for i in range(400)
+            if len(daily.pick(date(2026, 1, 1) + timedelta(days=i), rot)["passage"]["text"]) > 60
+        )
+        html = daily.day_section(long_day, rot)
+        self.assertRegex(html, r'class="line model dark"[^>]*font-size:(?:1\d|20)\.\dpt')
+        greek = scripts.load("greek")
+        plain = next(c for c in greek["copy_lines"] if c["source"] == "Iliad 1.1 (plain)")
+        self.assertIn("wrath", plain["gloss"].lower())
+
     def test_passage_advances_each_time_the_script_returns(self):
         rot = daily.rotation()
         d = date(2026, 12, 1)

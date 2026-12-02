@@ -96,6 +96,13 @@ class NextStepTests(unittest.TestCase):
         self.assertEqual(len(n.review), 5)
         self.assertIn("review only", sequencing.format_next(n))
 
+    def test_brahmic_track_applies_its_one_at_a_time_cap(self):
+        log_entries = entries("devanagari", DAY - timedelta(days=3), 2)
+        n = sequencing.next_step(log_entries, DAY, track="brahmic-branch")
+        self.assertEqual(n.action, "continue")
+        self.assertEqual(n.start.script, "devanagari")
+        self.assertTrue(any("tamil waits" in reason for reason in n.held))
+
     def test_cap_and_track_errors(self):
         with self.assertRaises(ValueError):
             sequencing.next_step([], DAY, cap=0)

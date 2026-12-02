@@ -156,6 +156,15 @@ def test_copy_wraps_into_model_rows() -> None:
     rows = hands.wrap(sec, sec["copy"]["text"])
     assert " ".join(rows) == sec["copy"]["text"].replace(" / ", " ")
     assert any(r.startswith("The droghte") for r in rows)  # verse break starts a row
+
+
+def test_hand_sheet_rejects_unprintable_row_count_and_labels_fallbacks() -> None:
+    hand = next(h for h in hands.load_hands()["hands"] if h["id"] == "italic")
+    with pytest.raises(ValueError, match="do not fit"):
+        hands.hand_sheet(hand, 20)
+    html = hands.hand_sheet(hand, 2)
+    assert "not copying models" in html
+    assert 'fill="#bbb"' not in html
     for hid in IDS:
         h = hands.get_hand(hid)
         per_row = int((hands.PAGE_W - 10) / (hands.font_size(h) * 0.5))
