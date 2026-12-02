@@ -1,11 +1,14 @@
 # Workforce queue proposed by issue 128
 
-This ledger records the eight self-contained issues selected after reviewing the repository
-documentation, all open issues, and the titles of the last sixty merged pull requests on
-2026-12-02. It intentionally contains no source-text or poem excerpts. Each item is ready to
-copy into GitHub with the `workforce` label.
+This ledger records the eight self-contained issues selected for issue 128 after reviewing the
+repository documentation, all open issues, and the titles of the last sixty merged pull requests
+on 2026-12-02. It contains no source-text or poem excerpts. Each section was filed on GitHub as
+an issue labelled `workforce`; the issue number is given under each title. The GitHub issue is
+the authoritative copy; this file is the planner's record and may be deleted once they close.
 
 ## 1. `[workforce] Build and smoke-test the source distribution`
+
+Filed as issue #139.
 
 ### What to build
 
@@ -16,10 +19,10 @@ required data, licences, the README, or package modules are absent.
 
 ### Why
 
-The release checklist says to "build and inspect the wheel" and then "publish the wheel", while
-the project metadata selects a standards-based build backend. A normal Python release should
-also give downstream packagers a tested source artifact rather than making the first published
-sdist an untested artifact.
+README's "Releasing" section tests only the wheel ("the wheel is built from the working tree
+with hatchling", "runs `--version`, `sheets greek` and `reading all` from a folder outside the
+repository") and ends with the owner's step "publish the wheel". A source distribution is the
+other standard release artifact; if one is published it should be as tested as the wheel.
 
 ### Done when
 
@@ -34,9 +37,12 @@ sdist an untested artifact.
 Keep one version source, include only redistributable repository files, do not choose or alter
 the pending project licence, and use temporary directories rather than a learner's real log.
 
-**Gate:** `ruff check . && ruff format --check . && pytest`
+**Gate:** `.venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/pytest` passes,
+and `.venv/bin/hand-script glyphs` exits 0 (README, "Releasing", step 1).
 
 ## 2. `[workforce] Add a hand-script doctor command for installation diagnostics`
+
+Filed as issue #140.
 
 ### What to build
 
@@ -47,8 +53,9 @@ OK/FAIL result, exit nonzero on required failures, and provide actionable repair
 
 ### Why
 
-The README describes a workbench that "turns ... archives into inspectable JSON registries,
-validators, and deterministic printable HTML" and several commands can otherwise fail late on
+The README describes a workbench that "turns the surviving Perplexity Space and imported
+ChatGPT archive into inspectable JSON registries, validators, and deterministic printable HTML
+handwriting sheets", and several commands can otherwise fail late on
 missing package data or fonts. A single preflight lets a new learner distinguish a broken
 installation from optional fonts before starting the getting-started loop.
 
@@ -65,9 +72,12 @@ installation from optional fonts before starting the getting-started loop.
 Use only the standard library at runtime, never mutate registries or the practice log, never
 download during diagnosis, and do not hide exceptions behind a generic failure message.
 
-**Gate:** `ruff check . && ruff format --check . && pytest`
+**Gate:** `.venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/pytest` passes,
+and `.venv/bin/hand-script glyphs` exits 0 (README, "Releasing", step 1).
 
 ## 3. `[workforce] Import and export practice logs as lossless CSV`
+
+Filed as issue #141.
 
 ### What to build
 
@@ -79,7 +89,7 @@ user passes an explicit flag.
 
 ### Why
 
-The repository calls the log "append-only JSONL" and makes reports, plans, review, and
+README's module list calls `log.py` an "Append-only JSONL practice log" and the project makes reports, plans, review, and
 self-assessment depend on it. Learners need a spreadsheet-readable backup and a checked path
 back without hand-editing the canonical log.
 
@@ -96,40 +106,45 @@ back without hand-editing the canonical log.
 Do not change the JSONL format, do not normalize user notes or script text, keep exports
 deterministic, and use fixture logs rather than a learner's data.
 
-**Gate:** `ruff check . && ruff format --check . && pytest`
+**Gate:** `.venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/pytest` passes,
+and `.venv/bin/hand-script glyphs` exits 0 (README, "Releasing", step 1).
 
-## 4. `[workforce] Give report and next stable JSON output`
+## 4. `[workforce] Run the release gate's glyph check in CI with the open-licence faces`
+
+Filed as issue #142.
 
 ### What to build
 
-Add `--format json` to `hand-script report` and `hand-script next`. Serialize the same computed
-model used by the HTML/text view, with a documented schema identifier, ISO dates, stable key and
-list ordering, explicit empty arrays, and no presentation-only HTML. Keep existing output as the
-default.
+Add a job to `.github/workflows/ci.yml` that installs the package, fetches the registered
+open-licence faces with `hand-script fonts --fetch` into a cached folder (an `actions/cache`
+key derived from the font registry's file hashes, so a registry change refetches), and then runs
+`hand-script glyphs` and the test modules that skip when the faces are absent
+(`tests/test_glyphs.py`, `tests/test_marks.py`, `tests/test_getting_started.py`) with the faces
+present, failing if any of those tests is skipped.
 
 ### Why
 
-The README calls the progress report "read-only" and says `next` chooses what to "start, review
-and drill, from the log". Stable structured output lets learners back up summaries and connect
-those recommendations to their own calendar or notebook tooling without scraping HTML.
+README's release gate (step 1 of "Releasing") requires that "`.venv/bin/hand-script glyphs`
+exits 0", but CI runs only `ruff check .`, `ruff format --check .` and `pytest`, and without the
+faces `pytest` skips the glyph and marks font checks ("faces not fetched (hand-script fonts
+--fetch)"). Today the release gate's font half is verified only by hand.
 
 ### Done when
 
-- both commands expose every fact and recommendation shown by their existing view;
-- JSON for the same date and log is byte-identical across runs;
-- missing and empty logs work and are not created;
-- invalid combinations of output flags receive a useful CLI error; and
-- schema, examples, and parity tests are included.
+- the new job runs on pull requests and pushes to `main`, next to the existing test matrix;
+- it fails when `hand-script glyphs` exits nonzero or when a face-dependent test is skipped;
+- a second run with an unchanged registry restores the faces from cache rather than refetching;
+- the existing jobs are unchanged and still need no network beyond package installation; and
+- README's "Verification" section says what CI covers and what still needs a local run.
 
 ### Rules
 
-Compute results once and render two formats, preserve all current scheduling semantics, read the
-log only through its public reader, and never include absolute local paths in deterministic
-output.
-
-**Gate:** `ruff check . && ruff format --check . && pytest`
+Keep the faces out of the repository, use only the registry's own download URLs and hashes, pin
+every action to a released major version, and do not weaken or skip any existing test.
 
 ## 5. `[workforce] Export the twelve-week study plan as an iCalendar file`
+
+Filed as issue #143.
 
 ### What to build
 
@@ -140,8 +155,8 @@ calendar name without adding alarms.
 
 ### Why
 
-The plan is described as a "dated 12-week study plan" with deterministic lessons and "a
-checkpoint every seventh day". A calendar artifact makes that dated plan usable where learners
+README describes `plan.py` as a "Dated 12-week study plan" that "is deterministic from the start
+date" and "sets a checkpoint every seventh day". A calendar artifact makes that dated plan usable where learners
 actually schedule practice while leaving all choices and timing under their control.
 
 ### Done when
@@ -158,9 +173,12 @@ actually schedule practice while leaving all choices and timing under their cont
 Use no third-party runtime dependency, do not add notifications or assume a timezone, do not
 send or publish the calendar, and keep source or passage text out of event descriptions.
 
-**Gate:** `ruff check . && ruff format --check . && pytest`
+**Gate:** `.venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/pytest` passes,
+and `.venv/bin/hand-script glyphs` exits 0 (README, "Releasing", step 1).
 
 ## 6. `[workforce] Produce a deterministic zip bundle of the offline site`
+
+Filed as issue #144.
 
 ### What to build
 
@@ -171,7 +189,8 @@ both ordinary and `--fonts` builds.
 
 ### Why
 
-The README promises a "static offline site ... in one folder" and release readiness depends on
+README describes `site.py` as a "Static offline site" and `site` as writing "every sheet,
+workbook, daily page and reference chart into one folder", and release readiness depends on
 making that learner-facing result easy to move between devices. A verified archive is the
 smallest shippable form of the existing site and avoids asking learners to reconstruct a large
 directory tree correctly.
@@ -189,42 +208,45 @@ directory tree correctly.
 Use `zipfile` from the standard library, keep the unpacked site behavior unchanged, never fetch
 fonts implicitly, and include only files generated into the requested site directory.
 
-**Gate:** `ruff check . && ruff format --check . && pytest`
+**Gate:** `.venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/pytest` passes,
+and `.venv/bin/hand-script glyphs` exits 0 (README, "Releasing", step 1).
 
-## 7. `[workforce] Make generated HTML accessible by language and writing direction`
+## 7. `[workforce] Build the release candidate wheel and offline site as CI artifacts`
+
+Filed as issue #145.
 
 ### What to build
 
-Audit every HTML generator and add the correct document language, per-run `lang` attributes for
-non-English script content, and `dir=rtl`/`dir=ltr` at the narrowest correct container. Add a
-shared descriptive title pattern, a skip link where site navigation precedes content, and text
-alternatives or accessible names for instructional SVG diagrams. Add a stdlib structural audit
-that runs over every page made by `site`.
+Add a workflow (a new file under `.github/workflows/`, so it does not conflict with task 4) that,
+on every push to `main` and on manual dispatch, builds the wheel with hatchling, builds the
+offline site with `hand-script site --out site --date <the commit date>`, writes a SHA-256 list of
+both, and uploads the wheel, the site folder and the list as workflow artifacts.
 
 ### Why
 
-The workbench generates material for 28 alphabet files, including "right-aligned `abjad-rtl`"
-pages, and the site is the primary learner-facing index. Correct language and direction metadata
-lets browsers and assistive technology pronounce and navigate the multilingual material instead
-of inferring from glyph shape.
+README's "Releasing" section ends with owner steps that include "tag the release commit
+(`v0.1.0`), and publish the wheel", and describes the wheel as built "from the working tree with
+hatchling" and two builds as "byte-identical". Today the owner has to build locally to see the
+artifact they would publish; a CI-built candidate from `main` lets them inspect exactly what
+the tag will contain.
 
 ### Done when
 
-- every generated document has a nonempty unique title and an English document language;
-- Arabic, Persian, Hebrew, and Syriac runs carry correct direction without reversing controls;
-- instructional SVGs have useful accessible names while decorative SVGs are hidden;
-- keyboard users can bypass repeated site navigation; and
-- all generated pages pass the new audit at A4 and US Letter without changing print layout.
+- the workflow builds the wheel and the site from a clean checkout of the pushed commit;
+- the site is dated from the commit, not the wall clock, so reruns produce identical files;
+- the uploaded SHA-256 list matches the uploaded files, and the job fails if the wheel's
+  version differs from `hand_script.__version__`;
+- nothing is published, tagged or released; and
+- README's "Releasing" section says where to download the candidate.
 
 ### Rules
 
-Do not alter source passages or transliterations, do not rely on JavaScript for semantics, keep
-print output deterministic, and centralize audit rules rather than duplicating assertions per
-generator.
-
-**Gate:** `ruff check . && ruff format --check . && pytest`
+Do not publish to any package index or create releases or tags, add no secrets, keep runtime
+dependencies at none, and leave the existing `ci.yml` jobs unchanged.
 
 ## 8. `[workforce] Add shell completion generation for the hand-script CLI`
+
+Filed as issue #146.
 
 ### What to build
 
@@ -252,7 +274,8 @@ reduces mistyped script IDs and options without changing any learning content or
 Add no shell-framework or Python runtime dependency, never edit a user's shell configuration,
 derive values from authoritative registries/parser choices, and keep installation opt-in.
 
-**Gate:** `ruff check . && ruff format --check . && pytest`
+**Gate:** `.venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/pytest` passes,
+and `.venv/bin/hand-script glyphs` exits 0 (README, "Releasing", step 1).
 
 ## Owner-only next actions
 
