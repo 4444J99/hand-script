@@ -54,7 +54,7 @@
       "translit": "g",
       "formation": "One of the 36 letters Mesrop Mashtots devised about 405 AD; the small letter is the later minuscule (bolorgir) form of the capital.",
       "stroke_paths": [
-        "M34 72 Q32 60 34 52 Q36 40 47 40 Q60 40 60 52 L60 90",
+        "M34 72 Q32 60 34 52 Q36 40 47 40 Q60 40 60 52 Q60 72 34 72 L60 90",
         "M60 84 L68 84"
       ],
       "practice": [

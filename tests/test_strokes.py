@@ -262,6 +262,15 @@ class StrokeDataTests(unittest.TestCase):
                 self.assertEqual(persian[new]["stroke_paths"][0], arabic[base]["stroke_paths"][0])
         self.assertEqual(persian["گ"]["stroke_paths"][:2], persian["ک"]["stroke_paths"])
 
+    def test_looped_naskh_heads_close_before_the_tail(self):
+        for sid in ("arabic", "persian"):
+            for ch in "فقوؤ":
+                path = _letters(sid)[ch]["stroke_paths"][0]
+                segs = strokes.parse(path)
+                start = segs[0][1]
+                with self.subTest(script=sid, letter=ch):
+                    self.assertIn(start, [nums[-2:] for _, nums in segs[1:-1]])
+
     def test_syriac_counts_follow_the_cited_ductus(self):
         letters = _letters("syriac")
         self.assertEqual(set(letters), set(SYRIAC_COUNTS))
@@ -935,6 +944,15 @@ class ThaiTibetanStrokeTests(unittest.TestCase):
                 self.assertLessEqual(max(xs) - min(xs), 12)
                 self.assertLessEqual(max(ys) - min(ys), 12)
 
+    def test_thai_outward_and_inward_heads_are_distinct(self):
+        letters = _letters("thai")
+        inward = letters["ถ"]["stroke_paths"][0]
+        outward = letters["ภ"]["stroke_paths"][0]
+        self.assertNotEqual(inward, outward)
+        # Their heads traverse the loop in opposite directions.
+        self.assertGreater(strokes.parse(inward)[1][1][1], strokes.start_point(inward)[1])
+        self.assertLess(strokes.parse(outward)[1][1][1], strokes.start_point(outward)[1])
+
     def test_thai_line_from_the_head_runs_as_the_note_says(self):
         for ch, letter in _letters("thai").items():
             if ch in "กธ":
@@ -1236,6 +1254,17 @@ class ArmenianGeorgianEthiopicStrokeTests(unittest.TestCase):
                 self.assertGreater(y1, y0)
         # The digraph ու is ո and then ւ, each in its own strokes.
         self.assertEqual(len(letters["ու"]["stroke_paths"]), 3)
+
+    def test_armenian_gim_closes_its_bowl(self):
+        path = _letters("armenian")["գ"]["stroke_paths"][0]
+        points = [nums[-2:] for _, nums in strokes.parse(path)]
+        self.assertEqual(points[0], points[-2])
+
+    def test_georgian_gani_descends_below_the_baseline(self):
+        path = _letters("georgian")["გ"]["stroke_paths"][0]
+        ys = [y for _, nums in strokes.parse(path) for _, y in _pairs(nums)]
+        self.assertGreater(max(ys), strokes.LINED_BASELINE)
+        self.assertGreater(min(ys), 40)
 
     def test_georgian_letters_are_one_stroke_unless_a_stroke_crosses(self):
         letters = _letters("georgian")
@@ -1540,7 +1569,9 @@ class AncientStrokeTests(unittest.TestCase):
 
 
 def _kangxi_count(letter):
-    """A radical's Kangxi Dictionary count (`strokes`), or the count its formation note gives."""
+    """The modern standard count, falling back to historical metadata when equal."""
+    if "standard_strokes" in letter:
+        return letter["standard_strokes"]
     if "strokes" in letter:
         return letter["strokes"]
     return int(re.search(r"(\d+) strokes?", letter["formation"]).group(1))
@@ -1566,6 +1597,18 @@ class KangxiStrokeTests(unittest.TestCase):
         for table, letter in A.letter_entries(scripts.load("kangxi-radicals")):
             with self.subTest(table=table, letter=letter["lower"]):
                 self.assertEqual(len(letter["stroke_paths"]), _kangxi_count(letter))
+
+    def test_corrected_radicals_follow_standard_geometry_and_order(self):
+        letters = _letters("kangxi-radicals")
+        self.assertEqual((letters["瓦"]["strokes"], letters["瓦"]["standard_strokes"]), (5, 4))
+        self.assertEqual((letters["鬼"]["strokes"], letters["鬼"]["standard_strokes"]), (10, 9))
+        minister = letters["臣"]["stroke_paths"]
+        self.assertNotIn("M50 30 L50 66", minister)
+        self.assertIn("M50 8 L50 30", minister)
+        for ch in ("臼", "鼠"):
+            self.assertTrue(letters[ch]["stroke_paths"][5].endswith("L80 88") or ch == "鼠")
+        self.assertEqual(letters["臼"]["stroke_paths"][-1], "M20 88 L80 88")
+        self.assertEqual(letters["鼠"]["stroke_paths"][5], "M20 38.7 L80 38.7")
 
     def test_entries_that_are_hanzi_are_written_as_the_hanzi(self):
         hanzi = _letters("hanzi")

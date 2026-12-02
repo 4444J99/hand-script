@@ -51,7 +51,7 @@ letters follow a different standard from the file's.
 as `stroke_order`; the validator accepts either key of each pair.
 
 Optional, by script: `reading`, `stroke_order`, `gloss`, `rank`, `radical` and `parts`
-(Hanzi); `number`, `strokes`, `meaning` and `variants` (Kangxi radicals); `unicode`, the
+(Hanzi); `number`, `strokes`, `meaning` and `variants` (Kangxi radicals), plus `standard_strokes` when the modern PRC handwriting count differs from the historical Kangxi classification count; `unicode`, the
 Unicode character name of `lower`, which the validator checks (ancient scripts and
 Tifinagh; a letter of two characters, Tifinagh ⴳⵯ and ⴽⵯ, lists both names);
 `from_demotic` (Coptic); `consonant`, `orders` and `labels` (Ethiopic vowel orders);
