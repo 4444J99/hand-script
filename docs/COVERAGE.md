@@ -31,10 +31,10 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
 - **armenian**: complete
 - **bengali**: complete
 - **cherokee**: stroke diagram: none drawn (0 of 86 letters)
-- **coptic**: stroke diagram: none drawn (0 of 31 letters)
+- **coptic**: complete
 - **cyrillic**: complete
 - **devanagari**: complete
-- **elder-futhark**: stroke diagram: none drawn (0 of 24 letters)
+- **elder-futhark**: complete
 - **ethiopic**: complete
 - **georgian**: complete
 - **greek**: complete
@@ -46,7 +46,7 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
 - **kangxi-radicals**: stroke diagram: none drawn (0 of 245 letters)
 - **katakana**: complete
 - **latin**: complete
-- **ogham**: stroke diagram: none drawn (0 of 26 letters)
+- **ogham**: complete
 - **old-english**: complete
 - **persian**: complete
 - **phoenician**: stroke diagram: none drawn (0 of 22 letters)
@@ -215,6 +215,30 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
     the count and the order. The chart's closing dot is the tsheg (་), a separate sign,
     and is not drawn with the letter.
 
+## Filled in this pass (issue #111)
+
+- **Stroke diagrams for Elder Futhark, Ogham and Coptic.** Every letter of the three
+  files, supplements included, now has `stroke_paths`, and each file names the order it
+  follows in `stroke_source`. The letters fill the cell, as the kana and Brahmic letters
+  do, so their computed shape look-alikes (ᚁ / ᚆ, the Ogham letters one score apart and
+  so on) now appear on the confusables sheets. `tests/test_strokes.py` checks the counts.
+  - `elder-futhark`: the rune forms of Barnes, *Runes: A Handbook* (2012), cut in the
+    mainstaffs-first order Jan Meijer traces in runic inscriptions ("Mainstaffs first?",
+    *Arkiv för nordisk filologi* 122, 2007): the staves first, top to bottom, then the
+    twigs from the top of the rune down. A bowl, flag or angle is one cut. Each rune's
+    count is its staves and twigs as its formation note names them.
+  - `ogham`: the letter forms of McManus, *A Guide to Ogam* (1991), in the horizontal
+    manuscript layout. Every letter is scores set against the stemline, so the stemline
+    comes first and then the scores in reading order. A letter of n scores (`strokes`)
+    has n + 1 strokes. The six forfeda follow McManus's §7.13 and the shapes in the
+    Unicode Ogham code chart.
+  - `coptic`: Johnston's broad-pen uncial ductus (1906), as `hands.json` records it for
+    the uncial hand, applied to the Coptic uncials (letter shapes from the Unicode Coptic
+    chart and Layton, *Coptic in 20 Lessons*, 2007). Stems come before the bowls and arms
+    that branch from them, a round letter is two halves from the top, and crossbars and
+    flat tops come last. The six Demotic letters and Bohairic ϧ follow the same rules;
+    ϩ, ϭ and ϧ are one stroke each.
+
 ## Left open, and why
 
 - **Stroke diagrams for the other scripts.** These are drawn only where a standard order
@@ -226,4 +250,13 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
     orders that vary by country, school and hand. They stay undrawn until a single cited
     standard is chosen for each one. Latin, Old English, Greek and Cyrillic (issue #91),
     Hebrew, Arabic, Persian and Syriac (issue #92), Armenian, Georgian and Ethiopic
-    (issue #109) and Thai and Tibetan (issue #110) now have one.
+    (issue #109), Thai and Tibetan (issue #110) and Elder Futhark, Ogham and Coptic
+    (issue #111) now have one.
+  - Phoenician (issue #111) has no cited stroke order and is not drawn. The search looked
+    for a teaching grammar, primer or handwriting guide that gives the order of the
+    strokes of the 22 letters, and found none: the alphabet guides show the letter shapes
+    only. The nearest candidate, J. B. Peckham's palaeographic study *The Development of
+    the Late Phoenician Scripts* (Harvard Semitic Series 20, 1968), traces the late
+    Phoenician and Punic hands from inscriptions; its text could not be consulted (the
+    scanned copy is lending-only), so no order was taken from it.
+    The file keeps no `stroke_source`, so its sheet says the diagrams are not yet drawn.

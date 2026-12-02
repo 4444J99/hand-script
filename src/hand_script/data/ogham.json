@@ -7,6 +7,7 @@
   "reason": "The early Irish alphabet of strokes and notches on a stemline (4th-7th c. AD), in four groups (aicmí) of five. Names are the Modern Irish spellings used by Unicode; sounds are the Old Irish values, with the Primitive Irish value where it differs.",
   "translit_system": "Letter values of the medieval Irish manuscript tradition (Auraicept na nÉces), as tabulated in D. McManus, A Guide to Ogam (Maynooth, 1991)",
   "word_division": "space",
+  "stroke_source": "the letter forms of D. McManus, A Guide to Ogam (Maynooth, 1991), §1.4-1.5 and §7.13, in the horizontal manuscript layout, with the forfeda shaped as in the code charts of the Unicode Standard (Ogham block, U+1680-U+169F); every letter is scores set against the stemline (druim), so the stemline is drawn first, left to right, and then the scores (flesc) one by one in reading order, from the root of the line (its left end) onward, as the Auraicept na nÉces quoted there has Ogam 'climbed as a tree is climbed'; each score is drawn downward: aicme beithe below the line, aicme húatha above it, aicme muine slanting across it and aicme ailme as short strokes bisected by it, as the manuscripts write the vowels; a letter of n scores has n + 1 strokes",
   "punctuation": [
     {
       "char": "᚛",
@@ -28,6 +29,10 @@
       "aicme": "aicme beithe",
       "strokes": 1,
       "unicode": "OGHAM LETTER BEITH",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M50 50 L50 78"
+      ],
       "practice": [
         "ᚁ"
       ]
@@ -42,6 +47,11 @@
       "aicme": "aicme beithe",
       "strokes": 2,
       "unicode": "OGHAM LETTER LUIS",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M44 50 L44 78",
+        "M56 50 L56 78"
+      ],
       "practice": [
         "ᚂ"
       ]
@@ -56,6 +66,12 @@
       "aicme": "aicme beithe",
       "strokes": 3,
       "unicode": "OGHAM LETTER FEARN",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M38 50 L38 78",
+        "M50 50 L50 78",
+        "M62 50 L62 78"
+      ],
       "practice": [
         "ᚃ"
       ]
@@ -70,6 +86,13 @@
       "aicme": "aicme beithe",
       "strokes": 4,
       "unicode": "OGHAM LETTER SAIL",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M32 50 L32 78",
+        "M44 50 L44 78",
+        "M56 50 L56 78",
+        "M68 50 L68 78"
+      ],
       "practice": [
         "ᚄ"
       ]
@@ -84,6 +107,14 @@
       "aicme": "aicme beithe",
       "strokes": 5,
       "unicode": "OGHAM LETTER NION",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M26 50 L26 78",
+        "M38 50 L38 78",
+        "M50 50 L50 78",
+        "M62 50 L62 78",
+        "M74 50 L74 78"
+      ],
       "practice": [
         "ᚅ"
       ]
@@ -98,6 +129,10 @@
       "aicme": "aicme húatha",
       "strokes": 1,
       "unicode": "OGHAM LETTER UATH",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M50 22 L50 50"
+      ],
       "practice": [
         "ᚆ"
       ]
@@ -112,6 +147,11 @@
       "aicme": "aicme húatha",
       "strokes": 2,
       "unicode": "OGHAM LETTER DAIR",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M44 22 L44 50",
+        "M56 22 L56 50"
+      ],
       "practice": [
         "ᚇ"
       ]
@@ -126,6 +166,12 @@
       "aicme": "aicme húatha",
       "strokes": 3,
       "unicode": "OGHAM LETTER TINNE",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M38 22 L38 50",
+        "M50 22 L50 50",
+        "M62 22 L62 50"
+      ],
       "practice": [
         "ᚈ"
       ]
@@ -140,6 +186,13 @@
       "aicme": "aicme húatha",
       "strokes": 4,
       "unicode": "OGHAM LETTER COLL",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M32 22 L32 50",
+        "M44 22 L44 50",
+        "M56 22 L56 50",
+        "M68 22 L68 50"
+      ],
       "practice": [
         "ᚉ"
       ]
@@ -154,6 +207,14 @@
       "aicme": "aicme húatha",
       "strokes": 5,
       "unicode": "OGHAM LETTER CEIRT",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M26 22 L26 50",
+        "M38 22 L38 50",
+        "M50 22 L50 50",
+        "M62 22 L62 50",
+        "M74 22 L74 50"
+      ],
       "practice": [
         "ᚊ"
       ]
@@ -168,6 +229,10 @@
       "aicme": "aicme muine",
       "strokes": 1,
       "unicode": "OGHAM LETTER MUIN",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M59 24 L41 76"
+      ],
       "practice": [
         "ᚋ"
       ]
@@ -182,6 +247,11 @@
       "aicme": "aicme muine",
       "strokes": 2,
       "unicode": "OGHAM LETTER GORT",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M52.5 24 L34.5 76",
+        "M65.5 24 L47.5 76"
+      ],
       "practice": [
         "ᚌ"
       ]
@@ -196,6 +266,12 @@
       "aicme": "aicme muine",
       "strokes": 3,
       "unicode": "OGHAM LETTER NGEADAL",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M46 24 L28 76",
+        "M59 24 L41 76",
+        "M72 24 L54 76"
+      ],
       "practice": [
         "ᚍ"
       ]
@@ -210,6 +286,13 @@
       "aicme": "aicme muine",
       "strokes": 4,
       "unicode": "OGHAM LETTER STRAIF",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M39.5 24 L21.5 76",
+        "M52.5 24 L34.5 76",
+        "M65.5 24 L47.5 76",
+        "M78.5 24 L60.5 76"
+      ],
       "practice": [
         "ᚎ"
       ]
@@ -224,6 +307,14 @@
       "aicme": "aicme muine",
       "strokes": 5,
       "unicode": "OGHAM LETTER RUIS",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M33 24 L15 76",
+        "M46 24 L28 76",
+        "M59 24 L41 76",
+        "M72 24 L54 76",
+        "M85 24 L67 76"
+      ],
       "practice": [
         "ᚏ"
       ]
@@ -238,6 +329,10 @@
       "aicme": "aicme ailme",
       "strokes": 1,
       "unicode": "OGHAM LETTER AILM",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M50 38 L50 62"
+      ],
       "practice": [
         "ᚐ"
       ]
@@ -252,6 +347,11 @@
       "aicme": "aicme ailme",
       "strokes": 2,
       "unicode": "OGHAM LETTER ONN",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M44 38 L44 62",
+        "M56 38 L56 62"
+      ],
       "practice": [
         "ᚑ"
       ]
@@ -266,6 +366,12 @@
       "aicme": "aicme ailme",
       "strokes": 3,
       "unicode": "OGHAM LETTER UR",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M38 38 L38 62",
+        "M50 38 L50 62",
+        "M62 38 L62 62"
+      ],
       "practice": [
         "ᚒ"
       ]
@@ -280,6 +386,13 @@
       "aicme": "aicme ailme",
       "strokes": 4,
       "unicode": "OGHAM LETTER EADHADH",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M32 38 L32 62",
+        "M44 38 L44 62",
+        "M56 38 L56 62",
+        "M68 38 L68 62"
+      ],
       "practice": [
         "ᚓ"
       ]
@@ -294,6 +407,14 @@
       "aicme": "aicme ailme",
       "strokes": 5,
       "unicode": "OGHAM LETTER IODHADH",
+      "stroke_paths": [
+        "M10 50 L90 50",
+        "M26 38 L26 62",
+        "M38 38 L38 62",
+        "M50 38 L50 62",
+        "M62 38 L62 62",
+        "M74 38 L74 62"
+      ],
       "practice": [
         "ᚔ"
       ]
@@ -310,6 +431,11 @@
         "translit": "ea",
         "formation": "A forfeda letter: one sign drawn across the stem line instead of a group of strokes, from the manuscript tradition rather than the stones.",
         "unicode": "OGHAM LETTER EABHADH",
+        "stroke_paths": [
+          "M10 50 L90 50",
+          "M38 24 L62 76",
+          "M62 24 L38 76"
+        ],
         "practice": [
           "ᚕ"
         ]
@@ -322,6 +448,10 @@
         "translit": "oi",
         "formation": "A forfeda letter: one sign drawn across the stem line instead of a group of strokes, from the manuscript tradition rather than the stones.",
         "unicode": "OGHAM LETTER OR",
+        "stroke_paths": [
+          "M10 50 L90 50",
+          "M50 22 L64 50 L50 78 L36 50 L50 22"
+        ],
         "practice": [
           "ᚖ"
         ]
@@ -334,6 +464,10 @@
         "translit": "ui",
         "formation": "A forfeda letter: one sign drawn across the stem line instead of a group of strokes, from the manuscript tradition rather than the stones.",
         "unicode": "OGHAM LETTER UILLEANN",
+        "stroke_paths": [
+          "M10 50 L90 50",
+          "M36 50 L36 78 L66 78 L66 62 L50 62"
+        ],
         "practice": [
           "ᚗ"
         ]
@@ -346,6 +480,13 @@
         "translit": "io",
         "formation": "A forfeda letter: one sign drawn across the stem line instead of a group of strokes, from the manuscript tradition rather than the stones.",
         "unicode": "OGHAM LETTER IFIN",
+        "stroke_paths": [
+          "M10 50 L90 50",
+          "M28 50 L52 78",
+          "M52 50 L28 78",
+          "M48 50 L72 78",
+          "M72 50 L48 78"
+        ],
         "practice": [
           "ᚘ"
         ]
@@ -358,6 +499,16 @@
         "translit": "ae",
         "formation": "A forfeda letter: one sign drawn across the stem line instead of a group of strokes, from the manuscript tradition rather than the stones.",
         "unicode": "OGHAM LETTER EAMHANCHOLL",
+        "stroke_paths": [
+          "M10 50 L90 50",
+          "M26 14 L26 50",
+          "M42 14 L42 50",
+          "M58 14 L58 50",
+          "M74 14 L74 50",
+          "M20 20 L80 20",
+          "M20 30 L80 30",
+          "M20 40 L80 40"
+        ],
         "practice": [
           "ᚙ"
         ]
@@ -370,6 +521,10 @@
         "translit": "p",
         "formation": "A forfeda letter: one sign drawn across the stem line instead of a group of strokes, from the manuscript tradition rather than the stones.",
         "unicode": "OGHAM LETTER PEITH",
+        "stroke_paths": [
+          "M10 50 L90 50",
+          "M36 64 L64 64"
+        ],
         "practice": [
           "ᚚ"
         ]

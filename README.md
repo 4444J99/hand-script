@@ -304,8 +304,12 @@ letter writing), the 40 Armenian letters with ու and և (the first-grade *Aybb
 Education's Amharic first-grade textbook). The 44 Thai consonants (the Ministry of Education round-head model:
 each begun at its head loop, ก and ธ having none) and the 30 Tibetan U-chen letters (the
 Tibetan Language Institute chart: the head line first, each later stroke growing out of
-one already drawn) are drawn too. Each file names its source in `stroke_source`, printed
-on the sheet.
+one already drawn) are drawn too, as are the 24 Elder Futhark runes (staves first, then
+the twigs, after Meijer's mainstaffs-first order), the 26 Ogham letters, forfeda included
+(the stemline, then the scores in reading order, after McManus, *A Guide to Ogam*) and
+the 31 Coptic letters (Johnston's broad-pen uncial ductus applied to the Coptic
+uncials). Phoenician has no cited stroke order and is not drawn. Each file names its
+source in `stroke_source`, printed on the sheet.
 Letters of those files without a recorded order are marked *not yet drawn*, and the
 sheets of every other script say that their diagrams are not yet drawn.
 
@@ -1082,7 +1086,7 @@ consistent), shows a drawn good and poor example, and has a box for the score:
   with its ligatures), worded for the joining model.
 
 The examples are generated, not photographed. Where the data file has stroke data
-(katakana, hiragana, Hangul, Hebrew, Arabic, Persian, Syriac, Latin, Old English, Greek, Cyrillic, Armenian, Georgian, Ethiopic) they are drawn from `stroke_paths`: four letters placed
+(katakana, hiragana, Hangul, Hebrew, Arabic, Persian, Syriac, Latin, Old English, Greek, Cyrillic, Armenian, Georgian, Ethiopic, Elder Futhark, Ogham, Coptic) they are drawn from `stroke_paths`: four letters placed
 evenly on guide lines, then the same four scaled out of proportion, sheared to
 different slants, or crowded and spread; for stroke order, a letter's numbered
 diagram beside the same strokes in reverse order, each run backwards. The other files

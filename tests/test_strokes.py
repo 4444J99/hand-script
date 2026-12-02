@@ -338,9 +338,10 @@ class StrokeDataTests(unittest.TestCase):
         self.assertEqual(
             sorted(s for s in scripts.available() if strokes.has_strokes(scripts.load(s))),
             [
-                *("arabic", "armenian", "bengali", "cyrillic", "devanagari", "ethiopic"),
-                *("georgian", "greek", "hangul", "hanzi", "hebrew", "hiragana", "katakana"),
-                *("latin", "old-english", "persian", "syriac", "tamil", "thai", "tibetan"),
+                *("arabic", "armenian", "bengali", "coptic", "cyrillic", "devanagari"),
+                *("elder-futhark", "ethiopic", "georgian", "greek", "hangul", "hanzi"),
+                *("hebrew", "hiragana", "katakana", "latin", "ogham", "old-english"),
+                *("persian", "syriac", "tamil", "thai", "tibetan"),
             ],
         )
 
@@ -1214,6 +1215,225 @@ class ArmenianGeorgianEthiopicStrokeTests(unittest.TestCase):
             doc = scripts.load(sid)
             with self.subTest(script=sid):
                 self.assertEqual(sheets.letter_sheet(doc), sheets.letter_sheet(copy.deepcopy(doc)))
+
+
+# --- Elder Futhark, Ogham and Coptic (issue #111) -----------------------------------------
+
+# Runes: the staves and twigs each rune's formation note names. A bowl, flag or angle is one
+# cut; the zigzag of ᛊ is three.
+RUNE_COUNTS = dict(
+    zip(
+        "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ",
+        [3, 2, 2, 3, 2, 1, 2, 2, 3, 2, 1, 2, 3, 3, 3, 3, 3, 3, 3, 4, 2, 2, 4, 2],
+        strict=True,
+    )
+)
+# The staves a rune's formation note names ("A stave", "Two staves", "A single stave").
+RUNE_STAVES = {"A single stave": 1, "A stave": 1, "Two staves": 2}
+# The forfeda are drawn as the Unicode Ogham chart shapes them: the stemline, then the sign.
+FORFEDA_COUNTS = {"ᚕ": 3, "ᚖ": 2, "ᚗ": 2, "ᚘ": 5, "ᚙ": 8, "ᚚ": 2}
+OGHAM_STEM = "M10 50 L90 50"
+# Coptic letters whose shape is a letter of the uncial hand in hands.json: they take its
+# count of strokes (Johnston's ductus).
+COPTIC_AS_UNCIAL = {
+    "ⲃ": "b",
+    "ⲉ": "e",
+    "ⲓ": "i",
+    "ⲕ": "k",
+    "ⲛ": "n",
+    "ⲟ": "o",
+    "ⲣ": "p",
+    "ⲥ": "c",
+    "ⲧ": "t",
+    "ⲭ": "x",
+    "ⲍ": "z",
+}
+COPTIC_COUNTS = dict(
+    zip(
+        "ⲁⲃⲅⲇⲉⲍⲏⲑⲓⲕⲗⲙⲛⲝⲟⲡⲣⲥⲧⲩⲫⲭⲯⲱϣϥϩϫϭϯϧ",
+        [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            1,
+            3,
+            2,
+            3,
+            3,
+            2,
+            2,
+            3,
+            2,
+            2,
+            2,
+            2,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            3,
+            1,
+            3,
+            1,
+        ],
+        strict=True,
+    )
+)
+
+
+def _straight(path):
+    """The start and end of a stroke that is one straight line, else None."""
+    segs = strokes.parse(path)
+    if len(segs) != 2 or segs[1][0] != "L":
+        return None
+    return segs[0][1], segs[1][1]
+
+
+class AncientStrokeTests(unittest.TestCase):
+    """Elder Futhark, Ogham and Coptic drawn; Phoenician left without a cited order."""
+
+    SCRIPTS = ("elder-futhark", "ogham", "coptic")
+
+    def test_every_letter_is_drawn_and_the_source_is_cited(self):
+        for sid in self.SCRIPTS:
+            doc = scripts.load(sid)
+            with self.subTest(script=sid):
+                self.assertTrue(strokes.has_strokes(doc))
+                self.assertEqual(A.validate(doc, sid), [])
+                self.assertEqual(A.stroke_problems(doc), [])
+            for table, letter in A.letter_entries(doc):
+                with self.subTest(script=sid, table=table, letter=letter["lower"]):
+                    self.assertTrue(letter.get("stroke_paths"))
+                    for path in letter["stroke_paths"]:
+                        strokes.parse(path)
+        self.assertIn("Meijer", scripts.load("elder-futhark")["stroke_source"])
+        self.assertIn("McManus", scripts.load("ogham")["stroke_source"])
+        self.assertIn("Johnston", scripts.load("coptic")["stroke_source"])
+
+    def test_supplements_are_drawn(self):
+        self.assertEqual(set(_letters("ogham")) & set(FORFEDA_COUNTS), set(FORFEDA_COUNTS))
+        self.assertTrue(_letters("coptic")["ϧ"]["stroke_paths"])
+
+    def test_phoenician_has_no_cited_order_and_stays_undrawn(self):
+        doc = scripts.load("phoenician")
+        self.assertFalse(strokes.has_strokes(doc))
+        self.assertFalse(any(x.get("stroke_paths") for _, x in A.letter_entries(doc)))
+        html = sheets.letter_sheet(doc)
+        self.assertIn("Stroke-order diagrams: not yet drawn for this script", html)
+
+    def test_rune_counts_are_the_staves_and_twigs(self):
+        letters = _letters("elder-futhark")
+        self.assertEqual(set(letters), set(RUNE_COUNTS))
+        for ch, n in RUNE_COUNTS.items():
+            with self.subTest(letter=ch):
+                self.assertEqual(len(letters[ch]["stroke_paths"]), n)
+
+    def test_staves_are_cut_first_top_to_bottom(self):
+        for ch, letter in _letters("elder-futhark").items():
+            note = letter["formation"]
+            staves = next((k for lead, k in RUNE_STAVES.items() if note.startswith(lead)), 0)
+            paths = letter["stroke_paths"]
+            with self.subTest(letter=ch):
+                for path in paths[:staves]:
+                    (x0, y0), (x1, y1) = _straight(path)
+                    self.assertEqual(x0, x1)
+                    self.assertEqual((y0, y1), (15, 85))
+                # No later stroke is a full-height stave, and a rune without one has none.
+                for path in paths[staves:]:
+                    line = _straight(path)
+                    self.assertFalse(line and line[0][0] == line[1][0] and line[0][1] == 15)
+                if staves == 2:  # left before right
+                    self.assertLess(
+                        strokes.start_point(paths[0])[0], strokes.start_point(paths[1])[0]
+                    )
+                # The twigs follow from the top of the rune down.
+                starts = [strokes.start_point(p)[1] for p in paths[staves:]]
+                self.assertEqual(starts, sorted(starts))
+
+    def test_ogham_has_its_stemline_then_one_stroke_per_score(self):
+        for ch, letter in _letters("ogham").items():
+            paths = letter["stroke_paths"]
+            want = FORFEDA_COUNTS.get(ch, letter.get("strokes", 0) + 1)
+            with self.subTest(letter=ch):
+                self.assertEqual(paths[0], OGHAM_STEM)
+                self.assertEqual(len(paths), want)
+                if "strokes" in letter:
+                    n = letter["strokes"]
+                    self.assertTrue(letter["formation"].startswith(f"{n} "))
+
+    def test_ogham_scores_sit_where_their_group_puts_them(self):
+        for ch, letter in _letters("ogham").items():
+            group = letter.get("aicme")
+            if not group:
+                continue
+            scores = [_straight(p) for p in letter["stroke_paths"][1:]]
+            with self.subTest(letter=ch, group=group):
+                for (x0, y0), (x1, y1) in scores:
+                    self.assertLess(y0, y1)  # each score is drawn downward
+                    if group == "aicme beithe":
+                        self.assertEqual((x0, y0), (x1, 50))  # below the line
+                    elif group == "aicme húatha":
+                        self.assertEqual((x0, y1), (x1, 50))  # above the line
+                    elif group == "aicme muine":
+                        self.assertTrue(y0 < 50 < y1 and x0 > x1)  # slanting across
+                    else:
+                        self.assertTrue(y0 < 50 < y1 and x0 == x1)  # bisected by the line
+                # Read from the root of the line: scores run left to right.
+                xs = [s[0][0] for s in scores]
+                self.assertEqual(xs, sorted(xs))
+
+    def test_coptic_counts_follow_the_uncial_ductus(self):
+        letters = _letters("coptic")
+        self.assertEqual(set(letters), set(COPTIC_COUNTS))
+        for ch, n in COPTIC_COUNTS.items():
+            with self.subTest(letter=ch):
+                self.assertEqual(len(letters[ch]["stroke_paths"]), n)
+        uncial = _ductus("uncial")
+        for ch, latin in COPTIC_AS_UNCIAL.items():
+            with self.subTest(letter=ch, uncial=latin):
+                self.assertEqual(len(letters[ch]["stroke_paths"]), uncial[latin])
+
+    def test_coptic_round_letters_are_two_halves_from_the_top(self):
+        letters = _letters("coptic")
+        for ch in "ⲟⲑⲫⲱ":
+            left, right = letters[ch]["stroke_paths"][:2]
+            with self.subTest(letter=ch):
+                self.assertEqual(strokes.start_point(left)[1], strokes.start_point(right)[1])
+                self.assertLess(_centre([left])[0], _centre([right])[0])
+
+    def test_straight_strokes_run_left_to_right_and_down(self):
+        for sid in self.SCRIPTS:
+            for ch, letter in _letters(sid).items():
+                for path in letter["stroke_paths"]:
+                    line = _straight(path)
+                    if not line:
+                        continue
+                    (x0, y0), (x1, y1) = line
+                    with self.subTest(script=sid, letter=ch, path=path):
+                        if y1 == y0:
+                            self.assertGreater(x1, x0)
+                        if x1 == x0:
+                            self.assertGreater(y1, y0)
+
+    def test_letter_sheets_draw_every_letter(self):
+        for sid in self.SCRIPTS:
+            doc = scripts.load(sid)
+            html = sheets.letter_sheet(doc)
+            n = sum(1 for _ in A.letter_entries(doc))
+            with self.subTest(script=sid):
+                self.assertEqual(html.count('<div class="diagram">'), n)
+                self.assertNotIn(strokes.NOT_DRAWN, html)
+                self.assertIn("Stroke-order diagrams above each letter", html)
+                self.assertNotIn(sid, strokes.LINED)
+                self.assertEqual(html, sheets.letter_sheet(scripts.load(sid)))
 
 
 if __name__ == "__main__":
