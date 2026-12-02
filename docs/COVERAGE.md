@@ -275,3 +275,15 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
     Phoenician and Punic hands from inscriptions; its text could not be consulted (the
     scanned copy is lending-only), so no order was taken from it.
     The file keeps no `stroke_source`, so its sheet says the diagrams are not yet drawn.
+  - Cherokee (issue #113) has no cited stroke order and is not drawn. The search looked
+    for a numbered stroke order for the 86 signs: the Cherokee Nation's syllabary chart
+    (formerly cherokee.org/Extras/Downloads/syllabary.html; removed in the 2019 site
+    redesign and 404 in the archive) and the Language Department's learning materials
+    and poster pages (language.cherokee.org, language.cherokee.gov/posters/) show the
+    letter shapes only, without stroke numbers; Omniglot and the Cherokee syllabary
+    reference works likewise give shapes, not stroke order. No teaching primer or
+    immersion-school handwriting sheet giving a per-sign stroke order was located.
+    Sequoyah's signs are single shapes, not built from parts, so no order can be inferred
+    from the file's own formation notes.
+    The file keeps no `stroke_source`, so its sheet says the diagrams are not yet drawn,
+    and nothing is drawn until a cited standard exists — as with Phoenician (issue #111).

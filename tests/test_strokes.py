@@ -1511,5 +1511,26 @@ class KangxiStrokeTests(unittest.TestCase):
         self.assertEqual(html, sheets.letter_sheet(scripts.load("kangxi-radicals")))
 
 
+# --- Cherokee (issue #113) -------------------------------------------------------
+
+# No cited source gives a numbered stroke order for the 86 Cherokee signs: the
+# Cherokee Nation's syllabary chart and the Language Department's materials show the
+# letter shapes only (Sequoyah's signs are single shapes, not built from parts), so no
+# per-sign stroke order can be taken from them. The file keeps no stroke_source and is
+# left open, as Phoenician was (issue #111), until a cited standard exists.
+
+
+class CherokeeStrokeTests(unittest.TestCase):
+    """Cherokee left open: no cited stroke order (issue #113)."""
+
+    def test_cherokee_has_no_cited_order_and_stays_undrawn(self):
+        doc = scripts.load("cherokee")
+        self.assertFalse(strokes.has_strokes(doc))
+        self.assertFalse(any(x.get("stroke_paths") for _, x in A.letter_entries(doc)))
+        html = sheets.letter_sheet(doc)
+        self.assertIn("Stroke-order diagrams: not yet drawn for this script", html)
+        self.assertNotIn("<svg", html)
+
+
 if __name__ == "__main__":
     unittest.main()
