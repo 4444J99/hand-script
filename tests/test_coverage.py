@@ -42,6 +42,9 @@ class CoverageTests(unittest.TestCase):
         # ... and of the right-to-left scripts (issue #92).
         for sid in ("hebrew", "arabic", "persian", "syriac"):
             self.assertNotIn("stroke diagram", coverage.gaps(sid), sid)
+        # Armenian, Georgian and Ethiopic are complete (issue #109).
+        for sid in ("armenian", "georgian", "ethiopic"):
+            self.assertEqual(coverage.gaps(sid), {}, sid)
 
     def test_non_stroke_gaps_closed_by_issue_96(self):
         # Old English joining, the Masnavi edition and the Tifinagh file: only stroke

@@ -7,6 +7,7 @@
   "reason": "Fidel, the Ethiopic abugida: 26 Ge'ez consonants in the traditional hoy-läwe order, each written in seven vowel orders (ä u i a e ə o). One row per consonant, all seven orders; names and values are the Ge'ez ones.",
   "translit_system": "Transliteration of the Encyclopaedia Aethiopica (S. Uhlig, ed., Wiesbaden, 2003-2014): first order ä, sixth order ə",
   "word_division": "space",
+  "stroke_source": "the fidel handwriting pages of the Amharic first-grade textbook of the Ethiopian Ministry of Education (አማርኛ 1ኛ ክፍል, Addis Ababa), first-order forms, by their rules of letter writing: legs and stems run top to bottom, an arch (በ ሐ ሰ የ ደ, and ጠ as two arches) runs up from its left foot, over and down its right leg in one stroke, a U (ሀ ሠ) runs down, round and up, a flat top (ገ ደ ጸ ጰ ፐ) is written before what hangs from it, a ring before the stroke it sits on, the left part before the right, crossbars after the stem they cross, and the bar that makes an Amharic letter from its base (ሸ from ሰ, ቸ from ተ, ኘ from ነ, ኸ from ከ, ዠ from ዘ, ጀ from ደ, ጨ from ጠ, ቨ from በ) is written last",
   "letters": [
     {
       "upper": "",
@@ -33,6 +34,9 @@
         "he (5th order)",
         "hə (6th order)",
         "ho (7th order)"
+      ],
+      "stroke_paths": [
+        "M30 20 L30 66 Q30 84 50 84 Q70 84 70 66 L70 20"
       ],
       "practice": [
         "ሀ",
@@ -70,6 +74,10 @@
         "lə (6th order)",
         "lo (7th order)"
       ],
+      "stroke_paths": [
+        "M50 18 L28 84",
+        "M50 18 L72 84"
+      ],
       "practice": [
         "ለ",
         "ሉ",
@@ -105,6 +113,10 @@
         "ḥe (5th order)",
         "ḥə (6th order)",
         "ḥo (7th order)"
+      ],
+      "stroke_paths": [
+        "M30 84 L30 40 Q30 20 50 20 Q70 20 70 40 L70 84",
+        "M50 20 L50 84"
       ],
       "practice": [
         "ሐ",
@@ -142,6 +154,11 @@
         "mə (6th order)",
         "mo (7th order)"
       ],
+      "stroke_paths": [
+        "M37 48 Q24 48 24 34 Q24 20 37 20 Q50 20 50 34 Q50 48 37 48",
+        "M63 48 Q50 48 50 34 Q50 20 63 20 Q76 20 76 34 Q76 48 63 48",
+        "M24 84 L24 58 L76 58 L76 84"
+      ],
       "practice": [
         "መ",
         "ሙ",
@@ -177,6 +194,9 @@
         "śe (5th order)",
         "śə (6th order)",
         "śo (7th order)"
+      ],
+      "stroke_paths": [
+        "M24 18 L24 68 Q24 84 37 84 Q50 84 50 68 L50 18 L50 68 Q50 84 63 84 Q76 84 76 68 L76 18"
       ],
       "practice": [
         "ሠ",
@@ -214,6 +234,9 @@
         "rə (6th order)",
         "ro (7th order)"
       ],
+      "stroke_paths": [
+        "M70 26 L40 54 Q30 62 36 76 Q42 84 58 84"
+      ],
       "practice": [
         "ረ",
         "ሩ",
@@ -249,6 +272,10 @@
         "se (5th order)",
         "sə (6th order)",
         "so (7th order)"
+      ],
+      "stroke_paths": [
+        "M50 14 L50 30",
+        "M30 84 L30 50 Q30 30 50 30 Q70 30 70 50 L70 84"
       ],
       "practice": [
         "ሰ",
@@ -286,6 +313,11 @@
         "qə (6th order)",
         "qo (7th order)"
       ],
+      "stroke_paths": [
+        "M50 18 Q40 18 40 28 Q40 38 50 38 Q60 38 60 28 Q60 18 50 18",
+        "M50 38 L50 84",
+        "M26 48 L74 48"
+      ],
       "practice": [
         "ቀ",
         "ቁ",
@@ -321,6 +353,9 @@
         "be (5th order)",
         "bə (6th order)",
         "bo (7th order)"
+      ],
+      "stroke_paths": [
+        "M30 84 L30 40 Q30 20 50 20 Q70 20 70 40 L70 84"
       ],
       "practice": [
         "በ",
@@ -358,6 +393,10 @@
         "tə (6th order)",
         "to (7th order)"
       ],
+      "stroke_paths": [
+        "M50 20 L50 84",
+        "M26 44 L74 44"
+      ],
       "practice": [
         "ተ",
         "ቱ",
@@ -393,6 +432,9 @@
         "ḫe (5th order)",
         "ḫə (6th order)",
         "ḫo (7th order)"
+      ],
+      "stroke_paths": [
+        "M34 28 Q42 18 56 20 Q68 24 64 36 L58 50 L58 84"
       ],
       "practice": [
         "ኀ",
@@ -430,6 +472,10 @@
         "nə (6th order)",
         "no (7th order)"
       ],
+      "stroke_paths": [
+        "M56 18 L56 84",
+        "M36 42 L56 42"
+      ],
       "practice": [
         "ነ",
         "ኑ",
@@ -465,6 +511,10 @@
         "ʾe (5th order)",
         "ʾə (6th order)",
         "ʾo (7th order)"
+      ],
+      "stroke_paths": [
+        "M52 18 L28 84",
+        "M44 44 L64 44 Q70 46 72 84"
       ],
       "practice": [
         "አ",
@@ -502,6 +552,11 @@
         "kə (6th order)",
         "ko (7th order)"
       ],
+      "stroke_paths": [
+        "M32 20 L32 84",
+        "M22 34 L44 34",
+        "M32 52 Q34 36 50 36 Q70 36 70 54 L70 84"
+      ],
       "practice": [
         "ከ",
         "ኩ",
@@ -537,6 +592,10 @@
         "we (5th order)",
         "wə (6th order)",
         "wo (7th order)"
+      ],
+      "stroke_paths": [
+        "M26 24 Q24 66 38 66 Q50 66 50 46 Q50 66 62 66 Q76 66 74 24",
+        "M22 78 L78 78"
       ],
       "practice": [
         "ወ",
@@ -574,6 +633,9 @@
         "ʿə (6th order)",
         "ʿo (7th order)"
       ],
+      "stroke_paths": [
+        "M50 18 Q26 18 26 51 Q26 84 50 84 Q74 84 74 51 Q74 18 50 18"
+      ],
       "practice": [
         "ዐ",
         "ዑ",
@@ -609,6 +671,11 @@
         "ze (5th order)",
         "zə (6th order)",
         "zo (7th order)"
+      ],
+      "stroke_paths": [
+        "M30 24 L30 84",
+        "M70 24 L70 84",
+        "M30 52 L70 52"
       ],
       "practice": [
         "ዘ",
@@ -646,6 +713,10 @@
         "yə (6th order)",
         "yo (7th order)"
       ],
+      "stroke_paths": [
+        "M50 18 Q38 18 38 28 Q38 38 50 38 Q62 38 62 28 Q62 18 50 18",
+        "M30 84 L30 56 Q30 40 50 40 Q70 40 70 56 L70 84"
+      ],
       "practice": [
         "የ",
         "ዩ",
@@ -681,6 +752,10 @@
         "de (5th order)",
         "də (6th order)",
         "do (7th order)"
+      ],
+      "stroke_paths": [
+        "M26 22 L74 22",
+        "M30 84 L30 50 Q30 30 50 30 Q70 30 70 50 L70 84"
       ],
       "practice": [
         "ደ",
@@ -718,6 +793,9 @@
         "gə (6th order)",
         "go (7th order)"
       ],
+      "stroke_paths": [
+        "M28 22 L64 22 Q70 22 70 30 L70 84"
+      ],
       "practice": [
         "ገ",
         "ጉ",
@@ -753,6 +831,9 @@
         "ṭe (5th order)",
         "ṭə (6th order)",
         "ṭo (7th order)"
+      ],
+      "stroke_paths": [
+        "M24 84 L24 40 Q24 22 37 22 Q50 22 50 40 L50 84 L50 40 Q50 22 63 22 Q76 22 76 40 L76 84"
       ],
       "practice": [
         "ጠ",
@@ -790,6 +871,12 @@
         "p̣ə (6th order)",
         "p̣o (7th order)"
       ],
+      "stroke_paths": [
+        "M30 22 L70 22",
+        "M50 22 L28 84",
+        "M50 22 L72 84",
+        "M38 56 L62 56"
+      ],
       "practice": [
         "ጰ",
         "ጱ",
@@ -825,6 +912,11 @@
         "ṣe (5th order)",
         "ṣə (6th order)",
         "ṣo (7th order)"
+      ],
+      "stroke_paths": [
+        "M30 22 L70 22",
+        "M50 22 L28 84",
+        "M50 22 L72 84"
       ],
       "practice": [
         "ጸ",
@@ -862,6 +954,10 @@
         "ṣ́ə (6th order)",
         "ṣ́o (7th order)"
       ],
+      "stroke_paths": [
+        "M50 18 Q26 18 26 51 Q26 84 50 84 Q74 84 74 51 Q74 18 50 18",
+        "M26 51 L74 51"
+      ],
       "practice": [
         "ፀ",
         "ፁ",
@@ -898,6 +994,10 @@
         "fə (6th order)",
         "fo (7th order)"
       ],
+      "stroke_paths": [
+        "M30 40 Q30 22 46 22 Q60 22 60 40 L60 52 Q62 70 74 84",
+        "M60 52 L30 84"
+      ],
       "practice": [
         "ፈ",
         "ፉ",
@@ -933,6 +1033,10 @@
         "pe (5th order)",
         "pə (6th order)",
         "po (7th order)"
+      ],
+      "stroke_paths": [
+        "M24 22 L76 22",
+        "M50 22 L50 84"
       ],
       "practice": [
         "ፐ",
@@ -974,6 +1078,11 @@
           "šə (6th order)",
           "šo (7th order)"
         ],
+        "stroke_paths": [
+          "M50 14 L50 30",
+          "M30 84 L30 50 Q30 30 50 30 Q70 30 70 50 L70 84",
+          "M38 20 L62 20"
+        ],
         "practice": [
           "ሸ",
           "ሹ",
@@ -1009,6 +1118,11 @@
           "če (5th order)",
           "čə (6th order)",
           "čo (7th order)"
+        ],
+        "stroke_paths": [
+          "M50 20 L50 84",
+          "M26 44 L74 44",
+          "M36 28 L64 28"
         ],
         "practice": [
           "ቸ",
@@ -1046,6 +1160,11 @@
           "ñə (6th order)",
           "ño (7th order)"
         ],
+        "stroke_paths": [
+          "M56 18 L56 84",
+          "M36 42 L56 42",
+          "M44 26 L68 26"
+        ],
         "practice": [
           "ኘ",
           "ኙ",
@@ -1081,6 +1200,12 @@
           "xe (5th order)",
           "xə (6th order)",
           "xo (7th order)"
+        ],
+        "stroke_paths": [
+          "M32 20 L32 84",
+          "M22 34 L44 34",
+          "M32 52 Q34 36 50 36 Q70 36 70 54 L70 84",
+          "M22 24 L44 24"
         ],
         "practice": [
           "ኸ",
@@ -1118,6 +1243,12 @@
           "žə (6th order)",
           "žo (7th order)"
         ],
+        "stroke_paths": [
+          "M30 24 L30 84",
+          "M70 24 L70 84",
+          "M30 52 L70 52",
+          "M30 14 L70 14"
+        ],
         "practice": [
           "ዠ",
           "ዡ",
@@ -1153,6 +1284,11 @@
           "ǧe (5th order)",
           "ǧə (6th order)",
           "ǧo (7th order)"
+        ],
+        "stroke_paths": [
+          "M26 22 L74 22",
+          "M30 84 L30 50 Q30 30 50 30 Q70 30 70 50 L70 84",
+          "M22 72 L78 72"
         ],
         "practice": [
           "ጀ",
@@ -1190,6 +1326,10 @@
           "č̣ə (6th order)",
           "č̣o (7th order)"
         ],
+        "stroke_paths": [
+          "M24 84 L24 40 Q24 22 37 22 Q50 22 50 40 L50 84 L50 40 Q50 22 63 22 Q76 22 76 40 L76 84",
+          "M16 84 L84 84"
+        ],
         "practice": [
           "ጨ",
           "ጩ",
@@ -1225,6 +1365,10 @@
           "ve (5th order)",
           "və (6th order)",
           "vo (7th order)"
+        ],
+        "stroke_paths": [
+          "M30 84 L30 40 Q30 20 50 20 Q70 20 70 40 L70 84",
+          "M40 12 L60 12"
         ],
         "practice": [
           "ቨ",

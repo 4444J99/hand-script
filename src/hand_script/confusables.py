@@ -7,7 +7,8 @@ mixes up. Sets come from four places, each recorded as the set's `basis`:
   look-alikes, each with what tells the letters apart and the cited work whose letter
   table teaches them;
 * ``strokes`` - computed from the `stroke_paths` of the files whose letters fill the
-  grid (all drawn files except those on writing lines, `strokes.LINED`):
+  grid (all drawn files except those on writing lines, `strokes.LINED`, and those in
+  `SHAPE_SKIP`):
   every letter is resampled to `SAMPLES` points spaced evenly along its strokes on the
   100 x 100 grid, and two letters are a pair when the symmetric chamfer distance
   between their point sets (the larger of the two mean nearest-point distances) is at
@@ -70,8 +71,13 @@ SHAPE_LIMIT = 4.0  # chamfer distance (grid units of 100) for a same-orientation
 MIRROR_LIMIT = 1.0  # stricter limit for a reflected pair: only near-exact mirror images
 # The limits are calibrated on letters that fill the 100 x 100 cell (kana, Hangul jamo,
 # Hanzi, the Brahmic letters). Small letters drawn on writing lines (`strokes.LINED`:
-# Latin, Greek, Cyrillic, Old English) sit much closer together, so at these limits nearly
-# every pair of round letters would match; their sets come from the literature and marks.
+# Latin, Greek, Cyrillic, Old English, Armenian, Georgian) sit much closer together, so
+# at these limits nearly every pair of round letters would match; their sets come from
+# the literature and marks.
+# Ethiopic letters fill the cell but are built from the same few legs, arches and bars
+# (ሀ ለ በ ዘ ...), so at these limits letters no learner mixes up pair off; its sets come
+# from the literature (the Amharic letters and their bases).
+SHAPE_SKIP = frozenset({"ethiopic"})
 RECENT_DAYS = 30  # a logged confusion this recent counts twice
 REVIEW_SETS = 8  # sets in a review pack by default
 CELLS_PER_ROW = 10
@@ -310,7 +316,7 @@ def shape_distance(paths_a: list[str], paths_b: list[str]) -> tuple[float, str]:
 @cache
 def _stroke_pairs(sid: str) -> tuple[tuple[str, str, float, str], ...]:
     script = scripts.load(sid)
-    if sid in strokes.LINED or not strokes.has_strokes(script):
+    if sid in strokes.LINED or sid in SHAPE_SKIP or not strokes.has_strokes(script):
         return ()
     drawn = [
         (unicodedata.normalize("NFC", x["lower"] or x["upper"]), x["stroke_paths"])
