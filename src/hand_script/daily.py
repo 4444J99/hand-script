@@ -9,6 +9,7 @@ back `RECALL_OFFSETS` days, so a passage returns after one, three and seven days
 
 from __future__ import annotations
 
+import unicodedata
 from datetime import date, timedelta
 from functools import cache
 from html import escape
@@ -140,8 +141,22 @@ def _span(text: str, script: dict | None) -> str:
 
 
 def _line_style(script: dict) -> str:
+    text = script.get("_text", "")
+    em_width = sum(
+        0.0
+        if unicodedata.combining(ch)
+        else 1.0
+        if unicodedata.east_asian_width(ch) in {"W", "F"}
+        else 0.55
+        for ch in text
+    )
+    # The copy line is 186 mm wide.  Estimate proportional Latin-like glyphs
+    # at 0.55 em and full-width scripts at 1 em, retaining a safety margin for
+    # font metrics so nowrap/overflow cannot clip a complete passage.
+    fit_pt = 186.0 * 72 / 25.4 * 0.9 / max(1.0, em_width)
+    size = min(26.0, max(10.0, fit_pt))
     rtl = ";direction:rtl;text-align:right" if script["direction"] == "rtl" else ""
-    return f' style="font-family:{escape(script["font"])}{rtl}"'
+    return f' style="font-family:{escape(script["font"])};font-size:{size:.1f}pt{rtl}"'
 
 
 def day_section(day: date, rot: list[dict] | None = None) -> str:
@@ -149,7 +164,7 @@ def day_section(day: date, rot: list[dict] | None = None) -> str:
     rot = rot if rot is not None else rotation()
     today = pick(day, rot)
     script, p = today["script"], today["passage"]
-    style = _line_style(script)
+    style = _line_style({**script, "_text": p["text"]})
     text = escape(p["text"])
     parts = [
         f"<h1>{escape(script['name'])} - {day.strftime('%a %d %b %Y')}</h1>",

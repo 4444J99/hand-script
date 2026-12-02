@@ -319,6 +319,22 @@ class _Rule:
             self.compile()
         return any(_chain_matches(node, chain) for chain in self.compiled or ())
 
+    def specificity(self, node: _Node) -> tuple[int, int, int]:
+        """Highest CSS specificity among this rule's selectors matching ``node``."""
+        if self.compiled is None:
+            self.compile()
+        vals = []
+        for chain in self.compiled or ():
+            if _chain_matches(node, chain):
+                vals.append(
+                    (
+                        sum(len(c[0][2]) for c in chain),
+                        sum(len(c[0][1]) + len(c[0][3]) for c in chain),
+                        sum(c[0][0] is not None for c in chain),
+                    )
+                )
+        return max(vals, default=(-1, -1, -1))
+
 
 def _chain_matches(node: _Node, chain: list[tuple[_Compound, str]]) -> bool:
     """Whether `node` matches a selector chain (right-most compound first)."""
@@ -430,10 +446,15 @@ def _style_tree(root: _Node, rules: list[_Rule]) -> None:
         node = stack.pop()
         if node.tag == "#text":
             continue
-        style: dict[str, str] = {}
-        for rule in rules:
+        chosen: dict[str, tuple[tuple[int, int, int], int, str]] = {}
+        for order, rule in enumerate(rules):
             if rule.matches(node):
-                style.update(rule.decls)
+                spec = rule.specificity(node)
+                for prop, value in rule.decls.items():
+                    candidate = (spec, order, value)
+                    if prop not in chosen or candidate[:2] >= chosen[prop][:2]:
+                        chosen[prop] = candidate
+        style = {prop: value for prop, (_spec, _order, value) in chosen.items()}
         if "font-family" in node.attrs:  # SVG presentation attribute
             style["font-family"] = node.attrs["font-family"]
         style.update(_decls(node.attrs.get("style", "")))
@@ -479,10 +500,13 @@ _MONOLITHIC = frozenset({"svg", "img", "td", "th", "tr", "span", "b", "i", "a", 
 
 def _intrinsic_width(node: _Node) -> float | None:
     s = node.style or {}
-    for key in ("width", "min-width", "flex-basis"):
-        w = length_mm(s.get(key, ""))
-        if w is not None:
-            return w
+    widths = [length_mm(s.get(key, "")) for key in ("width", "min-width")]
+    known_widths = [w for w in widths if w is not None]
+    if known_widths:
+        return max(known_widths)
+    basis = length_mm(s.get("flex-basis", ""))
+    if basis is not None:
+        return basis
     if node.tag == "svg":
         return length_mm(node.attrs.get("width", ""))
     if _is_flex_row(s):
@@ -515,6 +539,8 @@ def _page_problems(pages: list[tuple[str, dict[str, str]]], p: Paper) -> list[st
     got = None
     if size and size[0] in SIZE_KEYWORDS:
         got = SIZE_KEYWORDS[size[0]]
+        if "landscape" in size[1:]:
+            got = (got[1], got[0])
     elif len(size) >= 2:
         w, h = length_mm(size[0]), length_mm(size[1])
         got = (w, h) if w is not None and h is not None else None

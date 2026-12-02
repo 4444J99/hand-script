@@ -17,6 +17,14 @@ def _built(sid, paper):
 
 
 class GeometryTests(unittest.TestCase):
+    def test_square_grid_clusters_jamo_and_draws_tianzige_cross(self):
+        html = workbook.ruled_lines("square-grid", 1, False, workbook.PAPERS["a4"], ["ᄍᆞᆼ"])
+        self.assertIn(">ᄍᆞᆼ</span>", html)
+        self.assertEqual(html.count('class="cell model"'), 1)
+        self.assertIn(
+            ".grid .cell::after", workbook.css(scripts.load("hanzi"), workbook.PAPERS["a4"])
+        )
+
     def test_paper_sizes_follow_the_standards(self):
         a4, letter = workbook.PAPERS["a4"], workbook.PAPERS["letter"]
         self.assertEqual((a4.width, a4.height), (210, 297))
@@ -146,6 +154,15 @@ class StructureTests(unittest.TestCase):
             self.assertIn(f"<b>{n}.</b>", key)
             for item in data["copy_lines"]:
                 self.assertIn(escape(item["text"]), key, sid)
+
+    def test_decomposed_hangul_uses_one_grid_cell_per_syllable(self):
+        assert workbook._graphemes("ᄉᆞᄆᆞᆺ") == ["ᄉᆞ", "ᄆᆞᆺ"]
+        assert workbook._graphemes("ᄍᆞᆼᄅᆞᆯ") == ["ᄍᆞᆼ", "ᄅᆞᆯ"]
+        data = scripts.load("hangul")
+        item = next(line for line in data["copy_lines"] if "ᄉᆞᄆᆞᆺ" in line["text"])
+        page = workbook.copy_page(data, item, workbook.context(data), workbook.PAPERS["a4"])
+        assert "<span>ᄉᆞ</span>" in page.body
+        assert "<span>ᄆᆞᆺ</span>" in page.body
 
     def test_rendered_document(self):
         for paper in PAPERS:

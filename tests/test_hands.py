@@ -156,6 +156,17 @@ def test_copy_wraps_into_model_rows() -> None:
     rows = hands.wrap(sec, sec["copy"]["text"])
     assert " ".join(rows) == sec["copy"]["text"].replace(" / ", " ")
     assert any(r.startswith("The droghte") for r in rows)  # verse break starts a row
+
+
+def test_hand_sheet_rejects_unprintable_row_count_and_labels_fallbacks() -> None:
+    hand = next(h for h in hands.load_hands()["hands"] if h["id"] == "italic")
+    with pytest.raises(ValueError, match="do not fit"):
+        hands.hand_sheet(hand, 20)
+    with pytest.raises(ValueError, match="US Letter"):
+        hands.hand_sheet(hand, 9, paper_size="letter")
+    html = hands.hand_sheet(hand, 2)
+    assert "not copying models" in html
+    assert 'fill="#bbb"' not in html
     for hid in IDS:
         h = hands.get_hand(hid)
         per_row = int((hands.PAGE_W - 10) / (hands.font_size(h) * 0.5))
@@ -190,3 +201,7 @@ def test_cli_hands_and_hand_sheet(capsys, tmp_path: Path) -> None:
     capsys.readouterr()
     assert main(["hand-sheet", "all", "--out", str(tmp_path), "--rows", "3"]) == 0
     assert sorted(p.name for p in tmp_path.iterdir()) == sorted(f"hand-{i}.html" for i in IDS)
+    assert (
+        main(["hand-sheet", "italic", "--out", str(tmp_path), "--rows", "9", "--paper", "letter"])
+        == 2
+    )

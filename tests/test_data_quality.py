@@ -348,3 +348,10 @@ class SchemaDocumentTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_schema_reports_malformed_letter_tables_without_raising():
+    for letters in ([None], None):
+        errors = A.validate({"letters": letters}, "x")
+        assert errors
+        assert any("letters" in error for error in errors)
