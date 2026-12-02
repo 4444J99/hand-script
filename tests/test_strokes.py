@@ -340,7 +340,8 @@ class StrokeDataTests(unittest.TestCase):
             [
                 *("arabic", "armenian", "bengali", "coptic", "cyrillic", "devanagari"),
                 *("elder-futhark", "ethiopic", "georgian", "greek", "hangul", "hanzi"),
-                *("hebrew", "hiragana", "katakana", "latin", "ogham", "old-english"),
+                *("hebrew", "hiragana", "kangxi-radicals", "katakana", "latin", "ogham"),
+                "old-english",
                 *("persian", "syriac", "tamil", "thai", "tibetan"),
             ],
         )
@@ -1434,6 +1435,80 @@ class AncientStrokeTests(unittest.TestCase):
                 self.assertIn("Stroke-order diagrams above each letter", html)
                 self.assertNotIn(sid, strokes.LINED)
                 self.assertEqual(html, sheets.letter_sheet(scripts.load(sid)))
+
+
+# --- Kangxi radicals (issue #112) ---------------------------------------------------------
+
+
+def _kangxi_count(letter):
+    """A radical's Kangxi Dictionary count (`strokes`), or the count its formation note gives."""
+    if "strokes" in letter:
+        return letter["strokes"]
+    return int(re.search(r"(\d+) strokes?", letter["formation"]).group(1))
+
+
+class KangxiStrokeTests(unittest.TestCase):
+    """The 214 radicals, their side forms and the copy-line characters (issue #112)."""
+
+    def test_every_entry_is_drawn_and_cites_the_hanzi_standard(self):
+        doc = scripts.load("kangxi-radicals")
+        self.assertEqual(doc["stroke_source"], scripts.load("hanzi")["stroke_source"])
+        self.assertEqual(A.validate(doc, "kangxi-radicals"), [])
+        self.assertEqual(A.stroke_problems(doc), [])
+        entries = list(A.letter_entries(doc))
+        self.assertEqual(len(entries), 245)
+        for table, letter in entries:
+            with self.subTest(table=table, letter=letter["lower"]):
+                self.assertTrue(letter.get("stroke_paths"))
+                for path in letter["stroke_paths"]:
+                    strokes.parse(path)
+
+    def test_path_count_is_the_recorded_stroke_count(self):
+        for table, letter in A.letter_entries(scripts.load("kangxi-radicals")):
+            with self.subTest(table=table, letter=letter["lower"]):
+                self.assertEqual(len(letter["stroke_paths"]), _kangxi_count(letter))
+
+    def test_entries_that_are_hanzi_are_written_as_the_hanzi(self):
+        hanzi = _letters("hanzi")
+        shared = 0
+        for ch, letter in _letters("kangxi-radicals").items():
+            if ch not in hanzi:
+                continue
+            shared += 1
+            paths, model = letter["stroke_paths"], hanzi[ch]
+            with self.subTest(letter=ch):
+                self.assertEqual(len(paths), len(model["stroke_paths"]))
+                i = 0
+                for part in model.get("parts", []):
+                    if "stroke" in part:
+                        self.assertTrue(_runs_as(part["stroke"], paths[i]), paths[i])
+                    i += part["strokes"]
+                # Each stroke starts and ends where the Hanzi stroke does, so it runs the same way.
+                for mine, theirs in zip(paths, model["stroke_paths"], strict=True):
+                    self.assertEqual(strokes.start_point(mine), strokes.start_point(theirs))
+                    self.assertEqual(strokes.end_direction(mine), strokes.end_direction(theirs))
+        self.assertGreaterEqual(shared, 24)
+
+    def test_straight_strokes_run_left_to_right_and_down(self):
+        for ch, letter in _letters("kangxi-radicals").items():
+            for path in letter["stroke_paths"]:
+                segs = strokes.parse(path)
+                if len(segs) != 2 or segs[1][0] != "L":
+                    continue
+                (x0, y0), (x1, y1) = segs[0][1], segs[1][1]
+                with self.subTest(letter=ch, path=path):
+                    if y1 == y0:
+                        self.assertGreater(x1, x0)
+                    if x1 == x0:
+                        self.assertGreater(y1, y0)
+
+    def test_letter_sheet_draws_every_entry(self):
+        doc = scripts.load("kangxi-radicals")
+        html = sheets.letter_sheet(doc)
+        self.assertEqual(html.count('<div class="diagram">'), 245)
+        self.assertNotIn(strokes.NOT_DRAWN, html)
+        self.assertIn("Source: PRC standard stroke order", html)
+        self.assertEqual(html, sheets.letter_sheet(scripts.load("kangxi-radicals")))
 
 
 if __name__ == "__main__":

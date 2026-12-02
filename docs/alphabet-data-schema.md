@@ -59,7 +59,7 @@ Tifinagh; a letter of two characters, Tifinagh ⴳⵯ and ⴽⵯ, lists both nam
 (Phoenician).
 
 `stroke_paths` (any script whose standard stroke order is well established; so far
-katakana, hiragana, the Hangul jamo and blocks, the Hanzi in the PRC standard order, Devanagari,
+katakana, hiragana, the Hangul jamo and blocks, the Hanzi and the Kangxi radicals in the PRC standard order, Devanagari,
 Bengali and Tamil, the Thai consonants begun at their head loop, the Tibetan U-chen
 letters hung from their head line, the Hebrew, Arabic, Persian and Syriac letters in their
 isolated form, the Ethiopic first-order forms, Latin, Old English, Greek, Cyrillic,
