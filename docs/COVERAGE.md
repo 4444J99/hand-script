@@ -52,8 +52,8 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
 - **phoenician**: stroke diagram: none drawn (0 of 22 letters)
 - **syriac**: complete
 - **tamil**: complete
-- **thai**: stroke diagram: none drawn (0 of 44 letters)
-- **tibetan**: stroke diagram: none drawn (0 of 30 letters)
+- **thai**: complete
+- **tibetan**: complete
 - **tifinagh**: stroke diagram: none drawn (0 of 33 letters)
 <!-- coverage:end -->
 
@@ -163,6 +163,33 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
   - `cyrillic`: the printed forms the sheets show, drawn by the rules of Russian school
     letter writing. Ё is е plus two dots, й is и plus a breve. The cursive school forms
     (propisi) are not drawn.
+
+## Filled in this pass (issue #110)
+
+- **Stroke diagrams for Thai and Tibetan.** All 44 Thai consonants and all 30 Tibetan
+  letters now carry `stroke_paths` (neither file has supplements), and each file names the
+  order it follows in `stroke_source`. The paths were drawn for this repository; none is
+  copied from a font or another project.
+  - `thai`: the Ministry of Education round-head model (แบบตัวอักษรกระทรวงศึกษาธิการ), which
+    the Department of Curriculum and Instruction Development adapted from the letters of
+    Khun Samrit Wannakan for the handwriting exercises of all primary schools from 1977, as
+    TruePlookpanya sets out its rules for teachers (2018) and in its grade 2 lesson
+    พยัญชนะไทย (2021). Every consonant begins at its head, a small loop, except ก and ธ,
+    which have none. The head is inward, outward, two-tiered (ข ช) or notched (ฃ ซ ฆ ฑ).
+    The line from the head is upright except in ค ฅ จ ฐ ฒ ด ต ล ศ ส, where it is a
+    slanting curve. Each letter is one stroke from its head; the pen lifts only for the
+    foot (เชิง) of ญ and ฐ and the inner stroke (ไส้) of ษ. Each formation note now gives the
+    head's kind and place, and `tests/test_strokes.py` checks that each letter's first
+    path starts there and closes its loop, that the first line from the head runs as the
+    note says, and that the stroke count matches the note.
+  - `tibetan`: the U-chen stroke-order chart of the Tibetan Language Institute,
+    *Beginning Letters in the Tibetan Script: Learning to Write* (2021). The head line
+    comes first, drawn left to right. Each later stroke grows out of one already drawn,
+    generally left to right and top to bottom. The chart draws eight letters, and the
+    test checks their counts against it: ཀ 4, ཁ 4, ག 4, ང 3, ཅ 3, ཆ 3, ཇ 4, ཉ 4. The other 22
+    follow its rule, and ཙ ཚ ཛ are ཅ ཆ ཇ with a flag added. Each formation note gives
+    the count and the order. The chart's closing dot is the tsheg (་), a separate sign,
+    and is not drawn with the letter.
 
 ## Left open, and why
 
