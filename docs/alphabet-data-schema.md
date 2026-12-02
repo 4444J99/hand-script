@@ -60,9 +60,10 @@ Tifinagh; a letter of two characters, Tifinagh ⴳⵯ and ⴽⵯ, lists both nam
 
 `stroke_paths` (any script whose standard stroke order is well established; so far
 katakana, hiragana, the Hangul jamo and blocks, the Hanzi in the PRC standard order, Devanagari,
-Bengali and Tamil, the Hebrew, Arabic, Persian and Syriac letters in their isolated form,
-the Ethiopic first-order forms, and Latin, Old English, Greek, Cyrillic, Armenian and
-Georgian on writing lines) lists one path per stroke, in
+Bengali and Tamil, the Thai consonants begun at their head loop, the Tibetan U-chen
+letters hung from their head line, the Hebrew, Arabic, Persian and Syriac letters in their
+isolated form, the Ethiopic first-order forms, and Latin, Old English, Greek, Cyrillic,
+Armenian and Georgian on writing lines) lists one path per stroke, in
 writing order, on a 100 x 100 grid with y running down. A path is `M x y` (where the pen
 goes down) followed by
 straight `L x y` and curved `Q cx cy x y` segments in the direction the pen moves, so

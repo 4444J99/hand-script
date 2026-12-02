@@ -301,7 +301,11 @@ letters, Church Slavonic included (the printed forms, by the rules of Russian sc
 letter writing), the 40 Armenian letters with ու and և (the first-grade *Aybbenaran*), the
 38 Mkhedruli letters with the five obsolete ones (Gogebashvili's primer *Deda Ena*) and the
 34 Ethiopic first-order forms with the Amharic additions (the Ethiopian Ministry of
-Education's Amharic first-grade textbook). Each file names its source in `stroke_source`, printed on the sheet.
+Education's Amharic first-grade textbook). The 44 Thai consonants (the Ministry of Education round-head model:
+each begun at its head loop, ก and ธ having none) and the 30 Tibetan U-chen letters (the
+Tibetan Language Institute chart: the head line first, each later stroke growing out of
+one already drawn) are drawn too. Each file names its source in `stroke_source`, printed
+on the sheet.
 Letters of those files without a recorded order are marked *not yet drawn*, and the
 sheets of every other script say that their diagrams are not yet drawn.
 
