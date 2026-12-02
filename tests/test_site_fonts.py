@@ -231,6 +231,16 @@ class BundleFailureTests(unittest.TestCase):
 
 
 class FontFaceRuleTests(unittest.TestCase):
+    def test_bundle_accepts_its_own_destination_as_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site"
+            source = Path(tmp) / "source"
+            registry = fixture_fonts(source)
+            families = [registry["faces"][0]["family"]]
+            first = site_fonts.bundle(out, families, source, registry)
+            second = site_fonts.bundle(out, families, out / "fonts", registry)
+            self.assertEqual(first, second)
+
     def test_families_come_from_style_blocks_attributes_and_shorthand(self):
         html = (
             '<html><head><style>body{font:10pt/1.3 "Noto Sans", serif}'

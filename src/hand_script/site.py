@@ -303,7 +303,9 @@ def inventory(sid: str) -> tuple[tuple[Letter, tuple[str, ...]], ...]:
     """Each letter of an alphabet data file with the forms that count as writing it."""
     if sid not in _INVENTORY:
         out = []
-        for entry in scripts.load(sid)["letters"]:
+        data = scripts.load(sid)
+        entries = [data["letters"], *(s["letters"] for s in sheets.supplements(data))]
+        for entry in (letter for table in entries for letter in table):
             forms = tuple(
                 dict.fromkeys(
                     _nfc(f)
@@ -333,8 +335,12 @@ def tags(page: Page) -> Tags:
     for g in page.groups:
         if g not in data_files:
             continue
+        source_nfd = unicodedata.normalize("NFD", source)
         for letter, forms in inventory(g):
-            if page.kind in WHOLE_INVENTORY or any(f in source for f in forms):
+            matches = any(f in source for f in forms)
+            if g == "hangul" and not matches:
+                matches = any(unicodedata.normalize("NFKD", f) in source_nfd for f in forms)
+            if page.kind in WHOLE_INVENTORY or matches:
                 letters.append(letter)
     return Tags(
         page.groups,

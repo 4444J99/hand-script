@@ -250,7 +250,10 @@ def _decls(body: str) -> dict[str, str]:
     for part in body.split(";"):
         if ":" in part:
             k, v = part.split(":", 1)
-            out[k.strip().lower()] = v.strip()
+            key = k.strip().lower()
+            if key == "font":
+                out.pop("font-family", None)
+            out[key] = v.strip()
     return out
 
 
@@ -433,10 +436,15 @@ def _style_tree(root: _Node, rules: list[_Rule]) -> None:
         style: dict[str, str] = {}
         for rule in rules:
             if rule.matches(node):
+                if "font" in rule.decls:
+                    style.pop("font-family", None)
                 style.update(rule.decls)
         if "font-family" in node.attrs:  # SVG presentation attribute
             style["font-family"] = node.attrs["font-family"]
-        style.update(_decls(node.attrs.get("style", "")))
+        inline = _decls(node.attrs.get("style", ""))
+        if "font" in inline:
+            style.pop("font-family", None)
+        style.update(inline)
         node.style = style
         stack.extend(node.children)
 

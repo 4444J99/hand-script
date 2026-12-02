@@ -181,7 +181,8 @@ def test_vocalised_passages_and_copy_lines() -> None:
             assert text and where
             if where.startswith("words from"):
                 for word in text.split(marks.separator(data)):
-                    assert mark["mark"] in unicodedata.normalize("NFD", word), (sid, word)
+                    target = unicodedata.normalize("NFD", mark["mark"])
+                    assert target in unicodedata.normalize("NFD", word), (sid, word)
                 assert len(text.split()) <= marks.COPY_WORDS
             else:
                 assert text.split()[0] == unicodedata.normalize(
@@ -296,7 +297,8 @@ def test_committed_rendering_record_is_current() -> None:
 
 
 def test_rendering_record_reproduces_with_the_pinned_faces() -> None:
-    if len(marks.font_files()) < len(marks.FONT_SOURCES):
+    required = {entry["font"] for entry in marks.load()["scripts"]}
+    if not required <= set(marks.font_files()):
         pytest.skip("Noto faces not fetched (hand-script marks --fetch-fonts)")
     assert marks.check_fonts() == marks.rendering()
 

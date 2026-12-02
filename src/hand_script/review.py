@@ -66,6 +66,8 @@ class Item:
     note: str  # how to check it
     rtl: bool = False
     risk: str = ""  # look-alike pairs only: high, medium or low
+    font: str = ""
+    font_style: str = "normal"
 
 
 @dataclass(frozen=True)
@@ -168,6 +170,8 @@ def joining_pool(sid: str) -> tuple[Item, ...]:
         return ()
     doc = alphabet_data.load(sid)
     name, rtl, model = doc["name"], doc["direction"] == "rtl", entry["model"]
+    font = entry.get("font", doc["font"])
+    font_style = entry.get("font_style", "normal")
     letters = _letter_names(sid)
     out: list[Item] = []
     for jl in entry["letters"]:
@@ -184,6 +188,8 @@ def joining_pool(sid: str) -> tuple[Item, ...]:
                             form,
                             joining.letter_label(jl, model),
                             rtl,
+                            font=font,
+                            font_style=font_style,
                         )
                     )
         elif model == "headline" and jl["half"] != "none":
@@ -192,10 +198,16 @@ def joining_pool(sid: str) -> tuple[Item, ...]:
                 Item(
                     "joining",
                     name,
-                    f"{label} joined to the consonant after it",
+                    (
+                        f"{label} joined to ka after it"
+                        if ch == "र"
+                        else f"{label} joined to the consonant after it"
+                    ),
                     forms[1],
                     joining.letter_label(jl, model),
                     rtl,
+                    font=font,
+                    font_style=font_style,
                 )
             )
     for lig in entry["ligatures"]:
@@ -207,6 +219,8 @@ def joining_pool(sid: str) -> tuple[Item, ...]:
                 lig["form"],
                 lig["note"],
                 rtl,
+                font=font,
+                font_style=font_style,
             )
         )
     verb = "copy it in the hand" if model == "separate" else "copy it joined"
@@ -221,6 +235,8 @@ def joining_pool(sid: str) -> tuple[Item, ...]:
                 drill["word"],
                 "; ".join(joining.drill_notes(drill["word"], entry)),
                 rtl,
+                font=font,
+                font_style=font_style,
             )
         )
     return tuple(out)
@@ -233,13 +249,18 @@ def letter_pool(sid: str) -> tuple[Item, ...]:
     rtl = doc["direction"] == "rtl"
     out = []
     for letter in doc["letters"]:
-        sound = letter["sound"]
+        answer = " ".join(letter["practice"])
+        hidden = {answer, *letter["practice"], letter.get("upper"), letter.get("lower")}
+        description = f"{letter['name']}: {letter['sound']}"
+        for glyph in sorted((g for g in hidden if g), key=len, reverse=True):
+            description = description.replace(glyph, "")
+        description = " ".join(description.split()).strip(" :;,-")
         out.append(
             Item(
                 "letter",
                 doc["name"],
-                f"{letter['name']}: {sound}",
-                " ".join(letter["practice"]),
+                description,
+                answer,
                 letter.get("formation") or letter.get("stroke_order") or "",
                 rtl,
             )
@@ -321,11 +342,18 @@ def _bdi(text: str, rtl: bool) -> str:
     return f'<bdi dir="{"rtl" if rtl else "auto"}">{escape(text)}</bdi>'
 
 
+def _glyph(text: str, item: Item) -> str:
+    style = ""
+    if item.font:
+        style = f' style="font-family:{escape(item.font)};font-style:{escape(item.font_style)}"'
+    return f'<bdi dir="{"rtl" if item.rtl else "auto"}"{style}>{escape(text)}</bdi>'
+
+
 def _day_html(d: Day, seed: int) -> str:
     rows = "".join(
         f'<div class="item"><div class="n">{i}</div><div class="p">'
         f'<div class="k">{escape(_KINDS[it.kind])} &middot; {escape(it.script)}</div>'
-        f"{_bdi(it.prompt, False)}</div>"
+        f"{_glyph(it.prompt, it) if it.kind == 'joining' else _bdi(it.prompt, False)}</div>"
         '<div class="w"></div></div>'
         for i, it in enumerate(d.items, 1)
     )
@@ -346,7 +374,7 @@ def _key_html(days: list[Day], seed: int) -> str:
     for d in days:
         parts.append(f"<h2>{escape(d.day.strftime('%a %d %b %Y'))}</h2>")
         parts += [
-            f'<div class="a"><div class="n">{i}</div><div class="g">{_bdi(it.answer, it.rtl)}'
+            f'<div class="a"><div class="n">{i}</div><div class="g">{_glyph(it.answer, it)}'
             f'</div><div class="t">{escape(it.note)}</div></div>'
             for i, it in enumerate(d.items, 1)
         ]
