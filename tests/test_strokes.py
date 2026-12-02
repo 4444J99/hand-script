@@ -106,8 +106,13 @@ def test_reviewed_stroke_geometry_regressions() -> None:
         letter = next(x for x in scripts.load("devanagari")["letters"] if x["lower"] == glyph)
         assert letter["stroke_paths"][0].startswith("M30 27")
     hanzi = {x["lower"]: x for x in scripts.load("hanzi")["letters"]}
-    assert hanzi["所"]["stroke_paths"][:2] == ["M44 4 L8 10", "M42 18 Q24 24 12 30"]
-    assert hanzi["所"]["stroke_paths"][3] == "M12 30 Q12 74 2 96"
+    # 户 in 所: ㇒ ㇒ ㇕ ㇐, the long left-falling stroke second, the lower horizontal fourth
+    assert hanzi["所"]["stroke_paths"][:4] == [
+        "M44 4 L8 10",
+        "M12 20 Q12 74 2 96",
+        "M12 20 L42 20 L42 46",
+        "M12 46 L42 46",
+    ]
     assert hanzi["着"]["stroke_paths"][0] == "M35 2 L43 15"
     assert hanzi["前"]["stroke_paths"][0] == "M33 2 L42 17"
 

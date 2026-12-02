@@ -167,6 +167,11 @@ def test_text_runs_follow_the_cascade() -> None:
         ("'Noto Serif', serif", "abc"),
         ("'Noto Sans Arabic', serif", "ا"),
     ]
+    # `font: inherit` after a sized shorthand drops the earlier family for the parent's
+    inherited = _page(
+        "<p>abc</p>", css="body { font-family: serif } p { font: 12pt Arial; font: inherit }"
+    )
+    assert glyphs.text_runs(inherited) == [("serif", "abc")]
 
 
 def test_faults_are_found() -> None:

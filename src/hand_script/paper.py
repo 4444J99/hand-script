@@ -254,6 +254,11 @@ def _decls(body: str) -> dict[str, str]:
             value = v.strip()
             out[key] = value
             if key == "font":
+                # `font: inherit` (or `unset`, which inherits for fonts) resets the
+                # family as well: the parent's stack applies, not an earlier value.
+                if value.lower() in ("inherit", "unset"):
+                    out["font-family"] = "inherit"
+                    continue
                 family = _font_shorthand_family(value)
                 if family is not None:
                     out["font-family"] = family
@@ -495,7 +500,7 @@ def _walk(node: _Node):
 def _inherited(node: _Node, prop: str) -> str | None:
     cur: _Node | None = node
     while cur is not None:
-        if cur.style and prop in cur.style:
+        if cur.style and prop in cur.style and cur.style[prop].strip().lower() != "inherit":
             return cur.style[prop]
         cur = cur.parent
     return None
