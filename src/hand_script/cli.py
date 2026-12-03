@@ -13,6 +13,7 @@ from pathlib import Path
 from hand_script import (
     __version__,
     assess,
+    completion,
     confusables,
     conventions,
     daily,
@@ -712,6 +713,12 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_completion(args: argparse.Namespace) -> int:
+    """Print the completion script for one shell to stdout; installs nothing."""
+    sys.stdout.write(completion.script(args.shell, build_parser()))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the `hand-script` parser with every subcommand wired up."""
     parser = argparse.ArgumentParser(
@@ -1255,6 +1262,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_dnc.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
     _add_paper(p_dnc)
     p_dnc.set_defaults(fn=cmd_do_not_confuse)
+    p_cmp = sub.add_parser(
+        "completion", help="print a shell completion script for bash, zsh or fish"
+    )
+    p_cmp.add_argument("shell", choices=completion.SHELLS, help="the shell to complete for")
+    p_cmp.set_defaults(fn=cmd_completion)
 
     return parser
 

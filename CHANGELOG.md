@@ -9,6 +9,13 @@ pull request that brought it in.
 
 ### Added
 
+- `hand-script completion bash|zsh|fish` prints a tab-completion script to stdout,
+  generated from the CLI's parser (every public subcommand and option, every
+  `choices` list) and the packaged registries (script IDs, alphabet-data IDs,
+  tracks, stages, hands, families, concepts); hidden and deprecated parser entries
+  and aliases are left out, paths go to the shell's file completion, and nothing is
+  installed. README, "Shell completion", gives a one-session trial and per-user
+  installation (#146).
 - A release candidate built in CI: `.github/workflows/release-candidate.yml` runs on
   every push to `main` and on manual dispatch, builds the wheel and the offline site
   (dated from the commit) with `tools/release_candidate.py`, writes `SHA256SUMS` over

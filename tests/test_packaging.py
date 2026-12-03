@@ -24,7 +24,7 @@ import hatchling
 import pytest
 
 import hand_script
-from hand_script import reading
+from hand_script import completion, reading
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "src" / "hand_script"
@@ -186,6 +186,11 @@ def test_installed_wheel_runs_outside_the_repository(wheel: Path, tmp_path: Path
     assert Path(origin).is_relative_to(env_dir), origin
 
     assert run("--version").stdout.strip() == f"hand-script {hand_script.__version__}"
+
+    # Completion scripts come from the installed parser and registries, to stdout only.
+    for shell in completion.SHELLS:
+        assert run("completion", shell).stdout == completion.script(shell)
+    assert list(work.iterdir()) == []
 
     run("sheets", "greek", "--out", str(work / "sheets"))
     sheets = {p.name for p in (work / "sheets").iterdir()}
