@@ -1040,6 +1040,7 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 # Entry points: installed console script, or the equivalent module form
 .venv/bin/hand-script --help
 .venv/bin/hand-script --version
+.venv/bin/hand-script doctor       # preflight registries, output, and optional fonts
 .venv/bin/python -m hand_script --version
 
 # Verify manifest and SHA-256 digests of preserved Space files
@@ -1186,6 +1187,7 @@ commands also accept `--json`; the render commands write to stdout when
 
 | Command | Purpose | Arguments and options |
 | --- | --- | --- |
+| `doctor` | Read-only installation preflight: Python/package versions, every shipped registry, temporary output, and optional downloaded fonts | `--output-dir PATH`, `--font-dir PATH`, `--json`; required failures exit 1; missing fonts warn with `hand-script fonts --fetch` |
 | `manifest` | Inspect the manifest; with `--repo-root`, verify preserved SHA-256 digests | `--repo-root PATH`, `--json` |
 | `scripts` | List writing systems or a sequencing track | `--track ID`, `--json` |
 | `check-interference ID...` | Flag lookalike groups and concurrency-cap overruns; list look-alike letters to drill | `--cap N` (default 2), `--json` |

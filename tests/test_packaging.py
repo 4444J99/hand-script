@@ -10,6 +10,7 @@ a learner.
 from __future__ import annotations
 
 import configparser
+import json
 import os
 import subprocess
 import sys
@@ -98,7 +99,7 @@ def test_wheel_contents_entry_point_and_version(wheel: Path) -> None:
     modules = sorted(p.relative_to(PACKAGE.parent).as_posix() for p in PACKAGE.glob("*.py"))
     assert not [m for m in modules if m not in names]
 
-    assert entry_points["console_scripts"]["hand-script"] == "hand_script.cli:main"
+    assert entry_points["console_scripts"]["hand-script"] == "hand_script.launcher:main"
     assert metadata["Name"] == "hand-script"
     assert metadata["Version"] == hand_script.__version__
     assert wheel.name == f"hand_script-{hand_script.__version__}-py3-none-any.whl"
@@ -191,6 +192,9 @@ def test_installed_wheel_runs_outside_the_repository(wheel: Path, tmp_path: Path
     for shell in completion.SHELLS:
         assert run("completion", shell).stdout == completion.script(shell)
     assert list(work.iterdir()) == []
+    doctor_report = json.loads(run("doctor", "--json", "--output-dir", str(work)).stdout)
+    assert doctor_report["ok"] is True
+    assert "registry.greek" in {check["name"] for check in doctor_report["checks"]}
 
     run("sheets", "greek", "--out", str(work / "sheets"))
     sheets = {p.name for p in (work / "sheets").iterdir()}

@@ -17,6 +17,7 @@ from hand_script import (
     confusables,
     conventions,
     daily,
+    doctor,
     family_history,
     fonts,
     glyphs,
@@ -800,6 +801,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--version", action="version", version=f"hand-script {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    p_doctor = sub.add_parser("doctor", help="diagnose installation, registries, output, and fonts")
+    doctor.add_arguments(p_doctor)
+    p_doctor.set_defaults(fn=doctor.report)
 
     p_manifest = sub.add_parser("manifest", help="Inspect and verify project manifest")
     p_manifest.add_argument(
