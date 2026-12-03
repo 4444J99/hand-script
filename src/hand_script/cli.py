@@ -144,7 +144,9 @@ def cmd_site(args: argparse.Namespace) -> int:
         written = site.build_site(
             Path(args.out), start, args.paper, bundle_fonts=args.fonts, font_dir=args.font_dir
         )
-    except fonts.FontsError as e:
+        if args.zip:
+            site.write_zip(Path(args.zip), Path(args.out), written, overwrite=args.overwrite)
+    except (fonts.FontsError, site.SiteArchiveError) as e:
         print(f"site: {e}", file=sys.stderr)
         return 1
     bundled = [p for p in written if p.parent == Path(args.out) / site_fonts.FONTS_SUBDIR]
@@ -152,6 +154,8 @@ def cmd_site(args: argparse.Namespace) -> int:
     if bundled:
         print(f"{len(bundled) - 1} fonts and {site_fonts.LICENSE_FILE} in {bundled[0].parent}")
     print(written[-1])
+    if args.zip:
+        print(args.zip)
     return 0
 
 
@@ -885,6 +889,10 @@ def build_parser() -> argparse.ArgumentParser:
         "site", help="static offline site of every sheet with a searchable index (HTML)"
     )
     st.add_argument("--out", default="site", help="output directory (default: site)")
+    st.add_argument("--zip", metavar="PATH", help="also package the completed site as a ZIP")
+    st.add_argument(
+        "--overwrite", action="store_true", help="allow --zip to replace an existing archive"
+    )
     st.add_argument("--date", help="YYYY-MM-DD: first daily page and plan start (default: today)")
     st.add_argument(
         "--fonts",
