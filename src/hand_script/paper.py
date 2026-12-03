@@ -529,10 +529,13 @@ _MONOLITHIC = frozenset({"svg", "img", "td", "th", "tr", "span", "b", "i", "a", 
 
 def _intrinsic_width(node: _Node) -> float | None:
     s = node.style or {}
-    for key in ("width", "min-width", "flex-basis"):
-        w = length_mm(s.get(key, ""))
-        if w is not None:
-            return w
+    widths = [length_mm(s.get(key, "")) for key in ("width", "min-width")]
+    known_widths = [w for w in widths if w is not None]
+    if known_widths:
+        return max(known_widths)
+    basis = length_mm(s.get("flex-basis", ""))
+    if basis is not None:
+        return basis
     if node.tag == "svg":
         return length_mm(node.attrs.get("width", ""))
     if _is_flex_row(s):
@@ -565,6 +568,8 @@ def _page_problems(pages: list[tuple[str, dict[str, str]]], p: Paper) -> list[st
     got = None
     if size and size[0] in SIZE_KEYWORDS:
         got = SIZE_KEYWORDS[size[0]]
+        if "landscape" in size[1:]:
+            got = (got[1], got[0])
     elif len(size) >= 2:
         w, h = length_mm(size[0]), length_mm(size[1])
         got = (w, h) if w is not None and h is not None else None
