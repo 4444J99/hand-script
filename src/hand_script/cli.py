@@ -226,7 +226,15 @@ def cmd_plan(args: argparse.Namespace) -> int:
     if args.json:
         print(json.dumps(plan.plan_to_dict(built), ensure_ascii=False, indent=2))
         return 0
-    _write_output(_sheet(plan.render_plan(built), args), args.output)
+    calendar = args.format == "ical" or (
+        args.format == "auto" and args.output is not None and args.output.suffix.lower() == ".ics"
+    )
+    content = (
+        plan.render_calendar(built, args.calendar_name)
+        if calendar
+        else _sheet(plan.render_plan(built), args)
+    )
+    _write_output(content, args.output)
     if args.output is not None:
         sys.stdout.write(plan.format_plan(built))
         print(args.output)
@@ -1023,7 +1031,18 @@ def build_parser() -> argparse.ArgumentParser:
     pl.add_argument(
         "--cap", type=int, default=plan.DEFAULT_CAP, help="new scripts active at once (default 2)"
     )
-    pl.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    pl.add_argument("-o", "--output", type=Path, default=None, help="Output HTML or .ics path")
+    pl.add_argument(
+        "--format",
+        choices=("auto", "html", "ical"),
+        default="auto",
+        help="output format; auto uses iCalendar for an .ics output path (default auto)",
+    )
+    pl.add_argument(
+        "--calendar-name",
+        default=plan.DEFAULT_CALENDAR_NAME,
+        help="calendar name used by iCalendar output",
+    )
     pl.add_argument("--json", action="store_true", help="Emit the plan as JSON instead of HTML")
     _add_paper(pl)
     pl.set_defaults(fn=cmd_plan)

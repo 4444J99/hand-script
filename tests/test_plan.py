@@ -165,3 +165,72 @@ def test_cli_plan_writes_html_and_json(tmp_path: Path):
         assert cli.main(["plan", "--track", "nope"]) == 2
         assert cli.main(["plan", "--stage", "nope"]) == 2
         assert cli.main(["plan", "--cap", "0"]) == 2
+
+
+def _unfold_calendar(value: str) -> list[str]:
+    assert value.endswith("\r\n")
+    assert "\n" not in value.replace("\r\n", "")
+    physical = value.removesuffix("\r\n").split("\r\n")
+    assert all(len(line.encode("utf-8")) <= 75 for line in physical)
+    logical: list[str] = []
+    for line in physical:
+        if line.startswith(" "):
+            logical[-1] += line[1:]
+        else:
+            logical.append(line)
+    return logical
+
+
+def test_calendar_has_all_days_stable_uids_and_no_timestamps_or_alarms():
+    built = plan.build_plan(START)
+    first = plan.render_calendar(built)
+    assert first == plan.render_calendar(built)
+    lines = _unfold_calendar(first)
+    assert lines[0] == "BEGIN:VCALENDAR" and lines[-1] == "END:VCALENDAR"
+    assert lines.count("BEGIN:VEVENT") == lines.count("END:VEVENT") == 84
+    starts = [line for line in lines if line.startswith("DTSTART;VALUE=DATE:")]
+    assert starts == [f"DTSTART;VALUE=DATE:{START + timedelta(days=n):%Y%m%d}" for n in range(84)]
+    assert len({line for line in lines if line.startswith("UID:")}) == 84
+    assert (
+        sum(
+            line == "DESCRIPTION:Script: weekly checkpoint\\nActivity: Complete the "
+            "weekly checkpoint\\nCheckpoint: yes\\nCommand: hand-script report"
+            for line in lines
+        )
+        == 12
+    )
+    assert "DTSTAMP" not in first and "VALARM" not in first
+
+
+def test_calendar_escapes_non_ascii_name_folds_and_omits_copy_text():
+    built = plan.build_plan(START)
+    calendar = plan.render_calendar(built, "日本語, अभ्यास; \\ " + "長" * 80)
+    lines = _unfold_calendar(calendar)
+    name = next(line for line in lines if line.startswith("X-WR-CALNAME:"))
+    assert name == "X-WR-CALNAME:日本語\\, अभ्यास\\; \\\\ " + "長" * 80
+    assert not any(day.copy and day.copy in calendar for week in built.weeks for day in week.days)
+
+
+def test_cli_plan_writes_ical_by_suffix_and_explicit_format(tmp_path: Path):
+    expected = plan.render_calendar(plan.build_plan(START), "Étude, écriture")
+    out = tmp_path / "study.ics"
+    with redirect_stdout(io.StringIO()):
+        assert (
+            cli.main(
+                [
+                    "plan",
+                    "--start",
+                    "2027-01-04",
+                    "--calendar-name",
+                    "Étude, écriture",
+                    "-o",
+                    str(out),
+                ]
+            )
+            == 0
+        )
+    assert out.read_bytes() == expected.encode("utf-8")
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        assert cli.main(["plan", "--start", "2027-01-04", "--format", "ical"]) == 0
+    assert buf.getvalue().startswith("BEGIN:VCALENDAR\r\n")

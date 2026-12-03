@@ -9,6 +9,8 @@ pull request that brought it in.
 
 ### Added
 
+- Deterministic iCalendar output for all 84 days of `hand-script plan`, with all-day
+  lessons, weekly checkpoints, RFC 5545 escaping and folding, and stable event UIDs (#143).
 - A tested wheel: `tests/test_packaging.py` builds the wheel with hatchling, checks that
   every data file and licence is in it, that the `hand-script` console script is declared
   and that its version is the package's, then installs it into a fresh virtual environment
