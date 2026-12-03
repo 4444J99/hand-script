@@ -289,9 +289,15 @@ def test_spaced_review_key_matches_its_days_item_for_item(paper_id: str) -> None
     built = review.build(start, n)
     assert len(day_sections) == len(key_days) == len(built) == n
     for d, page, key in zip(built, day_sections, key_days, strict=True):
-        prompts = re.findall(
-            r'<div class="item"><div class="n">(\d+)</div>.*?<bdi[^>]*>(.*?)</bdi>', page
-        )
+        # A joining prompt nests the quoted word's own <bdi> inside the English one.
+        prompts = [
+            (n, re.sub(r"<[^>]+>", "", p))
+            for n, p in re.findall(
+                r'<div class="item"><div class="n">(\d+)</div><div class="p">'
+                r'<div class="k">.*?</div>(.*?)</div><div class="w">',
+                page,
+            )
+        ]
         answers = re.findall(
             r'<div class="a"><div class="n">(\d+)</div><div class="g"><bdi[^>]*>(.*?)</bdi>', key
         )

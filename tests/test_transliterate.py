@@ -174,6 +174,7 @@ def test_answer_key_follows_on_its_own_pages() -> None:
     for d in T.drills("cyrillic"):
         assert f">{d.latin}<" not in part_a
         assert f">{d.latin}<" in html[key:]
+    assert '<section class="part passage-back">' in T.sheet("cherokee")
 
 
 @pytest.mark.parametrize("paper_id", list(paper.PAPERS))

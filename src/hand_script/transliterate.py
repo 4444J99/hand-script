@@ -1203,6 +1203,10 @@ def sheet(sid: str, grade: int = PASSAGES_GRADE) -> str:
                 '<div class="l"></div><div class="l"></div></div>'
             )
             key.append((n, escape(latin)))
+        parts.append("</section>")
+        parts.append(
+            '<section class="part passage-back"><h2>C2. Latin letters back to the script</h2>'
+        )
         for line, latin, _ in whole:
             n += 1
             parts.append(

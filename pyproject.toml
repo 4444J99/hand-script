@@ -18,13 +18,23 @@ dependencies = []
 dev = ["hatchling>=1.24", "pytest>=8", "pytest-xdist>=3.5", "ruff>=0.6"]
 
 [project.scripts]
-hand-script = "hand_script.cli:main"
+hand-script = "hand_script.launcher:main"
 
 [tool.hatch.version]
 path = "src/hand_script/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/hand_script"]
+
+# Keep the source archive deliberately smaller than the checkout: generated sheets,
+# local logs, downloaded fonts, and development caches are not release inputs.
+[tool.hatch.build.targets.sdist]
+include = [
+    "/CHANGELOG.md",
+    "/README.md",
+    "/pyproject.toml",
+    "/src/hand_script",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

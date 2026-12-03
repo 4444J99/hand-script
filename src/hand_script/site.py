@@ -33,12 +33,14 @@ which are built from it, are not part of the site.
 
 from __future__ import annotations
 
+import hashlib
 import re
 import unicodedata
+import zipfile
 from dataclasses import dataclass
 from datetime import date, timedelta
 from html import escape
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from hand_script import (
     assess,
@@ -66,6 +68,113 @@ from hand_script.scripts import load_script_catalog
 from hand_script.study_resources import load_study_resources
 
 CROSS = "cross-script"  # group key for pages that cover many scripts at once
+ZIP_MANIFEST = "SHA256SUMS"
+ZIP_TIMESTAMP = (1980, 1, 1, 0, 0, 0)
+
+
+class SiteArchiveError(ValueError):
+    """A site archive is unsafe, incomplete, or fails its checksum manifest."""
+
+
+def _safe_archive_name(name: str) -> str:
+    """Return a relative POSIX archive name, rejecting traversal and ambiguity."""
+    path = PurePosixPath(name)
+    if (
+        not name
+        or path.is_absolute()
+        or ".." in path.parts
+        or "\\" in name
+        or "\n" in name
+        or "\r" in name
+    ):
+        raise SiteArchiveError(f"unsafe archive member name: {name!r}")
+    normalized = path.as_posix()
+    if normalized != name or normalized == ZIP_MANIFEST:
+        raise SiteArchiveError(f"unsafe archive member name: {name!r}")
+    return normalized
+
+
+def write_zip(
+    destination: Path, site_root: Path, files: list[Path], *, overwrite: bool = False
+) -> Path:
+    """Package exactly ``files`` beneath ``site_root`` as a deterministic ZIP.
+
+    Members are sorted relative POSIX paths with fixed timestamps and regular-file
+    permissions. ``SHA256SUMS`` authenticates every other member and is itself generated
+    from the bytes placed in the archive.
+    """
+    root = site_root.resolve()
+    payloads: dict[str, bytes] = {}
+    for file in files:
+        resolved = file.resolve()
+        try:
+            relative = resolved.relative_to(root)
+        except ValueError as e:
+            raise SiteArchiveError(f"site file escapes output directory: {file}") from e
+        name = _safe_archive_name(relative.as_posix())
+        if name in payloads:
+            raise SiteArchiveError(f"duplicate archive member: {name}")
+        if not resolved.is_file():
+            raise SiteArchiveError(f"site payload is not a regular file: {file}")
+        payloads[name] = resolved.read_bytes()
+
+    manifest = "".join(
+        f"{hashlib.sha256(payloads[name]).hexdigest()}  {name}\n" for name in sorted(payloads)
+    ).encode("utf-8")
+    members = {**payloads, ZIP_MANIFEST: manifest}
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    mode = "w" if overwrite else "x"
+    try:
+        stream = destination.open(mode + "b")
+    except FileExistsError as e:
+        raise SiteArchiveError(
+            f"archive already exists: {destination} (use --overwrite to replace it)"
+        ) from e
+    try:
+        with stream, zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            for name in sorted(members):
+                info = zipfile.ZipInfo(name, ZIP_TIMESTAMP)
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.create_system = 3
+                info.external_attr = 0o100644 << 16
+                archive.writestr(info, members[name])
+    except Exception:
+        destination.unlink(missing_ok=True)
+        raise
+    return destination
+
+
+def verify_zip(path: Path) -> list[str]:
+    """Verify safe unique names and every payload digest; return sorted payload names."""
+    try:
+        with zipfile.ZipFile(path) as archive:
+            infos = archive.infolist()
+            names = [info.filename for info in infos]
+            if len(names) != len(set(names)):
+                raise SiteArchiveError("duplicate archive member names")
+            for name in names:
+                if name != ZIP_MANIFEST:
+                    _safe_archive_name(name)
+            if names.count(ZIP_MANIFEST) != 1:
+                raise SiteArchiveError(f"archive must contain exactly one {ZIP_MANIFEST}")
+            payload_names = sorted(name for name in names if name != ZIP_MANIFEST)
+            expected: dict[str, str] = {}
+            for line in archive.read(ZIP_MANIFEST).decode("utf-8").splitlines():
+                digest, separator, name = line.partition("  ")
+                if separator != "  " or len(digest) != 64 or name in expected:
+                    raise SiteArchiveError("malformed checksum manifest")
+                _safe_archive_name(name)
+                expected[name] = digest
+            if sorted(expected) != payload_names:
+                raise SiteArchiveError("checksum manifest does not match archive payload members")
+            for name in payload_names:
+                actual = hashlib.sha256(archive.read(name)).hexdigest()
+                if actual != expected[name]:
+                    raise SiteArchiveError(f"checksum mismatch: {name}")
+            return payload_names
+    except (UnicodeDecodeError, zipfile.BadZipFile) as e:
+        raise SiteArchiveError(f"invalid site archive: {path}") from e
+
 
 # Kinds of sheet, in index order: (kind, heading).
 KINDS: tuple[tuple[str, str], ...] = (
@@ -303,7 +412,9 @@ def inventory(sid: str) -> tuple[tuple[Letter, tuple[str, ...]], ...]:
     """Each letter of an alphabet data file with the forms that count as writing it."""
     if sid not in _INVENTORY:
         out = []
-        for entry in scripts.load(sid)["letters"]:
+        data = scripts.load(sid)
+        entries = [data["letters"], *(s["letters"] for s in sheets.supplements(data))]
+        for entry in (letter for table in entries for letter in table):
             forms = tuple(
                 dict.fromkeys(
                     _nfc(f)
@@ -333,8 +444,20 @@ def tags(page: Page) -> Tags:
     for g in page.groups:
         if g not in data_files:
             continue
+        source_nfd = unicodedata.normalize("NFD", source)
         for letter, forms in inventory(g):
-            if page.kind in WHOLE_INVENTORY or any(f in source for f in forms):
+            matches = any(f in source for f in forms)
+            if g == "hangul" and not matches:
+                # Compatibility letters decompose to a single initial jamo.  Match that
+                # component and its final-position counterpart, but never decompose a
+                # complete syllable entry (아 must not match the start of 안).
+                components = []
+                for form in forms:
+                    component = unicodedata.normalize("NFKD", form)
+                    if len(component) == 1 and "HANGUL" in unicodedata.name(component, ""):
+                        components.extend(_hangul_positions(component))
+                matches = any(component in source_nfd for component in components)
+            if page.kind in WHOLE_INVENTORY or matches:
                 letters.append(letter)
     return Tags(
         page.groups,
@@ -342,6 +465,19 @@ def tags(page: Page) -> Tags:
         PAGE_EXERCISE.get(page.filename, KIND_EXERCISE[page.kind]),
         PAGE_STAGES.get(page.filename, KIND_STAGES[page.kind]),
     )
+
+
+def _hangul_positions(component: str) -> tuple[str, ...]:
+    """The initial and final jamo encoded for one compatibility-jamo component."""
+    name = unicodedata.name(component, "")
+    stem = re.sub(r"^HANGUL (?:LETTER|CHOSEONG|JONGSEONG) ", "", name)
+    found = [component]
+    for start, end in ((0x1100, 0x115F), (0x11A8, 0x11FF)):
+        for codepoint in range(start, end + 1):
+            candidate = chr(codepoint)
+            if unicodedata.name(candidate, "").endswith(" " + stem):
+                found.append(candidate)
+    return tuple(dict.fromkeys(found))
 
 
 def _strings(node: object, keys: frozenset[str]) -> list[str]:

@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from hand_script import answer_keys, cli, fontcheck, marks, paper, scripts, sheets, site
+from hand_script import answer_keys, cli, fontcheck, marks, paper, scripts, sheets, site, site_fonts
 
 ROOT = Path(__file__).resolve().parents[1]
 COVERED = (
@@ -181,12 +181,18 @@ def test_vocalised_passages_and_copy_lines() -> None:
             assert text and where
             if where.startswith("words from"):
                 for word in text.split(marks.separator(data)):
-                    assert mark["mark"] in unicodedata.normalize("NFD", word), (sid, word)
+                    target = unicodedata.normalize("NFD", mark["mark"])
+                    assert target in unicodedata.normalize("NFD", word), (sid, word)
                 assert len(text.split()) <= marks.COPY_WORDS
             else:
                 assert text.split()[0] == unicodedata.normalize(
                     "NFC", mark["bases"][0] + mark["mark"]
                 )
+    # Bengali o-kar is encoded as a precomposed mark, while its source words
+    # decompose it.  It must use those words rather than silently falling back.
+    bengali = marks.for_script("bengali")
+    o_kar = next(mark for mark in bengali["marks"] if mark["name"] == "o-kar")
+    assert marks.copy_line(scripts.load("bengali"), bengali, o_kar)[1].startswith("words from")
     heb = marks.for_script("hebrew")
     dagesh = next(m for m in heb["marks"] if m["name"] == "dagesh")
     assert marks.copy_line(scripts.load("hebrew"), heb, dagesh)[0].startswith("בְּרֵאשִׁית")
@@ -296,9 +302,28 @@ def test_committed_rendering_record_is_current() -> None:
 
 
 def test_rendering_record_reproduces_with_the_pinned_faces() -> None:
-    if len(marks.font_files()) < len(marks.FONT_SOURCES):
+    required = {entry["font"] for entry in marks.load()["scripts"]}
+    if not required <= set(marks.font_files()):
         pytest.skip("Noto faces not fetched (hand-script marks --fetch-fonts)")
     assert marks.check_fonts() == marks.rendering()
+
+
+def test_site_fonts_loads_the_checked_face_on_every_marks_page() -> None:
+    """Codex on #76: the check must apply to the face actually printed. `site --fonts`
+    gives each marks page an @font-face rule whose source is the checked file."""
+    record = marks.rendering()
+    for entry in marks.load()["scripts"]:
+        face = entry["font"]
+        html = marks.marks_sheet(scripts.load(entry["script"]))
+        assert face in site_fonts.named_families(html), entry["script"]
+        file, _, sha = marks.FONT_SOURCES[face]
+        assert record["fonts"][face]["sha256"] == sha
+        bundled = site_fonts.add_font_faces(html)
+        rule = f"@font-face{{font-family:'{face}';src:url(fonts/{file})"
+        assert rule in bundled, entry["script"]
+        if entry["script"] not in marks.stale():
+            assert "hand-script site --fonts</code> loads this very file" in html
+            assert f"({file}, the same SHA-256)" in html
 
 
 def test_stale_record_is_reported_on_the_sheet(monkeypatch) -> None:

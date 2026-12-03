@@ -26,6 +26,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from functools import cache
 from html import escape
+from uuid import NAMESPACE_URL, uuid5
 
 from . import scripts, sheets
 from .curriculum import CanonWork, load_linguistics_canon
@@ -69,6 +70,7 @@ READING_SUBFIELDS = (
 TRACK_CAPS = {"brahmic-branch": 1}
 
 WEEKDAY = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+DEFAULT_CALENDAR_NAME = "Hand Script — 12-week study plan"
 
 
 class PlanError(ValueError):
@@ -453,6 +455,88 @@ def format_plan(plan: Plan) -> str:
     if plan.no_data:
         out.append(f"No data file yet (not scheduled): {', '.join(plan.no_data)}")
     return "\n".join(out) + "\n"
+
+
+# --- iCalendar --------------------------------------------------------------
+
+
+def _ical_escape(value: str) -> str:
+    """Escape an RFC 5545 TEXT value."""
+    value = value.replace("\r\n", "\n").replace("\r", "\n")
+    return value.replace("\\", "\\\\").replace("\n", "\\n").replace(";", "\\;").replace(",", "\\,")
+
+
+def _ical_fold(line: str) -> list[str]:
+    """Fold one content line at 75 UTF-8 octets without splitting a character."""
+    folded: list[str] = []
+    current = ""
+    limit = 75
+    for char in line:
+        if current and len((current + char).encode("utf-8")) > limit:
+            folded.append(current)
+            current = " " + char
+            limit = 75
+        else:
+            current += char
+    folded.append(current)
+    return folded
+
+
+def _calendar_activity(day: Day) -> str:
+    """Describe a lesson without reproducing source or passage text."""
+    if day.number == 7:
+        return "Complete the weekly checkpoint"
+    if day.note.startswith("letters: "):
+        return f"Practise the scheduled letters for {day.minutes} minutes"
+    if day.script:
+        return f"Practise the scheduled passage for {day.minutes} minutes"
+    return "Review the scheduled material"
+
+
+def render_calendar(plan: Plan, name: str = DEFAULT_CALENDAR_NAME) -> str:
+    """Render the plan as a deterministic RFC 5545 all-day calendar.
+
+    Each ``VEVENT`` includes ``DTSTAMP``, required by RFC 5545 §3.6.1. The value
+    is the plan start date at 00:00:00 UTC, so the same plan always renders
+    identical bytes. Alarms are omitted: reminders and practice timing stay
+    with the learner.
+    """
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//hand-script//Twelve-week study plan//EN",
+        "CALSCALE:GREGORIAN",
+        f"X-WR-CALNAME:{_ical_escape(name)}",
+    ]
+    identity = f"{plan.start.isoformat()}|{plan.track}|{plan.stage}|{plan.cap}"
+    for week in plan.weeks:
+        for day in week.days:
+            checkpoint = day.number == 7
+            script = day.script or "weekly checkpoint"
+            activity = _calendar_activity(day)
+            summary = f"Hand Script: {'checkpoint' if checkpoint else script}"
+            hint = "hand-script report" if checkpoint else f"hand-script sheets {day.script}"
+            description = (
+                f"Script: {script}\nActivity: {activity}\n"
+                f"Checkpoint: {'yes' if checkpoint else 'no'}\nCommand: {hint}"
+            )
+            if day.review_script:
+                description += f"\nReview: {day.review_script}"
+            uid = uuid5(NAMESPACE_URL, f"hand-script-plan|{identity}|{day.date.isoformat()}")
+            lines.extend(
+                [
+                    "BEGIN:VEVENT",
+                    f"UID:{uid}@hand-script",
+                    f"DTSTAMP:{plan.start:%Y%m%d}T000000Z",
+                    f"DTSTART;VALUE=DATE:{day.date:%Y%m%d}",
+                    f"DTEND;VALUE=DATE:{day.date + timedelta(days=1):%Y%m%d}",
+                    f"SUMMARY:{_ical_escape(summary)}",
+                    f"DESCRIPTION:{_ical_escape(description)}",
+                    "END:VEVENT",
+                ]
+            )
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(part for line in lines for part in _ical_fold(line)) + "\r\n"
 
 
 # --- HTML -------------------------------------------------------------------

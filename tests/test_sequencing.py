@@ -103,6 +103,16 @@ class NextStepTests(unittest.TestCase):
         self.assertEqual(n.start.script, "devanagari")
         self.assertTrue(any("tamil waits" in reason for reason in n.held))
 
+    def test_cap_never_exceeds_the_weekly_copy_days(self):
+        six = ("arabic", "hangul", "devanagari", "kana", "georgian", "armenian")
+        log_entries = []
+        for sid in six:
+            log_entries += entries(sid, DAY - timedelta(days=3), 2)
+        n = sequencing.next_step(log_entries, DAY, track="typological-distance", cap=10)
+        self.assertEqual(n.cap, plan.COPY_DAYS)
+        self.assertNotEqual(n.action, "start")
+        self.assertEqual(len(n.in_progress), plan.COPY_DAYS)
+
     def test_cap_and_track_errors(self):
         with self.assertRaises(ValueError):
             sequencing.next_step([], DAY, cap=0)

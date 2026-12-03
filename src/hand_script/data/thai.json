@@ -453,7 +453,7 @@
       "translit": "ph",
       "formation": "Consonant of the low class, written between the baseline and the x-height. Begin at the head, an outward loop (หัวออก) at the lower left; the line from the head is upright; one stroke from the head.",
       "stroke_paths": [
-        "M44 66 Q44 70 40 70 Q36 70 36 66 Q36 62 40 62 Q44 62 44 66 L44 52 Q36 52 36 44 Q36 30 52 30 Q66 30 66 44 L66 74"
+        "M36 66 Q36 62 40 62 Q44 62 44 66 Q44 70 40 70 Q36 70 36 66 L36 52 Q44 52 44 44 Q44 30 56 30 Q68 30 68 44 L68 74"
       ],
       "practice": [
         "ภ"

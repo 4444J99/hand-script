@@ -83,6 +83,7 @@ LETTER_OPTIONAL = {
     "unicode": str,
     "number": int,
     "strokes": int,
+    "standard_strokes": int,
     "rank": int,
     "aett": int,
     "aicme": str,

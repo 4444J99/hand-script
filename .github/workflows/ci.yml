@@ -25,3 +25,39 @@ jobs:
         run: ruff format --check .
       - name: Test
         run: pytest
+  glyphs:
+    runs-on: ubuntu-latest
+    env:
+      HAND_SCRIPT_FONTS: ${{ github.workspace }}/.cache/hand-script/fonts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Cache registered faces
+        id: font-cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/hand-script/fonts
+          key: ${{ runner.os }}-hand-script-fonts-${{ hashFiles('src/hand_script/data/fonts.json', 'src/hand_script/data/font_licenses.json') }}
+      - name: Fetch registered faces
+        if: steps.font-cache.outputs.cache-hit != 'true'
+        run: hand-script fonts --fetch
+      - name: Check every glyph
+        run: hand-script glyphs
+      - name: Run face-dependent tests without skips
+        shell: bash
+        run: |
+          pytest -n 0 tests/test_glyphs.py tests/test_marks.py tests/test_getting_started.py \
+            --junitxml="$RUNNER_TEMP/face-tests.xml"
+          python - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+
+          report = ET.parse(os.path.join(os.environ["RUNNER_TEMP"], "face-tests.xml"))
+          skipped = sum(int(suite.get("skipped", 0)) for suite in report.iter("testsuite"))
+          if skipped:
+              raise SystemExit(f"face-dependent tests skipped {skipped} test(s)")
+          PY
