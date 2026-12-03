@@ -493,8 +493,10 @@ def _calendar_activity(day: Day) -> str:
 def render_calendar(plan: Plan, name: str = DEFAULT_CALENDAR_NAME) -> str:
     """Render the plan as a deterministic RFC 5545 all-day calendar.
 
-    There is deliberately no ``DTSTAMP`` or alarm: the plan has no creation-time
-    state and leaves reminders and practice timing to the learner.
+    Each ``VEVENT`` includes ``DTSTAMP``, required by RFC 5545 §3.6.1. The value
+    is the plan start date at 00:00:00 UTC, so the same plan always renders
+    identical bytes. Alarms are omitted: reminders and practice timing stay
+    with the learner.
     """
     lines = [
         "BEGIN:VCALENDAR",
@@ -522,6 +524,7 @@ def render_calendar(plan: Plan, name: str = DEFAULT_CALENDAR_NAME) -> str:
                 [
                     "BEGIN:VEVENT",
                     f"UID:{uid}@hand-script",
+                    f"DTSTAMP:{plan.start:%Y%m%d}T000000Z",
                     f"DTSTART;VALUE=DATE:{day.date:%Y%m%d}",
                     f"DTEND;VALUE=DATE:{day.date + timedelta(days=1):%Y%m%d}",
                     f"SUMMARY:{_ical_escape(summary)}",

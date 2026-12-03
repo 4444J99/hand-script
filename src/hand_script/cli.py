@@ -60,14 +60,14 @@ from hand_script.study_resources import load_study_resources
 from hand_script.unicode_inspect import inspect_text
 
 
-def _write_output(content: str, output_path: Path | None) -> None:
+def _write_output(content: str, output_path: Path | None, *, newline: str | None = None) -> None:
     if output_path is None:
         sys.stdout.write(content)
         if not content.endswith("\n"):
             sys.stdout.write("\n")
     else:
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(content, encoding="utf-8")
+        output_path.write_text(content, encoding="utf-8", newline=newline)
 
 
 def _sheet(html: str, args: argparse.Namespace) -> str:
@@ -234,7 +234,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
         if calendar
         else _sheet(plan.render_plan(built), args)
     )
-    _write_output(content, args.output)
+    _write_output(content, args.output, newline="" if calendar else None)
     if args.output is not None:
         sys.stdout.write(plan.format_plan(built))
         print(args.output)

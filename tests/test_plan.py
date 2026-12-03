@@ -181,7 +181,7 @@ def _unfold_calendar(value: str) -> list[str]:
     return logical
 
 
-def test_calendar_has_all_days_stable_uids_and_no_timestamps_or_alarms():
+def test_calendar_has_all_days_stable_uids_required_dtstamp_and_no_alarms():
     built = plan.build_plan(START)
     first = plan.render_calendar(built)
     assert first == plan.render_calendar(built)
@@ -191,6 +191,8 @@ def test_calendar_has_all_days_stable_uids_and_no_timestamps_or_alarms():
     starts = [line for line in lines if line.startswith("DTSTART;VALUE=DATE:")]
     assert starts == [f"DTSTART;VALUE=DATE:{START + timedelta(days=n):%Y%m%d}" for n in range(84)]
     assert len({line for line in lines if line.startswith("UID:")}) == 84
+    stamps = [line for line in lines if line.startswith("DTSTAMP:")]
+    assert stamps == [f"DTSTAMP:{START:%Y%m%d}T000000Z"] * 84
     assert (
         sum(
             line == "DESCRIPTION:Script: weekly checkpoint\\nActivity: Complete the "
@@ -199,7 +201,7 @@ def test_calendar_has_all_days_stable_uids_and_no_timestamps_or_alarms():
         )
         == 12
     )
-    assert "DTSTAMP" not in first and "VALARM" not in first
+    assert "VALARM" not in first
 
 
 def test_calendar_escapes_non_ascii_name_folds_and_omits_copy_text():
@@ -234,3 +236,22 @@ def test_cli_plan_writes_ical_by_suffix_and_explicit_format(tmp_path: Path):
     with redirect_stdout(buf):
         assert cli.main(["plan", "--start", "2027-01-04", "--format", "ical"]) == 0
     assert buf.getvalue().startswith("BEGIN:VCALENDAR\r\n")
+
+
+def test_cli_plan_preserves_ical_crlf_when_text_writes_translate(tmp_path: Path, monkeypatch):
+    """Windows text mode turns each \\n into \\r\\n; .ics output must stay CRLF."""
+    expected = plan.render_calendar(plan.build_plan(START))
+    out = tmp_path / "study.ics"
+    original = Path.write_text
+
+    def windows_write_text(self, data, encoding=None, errors=None, newline=None):
+        if newline is None:
+            data = data.replace("\n", "\r\n")
+        return original(self, data, encoding=encoding, errors=errors, newline="\n")
+
+    monkeypatch.setattr(Path, "write_text", windows_write_text)
+    with redirect_stdout(io.StringIO()):
+        assert cli.main(["plan", "--start", "2027-01-04", "-o", str(out)]) == 0
+    raw = out.read_bytes()
+    assert raw == expected.encode("utf-8")
+    assert b"\r\r\n" not in raw
