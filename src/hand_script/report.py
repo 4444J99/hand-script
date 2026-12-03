@@ -371,7 +371,10 @@ def write_report(html: str, output: Path, log_path: Path) -> Path:
     Raises:
         ValueError: If `output` resolves to the same file as `log_path`.
     """
-    if output.resolve() == log_path.resolve():
+    same_file = output.resolve() == log_path.resolve()
+    if not same_file and output.exists() and log_path.exists():
+        same_file = output.samefile(log_path)
+    if same_file:
         raise ValueError(f"refusing to write the report over the practice log {log_path}")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(html, encoding="utf-8")

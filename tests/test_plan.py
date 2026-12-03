@@ -133,10 +133,40 @@ def test_canon_editions_and_corrected_attribution():
 def test_checkpoints_gate_the_next_script_and_report_weeks(plans):
     p = plans["greek-first-protocol"]
     assert any("check-interference cyrillic hebrew" in c for c in p.weeks[3].checkpoint)
+    assert any("--cap 2" in c for c in p.weeks[3].checkpoint)
     assert any("stabilization" in c for c in p.weeks[3].checkpoint)
     for n in plan.REPORT_WEEKS:
         assert any("hand-script report" in c for c in p.weeks[n - 1].checkpoint)
     assert not any("hand-script report" in c for c in p.weeks[0].checkpoint)
+
+
+def test_large_cap_rotates_copy_days_across_every_active_script():
+    p = plan.build_plan(START, track="typological-distance", cap=10)
+    active = {p.files[sid] for week in p.weeks for sid, _ in week.active}
+    copied = {day.script for week in p.weeks for day in week.days if day.script}
+    assert active <= copied
+
+
+def test_large_cap_rotation_covers_every_letter_group_before_passages():
+    p = plan.build_plan(START, track="typological-distance", cap=10)
+    for sid in {sid for week in p.weeks for sid, _ in week.active}:
+        file_id = p.files[sid]
+        expected = {letter["name"] for letter in scripts.load(file_id)["letters"]}
+        taught = {
+            name
+            for week in p.weeks
+            for day in week.days
+            if day.script == file_id and day.note.startswith("letters: ")
+            for name in day.note.removeprefix("letters: ").split(", ")
+            if name
+        }
+        passage_seen = any(
+            day.script == file_id and not day.note.startswith("letters: ")
+            for week in p.weeks
+            for day in week.days
+        )
+        if passage_seen:
+            assert taught == expected, sid
 
 
 def test_render_has_wall_chart_then_one_page_per_week(plans):

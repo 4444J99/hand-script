@@ -765,7 +765,8 @@ def cmd_today(args: argparse.Namespace) -> int:
         print(json.dumps(asdict(t), indent=2, default=str, ensure_ascii=False))
     else:
         print(today.format_today(t))
-    print(out)
+    if not args.json:
+        print(out)
     return 0
 
 
@@ -780,7 +781,8 @@ def cmd_report(args: argparse.Namespace) -> int:
         print(json.dumps(asdict(rep), indent=2, default=str))
     else:
         print(report.format_report(rep))
-    print(out)
+    if not args.json:
+        print(out)
     return 0
 
 
