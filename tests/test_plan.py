@@ -139,33 +139,39 @@ def test_checkpoints_gate_the_next_script_and_report_weeks(plans):
     assert not any("hand-script report" in c for c in p.weeks[0].checkpoint)
 
 
-def test_large_cap_rotates_copy_days_across_every_active_script():
-    p = plan.build_plan(START, track="typological-distance", cap=10)
+@pytest.mark.parametrize("track", TRACKS)
+@pytest.mark.parametrize("cap", [1, 2, 3, 6, 10])
+def test_copy_rotation_reaches_every_active_script(track, cap):
+    """A capped rotation must not strand an introduced script without copy work."""
+    p = plan.build_plan(START, track=track, cap=cap)
     active = {p.files[sid] for week in p.weeks for sid, _ in week.active}
     copied = {day.script for week in p.weeks for day in week.days if day.script}
     assert active <= copied
 
 
-def test_large_cap_rotation_covers_every_letter_group_before_passages():
-    p = plan.build_plan(START, track="typological-distance", cap=10)
+@pytest.mark.parametrize("track", TRACKS)
+@pytest.mark.parametrize("cap", [1, 2, 3, 6, 10])
+def test_copy_rotation_covers_every_letter_group_before_passages(track, cap):
+    """Rotation may delay a script, but it may not skip its untaught groups."""
+    p = plan.build_plan(START, track=track, cap=cap)
     for sid in {sid for week in p.weeks for sid, _ in week.active}:
         file_id = p.files[sid]
         expected = {letter["name"] for letter in scripts.load(file_id)["letters"]}
-        taught = {
-            name
+        letter_notes = [
+            day.note
             for week in p.weeks
             for day in week.days
             if day.script == file_id and day.note.startswith("letters: ")
-            for name in day.note.removeprefix("letters: ").split(", ")
-            if name
-        }
+        ]
         passage_seen = any(
             day.script == file_id and not day.note.startswith("letters: ")
             for week in p.weeks
             for day in week.days
         )
         if passage_seen:
-            assert taught == expected, sid
+            # Some letter names themselves contain commas, so do not parse the
+            # human-readable list by splitting on its separator.
+            assert all(any(name in note for note in letter_notes) for name in expected), sid
 
 
 def test_render_has_wall_chart_then_one_page_per_week(plans):
