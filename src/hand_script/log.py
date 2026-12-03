@@ -314,19 +314,66 @@ def import_csv(source: Path, destination: Path, *, overwrite: bool = False) -> i
     destination.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix=f".{destination.name}.", dir=destination.parent)
     try:
-        with os.fdopen(fd, "w", encoding="utf-8", newline="") as output:
+        # Default newline policy, as in `append`, so a restored log has the same
+        # bytes as one written by `log add` on every platform.
+        with os.fdopen(fd, "w", encoding="utf-8") as output:
             for entry in entries:
                 output.write(json.dumps(entry, ensure_ascii=False) + "\n")
             output.flush()
             os.fsync(output.fileno())
-        if destination.exists() and not overwrite:
-            raise FileExistsError(f"destination exists (use --overwrite): {destination}")
-        os.replace(temporary, destination)
-    except BaseException:
+        if overwrite:
+            os.replace(temporary, destination)
+        else:
+            _publish_no_clobber(Path(temporary), destination)
+    finally:
         with suppress(FileNotFoundError):
             os.unlink(temporary)
-        raise
     return len(entries)
+
+
+def _publish_no_clobber(temporary: Path, destination: Path) -> None:
+    """Move `temporary` to `destination` in one step that fails if it already exists.
+
+    A hard link is created atomically and raises `FileExistsError` when the name is
+    taken, so a destination created after the early existence check (for example
+    by a concurrent import) is never replaced.  The caller removes `temporary`.
+    On a filesystem without hard links, an exclusive create is used instead: still
+    no-clobber, though a reader could see the file before it is complete.
+    """
+    try:
+        os.link(temporary, destination)
+        return
+    except FileExistsError:
+        raise FileExistsError(f"destination exists (use --overwrite): {destination}") from None
+    except OSError as e:
+        if e.errno not in _NO_HARD_LINKS:
+            raise
+    data = temporary.read_bytes()
+    try:
+        with destination.open("xb") as output:
+            output.write(data)
+            output.flush()
+            os.fsync(output.fileno())
+    except FileExistsError:
+        raise FileExistsError(f"destination exists (use --overwrite): {destination}") from None
+    except BaseException:
+        with suppress(FileNotFoundError):
+            destination.unlink()
+        raise
+
+
+_NO_HARD_LINKS = frozenset(
+    code
+    for code in (
+        getattr(errno, "EPERM", None),
+        getattr(errno, "ENOTSUP", None),
+        getattr(errno, "EOPNOTSUPP", None),
+        getattr(errno, "EXDEV", None),
+        getattr(errno, "EMLINK", None),
+        getattr(errno, "ENOSYS", None),
+    )
+    if code is not None
+)
 
 
 def _score_problem(scores: object) -> str | None:

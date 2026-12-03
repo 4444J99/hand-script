@@ -221,9 +221,15 @@ def cmd_log_summary(args: argparse.Namespace) -> int:
 
 def cmd_log_export(args: argparse.Namespace) -> int:
     """Export the selected JSONL practice log as deterministic CSV."""
-    content = log.export_csv(_log_path(args))
+    source = _log_path(args)
+    try:
+        content = log.export_csv(source)
+    except OSError as e:
+        where = e.filename if e.filename is not None else source
+        print(f"error: cannot read {where}: {e.strerror or e}")
+        return 2
     if args.output is None:
-        sys.stdout.write(content)
+        _write_stdout_verbatim(content)
         return 0
     try:
         args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -235,6 +241,22 @@ def cmd_log_export(args: argparse.Namespace) -> int:
         print(f"error: cannot write {args.output}: {e.strerror or e}")
         return 2
     return 0
+
+
+def _write_stdout_verbatim(content: str) -> None:
+    """Write `content` to stdout with no newline translation.
+
+    Text-mode stdout turns each "\\n" into "\\r\\n" on Windows, which would add
+    carriage returns to line breaks inside quoted CSV cells.  Writing the UTF-8
+    bytes to the underlying buffer keeps the export byte-for-byte as built.
+    """
+    buffer = getattr(sys.stdout, "buffer", None)
+    if buffer is None:
+        sys.stdout.write(content)
+        return
+    sys.stdout.flush()
+    buffer.write(content.encode("utf-8"))
+    buffer.flush()
 
 
 def cmd_log_import(args: argparse.Namespace) -> int:

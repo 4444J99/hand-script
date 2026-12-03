@@ -230,3 +230,95 @@ def test_cli_reports_missing_source_and_directory_destination(
     assert out.startswith("error: ") and "some_dir" in out
     assert folder.is_dir() and list(folder.iterdir()) == []
     assert [p.name for p in tmp_path.iterdir() if p.name.startswith(".")] == []
+
+
+def test_import_never_replaces_a_destination_created_during_the_import(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = tmp_path / "backup.csv"
+    source.write_text(log.export_csv(_logged(tmp_path)), encoding="utf-8")
+    destination = tmp_path / "restored.jsonl"
+    real_fsync = log.os.fsync
+
+    def create_destination_then_fsync(fd: int) -> None:
+        # Another process creates the destination after the early existence check.
+        real_fsync(fd)
+        if not destination.exists():
+            destination.write_text("someone else's log\n", encoding="utf-8")
+
+    monkeypatch.setattr(log.os, "fsync", create_destination_then_fsync)
+    with pytest.raises(FileExistsError, match="--overwrite"):
+        log.import_csv(source, destination)
+    assert destination.read_text(encoding="utf-8") == "someone else's log\n"
+    assert sorted(p.name for p in tmp_path.iterdir()) == sorted(
+        ["backup.csv", "log.jsonl", "restored.jsonl"]
+    )
+
+
+def test_import_falls_back_to_exclusive_create_without_hard_links(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = tmp_path / "backup.csv"
+    source.write_text(log.export_csv(_logged(tmp_path)), encoding="utf-8")
+    destination = tmp_path / "restored.jsonl"
+
+    def no_links(*_args: object) -> None:
+        raise PermissionError(log.errno.EPERM, "hard links not supported")
+
+    monkeypatch.setattr(log.os, "link", no_links)
+    assert log.import_csv(source, destination) == 2
+    assert log.read(destination) == entries()
+    assert sorted(p.name for p in tmp_path.iterdir()) == sorted(
+        ["backup.csv", "log.jsonl", "restored.jsonl"]
+    )
+
+
+def test_cli_export_reports_an_unreadable_log(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    folder = tmp_path / "not-a-log"
+    folder.mkdir()
+    assert cli.main(["log", "--file", str(folder), "export"]) == 2
+    out = capsys.readouterr().out
+    assert out.startswith("error: cannot read ")
+    assert str(folder) in out
+
+
+def test_cli_export_to_stdout_writes_bytes_without_newline_translation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = tmp_path / "log.jsonl"
+    log.append(source, log.make_entry(date(2026, 12, 3), "greek", 4, note="first\nsecond"))
+    raw = io.BytesIO()
+    # A Windows-style text stdout: every "\n" written through it becomes "\r\n".
+    stdout = io.TextIOWrapper(raw, encoding="utf-8", newline="\r\n", write_through=True)
+    monkeypatch.setattr(cli.sys, "stdout", stdout)
+    assert cli.main(["log", "--file", str(source), "export"]) == 0
+    exported = raw.getvalue()
+    assert b"\r" not in exported
+    assert exported == log.export_csv(source).encode("utf-8")
+    backup = tmp_path / "backup.csv"
+    backup.write_bytes(exported)
+    restored = tmp_path / "restored.jsonl"
+    log.import_csv(backup, restored)
+    assert log.read(restored)[0]["note"] == "first\nsecond"
+
+
+def test_standalone_carriage_return_in_a_note_is_quoted_and_round_trips(
+    tmp_path: Path,
+) -> None:
+    source = tmp_path / "log.jsonl"
+    log.append(source, log.make_entry(date(2026, 12, 3), "greek", 4, note="first\rsecond"))
+    exported = log.export_csv(source)
+    assert '"first\rsecond"' in exported
+    backup = tmp_path / "backup.csv"
+    backup.write_text(exported, encoding="utf-8", newline="")
+    restored = tmp_path / "restored.jsonl"
+    log.import_csv(backup, restored)
+    assert log.read(restored)[0]["note"] == "first\rsecond"
+
+
+def _logged(tmp_path: Path) -> Path:
+    source = tmp_path / "log.jsonl"
+    write_log(source, entries())
+    return source
