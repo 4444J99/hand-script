@@ -199,3 +199,22 @@ def test_cli_hands_and_hand_sheet(capsys, tmp_path: Path) -> None:
     capsys.readouterr()
     assert main(["hand-sheet", "all", "--out", str(tmp_path), "--rows", "3"]) == 0
     assert sorted(p.name for p in tmp_path.iterdir()) == sorted(f"hand-{i}.html" for i in IDS)
+
+
+def test_letter_paper_rejects_rows_that_only_fit_a4(tmp_path: Path) -> None:
+    assert (
+        main(
+            [
+                "hand-sheet",
+                "italic",
+                "--out",
+                str(tmp_path),
+                "--rows",
+                "9",
+                "--paper",
+                "letter",
+            ]
+        )
+        == 2
+    )
+    assert not (tmp_path / "hand-italic.html").exists()

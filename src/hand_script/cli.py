@@ -165,7 +165,7 @@ def cmd_hand_sheet(args: argparse.Namespace) -> int:
     out.mkdir(parents=True, exist_ok=True)
     for hid in ids:
         path = out / f"hand-{hid}.html"
-        sheet = hands.hand_sheet(hands.get_hand(hid, doc), rows=args.rows)
+        sheet = hands.hand_sheet(hands.get_hand(hid, doc), rows=args.rows, paper_size=args.paper)
         path.write_text(_sheet(sheet, args), encoding="utf-8")
         print(path)
     return 0

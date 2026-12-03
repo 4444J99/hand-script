@@ -1,5 +1,6 @@
 import io
 import tempfile
+import unicodedata
 import unittest
 from contextlib import redirect_stdout
 from datetime import date, timedelta
@@ -43,6 +44,19 @@ class DailyTests(unittest.TestCase):
         greek = scripts.load("greek")
         plain = next(c for c in greek["copy_lines"] if c["source"] == "Iliad 1.1 (plain)")
         self.assertIn("wrath", plain["gloss"].lower())
+
+    def test_full_width_hangul_models_fit_the_printable_line(self):
+        rot = daily.rotation()
+        for day in (date(2026, 3, 9), date(2026, 4, 6), date(2026, 5, 4)):
+            picked = daily.pick(day, rot)
+            self.assertEqual(picked["script"]["id"], "hangul")
+            style = daily._line_style({**picked["script"], "_text": picked["passage"]["text"]})
+            size = float(style.split("font-size:", 1)[1].split("pt", 1)[0])
+            units = sum(
+                1.0 if unicodedata.east_asian_width(ch) in "WF" else 0.55
+                for ch in picked["passage"]["text"]
+            )
+            self.assertLessEqual(size * units, daily.MODEL_WIDTH_PT * 0.95 + 0.1)
 
     def test_passage_advances_each_time_the_script_returns(self):
         rot = daily.rotation()

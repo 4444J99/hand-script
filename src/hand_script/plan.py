@@ -197,6 +197,20 @@ def _letters_copy(file_id: str, week_of_script: int, part: int, parts: int) -> t
     return copy, f"letters: {names}"
 
 
+def _letter_groups_copy(
+    file_id: str, first_group: int, last_group: int, part: int, parts: int
+) -> tuple[str, str]:
+    """Copy a share of consecutive teaching groups, catching up after an omitted week."""
+    data = _alphabet(file_id)
+    letters = []
+    for group in range(first_group, last_group + 1):
+        letters.extend(_chunk(list(data["letters"]), LETTER_WEEKS, group - 1))
+    letters = _chunk(letters, parts, part)
+    copy = "  ".join(" ".join(letter["practice"]) for letter in letters)
+    names = ", ".join(letter["name"] for letter in letters)
+    return copy, f"letters: {names}"
+
+
 def _passage(file_id: str, index: int) -> tuple[str, str, str]:
     """(text, "source: gloss", "source - edition") of a copy line; no edition gives ""."""
     lines = _alphabet(file_id)["copy_lines"]
@@ -261,6 +275,8 @@ def build_plan(
     sched, left = _schedule(trk.scripts, files, catalog, cap)
     names = {s.id: s.name for s in catalog.scripts}
     copy_counts: dict[str, int] = {}
+    letter_groups: dict[str, int] = {}
+    delayed_letters: set[str] = set()
 
     weeks: list[Week] = []
     for w, (introduced, active, review, held) in enumerate(sched, 1):
@@ -273,6 +289,15 @@ def build_plan(
             if len(turn) > COPY_DAYS
             else turn
         )
+        week_letter_groups: dict[str, tuple[int, int]] = {}
+        for sid in week_turn:
+            k = dict(active_k).get(sid)
+            completed = letter_groups.get(sid, 0)
+            if k is not None and completed < LETTER_WEEKS:
+                due = min(k, LETTER_WEEKS)
+                if completed < k - 1:
+                    delayed_letters.add(sid)
+                week_letter_groups[sid] = (completed + 1, due)
         for d in range(1, COPY_DAYS + 1):
             day_date = wk_start + timedelta(days=d - 1)
             sid = week_turn[(d - 1) % len(week_turn)] if week_turn else None
@@ -283,8 +308,20 @@ def build_plan(
                 mine = [i for i in range(COPY_DAYS) if week_turn[i % len(week_turn)] == sid]
                 part = mine.index(d - 1)
                 k = dict(active_k).get(sid)
-                if k is not None and k <= LETTER_WEEKS:
-                    copy, note = _letters_copy(files[sid], k, part, len(mine))
+                if sid in week_letter_groups:
+                    first_group, last_group = week_letter_groups[sid]
+                    copy, note = _letter_groups_copy(
+                        files[sid], first_group, last_group, part, len(mine)
+                    )
+                    if (
+                        last_group == LETTER_WEEKS
+                        and sid in delayed_letters
+                        and part == len(mine) - 1
+                    ):
+                        p_copy, p_note, ed = _passage(files[sid], copy_counts.get(sid, 0))
+                        copy = f"{copy}  {p_copy}"
+                        note = f"{note}; passage: {p_note}"
+                        editions.append(ed)
                 else:
                     copy, note, ed = _passage(files[sid], (w - 1) * len(mine) + part)
                     editions.append(ed)
@@ -309,6 +346,8 @@ def build_plan(
                     tuple(e for e in editions if e),
                 )
             )
+        for sid, (_, last_group) in week_letter_groups.items():
+            letter_groups[sid] = last_group
         days.append(Day(wk_start + timedelta(days=6), 7, None, "", "checkpoint", 0, None, "", ""))
         week_readings = tuple(r for r in readings if r.first_week <= w <= r.last_week)
         next_intro = sched[w][0] if w < PLAN_WEEKS else ()

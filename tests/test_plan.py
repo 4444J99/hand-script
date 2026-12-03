@@ -148,6 +148,20 @@ def test_large_active_sets_rotate_copy_days_between_weeks():
     }
     assert {p.files[sid] for sid, _ in p.weeks[8].active} <= active
 
+    for sid, _ in p.weeks[8].active:
+        file_id = p.files[sid]
+        days = [
+            d for week in p.weeks[8:12] for d in week.days[: plan.COPY_DAYS] if d.script == file_id
+        ]
+        copied_names = {
+            name
+            for day in days
+            if day.note.startswith("letters: ")
+            for name in day.note.split(";", 1)[0].removeprefix("letters: ").split(", ")
+        }
+        assert copied_names == {letter["name"] for letter in scripts.load(file_id)["letters"]}, sid
+        assert any("passage:" in day.note for day in days), sid
+
 
 def test_render_has_wall_chart_then_one_page_per_week(plans):
     html = plan.render_plan(plans["greek-first-protocol"])

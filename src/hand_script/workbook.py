@@ -512,12 +512,20 @@ def _is_jamo(ch: str) -> bool:
     return 0x1100 <= cp <= 0x11FF or 0xA960 <= cp <= 0xA97F or 0xD7B0 <= cp <= 0xD7FF
 
 
+def _is_leading_jamo(ch: str) -> bool:
+    cp = ord(ch)
+    return 0x1100 <= cp <= 0x115F or 0xA960 <= cp <= 0xA97F
+
+
 def _graphemes(text: str) -> list[str]:
     """Visible cells, including one conjoining-jamo syllable per cell."""
     out: list[str] = []
     for ch in text:
         mark = unicodedata.combining(ch) or unicodedata.category(ch).startswith("M")
-        if out and (mark or (_is_jamo(ch) and _is_jamo(out[-1][-1]))):
+        joins_jamo = (
+            bool(out) and _is_jamo(ch) and _is_jamo(out[-1][-1]) and not _is_leading_jamo(ch)
+        )
+        if out and (mark or joins_jamo):
             out[-1] += ch
         else:
             out.append(ch)
@@ -623,8 +631,8 @@ def copy_page(script: dict, item: dict, ctx: dict, paper: Paper, index: int = 1)
     kind = ruling(script, ctx)
     if kind == "square-grid":
         n_cells = int(paper.content_width // CELL)
-        text = item["text"]
-        lines = [text[i : i + n_cells] for i in range(0, len(text), n_cells)]
+        cells = _graphemes(item["text"])
+        lines = ["".join(cells[i : i + n_cells]) for i in range(0, len(cells), n_cells)]
     else:
         lines = wrap_text(item["text"], copy_units(script, paper))
     rh = _rule_h(kind)
@@ -695,7 +703,7 @@ def recall_pages(script: dict, paper: Paper, ctx: dict) -> list[Page]:
         q = f'<p class="q" style="font-size:9pt">{escape(cue)}</p>'
         lines = len(wrap_text(item["text"], copy_units(script, paper)))
         if kind == "square-grid":
-            lines = math.ceil(len(item["text"]) / int(paper.content_width // CELL))
+            lines = math.ceil(len(_graphemes(item["text"])) / int(paper.content_width // CELL))
         h = qh + lines * _rule_h(kind)
         blocks.append(_block(h, q + ruled_lines(kind, lines, rtl, paper)))
     sub = "Cover the chart. Write from memory, then check against the key at the back."

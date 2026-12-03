@@ -9,6 +9,8 @@ back `RECALL_OFFSETS` days, so a passage returns after one, three and seven days
 
 from __future__ import annotations
 
+import math
+import unicodedata
 from datetime import date, timedelta
 from functools import cache
 from html import escape
@@ -21,6 +23,7 @@ RECALL_OFFSETS = (1, 3, 7)
 COPY_LINES = 4  # blank ruled lines under the model and ghost lines
 MAX_DAYS = 366
 NO_TRANSLIT = "(no transliteration recorded for this line)"
+MODEL_WIDTH_PT = 186 / 25.4 * 72
 
 # Each recall kind: (prompt template, which passage field is the cue, which is the answer).
 RECALL_KINDS = (
@@ -140,7 +143,12 @@ def _span(text: str, script: dict | None) -> str:
 
 
 def _line_style(script: dict) -> str:
-    size = min(26.0, max(10.0, 26.0 * 30 / max(30, len(script.get("_text", "")))))
+    text = script.get("_text", "")
+    # Full-width glyphs occupy about one em; Latin-like glyphs average nearer
+    # half an em.  Fit the estimated advance into the printable 186 mm line.
+    units = sum(1.0 if unicodedata.east_asian_width(ch) in "WF" else 0.55 for ch in text)
+    size = min(26.0, max(10.0, MODEL_WIDTH_PT * 0.95 / max(1.0, units)))
+    size = math.floor(size * 10) / 10
     rtl = ";direction:rtl;text-align:right" if script["direction"] == "rtl" else ""
     return f' style="font-family:{escape(script["font"])};font-size:{size:.1f}pt{rtl}"'
 

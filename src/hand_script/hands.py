@@ -155,7 +155,9 @@ def _f(v: float) -> str:
     return f"{v:.2f}".rstrip("0").rstrip(".")
 
 
-def ruled_rows(hand: dict, rows: int, texts: list[str] | None = None) -> str:
+def ruled_rows(
+    hand: dict, rows: int, texts: list[str] | None = None, paper_size: str | paper.Paper = "a4"
+) -> str:
     """SVG of `rows` ruled rows at the hand's proportions, in millimetres.
 
     Every row has the ascender line, waistline, baseline and descender line, slant
@@ -167,8 +169,9 @@ def ruled_rows(hand: dict, rows: int, texts: list[str] | None = None) -> str:
     off = line_offsets(hand)
     row_h = off["descender"] + ROW_GAP
     height = rows * row_h
-    if height > paper.get("a4").content_height:
-        raise ValueError(f"{rows} rows do not fit on an A4 page at {hand['name']} scale")
+    page = paper.get(paper_size)
+    if height > page.content_height:
+        raise ValueError(f"{rows} rows do not fit on {page.name} at {hand['name']} scale")
     slant = math.tan(math.radians(hand["slant_deg"]["nominal"]))
     parts = [
         f'<svg class="hand-rows" width="{_f(PAGE_W)}mm" height="{_f(height)}mm" '
@@ -348,7 +351,7 @@ table.spec th { text-align: left; padding-right: 3mm; color: #666; font-weight: 
 CSS = paper.page_css(CSS)
 
 
-def hand_sheet(hand: dict, rows: int = 6) -> str:
+def hand_sheet(hand: dict, rows: int = 6, paper_size: str | paper.Paper = "a4") -> str:
     """Printable A4 exemplar sheet for one hand.
 
     Page 1: specification, nib ladder, letter-form and ductus table. Page 2: the
@@ -380,10 +383,10 @@ def hand_sheet(hand: dict, rows: int = 6) -> str:
         f'<div class="ductus">{ductus}</div>'
         f'<section class="rows"><h2>Copy: {escape(c["source"])}</h2>'
         f'<div class="copy"><div class="reference-text">{escape(c["text"])}</div>'
-        f"{ruled_rows(hand, len(model))}"
+        f"{ruled_rows(hand, len(model), paper_size=paper_size)}"
         f'<div class="gloss">{escape(c["gloss"])}</div>'
         f'<div class="ed">{escape(c["edition"])}</div></div>'
-        f"<h2>Practice rows</h2>{ruled_rows(hand, rows)}</section>"
+        f"<h2>Practice rows</h2>{ruled_rows(hand, rows, paper_size=paper_size)}</section>"
     )
     return (
         "<!doctype html>\n"
