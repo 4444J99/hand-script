@@ -9,6 +9,8 @@ back `RECALL_OFFSETS` days, so a passage returns after one, three and seven days
 
 from __future__ import annotations
 
+import math
+import unicodedata
 from datetime import date, timedelta
 from functools import cache
 from html import escape
@@ -21,6 +23,7 @@ RECALL_OFFSETS = (1, 3, 7)
 COPY_LINES = 4  # blank ruled lines under the model and ghost lines
 MAX_DAYS = 366
 NO_TRANSLIT = "(no transliteration recorded for this line)"
+MODEL_WIDTH_PT = 186 / 25.4 * 72
 
 # Each recall kind: (prompt template, which passage field is the cue, which is the answer).
 RECALL_KINDS = (
@@ -140,8 +143,26 @@ def _span(text: str, script: dict | None) -> str:
 
 
 def _line_style(script: dict) -> str:
+    text = script.get("_text", "")
+    # Full-width glyphs occupy about one em.  Do not use the Latin average for
+    # every other script: Georgian and Armenian glyphs in the registered faces
+    # are substantially wider and that estimate clipped real bundled passages.
+    # 0.75 em is a deliberately conservative cross-script advance; spaces are
+    # narrower and combining marks have no independent advance.
+    units = sum(
+        0.0
+        if unicodedata.combining(ch)
+        else 0.35
+        if ch.isspace()
+        else 1.0
+        if unicodedata.east_asian_width(ch) in "WF"
+        else 0.75
+        for ch in text
+    )
+    size = min(26.0, max(10.0, MODEL_WIDTH_PT * 0.95 / max(1.0, units)))
+    size = math.floor(size * 10) / 10
     rtl = ";direction:rtl;text-align:right" if script["direction"] == "rtl" else ""
-    return f' style="font-family:{escape(script["font"])}{rtl}"'
+    return f' style="font-family:{escape(script["font"])};font-size:{size:.1f}pt{rtl}"'
 
 
 def day_section(day: date, rot: list[dict] | None = None) -> str:
@@ -149,7 +170,7 @@ def day_section(day: date, rot: list[dict] | None = None) -> str:
     rot = rot if rot is not None else rotation()
     today = pick(day, rot)
     script, p = today["script"], today["passage"]
-    style = _line_style(script)
+    style = _line_style({**script, "_text": p["text"]})
     text = escape(p["text"])
     parts = [
         f"<h1>{escape(script['name'])} - {day.strftime('%a %d %b %Y')}</h1>",

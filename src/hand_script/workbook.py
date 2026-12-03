@@ -507,19 +507,33 @@ def ruled_lines(kind: str, count: int, rtl: bool, paper: Paper, texts=(), ghost=
     return "".join(out)
 
 
+def _is_jamo(ch: str) -> bool:
+    cp = ord(ch)
+    return 0x1100 <= cp <= 0x11FF or 0xA960 <= cp <= 0xA97F or 0xD7B0 <= cp <= 0xD7FF
+
+
+def _is_leading_jamo(ch: str) -> bool:
+    cp = ord(ch)
+    return 0x1100 <= cp <= 0x115F or 0xA960 <= cp <= 0xA97F
+
+
 def _square_clusters(text: str) -> list[str]:
-    """Keep combining marks and conjoining Hangul jamo in one writing cell."""
+    """Visible cells, including one conjoining-jamo syllable per cell."""
     out: list[str] = []
-    for char in text:
-        name = unicodedata.name(char, "")
-        joins = unicodedata.combining(char) or name.startswith(
-            ("HANGUL JUNGSEONG", "HANGUL JONGSEONG")
+    for ch in text:
+        mark = unicodedata.combining(ch) or unicodedata.category(ch).startswith("M")
+        joins_jamo = (
+            bool(out) and _is_jamo(ch) and _is_jamo(out[-1][-1]) and not _is_leading_jamo(ch)
         )
-        if joins and out:
-            out[-1] += char
+        if out and (mark or joins_jamo):
+            out[-1] += ch
         else:
-            out.append(char)
+            out.append(ch)
     return out
+
+
+# Backward-compatible private name used by existing callers and tests.
+_graphemes = _square_clusters
 
 
 def _rule_h(kind: str) -> float:
@@ -621,8 +635,8 @@ def copy_page(script: dict, item: dict, ctx: dict, paper: Paper, index: int = 1)
     kind = ruling(script, ctx)
     if kind == "square-grid":
         n_cells = int(paper.content_width // CELL)
-        text = item["text"]
-        lines = [text[i : i + n_cells] for i in range(0, len(text), n_cells)]
+        cells = _square_clusters(item["text"])
+        lines = ["".join(cells[i : i + n_cells]) for i in range(0, len(cells), n_cells)]
     else:
         lines = wrap_text(item["text"], copy_units(script, paper))
     rh = _rule_h(kind)
@@ -693,7 +707,9 @@ def recall_pages(script: dict, paper: Paper, ctx: dict) -> list[Page]:
         q = f'<p class="q" style="font-size:9pt">{escape(cue)}</p>'
         lines = len(wrap_text(item["text"], copy_units(script, paper)))
         if kind == "square-grid":
-            lines = math.ceil(len(item["text"]) / int(paper.content_width // CELL))
+            lines = math.ceil(
+                len(_square_clusters(item["text"])) / int(paper.content_width // CELL)
+            )
         h = qh + lines * _rule_h(kind)
         blocks.append(_block(h, q + ruled_lines(kind, lines, rtl, paper)))
     sub = "Cover the chart. Write from memory, then check against the key at the back."
@@ -877,6 +893,10 @@ p {{ margin: 0; line-height: {LINE_HEIGHT}; }}
 .grid .cell i.top {{ top: 0; bottom: 0; left: 50%; right: auto; border-top: 0;
   height: auto; border-left: 0.2mm dashed #9bd; }}
 .grid .cell {{ font-size: 24pt; }}
+.grid .cell i.top, .grid .cell i.base {{ display: none; }}
+.grid .cell i.mid {{ top: 7mm; border-top: 0.2mm dashed #9bd; }}
+.grid .cell::after {{ content: ""; position: absolute; top: 0; bottom: 0; left: 7mm;
+                      border-left: 0.2mm dashed #9bd; }}
 .srcline {{ font-size: 10pt; font-weight: bold; }}
 .srcline.one {{ line-height: {SRCLINE_H}mm; white-space: nowrap; overflow: hidden;
                 text-overflow: ellipsis; }}

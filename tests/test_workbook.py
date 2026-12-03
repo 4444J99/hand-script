@@ -6,6 +6,7 @@ import unicodedata
 import unittest
 from html import escape
 from pathlib import Path
+from types import SimpleNamespace
 
 from hand_script import cli, scripts, sheets, workbook
 
@@ -17,6 +18,29 @@ def _built(sid, paper):
 
 
 class GeometryTests(unittest.TestCase):
+    def test_square_grid_clusters_jamo_and_draws_tianzige_cross(self):
+        html = workbook.ruled_lines("square-grid", 1, False, workbook.PAPERS["a4"], ["ᄍᆞᆼ"])
+        self.assertIn(">ᄍᆞᆼ</span>", html)
+        self.assertEqual(html.count('class="cell model"'), 1)
+        self.assertIn(
+            ".grid .cell::after", workbook.css(scripts.load("hanzi"), workbook.PAPERS["a4"])
+        )
+
+    def test_conjoining_jamo_start_a_new_cell_at_each_leading_consonant(self):
+        self.assertEqual(workbook._graphemes("ᄉᆞᄆᆞᆺ"), ["ᄉᆞ", "ᄆᆞᆺ"])
+        self.assertEqual(workbook._graphemes("ᄍᆞᆼᄅᆞᆯ"), ["ᄍᆞᆼ", "ᄅᆞᆯ"])
+
+        narrow = workbook.Paper("test", "test", "test", 40, 100, 1, 1, 6, 6)
+        item = {"text": "ᄉᆞᄆᆞᆺᄒᆞᆯ", "source": "test"}
+        page = workbook.copy_page(
+            scripts.load("hangul"), item, {"spec": SimpleNamespace(ruling="square-grid")}, narrow
+        )
+        dark = page.body.split('<div class="grid"><div class="cell ghost"', 1)[0]
+        self.assertEqual(dark.count('class="grid"'), 2)
+        self.assertIn("<span>ᄉᆞ</span>", dark)
+        self.assertIn("<span>ᄆᆞᆺ</span>", dark)
+        self.assertIn("<span>ᄒᆞᆯ</span>", dark)
+
     def test_paper_sizes_follow_the_standards(self):
         a4, letter = workbook.PAPERS["a4"], workbook.PAPERS["letter"]
         self.assertEqual((a4.width, a4.height), (210, 297))

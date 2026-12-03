@@ -336,3 +336,17 @@ def test_audit_review_fixes() -> None:
     assert any("over the 237.0mm printable height" in p for p in found)
     sides = _page("", "", "@page { size: A4; margin: 12mm 12mm; margin-left: 4mm; }")
     assert any("under 10.0mm" in p for p in paper.audit(sides, "a4"))
+    specific = _page(
+        ".uncovered { font-family: Helvetica, sans-serif; } "
+        "p { font-family: 'Noto Sans Syriac', serif; }",
+        '<p class="uncovered">ܒܪܫܝܬ</p>',
+    )
+    assert any("syriac text" in p for p in paper.audit(specific, "a4"))
+    minimum = _page(".b { width: 100mm; min-width: 200mm; }", '<div class="b"></div>')
+    assert any("200.0mm wide" in p for p in paper.audit(minimum, "a4"))
+    landscape = _page(
+        ".b { height: 260mm; break-inside: avoid; }",
+        '<div class="b"></div>',
+        "@page { size: A4 landscape; margin: 12mm; }",
+    )
+    assert any("size a4 landscape is not A4" in p for p in paper.audit(landscape, "a4"))

@@ -253,9 +253,19 @@ def validate(doc: object, file_id: str) -> list[str]:
         errors.append(f"{file_id}: 'direction' must be one of {DIRECTIONS}")
     if doc.get("word_division") not in WORD_DIVISIONS:
         errors.append(f"{file_id}: 'word_division' must be one of {WORD_DIVISIONS}")
-    has_paths = any(
-        letter.get("stroke_paths") for _, letter in letter_entries(doc) if isinstance(letter, dict)
+    # Do not traverse the letter tables until their container and entry types have
+    # been checked.  Validation must report malformed input, not crash while trying
+    # to perform the later cross-field stroke-source check.
+    main_letters = doc.get("letters")
+    safe_letters = (
+        [letter for letter in main_letters if isinstance(letter, dict)]
+        if isinstance(main_letters, list)
+        else []
     )
+    for table in supplements(doc):
+        if isinstance(table, dict) and isinstance(table.get("letters"), list):
+            safe_letters.extend(letter for letter in table["letters"] if isinstance(letter, dict))
+    has_paths = any(letter.get("stroke_paths") for letter in safe_letters)
     if has_paths and not doc.get("stroke_source"):
         errors.append(f"{file_id}: letters carry 'stroke_paths' but no 'stroke_source' is cited")
     if not str(doc.get("translit_system", "")).strip():

@@ -181,7 +181,7 @@ def cmd_hand_sheet(args: argparse.Namespace) -> int:
     out.mkdir(parents=True, exist_ok=True)
     for hid in ids:
         path = out / f"hand-{hid}.html"
-        sheet = hands.hand_sheet(hands.get_hand(hid, doc), rows=args.rows)
+        sheet = hands.hand_sheet(hands.get_hand(hid, doc), rows=args.rows, paper_size=args.paper)
         path.write_text(_sheet(sheet, args), encoding="utf-8")
         print(path)
     return 0
@@ -781,7 +781,6 @@ def cmd_report(args: argparse.Namespace) -> int:
         print(json.dumps(asdict(rep), indent=2, default=str))
     else:
         print(report.format_report(rep))
-    if not args.json:
         print(out)
     return 0
 
@@ -943,7 +942,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_hs = sub.add_parser("hand-sheet", help="ruled exemplar sheet(s) for a Latin hand (HTML)")
     p_hs.add_argument("hand", help="hand id or 'all'")
     p_hs.add_argument("--out", default="sheets")
-    p_hs.add_argument("--rows", type=int, default=6, help="blank practice rows (default 6)")
+    p_hs.add_argument(
+        "--rows",
+        type=int,
+        default=6,
+        help="blank practice rows (default 6; extra rows continue on further pages)",
+    )
     _add_paper(p_hs)
     p_hs.set_defaults(fn=cmd_hand_sheet)
     s = sub.add_parser("sheets", help="write printable practice sheets (HTML)")

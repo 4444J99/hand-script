@@ -95,6 +95,12 @@ def test_cli_reads_but_never_writes_the_log(tmp_path: Path, capsys, monkeypatch)
     capsys.readouterr()
     assert log_file.read_bytes() == before[0]
 
+    hard_link = tmp_path / "linked-log"
+    hard_link.hardlink_to(log_file)
+    assert cli.main(["report", "--file", str(log_file), "-o", str(hard_link)]) == 2
+    capsys.readouterr()
+    assert log_file.read_bytes() == before[0]
+
     assert cli.main([*args, "--json"]) == 0
     data = json.loads(capsys.readouterr().out)
     assert data["current_streak"] == 7
