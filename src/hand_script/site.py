@@ -33,12 +33,14 @@ which are built from it, are not part of the site.
 
 from __future__ import annotations
 
+import hashlib
 import re
 import unicodedata
+import zipfile
 from dataclasses import dataclass
 from datetime import date, timedelta
 from html import escape
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from hand_script import (
     assess,
@@ -66,6 +68,113 @@ from hand_script.scripts import load_script_catalog
 from hand_script.study_resources import load_study_resources
 
 CROSS = "cross-script"  # group key for pages that cover many scripts at once
+ZIP_MANIFEST = "SHA256SUMS"
+ZIP_TIMESTAMP = (1980, 1, 1, 0, 0, 0)
+
+
+class SiteArchiveError(ValueError):
+    """A site archive is unsafe, incomplete, or fails its checksum manifest."""
+
+
+def _safe_archive_name(name: str) -> str:
+    """Return a relative POSIX archive name, rejecting traversal and ambiguity."""
+    path = PurePosixPath(name)
+    if (
+        not name
+        or path.is_absolute()
+        or ".." in path.parts
+        or "\\" in name
+        or "\n" in name
+        or "\r" in name
+    ):
+        raise SiteArchiveError(f"unsafe archive member name: {name!r}")
+    normalized = path.as_posix()
+    if normalized != name or normalized == ZIP_MANIFEST:
+        raise SiteArchiveError(f"unsafe archive member name: {name!r}")
+    return normalized
+
+
+def write_zip(
+    destination: Path, site_root: Path, files: list[Path], *, overwrite: bool = False
+) -> Path:
+    """Package exactly ``files`` beneath ``site_root`` as a deterministic ZIP.
+
+    Members are sorted relative POSIX paths with fixed timestamps and regular-file
+    permissions. ``SHA256SUMS`` authenticates every other member and is itself generated
+    from the bytes placed in the archive.
+    """
+    root = site_root.resolve()
+    payloads: dict[str, bytes] = {}
+    for file in files:
+        resolved = file.resolve()
+        try:
+            relative = resolved.relative_to(root)
+        except ValueError as e:
+            raise SiteArchiveError(f"site file escapes output directory: {file}") from e
+        name = _safe_archive_name(relative.as_posix())
+        if name in payloads:
+            raise SiteArchiveError(f"duplicate archive member: {name}")
+        if not resolved.is_file():
+            raise SiteArchiveError(f"site payload is not a regular file: {file}")
+        payloads[name] = resolved.read_bytes()
+
+    manifest = "".join(
+        f"{hashlib.sha256(payloads[name]).hexdigest()}  {name}\n" for name in sorted(payloads)
+    ).encode("utf-8")
+    members = {**payloads, ZIP_MANIFEST: manifest}
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    mode = "w" if overwrite else "x"
+    try:
+        stream = destination.open(mode + "b")
+    except FileExistsError as e:
+        raise SiteArchiveError(
+            f"archive already exists: {destination} (use --overwrite to replace it)"
+        ) from e
+    try:
+        with stream, zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            for name in sorted(members):
+                info = zipfile.ZipInfo(name, ZIP_TIMESTAMP)
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.create_system = 3
+                info.external_attr = 0o100644 << 16
+                archive.writestr(info, members[name])
+    except Exception:
+        destination.unlink(missing_ok=True)
+        raise
+    return destination
+
+
+def verify_zip(path: Path) -> list[str]:
+    """Verify safe unique names and every payload digest; return sorted payload names."""
+    try:
+        with zipfile.ZipFile(path) as archive:
+            infos = archive.infolist()
+            names = [info.filename for info in infos]
+            if len(names) != len(set(names)):
+                raise SiteArchiveError("duplicate archive member names")
+            for name in names:
+                if name != ZIP_MANIFEST:
+                    _safe_archive_name(name)
+            if names.count(ZIP_MANIFEST) != 1:
+                raise SiteArchiveError(f"archive must contain exactly one {ZIP_MANIFEST}")
+            payload_names = sorted(name for name in names if name != ZIP_MANIFEST)
+            expected: dict[str, str] = {}
+            for line in archive.read(ZIP_MANIFEST).decode("utf-8").splitlines():
+                digest, separator, name = line.partition("  ")
+                if separator != "  " or len(digest) != 64 or name in expected:
+                    raise SiteArchiveError("malformed checksum manifest")
+                _safe_archive_name(name)
+                expected[name] = digest
+            if sorted(expected) != payload_names:
+                raise SiteArchiveError("checksum manifest does not match archive payload members")
+            for name in payload_names:
+                actual = hashlib.sha256(archive.read(name)).hexdigest()
+                if actual != expected[name]:
+                    raise SiteArchiveError(f"checksum mismatch: {name}")
+            return payload_names
+    except (UnicodeDecodeError, zipfile.BadZipFile) as e:
+        raise SiteArchiveError(f"invalid site archive: {path}") from e
+
 
 # Kinds of sheet, in index order: (kind, heading).
 KINDS: tuple[tuple[str, str], ...] = (

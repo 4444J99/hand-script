@@ -30,6 +30,9 @@ workbooks/
 # Generated static site (hand-script site)
 site/
 
+# Release candidate (tools/release_candidate.py)
+candidate/
+
 # Generated transliteration drills (hand-script transliterate all)
 transliteration/
 
