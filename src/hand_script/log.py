@@ -338,7 +338,8 @@ def _publish_no_clobber(temporary: Path, destination: Path) -> None:
     taken, so a destination created after the early existence check (for example
     by a concurrent import) is never replaced.  The caller removes `temporary`.
     On a filesystem without hard links, an exclusive create is used instead: still
-    no-clobber, though a reader could see the file before it is complete.
+    no-clobber.  If that write fails, only the inode this call created is removed,
+    so a concurrent `--overwrite` that has already replaced the path is left intact.
     """
     try:
         os.link(temporary, destination)
@@ -350,16 +351,39 @@ def _publish_no_clobber(temporary: Path, destination: Path) -> None:
             raise
     data = temporary.read_bytes()
     try:
-        with destination.open("xb") as output:
+        fd = os.open(destination, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        raise FileExistsError(f"destination exists (use --overwrite): {destination}") from None
+    owned = None
+    try:
+        owned = os.fstat(fd)
+        with os.fdopen(fd, "wb") as output:
+            fd = -1
             output.write(data)
             output.flush()
             os.fsync(output.fileno())
-    except FileExistsError:
-        raise FileExistsError(f"destination exists (use --overwrite): {destination}") from None
     except BaseException:
-        with suppress(FileNotFoundError):
-            destination.unlink()
+        if fd >= 0:
+            if owned is None:
+                with suppress(OSError):
+                    owned = os.fstat(fd)
+            with suppress(OSError):
+                os.close(fd)
+        _unlink_if_same_inode(destination, owned)
         raise
+
+
+def _unlink_if_same_inode(path: Path, owned: os.stat_result | None) -> None:
+    """Unlink `path` only when it still names the inode `owned` describes."""
+    if owned is None:
+        return
+    try:
+        current = path.stat()
+    except FileNotFoundError:
+        return
+    if (current.st_dev, current.st_ino) == (owned.st_dev, owned.st_ino):
+        with suppress(FileNotFoundError):
+            path.unlink()
 
 
 _NO_HARD_LINKS = frozenset(

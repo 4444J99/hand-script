@@ -5,6 +5,8 @@ from __future__ import annotations
 import csv
 import io
 import json
+import os
+import types
 from datetime import date
 from pathlib import Path
 
@@ -322,3 +324,91 @@ def _logged(tmp_path: Path) -> Path:
     source = tmp_path / "log.jsonl"
     write_log(source, entries())
     return source
+
+
+def test_cli_export_reports_stdout_write_failure(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    source = tmp_path / "log.jsonl"
+    log.append(source, log.make_entry(date(2026, 12, 3), "greek", 4, note="ok"))
+
+    class BrokenBuffer:
+        def write(self, _data: bytes) -> int:
+            raise OSError(5, "broken pipe")
+
+        def flush(self) -> None:
+            return None
+
+    stdout = types.SimpleNamespace(buffer=BrokenBuffer(), flush=lambda: None)
+    monkeypatch.setattr(cli.sys, "stdout", stdout)
+    assert cli.main(["log", "--file", str(source), "export"]) == 2
+    err = capsys.readouterr()
+    assert "error:" in err.err
+    assert "broken pipe" in err.err or "Input/output error" in err.err
+
+
+def test_cli_export_refuses_output_that_aliases_the_source(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    source = tmp_path / "practice.jsonl"
+    log.append(source, log.make_entry(date(2026, 12, 3), "greek", 4, note="keep me"))
+    original = source.read_bytes()
+
+    assert cli.main(["log", "--file", str(source), "export", "-o", str(source)]) == 2
+    assert "error:" in capsys.readouterr().out
+    assert source.read_bytes() == original
+    assert log.read(source)[0]["note"] == "keep me"
+
+    alias = tmp_path / "alias.jsonl"
+    alias.symlink_to(source)
+    assert cli.main(["log", "--file", str(source), "export", "-o", str(alias)]) == 2
+    assert "error:" in capsys.readouterr().out
+    assert source.read_bytes() == original
+
+    hard = tmp_path / "hard.jsonl"
+    os.link(source, hard)
+    assert cli.main(["log", "--file", str(source), "export", "-o", str(hard)]) == 2
+    assert "error:" in capsys.readouterr().out
+    assert source.read_bytes() == original
+    assert log.read(source)[0]["note"] == "keep me"
+
+
+def test_failed_fallback_does_not_unlink_a_replaced_destination(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A failed exclusive-create import must not delete a file published by another import."""
+    source = tmp_path / "backup.csv"
+    source.write_text(log.export_csv(_logged(tmp_path)), encoding="utf-8")
+    destination = tmp_path / "restored.jsonl"
+    committed = tmp_path / "committed.jsonl"
+    committed.write_text("overwrite won\n", encoding="utf-8")
+
+    def no_links(*_args: object, **_kwargs: object) -> None:
+        raise PermissionError(log.errno.EPERM, "hard links not supported")
+
+    monkeypatch.setattr(log.os, "link", no_links)
+
+    dest_fd: int | None = None
+    real_open = os.open
+
+    def open_and_replace(path: str | os.PathLike[str], flags: int, *args: int) -> int:
+        nonlocal dest_fd
+        fd = real_open(path, flags, *args) if args else real_open(path, flags)
+        if Path(path).resolve() == destination.resolve() and flags & os.O_EXCL:
+            os.replace(committed, destination)
+            dest_fd = fd
+        return fd
+
+    real_fsync = log.os.fsync
+
+    def fsync_maybe_fail(fd: int) -> None:
+        if dest_fd is not None and fd == dest_fd:
+            raise OSError("disk full")
+        real_fsync(fd)
+
+    monkeypatch.setattr(log.os, "open", open_and_replace)
+    monkeypatch.setattr(log.os, "fsync", fsync_maybe_fail)
+
+    with pytest.raises(OSError, match="disk full"):
+        log.import_csv(source, destination)
+    assert destination.read_text(encoding="utf-8") == "overwrite won\n"

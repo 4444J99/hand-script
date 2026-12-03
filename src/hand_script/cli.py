@@ -219,6 +219,16 @@ def cmd_log_summary(args: argparse.Namespace) -> int:
     return 0
 
 
+def _same_file(left: Path, right: Path) -> bool:
+    """True when both paths name the same file, including symlink and hard-link aliases."""
+    try:
+        if left.exists() and right.exists() and os.path.samestat(left.stat(), right.stat()):
+            return True
+    except OSError:
+        pass
+    return left.resolve() == right.resolve()
+
+
 def cmd_log_export(args: argparse.Namespace) -> int:
     """Export the selected JSONL practice log as deterministic CSV."""
     source = _log_path(args)
@@ -228,17 +238,23 @@ def cmd_log_export(args: argparse.Namespace) -> int:
         where = e.filename if e.filename is not None else source
         print(f"error: cannot read {where}: {e.strerror or e}")
         return 2
-    if args.output is None:
-        _write_stdout_verbatim(content)
-        return 0
+    if args.output is not None and _same_file(source, args.output):
+        print(f"error: export output {args.output} is the same file as the source log {source}")
+        return 2
     try:
+        if args.output is None:
+            _write_stdout_verbatim(content)
+            return 0
         args.output.parent.mkdir(parents=True, exist_ok=True)
         # newline="" keeps line breaks inside quoted note cells exactly as they are;
         # the default text mode would turn each "\n" into "\r\n" on Windows.
         with args.output.open("w", encoding="utf-8", newline="") as f:
             f.write(content)
     except OSError as e:
-        print(f"error: cannot write {args.output}: {e.strerror or e}")
+        if args.output is None:
+            print(f"error: cannot write stdout: {e.strerror or e}", file=sys.stderr)
+        else:
+            print(f"error: cannot write {args.output}: {e.strerror or e}")
         return 2
     return 0
 
