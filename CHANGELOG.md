@@ -9,6 +9,23 @@ pull request that brought it in.
 
 ### Added
 
+- `hand-script completion bash|zsh|fish` prints a tab-completion script to stdout,
+  generated from the CLI's parser (every public subcommand and option, every
+  `choices` list) and the packaged registries (script IDs, alphabet-data IDs,
+  tracks, stages, hands, families, concepts); hidden and deprecated parser entries
+  and aliases are left out, paths go to the shell's file completion, and nothing is
+  installed. README, "Shell completion", gives a one-session trial and per-user
+  installation (#146).
+- A release candidate built in CI: `.github/workflows/release-candidate.yml` runs on
+  every push to `main` and on manual dispatch, builds the wheel and the offline site
+  (dated from the commit) with `tools/release_candidate.py`, writes `SHA256SUMS` over
+  both, fails if the wheel's version is not `hand_script.__version__`, and uploads all
+  three as one workflow artifact; nothing is published, tagged or released (#145).
+- Deterministic iCalendar output for all 84 days of `hand-script plan`, with all-day
+  lessons, weekly checkpoints, RFC 5545 escaping and folding, stable event UIDs, and
+  a required ``DTSTAMP`` fixed to the plan start at 00:00:00 UTC. Calendar output,
+  including redirected stdout, is written as UTF-8 without newline translation so
+  Windows keeps the required CRLF (#143).
 - A tested wheel: `tests/test_packaging.py` builds the wheel with hatchling, checks that
   every data file and licence is in it, that the `hand-script` console script is declared
   and that its version is the package's, then installs it into a fresh virtual environment
