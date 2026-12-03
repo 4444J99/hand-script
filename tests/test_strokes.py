@@ -1611,6 +1611,23 @@ class KangxiStrokeTests(unittest.TestCase):
 
     def test_corrected_radicals_follow_standard_geometry_and_order(self):
         letters = _letters("kangxi-radicals")
+        for ch, historical, standard in (
+            ("廴", 3, 2),
+            ("骨", 10, 9),
+            ("鼎", 13, 12),
+        ):
+            with self.subTest(letter=ch):
+                self.assertEqual(
+                    (letters[ch]["strokes"], letters[ch]["standard_strokes"]),
+                    (historical, standard),
+                )
+                self.assertEqual(len(letters[ch]["stroke_paths"]), standard)
+        self.assertEqual(
+            letters["廴"]["stroke_paths"][0],
+            "M18 14 L48 14 L26 46 L48 54 Q42 78 10 92",
+        )
+        self.assertEqual(letters["骨"]["stroke_paths"][0], "M22 4 L22 34 L78 34")
+        self.assertEqual(letters["鼎"]["stroke_paths"][-1], "M70 80 L92 80 L80 86 L94 98")
         self.assertEqual((letters["瓦"]["strokes"], letters["瓦"]["standard_strokes"]), (5, 4))
         self.assertEqual((letters["鬼"]["strokes"], letters["鬼"]["standard_strokes"]), (10, 9))
         self.assertEqual((letters["禸"]["strokes"], letters["禸"]["standard_strokes"]), (5, 4))
@@ -1621,7 +1638,7 @@ class KangxiStrokeTests(unittest.TestCase):
         self.assertEqual(minister[3], "M24 66 L76 66")
         self.assertIn("M50 8 L50 30", minister)
         self.assertIn("M50 66 L50 92", minister)
-        self.assertEqual(minister[-1], "M24 30 L24 92 L76 92")
+        self.assertEqual(minister[-1], "M24 8 L24 92 L76 92")
         ghost = letters["鬼"]["stroke_paths"]
         self.assertEqual(ghost[5], "M48 16.4 Q44 82 8 96")
         for ch in ("臼", "鼠"):

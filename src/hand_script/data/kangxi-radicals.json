@@ -1050,13 +1050,13 @@
       "translit": "yǐn",
       "formation": "Written in 3 strokes (Kangxi Dictionary count).",
       "stroke_paths": [
-        "M18 14 L48 14 L26 46",
-        "M26 46 L48 54 Q42 78 10 92",
+        "M18 14 L48 14 L26 46 L48 54 Q42 78 10 92",
         "M24 62 Q52 92 94 94"
       ],
       "practice": [
         "廴"
-      ]
+      ],
+      "standard_strokes": 2
     },
     {
       "upper": "",
@@ -2730,7 +2730,7 @@
         "M24 30 L76 30 L76 66",
         "M24 66 L76 66",
         "M50 66 L50 92",
-        "M24 30 L24 92 L76 92"
+        "M24 8 L24 92 L76 92"
       ],
       "practice": [
         "臣"
@@ -4121,10 +4121,9 @@
       "translit": "gǔ",
       "formation": "Written in 10 strokes (Kangxi Dictionary count).",
       "stroke_paths": [
-        "M22 4 L22 34",
+        "M22 4 L22 34 L78 34",
         "M22 4 L78 4 L78 34",
         "M50 4 L50 20 L78 20",
-        "M22 34 L78 34",
         "M10 42 L14 54",
         "M10 42 L90 42 L84 54",
         "M22 54 L22 96",
@@ -4134,7 +4133,8 @@
       ],
       "practice": [
         "骨"
-      ]
+      ],
+      "standard_strokes": 9
     },
     {
       "upper": "",
@@ -4635,12 +4635,12 @@
         "M20 86 Q16 94 6 98",
         "M70 56 L70 98",
         "M70 66 L92 66",
-        "M70 80 L92 80",
-        "M80 86 L94 98"
+        "M70 80 L92 80 L80 86 L94 98"
       ],
       "practice": [
         "鼎"
-      ]
+      ],
+      "standard_strokes": 12
     },
     {
       "upper": "",
