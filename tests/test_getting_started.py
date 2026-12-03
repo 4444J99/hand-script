@@ -5,9 +5,9 @@ Every fenced `bash` block of the guide is read; each `hand-script` command (the
 temporary working directory with a temporary `HAND_SCRIPT_LOG`. A command fails the test
 if it exits non-zero or if anything is written outside the temporary directory: the
 repository tree is compared before and after, and every path a command prints must lie
-inside it. Commands that need the network are listed in `NETWORK` and reported as skipped
-by name. `fonts --fetch` is one; the `site --fonts` that follows it reads small stand-in
-faces checked against a fixture registry instead, as in `test_site_fonts.py`.
+inside it. Commands that normally need the network use small stand-in faces checked against
+a fixture registry instead, as in `test_site_fonts.py`; because those faces already exist,
+`fonts --fetch` exercises its cached-file path without making a request.
 """
 
 import contextlib
@@ -27,8 +27,6 @@ ROOT = Path(__file__).resolve().parent.parent
 GUIDE = ROOT / "docs" / "GETTING-STARTED.md"
 README = ROOT / "README.md"
 PREFIX = ".venv/bin/hand-script"
-# Commands of the guide that need the network, by their arguments: not run, reported.
-NETWORK = {"fonts --fetch": "downloads the Noto faces (about 30 MB) from GitHub"}
 # The only commands of the guide that are not `hand-script`: the install steps.
 INSTALL = (
     "git clone https://github.com/4444J99/hand-script.git",
@@ -116,7 +114,6 @@ class GettingStartedTests(unittest.TestCase):
             "HAND_SCRIPT_FONTS": str(cls.tmp / "faces"),
         }
         cls.results: list[tuple[str, int, str]] = []
-        cls.skipped: list[str] = []
         before = snapshot(ROOT)
         old_cwd = os.getcwd()
         os.chdir(work)
@@ -124,9 +121,6 @@ class GettingStartedTests(unittest.TestCase):
             with mock.patch.dict(os.environ, env), mock.patch("hand_script.fonts.load") as load:
                 load.return_value = registry
                 for line, args in zip(cls.ours, cls.argv, strict=True):
-                    if " ".join(args) in NETWORK:
-                        cls.skipped.append(" ".join(args))
-                        continue
                     out, err = io.StringIO(), io.StringIO()
                     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
                         try:
@@ -153,7 +147,7 @@ class GettingStartedTests(unittest.TestCase):
         self.assertGreater(len(self.ours), 20)
 
     def test_every_command_runs(self):
-        self.assertEqual(len(self.results) + len(self.skipped), len(self.ours))
+        self.assertEqual(len(self.results), len(self.ours))
         for line, rc, output in self.results:
             with self.subTest(command=line):
                 self.assertEqual(rc, 0, output)
@@ -206,13 +200,6 @@ class GettingStartedTests(unittest.TestCase):
     def test_site_carries_the_fonts(self):
         self.assertTrue((self.work / "site" / "index.html").is_file())
         self.assertTrue((self.work / "site" / "fonts" / "OFL.txt").is_file())
-
-    def test_network_commands_are_skipped_by_name(self):
-        self.assertEqual(self.skipped, list(NETWORK))
-        self.skipTest(
-            "needs the network, not run: "
-            + "; ".join(f"hand-script {c} ({NETWORK[c]})" for c in self.skipped)
-        )
 
 
 class GuideLinkTests(unittest.TestCase):

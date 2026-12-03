@@ -26,6 +26,16 @@ path = "src/hand_script/__init__.py"
 [tool.hatch.build.targets.wheel]
 packages = ["src/hand_script"]
 
+# Keep the source archive deliberately smaller than the checkout: generated sheets,
+# local logs, downloaded fonts, and development caches are not release inputs.
+[tool.hatch.build.targets.sdist]
+include = [
+    "/CHANGELOG.md",
+    "/README.md",
+    "/pyproject.toml",
+    "/src/hand_script",
+]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 # -n auto: one worker per core (pytest-xdist, in the dev extra). --dist loadscope sends

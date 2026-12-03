@@ -119,6 +119,14 @@ class BundledSiteTests(unittest.TestCase):
         self.assertEqual(self.written[-1].name, "index.html")
         self.assertIn(fonts_dir / site_fonts.LICENSE_FILE, self.written)
 
+    def test_font_bundled_site_archive_manifest_verifies_every_file(self):
+        archive = Path(self._tmp.name) / "font-site.zip"
+        site.write_zip(archive, self.out, self.written)
+        self.assertEqual(
+            site.verify_zip(archive),
+            sorted(path.relative_to(self.out).as_posix() for path in self.written),
+        )
+
     def test_licence_file_carries_the_ofl_text_for_every_face(self):
         text = (self.out / "fonts" / site_fonts.LICENSE_FILE).read_text(encoding="utf-8")
         self.assertIn("SIL OPEN FONT LICENSE Version 1.1", text)

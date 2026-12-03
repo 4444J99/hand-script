@@ -536,6 +536,8 @@ with a glyph no registered face draws.
 # Every sheet in one folder with a searchable index (default folder: site/, git-ignored)
 .venv/bin/hand-script site --out site
 .venv/bin/hand-script site --out site --date 2026-12-01
+.venv/bin/hand-script site --out site --zip hand-script-site.zip
+# Existing archives are preserved unless --overwrite is explicitly supplied.
 # The same, with the registered faces bundled so every page draws alike on any machine
 .venv/bin/hand-script fonts --fetch                    # once: the faces into fonts/
 .venv/bin/hand-script site --out site --fonts          # or --font-dir DIR, or $HAND_SCRIPT_FONTS
@@ -1211,7 +1213,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `report` | Read-only progress report: prints it and writes a printable page | `--file LOG`, `--date YYYY-MM-DD`, `-o/--output FILE` (default `reports/practice-report-DATE.html`), `--focus N` (default 2), `--json` |
 | `next` | Read-only: the next script or letter group to start, what is due for review today, and the look-alike pairs to drill, on one page | `--file LOG`, `--date YYYY-MM-DD`, `--track ID` (default `greek-first-protocol`), `--cap N` (default 2), `-o/--output FILE`, `--json` |
 | `today` | Today's page from the plan, the review queue and the log, with the answer key on a second page | `--file LOG`, `--date YYYY-MM-DD`, `--start YYYY-MM-DD` (default the first logged day), `--track ID`, `--stage`, `--cap N`, `-o/--output FILE` (default `reports/today-DATE.html`), `--paper a4\|letter`, `--json` |
-| `plan` | Dated 12-week study plan: one-page wall chart plus one page per week | `--start YYYY-MM-DD` (default today), `--track ID`, `--stage undergraduate\|graduate\|doctoral\|all`, `--cap N` (default 2), `-o/--output FILE`, `--json` |
+| `plan` | Dated 12-week study plan: one-page wall chart plus one page per week, or 84 all-day iCalendar events | `--start YYYY-MM-DD` (default today), `--track ID`, `--stage undergraduate\|graduate\|doctoral\|all`, `--cap N` (default 2), `--format auto\|html\|ical`, `--calendar-name NAME`, `-o/--output FILE` (`.ics` selects iCalendar), `--json` |
 | `daily` | Daily copy-and-translate page(s), one A4 page per day | `--date YYYY-MM-DD` (default today), `--days N` (1–366, default 1), `-o/--output FILE` |
 | `translate ID` | Three-stage translation sheet per glossed passage: blank gloss, first-letter hints with a vocabulary box, interlinear answer key | `--passage N` (1-based; default all), `-o/--output FILE` |
 | `vocab ID` | Vocabulary of the file's founding-text passages: word list with glosses, roots and lines, or the fold-over self-test | `--test`, `--json`, `-o/--output FILE` |
@@ -1219,6 +1221,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `packet ID\|all` | Write weekly packet HTML | `--out DIR` (default `packets`), `--file LOG`, `--date YYYY-MM-DD` |
 | `log add ID` | Append one sitting to the practice log, optionally scored on the script's rubric | `--minutes`, `--characters`, `--lines`, `--focus`, `--note`, `--confused A/B` (repeatable), `--date`, `--score CRITERION=N` (0-3, repeatable) |
 | `log summary` | Show totals, per-script totals, and streaks | Use `log --file PATH` before `add` or `summary` |
+| `completion bash\|zsh\|fish` | Print a tab-completion script for the shell to stdout (installs nothing; see "Shell completion" below) | none |
 
 `sheets` and `packet` take alphabet-data IDs (the JSON files with a `letters`
 table: `arabic`, `armenian`, `bengali`, `cherokee`, `cyrillic`, `devanagari`,
@@ -1230,6 +1233,47 @@ table: `arabic`, `armenian`, `bengali`, `cherokee`, `cyrillic`, `devanagari`,
 not the append-only format written by `log add`. The log path for `log` and
 `packet` comes from `--file`, then `$HAND_SCRIPT_LOG`, then
 `data/practice-log.jsonl`.
+
+### Shell completion
+
+`hand-script completion bash|zsh|fish` prints a completion script to stdout and
+does nothing else: it writes no file and never edits a shell's configuration. The
+script is generated from the installed CLI's own parser and packaged registries, so
+it completes every public subcommand and option, every fixed choice (paper sizes,
+`plan --format`, `confusables --sheet`, `lookalikes --risk`, the shells), and the IDs
+the commands accept: the typology IDs of `scripts` for `glyph-sheet`,
+`check-interference`, `lookalikes` and the like, alphabet-data IDs (with `all` where
+the command takes it) for `sheets`, `workbook`, `reading` and the like, sequencing
+tracks for `--track`, canon stages for `--stage`, hands, script families and concept
+IDs. Paths, dates and numbers are left to the shell's own file completion.
+Regenerate the script after upgrading `hand-script`, since its lists are a snapshot.
+
+Try it for one session (nothing is saved; no root needed):
+
+```bash
+source <(hand-script completion bash)                # bash
+source <(hand-script completion zsh)                 # zsh, after compinit has run
+hand-script completion fish | source                 # fish
+```
+
+Install it for your user only, if you want it in every new shell:
+
+```bash
+# bash (needs the bash-completion package, which reads this folder on demand)
+mkdir -p ~/.local/share/bash-completion/completions
+hand-script completion bash > ~/.local/share/bash-completion/completions/hand-script
+
+# zsh: a folder on $fpath, then a new shell. Add `fpath=(~/.zfunc $fpath)` before
+# `compinit` in ~/.zshrc yourself if ~/.zfunc is not on $fpath already.
+mkdir -p ~/.zfunc
+hand-script completion zsh > ~/.zfunc/_hand-script
+
+# fish (read automatically from this folder)
+mkdir -p ~/.config/fish/completions
+hand-script completion fish > ~/.config/fish/completions/hand-script.fish
+```
+
+To remove it, delete the file you wrote.
 
 Given a protocol log and a renderings array in those formats, the two validator
 commands are:
@@ -1248,16 +1292,44 @@ contains is in [`CHANGELOG.md`](CHANGELOG.md), item by item with its pull reques
 1. **The gate.** `.venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/pytest`
    passes, and `.venv/bin/hand-script glyphs` exits 0.
 2. **The packaging tests** (`tests/test_packaging.py`, part of `pytest`, offline):
-   the wheel is built from the working tree with hatchling (in the `dev` extra);
+   the wheel and source distribution are built from the working tree with hatchling
+   (in the `dev` extra);
    every file under `src/hand_script/data/`, licences included, is in it; the
    `hand-script` console script is declared; the wheel's version equals
-   `hand_script.__version__` and `hand-script --version`; two builds are byte-identical;
-   and the wheel, installed into a fresh virtual environment with
-   `--no-deps --no-index`, runs `--version`, `sheets greek` and `reading all` from a
-   folder outside the repository.
-3. **The owner's steps**, which no agent takes: choose a licence (and set the
+   `hand_script.__version__` and `hand-script --version`; two builds of each artifact
+   are byte-identical; the sdist is checked against an explicit allowlist which excludes
+   generated sheets, caches, logs, and fonts; and each artifact is installed into a fresh
+   virtual environment without an index and runs the console script against packaged data
+   from a folder outside the repository.
+3. **Inspect both artifacts.** Build them into an empty directory, then list the wheel's
+   ZIP members and the source distribution's tar members before publishing:
+
+   ```bash
+   rm -rf dist && mkdir dist
+   .venv/bin/python -c 'import hatchling.build; hatchling.build.build_wheel("dist"); hatchling.build.build_sdist("dist")'
+   .venv/bin/python -m zipfile --list dist/*.whl
+   tar -tzf dist/*.tar.gz
+   ```
+
+   The wheel contains `hand_script/`, its `.dist-info/`, all packaged JSON and data
+   licences, and no generated output. The sdist contains `.gitignore`, `README.md`,
+   `CHANGELOG.md`, `pyproject.toml`, `PKG-INFO`, and `src/hand_script/` only.
+4. **The candidate from `main`.** Every push to `main` (and a manual run from the
+   Actions tab) runs `.github/workflows/release-candidate.yml`, which builds the release
+   candidate from a clean checkout of that commit with `tools/release_candidate.py`: the
+   wheel (hatchling), the offline site (`hand-script site --out site --date <date>`, dated
+   from the commit's committer date, never the wall clock, so a rerun writes the same
+   files) and `SHA256SUMS` over both. The job fails if the wheel's version is not
+   `hand_script.__version__` or if `sha256sum --check` disagrees with the list. To
+   download it: open the repository's **Actions** tab, choose the `release-candidate` run
+   for the commit, and take the artifact `hand-script-<version>-<commit sha>` from its
+   **Artifacts** list (or `gh run download <run id>`); unzip it and run
+   `sha256sum --check SHA256SUMS` inside. The workflow publishes, tags and releases
+   nothing. The same build runs locally from a clean checkout:
+   `.venv/bin/python tools/release_candidate.py --out candidate`.
+5. **The owner's steps**, which no agent takes: choose a licence (and set the
    `license` field and a `LICENSE` file to match), date the version's section in
-   `CHANGELOG.md`, tag the release commit (`v0.1.0`), and publish the wheel.
+   `CHANGELOG.md`, tag the release commit (`v0.1.0`), and publish both artifacts.
 
 ## Verification
 
@@ -1269,6 +1341,23 @@ Run the same checks locally before changing code:
 .venv/bin/pytest
 ```
 
+CI runs those checks in the existing Python 3.11, 3.12 and 3.13 test matrix. A separate
+`glyphs` job caches the open-licence faces under a key derived from the font registries,
+fetches them from their registered pinned URLs on a cache miss, runs `hand-script glyphs`,
+and reruns `tests/test_glyphs.py`, `tests/test_marks.py` and
+`tests/test_getting_started.py`; that job fails if any test is skipped. The ordinary test
+matrix remains independent of the downloaded faces and needs no additional network access.
+
+Before a local release, the full release gate still needs a local run. Fetch the faces once
+and keep `HAND_SCRIPT_FONTS` set for both the glyph command and the face-dependent tests:
+
+```bash
+export HAND_SCRIPT_FONTS="$PWD/.cache/hand-script/fonts"
+.venv/bin/hand-script fonts --fetch
+.venv/bin/hand-script glyphs
+.venv/bin/pytest -n 0 tests/test_glyphs.py tests/test_marks.py tests/test_getting_started.py
+```
+
 `pytest` runs in parallel, one worker per core: `pyproject.toml` passes
 `-n auto --dist loadscope` to pytest-xdist (in the `dev` extra). `loadscope` keeps a
 module's test functions, and a class's methods, on one worker, so what they share is
@@ -1277,12 +1366,12 @@ costliest generation) once per test process; the two build-twice tests (`test_si
 `test_site_fonts.py`) still make their second build afresh. Run `.venv/bin/pytest -n 0`
 for one process (for `--pdb` or a single test); add `--durations=40` to see the slowest.
 
-Last verified 2026-12-02 on a 4-core machine, one interpreter (Python 3.12): the whole gate
-took 222 s of wall time, `pytest` 1324 passed, 4 skipped, 15829 subtests passed in 221 s
+Last verified 2026-12-03 on a 4-core machine, one interpreter (Python 3.11): the whole gate
+took 199 s of wall time, `pytest` 1324 passed, 3 skipped, 15830 subtests passed in 198 s
 (it was 1008 s before the cache and the workers), without the Noto faces of
 `hand-script fonts --fetch`: the two checks against the font files are skipped then, as
-are the triage suite and the getting-started guide's `fonts --fetch`, which needs the
-network. `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+is the triage suite. `.github/workflows/ci.yml` mirrors that matrix and also runs the
+face-backed glyph job described above, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public
