@@ -132,21 +132,13 @@ def test_canon_editions_and_corrected_attribution():
 
 def test_checkpoints_gate_the_next_script_and_report_weeks(plans):
     p = plans["greek-first-protocol"]
-<<<<<<< HEAD
     assert any("check-interference cyrillic hebrew --cap 2" in c for c in p.weeks[3].checkpoint)
-||||||| 209f380
-    assert any("check-interference cyrillic hebrew" in c for c in p.weeks[3].checkpoint)
-=======
-    assert any("check-interference cyrillic hebrew" in c for c in p.weeks[3].checkpoint)
-    assert any("--cap 2" in c for c in p.weeks[3].checkpoint)
->>>>>>> origin/main
     assert any("stabilization" in c for c in p.weeks[3].checkpoint)
     for n in plan.REPORT_WEEKS:
         assert any("hand-script report" in c for c in p.weeks[n - 1].checkpoint)
     assert not any("hand-script report" in c for c in p.weeks[0].checkpoint)
 
 
-<<<<<<< HEAD
 def test_copy_day_capacity_limits_admissions():
     p = plan.build_plan(date(2026, 1, 1), track="typological-distance", cap=10)
     assert p.cap == plan.COPY_DAYS
@@ -170,8 +162,6 @@ def test_every_admitted_script_gets_all_letter_groups_and_a_passage():
         )
 
 
-||||||| 209f380
-=======
 def test_large_cap_rotates_copy_days_across_every_active_script():
     p = plan.build_plan(START, track="typological-distance", cap=10)
     active = {p.files[sid] for week in p.weeks for sid, _ in week.active}
@@ -201,7 +191,6 @@ def test_large_cap_rotation_covers_every_letter_group_before_passages():
             assert taught == expected, sid
 
 
->>>>>>> origin/main
 def test_render_has_wall_chart_then_one_page_per_week(plans):
     html = plan.render_plan(plans["greek-first-protocol"])
     assert html.count('<section class="plan') == 13

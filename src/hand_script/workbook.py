@@ -492,13 +492,7 @@ def ruled_lines(kind: str, count: int, rtl: bool, paper: Paper, texts=(), ghost=
         n = int(paper.content_width // CELL)
         rows = []
         for i in range(count):
-<<<<<<< HEAD
-            chars = _graphemes(texts[i]) if i < len(texts) else []
-||||||| 209f380
-            chars = list(texts[i]) if i < len(texts) else []
-=======
             chars = _square_clusters(texts[i]) if i < len(texts) else []
->>>>>>> origin/main
             kind_ = "ghost" if ghost else "model"
             cells = [sheets._cell(c, kind_ if c.strip() else "blank") for c in chars[:n]]
             cells += [sheets._cell("", "blank")] * (n - len(cells))
@@ -513,7 +507,6 @@ def ruled_lines(kind: str, count: int, rtl: bool, paper: Paper, texts=(), ghost=
     return "".join(out)
 
 
-<<<<<<< HEAD
 def _is_jamo(ch: str) -> bool:
     cp = ord(ch)
     return 0x1100 <= cp <= 0x11FF or 0xA960 <= cp <= 0xA97F or 0xD7B0 <= cp <= 0xD7FF
@@ -539,24 +532,11 @@ def _graphemes(text: str) -> list[str]:
     return out
 
 
-||||||| 209f380
-=======
 def _square_clusters(text: str) -> list[str]:
-    """Keep combining marks and conjoining Hangul jamo in one writing cell."""
-    out: list[str] = []
-    for char in text:
-        name = unicodedata.name(char, "")
-        joins = unicodedata.combining(char) or name.startswith(
-            ("HANGUL JUNGSEONG", "HANGUL JONGSEONG")
-        )
-        if joins and out:
-            out[-1] += char
-        else:
-            out.append(char)
-    return out
+    """Compatibility name for square-grid grapheme clustering."""
+    return _graphemes(text)
 
 
->>>>>>> origin/main
 def _rule_h(kind: str) -> float:
     return CELL if kind == "square-grid" else RULE_H
 

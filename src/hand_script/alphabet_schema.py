@@ -173,37 +173,17 @@ def supplements(doc: dict) -> list[dict]:
 
 def letter_entries(doc: dict) -> Iterator[tuple[str, dict]]:
     """Every letter of a file, main table and supplements, with the table it is in."""
-<<<<<<< HEAD
     letters = doc.get("letters")
     if isinstance(letters, list):
         for letter in letters:
             yield "letters", letter
-||||||| 209f380
-    for letter in doc.get("letters", []):
-        yield "letters", letter
-=======
-    letters = doc.get("letters")
-    for letter in letters if isinstance(letters, list) else []:
-        yield "letters", letter
->>>>>>> origin/main
     for table in supplements(doc):
-<<<<<<< HEAD
         if not isinstance(table, dict):
             continue
         letters = table.get("letters")
         if isinstance(letters, list):
             for letter in letters:
                 yield f"supplement '{table.get('title', '')}'", letter
-||||||| 209f380
-        for letter in table.get("letters", []):
-            yield f"supplement '{table.get('title', '')}'", letter
-=======
-        if not isinstance(table, dict):
-            continue
-        letters = table.get("letters")
-        for letter in letters if isinstance(letters, list) else []:
-            yield f"supplement '{table.get('title', '')}'", letter
->>>>>>> origin/main
 
 
 def _first(letter: dict, keys: tuple[str, ...]) -> str:

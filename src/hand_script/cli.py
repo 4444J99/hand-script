@@ -781,7 +781,6 @@ def cmd_report(args: argparse.Namespace) -> int:
         print(json.dumps(asdict(rep), indent=2, default=str))
     else:
         print(report.format_report(rep))
-<<<<<<< HEAD
         print(out)
     return 0
 
@@ -789,18 +788,6 @@ def cmd_report(args: argparse.Namespace) -> int:
 def cmd_completion(args: argparse.Namespace) -> int:
     """Print the completion script for one shell to stdout; installs nothing."""
     sys.stdout.write(completion.script(args.shell, build_parser()))
-||||||| 209f380
-    print(out)
-=======
-    if not args.json:
-        print(out)
-    return 0
-
-
-def cmd_completion(args: argparse.Namespace) -> int:
-    """Print the completion script for one shell to stdout; installs nothing."""
-    sys.stdout.write(completion.script(args.shell, build_parser()))
->>>>>>> origin/main
     return 0
 
 
