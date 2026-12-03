@@ -1,0 +1,201 @@
+"""Build the release candidate: the wheel, the offline site, and their SHA-256 list.
+
+Run from a clean checkout of the commit to package, with ``hatchling`` and the
+project itself installed (``python -m pip install "hatchling>=1.24" .``)::
+
+    python tools/release_candidate.py --out candidate
+
+It writes ``candidate/<wheel>``, ``candidate/site/`` and ``candidate/SHA256SUMS``
+(``sha256sum -c`` format, paths relative to ``candidate``). The site is dated from
+the commit's committer date (``git log -1 --format=%cs``), never the wall clock, so
+a rerun on the same commit writes the same files. It fails if the wheel's version is
+not ``hand_script.__version__``. It publishes, tags and uploads nothing:
+``.github/workflows/release-candidate.yml`` uploads the folder as a workflow artifact.
+"""
+
+from __future__ import annotations
+
+import argparse
+import ast
+import hashlib
+import subprocess
+import sys
+import zipfile
+from datetime import date
+from email.parser import HeaderParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+INIT = ROOT / "src" / "hand_script" / "__init__.py"
+SUMS = "SHA256SUMS"
+SITE = "site"
+
+
+class CandidateError(Exception):
+    """The candidate cannot be built as asked, or failed one of its checks."""
+
+
+def source_version(init: Path = INIT) -> str:
+    """``__version__`` as written in the package source, read without importing it."""
+    for node in ast.parse(init.read_text(encoding="utf-8")).body:
+        if (
+            isinstance(node, ast.Assign)
+            and any(isinstance(t, ast.Name) and t.id == "__version__" for t in node.targets)
+            and isinstance(node.value, ast.Constant)
+            and isinstance(node.value.value, str)
+        ):
+            return node.value.value
+    raise CandidateError(f"no __version__ string in {init}")
+
+
+def commit_date(root: Path = ROOT, rev: str = "HEAD") -> date:
+    """The committer date (YYYY-MM-DD, committer's zone) of ``rev``."""
+    done = subprocess.run(
+        ["git", "log", "-1", "--format=%cs", rev],
+        cwd=root,
+        capture_output=True,
+        text=True,
+    )
+    if done.returncode != 0 or not done.stdout.strip():
+        raise CandidateError(f"cannot read the commit date of {rev}: {done.stderr.strip()}")
+    return date.fromisoformat(done.stdout.strip())
+
+
+def wheel_version(wheel: Path) -> str:
+    """The ``Version`` field of the wheel's ``.dist-info/METADATA``."""
+    with zipfile.ZipFile(wheel) as zf:
+        names = [n for n in zf.namelist() if n.endswith(".dist-info/METADATA")]
+        if len(names) != 1:
+            raise CandidateError(f"{wheel.name}: expected one METADATA, found {names}")
+        meta = HeaderParser().parsestr(zf.read(names[0]).decode("utf-8"))
+    version = meta.get("Version")
+    if not version:
+        raise CandidateError(f"{wheel.name}: METADATA has no Version")
+    return version
+
+
+def check_wheel_version(wheel: Path, expected: str) -> None:
+    """Fail unless both the wheel's file name and its METADATA carry ``expected``."""
+    found = wheel_version(wheel)
+    name_version = wheel.name.split("-")[1] if wheel.name.count("-") >= 4 else None
+    if found != expected or name_version != expected:
+        raise CandidateError(
+            f"{wheel.name}: wheel version {found} (file name {name_version}) "
+            f"differs from hand_script.__version__ {expected}"
+        )
+
+
+def build_wheel(out: Path, root: Path = ROOT) -> Path:
+    """Build the wheel with hatchling's PEP 517 hook in ``root``; return its path."""
+    code = "import sys, hatchling.build; print(hatchling.build.build_wheel(sys.argv[1]))"
+    done = subprocess.run(
+        [sys.executable, "-c", code, str(out.resolve())],
+        cwd=root,
+        capture_output=True,
+        text=True,
+    )
+    if done.returncode != 0:
+        raise CandidateError(f"wheel build failed:\n{done.stderr}")
+    return out / done.stdout.strip().splitlines()[-1]
+
+
+def build_site(out: Path, day: date) -> None:
+    """Write the offline site with the installed ``hand_script``, dated ``day``."""
+    done = subprocess.run(
+        [sys.executable, "-m", "hand_script", "site", "--out", str(out), "--date", day.isoformat()],
+        capture_output=True,
+        text=True,
+    )
+    if done.returncode != 0:
+        raise CandidateError(f"site build failed:\n{done.stdout}{done.stderr}")
+
+
+def _digest(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def write_sums(folder: Path) -> Path:
+    """List every file under ``folder`` (except the list itself) with its SHA-256.
+
+    One ``<hex>  <path>`` line per file, POSIX paths relative to ``folder``, sorted,
+    so ``cd folder && sha256sum -c SHA256SUMS`` checks them.
+    """
+    sums = folder / SUMS
+    files = sorted(
+        p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file() and p != sums
+    )
+    sums.write_text("".join(f"{_digest(folder / f)}  {f}\n" for f in files), encoding="utf-8")
+    return sums
+
+
+def verify_sums(folder: Path) -> int:
+    """Check ``folder/SHA256SUMS`` against the files; return how many it lists.
+
+    Fails if a listed file is missing or differs, or a file is present but unlisted.
+    """
+    sums = folder / SUMS
+    listed: dict[str, str] = {}
+    for line in sums.read_text(encoding="utf-8").splitlines():
+        digest, sep, name = line.partition("  ")
+        if not sep or len(digest) != 64:
+            raise CandidateError(f"{SUMS}: malformed line {line!r}")
+        listed[name] = digest
+    present = {
+        p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file() and p != sums
+    }
+    if present != set(listed):
+        raise CandidateError(
+            f"{SUMS} does not match the files: unlisted {sorted(present - set(listed))}, "
+            f"missing {sorted(set(listed) - present)}"
+        )
+    bad = [name for name, digest in listed.items() if _digest(folder / name) != digest]
+    if bad:
+        raise CandidateError(f"{SUMS}: checksum mismatch for {bad}")
+    return len(listed)
+
+
+def build(out: Path, day: date | None = None, root: Path = ROOT) -> dict[str, object]:
+    """Build the whole candidate into ``out``, which must be absent or empty."""
+    if out.exists() and any(out.iterdir()):
+        raise CandidateError(f"{out} is not empty; the candidate is built into a fresh folder")
+    out.mkdir(parents=True, exist_ok=True)
+    expected = source_version(root / "src" / "hand_script" / "__init__.py")
+    import hand_script
+
+    if hand_script.__version__ != expected:
+        raise CandidateError(
+            f"installed hand_script is {hand_script.__version__}, the source says {expected}; "
+            "install this checkout first"
+        )
+    wheel = build_wheel(out, root)
+    check_wheel_version(wheel, expected)
+    day = day or commit_date(root)
+    build_site(out / SITE, day)
+    write_sums(out)
+    count = verify_sums(out)
+    return {"version": expected, "wheel": wheel.name, "date": day.isoformat(), "files": count}
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--out", required=True, help="folder for the candidate (absent or empty)")
+    ap.add_argument(
+        "--date", help="YYYY-MM-DD for the site (default: the HEAD commit's committer date)"
+    )
+    args = ap.parse_args(argv)
+    try:
+        made = build(Path(args.out), date.fromisoformat(args.date) if args.date else None)
+    except (CandidateError, ValueError) as e:
+        print(f"release-candidate: {e}", file=sys.stderr)
+        return 1
+    for key, value in made.items():
+        print(f"{key}={value}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

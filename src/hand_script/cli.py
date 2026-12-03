@@ -13,6 +13,7 @@ from pathlib import Path
 from hand_script import (
     __version__,
     assess,
+    completion,
     confusables,
     conventions,
     daily,
@@ -61,14 +62,24 @@ from hand_script.study_resources import load_study_resources
 from hand_script.unicode_inspect import inspect_text
 
 
-def _write_output(content: str, output_path: Path | None) -> None:
+def _write_output(content: str, output_path: Path | None, *, newline: str | None = None) -> None:
     if output_path is None:
+        if newline == "":
+            # Bypass text-mode translation and the locale encoding so calendar
+            # output stays RFC 5545 UTF-8 with CRLF, including on Windows stdout.
+            buffer = getattr(sys.stdout, "buffer", None)
+            if buffer is not None:
+                buffer.write(content.encode("utf-8"))
+                if not content.endswith("\n"):
+                    buffer.write(b"\n")
+                buffer.flush()
+                return
         sys.stdout.write(content)
         if not content.endswith("\n"):
             sys.stdout.write("\n")
     else:
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(content, encoding="utf-8")
+        output_path.write_text(content, encoding="utf-8", newline=newline)
 
 
 def _sheet(html: str, args: argparse.Namespace) -> str:
@@ -135,7 +146,9 @@ def cmd_site(args: argparse.Namespace) -> int:
         written = site.build_site(
             Path(args.out), start, args.paper, bundle_fonts=args.fonts, font_dir=args.font_dir
         )
-    except fonts.FontsError as e:
+        if args.zip:
+            site.write_zip(Path(args.zip), Path(args.out), written, overwrite=args.overwrite)
+    except (fonts.FontsError, site.SiteArchiveError) as e:
         print(f"site: {e}", file=sys.stderr)
         return 1
     bundled = [p for p in written if p.parent == Path(args.out) / site_fonts.FONTS_SUBDIR]
@@ -143,6 +156,8 @@ def cmd_site(args: argparse.Namespace) -> int:
     if bundled:
         print(f"{len(bundled) - 1} fonts and {site_fonts.LICENSE_FILE} in {bundled[0].parent}")
     print(written[-1])
+    if args.zip:
+        print(args.zip)
     return 0
 
 
@@ -227,7 +242,15 @@ def cmd_plan(args: argparse.Namespace) -> int:
     if args.json:
         print(json.dumps(plan.plan_to_dict(built), ensure_ascii=False, indent=2))
         return 0
-    _write_output(_sheet(plan.render_plan(built), args), args.output)
+    calendar = args.format == "ical" or (
+        args.format == "auto" and args.output is not None and args.output.suffix.lower() == ".ics"
+    )
+    content = (
+        plan.render_calendar(built, args.calendar_name)
+        if calendar
+        else _sheet(plan.render_plan(built), args)
+    )
+    _write_output(content, args.output, newline="" if calendar else None)
     if args.output is not None:
         sys.stdout.write(plan.format_plan(built))
         print(args.output)
@@ -691,18 +714,10 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_doctor(args: argparse.Namespace) -> int:
-    """Report installation readiness without modifying user or package data."""
-    checks = doctor.run(output_dir=args.output_dir, font_dir=args.font_dir)
-    if args.json:
-        print(json.dumps(doctor.as_json(checks), indent=2))
-    else:
-        for check in checks:
-            suffix = " (optional warning)" if check.warning else ""
-            print(f"{check.name}: {check.status}{suffix} — {check.detail}")
-            if check.repair:
-                print(f"  Repair: {check.repair}")
-    return int(any(check.required and check.status == "FAIL" for check in checks))
+def cmd_completion(args: argparse.Namespace) -> int:
+    """Print the completion script for one shell to stdout; installs nothing."""
+    sys.stdout.write(completion.script(args.shell, build_parser()))
+    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -718,12 +733,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_doctor = sub.add_parser("doctor", help="diagnose installation, registries, output, and fonts")
-    p_doctor.add_argument("--json", action="store_true", help="Emit JSON output")
-    p_doctor.add_argument(
-        "--output-dir", type=Path, help="directory in which to test temporary output"
-    )
-    p_doctor.add_argument("--font-dir", type=Path, help="directory containing downloaded fonts")
-    p_doctor.set_defaults(fn=cmd_doctor)
+    doctor.add_arguments(p_doctor)
+    p_doctor.set_defaults(fn=doctor.report)
 
     p_manifest = sub.add_parser("manifest", help="Inspect and verify project manifest")
     p_manifest.add_argument(
@@ -890,6 +901,10 @@ def build_parser() -> argparse.ArgumentParser:
         "site", help="static offline site of every sheet with a searchable index (HTML)"
     )
     st.add_argument("--out", default="site", help="output directory (default: site)")
+    st.add_argument("--zip", metavar="PATH", help="also package the completed site as a ZIP")
+    st.add_argument(
+        "--overwrite", action="store_true", help="allow --zip to replace an existing archive"
+    )
     st.add_argument("--date", help="YYYY-MM-DD: first daily page and plan start (default: today)")
     st.add_argument(
         "--fonts",
@@ -1046,7 +1061,18 @@ def build_parser() -> argparse.ArgumentParser:
     pl.add_argument(
         "--cap", type=int, default=plan.DEFAULT_CAP, help="new scripts active at once (default 2)"
     )
-    pl.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    pl.add_argument("-o", "--output", type=Path, default=None, help="Output HTML or .ics path")
+    pl.add_argument(
+        "--format",
+        choices=("auto", "html", "ical"),
+        default="auto",
+        help="output format; auto uses iCalendar for an .ics output path (default auto)",
+    )
+    pl.add_argument(
+        "--calendar-name",
+        default=plan.DEFAULT_CALENDAR_NAME,
+        help="calendar name used by iCalendar output",
+    )
     pl.add_argument("--json", action="store_true", help="Emit the plan as JSON instead of HTML")
     _add_paper(pl)
     pl.set_defaults(fn=cmd_plan)
@@ -1241,6 +1267,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_dnc.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
     _add_paper(p_dnc)
     p_dnc.set_defaults(fn=cmd_do_not_confuse)
+    p_cmp = sub.add_parser(
+        "completion", help="print a shell completion script for bash, zsh or fish"
+    )
+    p_cmp.add_argument("shell", choices=completion.SHELLS, help="the shell to complete for")
+    p_cmp.set_defaults(fn=cmd_completion)
 
     return parser
 

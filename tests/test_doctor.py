@@ -3,8 +3,13 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
+import subprocess
+import sys
 from pathlib import Path
+
+import pytest
 
 from hand_script import cli, doctor
 
@@ -92,3 +97,53 @@ def test_cli_exits_nonzero_for_required_failure(monkeypatch, capsys) -> None:
     monkeypatch.setattr(doctor, "run", lambda **_kwargs: [failed])
     assert cli.main(["doctor"]) == 1
     assert "registry.scripts: FAIL" in capsys.readouterr().out
+
+
+def _package_copy(tmp_path: Path) -> Path:
+    """Copy the importable package so its registries can be broken in isolation."""
+    root = tmp_path / "site"
+    shutil.copytree(DATA.parent, root / "hand_script", ignore=shutil.ignore_patterns("__pycache__"))
+    return root
+
+
+def _run_entry_point(root: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    env = {**os.environ, "PYTHONPATH": str(root)}
+    return subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import sys; from hand_script.launcher import main; sys.exit(main())",
+            *args,
+        ],
+        capture_output=True,
+        text=True,
+        env=env,
+        cwd=root,
+        check=False,
+    )
+
+
+@pytest.mark.parametrize("registry", doctor.EXPECTED_REGISTRIES)
+def test_entry_point_diagnoses_any_corrupt_registry(tmp_path: Path, registry: str) -> None:
+    """A registry the CLI loads at import time must not crash `hand-script doctor`."""
+    root = _package_copy(tmp_path)
+    (root / "hand_script" / "data" / f"{registry}.json").write_text("{broken", encoding="utf-8")
+    result = _run_entry_point(root, "doctor", "--json", "--output-dir", str(tmp_path))
+    assert result.returncode == 1, result.stderr
+    assert "Traceback" not in result.stderr
+    report = json.loads(result.stdout)
+    assert report["ok"] is False
+    check = {c["name"]: c for c in report["checks"]}[f"registry.{registry}"]
+    assert check["status"] == "FAIL"
+    assert "JSONDecodeError" in check["detail"]
+
+
+def test_entry_point_still_runs_other_commands(capsys) -> None:
+    from hand_script import launcher
+
+    assert launcher.main(["doctor", "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["ok"] is True
+    with pytest.raises(SystemExit) as exc:
+        launcher.main(["--version"])
+    assert exc.value.code == 0
+    assert capsys.readouterr().out.strip().startswith("hand-script ")

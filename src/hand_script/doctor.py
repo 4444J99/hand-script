@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import platform
@@ -194,3 +195,40 @@ def as_json(checks: list[Check]) -> dict[str, Any]:
         "checks": [asdict(check) for check in checks],
         "ok": not any(c.required and c.status == "FAIL" for c in checks),
     }
+
+
+def add_arguments(parser: argparse.ArgumentParser) -> None:
+    """Register the doctor options on ``parser`` (shared by both entry paths)."""
+    parser.add_argument("--json", action="store_true", help="Emit JSON output")
+    parser.add_argument(
+        "--output-dir", type=Path, help="directory in which to test temporary output"
+    )
+    parser.add_argument("--font-dir", type=Path, help="directory containing downloaded fonts")
+
+
+def report(args: argparse.Namespace) -> int:
+    """Print the report for parsed ``args``; exit status 1 on any required failure."""
+    checks = run(output_dir=args.output_dir, font_dir=args.font_dir)
+    if args.json:
+        print(json.dumps(as_json(checks), indent=2))
+    else:
+        for check in checks:
+            suffix = " (optional warning)" if check.warning else ""
+            print(f"{check.name}: {check.status}{suffix} — {check.detail}")
+            if check.repair:
+                print(f"  Repair: {check.repair}")
+    return int(any(check.required and check.status == "FAIL" for check in checks))
+
+
+def main(argv: list[str]) -> int:
+    """Run ``hand-script doctor`` without importing :mod:`hand_script.cli`.
+
+    The full CLI imports modules that read registries at import time, so a
+    broken registry would crash it before the doctor could diagnose anything.
+    """
+    parser = argparse.ArgumentParser(
+        prog="hand-script doctor",
+        description="diagnose installation, registries, output, and fonts",
+    )
+    add_arguments(parser)
+    return report(parser.parse_args(argv))
