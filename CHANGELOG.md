@@ -9,6 +9,11 @@ pull request that brought it in.
 
 ### Added
 
+- A release candidate built in CI: `.github/workflows/release-candidate.yml` runs on
+  every push to `main` and on manual dispatch, builds the wheel and the offline site
+  (dated from the commit) with `tools/release_candidate.py`, writes `SHA256SUMS` over
+  both, fails if the wheel's version is not `hand_script.__version__`, and uploads all
+  three as one workflow artifact; nothing is published, tagged or released (#145).
 - Deterministic iCalendar output for all 84 days of `hand-script plan`, with all-day
   lessons, weekly checkpoints, RFC 5545 escaping and folding, stable event UIDs, and
   a required ``DTSTAMP`` fixed to the plan start at 00:00:00 UTC. Calendar output,

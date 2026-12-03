@@ -1,0 +1,145 @@
+"""The release-candidate build (tools/release_candidate.py) and its workflow.
+
+The site build itself is exercised by test_site.py; here it is replaced by a stub
+that records the date it was given, so the checks stay fast and offline.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import os
+import shutil
+import subprocess
+import zipfile
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+import hand_script
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOW = ROOT / ".github" / "workflows" / "release-candidate.yml"
+
+_spec = importlib.util.spec_from_file_location(
+    "release_candidate", ROOT / "tools" / "release_candidate.py"
+)
+rc = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(rc)
+
+
+def _fake_wheel(folder: Path, name_version: str, meta_version: str) -> Path:
+    wheel = folder / f"hand_script-{name_version}-py3-none-any.whl"
+    with zipfile.ZipFile(wheel, "w") as zf:
+        zf.writestr(
+            f"hand_script-{name_version}.dist-info/METADATA",
+            f"Metadata-Version: 2.3\nName: hand-script\nVersion: {meta_version}\n",
+        )
+    return wheel
+
+
+def test_source_version_is_the_package_version() -> None:
+    assert rc.source_version() == hand_script.__version__
+
+
+def test_wheel_version_check(tmp_path: Path) -> None:
+    v = hand_script.__version__
+    rc.check_wheel_version(_fake_wheel(tmp_path, v, v), v)
+    with pytest.raises(rc.CandidateError, match="differs"):
+        rc.check_wheel_version(_fake_wheel(tmp_path, v, "9.9.9"), v)
+    with pytest.raises(rc.CandidateError, match="differs"):
+        rc.check_wheel_version(_fake_wheel(tmp_path, "9.9.9", v), v)
+
+
+def test_sums_round_trip_and_catch_changes(tmp_path: Path) -> None:
+    (tmp_path / "site" / "sub").mkdir(parents=True)
+    (tmp_path / "a.whl").write_bytes(b"wheel")
+    (tmp_path / "site" / "index.html").write_text("<p>i</p>", encoding="utf-8")
+    (tmp_path / "site" / "sub" / "x.html").write_text("<p>x</p>", encoding="utf-8")
+    sums = rc.write_sums(tmp_path)
+    lines = sums.read_text(encoding="utf-8").splitlines()
+    assert [line.split("  ")[1] for line in lines] == [
+        "a.whl",
+        "site/index.html",
+        "site/sub/x.html",
+    ]
+    assert rc.verify_sums(tmp_path) == 3
+    if shutil.which("sha256sum"):
+        subprocess.run(
+            ["sha256sum", "--check", "--strict", "--quiet", rc.SUMS], cwd=tmp_path, check=True
+        )
+
+    (tmp_path / "site" / "index.html").write_text("<p>changed</p>", encoding="utf-8")
+    with pytest.raises(rc.CandidateError, match="mismatch"):
+        rc.verify_sums(tmp_path)
+    rc.write_sums(tmp_path)
+    (tmp_path / "extra.txt").write_text("x", encoding="utf-8")
+    with pytest.raises(rc.CandidateError, match="unlisted"):
+        rc.verify_sums(tmp_path)
+
+
+def _repo_with_commit(path: Path, when: str) -> None:
+    env = {
+        **os.environ,
+        "GIT_AUTHOR_DATE": when,
+        "GIT_COMMITTER_DATE": when,
+        "GIT_AUTHOR_NAME": "t",
+        "GIT_AUTHOR_EMAIL": "t@example.invalid",
+        "GIT_COMMITTER_NAME": "t",
+        "GIT_COMMITTER_EMAIL": "t@example.invalid",
+    }
+    for cmd in (["git", "init", "-q"], ["git", "commit", "-q", "--allow-empty", "-m", "c"]):
+        subprocess.run(cmd, cwd=path, env=env, check=True, capture_output=True)
+
+
+def test_commit_date_is_the_committer_date(tmp_path: Path) -> None:
+    _repo_with_commit(tmp_path, "2026-03-04T23:30:00+00:00")
+    assert rc.commit_date(tmp_path) == date(2026, 3, 4)
+    with pytest.raises(rc.CandidateError):
+        rc.commit_date(tmp_path, "no-such-rev")
+
+
+def test_build_refuses_a_non_empty_folder(tmp_path: Path) -> None:
+    (tmp_path / "stale.whl").write_bytes(b"old")
+    with pytest.raises(rc.CandidateError, match="not empty"):
+        rc.build(tmp_path)
+
+
+def test_build_dates_the_site_from_the_commit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    given: list[date] = []
+
+    def fake_site(out: Path, day: date) -> None:
+        given.append(day)
+        out.mkdir()
+        (out / "index.html").write_text(f"<p>{day}</p>", encoding="utf-8")
+
+    monkeypatch.setattr(rc, "build_site", fake_site)
+    out = tmp_path / "candidate"
+    made = rc.build(out)
+    assert given == [rc.commit_date()]
+    assert made["version"] == hand_script.__version__
+    assert made["wheel"] == f"hand_script-{hand_script.__version__}-py3-none-any.whl"
+    assert made["files"] == 2
+    assert sorted(p.name for p in out.iterdir()) == [rc.SUMS, made["wheel"], "site"]
+    assert rc.verify_sums(out) == 2
+
+
+def test_main_reports_failures_without_a_traceback(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert rc.main(["--out", str(tmp_path), "--date", "not-a-date"]) == 1
+    assert "release-candidate:" in capsys.readouterr().err
+
+
+def test_workflow_builds_on_main_and_publishes_nothing() -> None:
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert "  push:\n    branches: [main]\n  workflow_dispatch:\n" in text
+    assert "permissions:\n  contents: read\n" in text
+    assert "python tools/release_candidate.py --out candidate" in text
+    assert "sha256sum --check --strict --quiet SHA256SUMS" in text
+    assert "actions/upload-artifact@v4" in text
+    assert "path: candidate/" in text
+    for word in ("secrets.", "release create", "git tag", "twine", "pypi", "softprops"):
+        assert word not in text.lower(), word
