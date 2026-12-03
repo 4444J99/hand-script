@@ -171,7 +171,8 @@ def supplements(doc: dict) -> list[dict]:
 
 def letter_entries(doc: dict) -> Iterator[tuple[str, dict]]:
     """Every letter of a file, main table and supplements, with the table it is in."""
-    for letter in doc.get("letters", []):
+    letters = doc.get("letters")
+    for letter in letters if isinstance(letters, list) else []:
         yield "letters", letter
     for table in supplements(doc):
         for letter in table.get("letters", []):
@@ -247,7 +248,9 @@ def validate(doc: object, file_id: str) -> list[str]:
         errors.append(f"{file_id}: 'direction' must be one of {DIRECTIONS}")
     if doc.get("word_division") not in WORD_DIVISIONS:
         errors.append(f"{file_id}: 'word_division' must be one of {WORD_DIVISIONS}")
-    has_paths = any(letter.get("stroke_paths") for _, letter in letter_entries(doc))
+    has_paths = any(
+        letter.get("stroke_paths") for _, letter in letter_entries(doc) if isinstance(letter, dict)
+    )
     if has_paths and not doc.get("stroke_source"):
         errors.append(f"{file_id}: letters carry 'stroke_paths' but no 'stroke_source' is cited")
     if not str(doc.get("translit_system", "")).strip():

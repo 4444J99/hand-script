@@ -102,6 +102,13 @@ class NextStepTests(unittest.TestCase):
         with self.assertRaises(KeyError):
             sequencing.next_step([], DAY, track="no-such-track")
 
+    def test_brahmic_track_clamps_requested_cap_to_one(self):
+        log_entries = entries("devanagari", DAY - timedelta(days=1), 1)
+        n = sequencing.next_step(log_entries, DAY, track="brahmic-branch", cap=9)
+        self.assertEqual(n.action, "continue")
+        self.assertEqual(n.start.script, "devanagari")
+        self.assertTrue(any("tamil waits" in reason.lower() for reason in n.held))
+
     def test_page_is_one_document_with_the_three_sections(self):
         n = sequencing.next_step(log.read(FIXTURE), DAY)
         html = sequencing.render_next(n)

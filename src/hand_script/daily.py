@@ -191,6 +191,8 @@ def day_section(day: date, rot: list[dict] | None = None) -> str:
 CSS_EXTRA = (
     "<style>"
     ".daily{page-break-after:always}.daily:last-child{page-break-after:auto}"
+    ".daily .line.model{white-space:normal;overflow:visible;height:auto;min-height:15mm;"
+    "line-height:1.25;padding:1.5mm 0}"
     "h2{font-size:12pt;margin:4mm 0 1mm}"
     ".recall{page-break-inside:avoid}.recall .q{font-size:10pt;margin-top:2mm}"
     ".recall .cue{font-size:13pt}.recall .from{font-size:8pt;color:#888}"

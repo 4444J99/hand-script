@@ -210,3 +210,10 @@ class CliTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_square_grid_keeps_jamo_clusters_and_draws_tianzige():
+    assert workbook._square_clusters("문ᄍᆞᆼ와") == ["문", "ᄍᆞᆼ", "와"]
+    html = workbook.workbook(scripts.load("hangul"), "a4")
+    assert "linear-gradient(45deg" in html
+    assert "<span>ᄍᆞᆼ</span>" in html

@@ -492,7 +492,7 @@ def ruled_lines(kind: str, count: int, rtl: bool, paper: Paper, texts=(), ghost=
         n = int(paper.content_width // CELL)
         rows = []
         for i in range(count):
-            chars = list(texts[i]) if i < len(texts) else []
+            chars = _square_clusters(texts[i]) if i < len(texts) else []
             kind_ = "ghost" if ghost else "model"
             cells = [sheets._cell(c, kind_ if c.strip() else "blank") for c in chars[:n]]
             cells += [sheets._cell("", "blank")] * (n - len(cells))
@@ -505,6 +505,21 @@ def ruled_lines(kind: str, count: int, rtl: bool, paper: Paper, texts=(), ghost=
         tone = " ghost" if ghost else " dark"
         out.append(f'<div class="rl {kind}{tone if t else ""}"{d}><span>{t}</span></div>')
     return "".join(out)
+
+
+def _square_clusters(text: str) -> list[str]:
+    """Keep combining marks and conjoining Hangul jamo in one writing cell."""
+    out: list[str] = []
+    for char in text:
+        name = unicodedata.name(char, "")
+        joins = unicodedata.combining(char) or name.startswith(
+            ("HANGUL JUNGSEONG", "HANGUL JONGSEONG")
+        )
+        if joins and out:
+            out[-1] += char
+        else:
+            out.append(char)
+    return out
 
 
 def _rule_h(kind: str) -> float:
@@ -854,7 +869,13 @@ p {{ margin: 0; line-height: {LINE_HEIGHT}; }}
 .rl.head-line::after {{ top: 11.8mm; border-top: 0.2mm dashed #9bd; }}
 .rl.head-line span {{ bottom: 4.5mm; }}
 .grid {{ display: flex; height: {CELL}mm; overflow: hidden; }}
-.grid .cell {{ border-bottom: 0.2mm solid #ccc; }}
+.grid .cell {{ border-bottom: 0.2mm solid #ccc;
+  background-image: linear-gradient(45deg, transparent 49.5%, #ddd 49.5%,
+    #ddd 50.5%, transparent 50.5%),
+    linear-gradient(-45deg, transparent 49.5%, #ddd 49.5%, #ddd 50.5%, transparent 50.5%); }}
+.grid .cell i.mid {{ top: 50%; border-top-style: dashed; }}
+.grid .cell i.top {{ top: 0; bottom: 0; left: 50%; right: auto; border-top: 0;
+  border-left: 0.2mm dashed #9bd; }}
 .grid .cell {{ font-size: 24pt; }}
 .srcline {{ font-size: 10pt; font-weight: bold; }}
 .srcline.one {{ line-height: {SRCLINE_H}mm; white-space: nowrap; overflow: hidden;

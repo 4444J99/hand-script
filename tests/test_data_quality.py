@@ -1,7 +1,7 @@
 """Data quality of the alphabet data files (`src/hand_script/data/*.json` with a `letters` table).
 
 Every file is checked against the schema in `docs/alphabet-data-schema.md`
-(`alphabet_schema.validate`), and then for: a name, a transliteration and a formation
+(`A.validate`), and then for: a name, a transliteration and a formation
 note on every letter; no code point given to two letters; every code point assigned
 and inside the writing system's Unicode blocks; every copy-line character in the
 file's inventory or listed as punctuation; and one glossed word per word of each line.
@@ -348,3 +348,10 @@ class SchemaDocumentTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_schema_reports_malformed_letter_collections_without_crashing():
+    for letters in (None, [None]):
+        doc = {"letters": letters}
+        problems = A.validate(doc, "broken")
+        assert problems

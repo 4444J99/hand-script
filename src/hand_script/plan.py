@@ -268,15 +268,21 @@ def build_plan(
         wk_start = start + timedelta(weeks=w - 1)
         active_k = tuple((sid, w - began + 1) for sid, began in active)
         turn = [sid for sid, _ in active_k] or list(review)
+        selected = (
+            [turn[((w - 1) * COPY_DAYS + i) % len(turn)] for i in range(COPY_DAYS)] if turn else []
+        )
         days: list[Day] = []
         for d in range(1, COPY_DAYS + 1):
             day_date = wk_start + timedelta(days=d - 1)
-            sid = turn[(d - 1) % len(turn)] if turn else None
+            # Carry the rotation forward between weeks.  Restarting at zero
+            # permanently starves entries beyond the six copy days when a
+            # caller deliberately chooses a large concurrency cap.
+            sid = selected[d - 1] if selected else None
             copy = note = ""
             minutes = 0
             editions: list[str] = []
             if sid is not None:
-                mine = [i for i in range(COPY_DAYS) if turn[i % len(turn)] == sid]
+                mine = [i for i, chosen in enumerate(selected) if chosen == sid]
                 part = mine.index(d - 1)
                 k = dict(active_k).get(sid)
                 if k is not None and k <= LETTER_WEEKS:
@@ -308,7 +314,7 @@ def build_plan(
         week_readings = tuple(r for r in readings if r.first_week <= w <= r.last_week)
         next_intro = sched[w][0] if w < PLAN_WEEKS else ()
         checkpoint = _checkpoint(
-            w, active_k, next_intro, [s for s, _ in active_k], week_readings, files, names
+            w, active_k, next_intro, [s for s, _ in active_k], week_readings, files, names, cap
         )
         weeks.append(
             Week(
@@ -346,6 +352,7 @@ def _checkpoint(
     week_readings: tuple[Reading, ...],
     files: dict[str, str],
     names: dict[str, str],
+    cap: int,
 ) -> tuple[str, ...]:
     items: list[str] = []
     for sid, k in active_k:
@@ -365,7 +372,7 @@ def _checkpoint(
     if next_intro:
         cmd = " ".join(staying + list(next_intro))
         items.append(
-            f"Before week {w + 1}: run `hand-script check-interference {cmd}` "
+            f"Before week {w + 1}: run `hand-script check-interference {cmd} --cap {cap}` "
             f"and print the sheets for {', '.join(names[s] for s in next_intro)} "
             f"(`hand-script sheets {files[next_intro[0]]}`)."
         )

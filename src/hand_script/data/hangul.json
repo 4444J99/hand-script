@@ -478,7 +478,7 @@
           "formation": "Compound vowel: ㅏ + ㅣ written as one vowel.",
           "stroke_paths": [
             "M28 8 L28 92",
-            "M28 48 L52 48",
+            "M28 48 L70 48",
             "M70 8 L70 92"
           ],
           "practice": [
@@ -494,8 +494,8 @@
           "formation": "Compound vowel: ㅑ + ㅣ written as one vowel.",
           "stroke_paths": [
             "M28 8 L28 92",
-            "M28 35 L52 35",
-            "M28 62 L52 62",
+            "M28 35 L70 35",
+            "M28 62 L70 62",
             "M70 8 L70 92"
           ],
           "practice": [
