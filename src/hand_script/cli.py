@@ -16,6 +16,7 @@ from hand_script import (
     confusables,
     conventions,
     daily,
+    doctor,
     family_history,
     fonts,
     glyphs,
@@ -690,6 +691,20 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_doctor(args: argparse.Namespace) -> int:
+    """Report installation readiness without modifying user or package data."""
+    checks = doctor.run(output_dir=args.output_dir, font_dir=args.font_dir)
+    if args.json:
+        print(json.dumps(doctor.as_json(checks), indent=2))
+    else:
+        for check in checks:
+            suffix = " (optional warning)" if check.warning else ""
+            print(f"{check.name}: {check.status}{suffix} — {check.detail}")
+            if check.repair:
+                print(f"  Repair: {check.repair}")
+    return int(any(check.required and check.status == "FAIL" for check in checks))
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the `hand-script` parser with every subcommand wired up."""
     parser = argparse.ArgumentParser(
@@ -701,6 +716,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--version", action="version", version=f"hand-script {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    p_doctor = sub.add_parser("doctor", help="diagnose installation, registries, output, and fonts")
+    p_doctor.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_doctor.add_argument(
+        "--output-dir", type=Path, help="directory in which to test temporary output"
+    )
+    p_doctor.add_argument("--font-dir", type=Path, help="directory containing downloaded fonts")
+    p_doctor.set_defaults(fn=cmd_doctor)
 
     p_manifest = sub.add_parser("manifest", help="Inspect and verify project manifest")
     p_manifest.add_argument(
