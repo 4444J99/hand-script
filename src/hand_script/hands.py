@@ -25,6 +25,7 @@ UNITS = ("nib widths", "x-heights")
 MEASURES = ("x_height", "ascender", "descender", "slant_deg")
 PAGE_W = 186.0  # mm of ruled width inside A4 with 12 mm margins
 ROW_GAP = 3.0  # mm between the descender line of one row and the ascender line of the next
+PRACTICE_HEADING_MM = 10.0  # h2 line box plus its top and bottom margins
 
 
 class HandError(ValueError):
@@ -374,17 +375,13 @@ def hand_sheet(hand: dict, rows: int = 6, paper_size: str | paper.Paper = "a4") 
     # browser fallbacks are useful for labels but must never masquerade as a
     # copyable exemplar of a secretary, uncial, or chancery form.
     page = paper.get(paper_size)
-    max_rows = max(1, int(page.content_height / (line_offsets(hand)["descender"] + ROW_GAP)))
-    practice = ""
-    if rows >= 30:
-        practice = "".join(
-            f'<section class="rows"><h2>Practice rows {first + 1}-'
-            f"{min(first + max_rows, rows)}</h2>"
-            f"{ruled_rows(hand, min(max_rows, rows - first), paper_size=page)}</section>"
-            for first in range(0, rows, max_rows)
-        )
-    practice = practice or (
-        f"<h2>Practice rows</h2>{ruled_rows(hand, rows, paper_size=page)}</section>"
+    row_height = line_offsets(hand)["descender"] + ROW_GAP
+    max_rows = max(1, int((page.content_height - PRACTICE_HEADING_MM) / row_height))
+    practice = "".join(
+        f'<section class="rows"><h2>Practice rows'
+        f"{f' {first + 1}-{min(first + max_rows, rows)}' if rows > max_rows else ''}</h2>"
+        f"{ruled_rows(hand, min(max_rows, rows - first), paper_size=page)}</section>"
+        for first in range(0, rows, max_rows)
     )
     body = (
         f"<h1>{escape(hand['name'])}</h1>"
@@ -408,8 +405,9 @@ def hand_sheet(hand: dict, rows: int = 6, paper_size: str | paper.Paper = "a4") 
         f'<div class="ed">{escape(c["edition"])}</div></div>'
         f"</section>{practice}"
     )
-    return (
+    html = (
         "<!doctype html>\n"
         f'<html lang="en"><head><meta charset="utf-8"><title>{escape(hand["name"])} '
         f"hand sheet</title><style>{CSS}</style></head><body>{body}</body></html>\n"
     )
+    return paper.apply(html, page)

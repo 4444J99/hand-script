@@ -517,13 +517,20 @@ def _is_leading_jamo(ch: str) -> bool:
     return 0x1100 <= cp <= 0x115F or 0xA960 <= cp <= 0xA97F
 
 
+def _is_hangul_syllable(ch: str) -> bool:
+    return 0xAC00 <= ord(ch) <= 0xD7A3
+
+
 def _graphemes(text: str) -> list[str]:
     """Visible cells, including one conjoining-jamo syllable per cell."""
     out: list[str] = []
     for ch in text:
         mark = unicodedata.combining(ch) or unicodedata.category(ch).startswith("M")
         joins_jamo = (
-            bool(out) and _is_jamo(ch) and _is_jamo(out[-1][-1]) and not _is_leading_jamo(ch)
+            bool(out)
+            and _is_jamo(ch)
+            and not _is_leading_jamo(ch)
+            and (_is_jamo(out[-1][-1]) or _is_hangul_syllable(out[-1][-1]))
         )
         if out and (mark or joins_jamo):
             out[-1] += ch

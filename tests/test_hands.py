@@ -158,12 +158,12 @@ def test_copy_wraps_into_model_rows() -> None:
     assert any(r.startswith("The droghte") for r in rows)  # verse break starts a row
 
 
-def test_hand_sheet_rejects_unprintable_row_count_and_labels_fallbacks() -> None:
+def test_hand_sheet_paginates_unprintable_row_count_and_labels_fallbacks() -> None:
     hand = next(h for h in hands.load_hands()["hands"] if h["id"] == "italic")
-    with pytest.raises(ValueError, match="do not fit"):
-        hands.hand_sheet(hand, 20)
-    with pytest.raises(ValueError, match="US Letter"):
-        hands.hand_sheet(hand, 9, paper_size="letter")
+    assert hands.hand_sheet(hand, 20).count('<section class="rows">') >= 3
+    letter = hands.hand_sheet(hand, 12, paper_size="letter")
+    assert letter.count('<section class="rows">') >= 3
+    assert "@page { size: letter; margin: 12.7mm; }" in letter
     html = hands.hand_sheet(hand, 2)
     assert "not copying models" in html
     assert 'fill="#bbb"' not in html
@@ -195,6 +195,16 @@ def test_large_row_request_is_paginated_and_fallbacks_are_not_copy_models() -> N
     assert "<text " not in copy
 
 
+def test_practice_chunks_reserve_room_for_the_heading() -> None:
+    hand = hands.get_hand("modern-cursive")
+    html = hands.hand_sheet(hand, rows=30)
+    row_height = hands.line_offsets(hand)["descender"] + hands.ROW_GAP
+    capacity = int((hands.paper.get("a4").content_height - hands.PRACTICE_HEADING_MM) / row_height)
+    assert capacity == 12
+    assert "Practice rows 1-12</h2>" in html
+    assert f'height="{capacity * row_height:g}mm"' in html
+
+
 def test_cli_hands_and_hand_sheet(capsys, tmp_path: Path) -> None:
     assert main(["hands"]) == 0
     out = capsys.readouterr().out
@@ -210,6 +220,9 @@ def test_cli_hands_and_hand_sheet(capsys, tmp_path: Path) -> None:
     assert main(["hand-sheet", "all", "--out", str(tmp_path), "--rows", "3"]) == 0
     assert sorted(p.name for p in tmp_path.iterdir()) == sorted(f"hand-{i}.html" for i in IDS)
     assert (
-        main(["hand-sheet", "italic", "--out", str(tmp_path), "--rows", "9", "--paper", "letter"])
-        == 2
+        main(["hand-sheet", "italic", "--out", str(tmp_path), "--rows", "12", "--paper", "letter"])
+        == 0
     )
+    with pytest.raises(SystemExit, match="0"):
+        main(["hand-sheet", "--help"])
+    assert "paginated as needed" in capsys.readouterr().out
