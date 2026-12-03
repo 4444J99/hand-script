@@ -1,6 +1,5 @@
 import io
 import tempfile
-import unicodedata
 import unittest
 from contextlib import redirect_stdout
 from datetime import date, timedelta
@@ -52,11 +51,28 @@ class DailyTests(unittest.TestCase):
             self.assertEqual(picked["script"]["id"], "hangul")
             style = daily._line_style({**picked["script"], "_text": picked["passage"]["text"]})
             size = float(style.split("font-size:", 1)[1].split("pt", 1)[0])
-            units = sum(
-                1.0 if unicodedata.east_asian_width(ch) in "WF" else 0.55
-                for ch in picked["passage"]["text"]
-            )
+            # Hangul syllables are full-em in the registered Noto Serif KR.
+            units = sum(not ch.isspace() for ch in picked["passage"]["text"])
             self.assertLessEqual(size * units, daily.MODEL_WIDTH_PT * 0.95 + 0.1)
+
+    def test_georgian_and_armenian_models_fit_registered_font_measurements(self):
+        # Advances measured in em from the first available registered font stack:
+        # Noto Serif Georgian for Georgian and DejaVu Serif for Armenian.  These
+        # are independent of _line_style's character-count estimate.
+        cases = (
+            (date(2026, 1, 10), 26.46),
+            (date(2026, 2, 7), 25.92),
+            (date(2026, 2, 27), 33.37),
+        )
+        for day, measured_advance_em in cases:
+            picked = daily.pick(day)
+            style = daily._line_style({**picked["script"], "_text": picked["passage"]["text"]})
+            size = float(style.split("font-size:", 1)[1].split("pt", 1)[0])
+            self.assertLessEqual(
+                size * measured_advance_em,
+                daily.MODEL_WIDTH_PT * 0.95,
+                f"{day}: {picked['script']['id']}",
+            )
 
     def test_passage_advances_each_time_the_script_returns(self):
         rot = daily.rotation()

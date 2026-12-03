@@ -144,9 +144,21 @@ def _span(text: str, script: dict | None) -> str:
 
 def _line_style(script: dict) -> str:
     text = script.get("_text", "")
-    # Full-width glyphs occupy about one em; Latin-like glyphs average nearer
-    # half an em.  Fit the estimated advance into the printable 186 mm line.
-    units = sum(1.0 if unicodedata.east_asian_width(ch) in "WF" else 0.55 for ch in text)
+    # Full-width glyphs occupy about one em.  Do not use the Latin average for
+    # every other script: Georgian and Armenian glyphs in the registered faces
+    # are substantially wider and that estimate clipped real bundled passages.
+    # 0.75 em is a deliberately conservative cross-script advance; spaces are
+    # narrower and combining marks have no independent advance.
+    units = sum(
+        0.0
+        if unicodedata.combining(ch)
+        else 0.35
+        if ch.isspace()
+        else 1.0
+        if unicodedata.east_asian_width(ch) in "WF"
+        else 0.75
+        for ch in text
+    )
     size = min(26.0, max(10.0, MODEL_WIDTH_PT * 0.95 / max(1.0, units)))
     size = math.floor(size * 10) / 10
     rtl = ";direction:rtl;text-align:right" if script["direction"] == "rtl" else ""
