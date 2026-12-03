@@ -1272,7 +1272,20 @@ contains is in [`CHANGELOG.md`](CHANGELOG.md), item by item with its pull reques
    The wheel contains `hand_script/`, its `.dist-info/`, all packaged JSON and data
    licences, and no generated output. The sdist contains `.gitignore`, `README.md`,
    `CHANGELOG.md`, `pyproject.toml`, `PKG-INFO`, and `src/hand_script/` only.
-4. **The owner's steps**, which no agent takes: choose a licence (and set the
+4. **The candidate from `main`.** Every push to `main` (and a manual run from the
+   Actions tab) runs `.github/workflows/release-candidate.yml`, which builds the release
+   candidate from a clean checkout of that commit with `tools/release_candidate.py`: the
+   wheel (hatchling), the offline site (`hand-script site --out site --date <date>`, dated
+   from the commit's committer date, never the wall clock, so a rerun writes the same
+   files) and `SHA256SUMS` over both. The job fails if the wheel's version is not
+   `hand_script.__version__` or if `sha256sum --check` disagrees with the list. To
+   download it: open the repository's **Actions** tab, choose the `release-candidate` run
+   for the commit, and take the artifact `hand-script-<version>-<commit sha>` from its
+   **Artifacts** list (or `gh run download <run id>`); unzip it and run
+   `sha256sum --check SHA256SUMS` inside. The workflow publishes, tags and releases
+   nothing. The same build runs locally from a clean checkout:
+   `.venv/bin/python tools/release_candidate.py --out candidate`.
+5. **The owner's steps**, which no agent takes: choose a licence (and set the
    `license` field and a `LICENSE` file to match), date the version's section in
    `CHANGELOG.md`, tag the release commit (`v0.1.0`), and publish both artifacts.
 
