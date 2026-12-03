@@ -1255,10 +1255,21 @@ class ArmenianGeorgianEthiopicStrokeTests(unittest.TestCase):
         # The digraph ու is ո and then ւ, each in its own strokes.
         self.assertEqual(len(letters["ու"]["stroke_paths"]), 3)
 
-    def test_armenian_gim_closes_its_bowl(self):
+    def test_armenian_gim_descender_runs_down_from_the_bowl(self):
         path = _letters("armenian")["գ"]["stroke_paths"][0]
         points = [nums[-2:] for _, nums in strokes.parse(path)]
-        self.assertEqual(points[0], points[-2])
+        # The bowl ends at the top of the descender (60, 52) and the descender
+        # runs straight down from there; the bowl is not closed back to its
+        # start (that was the unfixed #119 shape).
+        self.assertEqual(points[-2], (60.0, 52.0))
+        self.assertEqual(points[-1], (60.0, 90.0))
+        self.assertNotEqual(points[0], points[-2])
+
+    def test_armenian_gim_foot_touches_the_descender(self):
+        letter = _letters("armenian")["գ"]
+        foot = strokes.parse(letter["stroke_paths"][1])
+        # The foot stroke starts on the descender at (60, 84).
+        self.assertEqual(foot[0][1][-2:], (60.0, 84.0))
 
     def test_georgian_gani_descends_below_the_baseline(self):
         path = _letters("georgian")["გ"]["stroke_paths"][0]
@@ -1602,9 +1613,11 @@ class KangxiStrokeTests(unittest.TestCase):
         letters = _letters("kangxi-radicals")
         self.assertEqual((letters["瓦"]["strokes"], letters["瓦"]["standard_strokes"]), (5, 4))
         self.assertEqual((letters["鬼"]["strokes"], letters["鬼"]["standard_strokes"]), (10, 9))
+        self.assertEqual((letters["禸"]["strokes"], letters["禸"]["standard_strokes"]), (5, 4))
         minister = letters["臣"]["stroke_paths"]
         self.assertNotIn("M50 30 L50 66", minister)
         self.assertIn("M50 8 L50 30", minister)
+        self.assertIn("M50 30 L50 92", minister)
         for ch in ("臼", "鼠"):
             self.assertTrue(letters[ch]["stroke_paths"][5].endswith("L80 88") or ch == "鼠")
         self.assertEqual(letters["臼"]["stroke_paths"][-1], "M20 88 L80 88")

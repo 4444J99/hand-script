@@ -2337,14 +2337,14 @@
       "formation": "Written in 5 strokes (Kangxi Dictionary count).",
       "stroke_paths": [
         "M50 6 L48 28",
-        "M14 28 L14 94",
         "M14 28 L86 28 L86 84 Q86 94 72 88",
         "M48 36 L28 72 L72 66",
         "M58 54 L72 76"
       ],
       "practice": [
         "禸"
-      ]
+      ],
+      "standard_strokes": 4
     },
     {
       "upper": "",
@@ -2726,11 +2726,11 @@
       "formation": "Written in 6 strokes (Kangxi Dictionary count).",
       "stroke_paths": [
         "M10 8 L90 8",
-        "M24 8 L24 50",
+        "M24 8 L24 92",
         "M24 30 L76 30 L76 66",
         "M50 8 L50 30",
-        "M24 66 L76 66 L76 92",
-        "M24 50 L24 92 L92 92"
+        "M50 30 L50 92",
+        "M24 92 L76 92"
       ],
       "practice": [
         "臣"
@@ -4288,7 +4288,7 @@
         "M27.8 16.4 L68.2 16.4 L68.2 53.4",
         "M27.8 34 L68.2 34",
         "M27.8 51.6 L68.2 51.6",
-        "M38 58 Q34 82 8 96",
+        "M38 16.4 Q34 82 8 96",
         "M56 56 L56 84 Q56 94 68 94 L90 94 L92 80",
         "M76 60 L64 78 L86 76",
         "M78 66 L86 80"
