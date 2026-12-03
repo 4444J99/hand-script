@@ -690,7 +690,7 @@
    "formation": "Cursive simplification (sōgana) of the man'yōgana 遠, the kanji once written for this syllable.",
    "stroke_paths": [
     "M24 26 L66 22",
-    "M44 10 L22 50 Q50 34 60 44",
+    "M44 10 L22 50 Q50 34 60 44 Q63 49 57 59",
     "M72 42 Q36 56 44 76 Q48 88 82 86"
    ],
    "practice": [

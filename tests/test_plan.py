@@ -1,5 +1,6 @@
 import io
 import json
+import sys
 from contextlib import redirect_stdout
 from datetime import date, timedelta
 from pathlib import Path
@@ -131,13 +132,21 @@ def test_canon_editions_and_corrected_attribution():
 
 def test_checkpoints_gate_the_next_script_and_report_weeks(plans):
     p = plans["greek-first-protocol"]
+<<<<<<< HEAD
     assert any("check-interference cyrillic hebrew --cap 2" in c for c in p.weeks[3].checkpoint)
+||||||| 209f380
+    assert any("check-interference cyrillic hebrew" in c for c in p.weeks[3].checkpoint)
+=======
+    assert any("check-interference cyrillic hebrew" in c for c in p.weeks[3].checkpoint)
+    assert any("--cap 2" in c for c in p.weeks[3].checkpoint)
+>>>>>>> origin/main
     assert any("stabilization" in c for c in p.weeks[3].checkpoint)
     for n in plan.REPORT_WEEKS:
         assert any("hand-script report" in c for c in p.weeks[n - 1].checkpoint)
     assert not any("hand-script report" in c for c in p.weeks[0].checkpoint)
 
 
+<<<<<<< HEAD
 def test_large_active_sets_rotate_copy_days_between_weeks():
     p = plan.build_plan(date(2026, 1, 1), track="typological-distance", cap=10)
     active = {
@@ -163,6 +172,38 @@ def test_large_active_sets_rotate_copy_days_between_weeks():
         assert any("passage:" in day.note for day in days), sid
 
 
+||||||| 209f380
+=======
+def test_large_cap_rotates_copy_days_across_every_active_script():
+    p = plan.build_plan(START, track="typological-distance", cap=10)
+    active = {p.files[sid] for week in p.weeks for sid, _ in week.active}
+    copied = {day.script for week in p.weeks for day in week.days if day.script}
+    assert active <= copied
+
+
+def test_large_cap_rotation_covers_every_letter_group_before_passages():
+    p = plan.build_plan(START, track="typological-distance", cap=10)
+    for sid in {sid for week in p.weeks for sid, _ in week.active}:
+        file_id = p.files[sid]
+        expected = {letter["name"] for letter in scripts.load(file_id)["letters"]}
+        taught = {
+            name
+            for week in p.weeks
+            for day in week.days
+            if day.script == file_id and day.note.startswith("letters: ")
+            for name in day.note.removeprefix("letters: ").split(", ")
+            if name
+        }
+        passage_seen = any(
+            day.script == file_id and not day.note.startswith("letters: ")
+            for week in p.weeks
+            for day in week.days
+        )
+        if passage_seen:
+            assert taught == expected, sid
+
+
+>>>>>>> origin/main
 def test_render_has_wall_chart_then_one_page_per_week(plans):
     html = plan.render_plan(plans["greek-first-protocol"])
     assert html.count('<section class="plan') == 13
@@ -190,3 +231,120 @@ def test_cli_plan_writes_html_and_json(tmp_path: Path):
         assert cli.main(["plan", "--track", "nope"]) == 2
         assert cli.main(["plan", "--stage", "nope"]) == 2
         assert cli.main(["plan", "--cap", "0"]) == 2
+
+
+def _unfold_calendar(value: str) -> list[str]:
+    assert value.endswith("\r\n")
+    assert "\n" not in value.replace("\r\n", "")
+    physical = value.removesuffix("\r\n").split("\r\n")
+    assert all(len(line.encode("utf-8")) <= 75 for line in physical)
+    logical: list[str] = []
+    for line in physical:
+        if line.startswith(" "):
+            logical[-1] += line[1:]
+        else:
+            logical.append(line)
+    return logical
+
+
+def test_calendar_has_all_days_stable_uids_required_dtstamp_and_no_alarms():
+    built = plan.build_plan(START)
+    first = plan.render_calendar(built)
+    assert first == plan.render_calendar(built)
+    lines = _unfold_calendar(first)
+    assert lines[0] == "BEGIN:VCALENDAR" and lines[-1] == "END:VCALENDAR"
+    assert lines.count("BEGIN:VEVENT") == lines.count("END:VEVENT") == 84
+    starts = [line for line in lines if line.startswith("DTSTART;VALUE=DATE:")]
+    assert starts == [f"DTSTART;VALUE=DATE:{START + timedelta(days=n):%Y%m%d}" for n in range(84)]
+    assert len({line for line in lines if line.startswith("UID:")}) == 84
+    stamps = [line for line in lines if line.startswith("DTSTAMP:")]
+    assert stamps == [f"DTSTAMP:{START:%Y%m%d}T000000Z"] * 84
+    assert (
+        sum(
+            line == "DESCRIPTION:Script: weekly checkpoint\\nActivity: Complete the "
+            "weekly checkpoint\\nCheckpoint: yes\\nCommand: hand-script report"
+            for line in lines
+        )
+        == 12
+    )
+    assert "VALARM" not in first
+
+
+def test_calendar_escapes_non_ascii_name_folds_and_omits_copy_text():
+    built = plan.build_plan(START)
+    calendar = plan.render_calendar(built, "日本語, अभ्यास; \\ " + "長" * 80)
+    lines = _unfold_calendar(calendar)
+    name = next(line for line in lines if line.startswith("X-WR-CALNAME:"))
+    assert name == "X-WR-CALNAME:日本語\\, अभ्यास\\; \\\\ " + "長" * 80
+    assert not any(day.copy and day.copy in calendar for week in built.weeks for day in week.days)
+
+
+def test_cli_plan_writes_ical_by_suffix_and_explicit_format(tmp_path: Path):
+    expected = plan.render_calendar(plan.build_plan(START), "Étude, écriture")
+    out = tmp_path / "study.ics"
+    with redirect_stdout(io.StringIO()):
+        assert (
+            cli.main(
+                [
+                    "plan",
+                    "--start",
+                    "2027-01-04",
+                    "--calendar-name",
+                    "Étude, écriture",
+                    "-o",
+                    str(out),
+                ]
+            )
+            == 0
+        )
+    assert out.read_bytes() == expected.encode("utf-8")
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        assert cli.main(["plan", "--start", "2027-01-04", "--format", "ical"]) == 0
+    assert buf.getvalue().startswith("BEGIN:VCALENDAR\r\n")
+
+
+def test_cli_plan_preserves_ical_crlf_when_text_writes_translate(tmp_path: Path, monkeypatch):
+    """Windows text mode turns each \\n into \\r\\n; .ics output must stay CRLF."""
+    expected = plan.render_calendar(plan.build_plan(START))
+    out = tmp_path / "study.ics"
+    original = Path.write_text
+
+    def windows_write_text(self, data, encoding=None, errors=None, newline=None):
+        if newline is None:
+            data = data.replace("\n", "\r\n")
+        return original(self, data, encoding=encoding, errors=errors, newline="\n")
+
+    monkeypatch.setattr(Path, "write_text", windows_write_text)
+    with redirect_stdout(io.StringIO()):
+        assert cli.main(["plan", "--start", "2027-01-04", "-o", str(out)]) == 0
+    raw = out.read_bytes()
+    assert raw == expected.encode("utf-8")
+    assert b"\r\r\n" not in raw
+
+
+def test_cli_plan_stdout_preserves_crlf_and_utf8_under_windows_textio(monkeypatch):
+    """Redirected Windows stdout must not translate CRLF or recode UTF-8."""
+    expected = plan.render_calendar(plan.build_plan(START), "日本語 — étude")
+    raw = io.BytesIO()
+    wrapper = io.TextIOWrapper(raw, encoding="cp1252", newline="\r\n", write_through=True)
+    monkeypatch.setattr(sys, "stdout", wrapper)
+    assert (
+        cli.main(
+            [
+                "plan",
+                "--start",
+                "2027-01-04",
+                "--format",
+                "ical",
+                "--calendar-name",
+                "日本語 — étude",
+            ]
+        )
+        == 0
+    )
+    wrapper.flush()
+    data = raw.getvalue()
+    assert data == expected.encode("utf-8")
+    assert b"\r\r\n" not in data
+    assert "日本語".encode() in data

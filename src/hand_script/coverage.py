@@ -100,6 +100,20 @@ def unfiled_systems() -> list[str]:
     return [e["id"] for e in _catalog() if e["id"] not in filed]
 
 
+def _unfiled_gaps(entry: dict) -> tuple[str, ...]:
+    """Categories an unfiled catalog entry cannot satisfy from ``scripts.json``.
+
+    Most coverage categories require an alphabet data file.  Joining is different:
+    the catalog itself can record that a script is joined or written separately, so
+    do not report that information as missing merely because there is no file.
+    """
+    return tuple(
+        category
+        for category in CATEGORIES
+        if category != "joining data" or not entry.get("joining")
+    )
+
+
 def lines() -> list[str]:
     """One Markdown line per script: each alphabet data file, then each unfiled system."""
     out = []
@@ -107,10 +121,15 @@ def lines() -> list[str]:
         g = gaps(sid)
         body = "; ".join(f"{k}: {v}" for k, v in g.items()) if g else "complete"
         out.append(f"- **{sid}**: {body}")
-    for cid in unfiled_systems():
+    unfiled = set(unfiled_systems())
+    for entry in _catalog():
+        cid = entry["id"]
+        if cid not in unfiled:
+            continue
+        missing = _unfiled_gaps(entry)
         out.append(
-            f"- **{cid}** (writing system in scripts.json): no alphabet data file, so none of "
-            + ", ".join(CATEGORIES)
+            f"- **{cid}** (writing system in scripts.json): no alphabet data file; missing "
+            + ", ".join(missing)
         )
     return out
 

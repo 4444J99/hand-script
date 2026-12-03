@@ -30,6 +30,8 @@ class DailyTests(unittest.TestCase):
         latin = daily.passages(scripts.load("latin"))
         self.assertIn("Ovid, Metamorphoses 1.1-2", [p["source"] for p in latin])
         self.assertTrue(all(p["translit"] and p["gloss"] for p in greek + latin))
+        plain = next(p for p in greek if p["source"] == "Iliad 1.1 (plain)")
+        self.assertIn("Achilles", plain["gloss"])
 
     def test_long_models_are_scaled_and_plain_greek_has_a_translation(self):
         rot = daily.rotation()
@@ -117,6 +119,9 @@ class DailyTests(unittest.TestCase):
         self.assertNotIn(daily.escape(p["translit"]), front)
         self.assertIn(daily.escape(p["text"]), front)
         self.assertNotIn("<script", html)
+        self.assertIn(".daily .line.model{white-space:normal;overflow:visible", html)
+        self.assertIn("background:repeating-linear-gradient", html)
+        self.assertIn("transparent 1.25em", html)
 
     def test_rtl_day_sets_direction(self):
         rot = daily.rotation()

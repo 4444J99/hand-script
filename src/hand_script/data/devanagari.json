@@ -52,7 +52,7 @@
    "translit": "i",
    "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ि (कि).",
    "stroke_paths": [
-    "M30 36 Q32 50 48 46 Q66 46 62 62 Q56 76 36 84",
+    "M30 27 L30 36 Q32 50 48 46 Q66 46 62 62 Q56 76 36 84",
     "M22 27 L76 27"
    ],
    "practice": [
@@ -67,7 +67,7 @@
    "translit": "ī",
    "formation": "Independent vowel, written only at the start of a syllable; after a consonant it is written as the vowel sign ी (की).",
    "stroke_paths": [
-    "M30 36 Q32 50 48 46 Q66 46 62 62 Q56 76 36 84",
+    "M30 27 L30 36 Q32 50 48 46 Q66 46 62 62 Q56 76 36 84",
     "M22 27 L76 27",
     "M58 27 Q62 10 78 12"
    ],

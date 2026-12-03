@@ -119,6 +119,14 @@ class BundledSiteTests(unittest.TestCase):
         self.assertEqual(self.written[-1].name, "index.html")
         self.assertIn(fonts_dir / site_fonts.LICENSE_FILE, self.written)
 
+    def test_font_bundled_site_archive_manifest_verifies_every_file(self):
+        archive = Path(self._tmp.name) / "font-site.zip"
+        site.write_zip(archive, self.out, self.written)
+        self.assertEqual(
+            site.verify_zip(archive),
+            sorted(path.relative_to(self.out).as_posix() for path in self.written),
+        )
+
     def test_licence_file_carries_the_ofl_text_for_every_face(self):
         text = (self.out / "fonts" / site_fonts.LICENSE_FILE).read_text(encoding="utf-8")
         self.assertIn("SIL OPEN FONT LICENSE Version 1.1", text)
@@ -231,6 +239,16 @@ class BundleFailureTests(unittest.TestCase):
 
 
 class FontFaceRuleTests(unittest.TestCase):
+    def test_bundle_accepts_its_own_destination_as_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site"
+            source = Path(tmp) / "source"
+            registry = fixture_fonts(source)
+            families = [registry["faces"][0]["family"]]
+            first = site_fonts.bundle(out, families, source, registry)
+            second = site_fonts.bundle(out, families, out / "fonts", registry)
+            self.assertEqual(first, second)
+
     def test_families_come_from_style_blocks_attributes_and_shorthand(self):
         html = (
             '<html><head><style>body{font:10pt/1.3 "Noto Sans", serif}'

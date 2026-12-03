@@ -13,9 +13,11 @@ from pathlib import Path
 from hand_script import (
     __version__,
     assess,
+    completion,
     confusables,
     conventions,
     daily,
+    doctor,
     family_history,
     fonts,
     glyphs,
@@ -60,14 +62,24 @@ from hand_script.study_resources import load_study_resources
 from hand_script.unicode_inspect import inspect_text
 
 
-def _write_output(content: str, output_path: Path | None) -> None:
+def _write_output(content: str, output_path: Path | None, *, newline: str | None = None) -> None:
     if output_path is None:
+        if newline == "":
+            # Bypass text-mode translation and the locale encoding so calendar
+            # output stays RFC 5545 UTF-8 with CRLF, including on Windows stdout.
+            buffer = getattr(sys.stdout, "buffer", None)
+            if buffer is not None:
+                buffer.write(content.encode("utf-8"))
+                if not content.endswith("\n"):
+                    buffer.write(b"\n")
+                buffer.flush()
+                return
         sys.stdout.write(content)
         if not content.endswith("\n"):
             sys.stdout.write("\n")
     else:
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(content, encoding="utf-8")
+        output_path.write_text(content, encoding="utf-8", newline=newline)
 
 
 def _sheet(html: str, args: argparse.Namespace) -> str:
@@ -134,7 +146,9 @@ def cmd_site(args: argparse.Namespace) -> int:
         written = site.build_site(
             Path(args.out), start, args.paper, bundle_fonts=args.fonts, font_dir=args.font_dir
         )
-    except fonts.FontsError as e:
+        if args.zip:
+            site.write_zip(Path(args.zip), Path(args.out), written, overwrite=args.overwrite)
+    except (fonts.FontsError, site.SiteArchiveError) as e:
         print(f"site: {e}", file=sys.stderr)
         return 1
     bundled = [p for p in written if p.parent == Path(args.out) / site_fonts.FONTS_SUBDIR]
@@ -142,6 +156,8 @@ def cmd_site(args: argparse.Namespace) -> int:
     if bundled:
         print(f"{len(bundled) - 1} fonts and {site_fonts.LICENSE_FILE} in {bundled[0].parent}")
     print(written[-1])
+    if args.zip:
+        print(args.zip)
     return 0
 
 
@@ -204,6 +220,76 @@ def cmd_log_summary(args: argparse.Namespace) -> int:
     return 0
 
 
+def _same_file(left: Path, right: Path) -> bool:
+    """True when both paths name the same file, including symlink and hard-link aliases."""
+    try:
+        if left.exists() and right.exists() and os.path.samestat(left.stat(), right.stat()):
+            return True
+    except OSError:
+        pass
+    return left.resolve() == right.resolve()
+
+
+def cmd_log_export(args: argparse.Namespace) -> int:
+    """Export the selected JSONL practice log as deterministic CSV."""
+    source = _log_path(args)
+    try:
+        content = log.export_csv(source)
+    except OSError as e:
+        where = e.filename if e.filename is not None else source
+        print(f"error: cannot read {where}: {e.strerror or e}")
+        return 2
+    if args.output is not None and _same_file(source, args.output):
+        print(f"error: export output {args.output} is the same file as the source log {source}")
+        return 2
+    try:
+        if args.output is None:
+            _write_stdout_verbatim(content)
+            return 0
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        # newline="" keeps line breaks inside quoted note cells exactly as they are;
+        # the default text mode would turn each "\n" into "\r\n" on Windows.
+        with args.output.open("w", encoding="utf-8", newline="") as f:
+            f.write(content)
+    except OSError as e:
+        if args.output is None:
+            print(f"error: cannot write stdout: {e.strerror or e}", file=sys.stderr)
+        else:
+            print(f"error: cannot write {args.output}: {e.strerror or e}")
+        return 2
+    return 0
+
+
+def _write_stdout_verbatim(content: str) -> None:
+    """Write `content` to stdout with no newline translation.
+
+    Text-mode stdout turns each "\\n" into "\\r\\n" on Windows, which would add
+    carriage returns to line breaks inside quoted CSV cells.  Writing the UTF-8
+    bytes to the underlying buffer keeps the export byte-for-byte as built.
+    """
+    buffer = getattr(sys.stdout, "buffer", None)
+    if buffer is None:
+        sys.stdout.write(content)
+        return
+    sys.stdout.flush()
+    buffer.write(content.encode("utf-8"))
+    buffer.flush()
+
+
+def cmd_log_import(args: argparse.Namespace) -> int:
+    """Import CSV to the explicitly named JSONL destination."""
+    try:
+        count = log.import_csv(args.csv, args.output, overwrite=args.overwrite)
+    except FileExistsError:
+        raise
+    except OSError as e:
+        where = e.filename if e.filename is not None else args.output
+        print(f"error: {where}: {e.strerror or e}")
+        return 2
+    print(f"imported {count} entries to {args.output}")
+    return 0
+
+
 def cmd_packet(args: argparse.Namespace) -> int:
     """Write one weekly packet HTML file per script into `args.out`."""
     ids = scripts.available() if args.script == "all" else [args.script]
@@ -226,7 +312,15 @@ def cmd_plan(args: argparse.Namespace) -> int:
     if args.json:
         print(json.dumps(plan.plan_to_dict(built), ensure_ascii=False, indent=2))
         return 0
-    _write_output(_sheet(plan.render_plan(built), args), args.output)
+    calendar = args.format == "ical" or (
+        args.format == "auto" and args.output is not None and args.output.suffix.lower() == ".ics"
+    )
+    content = (
+        plan.render_calendar(built, args.calendar_name)
+        if calendar
+        else _sheet(plan.render_plan(built), args)
+    )
+    _write_output(content, args.output, newline="" if calendar else None)
     if args.output is not None:
         sys.stdout.write(plan.format_plan(built))
         print(args.output)
@@ -671,7 +765,8 @@ def cmd_today(args: argparse.Namespace) -> int:
         print(json.dumps(asdict(t), indent=2, default=str, ensure_ascii=False))
     else:
         print(today.format_today(t))
-    print(out)
+    if not args.json:
+        print(out)
     return 0
 
 
@@ -686,7 +781,20 @@ def cmd_report(args: argparse.Namespace) -> int:
         print(json.dumps(asdict(rep), indent=2, default=str))
     else:
         print(report.format_report(rep))
+<<<<<<< HEAD
         print(out)
+||||||| 209f380
+    print(out)
+=======
+    if not args.json:
+        print(out)
+    return 0
+
+
+def cmd_completion(args: argparse.Namespace) -> int:
+    """Print the completion script for one shell to stdout; installs nothing."""
+    sys.stdout.write(completion.script(args.shell, build_parser()))
+>>>>>>> origin/main
     return 0
 
 
@@ -701,6 +809,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--version", action="version", version=f"hand-script {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    p_doctor = sub.add_parser("doctor", help="diagnose installation, registries, output, and fonts")
+    doctor.add_arguments(p_doctor)
+    p_doctor.set_defaults(fn=doctor.report)
 
     p_manifest = sub.add_parser("manifest", help="Inspect and verify project manifest")
     p_manifest.add_argument(
@@ -872,6 +984,10 @@ def build_parser() -> argparse.ArgumentParser:
         "site", help="static offline site of every sheet with a searchable index (HTML)"
     )
     st.add_argument("--out", default="site", help="output directory (default: site)")
+    st.add_argument("--zip", metavar="PATH", help="also package the completed site as a ZIP")
+    st.add_argument(
+        "--overwrite", action="store_true", help="allow --zip to replace an existing archive"
+    )
     st.add_argument("--date", help="YYYY-MM-DD: first daily page and plan start (default: today)")
     st.add_argument(
         "--fonts",
@@ -1028,7 +1144,18 @@ def build_parser() -> argparse.ArgumentParser:
     pl.add_argument(
         "--cap", type=int, default=plan.DEFAULT_CAP, help="new scripts active at once (default 2)"
     )
-    pl.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    pl.add_argument("-o", "--output", type=Path, default=None, help="Output HTML or .ics path")
+    pl.add_argument(
+        "--format",
+        choices=("auto", "html", "ical"),
+        default="auto",
+        help="output format; auto uses iCalendar for an .ics output path (default auto)",
+    )
+    pl.add_argument(
+        "--calendar-name",
+        default=plan.DEFAULT_CALENDAR_NAME,
+        help="calendar name used by iCalendar output",
+    )
     pl.add_argument("--json", action="store_true", help="Emit the plan as JSON instead of HTML")
     _add_paper(pl)
     pl.set_defaults(fn=cmd_plan)
@@ -1120,6 +1247,18 @@ def build_parser() -> argparse.ArgumentParser:
     a.set_defaults(fn=cmd_log_add)
     sm = ls.add_parser("summary", help="totals, per-script, streaks")
     sm.set_defaults(fn=cmd_log_summary)
+    ex = ls.add_parser("export", help="export the practice log as CSV")
+    ex.add_argument("-o", "--output", type=Path, help="CSV path (default stdout)")
+    ex.set_defaults(fn=cmd_log_export)
+    im = ls.add_parser("import", help="import CSV into a new JSONL practice log")
+    im.add_argument("csv", type=Path, help="CSV file to import")
+    im.add_argument(
+        "-o", "--output", type=Path, required=True, help="destination JSONL path (required)"
+    )
+    im.add_argument(
+        "--overwrite", action="store_true", help="replace an existing destination atomically"
+    )
+    im.set_defaults(fn=cmd_log_import)
 
     # Cross-script layer: concepts, founding texts, resources, look-alikes.
     p_con = sub.add_parser("concept", help="list concept groups, or one concept in every script")
@@ -1223,6 +1362,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_dnc.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
     _add_paper(p_dnc)
     p_dnc.set_defaults(fn=cmd_do_not_confuse)
+    p_cmp = sub.add_parser(
+        "completion", help="print a shell completion script for bash, zsh or fish"
+    )
+    p_cmp.add_argument("shell", choices=completion.SHELLS, help="the shell to complete for")
+    p_cmp.set_defaults(fn=cmd_completion)
 
     return parser
 
@@ -1248,6 +1392,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: {e.args[0]}")
             return 2
         except ValueError as e:
+            print(f"error: {e}")
+            return 2
+        except FileExistsError as e:
             print(f"error: {e}")
             return 2
 
