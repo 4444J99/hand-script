@@ -83,6 +83,7 @@ LETTER_OPTIONAL = {
     "unicode": str,
     "number": int,
     "strokes": int,
+    "standard_strokes": int,
     "rank": int,
     "aett": int,
     "aicme": str,
@@ -165,15 +166,21 @@ def supplements(doc: dict) -> list[dict]:
     supp = doc.get("supplement")
     if not supp:
         return []
-    return [supp] if isinstance(supp, dict) else list(supp)
+    if isinstance(supp, dict):
+        return [supp]
+    return supp if isinstance(supp, list) else []
 
 
 def letter_entries(doc: dict) -> Iterator[tuple[str, dict]]:
     """Every letter of a file, main table and supplements, with the table it is in."""
-    for letter in doc.get("letters", []):
+    letters = doc.get("letters")
+    for letter in letters if isinstance(letters, list) else []:
         yield "letters", letter
     for table in supplements(doc):
-        for letter in table.get("letters", []):
+        if not isinstance(table, dict):
+            continue
+        letters = table.get("letters")
+        for letter in letters if isinstance(letters, list) else []:
             yield f"supplement '{table.get('title', '')}'", letter
 
 
@@ -246,21 +253,25 @@ def validate(doc: object, file_id: str) -> list[str]:
         errors.append(f"{file_id}: 'direction' must be one of {DIRECTIONS}")
     if doc.get("word_division") not in WORD_DIVISIONS:
         errors.append(f"{file_id}: 'word_division' must be one of {WORD_DIVISIONS}")
-    has_paths = any(letter.get("stroke_paths") for _, letter in letter_entries(doc))
+    has_paths = any(
+        letter.get("stroke_paths") for _, letter in letter_entries(doc) if isinstance(letter, dict)
+    )
     if has_paths and not doc.get("stroke_source"):
         errors.append(f"{file_id}: letters carry 'stroke_paths' but no 'stroke_source' is cited")
     if not str(doc.get("translit_system", "")).strip():
         errors.append(f"{file_id}: 'translit_system' is empty")
     if not doc.get("letters"):
         errors.append(f"{file_id}: 'letters' is empty")
-    for i, letter in enumerate(doc.get("letters") or []):
+    letters = doc.get("letters")
+    for i, letter in enumerate(letters if isinstance(letters, list) else []):
         errors += _validate_letter(letter, f"{file_id} letters[{i}]")
     for t, table in enumerate(supplements(doc)):
         ctx = f"{file_id} supplement[{t}]"
         errors += _check_fields(
             table, {"title": str, "letters": list}, {"translit_system": str}, ctx
         )
-        for i, letter in enumerate(table.get("letters", []) if isinstance(table, dict) else []):
+        table_letters = table.get("letters") if isinstance(table, dict) else None
+        for i, letter in enumerate(table_letters if isinstance(table_letters, list) else []):
             errors += _validate_letter(letter, f"{ctx} letters[{i}]")
     notes = doc.get("notes")
     if notes is not None:

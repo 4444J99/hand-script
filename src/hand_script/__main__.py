@@ -2,7 +2,7 @@
 
 import sys
 
-from hand_script.cli import main
+from hand_script.launcher import main
 
 if __name__ == "__main__":
     sys.exit(main())

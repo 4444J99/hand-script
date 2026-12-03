@@ -2,6 +2,7 @@
 
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from hand_script import coverage, scripts
 
@@ -59,6 +60,28 @@ class CoverageTests(unittest.TestCase):
 
     def test_unfiled_systems(self):
         self.assertEqual(coverage.unfiled_systems(), [])
+
+    def test_unfiled_system_keeps_catalog_joining_coverage(self):
+        entry = {"id": "unfiled", "joining": {"kind": "separate"}}
+        with (
+            patch.object(coverage, "_catalog", return_value=[entry]),
+            patch.object(coverage.alphabet_data, "available", return_value=[]),
+        ):
+            self.assertEqual(coverage.unfiled_systems(), ["unfiled"])
+            line = coverage.lines()[0]
+
+        self.assertIn("missing formation notes", line)
+        self.assertNotIn("joining data", line)
+
+    def test_unfiled_system_reports_joining_when_catalog_omits_it(self):
+        entry = {"id": "unfiled"}
+        with (
+            patch.object(coverage, "_catalog", return_value=[entry]),
+            patch.object(coverage.alphabet_data, "available", return_value=[]),
+        ):
+            line = coverage.lines()[0]
+
+        self.assertIn("joining data", line)
 
 
 if __name__ == "__main__":

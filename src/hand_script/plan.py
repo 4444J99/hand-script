@@ -5,9 +5,10 @@ reading stage and the concurrency cap:
 
 - **Scripts.** The track's scripts are taken in order (Latin is the baseline the
   learner already writes, and scripts without an alphabet data file are left
-  out and listed). A script is *active* for `STABILIZE_WEEKS` weeks: weeks 1-3
-  copy its letters a third at a time, week 4 copies its passages and recalls the
-  whole inventory. Then it moves to *review*. A new script starts at the head of
+  out and listed). A script is *active* for `STABILIZE_WEEKS` selected weeks:
+  stages 1-3 copy its letters a third at a time, and stage 4 copies its passages
+  and recalls the whole inventory. Skipped rotation weeks do not advance its
+  stage. Then it moves to *review*. A new script starts at the head of
   a week only if `scripts.check_interference` passes for it together with the
   scripts still active: no shared look-alike group, no two RTL abjads, and no
   more than `cap` active scripts. Otherwise it waits, and the scripts behind it
@@ -26,6 +27,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from functools import cache
 from html import escape
+from uuid import NAMESPACE_URL, uuid5
 
 from . import scripts, sheets
 from .curriculum import CanonWork, load_linguistics_canon
@@ -69,6 +71,7 @@ READING_SUBFIELDS = (
 TRACK_CAPS = {"brahmic-branch": 1}
 
 WEEKDAY = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+DEFAULT_CALENDAR_NAME = "Hand Script — 12-week study plan"
 
 
 class PlanError(ValueError):
@@ -208,15 +211,17 @@ def _passage(file_id: str, index: int) -> tuple[str, str, str]:
 def _schedule(
     track_scripts: tuple[str, ...], files: dict[str, str], catalog: ScriptCatalog, cap: int
 ) -> tuple[list[tuple[tuple[str, ...], list[tuple[str, int]], list[str], list[str]]], list[str]]:
-    """Week by week: (introduced, active with start week, review, held), and what is left."""
+    """Week by week: (introduced, active with learning stage, review, held), and remainder."""
     queue = [s for s in track_scripts if s not in BASELINE and s in files]
+    # The second value is the next learning stage, not an elapsed-week count.
+    # A script advances only in a week in which the copy-day rotation selects it.
     active: list[tuple[str, int]] = []
     review: list[str] = []
     weeks = []
     for w in range(1, PLAN_WEEKS + 1):
-        for sid, began in list(active):
-            if w - began >= STABILIZE_WEEKS:
-                active.remove((sid, began))
+        for sid, learning_stage in list(active):
+            if learning_stage > STABILIZE_WEEKS:
+                active.remove((sid, learning_stage))
                 review.append(sid)
         introduced: list[str] = []
         held: list[str] = []
@@ -228,10 +233,17 @@ def _schedule(
             if report.group_collisions or report.exceeds_recommended_cap:
                 held = list(report.warnings)
                 break
-            active.append((cand, w))
+            active.append((cand, 1))
             introduced.append(cand)
             queue.pop(0)
         weeks.append((tuple(introduced), list(active), list(review), held))
+        turn = [sid for sid, _ in active] or list(review)
+        selected = (
+            {turn[((w - 1) * COPY_DAYS + i) % len(turn)] for i in range(COPY_DAYS)}
+            if turn
+            else set()
+        )
+        active = [(sid, learning_stage + (sid in selected)) for sid, learning_stage in active]
     return weeks, queue
 
 
@@ -264,17 +276,23 @@ def build_plan(
     weeks: list[Week] = []
     for w, (introduced, active, review, held) in enumerate(sched, 1):
         wk_start = start + timedelta(weeks=w - 1)
-        active_k = tuple((sid, w - began + 1) for sid, began in active)
+        active_k = tuple(active)
         turn = [sid for sid, _ in active_k] or list(review)
+        selected = (
+            [turn[((w - 1) * COPY_DAYS + i) % len(turn)] for i in range(COPY_DAYS)] if turn else []
+        )
         days: list[Day] = []
         for d in range(1, COPY_DAYS + 1):
             day_date = wk_start + timedelta(days=d - 1)
-            sid = turn[(d - 1) % len(turn)] if turn else None
+            # Carry the rotation forward between weeks.  Restarting at zero
+            # permanently starves entries beyond the six copy days when a
+            # caller deliberately chooses a large concurrency cap.
+            sid = selected[d - 1] if selected else None
             copy = note = ""
             minutes = 0
             editions: list[str] = []
             if sid is not None:
-                mine = [i for i in range(COPY_DAYS) if turn[i % len(turn)] == sid]
+                mine = [i for i, chosen in enumerate(selected) if chosen == sid]
                 part = mine.index(d - 1)
                 k = dict(active_k).get(sid)
                 if k is not None and k <= LETTER_WEEKS:
@@ -306,7 +324,7 @@ def build_plan(
         week_readings = tuple(r for r in readings if r.first_week <= w <= r.last_week)
         next_intro = sched[w][0] if w < PLAN_WEEKS else ()
         checkpoint = _checkpoint(
-            w, active_k, next_intro, [s for s, _ in active_k], week_readings, files, names
+            w, active_k, next_intro, [s for s, _ in active_k], week_readings, files, names, cap
         )
         weeks.append(
             Week(
@@ -344,6 +362,7 @@ def _checkpoint(
     week_readings: tuple[Reading, ...],
     files: dict[str, str],
     names: dict[str, str],
+    cap: int,
 ) -> tuple[str, ...]:
     items: list[str] = []
     for sid, k in active_k:
@@ -363,7 +382,7 @@ def _checkpoint(
     if next_intro:
         cmd = " ".join(staying + list(next_intro))
         items.append(
-            f"Before week {w + 1}: run `hand-script check-interference {cmd}` "
+            f"Before week {w + 1}: run `hand-script check-interference {cmd} --cap {cap}` "
             f"and print the sheets for {', '.join(names[s] for s in next_intro)} "
             f"(`hand-script sheets {files[next_intro[0]]}`)."
         )
@@ -450,6 +469,88 @@ def format_plan(plan: Plan) -> str:
     if plan.no_data:
         out.append(f"No data file yet (not scheduled): {', '.join(plan.no_data)}")
     return "\n".join(out) + "\n"
+
+
+# --- iCalendar --------------------------------------------------------------
+
+
+def _ical_escape(value: str) -> str:
+    """Escape an RFC 5545 TEXT value."""
+    value = value.replace("\r\n", "\n").replace("\r", "\n")
+    return value.replace("\\", "\\\\").replace("\n", "\\n").replace(";", "\\;").replace(",", "\\,")
+
+
+def _ical_fold(line: str) -> list[str]:
+    """Fold one content line at 75 UTF-8 octets without splitting a character."""
+    folded: list[str] = []
+    current = ""
+    limit = 75
+    for char in line:
+        if current and len((current + char).encode("utf-8")) > limit:
+            folded.append(current)
+            current = " " + char
+            limit = 75
+        else:
+            current += char
+    folded.append(current)
+    return folded
+
+
+def _calendar_activity(day: Day) -> str:
+    """Describe a lesson without reproducing source or passage text."""
+    if day.number == 7:
+        return "Complete the weekly checkpoint"
+    if day.note.startswith("letters: "):
+        return f"Practise the scheduled letters for {day.minutes} minutes"
+    if day.script:
+        return f"Practise the scheduled passage for {day.minutes} minutes"
+    return "Review the scheduled material"
+
+
+def render_calendar(plan: Plan, name: str = DEFAULT_CALENDAR_NAME) -> str:
+    """Render the plan as a deterministic RFC 5545 all-day calendar.
+
+    Each ``VEVENT`` includes ``DTSTAMP``, required by RFC 5545 §3.6.1. The value
+    is the plan start date at 00:00:00 UTC, so the same plan always renders
+    identical bytes. Alarms are omitted: reminders and practice timing stay
+    with the learner.
+    """
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//hand-script//Twelve-week study plan//EN",
+        "CALSCALE:GREGORIAN",
+        f"X-WR-CALNAME:{_ical_escape(name)}",
+    ]
+    identity = f"{plan.start.isoformat()}|{plan.track}|{plan.stage}|{plan.cap}"
+    for week in plan.weeks:
+        for day in week.days:
+            checkpoint = day.number == 7
+            script = day.script or "weekly checkpoint"
+            activity = _calendar_activity(day)
+            summary = f"Hand Script: {'checkpoint' if checkpoint else script}"
+            hint = "hand-script report" if checkpoint else f"hand-script sheets {day.script}"
+            description = (
+                f"Script: {script}\nActivity: {activity}\n"
+                f"Checkpoint: {'yes' if checkpoint else 'no'}\nCommand: {hint}"
+            )
+            if day.review_script:
+                description += f"\nReview: {day.review_script}"
+            uid = uuid5(NAMESPACE_URL, f"hand-script-plan|{identity}|{day.date.isoformat()}")
+            lines.extend(
+                [
+                    "BEGIN:VEVENT",
+                    f"UID:{uid}@hand-script",
+                    f"DTSTAMP:{plan.start:%Y%m%d}T000000Z",
+                    f"DTSTART;VALUE=DATE:{day.date:%Y%m%d}",
+                    f"DTEND;VALUE=DATE:{day.date + timedelta(days=1):%Y%m%d}",
+                    f"SUMMARY:{_ical_escape(summary)}",
+                    f"DESCRIPTION:{_ical_escape(description)}",
+                    "END:VEVENT",
+                ]
+            )
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(part for line in lines for part in _ical_fold(line)) + "\r\n"
 
 
 # --- HTML -------------------------------------------------------------------

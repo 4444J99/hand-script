@@ -34,6 +34,8 @@ glyphs are those whose Unicode names `lookalikes.py` checks against their script
 from __future__ import annotations
 
 import random
+import re
+import unicodedata
 from dataclasses import dataclass
 from datetime import date, timedelta
 from functools import cache
@@ -242,15 +244,53 @@ def joining_pool(sid: str) -> tuple[Item, ...]:
     return tuple(out)
 
 
+def _latin(ch: str) -> bool:
+    """True for ASCII and Latin-script letters (including IPA), which prompts are written in."""
+    return ord(ch) < 128 or unicodedata.name(ch, "").startswith("LATIN")
+
+
+def recall_description(name: str, sound: str, answer: str) -> str:
+    """``name: sound`` with every word that writes the answer in its own script elided.
+
+    A write-from-memory prompt must not show its answer: Georgian names carry the
+    letter (``ani ანი``), some Hanzi sounds end in the character itself, and some notes
+    quote the letter in a digraph (Armenian ``ու``) or a variant (Greek ``ς``). Any
+    whitespace-separated word holding a non-Latin character of the answer becomes
+    ``…`` (its brackets and punctuation kept). Prompts are English, so Latin letters are
+    never removed: the Latin, Italian and Old English prompts keep their names and IPA.
+    """
+    hidden = {ch for ch in answer if not ch.isspace() and not _latin(ch)}
+    text = f"{name}: {sound}"
+    if not hidden:
+        return text
+
+    def scrub(match: re.Match[str]) -> str:
+        word = match.group(0)
+        if not hidden.intersection(word):
+            return word
+        core = re.match(r"^([(\[\"'“‘]*)(.*?)([)\]\"'”’.,;:!?]*)$", word, re.DOTALL)
+        assert core is not None
+        return f"{core.group(1)}…{core.group(3)}"
+
+    return re.sub(r"\S+", scrub, text)
+
+
 @cache
 def letter_pool(sid: str) -> tuple[Item, ...]:
-    """One write-from-name prompt per main-table letter of a file."""
+    """One write-from-name prompt per main-table letter of a file (answer glyphs elided)."""
     doc = alphabet_data.load(sid)
     rtl = doc["direction"] == "rtl"
     out = []
     for letter in doc["letters"]:
+<<<<<<< HEAD
         answer = " ".join(letter["practice"])
         description = f"{letter['name']}: {letter['sound']}"
+||||||| 209f380
+        sound = letter["sound"]
+=======
+        answer = " ".join(letter["practice"])
+        description = recall_description(letter["name"], letter["sound"], answer)
+>>>>>>> origin/main
         out.append(
             Item(
                 "letter",
@@ -334,8 +374,24 @@ _CSS = paper.page_css(_CSS)
 _KINDS = {"lookalike": "look-alike pair", "joining": "joining", "letter": "letter"}
 
 
-def _bdi(text: str, rtl: bool) -> str:
-    return f'<bdi dir="{"rtl" if rtl else "auto"}">{escape(text)}</bdi>'
+def _glyph(text: str, item: Item) -> str:
+    style = ""
+    if item.font:
+        style = f' style="font-family:{escape(item.font)};font-style:{escape(item.font_style)}"'
+    return f'<bdi dir="{"rtl" if item.rtl else "auto"}"{style}>{escape(text)}</bdi>'
+
+
+def _prompt_html(item: Item) -> str:
+    """The prompt as English text; only the script word it quotes takes the script's
+    direction and face (a joining drill quotes the word to copy, a form prompt quotes
+    nothing), so English punctuation never reorders inside an RTL run."""
+    if item.kind == "joining" and item.answer:
+        before, found, after = item.prompt.partition(item.answer)
+        if found:
+            return (
+                f'<bdi dir="ltr">{escape(before)}{_glyph(item.answer, item)}{escape(after)}</bdi>'
+            )
+    return f'<bdi dir="ltr">{escape(item.prompt)}</bdi>'
 
 
 def _glyph(text: str, item: Item) -> str:
@@ -349,7 +405,13 @@ def _day_html(d: Day, seed: int) -> str:
     rows = "".join(
         f'<div class="item"><div class="n">{i}</div><div class="p">'
         f'<div class="k">{escape(_KINDS[it.kind])} &middot; {escape(it.script)}</div>'
+<<<<<<< HEAD
         f"{_glyph(it.prompt, it) if it.kind == 'joining' else _bdi(it.prompt, False)}</div>"
+||||||| 209f380
+        f"{_bdi(it.prompt, False)}</div>"
+=======
+        f"{_prompt_html(it)}</div>"
+>>>>>>> origin/main
         '<div class="w"></div></div>'
         for i, it in enumerate(d.items, 1)
     )

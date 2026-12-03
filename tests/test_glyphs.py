@@ -156,12 +156,32 @@ def test_text_runs_follow_the_cascade() -> None:
     assert runs["7"] == "'Noto Sans', sans-serif"
     assert runs["s"] == "'Noto Sans Mono', monospace"
     assert "T ⴰ" not in runs  # the title is not drawn
+<<<<<<< HEAD
     reset = _page("<p>abc</p>", css="p { font-family:'Noto Serif'; font:12pt Arial; }")
     assert glyphs.text_runs(reset) == [("Arial", "abc")]
     specific = _page(
         '<p id="x">abc</p>', css="#x { font-family:'Noto Serif',serif; } p { font:12pt Arial; }"
     )
     assert glyphs.text_runs(specific) == [("'Noto Serif',serif", "abc")]
+||||||| 209f380
+=======
+    reset = _page("<p>abc</p>", css="p { font-family:'Noto Serif'; font:12pt Arial; }")
+    assert glyphs.text_runs(reset) == [("Arial", "abc")]
+    shorthand = _page(
+        '<p id="x">abc</p><div lang="ar">ا</div>',
+        css="body { font-family: serif } #x { font-family: 'Noto Serif', serif } "
+        "p { font: 12pt Arial, sans-serif } div { font: 12pt 'Noto Sans Arabic', serif }",
+    )
+    assert glyphs.text_runs(shorthand) == [
+        ("'Noto Serif', serif", "abc"),
+        ("'Noto Sans Arabic', serif", "ا"),
+    ]
+    # `font: inherit` after a sized shorthand drops the earlier family for the parent's
+    inherited = _page(
+        "<p>abc</p>", css="body { font-family: serif } p { font: 12pt Arial; font: inherit }"
+    )
+    assert glyphs.text_runs(inherited) == [("serif", "abc")]
+>>>>>>> origin/main
 
 
 def test_faults_are_found() -> None:
