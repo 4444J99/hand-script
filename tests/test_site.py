@@ -234,6 +234,10 @@ class SiteTests(unittest.TestCase):
             self.assertTrue(any(f in passage for f in forms[letter]), letter.glyph)
         hangul = site.tags(pages["hangul-copy.html"])
         self.assertTrue(any(letter.glyph == "ㄴ" for letter in hangul.letters))
+        self.assertTrue(any(letter.glyph == "ㆁ" for letter in hangul.letters))
+        reading = site.tags(pages["hangul-reading.html"])
+        self.assertTrue(any(letter.glyph == "ㄴ" for letter in reading.letters))
+        self.assertFalse(any(letter.glyph == "아" for letter in reading.letters))
 
     def test_letter_search_finds_sheets_by_letter_name_or_transliteration(self):
         entries = self.entries()

@@ -158,6 +158,10 @@ def test_text_runs_follow_the_cascade() -> None:
     assert "T ⴰ" not in runs  # the title is not drawn
     reset = _page("<p>abc</p>", css="p { font-family:'Noto Serif'; font:12pt Arial; }")
     assert glyphs.text_runs(reset) == [("Arial", "abc")]
+    specific = _page(
+        '<p id="x">abc</p>', css="#x { font-family:'Noto Serif',serif; } p { font:12pt Arial; }"
+    )
+    assert glyphs.text_runs(specific) == [("'Noto Serif',serif", "abc")]
 
 
 def test_faults_are_found() -> None:

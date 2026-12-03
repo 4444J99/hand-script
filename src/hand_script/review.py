@@ -250,11 +250,7 @@ def letter_pool(sid: str) -> tuple[Item, ...]:
     out = []
     for letter in doc["letters"]:
         answer = " ".join(letter["practice"])
-        hidden = {answer, *letter["practice"], letter.get("upper"), letter.get("lower")}
         description = f"{letter['name']}: {letter['sound']}"
-        for glyph in sorted((g for g in hidden if g), key=len, reverse=True):
-            description = description.replace(glyph, "")
-        description = " ".join(description.split()).strip(" :;,-")
         out.append(
             Item(
                 "letter",

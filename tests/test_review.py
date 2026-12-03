@@ -106,7 +106,9 @@ def test_letter_answers_are_letters_of_the_file() -> None:
         for it in review.letter_pool(sid):
             assert it.answer in forms
             assert it.script == doc["name"]
-            assert all(glyph not in it.prompt for glyph in it.answer.split())
+    latin = {it.answer: it.prompt for it in review.letter_pool("latin")}
+    assert latin["A a"] == "a: /a/"
+    assert "cat" in latin["C c"]
 
 
 def test_answer_key_is_on_its_own_pages_after_the_days() -> None:
