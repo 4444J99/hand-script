@@ -168,3 +168,57 @@ def test_emptied_registry_is_required_failure(tmp_path: Path, registry: str) -> 
     checks = doctor.run(data_dir=data)
     assert {c.name: c for c in checks}[f"registry.{registry}"].status == "FAIL"
     assert doctor.as_json(checks)["ok"] is False
+
+
+def test_schema_only_confusables_is_required_failure(tmp_path: Path) -> None:
+    """A confusables registry that only declares its schema must not pass."""
+    data = tmp_path / "data"
+    shutil.copytree(DATA, data)
+    (data / "confusables.json").write_text(
+        '{"schema": "hand-script.confusables/1"}', encoding="utf-8"
+    )
+    checks = {c.name: c for c in doctor.run(data_dir=data)}
+    assert checks["registry.confusables"].status == "FAIL"
+    assert doctor.as_json(list(checks.values()))["ok"] is False
+
+
+def test_empty_fonts_env_uses_default_font_dir(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """An empty HAND_SCRIPT_FONTS is unset, so doctor must use fonts.font_dir()."""
+    from hand_script import fonts
+
+    monkeypatch.setenv("HAND_SCRIPT_FONTS", "")
+    monkeypatch.chdir(tmp_path)
+    font = {c.name: c for c in doctor.run()}["fonts.bundled-readiness"]
+    expected = str(fonts.font_dir())
+    assert expected in font.detail
+    assert font.detail.rstrip().endswith(expected)
+
+
+def test_entry_point_reports_registry_missing_from_installed_package(tmp_path: Path) -> None:
+    """A deleted installed registry is still a required failure, even at import."""
+    root = _package_copy(tmp_path)
+    (root / "hand_script" / "data" / "fonts.json").unlink()
+    result = _run_entry_point(root, "doctor", "--json", "--output-dir", str(tmp_path))
+    assert result.returncode == 1, result.stderr
+    assert "Traceback" not in result.stderr
+    report = json.loads(result.stdout)
+    assert report["ok"] is False
+    check = {c["name"]: c for c in report["checks"]}["registry.fonts"]
+    assert check["status"] == "FAIL"
+    assert "FileNotFoundError" in check["detail"]
+
+
+def test_entry_point_reports_missing_data_directory(tmp_path: Path) -> None:
+    """Doctor must import and report required failures if the data directory is gone."""
+    root = _package_copy(tmp_path)
+    shutil.rmtree(root / "hand_script" / "data")
+    result = _run_entry_point(root, "doctor", "--json", "--output-dir", str(tmp_path))
+    assert result.returncode == 1, result.stderr
+    assert "Traceback" not in result.stderr
+    report = json.loads(result.stdout)
+    assert report["ok"] is False
+    names = [c["name"] for c in report["checks"] if c["name"].startswith("registry.")]
+    assert names == [f"registry.{name}" for name in doctor.EXPECTED_REGISTRIES]
+    assert all(c["status"] == "FAIL" for c in report["checks"] if c["name"].startswith("registry."))

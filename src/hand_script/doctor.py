@@ -13,22 +13,61 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
-from hand_script import __version__, alphabet_schema, fonts, scripts
+from hand_script import __version__, alphabet_schema, confusables, fonts, scripts
 
-
-def _shipped_registries() -> tuple[str, ...]:
-    """Derive the required set from the data actually included in the package."""
-    root = resources.files("hand_script").joinpath("data")
-    return tuple(
-        sorted(
-            item.name.removesuffix(".json")
-            for item in root.iterdir()
-            if item.name.endswith(".json")
-        )
-    )
-
-
-EXPECTED_REGISTRIES = _shipped_registries()
+# Authoritative inventory of every shipped registry.  The names are listed
+# here, not discovered from the installed data directory, so a missing file
+# or a missing data directory is still a required failure rather than being
+# silently dropped at import.
+EXPECTED_REGISTRIES: tuple[str, ...] = (
+    "arabic",
+    "armenian",
+    "bengali",
+    "cherokee",
+    "confusables",
+    "coptic",
+    "cyrillic",
+    "devanagari",
+    "elder-futhark",
+    "ethiopic",
+    "font_licenses",
+    "fonts",
+    "founding_texts",
+    "georgian",
+    "greek",
+    "hands",
+    "hangul",
+    "hanzi",
+    "hebrew",
+    "hiragana",
+    "inventory_standards",
+    "italian",
+    "joining",
+    "kangxi-radicals",
+    "katakana",
+    "languages",
+    "latin",
+    "lexical_network",
+    "linguistics_canon",
+    "lookalikes",
+    "marks",
+    "marks_rendering",
+    "ogham",
+    "old-english",
+    "persian",
+    "phoenician",
+    "project_manifest",
+    "reading_passages",
+    "script_families",
+    "scripts",
+    "study_resources",
+    "syriac",
+    "tamil",
+    "thai",
+    "tibetan",
+    "tifinagh",
+    "writing_conventions",
+)
 MIN_PYTHON = (3, 11)
 
 
@@ -97,6 +136,8 @@ def _validate_registry(name: str, raw: bytes) -> str:
         problems = fonts.validate(doc)
         if problems:
             raise ValueError("; ".join(problems))
+    elif name == "confusables":
+        confusables.parse(doc)
     return f"valid JSON registry ({len(raw):,} bytes)"
 
 
@@ -166,7 +207,7 @@ def run(
         raw = root.joinpath("fonts.json").read_bytes()
         doc = json.loads(raw)
         faces = doc["faces"]
-        directory = font_dir or Path(__import__("os").environ.get("HAND_SCRIPT_FONTS", "fonts"))
+        directory = fonts.font_dir(font_dir)
         ready = 0
         for face in faces:
             path = directory / face["file"]
