@@ -232,7 +232,8 @@ def _schedule(
     active: list[tuple[str, int]] = []
     review: list[str] = []
     weeks = []
-    for w in range(1, PLAN_WEEKS + 1):
+    copy_counts: dict[str, int] = {}
+    for _w in range(1, PLAN_WEEKS + 1):
         for sid, learning_stage in list(active):
             if learning_stage > STABILIZE_WEEKS:
                 active.remove((sid, learning_stage))
@@ -252,11 +253,11 @@ def _schedule(
             queue.pop(0)
         weeks.append((tuple(introduced), list(active), list(review), held))
         turn = [sid for sid, _ in active] or list(review)
-        selected = (
-            {turn[((w - 1) * COPY_DAYS + i) % len(turn)] for i in range(COPY_DAYS)}
-            if turn
-            else set()
+        selected = set(
+            sorted(turn, key=lambda sid: (copy_counts.get(sid, 0), turn.index(sid)))[:COPY_DAYS]
         )
+        for sid in selected:
+            copy_counts[sid] = copy_counts.get(sid, 0) + 1
         active = [(sid, learning_stage + (sid in selected)) for sid, learning_stage in active]
     return weeks, queue
 
@@ -295,9 +296,6 @@ def build_plan(
         wk_start = start + timedelta(weeks=w - 1)
         active_k = tuple(active)
         turn = [sid for sid, _ in active_k] or list(review)
-        selected = (
-            [turn[((w - 1) * COPY_DAYS + i) % len(turn)] for i in range(COPY_DAYS)] if turn else []
-        )
         days: list[Day] = []
         week_turn = (
             sorted(turn, key=lambda sid: (copy_counts.get(sid, 0), turn.index(sid)))[:COPY_DAYS]
@@ -315,27 +313,12 @@ def build_plan(
                 week_letter_groups[sid] = (completed + 1, due)
         for d in range(1, COPY_DAYS + 1):
             day_date = wk_start + timedelta(days=d - 1)
-<<<<<<< HEAD
             sid = week_turn[(d - 1) % len(week_turn)] if week_turn else None
-||||||| 209f380
-            sid = turn[(d - 1) % len(turn)] if turn else None
-=======
-            # Carry the rotation forward between weeks.  Restarting at zero
-            # permanently starves entries beyond the six copy days when a
-            # caller deliberately chooses a large concurrency cap.
-            sid = selected[d - 1] if selected else None
->>>>>>> origin/main
             copy = note = ""
             minutes = 0
             editions: list[str] = []
             if sid is not None:
-<<<<<<< HEAD
                 mine = [i for i in range(COPY_DAYS) if week_turn[i % len(week_turn)] == sid]
-||||||| 209f380
-                mine = [i for i in range(COPY_DAYS) if turn[i % len(turn)] == sid]
-=======
-                mine = [i for i, chosen in enumerate(selected) if chosen == sid]
->>>>>>> origin/main
                 part = mine.index(d - 1)
                 k = dict(active_k).get(sid)
                 if sid in week_letter_groups:

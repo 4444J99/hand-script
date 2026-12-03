@@ -342,7 +342,6 @@ class _Rule:
             self.compile()
         return any(_chain_matches(node, chain) for chain in self.compiled or ())
 
-<<<<<<< HEAD
     def specificity(self, node: _Node) -> tuple[int, int, int]:
         """Highest CSS specificity among this rule's selectors matching ``node``."""
         if self.compiled is None:
@@ -359,25 +358,6 @@ class _Rule:
                 )
         return max(vals, default=(-1, -1, -1))
 
-||||||| 209f380
-=======
-    def specificity(self, node: _Node) -> tuple[int, int, int] | None:
-        """Highest specificity among this rule's selectors that match ``node``."""
-        if self.compiled is None:
-            self.compile()
-        matches = [chain for chain in self.compiled or () if _chain_matches(node, chain)]
-        if not matches:
-            return None
-        return max(
-            (
-                sum(len(compound[2]) for compound, _ in chain),
-                sum(len(compound[1]) + len(compound[3]) for compound, _ in chain),
-                sum(compound[0] is not None for compound, _ in chain),
-            )
-            for chain in matches
-        )
-
->>>>>>> origin/main
 
 def _chain_matches(node: _Node, chain: list[tuple[_Compound, str]]) -> bool:
     """Whether `node` matches a selector chain (right-most compound first)."""
@@ -489,7 +469,6 @@ def _style_tree(root: _Node, rules: list[_Rule]) -> None:
         node = stack.pop()
         if node.tag == "#text":
             continue
-<<<<<<< HEAD
         chosen: dict[str, tuple[tuple[int, int, int], int, str]] = {}
         for order, rule in enumerate(rules):
             if rule.matches(node):
@@ -499,24 +478,7 @@ def _style_tree(root: _Node, rules: list[_Rule]) -> None:
                     if prop not in chosen or candidate[:2] >= chosen[prop][:2]:
                         chosen[prop] = candidate
         style = {prop: value for prop, (_spec, _order, value) in chosen.items()}
-||||||| 209f380
-        style: dict[str, str] = {}
-        for rule in rules:
-            if rule.matches(node):
-                style.update(rule.decls)
-=======
-        style: dict[str, str] = {}
-        priority: dict[str, tuple[tuple[int, int, int], int]] = {}
-        for order, rule in enumerate(rules):
-            specificity = rule.specificity(node)
-            if specificity is None:
-                continue
-            for prop, value in rule.decls.items():
-                candidate = (specificity, order)
-                if candidate >= priority.get(prop, ((-1, -1, -1), -1)):
-                    style[prop] = value
-                    priority[prop] = candidate
->>>>>>> origin/main
+        priority = {prop: (spec, order) for prop, (spec, order, _value) in chosen.items()}
         if "font-family" in node.attrs:  # SVG presentation attribute
             candidate = ((0, 0, 0), len(rules))
             if candidate >= priority.get("font-family", ((-1, -1, -1), -1)):
