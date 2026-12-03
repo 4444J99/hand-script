@@ -136,10 +136,16 @@ def test_letter_answers_are_letters_of_the_file() -> None:
 
 def test_joining_prompts_style_only_the_quoted_word() -> None:
     arabic = review.joining_pool("arabic")
-    form = next(it for it in arabic if " form of " in it.prompt)
-    html = review._prompt_html(form)
-    # A form prompt is all English: no RTL run, no Arabic face.
-    assert html == f'<bdi dir="ltr">{escape(form.prompt)}</bdi>'
+    forms = [it for it in arabic if " form of " in it.prompt]
+    assert forms
+    for form in forms:
+        html = review._prompt_html(form)
+        # A form prompt is all English: no RTL run, no Arabic face. Check every form,
+        # including the final-alif example from the review, rather than one sampled item.
+        assert html == f'<bdi dir="ltr">{escape(form.prompt)}</bdi>'
+        assert 'dir="rtl"' not in html
+        assert "font-family" not in html
+    form = next(it for it in forms if "final form of alif" in it.prompt)
     drill = next(it for it in arabic if it.prompt.startswith("copy it joined: "))
     html = review._prompt_html(drill)
     assert html.startswith('<bdi dir="ltr">copy it joined: <bdi dir="rtl" style="font-family:')
