@@ -1294,8 +1294,8 @@ costliest generation) once per test process; the two build-twice tests (`test_si
 `test_site_fonts.py`) still make their second build afresh. Run `.venv/bin/pytest -n 0`
 for one process (for `--pdb` or a single test); add `--durations=40` to see the slowest.
 
-Last verified 2026-12-02 on a 4-core machine, one interpreter (Python 3.12): the whole gate
-took 222 s of wall time, `pytest` 1324 passed, 4 skipped, 15829 subtests passed in 221 s
+Last verified 2026-12-03 on a 4-core machine, one interpreter (Python 3.11): the whole gate
+took 199 s of wall time, `pytest` 1324 passed, 3 skipped, 15830 subtests passed in 198 s
 (it was 1008 s before the cache and the workers), without the Noto faces of
 `hand-script fonts --fetch`: the two checks against the font files are skipped then, as
 is the triage suite. `.github/workflows/ci.yml` mirrors that matrix and also runs the
