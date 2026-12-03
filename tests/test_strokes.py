@@ -1652,7 +1652,7 @@ class KangxiStrokeTests(unittest.TestCase):
         )
         self.assertEqual(letters["骨"]["stroke_paths"][0], "M22 4 L22 34")
         self.assertEqual(letters["骨"]["stroke_paths"][1], "M22 4 L78 4 L78 34")
-        self.assertEqual(letters["骨"]["stroke_paths"][2], "M22 20 L78 20 L78 34")
+        self.assertEqual(letters["骨"]["stroke_paths"][2], "M22 20 L50 20 L50 34")
         self.assertEqual(letters["鼎"]["stroke_paths"][-1], "M70 80 L92 80 L92 98")
         self.assertEqual((letters["瓦"]["strokes"], letters["瓦"]["standard_strokes"]), (5, 4))
         self.assertEqual((letters["鬼"]["strokes"], letters["鬼"]["standard_strokes"]), (10, 9))
