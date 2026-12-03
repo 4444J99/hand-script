@@ -151,8 +151,17 @@ def line_offsets(hand: dict) -> dict[str, float]:
     return {"ascender": 0.0, "waist": asc, "base": asc + x, "descender": asc + x + desc}
 
 
+HEADING_MM = 20.0  # height reserved on a page for the section heading and caption
+
+
 def _f(v: float) -> str:
     return f"{v:.2f}".rstrip("0").rstrip(".")
+
+
+def rows_per_page(hand: dict, paper_size: str | paper.Paper = "a4") -> int:
+    """Most ruled rows of `hand` that fit on one printed page beside a heading."""
+    row_h = line_offsets(hand)["descender"] + ROW_GAP
+    return max(1, int((paper.get(paper_size).content_height - HEADING_MM) // row_h))
 
 
 def ruled_rows(
@@ -164,14 +173,20 @@ def ruled_rows(
     guides at the hand's nominal slant every 12 mm, and, for broad-pen hands, a
     pen-angle mark in the left margin. ``texts`` remains accepted for API compatibility,
     but is deliberately not rendered: an unavailable specialty font must never turn an
-    ordinary fallback face into a copying model.
+    ordinary fallback face into a copying model. More rows than fit on one page are
+    split into page-sized blocks, each its own SVG, separated by a page break.
     """
     off = line_offsets(hand)
     row_h = off["descender"] + ROW_GAP
-    height = rows * row_h
     page = paper.get(paper_size)
-    if height > page.content_height:
-        raise ValueError(f"{rows} rows do not fit on {page.name} at {hand['name']} scale")
+    per_page = rows_per_page(hand, page)
+    if rows > per_page:
+        blocks = [
+            ruled_rows(hand, min(per_page, rows - first), paper_size=page)
+            for first in range(0, rows, per_page)
+        ]
+        return '<div class="page-break"></div>'.join(blocks)
+    height = rows * row_h
     slant = math.tan(math.radians(hand["slant_deg"]["nominal"]))
     parts = [
         f'<svg class="hand-rows" width="{_f(PAGE_W)}mm" height="{_f(height)}mm" '
@@ -341,7 +356,8 @@ table.spec th { text-align: left; padding-right: 3mm; color: #666; font-weight: 
 .src { font-size: 7.5pt; color: #888; }
 .ductus { columns: 2; column-gap: 6mm; font-size: 8pt; line-height: 1.25; }
 .ductus div { break-inside: avoid; margin-bottom: 1.5mm; }
-.ductus b { font-size: 13pt; margin-right: 1mm; }
+.ductus b { font-size: 13pt; margin-right: 1mm; font-style: normal; }
+.page-break { page-break-after: always; break-after: page; height: 0; }
 .ductus ol { margin: 0 0 0 4mm; padding: 0; }
 .copy { page-break-inside: avoid; }
 .gloss { font-size: 8pt; color: #888; font-style: italic; }
@@ -360,10 +376,8 @@ def hand_sheet(hand: dict, rows: int = 6, paper_size: str | paper.Paper = "a4") 
     """
     spec = "".join(f"<tr><th>{escape(k)}</th><td>{escape(v)}</td></tr>" for k, v in spec_rows(hand))
     sources = "".join(f'<div class="src">{escape(s)}</div>' for s in hand["sources"])
-    style = "italic" if hand.get("font_style") == "italic" else "normal"
     ductus = "".join(
-        f'<div><b style="font-family:{escape(hand["font"])};font-style:{style}">'
-        f"{escape(x['letter'])}</b> {escape(x['form'])}<ol>"
+        f'<div><b class="label">{escape(x["letter"])}</b> {escape(x["form"])}<ol>'
         + "".join(f"<li>{escape(s)}</li>" for s in x["strokes"])
         + "</ol></div>"
         for x in hand["letters"]
@@ -376,8 +390,9 @@ def hand_sheet(hand: dict, rows: int = 6, paper_size: str | paper.Paper = "a4") 
         f'<div class="top"><div><table class="spec">{spec}</table>{sources}</div>'
         f"{nib_ladder(hand)}</div>"
         f"<h2>Letter forms and ductus</h2>"
-        f'<div class="sub">Strokes in writing order. Letter glyphs and passage text are labels, '
-        f"not copying models: ordinary font fallback may not reproduce this historical hand. "
+        f'<div class="sub">Strokes in writing order. Letters are shown as plain labels '
+        f"in a neutral face, never as copying models: ordinary fonts do not reproduce "
+        f"this historical hand. "
         f"Follow the cited form descriptions and ductus on the blank ruled lines. Lines: ascender "
         f"line, waistline, baseline, descender line.</div>"
         f'<div class="ductus">{ductus}</div>'
