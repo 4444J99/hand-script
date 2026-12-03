@@ -6,6 +6,7 @@ import math
 import re
 from collections import Counter
 from datetime import date, timedelta
+from html import escape
 
 import pytest
 
@@ -107,12 +108,47 @@ def test_letter_answers_are_letters_of_the_file() -> None:
             assert it.answer in forms
             assert it.script == doc["name"]
         for letter, item in zip(doc["letters"], review.letter_pool(sid), strict=True):
-            assert item.prompt == f"{letter['name']}: {letter['sound']}"
+            assert item.prompt == review.recall_description(
+                letter["name"], letter["sound"], item.answer
+            )
+            # A write-from-memory prompt never shows its answer in the answer's script.
+            leaked = [ch for ch in item.answer if not review._latin(ch) and ch in item.prompt]
+            assert not leaked, (sid, item.prompt, item.answer)
+            if sid in ("latin", "italian", "old-english"):
+                # Latin-script prompts lose nothing: names and IPA stay whole.
+                assert item.prompt == f"{letter['name']}: {letter['sound']}"
 
     latin = review.letter_pool("latin")
     assert latin[0].prompt == "a: /a/"
     assert latin[1].prompt == "b: /b/"
     assert latin[2].prompt.endswith("as in cat)")
+    old_english = {it.answer: it.prompt for it in review.letter_pool("old-english")}
+    assert old_english["Æ æ"] == "æsc (ash): /æ/ as in cat"
+    # The #62 leaks: Georgian names, Hanzi radicals, Armenian and Greek notes.
+    assert review.letter_pool("georgian")[0].prompt == "ani …: a"
+    hanzi = {it.answer: it.prompt for it in review.letter_pool("hanzi")}
+    assert hanzi["一"] == "2 yī: one; 1 strokes; radical 1 …"
+    armenian = {it.answer: it.prompt for it in review.letter_pool("armenian")}
+    assert armenian["Ւ ւ"] == "hiwn: w (in … = u)"
+    greek = {it.answer: it.prompt for it in review.letter_pool("greek")}
+    assert greek["Σ σ ς"] == "sigma: s (… at word end)"
+
+
+def test_joining_prompts_style_only_the_quoted_word() -> None:
+    arabic = review.joining_pool("arabic")
+    form = next(it for it in arabic if " form of " in it.prompt)
+    html = review._prompt_html(form)
+    # A form prompt is all English: no RTL run, no Arabic face.
+    assert html == f'<bdi dir="ltr">{escape(form.prompt)}</bdi>'
+    drill = next(it for it in arabic if it.prompt.startswith("copy it joined: "))
+    html = review._prompt_html(drill)
+    assert html.startswith('<bdi dir="ltr">copy it joined: <bdi dir="rtl" style="font-family:')
+    word = html.index(drill.answer)
+    tail = html[word + len(drill.answer) :]
+    assert tail.startswith("</bdi> ") and tail.endswith("</bdi>")
+    assert escape(drill.prompt.split(drill.answer, 1)[1]) in tail
+    page = review.render([review.Day(START, (form, drill))])
+    assert f'<bdi dir="ltr">{escape(form.prompt)}</bdi>' in page
 
 
 def test_answer_key_is_on_its_own_pages_after_the_days() -> None:

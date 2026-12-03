@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from hand_script import answer_keys, cli, fontcheck, marks, paper, scripts, sheets, site
+from hand_script import answer_keys, cli, fontcheck, marks, paper, scripts, sheets, site, site_fonts
 
 ROOT = Path(__file__).resolve().parents[1]
 COVERED = (
@@ -306,6 +306,24 @@ def test_rendering_record_reproduces_with_the_pinned_faces() -> None:
     if not required <= set(marks.font_files()):
         pytest.skip("Noto faces not fetched (hand-script marks --fetch-fonts)")
     assert marks.check_fonts() == marks.rendering()
+
+
+def test_site_fonts_loads_the_checked_face_on_every_marks_page() -> None:
+    """Codex on #76: the check must apply to the face actually printed. `site --fonts`
+    gives each marks page an @font-face rule whose source is the checked file."""
+    record = marks.rendering()
+    for entry in marks.load()["scripts"]:
+        face = entry["font"]
+        html = marks.marks_sheet(scripts.load(entry["script"]))
+        assert face in site_fonts.named_families(html), entry["script"]
+        file, _, sha = marks.FONT_SOURCES[face]
+        assert record["fonts"][face]["sha256"] == sha
+        bundled = site_fonts.add_font_faces(html)
+        rule = f"@font-face{{font-family:'{face}';src:url(fonts/{file})"
+        assert rule in bundled, entry["script"]
+        if entry["script"] not in marks.stale():
+            assert "hand-script site --fonts</code> loads this very file" in html
+            assert f"({file}, the same SHA-256)" in html
 
 
 def test_stale_record_is_reported_on_the_sheet(monkeypatch) -> None:

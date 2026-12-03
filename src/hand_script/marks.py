@@ -610,6 +610,11 @@ def _font_check_html(script: dict, entry: dict) -> str:
         f"combinations ({escape(methods)}). Ink comes closest to the cell edge at "
         f"{-rec['highest_mm']:.1f} mm below its top and {-rec['lowest_mm']:.1f} mm above its "
         f"foot (measured from {escape(rec['measured'])}).</div>"
+        f'<div class="sub">This page draws in that face where the browser has it: a page '
+        f"from <code>hand-script site --fonts</code> loads this very file "
+        f"({escape(FONT_SOURCES[face][0])}, the same SHA-256); a page opened on its own "
+        f"uses an installed copy, or else falls back to another face, which this check "
+        f"does not cover.</div>"
     )
     if not rec["problems"]:
         return head + '<div class="sub"><b>The font draws every combination.</b></div>'

@@ -106,13 +106,17 @@ def test_reviewed_stroke_geometry_regressions() -> None:
         letter = next(x for x in scripts.load("devanagari")["letters"] if x["lower"] == glyph)
         assert letter["stroke_paths"][0].startswith("M30 27")
     hanzi = {x["lower"]: x for x in scripts.load("hanzi")["letters"]}
-    # 户 in 所: ㇒ ㇒ ㇕ ㇐, the long left-falling stroke second, the lower horizontal fourth
+    # 户 in 所, GB 13000.1 order 撇 横折 横 撇: the short top stroke, the turning
+    # stroke, the lower horizontal, and the long left-falling stroke last, as 戶 in
+    # kangxi-radicals.json draws it under the same standard.
     assert hanzi["所"]["stroke_paths"][:4] == [
         "M44 4 L8 10",
-        "M12 20 Q12 74 2 96",
         "M12 20 L42 20 L42 46",
         "M12 46 L42 46",
+        "M12 20 Q12 74 2 96",
     ]
+    hu = next(x for x in scripts.load("kangxi-radicals")["letters"] if x["lower"] == "戶")
+    assert hu["stroke_paths"][3].startswith("M24 24 Q")  # its long 撇 is fourth too
     assert hanzi["着"]["stroke_paths"][0] == "M35 2 L43 15"
     assert hanzi["前"]["stroke_paths"][0] == "M33 2 L42 17"
 
