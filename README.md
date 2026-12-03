@@ -1248,16 +1248,31 @@ contains is in [`CHANGELOG.md`](CHANGELOG.md), item by item with its pull reques
 1. **The gate.** `.venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/pytest`
    passes, and `.venv/bin/hand-script glyphs` exits 0.
 2. **The packaging tests** (`tests/test_packaging.py`, part of `pytest`, offline):
-   the wheel is built from the working tree with hatchling (in the `dev` extra);
+   the wheel and source distribution are built from the working tree with hatchling
+   (in the `dev` extra);
    every file under `src/hand_script/data/`, licences included, is in it; the
    `hand-script` console script is declared; the wheel's version equals
-   `hand_script.__version__` and `hand-script --version`; two builds are byte-identical;
-   and the wheel, installed into a fresh virtual environment with
-   `--no-deps --no-index`, runs `--version`, `sheets greek` and `reading all` from a
-   folder outside the repository.
-3. **The owner's steps**, which no agent takes: choose a licence (and set the
+   `hand_script.__version__` and `hand-script --version`; two builds of each artifact
+   are byte-identical; the sdist is checked against an explicit allowlist which excludes
+   generated sheets, caches, logs, and fonts; and each artifact is installed into a fresh
+   virtual environment without an index and runs the console script against packaged data
+   from a folder outside the repository.
+3. **Inspect both artifacts.** Build them into an empty directory, then list the wheel's
+   ZIP members and the source distribution's tar members before publishing:
+
+   ```bash
+   rm -rf dist && mkdir dist
+   .venv/bin/python -c 'import hatchling.build; hatchling.build.build_wheel("dist"); hatchling.build.build_sdist("dist")'
+   .venv/bin/python -m zipfile --list dist/*.whl
+   tar -tzf dist/*.tar.gz
+   ```
+
+   The wheel contains `hand_script/`, its `.dist-info/`, all packaged JSON and data
+   licences, and no generated output. The sdist contains `.gitignore`, `README.md`,
+   `CHANGELOG.md`, `pyproject.toml`, `PKG-INFO`, and `src/hand_script/` only.
+4. **The owner's steps**, which no agent takes: choose a licence (and set the
    `license` field and a `LICENSE` file to match), date the version's section in
-   `CHANGELOG.md`, tag the release commit (`v0.1.0`), and publish the wheel.
+   `CHANGELOG.md`, tag the release commit (`v0.1.0`), and publish both artifacts.
 
 ## Verification
 
