@@ -105,6 +105,13 @@ def test_cli_reads_but_never_writes_the_log(tmp_path: Path, capsys, monkeypatch)
     data = json.loads(capsys.readouterr().out)
     assert data["current_streak"] == 7
 
+    # A distinct pathname can still be the same inode.
+    alias = tmp_path / "hard-link.html"
+    alias.hardlink_to(log_file)
+    assert cli.main(["report", "--file", str(log_file), "-o", str(alias)]) == 2
+    capsys.readouterr()
+    assert log_file.read_bytes() == before[0]
+
 
 def test_cli_on_missing_log_does_not_create_it(tmp_path: Path, capsys, monkeypatch) -> None:
     monkeypatch.chdir(tmp_path)

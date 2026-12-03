@@ -187,6 +187,14 @@ def test_hand_sheet_contents_and_committed_copies() -> None:
     assert "roote" in hands.hand_sheet(hands.get_hand("secretary"))
 
 
+def test_large_row_request_is_paginated_and_fallbacks_are_not_copy_models() -> None:
+    html = hands.hand_sheet(hands.get_hand("secretary"), rows=30)
+    assert html.count('<section class="rows">') >= 3
+    assert "Letter labels are not copying models" in html
+    copy = html.split("Copy:", 1)[1]
+    assert "<text " not in copy
+
+
 def test_cli_hands_and_hand_sheet(capsys, tmp_path: Path) -> None:
     assert main(["hands"]) == 0
     out = capsys.readouterr().out

@@ -492,7 +492,13 @@ def ruled_lines(kind: str, count: int, rtl: bool, paper: Paper, texts=(), ghost=
         n = int(paper.content_width // CELL)
         rows = []
         for i in range(count):
+<<<<<<< HEAD
             chars = _graphemes(texts[i]) if i < len(texts) else []
+||||||| 209f380
+            chars = list(texts[i]) if i < len(texts) else []
+=======
+            chars = _square_clusters(texts[i]) if i < len(texts) else []
+>>>>>>> origin/main
             kind_ = "ghost" if ghost else "model"
             cells = [sheets._cell(c, kind_ if c.strip() else "blank") for c in chars[:n]]
             cells += [sheets._cell("", "blank")] * (n - len(cells))
@@ -507,6 +513,7 @@ def ruled_lines(kind: str, count: int, rtl: bool, paper: Paper, texts=(), ghost=
     return "".join(out)
 
 
+<<<<<<< HEAD
 def _is_jamo(ch: str) -> bool:
     cp = ord(ch)
     return 0x1100 <= cp <= 0x11FF or 0xA960 <= cp <= 0xA97F or 0xD7B0 <= cp <= 0xD7FF
@@ -532,6 +539,24 @@ def _graphemes(text: str) -> list[str]:
     return out
 
 
+||||||| 209f380
+=======
+def _square_clusters(text: str) -> list[str]:
+    """Keep combining marks and conjoining Hangul jamo in one writing cell."""
+    out: list[str] = []
+    for char in text:
+        name = unicodedata.name(char, "")
+        joins = unicodedata.combining(char) or name.startswith(
+            ("HANGUL JUNGSEONG", "HANGUL JONGSEONG")
+        )
+        if joins and out:
+            out[-1] += char
+        else:
+            out.append(char)
+    return out
+
+
+>>>>>>> origin/main
 def _rule_h(kind: str) -> float:
     return CELL if kind == "square-grid" else RULE_H
 
@@ -879,7 +904,13 @@ p {{ margin: 0; line-height: {LINE_HEIGHT}; }}
 .rl.head-line::after {{ top: 11.8mm; border-top: 0.2mm dashed #9bd; }}
 .rl.head-line span {{ bottom: 4.5mm; }}
 .grid {{ display: flex; height: {CELL}mm; overflow: hidden; }}
-.grid .cell {{ border-bottom: 0.2mm solid #ccc; }}
+.grid .cell {{ border-bottom: 0.2mm solid #ccc;
+  background-image: linear-gradient(45deg, transparent 49.5%, #ddd 49.5%,
+    #ddd 50.5%, transparent 50.5%),
+    linear-gradient(-45deg, transparent 49.5%, #ddd 49.5%, #ddd 50.5%, transparent 50.5%); }}
+.grid .cell i.mid {{ top: 50%; border-top-style: dashed; }}
+.grid .cell i.top {{ top: 0; bottom: 0; left: 50%; right: auto; border-top: 0;
+  height: auto; border-left: 0.2mm dashed #9bd; }}
 .grid .cell {{ font-size: 24pt; }}
 .grid .cell i.top, .grid .cell i.base {{ display: none; }}
 .grid .cell i.mid {{ top: 7mm; border-top: 0.2mm dashed #9bd; }}

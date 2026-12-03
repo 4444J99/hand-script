@@ -447,7 +447,13 @@
    "source": "Iliad 1.1 (plain)",
    "edition": "D. B. Monro and T. W. Allen (eds.), Homeri Opera I-II: Ilias, 3rd ed. (Oxford Classical Texts, Oxford, 1920), with breathings, accents and diaeresis removed",
    "text": "μηνιν αειδε θεα Πηληιαδεω Αχιληος",
+<<<<<<< HEAD
    "gloss": "Sing, goddess, the wrath of Achilles son of Peleus.",
+||||||| 209f380
+   "gloss": "same line without diacritics, for first passes",
+=======
+   "gloss": "Sing, goddess, the wrath of Achilles son of Peleus",
+>>>>>>> origin/main
    "words": [
     {
      "w": "μηνιν",
