@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 from hand_script import cli, doctor
+
+DATA = Path(__file__).parents[1] / "src" / "hand_script" / "data"
 
 
 def test_success_has_stable_required_checks(tmp_path: Path) -> None:
@@ -15,6 +18,19 @@ def test_success_has_stable_required_checks(tmp_path: Path) -> None:
         f"registry.{name}" for name in doctor.EXPECTED_REGISTRIES
     ]
     assert all(c.status == "OK" for c in checks if c.required)
+    shipped = sorted(path.stem for path in DATA.glob("*.json"))
+    assert list(doctor.EXPECTED_REGISTRIES) == shipped
+    assert "greek" in doctor.EXPECTED_REGISTRIES
+
+
+def test_missing_shipped_registry_is_required_failure(tmp_path: Path) -> None:
+    data = tmp_path / "data"
+    shutil.copytree(DATA, data)
+    (data / "greek.json").unlink()
+    checks = doctor.run(data_dir=data)
+    greek = {c.name: c for c in checks}["registry.greek"]
+    assert greek.status == "FAIL"
+    assert doctor.as_json(checks)["ok"] is False
 
 
 def test_absent_registry_and_unwritable_location_are_named(tmp_path: Path) -> None:
@@ -39,6 +55,18 @@ def test_corrupt_registry_reports_specific_exception(tmp_path: Path) -> None:
     assert "Reinstall" in check.repair
 
 
+def test_structurally_invalid_registries_fail_their_real_validators(tmp_path: Path) -> None:
+    data = tmp_path / "data"
+    shutil.copytree(DATA, data)
+    (data / "scripts.json").write_text('{"schema": "hand-script.scripts/1"}', encoding="utf-8")
+    (data / "fonts.json").write_text('{"schema": "hand-script.whatever/1"}', encoding="utf-8")
+    checks = {c.name: c for c in doctor.run(data_dir=data)}
+    assert checks["registry.scripts"].status == "FAIL"
+    assert "typology_authority" in checks["registry.scripts"].detail
+    assert checks["registry.fonts"].status == "FAIL"
+    assert "not hand-script.fonts/1" in checks["registry.fonts"].detail
+
+
 def test_missing_fonts_are_warning_only_with_fetch_command(tmp_path: Path) -> None:
     checks = doctor.run(font_dir=tmp_path)
     font = checks[-1]
@@ -48,7 +76,7 @@ def test_missing_fonts_are_warning_only_with_fetch_command(tmp_path: Path) -> No
         False,
         True,
     )
-    assert font.repair == "Run: hand-script fonts --fetch"
+    assert font.repair == f"Run: hand-script fonts --fetch --font-dir {tmp_path}"
     assert doctor.as_json(checks)["ok"] is True
 
 

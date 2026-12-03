@@ -10,6 +10,7 @@ so a data file missing from the wheel fails here rather than for a learner.
 from __future__ import annotations
 
 import configparser
+import json
 import os
 import subprocess
 import sys
@@ -137,6 +138,10 @@ def test_installed_wheel_runs_outside_the_repository(wheel: Path, tmp_path: Path
     assert Path(origin).is_relative_to(env_dir), origin
 
     assert run("--version").stdout.strip() == f"hand-script {hand_script.__version__}"
+
+    doctor_report = json.loads(run("doctor", "--json", "--output-dir", str(work)).stdout)
+    assert doctor_report["ok"] is True
+    assert "registry.greek" in {check["name"] for check in doctor_report["checks"]}
 
     run("sheets", "greek", "--out", str(work / "sheets"))
     sheets = {p.name for p in (work / "sheets").iterdir()}

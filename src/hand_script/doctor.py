@@ -5,64 +5,30 @@ from __future__ import annotations
 import hashlib
 import json
 import platform
+import shlex
 import tempfile
 from dataclasses import asdict, dataclass
 from importlib import resources
 from pathlib import Path
 from typing import Any
 
-from hand_script import __version__, alphabet_schema
+from hand_script import __version__, alphabet_schema, fonts, scripts
 
-EXPECTED_REGISTRIES = (
-    "arabic",
-    "armenian",
-    "bengali",
-    "cherokee",
-    "confusables",
-    "coptic",
-    "cyrillic",
-    "devanagari",
-    "elder-futhark",
-    "ethiopic",
-    "font_licenses",
-    "fonts",
-    "founding_texts",
-    "georgian",
-    "hands",
-    "hangul",
-    "hanzi",
-    "hebrew",
-    "hiragana",
-    "inventory_standards",
-    "italian",
-    "joining",
-    "kangxi-radicals",
-    "katakana",
-    "languages",
-    "latin",
-    "lexical_network",
-    "linguistics_canon",
-    "lookalikes",
-    "marks",
-    "marks_rendering",
-    "ogham",
-    "old-english",
-    "persian",
-    "phoenician",
-    "project_manifest",
-    "reading_passages",
-    "script_families",
-    "scripts",
-    "study_resources",
-    "syriac",
-    "tamil",
-    "thai",
-    "tibetan",
-    "tifinagh",
-    "writing_conventions",
-)
+
+def _shipped_registries() -> tuple[str, ...]:
+    """Derive the required set from the data actually included in the package."""
+    root = resources.files("hand_script").joinpath("data")
+    return tuple(
+        sorted(
+            item.name.removesuffix(".json")
+            for item in root.iterdir()
+            if item.name.endswith(".json")
+        )
+    )
+
+
+EXPECTED_REGISTRIES = _shipped_registries()
 MIN_PYTHON = (3, 11)
-FETCH_COMMAND = "hand-script fonts --fetch"
 
 
 @dataclass(frozen=True)
@@ -93,11 +59,28 @@ def _validate_registry(name: str, raw: bytes) -> str:
         problems = alphabet_schema.validate(doc, name)
         if problems:
             raise ValueError("; ".join(problems))
+    elif name == "scripts":
+        scripts.parse_script_catalog(doc)
+    elif name == "fonts":
+        problems = fonts.validate(doc)
+        if problems:
+            raise ValueError("; ".join(problems))
     else:
-        schema = doc.get("schema")
-        if not isinstance(schema, str) or not schema.startswith("hand-script."):
-            raise ValueError(f"missing or invalid schema: {schema!r}")
+        # Even registries without a dedicated public parser must identify their
+        # own schema, rather than merely any hand-script schema.  The installed
+        # registry is the authority for the expected schema version.
+        shipped = resources.files("hand_script").joinpath("data", f"{name}.json")
+        expected = json.loads(shipped.read_bytes()).get("schema")
+        if doc.get("schema") != expected:
+            raise ValueError(f"schema is {doc.get('schema')!r}, not {expected}")
     return f"valid JSON registry ({len(raw):,} bytes)"
+
+
+def _fetch_command(font_dir: Path | None) -> str:
+    command = ["hand-script", "fonts", "--fetch"]
+    if font_dir is not None:
+        command.extend(("--font-dir", str(font_dir)))
+    return shlex.join(command)
 
 
 def run(
@@ -179,24 +162,26 @@ def run(
                 )
             )
         else:
+            fetch_command = _fetch_command(font_dir)
             checks.append(
                 Check(
                     "fonts.bundled-readiness",
                     "OK",
                     False,
                     f"WARNING: {ready}/{total} faces ready in {directory}",
-                    f"Run: {FETCH_COMMAND}",
+                    f"Run: {fetch_command}",
                     True,
                 )
             )
     except Exception as exc:
+        fetch_command = _fetch_command(font_dir)
         checks.append(
             Check(
                 "fonts.bundled-readiness",
                 "FAIL",
                 False,
                 f"{type(exc).__name__}: {exc}",
-                f"Repair the fonts registry, then run: {FETCH_COMMAND}",
+                f"Repair the fonts registry, then run: {fetch_command}",
                 True,
             )
         )
