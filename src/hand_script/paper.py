@@ -626,9 +626,11 @@ def audit(html: str, paper: str | Paper) -> list[str]:
         s = node.style or {}
         label = node.tag + "".join(f".{c}" for c in sorted(node.classes))
         if "font-family" in s:
-            fams = families(s["font-family"])
-            if not fams or fams[-1].lower() not in GENERIC:
-                report(f"{label}: font-family {s['font-family']!r} ends without a generic family")
+            family = _inherited(node, "font-family")
+            if family is not None:
+                fams = families(family)
+                if not fams or fams[-1].lower() not in GENERIC:
+                    report(f"{label}: font-family {family!r} ends without a generic family")
         w = _intrinsic_width(node)
         if w is not None and w > width + 0.05:
             report(f"{label}: {w:.1f}mm wide, over the {width:.1f}mm printable width")
