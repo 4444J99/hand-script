@@ -249,7 +249,8 @@ def bundle(
     written = []
     for family in families:
         target = dest / files[family].name
-        shutil.copyfile(files[family], target)
+        if not target.exists() or not files[family].samefile(target):
+            shutil.copyfile(files[family], target)
         written.append(target)
     lic = dest / LICENSE_FILE
     lic.write_text(text, encoding="utf-8")

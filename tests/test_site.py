@@ -207,7 +207,8 @@ class SiteTests(unittest.TestCase):
     def test_whole_inventory_sheets_cover_every_letter(self):
         pages = {p.filename: p for p in site.pages(date.fromisoformat(START))}
         for sid in scripts.available():
-            n = len(scripts.load(sid)["letters"])
+            data = scripts.load(sid)
+            n = len(data["letters"]) + sum(len(s["letters"]) for s in sheets.supplements(data))
             for name in (f"{sid}-letters.html", f"{sid}-key.html", workbook.filename(sid, "a4")):
                 with self.subTest(page=name):
                     self.assertEqual(len(site.tags(pages[name]).letters), n)
@@ -231,6 +232,15 @@ class SiteTests(unittest.TestCase):
         forms = dict(site.inventory(picked["script"]["id"]))  # final ς is a form of Σ σ
         for letter in site.tags(pages[f"daily-{START}.html"]).letters:
             self.assertTrue(any(f in passage for f in forms[letter]), letter.glyph)
+        hangul = site.tags(pages["hangul-copy.html"])
+        self.assertTrue(any(letter.glyph == "ㄴ" for letter in hangul.letters))
+        self.assertTrue(any(letter.glyph == "ㆁ" for letter in hangul.letters))
+        components = site.tags(
+            site.Page("hangul-test.html", "Hangul test", "copy", ("hangul",), "", "안 ᄆᆡᇰᄀᆞ노니")
+        )
+        self.assertTrue(any(letter.glyph == "ㄴ" for letter in components.letters))
+        self.assertTrue(any(letter.glyph == "ㆁ" for letter in components.letters))
+        self.assertFalse(any(letter.glyph == "아" for letter in components.letters))
 
     def test_letter_search_finds_sheets_by_letter_name_or_transliteration(self):
         entries = self.entries()

@@ -463,6 +463,13 @@ founding-text word does (Syriac, Coptic and the kana copy lines are written with
 Hebrew, Arabic, Persian, Latin and Old English draw on vocalised copies of their passages
 (Genesis 1:1 pointed, the basmala with its harakat, canō Trōiae ...).
 
+The font check is a guarantee about the pinned font files, not about whichever locally
+installed fallback a browser happens to choose for a standalone sheet. To print the marks
+in the checked faces, first fetch them and build with `site --fonts`: that command verifies
+their SHA-256 digests, copies them beside the pages and adds each page's `@font-face` rules.
+The plain `sheets` output deliberately does not claim that an unbundled browser used the
+checked file.
+
 **Font check.** Every combination is printed in a named Noto face (first in the sheet's font
 stack) and checked in that face at the sheet's print size: Noto Serif Hebrew, Noto Naskh
 Arabic, Noto Sans Syriac, Noto Serif Devanagari, Bengali, Tamil, Thai and Tibetan, Noto Serif
@@ -1223,6 +1230,8 @@ commands also accept `--json`; the render commands write to stdout when
 | `packet ID\|all` | Write weekly packet HTML | `--out DIR` (default `packets`), `--file LOG`, `--date YYYY-MM-DD` |
 | `log add ID` | Append one sitting to the practice log, optionally scored on the script's rubric | `--minutes`, `--characters`, `--lines`, `--focus`, `--note`, `--confused A/B` (repeatable), `--date`, `--score CRITERION=N` (0-3, repeatable) |
 | `log summary` | Show totals, per-script totals, and streaks | Use `log --file PATH` before `add` or `summary` |
+| `log export` | Export the selected append-only JSONL log as deterministic CSV | Use `log --file PATH` before `export`; `-o/--output FILE` (default stdout) |
+| `log import CSV` | Validate and atomically import a CSV backup into a new JSONL log | `-o/--output FILE` (required), `--overwrite` to replace an existing destination |
 | `completion bash\|zsh\|fish` | Print a tab-completion script for the shell to stdout (installs nothing; see "Shell completion" below) | none |
 
 `sheets` and `packet` take alphabet-data IDs (the JSON files with a `letters`
@@ -1235,6 +1244,28 @@ table: `arabic`, `armenian`, `bengali`, `cherokee`, `cyrillic`, `devanagari`,
 not the append-only format written by `log add`. The log path for `log` and
 `packet` comes from `--file`, then `$HAND_SCRIPT_LOG`, then
 `data/practice-log.jsonl`.
+
+### Practice-log CSV backups
+
+`hand-script log --file LOG export -o BACKUP.csv` writes these columns, in this fixed
+order: `date`, `script`, `minutes`, `characters`, `lines`, `focus`, `note`, `confused`,
+`scores`, and `omitted`. Scalar fields are ordinary CSV cells. The nested `confused` list and
+`scores` object use compact JSON in their cells (for example `["シ/ツ"]` and
+`{"spacing":2}`); an empty nested cell means that optional field was absent. An empty
+`focus` or `note` cell is the empty string; `omitted` names, space-separated, the ones the
+entry did not have at all (`focus`, `note` or `focus note`; empty for entries written by
+`log add`), and their cells must then be empty. CSV quoting preserves commas, line breaks,
+and Unicode in notes and focus text, and there is no length limit on a cell. The export
+file is written byte for byte, with no newline translation.
+
+Import writes each entry's keys in the order `log add` uses, so exporting a log written by
+`log add` and importing the CSV gives back the same bytes.
+
+Import always requires a destination, so it never falls back to the learner's default
+log: `hand-script log import BACKUP.csv -o RESTORED.jsonl`. Every row is checked by the
+same validator used to read the canonical log. The complete CSV is validated before a
+temporary JSONL file is written and atomically moved into place. An existing destination
+is refused unless `--overwrite` is given.
 
 ### Shell completion
 
