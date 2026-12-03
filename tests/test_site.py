@@ -232,15 +232,6 @@ class SiteTests(unittest.TestCase):
         forms = dict(site.inventory(picked["script"]["id"]))  # final ς is a form of Σ σ
         for letter in site.tags(pages[f"daily-{START}.html"]).letters:
             self.assertTrue(any(f in passage for f in forms[letter]), letter.glyph)
-<<<<<<< HEAD
-        hangul = site.tags(pages["hangul-copy.html"])
-        self.assertTrue(any(letter.glyph == "ㄴ" for letter in hangul.letters))
-        self.assertTrue(any(letter.glyph == "ㆁ" for letter in hangul.letters))
-        reading = site.tags(pages["hangul-reading.html"])
-        self.assertTrue(any(letter.glyph == "ㄴ" for letter in reading.letters))
-        self.assertFalse(any(letter.glyph == "아" for letter in reading.letters))
-||||||| 209f380
-=======
         hangul = site.tags(pages["hangul-copy.html"])
         self.assertTrue(any(letter.glyph == "ㄴ" for letter in hangul.letters))
         self.assertTrue(any(letter.glyph == "ㆁ" for letter in hangul.letters))
@@ -250,7 +241,6 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(any(letter.glyph == "ㄴ" for letter in components.letters))
         self.assertTrue(any(letter.glyph == "ㆁ" for letter in components.letters))
         self.assertFalse(any(letter.glyph == "아" for letter in components.letters))
->>>>>>> origin/main
 
     def test_letter_search_finds_sheets_by_letter_name_or_transliteration(self):
         entries = self.entries()

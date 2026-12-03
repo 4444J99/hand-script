@@ -97,23 +97,6 @@ SYRIAC_COUNTS = dict(
     )
 )
 RTL_FILES = ("hebrew", "arabic", "persian", "syriac")
-<<<<<<< HEAD
-
-
-def test_reviewed_stroke_geometry_regressions() -> None:
-    hira = next(x for x in scripts.load("hiragana")["letters"] if x["lower"] == "を")
-    assert hira["stroke_paths"][1].endswith("Q63 49 57 59")
-    for glyph in "इई":
-        letter = next(x for x in scripts.load("devanagari")["letters"] if x["lower"] == glyph)
-        assert letter["stroke_paths"][0].startswith("M30 27")
-    hanzi = {x["lower"]: x for x in scripts.load("hanzi")["letters"]}
-    assert hanzi["所"]["stroke_paths"][:2] == ["M44 4 L8 10", "M42 18 Q24 24 12 30"]
-    assert hanzi["着"]["stroke_paths"][0] == "M35 2 L43 15"
-    assert hanzi["前"]["stroke_paths"][0] == "M33 2 L42 17"
-
-
-||||||| 209f380
-=======
 
 
 def test_reviewed_stroke_geometry_regressions() -> None:
@@ -138,7 +121,6 @@ def test_reviewed_stroke_geometry_regressions() -> None:
     assert hanzi["前"]["stroke_paths"][0] == "M33 2 L42 17"
 
 
->>>>>>> origin/main
 # The y below which a straight stroke runs along the base of the letter.
 RTL_BASE = {"hebrew": 70, "arabic": 58, "persian": 58, "syriac": 55}
 

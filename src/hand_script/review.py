@@ -282,15 +282,8 @@ def letter_pool(sid: str) -> tuple[Item, ...]:
     rtl = doc["direction"] == "rtl"
     out = []
     for letter in doc["letters"]:
-<<<<<<< HEAD
-        answer = " ".join(letter["practice"])
-        description = f"{letter['name']}: {letter['sound']}"
-||||||| 209f380
-        sound = letter["sound"]
-=======
         answer = " ".join(letter["practice"])
         description = recall_description(letter["name"], letter["sound"], answer)
->>>>>>> origin/main
         out.append(
             Item(
                 "letter",
@@ -394,24 +387,11 @@ def _prompt_html(item: Item) -> str:
     return f'<bdi dir="ltr">{escape(item.prompt)}</bdi>'
 
 
-def _glyph(text: str, item: Item) -> str:
-    style = ""
-    if item.font:
-        style = f' style="font-family:{escape(item.font)};font-style:{escape(item.font_style)}"'
-    return f'<bdi dir="{"rtl" if item.rtl else "auto"}"{style}>{escape(text)}</bdi>'
-
-
 def _day_html(d: Day, seed: int) -> str:
     rows = "".join(
         f'<div class="item"><div class="n">{i}</div><div class="p">'
         f'<div class="k">{escape(_KINDS[it.kind])} &middot; {escape(it.script)}</div>'
-<<<<<<< HEAD
-        f"{_glyph(it.prompt, it) if it.kind == 'joining' else _bdi(it.prompt, False)}</div>"
-||||||| 209f380
-        f"{_bdi(it.prompt, False)}</div>"
-=======
         f"{_prompt_html(it)}</div>"
->>>>>>> origin/main
         '<div class="w"></div></div>'
         for i, it in enumerate(d.items, 1)
     )

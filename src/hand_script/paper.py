@@ -250,14 +250,6 @@ def _decls(body: str) -> dict[str, str]:
     for part in body.split(";"):
         if ":" in part:
             k, v = part.split(":", 1)
-<<<<<<< HEAD
-            key = k.strip().lower()
-            if key == "font":
-                out.pop("font-family", None)
-            out[key] = v.strip()
-||||||| 209f380
-            out[k.strip().lower()] = v.strip()
-=======
             key = k.strip().lower()
             value = v.strip()
             out[key] = value
@@ -270,7 +262,6 @@ def _decls(body: str) -> dict[str, str]:
                 family = _font_shorthand_family(value)
                 if family is not None:
                     out["font-family"] = family
->>>>>>> origin/main
     return out
 
 
@@ -351,25 +342,6 @@ class _Rule:
             self.compile()
         return any(_chain_matches(node, chain) for chain in self.compiled or ())
 
-<<<<<<< HEAD
-    def specificity(self, node: _Node) -> tuple[int, int, int] | None:
-        """The greatest specificity among this rule's selectors matching ``node``."""
-        if self.compiled is None:
-            self.compile()
-        matching = [chain for chain in self.compiled or () if _chain_matches(node, chain)]
-        if not matching:
-            return None
-        return max(
-            (
-                sum(len(compound[2]) for compound, _ in chain),
-                sum(len(compound[1]) + len(compound[3]) for compound, _ in chain),
-                sum(compound[0] is not None for compound, _ in chain),
-            )
-            for chain in matching
-        )
-
-||||||| 209f380
-=======
     def specificity(self, node: _Node) -> tuple[int, int, int] | None:
         """Highest specificity among this rule's selectors that match ``node``."""
         if self.compiled is None:
@@ -386,7 +358,6 @@ class _Rule:
             for chain in matches
         )
 
->>>>>>> origin/main
 
 def _chain_matches(node: _Node, chain: list[tuple[_Compound, str]]) -> bool:
     """Whether `node` matches a selector chain (right-most compound first)."""
@@ -499,27 +470,6 @@ def _style_tree(root: _Node, rules: list[_Rule]) -> None:
         if node.tag == "#text":
             continue
         style: dict[str, str] = {}
-<<<<<<< HEAD
-        priorities: dict[str, tuple[tuple[int, int, int], int]] = {}
-        for order, rule in enumerate(rules):
-            specificity = rule.specificity(node)
-            if specificity is None:
-                continue
-            priority = (specificity, order)
-            if "font" in rule.decls and priority >= priorities.get(
-                "font-family", ((-1, -1, -1), -1)
-            ):
-                style.pop("font-family", None)
-                priorities["font-family"] = priority
-            for prop, value in rule.decls.items():
-                if priority >= priorities.get(prop, ((-1, -1, -1), -1)):
-                    style[prop] = value
-                    priorities[prop] = priority
-||||||| 209f380
-        for rule in rules:
-            if rule.matches(node):
-                style.update(rule.decls)
-=======
         priority: dict[str, tuple[tuple[int, int, int], int]] = {}
         for order, rule in enumerate(rules):
             specificity = rule.specificity(node)
@@ -530,25 +480,13 @@ def _style_tree(root: _Node, rules: list[_Rule]) -> None:
                 if candidate >= priority.get(prop, ((-1, -1, -1), -1)):
                     style[prop] = value
                     priority[prop] = candidate
->>>>>>> origin/main
         if "font-family" in node.attrs:  # SVG presentation attribute
-<<<<<<< HEAD
-            style["font-family"] = node.attrs["font-family"]
-        inline = _decls(node.attrs.get("style", ""))
-        if "font" in inline:
-            style.pop("font-family", None)
-        style.update(inline)
-||||||| 209f380
-            style["font-family"] = node.attrs["font-family"]
-        style.update(_decls(node.attrs.get("style", "")))
-=======
             candidate = ((0, 0, 0), len(rules))
             if candidate >= priority.get("font-family", ((-1, -1, -1), -1)):
                 style["font-family"] = node.attrs["font-family"]
         inline = _decls(node.attrs.get("style", ""))
         for prop, value in inline.items():
             style[prop] = value
->>>>>>> origin/main
         node.style = style
         stack.extend(node.children)
 

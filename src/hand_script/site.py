@@ -33,12 +33,7 @@ which are built from it, are not part of the site.
 
 from __future__ import annotations
 
-<<<<<<< HEAD
-import contextlib
-||||||| 209f380
-=======
 import hashlib
->>>>>>> origin/main
 import re
 import unicodedata
 import zipfile
@@ -451,29 +446,6 @@ def tags(page: Page) -> Tags:
             continue
         source_nfd = unicodedata.normalize("NFD", source)
         for letter, forms in inventory(g):
-<<<<<<< HEAD
-            matches = any(f in source for f in forms)
-            if g == "hangul" and not matches:
-                components = []
-                for form in forms:
-                    component = unicodedata.normalize("NFKD", form)
-                    if len(component) != 1:
-                        continue
-                    name = unicodedata.name(component, "")
-                    if not name.startswith(
-                        ("HANGUL CHOSEONG", "HANGUL JUNGSEONG", "HANGUL JONGSEONG")
-                    ):
-                        continue
-                    components.append(component)
-                    if "CHOSEONG" in name:
-                        with contextlib.suppress(KeyError):
-                            final_name = name.replace("CHOSEONG", "JONGSEONG")
-                            components.append(unicodedata.lookup(final_name))
-                matches = any(component in source_nfd for component in components)
-            if page.kind in WHOLE_INVENTORY or matches:
-||||||| 209f380
-            if page.kind in WHOLE_INVENTORY or any(f in source for f in forms):
-=======
             matches = any(f in source for f in forms)
             if g == "hangul" and not matches:
                 # Compatibility letters decompose to a single initial jamo.  Match that
@@ -486,7 +458,6 @@ def tags(page: Page) -> Tags:
                         components.extend(_hangul_positions(component))
                 matches = any(component in source_nfd for component in components)
             if page.kind in WHOLE_INVENTORY or matches:
->>>>>>> origin/main
                 letters.append(letter)
     return Tags(
         page.groups,

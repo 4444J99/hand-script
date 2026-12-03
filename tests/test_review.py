@@ -107,12 +107,6 @@ def test_letter_answers_are_letters_of_the_file() -> None:
         for it in review.letter_pool(sid):
             assert it.answer in forms
             assert it.script == doc["name"]
-<<<<<<< HEAD
-    latin = {it.answer: it.prompt for it in review.letter_pool("latin")}
-    assert latin["A a"] == "a: /a/"
-    assert "cat" in latin["C c"]
-||||||| 209f380
-=======
         for letter, item in zip(doc["letters"], review.letter_pool(sid), strict=True):
             assert item.prompt == review.recall_description(
                 letter["name"], letter["sound"], item.answer
@@ -161,7 +155,6 @@ def test_joining_prompts_style_only_the_quoted_word() -> None:
     assert escape(drill.prompt.split(drill.answer, 1)[1]) in tail
     page = review.render([review.Day(START, (form, drill))])
     assert f'<bdi dir="ltr">{escape(form.prompt)}</bdi>' in page
->>>>>>> origin/main
 
 
 def test_answer_key_is_on_its_own_pages_after_the_days() -> None:
