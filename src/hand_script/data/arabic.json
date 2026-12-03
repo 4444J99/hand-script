@@ -301,7 +301,7 @@
    "translit": "f",
    "formation": "A small round loop on a flat stroke, with one dot above (one dot below in the Maghribi tradition). Descends, through Aramaic and Nabataean, from Phoenician 𐤐 pē.",
    "stroke_paths": [
-    "M57 52 Q54 34 67 32 Q80 34 77 52 Q76 62 62 64 Q40 66 28 62 Q23 58 23 48",
+    "M57 52 Q54 34 67 32 Q80 34 77 52 Q76 62 57 52 Q50 66 28 62 Q23 58 23 48",
     "M63 19 L67 25"
    ],
    "practice": [
@@ -316,7 +316,7 @@
    "translit": "q",
    "formation": "A small round loop on a deep bowl, with two dots above (one dot above in the Maghribi tradition). Descends, through Aramaic and Nabataean, from Phoenician 𐤒 qōp.",
    "stroke_paths": [
-    "M52 60 Q49 42 60 40 Q72 40 71 56 Q70 80 52 87 Q36 90 32 66",
+    "M52 60 Q49 42 60 40 Q72 40 71 56 Q68 64 52 60 Q70 80 52 87 Q36 90 32 66",
     "M60 30 L64 36",
     "M49 30 L53 36"
    ],
@@ -404,7 +404,7 @@
    "translit": "w / ū",
    "formation": "A small round loop with a tail curving below the baseline; it joins only to the letter before it. Descends, through Aramaic and Nabataean, from Phoenician 𐤅 wāw.",
    "stroke_paths": [
-    "M50 64 Q42 54 45 46 Q52 40 59 45 Q66 54 62 66 Q56 80 37 83"
+    "M50 64 Q42 54 45 46 Q52 40 59 45 Q66 54 50 64 Q56 80 37 83"
    ],
    "practice": [
     "و"
@@ -497,7 +497,7 @@
     "translit": "ʾ",
     "formation": "و with hamza written above it.",
     "stroke_paths": [
-     "M50 64 Q42 54 45 46 Q52 40 59 45 Q66 54 62 66 Q56 80 37 83",
+     "M50 64 Q42 54 45 46 Q52 40 59 45 Q66 54 50 64 Q56 80 37 83",
      "M54.4 23.2 Q48 20.8 48 25.6 Q48.8 28.8 52.8 28.8 L47.2 32 Q52.8 29.6 58.4 29.6"
     ],
     "practice": [
