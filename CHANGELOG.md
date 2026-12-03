@@ -9,6 +9,8 @@ pull request that brought it in.
 
 ### Added
 
+- Lossless, deterministic CSV backups for the append-only practice log, with explicit
+  export and atomic, validated import commands that refuse accidental overwrites (#141).
 - A tested wheel: `tests/test_packaging.py` builds the wheel with hatchling, checks that
   every data file and licence is in it, that the `hand-script` console script is declared
   and that its version is the package's, then installs it into a fresh virtual environment

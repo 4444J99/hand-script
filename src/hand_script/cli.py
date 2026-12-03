@@ -204,6 +204,19 @@ def cmd_log_summary(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_log_export(args: argparse.Namespace) -> int:
+    """Export the selected JSONL practice log as deterministic CSV."""
+    _write_output(log.export_csv(_log_path(args)), args.output)
+    return 0
+
+
+def cmd_log_import(args: argparse.Namespace) -> int:
+    """Import CSV to the explicitly named JSONL destination."""
+    count = log.import_csv(args.csv, args.output, overwrite=args.overwrite)
+    print(f"imported {count} entries to {args.output}")
+    return 0
+
+
 def cmd_packet(args: argparse.Namespace) -> int:
     """Write one weekly packet HTML file per script into `args.out`."""
     ids = scripts.available() if args.script == "all" else [args.script]
@@ -1115,6 +1128,18 @@ def build_parser() -> argparse.ArgumentParser:
     a.set_defaults(fn=cmd_log_add)
     sm = ls.add_parser("summary", help="totals, per-script, streaks")
     sm.set_defaults(fn=cmd_log_summary)
+    ex = ls.add_parser("export", help="export the practice log as CSV")
+    ex.add_argument("-o", "--output", type=Path, help="CSV path (default stdout)")
+    ex.set_defaults(fn=cmd_log_export)
+    im = ls.add_parser("import", help="import CSV into a new JSONL practice log")
+    im.add_argument("csv", type=Path, help="CSV file to import")
+    im.add_argument(
+        "-o", "--output", type=Path, required=True, help="destination JSONL path (required)"
+    )
+    im.add_argument(
+        "--overwrite", action="store_true", help="replace an existing destination atomically"
+    )
+    im.set_defaults(fn=cmd_log_import)
 
     # Cross-script layer: concepts, founding texts, resources, look-alikes.
     p_con = sub.add_parser("concept", help="list concept groups, or one concept in every script")
@@ -1243,6 +1268,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: {e.args[0]}")
             return 2
         except ValueError as e:
+            print(f"error: {e}")
+            return 2
+        except FileExistsError as e:
             print(f"error: {e}")
             return 2
 

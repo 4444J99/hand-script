@@ -1219,6 +1219,8 @@ commands also accept `--json`; the render commands write to stdout when
 | `packet ID\|all` | Write weekly packet HTML | `--out DIR` (default `packets`), `--file LOG`, `--date YYYY-MM-DD` |
 | `log add ID` | Append one sitting to the practice log, optionally scored on the script's rubric | `--minutes`, `--characters`, `--lines`, `--focus`, `--note`, `--confused A/B` (repeatable), `--date`, `--score CRITERION=N` (0-3, repeatable) |
 | `log summary` | Show totals, per-script totals, and streaks | Use `log --file PATH` before `add` or `summary` |
+| `log export` | Export the selected append-only JSONL log as deterministic CSV | Use `log --file PATH` before `export`; `-o/--output FILE` (default stdout) |
+| `log import CSV` | Validate and atomically import a CSV backup into a new JSONL log | `-o/--output FILE` (required), `--overwrite` to replace an existing destination |
 
 `sheets` and `packet` take alphabet-data IDs (the JSON files with a `letters`
 table: `arabic`, `armenian`, `bengali`, `cherokee`, `cyrillic`, `devanagari`,
@@ -1230,6 +1232,21 @@ table: `arabic`, `armenian`, `bengali`, `cherokee`, `cyrillic`, `devanagari`,
 not the append-only format written by `log add`. The log path for `log` and
 `packet` comes from `--file`, then `$HAND_SCRIPT_LOG`, then
 `data/practice-log.jsonl`.
+
+### Practice-log CSV backups
+
+`hand-script log --file LOG export -o BACKUP.csv` writes these columns, in this fixed
+order: `date`, `script`, `minutes`, `characters`, `lines`, `focus`, `note`, `confused`,
+and `scores`. Scalar fields are ordinary CSV cells. The nested `confused` list and
+`scores` object use compact JSON in their cells (for example `["シ/ツ"]` and
+`{"spacing":2}`); an empty nested cell means that optional field was absent. CSV
+quoting preserves commas, line breaks, and Unicode in notes and focus text.
+
+Import always requires a destination, so it never falls back to the learner's default
+log: `hand-script log import BACKUP.csv -o RESTORED.jsonl`. Every row is checked by the
+same validator used to read the canonical log. The complete CSV is validated before a
+temporary JSONL file is written and atomically moved into place. An existing destination
+is refused unless `--overwrite` is given.
 
 Given a protocol log and a renderings array in those formats, the two validator
 commands are:
