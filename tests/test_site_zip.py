@@ -87,3 +87,25 @@ def test_archive_rejects_files_outside_site_root_and_unsafe_members(tmp_path: Pa
         archive.writestr(site.ZIP_MANIFEST, "")
     with pytest.raises(site.SiteArchiveError, match="unsafe"):
         site.verify_zip(bad)
+
+
+def test_overwrite_does_not_delete_archive_when_open_fails(tmp_path: Path, monkeypatch) -> None:
+    root = tmp_path / "site"
+    root.mkdir()
+    payload = root / "index.html"
+    payload.write_text("site", encoding="utf-8")
+    destination = tmp_path / "site.zip"
+    site.write_zip(destination, root, [payload])
+    original = destination.read_bytes()
+    original_open = Path.open
+
+    def fail_destination_write(self, mode="r", *args, **kwargs):
+        if self == destination and "w" in str(mode):
+            raise PermissionError("read-only archive")
+        return original_open(self, mode, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", fail_destination_write)
+    with pytest.raises(PermissionError, match="read-only archive"):
+        site.write_zip(destination, root, [payload], overwrite=True)
+    assert destination.is_file()
+    assert destination.read_bytes() == original

@@ -125,20 +125,19 @@ def write_zip(
     destination.parent.mkdir(parents=True, exist_ok=True)
     mode = "w" if overwrite else "x"
     try:
-        with (
-            destination.open(mode + "b") as stream,
-            zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_DEFLATED) as archive,
-        ):
+        stream = destination.open(mode + "b")
+    except FileExistsError as e:
+        raise SiteArchiveError(
+            f"archive already exists: {destination} (use --overwrite to replace it)"
+        ) from e
+    try:
+        with stream, zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_DEFLATED) as archive:
             for name in sorted(members):
                 info = zipfile.ZipInfo(name, ZIP_TIMESTAMP)
                 info.compress_type = zipfile.ZIP_DEFLATED
                 info.create_system = 3
                 info.external_attr = 0o100644 << 16
                 archive.writestr(info, members[name])
-    except FileExistsError as e:
-        raise SiteArchiveError(
-            f"archive already exists: {destination} (use --overwrite to replace it)"
-        ) from e
     except Exception:
         destination.unlink(missing_ok=True)
         raise
