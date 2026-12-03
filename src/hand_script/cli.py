@@ -219,6 +219,76 @@ def cmd_log_summary(args: argparse.Namespace) -> int:
     return 0
 
 
+def _same_file(left: Path, right: Path) -> bool:
+    """True when both paths name the same file, including symlink and hard-link aliases."""
+    try:
+        if left.exists() and right.exists() and os.path.samestat(left.stat(), right.stat()):
+            return True
+    except OSError:
+        pass
+    return left.resolve() == right.resolve()
+
+
+def cmd_log_export(args: argparse.Namespace) -> int:
+    """Export the selected JSONL practice log as deterministic CSV."""
+    source = _log_path(args)
+    try:
+        content = log.export_csv(source)
+    except OSError as e:
+        where = e.filename if e.filename is not None else source
+        print(f"error: cannot read {where}: {e.strerror or e}")
+        return 2
+    if args.output is not None and _same_file(source, args.output):
+        print(f"error: export output {args.output} is the same file as the source log {source}")
+        return 2
+    try:
+        if args.output is None:
+            _write_stdout_verbatim(content)
+            return 0
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        # newline="" keeps line breaks inside quoted note cells exactly as they are;
+        # the default text mode would turn each "\n" into "\r\n" on Windows.
+        with args.output.open("w", encoding="utf-8", newline="") as f:
+            f.write(content)
+    except OSError as e:
+        if args.output is None:
+            print(f"error: cannot write stdout: {e.strerror or e}", file=sys.stderr)
+        else:
+            print(f"error: cannot write {args.output}: {e.strerror or e}")
+        return 2
+    return 0
+
+
+def _write_stdout_verbatim(content: str) -> None:
+    """Write `content` to stdout with no newline translation.
+
+    Text-mode stdout turns each "\\n" into "\\r\\n" on Windows, which would add
+    carriage returns to line breaks inside quoted CSV cells.  Writing the UTF-8
+    bytes to the underlying buffer keeps the export byte-for-byte as built.
+    """
+    buffer = getattr(sys.stdout, "buffer", None)
+    if buffer is None:
+        sys.stdout.write(content)
+        return
+    sys.stdout.flush()
+    buffer.write(content.encode("utf-8"))
+    buffer.flush()
+
+
+def cmd_log_import(args: argparse.Namespace) -> int:
+    """Import CSV to the explicitly named JSONL destination."""
+    try:
+        count = log.import_csv(args.csv, args.output, overwrite=args.overwrite)
+    except FileExistsError:
+        raise
+    except OSError as e:
+        where = e.filename if e.filename is not None else args.output
+        print(f"error: {where}: {e.strerror or e}")
+        return 2
+    print(f"imported {count} entries to {args.output}")
+    return 0
+
+
 def cmd_packet(args: argparse.Namespace) -> int:
     """Write one weekly packet HTML file per script into `args.out`."""
     ids = scripts.available() if args.script == "all" else [args.script]
@@ -1159,6 +1229,18 @@ def build_parser() -> argparse.ArgumentParser:
     a.set_defaults(fn=cmd_log_add)
     sm = ls.add_parser("summary", help="totals, per-script, streaks")
     sm.set_defaults(fn=cmd_log_summary)
+    ex = ls.add_parser("export", help="export the practice log as CSV")
+    ex.add_argument("-o", "--output", type=Path, help="CSV path (default stdout)")
+    ex.set_defaults(fn=cmd_log_export)
+    im = ls.add_parser("import", help="import CSV into a new JSONL practice log")
+    im.add_argument("csv", type=Path, help="CSV file to import")
+    im.add_argument(
+        "-o", "--output", type=Path, required=True, help="destination JSONL path (required)"
+    )
+    im.add_argument(
+        "--overwrite", action="store_true", help="replace an existing destination atomically"
+    )
+    im.set_defaults(fn=cmd_log_import)
 
     # Cross-script layer: concepts, founding texts, resources, look-alikes.
     p_con = sub.add_parser("concept", help="list concept groups, or one concept in every script")
@@ -1292,6 +1374,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: {e.args[0]}")
             return 2
         except ValueError as e:
+            print(f"error: {e}")
+            return 2
+        except FileExistsError as e:
             print(f"error: {e}")
             return 2
 

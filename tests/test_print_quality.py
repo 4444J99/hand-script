@@ -19,6 +19,7 @@ from hand_script import (
     review,
     scripts,
     sequencing,
+    sheets,
     site,
     today,
 )
@@ -204,6 +205,12 @@ def test_audit_font_faults() -> None:
     assert paper.script_of("।") is None  # the danda ends Bengali sentences too
     assert paper.script_of("ᚠ") == "runic"
     assert paper.script_of("a") is None and paper.script_of("α") is None
+
+
+@pytest.mark.parametrize("paper_id", ["a4", "letter"])
+def test_audit_resolves_inherited_font_in_site_bar(paper_id: str) -> None:
+    page = sheets.letter_sheet(scripts.load("latin"))
+    assert paper.audit(site.add_bar(paper.apply(page, paper_id)), paper_id) == []
 
 
 def test_every_script_font_names_a_noto_face_and_a_generic() -> None:

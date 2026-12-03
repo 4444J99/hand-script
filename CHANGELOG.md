@@ -9,6 +9,15 @@ pull request that brought it in.
 
 ### Added
 
+- Lossless, deterministic CSV backups for the append-only practice log, with explicit
+  export and atomic, validated import commands that refuse accidental overwrites (#141).
+  An `omitted` column keeps absent `focus`/`note` apart from empty ones, imports keep the
+  `log add` key order, notes of any length restore, and a missing source or a directory
+  destination is an `error:` with exit 2 rather than a traceback. An unreadable source
+  log on export is an `error:` too, export to stdout writes bytes with no newline
+  translation, imports keep `log add`'s newline policy, and an import without
+  `--overwrite` publishes with a no-clobber hard link, so a destination created while
+  the import runs is never replaced.
 - `hand-script completion bash|zsh|fish` prints a tab-completion script to stdout,
   generated from the CLI's parser (every public subcommand and option, every
   `choices` list) and the packaged registries (script IDs, alphabet-data IDs,

@@ -2,10 +2,17 @@
 
 from __future__ import annotations
 
+import csv
+import errno
+import io
 import itertools
 import json
+import os
+import sys
+import tempfile
 import unicodedata
 from collections import defaultdict
+from contextlib import suppress
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -14,6 +21,28 @@ DAILY_MINIMUM_MINUTES = 10  # the owner's daily minimum for script copying
 # Self-assessment criteria a sitting may be scored on (see `assess.py`), each 0..MAX_SCORE.
 SCORE_CRITERIA = ("proportion", "slant", "spacing", "stroke-order", "joins")
 MAX_SCORE = 3
+
+# Scalar values are ordinary CSV cells.  The two nested values use compact JSON so
+# that commas, Unicode, and criterion names are unambiguous and round-trip exactly.
+# The order is also the key order `make_entry` writes, so an import rebuilds each
+# JSON line with the same keys in the same order as `log add`.  `omitted` names the
+# optional text fields (`focus`, `note`) that the entry did not have at all, since an
+# empty cell alone cannot tell "absent" from "empty string".
+CSV_COLUMNS = (
+    "date",
+    "script",
+    "minutes",
+    "characters",
+    "lines",
+    "focus",
+    "note",
+    "confused",
+    "scores",
+    "omitted",
+)
+_OPTIONAL_TEXT = ("focus", "note")
+# csv.field_size_limit takes a C long, which is 32-bit on Windows.
+_C_LONG = min(sys.maxsize, 2**31 - 1)
 
 
 def make_entry(
@@ -134,6 +163,9 @@ def _validate(obj: object, path: Path, n: int) -> dict:
             raise ValueError(f"{path}:{n}: {key} must be a non-negative integer")
     if not isinstance(obj["script"], str):
         raise ValueError(f"{path}:{n}: script must be a string")
+    for key in ("focus", "note"):
+        if key in obj and not isinstance(obj[key], str):
+            raise ValueError(f"{path}:{n}: {key} must be a string")
     if "confused" in obj:
         if not isinstance(obj["confused"], list):
             raise ValueError(f"{path}:{n}: confused must be a list of pairs such as 'シ/ツ'")
@@ -147,6 +179,225 @@ def _validate(obj: object, path: Path, n: int) -> dict:
         if problem:
             raise ValueError(f"{path}:{n}: {problem}")
     return obj
+
+
+def export_csv(path: Path) -> str:
+    """Return a deterministic CSV representation of a validated practice log.
+
+    ``confused`` and ``scores`` are compact JSON; an empty cell means that the
+    optional field was absent.  ``omitted`` lists, space-separated, the optional
+    text fields (``focus``, ``note``) the entry lacked.  All other cells are their
+    plain scalar values.
+    """
+    entries = read(path)
+    output = io.StringIO(newline="")
+    writer = csv.DictWriter(output, fieldnames=CSV_COLUMNS, lineterminator="\n")
+    writer.writeheader()
+    for line, entry in enumerate(entries, 1):
+        extra = set(entry) - set(CSV_COLUMNS[:-1])
+        if extra:
+            names = ", ".join(sorted(extra))
+            raise ValueError(f"{path}:{line}: unsupported field(s): {names}")
+        row = {key: entry.get(key, "") for key in CSV_COLUMNS}
+        row["omitted"] = " ".join(key for key in _OPTIONAL_TEXT if key not in entry)
+        for key in ("confused", "scores"):
+            row[key] = (
+                json.dumps(entry[key], ensure_ascii=False, separators=(",", ":"))
+                if key in entry
+                else ""
+            )
+        writer.writerow(row)
+    return output.getvalue()
+
+
+def _csv_error(row: int, column: str, message: str) -> ValueError:
+    return ValueError(f"CSV row {row}, column {column!r}: {message}")
+
+
+def _parse_csv_row(raw: dict[str, str | None], row_number: int) -> dict:
+    omitted_cell = raw["omitted"]
+    if omitted_cell is None:
+        raise _csv_error(row_number, "omitted", "missing value")
+    omitted = omitted_cell.split()
+    for name in omitted:
+        if name not in _OPTIONAL_TEXT:
+            raise _csv_error(
+                row_number, "omitted", f"may only name {' and '.join(_OPTIONAL_TEXT)}: {name!r}"
+            )
+    if len(set(omitted)) != len(omitted):
+        raise _csv_error(row_number, "omitted", "names a field more than once")
+    # Keys go in in CSV_COLUMNS order, which is the order `make_entry` writes.
+    entry: dict = {}
+    for key in ("date", "script"):
+        value = raw[key]
+        if value is None:
+            raise _csv_error(row_number, key, "missing value")
+        entry[key] = value
+    for key in ("minutes", "characters", "lines"):
+        value = raw[key]
+        try:
+            entry[key] = int(value)  # type: ignore[arg-type]
+        except (TypeError, ValueError) as e:
+            raise _csv_error(row_number, key, "must be a non-negative integer") from e
+        if entry[key] < 0:
+            raise _csv_error(row_number, key, "must be a non-negative integer")
+    for key in _OPTIONAL_TEXT:
+        value = raw[key]
+        if value is None:
+            raise _csv_error(row_number, key, "missing value")
+        if key in omitted:
+            if value != "":
+                raise _csv_error(row_number, key, "must be empty when 'omitted' names it")
+            continue
+        entry[key] = value
+    try:
+        date.fromisoformat(entry["date"])
+    except ValueError as e:
+        raise _csv_error(row_number, "date", "must be an ISO date (YYYY-MM-DD)") from e
+    for key, expected in (("confused", list), ("scores", dict)):
+        value = raw[key]
+        if value == "":
+            continue
+        try:
+            decoded = json.loads(value)  # type: ignore[arg-type]
+        except (TypeError, json.JSONDecodeError) as e:
+            raise _csv_error(row_number, key, "must be valid JSON") from e
+        if not isinstance(decoded, expected):
+            raise _csv_error(row_number, key, f"must encode a JSON {expected.__name__}")
+        if key == "confused":
+            try:
+                for pair in decoded:
+                    check_confused(pair)
+            except ValueError as e:
+                raise _csv_error(row_number, key, str(e)) from e
+        else:
+            problem = _score_problem(decoded)
+            if problem:
+                raise _csv_error(row_number, key, problem)
+        entry[key] = decoded
+    try:
+        return _validate(entry, Path("CSV"), row_number)
+    except ValueError as e:
+        message = str(e).split(": ", 1)[-1]
+        column = next((key for key in CSV_COLUMNS if key in message), "row")
+        raise _csv_error(row_number, column, message) from e
+
+
+def import_csv(source: Path, destination: Path, *, overwrite: bool = False) -> int:
+    """Atomically import CSV into a new JSONL log and return its row count."""
+    if destination.exists() and not overwrite:
+        raise FileExistsError(f"destination exists (use --overwrite): {destination}")
+    if destination.is_dir():
+        raise IsADirectoryError(errno.EISDIR, os.strerror(errno.EISDIR), str(destination))
+    stream = source.open("r", encoding="utf-8", newline="")
+    # The exporter puts no cap on note or focus length, so neither may the importer:
+    # csv's default 131072-character field limit would make long notes unrestorable.
+    # A field cannot hold more characters than the file has bytes.
+    previous_limit = csv.field_size_limit()
+    with stream:
+        try:
+            size = os.fstat(stream.fileno()).st_size
+            csv.field_size_limit(max(previous_limit, min(size + 1, _C_LONG)))
+            reader = csv.DictReader(stream, strict=True)
+            if reader.fieldnames != list(CSV_COLUMNS):
+                raise ValueError("CSV header must be exactly: " + ",".join(CSV_COLUMNS))
+            entries = []
+            for number, raw in enumerate(reader, 2):
+                if None in raw:
+                    raise _csv_error(number, "row", "has more fields than the header")
+                entries.append(_parse_csv_row(raw, number))
+        except csv.Error as e:
+            raise ValueError(f"malformed CSV near row {reader.line_num}: {e}") from e
+        finally:
+            csv.field_size_limit(previous_limit)
+
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix=f".{destination.name}.", dir=destination.parent)
+    try:
+        # Default newline policy, as in `append`, so a restored log has the same
+        # bytes as one written by `log add` on every platform.
+        with os.fdopen(fd, "w", encoding="utf-8") as output:
+            for entry in entries:
+                output.write(json.dumps(entry, ensure_ascii=False) + "\n")
+            output.flush()
+            os.fsync(output.fileno())
+        if overwrite:
+            os.replace(temporary, destination)
+        else:
+            _publish_no_clobber(Path(temporary), destination)
+    finally:
+        with suppress(FileNotFoundError):
+            os.unlink(temporary)
+    return len(entries)
+
+
+def _publish_no_clobber(temporary: Path, destination: Path) -> None:
+    """Move `temporary` to `destination` in one step that fails if it already exists.
+
+    A hard link is created atomically and raises `FileExistsError` when the name is
+    taken, so a destination created after the early existence check (for example
+    by a concurrent import) is never replaced.  The caller removes `temporary`.
+    On a filesystem without hard links, an exclusive create is used instead: still
+    no-clobber.  If that write fails, only the inode this call created is removed,
+    so a concurrent `--overwrite` that has already replaced the path is left intact.
+    """
+    try:
+        os.link(temporary, destination)
+        return
+    except FileExistsError:
+        raise FileExistsError(f"destination exists (use --overwrite): {destination}") from None
+    except OSError as e:
+        if e.errno not in _NO_HARD_LINKS:
+            raise
+    data = temporary.read_bytes()
+    try:
+        fd = os.open(destination, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        raise FileExistsError(f"destination exists (use --overwrite): {destination}") from None
+    owned = None
+    try:
+        owned = os.fstat(fd)
+        with os.fdopen(fd, "wb") as output:
+            fd = -1
+            output.write(data)
+            output.flush()
+            os.fsync(output.fileno())
+    except BaseException:
+        if fd >= 0:
+            if owned is None:
+                with suppress(OSError):
+                    owned = os.fstat(fd)
+            with suppress(OSError):
+                os.close(fd)
+        _unlink_if_same_inode(destination, owned)
+        raise
+
+
+def _unlink_if_same_inode(path: Path, owned: os.stat_result | None) -> None:
+    """Unlink `path` only when it still names the inode `owned` describes."""
+    if owned is None:
+        return
+    try:
+        current = path.stat()
+    except FileNotFoundError:
+        return
+    if (current.st_dev, current.st_ino) == (owned.st_dev, owned.st_ino):
+        with suppress(FileNotFoundError):
+            path.unlink()
+
+
+_NO_HARD_LINKS = frozenset(
+    code
+    for code in (
+        getattr(errno, "EPERM", None),
+        getattr(errno, "ENOTSUP", None),
+        getattr(errno, "EOPNOTSUPP", None),
+        getattr(errno, "EXDEV", None),
+        getattr(errno, "EMLINK", None),
+        getattr(errno, "ENOSYS", None),
+    )
+    if code is not None
+)
 
 
 def _score_problem(scores: object) -> str | None:
