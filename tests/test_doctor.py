@@ -147,3 +147,24 @@ def test_entry_point_still_runs_other_commands(capsys) -> None:
         launcher.main(["--version"])
     assert exc.value.code == 0
     assert capsys.readouterr().out.strip().startswith("hand-script ")
+
+
+def test_registry_classification_matches_shipped_data() -> None:
+    """Every shipped registry is either a named non-alphabet registry or an alphabet."""
+    for path in sorted(DATA.glob("*.json")):
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        if path.stem in doctor.REGISTRY_SCHEMAS:
+            assert doc["schema"] == doctor.REGISTRY_SCHEMAS[path.stem], path.name
+        else:
+            assert "letters" in doc and "schema" not in doc, path.name
+
+
+@pytest.mark.parametrize("registry", ["greek", "scripts", "confusables"])
+def test_emptied_registry_is_required_failure(tmp_path: Path, registry: str) -> None:
+    """A registry gutted to `{}` must fail, whatever kind of registry it is."""
+    data = tmp_path / "data"
+    shutil.copytree(DATA, data)
+    (data / f"{registry}.json").write_text("{}", encoding="utf-8")
+    checks = doctor.run(data_dir=data)
+    assert {c.name: c for c in checks}[f"registry.{registry}"].status == "FAIL"
+    assert doctor.as_json(checks)["ok"] is False

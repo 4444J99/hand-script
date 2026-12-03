@@ -52,28 +52,51 @@ def _result(name: str, required: bool, action, repair: str) -> Check:
     return Check(name, "OK", required, str(detail))
 
 
+# Every non-alphabet registry and the schema it must declare.  Classification is
+# by file name, never by the document's own contents: a damaged alphabet file
+# that lost its ``letters`` must still be validated as an alphabet.  Every
+# shipped registry not named here is an alphabet registry.
+REGISTRY_SCHEMAS: dict[str, str] = {
+    "confusables": "hand-script.confusables/1",
+    "font_licenses": "hand-script.font-licenses/1",
+    "fonts": "hand-script.fonts/1",
+    "founding_texts": "hand-script.founding-texts/1",
+    "hands": "hand-script.hands/1",
+    "inventory_standards": "hand-script.inventory-standards/1",
+    "joining": "hand-script.joining/1",
+    "languages": "hand-script.languages/1",
+    "lexical_network": "hand-script.lexical-network/1",
+    "linguistics_canon": "hand-script.linguistics-canon/1",
+    "lookalikes": "hand-script.lookalikes/1",
+    "marks": "hand-script.marks/1",
+    "marks_rendering": "hand-script.marks-rendering/1",
+    "project_manifest": "hand-script.manifest/1",
+    "reading_passages": "hand-script.reading-passages/1",
+    "script_families": "hand-script.script-families/1",
+    "scripts": "hand-script.scripts/1",
+    "study_resources": "hand-script.study-resources/1",
+    "writing_conventions": "hand-script.conventions/1",
+}
+
+
 def _validate_registry(name: str, raw: bytes) -> str:
     doc = json.loads(raw)
     if not isinstance(doc, dict):
         raise TypeError(f"top level is {type(doc).__name__}, expected object")
-    if "letters" in doc:
+    expected = REGISTRY_SCHEMAS.get(name)
+    if expected is None:
         problems = alphabet_schema.validate(doc, name)
         if problems:
             raise ValueError("; ".join(problems))
-    elif name == "scripts":
+        return f"valid alphabet registry ({len(raw):,} bytes)"
+    if doc.get("schema") != expected:
+        raise ValueError(f"schema is {doc.get('schema')!r}, not {expected}")
+    if name == "scripts":
         scripts.parse_script_catalog(doc)
     elif name == "fonts":
         problems = fonts.validate(doc)
         if problems:
             raise ValueError("; ".join(problems))
-    else:
-        # Even registries without a dedicated public parser must identify their
-        # own schema, rather than merely any hand-script schema.  The installed
-        # registry is the authority for the expected schema version.
-        shipped = resources.files("hand_script").joinpath("data", f"{name}.json")
-        expected = json.loads(shipped.read_bytes()).get("schema")
-        if doc.get("schema") != expected:
-            raise ValueError(f"schema is {doc.get('schema')!r}, not {expected}")
     return f"valid JSON registry ({len(raw):,} bytes)"
 
 
