@@ -1221,6 +1221,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `packet ID\|all` | Write weekly packet HTML | `--out DIR` (default `packets`), `--file LOG`, `--date YYYY-MM-DD` |
 | `log add ID` | Append one sitting to the practice log, optionally scored on the script's rubric | `--minutes`, `--characters`, `--lines`, `--focus`, `--note`, `--confused A/B` (repeatable), `--date`, `--score CRITERION=N` (0-3, repeatable) |
 | `log summary` | Show totals, per-script totals, and streaks | Use `log --file PATH` before `add` or `summary` |
+| `completion bash\|zsh\|fish` | Print a tab-completion script for the shell to stdout (installs nothing; see "Shell completion" below) | none |
 
 `sheets` and `packet` take alphabet-data IDs (the JSON files with a `letters`
 table: `arabic`, `armenian`, `bengali`, `cherokee`, `cyrillic`, `devanagari`,
@@ -1232,6 +1233,47 @@ table: `arabic`, `armenian`, `bengali`, `cherokee`, `cyrillic`, `devanagari`,
 not the append-only format written by `log add`. The log path for `log` and
 `packet` comes from `--file`, then `$HAND_SCRIPT_LOG`, then
 `data/practice-log.jsonl`.
+
+### Shell completion
+
+`hand-script completion bash|zsh|fish` prints a completion script to stdout and
+does nothing else: it writes no file and never edits a shell's configuration. The
+script is generated from the installed CLI's own parser and packaged registries, so
+it completes every public subcommand and option, every fixed choice (paper sizes,
+`plan --format`, `confusables --sheet`, `lookalikes --risk`, the shells), and the IDs
+the commands accept: the typology IDs of `scripts` for `glyph-sheet`,
+`check-interference`, `lookalikes` and the like, alphabet-data IDs (with `all` where
+the command takes it) for `sheets`, `workbook`, `reading` and the like, sequencing
+tracks for `--track`, canon stages for `--stage`, hands, script families and concept
+IDs. Paths, dates and numbers are left to the shell's own file completion.
+Regenerate the script after upgrading `hand-script`, since its lists are a snapshot.
+
+Try it for one session (nothing is saved; no root needed):
+
+```bash
+source <(hand-script completion bash)                # bash
+source <(hand-script completion zsh)                 # zsh, after compinit has run
+hand-script completion fish | source                 # fish
+```
+
+Install it for your user only, if you want it in every new shell:
+
+```bash
+# bash (needs the bash-completion package, which reads this folder on demand)
+mkdir -p ~/.local/share/bash-completion/completions
+hand-script completion bash > ~/.local/share/bash-completion/completions/hand-script
+
+# zsh: a folder on $fpath, then a new shell. Add `fpath=(~/.zfunc $fpath)` before
+# `compinit` in ~/.zshrc yourself if ~/.zfunc is not on $fpath already.
+mkdir -p ~/.zfunc
+hand-script completion zsh > ~/.zfunc/_hand-script
+
+# fish (read automatically from this folder)
+mkdir -p ~/.config/fish/completions
+hand-script completion fish > ~/.config/fish/completions/hand-script.fish
+```
+
+To remove it, delete the file you wrote.
 
 Given a protocol log and a renderings array in those formats, the two validator
 commands are:
