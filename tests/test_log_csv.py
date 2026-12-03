@@ -65,6 +65,8 @@ def test_empty_log_round_trip(tmp_path: Path) -> None:
         ("minutes", "1.5", "column 'minutes'"),
         ("confused", '["same/same"]', "column 'confused'"),
         ("scores", '{"slant":9}', "column 'scores'"),
+        ("omitted", "focus colour", "column 'omitted'"),
+        ("omitted", "note note", "column 'omitted'"),
     ],
 )
 def test_import_reports_precise_row_and_column(
@@ -73,7 +75,7 @@ def test_import_reports_precise_row_and_column(
     row = dict(
         zip(
             log.CSV_COLUMNS,
-            ["2026-12-01", "greek", "5", "0", "0", "", "", "", ""],
+            ["2026-12-01", "greek", "5", "0", "0", "", "", "", "", ""],
             strict=True,
         )
     )
@@ -127,3 +129,104 @@ def test_cli_exports_to_stdout_and_import_requires_explicit_output(
     assert json.loads(restored.read_text(encoding="utf-8").splitlines()[0])["note"].startswith(
         "Keep"
     )
+
+
+def test_round_trip_is_byte_identical_to_log_add(tmp_path: Path) -> None:
+    source = tmp_path / "source.jsonl"
+    write_log(source, entries())
+    backup = tmp_path / "backup.csv"
+    backup.write_text(log.export_csv(source), encoding="utf-8")
+    restored = tmp_path / "restored.jsonl"
+    log.import_csv(backup, restored)
+    assert restored.read_bytes() == source.read_bytes()
+
+
+def test_absent_focus_and_note_stay_absent(tmp_path: Path) -> None:
+    source = tmp_path / "source.jsonl"
+    lines = [
+        {"date": "2026-12-01", "script": "greek", "minutes": 5, "characters": 0, "lines": 0},
+        {
+            "date": "2026-12-02",
+            "script": "greek",
+            "minutes": 5,
+            "characters": 0,
+            "lines": 0,
+            "note": "",
+        },
+        {
+            "date": "2026-12-03",
+            "script": "greek",
+            "minutes": 5,
+            "characters": 0,
+            "lines": 0,
+            "focus": "",
+        },
+    ]
+    source.write_text(
+        "".join(json.dumps(line, ensure_ascii=False) + "\n" for line in lines), encoding="utf-8"
+    )
+    exported = log.export_csv(source)
+    rows = list(csv.DictReader(io.StringIO(exported)))
+    assert [row["omitted"] for row in rows] == ["focus note", "focus", "note"]
+    backup = tmp_path / "backup.csv"
+    backup.write_text(exported, encoding="utf-8")
+    restored = tmp_path / "restored.jsonl"
+    log.import_csv(backup, restored)
+    assert log.read(restored) == lines
+    assert restored.read_bytes() == source.read_bytes()
+
+
+def test_omitted_field_must_have_an_empty_cell(tmp_path: Path) -> None:
+    source = tmp_path / "bad.csv"
+    source.write_text(
+        ",".join(log.CSV_COLUMNS) + "\n2026-12-01,greek,5,0,0,,a note,,,note\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="CSV row 2, column 'note'"):
+        log.import_csv(source, tmp_path / "never.jsonl")
+
+
+def test_notes_longer_than_the_csv_default_field_limit_round_trip(tmp_path: Path) -> None:
+    limit = csv.field_size_limit()
+    note = "long note, " * 14_000
+    assert len(note) > limit
+    source = tmp_path / "source.jsonl"
+    log.append(source, log.make_entry(date(2026, 12, 1), "greek", 5, note=note))
+    backup = tmp_path / "backup.csv"
+    backup.write_text(log.export_csv(source), encoding="utf-8")
+    restored = tmp_path / "restored.jsonl"
+    assert log.import_csv(backup, restored) == 1
+    assert log.read(restored)[0]["note"] == note
+    assert csv.field_size_limit() == limit
+
+
+def test_cli_export_file_keeps_line_breaks_in_notes(tmp_path: Path) -> None:
+    source = tmp_path / "log.jsonl"
+    log.append(source, log.make_entry(date(2026, 12, 1), "greek", 5, note="first\nsecond"))
+    backup = tmp_path / "backup.csv"
+    assert cli.main(["log", "--file", str(source), "export", "-o", str(backup)]) == 0
+    assert b"first\nsecond" in backup.read_bytes()
+    assert b"\r" not in backup.read_bytes()
+    restored = tmp_path / "restored.jsonl"
+    assert cli.main(["log", "import", str(backup), "-o", str(restored)]) == 0
+    assert log.read(restored)[0]["note"] == "first\nsecond"
+
+
+def test_cli_reports_missing_source_and_directory_destination(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    missing = tmp_path / "nope.csv"
+    assert cli.main(["log", "import", str(missing), "-o", str(tmp_path / "x.jsonl")]) == 2
+    out = capsys.readouterr().out
+    assert out.startswith("error: ") and "nope.csv" in out
+    assert not (tmp_path / "x.jsonl").exists()
+
+    good = tmp_path / "ok.csv"
+    good.write_text(",".join(log.CSV_COLUMNS) + "\n", encoding="utf-8")
+    folder = tmp_path / "some_dir"
+    folder.mkdir()
+    assert cli.main(["log", "import", str(good), "-o", str(folder), "--overwrite"]) == 2
+    out = capsys.readouterr().out
+    assert out.startswith("error: ") and "some_dir" in out
+    assert folder.is_dir() and list(folder.iterdir()) == []
+    assert [p.name for p in tmp_path.iterdir() if p.name.startswith(".")] == []

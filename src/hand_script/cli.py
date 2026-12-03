@@ -206,13 +206,32 @@ def cmd_log_summary(args: argparse.Namespace) -> int:
 
 def cmd_log_export(args: argparse.Namespace) -> int:
     """Export the selected JSONL practice log as deterministic CSV."""
-    _write_output(log.export_csv(_log_path(args)), args.output)
+    content = log.export_csv(_log_path(args))
+    if args.output is None:
+        sys.stdout.write(content)
+        return 0
+    try:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        # newline="" keeps line breaks inside quoted note cells exactly as they are;
+        # the default text mode would turn each "\n" into "\r\n" on Windows.
+        with args.output.open("w", encoding="utf-8", newline="") as f:
+            f.write(content)
+    except OSError as e:
+        print(f"error: cannot write {args.output}: {e.strerror or e}")
+        return 2
     return 0
 
 
 def cmd_log_import(args: argparse.Namespace) -> int:
     """Import CSV to the explicitly named JSONL destination."""
-    count = log.import_csv(args.csv, args.output, overwrite=args.overwrite)
+    try:
+        count = log.import_csv(args.csv, args.output, overwrite=args.overwrite)
+    except FileExistsError:
+        raise
+    except OSError as e:
+        where = e.filename if e.filename is not None else args.output
+        print(f"error: {where}: {e.strerror or e}")
+        return 2
     print(f"imported {count} entries to {args.output}")
     return 0
 

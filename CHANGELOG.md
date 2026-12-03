@@ -11,6 +11,9 @@ pull request that brought it in.
 
 - Lossless, deterministic CSV backups for the append-only practice log, with explicit
   export and atomic, validated import commands that refuse accidental overwrites (#141).
+  An `omitted` column keeps absent `focus`/`note` apart from empty ones, imports keep the
+  `log add` key order, notes of any length restore, and a missing source or a directory
+  destination is an `error:` with exit 2 rather than a traceback.
 - A tested wheel: `tests/test_packaging.py` builds the wheel with hatchling, checks that
   every data file and licence is in it, that the `hand-script` console script is declared
   and that its version is the package's, then installs it into a fresh virtual environment

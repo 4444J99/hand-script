@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import csv
+import errno
 import io
 import itertools
 import json
 import os
+import sys
 import tempfile
 import unicodedata
 from collections import defaultdict
@@ -22,6 +24,10 @@ MAX_SCORE = 3
 
 # Scalar values are ordinary CSV cells.  The two nested values use compact JSON so
 # that commas, Unicode, and criterion names are unambiguous and round-trip exactly.
+# The order is also the key order `make_entry` writes, so an import rebuilds each
+# JSON line with the same keys in the same order as `log add`.  `omitted` names the
+# optional text fields (`focus`, `note`) that the entry did not have at all, since an
+# empty cell alone cannot tell "absent" from "empty string".
 CSV_COLUMNS = (
     "date",
     "script",
@@ -32,7 +38,11 @@ CSV_COLUMNS = (
     "note",
     "confused",
     "scores",
+    "omitted",
 )
+_OPTIONAL_TEXT = ("focus", "note")
+# csv.field_size_limit takes a C long, which is 32-bit on Windows.
+_C_LONG = min(sys.maxsize, 2**31 - 1)
 
 
 def make_entry(
@@ -175,18 +185,21 @@ def export_csv(path: Path) -> str:
     """Return a deterministic CSV representation of a validated practice log.
 
     ``confused`` and ``scores`` are compact JSON; an empty cell means that the
-    optional field was absent.  All other cells are their plain scalar values.
+    optional field was absent.  ``omitted`` lists, space-separated, the optional
+    text fields (``focus``, ``note``) the entry lacked.  All other cells are their
+    plain scalar values.
     """
     entries = read(path)
     output = io.StringIO(newline="")
     writer = csv.DictWriter(output, fieldnames=CSV_COLUMNS, lineterminator="\n")
     writer.writeheader()
     for line, entry in enumerate(entries, 1):
-        extra = set(entry) - set(CSV_COLUMNS)
+        extra = set(entry) - set(CSV_COLUMNS[:-1])
         if extra:
             names = ", ".join(sorted(extra))
             raise ValueError(f"{path}:{line}: unsupported field(s): {names}")
         row = {key: entry.get(key, "") for key in CSV_COLUMNS}
+        row["omitted"] = " ".join(key for key in _OPTIONAL_TEXT if key not in entry)
         for key in ("confused", "scores"):
             row[key] = (
                 json.dumps(entry[key], ensure_ascii=False, separators=(",", ":"))
@@ -202,8 +215,20 @@ def _csv_error(row: int, column: str, message: str) -> ValueError:
 
 
 def _parse_csv_row(raw: dict[str, str | None], row_number: int) -> dict:
+    omitted_cell = raw["omitted"]
+    if omitted_cell is None:
+        raise _csv_error(row_number, "omitted", "missing value")
+    omitted = omitted_cell.split()
+    for name in omitted:
+        if name not in _OPTIONAL_TEXT:
+            raise _csv_error(
+                row_number, "omitted", f"may only name {' and '.join(_OPTIONAL_TEXT)}: {name!r}"
+            )
+    if len(set(omitted)) != len(omitted):
+        raise _csv_error(row_number, "omitted", "names a field more than once")
+    # Keys go in in CSV_COLUMNS order, which is the order `make_entry` writes.
     entry: dict = {}
-    for key in ("date", "script", "focus", "note"):
+    for key in ("date", "script"):
         value = raw[key]
         if value is None:
             raise _csv_error(row_number, key, "missing value")
@@ -216,6 +241,15 @@ def _parse_csv_row(raw: dict[str, str | None], row_number: int) -> dict:
             raise _csv_error(row_number, key, "must be a non-negative integer") from e
         if entry[key] < 0:
             raise _csv_error(row_number, key, "must be a non-negative integer")
+    for key in _OPTIONAL_TEXT:
+        value = raw[key]
+        if value is None:
+            raise _csv_error(row_number, key, "missing value")
+        if key in omitted:
+            if value != "":
+                raise _csv_error(row_number, key, "must be empty when 'omitted' names it")
+            continue
+        entry[key] = value
     try:
         date.fromisoformat(entry["date"])
     except ValueError as e:
@@ -253,12 +287,17 @@ def import_csv(source: Path, destination: Path, *, overwrite: bool = False) -> i
     """Atomically import CSV into a new JSONL log and return its row count."""
     if destination.exists() and not overwrite:
         raise FileExistsError(f"destination exists (use --overwrite): {destination}")
-    try:
-        stream = source.open("r", encoding="utf-8", newline="")
-    except OSError:
-        raise
+    if destination.is_dir():
+        raise IsADirectoryError(errno.EISDIR, os.strerror(errno.EISDIR), str(destination))
+    stream = source.open("r", encoding="utf-8", newline="")
+    # The exporter puts no cap on note or focus length, so neither may the importer:
+    # csv's default 131072-character field limit would make long notes unrestorable.
+    # A field cannot hold more characters than the file has bytes.
+    previous_limit = csv.field_size_limit()
     with stream:
         try:
+            size = os.fstat(stream.fileno()).st_size
+            csv.field_size_limit(max(previous_limit, min(size + 1, _C_LONG)))
             reader = csv.DictReader(stream, strict=True)
             if reader.fieldnames != list(CSV_COLUMNS):
                 raise ValueError("CSV header must be exactly: " + ",".join(CSV_COLUMNS))
@@ -269,6 +308,8 @@ def import_csv(source: Path, destination: Path, *, overwrite: bool = False) -> i
                 entries.append(_parse_csv_row(raw, number))
         except csv.Error as e:
             raise ValueError(f"malformed CSV near row {reader.line_num}: {e}") from e
+        finally:
+            csv.field_size_limit(previous_limit)
 
     destination.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix=f".{destination.name}.", dir=destination.parent)

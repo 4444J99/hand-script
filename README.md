@@ -1237,10 +1237,17 @@ not the append-only format written by `log add`. The log path for `log` and
 
 `hand-script log --file LOG export -o BACKUP.csv` writes these columns, in this fixed
 order: `date`, `script`, `minutes`, `characters`, `lines`, `focus`, `note`, `confused`,
-and `scores`. Scalar fields are ordinary CSV cells. The nested `confused` list and
+`scores`, and `omitted`. Scalar fields are ordinary CSV cells. The nested `confused` list and
 `scores` object use compact JSON in their cells (for example `["シ/ツ"]` and
-`{"spacing":2}`); an empty nested cell means that optional field was absent. CSV
-quoting preserves commas, line breaks, and Unicode in notes and focus text.
+`{"spacing":2}`); an empty nested cell means that optional field was absent. An empty
+`focus` or `note` cell is the empty string; `omitted` names, space-separated, the ones the
+entry did not have at all (`focus`, `note` or `focus note`; empty for entries written by
+`log add`), and their cells must then be empty. CSV quoting preserves commas, line breaks,
+and Unicode in notes and focus text, and there is no length limit on a cell. The export
+file is written byte for byte, with no newline translation.
+
+Import writes each entry's keys in the order `log add` uses, so exporting a log written by
+`log add` and importing the CSV gives back the same bytes.
 
 Import always requires a destination, so it never falls back to the learner's default
 log: `hand-script log import BACKUP.csv -o RESTORED.jsonl`. Every row is checked by the
