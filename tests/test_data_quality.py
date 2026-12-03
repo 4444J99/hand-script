@@ -17,6 +17,8 @@ import re
 import unittest
 from pathlib import Path
 
+import pytest
+
 from hand_script import alphabet_schema as A
 from hand_script import conventions, scripts
 
@@ -350,15 +352,21 @@ if __name__ == "__main__":
     unittest.main()
 
 
-def test_schema_reports_malformed_letter_tables_without_raising():
-    malformed = (
-        {"letters": 5},
-        {"letters": None},
-        {"letters": [None]},
-        {"letters": [], "supplement": [None]},
-        {"letters": [], "supplement": [{"letters": None}]},
-    )
-    for document in malformed:
-        errors = A.validate(document, "x")
-        assert errors
-        assert any("letters" in error for error in errors)
+@pytest.mark.parametrize(
+    ("document", "expected_error"),
+    (
+        ({"letters": 5}, "x: 'letters' has the wrong type"),
+        ({"letters": None}, "x: 'letters' has the wrong type"),
+        ({"letters": "abc"}, "x: 'letters' has the wrong type"),
+        ({"letters": [None]}, "x letters[0]: must be an object"),
+        ({"letters": [], "supplement": [None]}, "x supplement[0]: must be an object"),
+        (
+            {"letters": [], "supplement": [{"letters": None}]},
+            "x supplement[0]: 'letters' has the wrong type",
+        ),
+        ({"letters": [], "supplement": "abc"}, "x: 'supplement' has the wrong type"),
+        ({"letters": [], "supplement": 5}, "x: 'supplement' has the wrong type"),
+    ),
+)
+def test_schema_reports_malformed_letter_tables_without_raising(document, expected_error):
+    assert expected_error in A.validate(document, "x")
