@@ -536,6 +536,8 @@ with a glyph no registered face draws.
 # Every sheet in one folder with a searchable index (default folder: site/, git-ignored)
 .venv/bin/hand-script site --out site
 .venv/bin/hand-script site --out site --date 2026-12-01
+.venv/bin/hand-script site --out site --zip hand-script-site.zip
+# Existing archives are preserved unless --overwrite is explicitly supplied.
 # The same, with the registered faces bundled so every page draws alike on any machine
 .venv/bin/hand-script fonts --fetch                    # once: the faces into fonts/
 .venv/bin/hand-script site --out site --fonts          # or --font-dir DIR, or $HAND_SCRIPT_FONTS
