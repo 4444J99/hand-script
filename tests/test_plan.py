@@ -138,26 +138,27 @@ def test_checkpoints_gate_the_next_script_and_report_weeks(plans):
     assert not any("hand-script report" in c for c in p.weeks[0].checkpoint)
 
 
-def test_large_active_sets_rotate_copy_days_between_weeks():
+def test_copy_day_capacity_limits_admissions():
     p = plan.build_plan(date(2026, 1, 1), track="typological-distance", cap=10)
-    active = {
-        d.script
-        for week in p.weeks[8:12]
-        for d in week.days[: plan.COPY_DAYS]
-        if d.script is not None
-    }
-    assert {p.files[sid] for sid, _ in p.weeks[8].active} <= active
+    assert p.cap == plan.COPY_DAYS
+    assert len(p.weeks[8].active) == plan.COPY_DAYS
+    assert p.after == ("ethiopic", "cherokee", "tifinagh", "kanji")
 
 
-def test_rotated_scripts_do_not_skip_letter_groups():
+def test_every_admitted_script_gets_all_letter_groups_and_a_passage():
     p = plan.build_plan(date(2026, 1, 1), track="typological-distance", cap=10)
-    copies = {
-        sid: [d.copy for week in p.weeks for d in week.days[: plan.COPY_DAYS] if d.script == sid]
-        for sid in ("arabic", "hangul", "devanagari", "hiragana")
-    }
-    for sid, actual in copies.items():
-        expected = [plan._letters_copy(sid, k, 0, 1)[0] for k in range(1, len(actual) + 1)]
-        assert actual == expected
+    names = {script.id: script.name for script in load_script_catalog().scripts}
+    for script_id, _ in p.weeks[8].active:
+        file_id = p.files[script_id]
+        actual = [d for week in p.weeks[8:12] for d in week.days[:6] if d.script == file_id]
+        assert [d.copy for d in actual[:3]] == [
+            plan._letters_copy(file_id, k, 0, 1)[0] for k in range(1, 4)
+        ]
+        sources = tuple(line["source"] for line in scripts.load(file_id)["copy_lines"])
+        assert actual[3].note.startswith(sources)
+        assert any(
+            item.startswith(f"{names[script_id]} stabilization:") for item in p.weeks[11].checkpoint
+        )
 
 
 def test_render_has_wall_chart_then_one_page_per_week(plans):

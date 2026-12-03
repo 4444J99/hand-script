@@ -253,45 +253,38 @@ def build_plan(
         trk = catalog.get_track(track)
     except KeyError as exc:
         raise PlanError(exc.args[0]) from exc
-    cap = min(cap, TRACK_CAPS.get(trk.id, cap))
+    # A script needs one copy day in every teaching week.  Admitting more active
+    # scripts than the week has copy days would silently omit letter groups and
+    # passages while their four-week stabilization clocks continued to advance.
+    cap = min(cap, TRACK_CAPS.get(trk.id, cap), COPY_DAYS)
     files = {s: f for s in trk.scripts if (f := data_file_for(s)) is not None}
     no_data = tuple(s for s in trk.scripts if s not in files and s not in BASELINE)
     baseline = tuple(s for s in trk.scripts if s in BASELINE)
     readings = reading_list(stage)
     sched, left = _schedule(trk.scripts, files, catalog, cap)
     names = {s.id: s.name for s in catalog.scripts}
-    copy_counts: dict[str, int] = {}
-    teaching_weeks: dict[str, int] = {}
-
     weeks: list[Week] = []
     for w, (introduced, active, review, held) in enumerate(sched, 1):
         wk_start = start + timedelta(weeks=w - 1)
         active_k = tuple((sid, w - began + 1) for sid, began in active)
         turn = [sid for sid, _ in active_k] or list(review)
         days: list[Day] = []
-        week_turn = (
-            sorted(turn, key=lambda sid: (copy_counts.get(sid, 0), turn.index(sid)))[:COPY_DAYS]
-            if len(turn) > COPY_DAYS
-            else turn
-        )
         for d in range(1, COPY_DAYS + 1):
             day_date = wk_start + timedelta(days=d - 1)
-            sid = week_turn[(d - 1) % len(week_turn)] if week_turn else None
+            sid = turn[(d - 1) % len(turn)] if turn else None
             copy = note = ""
             minutes = 0
             editions: list[str] = []
             if sid is not None:
-                mine = [i for i in range(COPY_DAYS) if week_turn[i % len(week_turn)] == sid]
+                mine = [i for i in range(COPY_DAYS) if turn[i % len(turn)] == sid]
                 part = mine.index(d - 1)
-                active_week = dict(active_k).get(sid)
-                k = teaching_weeks.get(sid, 0) + 1
-                if active_week is not None and k <= LETTER_WEEKS:
+                k = dict(active_k).get(sid)
+                if k is not None and k <= LETTER_WEEKS:
                     copy, note = _letters_copy(files[sid], k, part, len(mine))
                 else:
                     copy, note, ed = _passage(files[sid], (w - 1) * len(mine) + part)
                     editions.append(ed)
                 minutes = ACTIVE_MINUTES
-                copy_counts[sid] = copy_counts.get(sid, 0) + 1
             rv = review[(w + d) % len(review)] if review and active_k else None
             r_copy = r_note = ""
             if rv is not None:
@@ -311,9 +304,6 @@ def build_plan(
                     tuple(e for e in editions if e),
                 )
             )
-        for sid in week_turn:
-            if dict(active_k).get(sid) is not None:
-                teaching_weeks[sid] = teaching_weeks.get(sid, 0) + 1
         days.append(Day(wk_start + timedelta(days=6), 7, None, "", "checkpoint", 0, None, "", ""))
         week_readings = tuple(r for r in readings if r.first_week <= w <= r.last_week)
         next_intro = sched[w][0] if w < PLAN_WEEKS else ()

@@ -351,7 +351,14 @@ if __name__ == "__main__":
 
 
 def test_schema_reports_malformed_letter_tables_without_raising():
-    for letters in ([None], None):
-        errors = A.validate({"letters": letters}, "x")
+    malformed = (
+        {"letters": 5},
+        {"letters": None},
+        {"letters": [None]},
+        {"letters": [], "supplement": [None]},
+        {"letters": [], "supplement": [{"letters": None}]},
+    )
+    for document in malformed:
+        errors = A.validate(document, "x")
         assert errors
         assert any("letters" in error for error in errors)

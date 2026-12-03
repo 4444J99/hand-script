@@ -165,16 +165,24 @@ def supplements(doc: dict) -> list[dict]:
     supp = doc.get("supplement")
     if not supp:
         return []
-    return [supp] if isinstance(supp, dict) else list(supp)
+    if isinstance(supp, dict):
+        return [supp]
+    return supp if isinstance(supp, list) else []
 
 
 def letter_entries(doc: dict) -> Iterator[tuple[str, dict]]:
     """Every letter of a file, main table and supplements, with the table it is in."""
-    for letter in doc.get("letters") or []:
-        yield "letters", letter
+    letters = doc.get("letters")
+    if isinstance(letters, list):
+        for letter in letters:
+            yield "letters", letter
     for table in supplements(doc):
-        for letter in table.get("letters", []):
-            yield f"supplement '{table.get('title', '')}'", letter
+        if not isinstance(table, dict):
+            continue
+        letters = table.get("letters")
+        if isinstance(letters, list):
+            for letter in letters:
+                yield f"supplement '{table.get('title', '')}'", letter
 
 
 def _first(letter: dict, keys: tuple[str, ...]) -> str:
@@ -255,14 +263,16 @@ def validate(doc: object, file_id: str) -> list[str]:
         errors.append(f"{file_id}: 'translit_system' is empty")
     if not doc.get("letters"):
         errors.append(f"{file_id}: 'letters' is empty")
-    for i, letter in enumerate(doc.get("letters") or []):
+    letters = doc.get("letters")
+    for i, letter in enumerate(letters if isinstance(letters, list) else []):
         errors += _validate_letter(letter, f"{file_id} letters[{i}]")
     for t, table in enumerate(supplements(doc)):
         ctx = f"{file_id} supplement[{t}]"
         errors += _check_fields(
             table, {"title": str, "letters": list}, {"translit_system": str}, ctx
         )
-        for i, letter in enumerate(table.get("letters", []) if isinstance(table, dict) else []):
+        table_letters = table.get("letters") if isinstance(table, dict) else None
+        for i, letter in enumerate(table_letters if isinstance(table_letters, list) else []):
             errors += _validate_letter(letter, f"{ctx} letters[{i}]")
     notes = doc.get("notes")
     if notes is not None:
