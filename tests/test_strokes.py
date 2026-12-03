@@ -1257,13 +1257,13 @@ class ArmenianGeorgianEthiopicStrokeTests(unittest.TestCase):
 
     def test_armenian_gim_descender_runs_down_from_the_bowl(self):
         path = _letters("armenian")["գ"]["stroke_paths"][0]
-        points = [nums[-2:] for _, nums in strokes.parse(path)]
-        # The bowl ends at the top of the descender (60, 52) and the descender
-        # runs straight down from there; the bowl is not closed back to its
-        # start (that was the unfixed #119 shape).
-        self.assertEqual(points[-2], (60.0, 52.0))
-        self.assertEqual(points[-1], (60.0, 90.0))
-        self.assertNotEqual(points[0], points[-2])
+        commands = strokes.parse(path)
+        points = [nums[-2:] for _, nums in commands]
+        # The bowl closes up its right edge to its starting point; the final
+        # segment then retains the straight right-hand descender.
+        self.assertEqual(points[0], (60.0, 52.0))
+        self.assertEqual(points[-3], (60.0, 72.0))
+        self.assertEqual(points[-2:], [(60.0, 52.0), (60.0, 90.0)])
 
     def test_armenian_gim_foot_touches_the_descender(self):
         letter = _letters("armenian")["գ"]
@@ -1614,10 +1614,16 @@ class KangxiStrokeTests(unittest.TestCase):
         self.assertEqual((letters["瓦"]["strokes"], letters["瓦"]["standard_strokes"]), (5, 4))
         self.assertEqual((letters["鬼"]["strokes"], letters["鬼"]["standard_strokes"]), (10, 9))
         self.assertEqual((letters["禸"]["strokes"], letters["禸"]["standard_strokes"]), (5, 4))
+        track = letters["禸"]["stroke_paths"]
+        self.assertEqual(track[0], "M14 28 L14 94")
+        self.assertNotIn("M50 6 L48 28", track)
         minister = letters["臣"]["stroke_paths"]
-        self.assertNotIn("M50 30 L50 66", minister)
+        self.assertEqual(minister[3], "M24 66 L76 66")
         self.assertIn("M50 8 L50 30", minister)
-        self.assertIn("M50 30 L50 92", minister)
+        self.assertIn("M50 66 L50 92", minister)
+        self.assertEqual(minister[-1], "M24 30 L24 92 L76 92")
+        ghost = letters["鬼"]["stroke_paths"]
+        self.assertEqual(ghost[5], "M48 16.4 Q44 82 8 96")
         for ch in ("臼", "鼠"):
             self.assertTrue(letters[ch]["stroke_paths"][5].endswith("L80 88") or ch == "鼠")
         self.assertEqual(letters["臼"]["stroke_paths"][-1], "M20 88 L80 88")
