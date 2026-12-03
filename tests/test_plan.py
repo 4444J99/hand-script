@@ -1,5 +1,6 @@
 import io
 import json
+import sys
 from contextlib import redirect_stdout
 from datetime import date, timedelta
 from pathlib import Path
@@ -255,3 +256,30 @@ def test_cli_plan_preserves_ical_crlf_when_text_writes_translate(tmp_path: Path,
     raw = out.read_bytes()
     assert raw == expected.encode("utf-8")
     assert b"\r\r\n" not in raw
+
+
+def test_cli_plan_stdout_preserves_crlf_and_utf8_under_windows_textio(monkeypatch):
+    """Redirected Windows stdout must not translate CRLF or recode UTF-8."""
+    expected = plan.render_calendar(plan.build_plan(START), "日本語 — étude")
+    raw = io.BytesIO()
+    wrapper = io.TextIOWrapper(raw, encoding="cp1252", newline="\r\n", write_through=True)
+    monkeypatch.setattr(sys, "stdout", wrapper)
+    assert (
+        cli.main(
+            [
+                "plan",
+                "--start",
+                "2027-01-04",
+                "--format",
+                "ical",
+                "--calendar-name",
+                "日本語 — étude",
+            ]
+        )
+        == 0
+    )
+    wrapper.flush()
+    data = raw.getvalue()
+    assert data == expected.encode("utf-8")
+    assert b"\r\r\n" not in data
+    assert "日本語".encode() in data

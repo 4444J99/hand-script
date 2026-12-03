@@ -62,6 +62,16 @@ from hand_script.unicode_inspect import inspect_text
 
 def _write_output(content: str, output_path: Path | None, *, newline: str | None = None) -> None:
     if output_path is None:
+        if newline == "":
+            # Bypass text-mode translation and the locale encoding so calendar
+            # output stays RFC 5545 UTF-8 with CRLF, including on Windows stdout.
+            buffer = getattr(sys.stdout, "buffer", None)
+            if buffer is not None:
+                buffer.write(content.encode("utf-8"))
+                if not content.endswith("\n"):
+                    buffer.write(b"\n")
+                buffer.flush()
+                return
         sys.stdout.write(content)
         if not content.endswith("\n"):
             sys.stdout.write("\n")

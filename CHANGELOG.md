@@ -11,8 +11,9 @@ pull request that brought it in.
 
 - Deterministic iCalendar output for all 84 days of `hand-script plan`, with all-day
   lessons, weekly checkpoints, RFC 5545 escaping and folding, stable event UIDs, and
-  a required ``DTSTAMP`` fixed to the plan start at 00:00:00 UTC. Calendar files are
-  written without newline translation so Windows keeps the required CRLF (#143).
+  a required ``DTSTAMP`` fixed to the plan start at 00:00:00 UTC. Calendar output,
+  including redirected stdout, is written as UTF-8 without newline translation so
+  Windows keeps the required CRLF (#143).
 - A tested wheel: `tests/test_packaging.py` builds the wheel with hatchling, checks that
   every data file and licence is in it, that the `hand-script` console script is declared
   and that its version is the package's, then installs it into a fresh virtual environment
