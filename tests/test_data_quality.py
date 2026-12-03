@@ -351,7 +351,15 @@ if __name__ == "__main__":
 
 
 def test_schema_reports_malformed_letter_collections_without_crashing():
-    for letters in (None, [None]):
+    for letters in (None, 42, "abc", [None]):
         doc = {"letters": letters}
         problems = A.validate(doc, "broken")
         assert problems
+
+
+def test_schema_reports_malformed_supplements_without_crashing():
+    for supplement in ([None], {"title": "bad", "letters": None}):
+        doc = {"letters": [], "supplement": supplement}
+        problems = A.validate(doc, "broken")
+        assert any("supplement[0]" in problem for problem in problems)
+        assert list(A.letter_entries(doc)) == []

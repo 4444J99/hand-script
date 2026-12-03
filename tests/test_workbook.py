@@ -36,6 +36,10 @@ class GeometryTests(unittest.TestCase):
         a4 = workbook.workbook(scripts.load("greek"), "a4")
         self.assertIn("@page { size: 210mm 297mm;", a4)
 
+    def test_square_grid_vertical_guide_overrides_shared_zero_height(self):
+        html = workbook.workbook(scripts.load("hanzi"), "a4")
+        self.assertIn("bottom: 0; left: 50%; right: auto; border-top: 0;\n  height: auto;", html)
+
     def test_unknown_paper_rejected(self):
         with self.assertRaises(KeyError):
             workbook.workbook(scripts.load("greek"), "legal")

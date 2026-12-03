@@ -77,6 +77,8 @@ class DailyTests(unittest.TestCase):
         self.assertIn(daily.escape(p["text"]), front)
         self.assertNotIn("<script", html)
         self.assertIn(".daily .line.model{white-space:normal;overflow:visible", html)
+        self.assertIn("background:repeating-linear-gradient", html)
+        self.assertIn("transparent 1.25em", html)
 
     def test_rtl_day_sets_direction(self):
         rot = daily.rotation()

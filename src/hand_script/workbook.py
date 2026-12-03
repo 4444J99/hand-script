@@ -875,7 +875,7 @@ p {{ margin: 0; line-height: {LINE_HEIGHT}; }}
     linear-gradient(-45deg, transparent 49.5%, #ddd 49.5%, #ddd 50.5%, transparent 50.5%); }}
 .grid .cell i.mid {{ top: 50%; border-top-style: dashed; }}
 .grid .cell i.top {{ top: 0; bottom: 0; left: 50%; right: auto; border-top: 0;
-  border-left: 0.2mm dashed #9bd; }}
+  height: auto; border-left: 0.2mm dashed #9bd; }}
 .grid .cell {{ font-size: 24pt; }}
 .srcline {{ font-size: 10pt; font-weight: bold; }}
 .srcline.one {{ line-height: {SRCLINE_H}mm; white-space: nowrap; overflow: hidden;
