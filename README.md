@@ -463,6 +463,13 @@ founding-text word does (Syriac, Coptic and the kana copy lines are written with
 Hebrew, Arabic, Persian, Latin and Old English draw on vocalised copies of their passages
 (Genesis 1:1 pointed, the basmala with its harakat, canō Trōiae ...).
 
+The font check is a guarantee about the pinned font files, not about whichever locally
+installed fallback a browser happens to choose for a standalone sheet. To print the marks
+in the checked faces, first fetch them and build with `site --fonts`: that command verifies
+their SHA-256 digests, copies them beside the pages and adds each page's `@font-face` rules.
+The plain `sheets` output deliberately does not claim that an unbundled browser used the
+checked file.
+
 **Font check.** Every combination is printed in a named Noto face (first in the sheet's font
 stack) and checked in that face at the sheet's print size: Noto Serif Hebrew, Noto Naskh
 Arabic, Noto Sans Syriac, Noto Serif Devanagari, Bengali, Tamil, Thai and Tibetan, Noto Serif

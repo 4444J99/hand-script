@@ -105,8 +105,8 @@
         "edition": "Classical Armenian Bible (Grabar), ed. Yovhannēs Zōhrapean (Venice, 1805); punctuation omitted",
         "public_domain": "public-domain",
         "public_domain_note": "Fifth-century translation; the 1805 edition is long out of copyright.",
-        "text": "Եւ ասէ Աստուած եղիցի լոյս եւ եղեւ լոյս",
-        "translit": "Ew asē Astuac ełicʻi loys ew ełew loys",
+        "text": "Եւ ասաց Աստուած եղիցի լոյս եւ եղեւ լոյս",
+        "translit": "Ew asacʻ Astuac ełicʻi loys ew ełew loys",
         "translation": "And God said, Let there be light; and there was light.",
         "words": [
           {
@@ -114,8 +114,8 @@
             "g": "and"
           },
           {
-            "w": "ասէ",
-            "g": "said (literally: says)",
+            "w": "ասաց",
+            "g": "said",
             "new": true
           },
           {
@@ -377,23 +377,13 @@
         "edition": "G. W. Horner, The Coptic Version of the New Testament in the Southern Dialect (Oxford, 1911-1924), John 1:3; supralinear strokes over syllabic ⲛ and ⲙ left off",
         "public_domain": "public-domain",
         "public_domain_note": "Ancient translation; Horner's edition (1911-1924) is out of copyright.",
-        "text": "ⲛⲧⲁ ⲛⲕⲁ ⲛⲓⲙ ϣⲱⲡⲉ ⲉⲃⲟⲗ ϩⲓⲧⲟⲟⲧϥ",
-        "translit": "nta nka nim šōpe ebol hitootf",
+        "text": "ⲛⲧⲁⲡⲧⲏⲣϥ ϣⲱⲡⲉ ⲉⲃⲟⲗ ϩⲓⲧⲟⲟⲧϥ",
+        "translit": "ntaptērf šōpe ebol hitootf",
         "translation": "All things came into being through him.",
         "words": [
           {
-            "w": "ⲛⲧⲁ",
-            "g": "(it was that) ... did: second perfect",
-            "new": true
-          },
-          {
-            "w": "ⲛⲕⲁ",
-            "g": "the things (ⲛ- plural, ⲕⲁ thing)",
-            "new": true
-          },
-          {
-            "w": "ⲛⲓⲙ",
-            "g": "every, all",
+            "w": "ⲛⲧⲁⲡⲧⲏⲣϥ",
+            "g": "all of it (it was that all of it)",
             "new": true
           },
           {

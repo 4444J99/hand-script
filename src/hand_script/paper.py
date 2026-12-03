@@ -250,8 +250,31 @@ def _decls(body: str) -> dict[str, str]:
     for part in body.split(";"):
         if ":" in part:
             k, v = part.split(":", 1)
-            out[k.strip().lower()] = v.strip()
+            key = k.strip().lower()
+            value = v.strip()
+            out[key] = value
+            if key == "font":
+                # `font: inherit` (or `unset`, which inherits for fonts) resets the
+                # family as well: the parent's stack applies, not an earlier value.
+                if value.lower() in ("inherit", "unset"):
+                    out["font-family"] = "inherit"
+                    continue
+                family = _font_shorthand_family(value)
+                if family is not None:
+                    out["font-family"] = family
     return out
+
+
+def _font_shorthand_family(value: str) -> str | None:
+    """Return the family portion of a CSS ``font`` shorthand.
+
+    The family begins after the required size and optional ``/ line-height``.
+    Global and system-font keywords have no family list to expose.
+    """
+    keywords = "xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|larger|smaller"
+    size = rf"(?:{keywords}|[\d.]+(?:%|[a-zA-Z]+))"
+    match = re.search(rf"(?:^|\s){size}(?:\s*/\s*[^\s]+)?\s+(.+)$", value, re.I)
+    return match.group(1).strip() if match else None
 
 
 _Compound = tuple[str | None, frozenset[str], frozenset[str], tuple[str, ...]]
@@ -318,6 +341,22 @@ class _Rule:
         if self.compiled is None:
             self.compile()
         return any(_chain_matches(node, chain) for chain in self.compiled or ())
+
+    def specificity(self, node: _Node) -> tuple[int, int, int] | None:
+        """Highest specificity among this rule's selectors that match ``node``."""
+        if self.compiled is None:
+            self.compile()
+        matches = [chain for chain in self.compiled or () if _chain_matches(node, chain)]
+        if not matches:
+            return None
+        return max(
+            (
+                sum(len(compound[2]) for compound, _ in chain),
+                sum(len(compound[1]) + len(compound[3]) for compound, _ in chain),
+                sum(compound[0] is not None for compound, _ in chain),
+            )
+            for chain in matches
+        )
 
 
 def _chain_matches(node: _Node, chain: list[tuple[_Compound, str]]) -> bool:
@@ -431,12 +470,23 @@ def _style_tree(root: _Node, rules: list[_Rule]) -> None:
         if node.tag == "#text":
             continue
         style: dict[str, str] = {}
-        for rule in rules:
-            if rule.matches(node):
-                style.update(rule.decls)
+        priority: dict[str, tuple[tuple[int, int, int], int]] = {}
+        for order, rule in enumerate(rules):
+            specificity = rule.specificity(node)
+            if specificity is None:
+                continue
+            for prop, value in rule.decls.items():
+                candidate = (specificity, order)
+                if candidate >= priority.get(prop, ((-1, -1, -1), -1)):
+                    style[prop] = value
+                    priority[prop] = candidate
         if "font-family" in node.attrs:  # SVG presentation attribute
-            style["font-family"] = node.attrs["font-family"]
-        style.update(_decls(node.attrs.get("style", "")))
+            candidate = ((0, 0, 0), len(rules))
+            if candidate >= priority.get("font-family", ((-1, -1, -1), -1)):
+                style["font-family"] = node.attrs["font-family"]
+        inline = _decls(node.attrs.get("style", ""))
+        for prop, value in inline.items():
+            style[prop] = value
         node.style = style
         stack.extend(node.children)
 
@@ -450,7 +500,7 @@ def _walk(node: _Node):
 def _inherited(node: _Node, prop: str) -> str | None:
     cur: _Node | None = node
     while cur is not None:
-        if cur.style and prop in cur.style:
+        if cur.style and prop in cur.style and cur.style[prop].strip().lower() != "inherit":
             return cur.style[prop]
         cur = cur.parent
     return None
@@ -576,9 +626,11 @@ def audit(html: str, paper: str | Paper) -> list[str]:
         s = node.style or {}
         label = node.tag + "".join(f".{c}" for c in sorted(node.classes))
         if "font-family" in s:
-            fams = families(s["font-family"])
-            if not fams or fams[-1].lower() not in GENERIC:
-                report(f"{label}: font-family {s['font-family']!r} ends without a generic family")
+            family = _inherited(node, "font-family")
+            if family is not None:
+                fams = families(family)
+                if not fams or fams[-1].lower() not in GENERIC:
+                    report(f"{label}: font-family {family!r} ends without a generic family")
         w = _intrinsic_width(node)
         if w is not None and w > width + 0.05:
             report(f"{label}: {w:.1f}mm wide, over the {width:.1f}mm printable width")
