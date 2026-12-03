@@ -1341,6 +1341,23 @@ Run the same checks locally before changing code:
 .venv/bin/pytest
 ```
 
+CI runs those checks in the existing Python 3.11, 3.12 and 3.13 test matrix. A separate
+`glyphs` job caches the open-licence faces under a key derived from the font registries,
+fetches them from their registered pinned URLs on a cache miss, runs `hand-script glyphs`,
+and reruns `tests/test_glyphs.py`, `tests/test_marks.py` and
+`tests/test_getting_started.py`; that job fails if any test is skipped. The ordinary test
+matrix remains independent of the downloaded faces and needs no additional network access.
+
+Before a local release, the full release gate still needs a local run. Fetch the faces once
+and keep `HAND_SCRIPT_FONTS` set for both the glyph command and the face-dependent tests:
+
+```bash
+export HAND_SCRIPT_FONTS="$PWD/.cache/hand-script/fonts"
+.venv/bin/hand-script fonts --fetch
+.venv/bin/hand-script glyphs
+.venv/bin/pytest -n 0 tests/test_glyphs.py tests/test_marks.py tests/test_getting_started.py
+```
+
 `pytest` runs in parallel, one worker per core: `pyproject.toml` passes
 `-n auto --dist loadscope` to pytest-xdist (in the `dev` extra). `loadscope` keeps a
 module's test functions, and a class's methods, on one worker, so what they share is
@@ -1349,12 +1366,12 @@ costliest generation) once per test process; the two build-twice tests (`test_si
 `test_site_fonts.py`) still make their second build afresh. Run `.venv/bin/pytest -n 0`
 for one process (for `--pdb` or a single test); add `--durations=40` to see the slowest.
 
-Last verified 2026-12-02 on a 4-core machine, one interpreter (Python 3.12): the whole gate
-took 222 s of wall time, `pytest` 1324 passed, 4 skipped, 15829 subtests passed in 221 s
+Last verified 2026-12-03 on a 4-core machine, one interpreter (Python 3.11): the whole gate
+took 199 s of wall time, `pytest` 1324 passed, 3 skipped, 15830 subtests passed in 198 s
 (it was 1008 s before the cache and the workers), without the Noto faces of
 `hand-script fonts --fetch`: the two checks against the font files are skipped then, as
-are the triage suite and the getting-started guide's `fonts --fetch`, which needs the
-network. `.github/workflows/ci.yml` mirrors that matrix, but GitHub Actions
+is the triage suite. `.github/workflows/ci.yml` mirrors that matrix and also runs the
+face-backed glyph job described above, but GitHub Actions
 runners currently cannot start under the account's billing settings, so a
 pending or skipped Actions run is not verification. (History: the PR #1 CI runs
 of 2026-11-16 died at provisioning with `runner_id 0`; the repo went public
