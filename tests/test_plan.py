@@ -139,7 +139,6 @@ def test_checkpoints_gate_the_next_script_and_report_weeks(plans):
     assert not any("hand-script report" in c for c in p.weeks[0].checkpoint)
 
 
-<<<<<<< HEAD
 def test_copy_day_capacity_limits_admissions():
     p = plan.build_plan(date(2026, 1, 1), track="typological-distance", cap=10)
     assert p.cap == plan.COPY_DAYS
@@ -165,16 +164,17 @@ def test_every_admitted_script_gets_all_letter_groups_and_a_passage():
 
 def test_large_cap_rotates_copy_days_across_every_active_script():
     p = plan.build_plan(START, track="typological-distance", cap=10)
-||||||| e4eb9e1
-def test_large_cap_rotates_copy_days_across_every_active_script():
-    p = plan.build_plan(START, track="typological-distance", cap=10)
-=======
+    active = {p.files[sid] for week in p.weeks for sid, _ in week.active}
+    copied = {day.script for week in p.weeks for day in week.days if day.script}
+    assert active <= copied
+
+
 @pytest.mark.parametrize("track", TRACKS)
 @pytest.mark.parametrize("cap", [1, 2, 3, 6, 10])
 def test_copy_rotation_reaches_every_active_script(track, cap):
     """A capped rotation must not strand an introduced script without copy work."""
     p = plan.build_plan(START, track=track, cap=cap)
->>>>>>> origin/main
+
     active = {p.files[sid] for week in p.weeks for sid, _ in week.active}
     copied = {day.script for week in p.weeks for day in week.days if day.script}
     assert active <= copied

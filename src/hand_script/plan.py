@@ -290,15 +290,10 @@ def build_plan(
     readings = reading_list(stage)
     sched, left = _schedule(trk.scripts, files, catalog, cap)
     names = {s.id: s.name for s in catalog.scripts}
-<<<<<<< HEAD
-||||||| e4eb9e1
-
-=======
     copy_counts: dict[str, int] = {}
     letter_groups: dict[str, int] = {}
     delayed_letters: set[str] = set()
 
->>>>>>> origin/main
     weeks: list[Week] = []
     for w, (introduced, active, review, held) in enumerate(sched, 1):
         wk_start = start + timedelta(weeks=w - 1)

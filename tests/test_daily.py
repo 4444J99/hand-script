@@ -33,7 +33,6 @@ class DailyTests(unittest.TestCase):
         plain = next(p for p in greek if p["source"] == "Iliad 1.1 (plain)")
         self.assertIn("Achilles", plain["gloss"])
 
-<<<<<<< HEAD
     def test_long_models_are_scaled_and_plain_greek_has_a_translation(self):
         rot = daily.rotation()
         long_day = next(
@@ -52,21 +51,6 @@ class DailyTests(unittest.TestCase):
         for day in (date(2026, 3, 9), date(2026, 4, 6), date(2026, 5, 4)):
             html = daily.day_section(day, rot)
             self.assertRegex(html, r'class="line model dark"[^>]*font-size:(?:1\d|2[0-5])\.\dpt')
-
-||||||| e4eb9e1
-=======
-    def test_long_models_are_scaled_and_plain_greek_has_a_translation(self):
-        rot = daily.rotation()
-        long_day = next(
-            date(2026, 1, 1) + timedelta(days=i)
-            for i in range(400)
-            if len(daily.pick(date(2026, 1, 1) + timedelta(days=i), rot)["passage"]["text"]) > 60
-        )
-        html = daily.day_section(long_day, rot)
-        self.assertRegex(html, r'class="line model dark"[^>]*font-size:(?:1\d|20)\.\dpt')
-        greek = scripts.load("greek")
-        plain = next(c for c in greek["copy_lines"] if c["source"] == "Iliad 1.1 (plain)")
-        self.assertIn("wrath", plain["gloss"].lower())
 
     def test_full_width_hangul_models_fit_the_printable_line(self):
         rot = daily.rotation()
@@ -98,7 +82,6 @@ class DailyTests(unittest.TestCase):
                 f"{day}: {picked['script']['id']}",
             )
 
->>>>>>> origin/main
     def test_passage_advances_each_time_the_script_returns(self):
         rot = daily.rotation()
         d = date(2026, 12, 1)

@@ -9,13 +9,8 @@ back `RECALL_OFFSETS` days, so a passage returns after one, three and seven days
 
 from __future__ import annotations
 
-<<<<<<< HEAD
-import unicodedata
-||||||| e4eb9e1
-=======
 import math
 import unicodedata
->>>>>>> origin/main
 from datetime import date, timedelta
 from functools import cache
 from html import escape
@@ -148,23 +143,6 @@ def _span(text: str, script: dict | None) -> str:
 
 
 def _line_style(script: dict) -> str:
-<<<<<<< HEAD
-    text = script.get("_text", "")
-    em_width = sum(
-        0.0
-        if unicodedata.combining(ch)
-        else 1.0
-        if unicodedata.east_asian_width(ch) in {"W", "F"}
-        else 0.55
-        for ch in text
-    )
-    # The copy line is 186 mm wide.  Estimate proportional Latin-like glyphs
-    # at 0.55 em and full-width scripts at 1 em, retaining a safety margin for
-    # font metrics so nowrap/overflow cannot clip a complete passage.
-    fit_pt = 186.0 * 72 / 25.4 * 0.9 / max(1.0, em_width)
-    size = min(26.0, max(10.0, fit_pt))
-||||||| e4eb9e1
-=======
     text = script.get("_text", "")
     # Full-width glyphs occupy about one em.  Do not use the Latin average for
     # every other script: Georgian and Armenian glyphs in the registered faces
@@ -183,7 +161,7 @@ def _line_style(script: dict) -> str:
     )
     size = min(26.0, max(10.0, MODEL_WIDTH_PT * 0.95 / max(1.0, units)))
     size = math.floor(size * 10) / 10
->>>>>>> origin/main
+
     rtl = ";direction:rtl;text-align:right" if script["direction"] == "rtl" else ""
     return f' style="font-family:{escape(script["font"])};font-size:{size:.1f}pt{rtl}"'
 
