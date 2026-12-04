@@ -10,6 +10,7 @@ a learner.
 from __future__ import annotations
 
 import configparser
+import importlib.util
 import json
 import os
 import subprocess
@@ -28,6 +29,11 @@ import hand_script
 from hand_script import completion, reading
 
 ROOT = Path(__file__).resolve().parents[1]
+_spec = importlib.util.spec_from_file_location(
+    "release_candidate", ROOT / "tools" / "release_candidate.py"
+)
+release_candidate = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(release_candidate)
 PACKAGE = ROOT / "src" / "hand_script"
 DATA = PACKAGE / "data"
 
@@ -93,11 +99,7 @@ def test_wheel_contents_entry_point_and_version(wheel: Path) -> None:
         p.relative_to(PACKAGE.parent).as_posix() for p in DATA.rglob("*") if p.is_file()
     )
     assert any(f.startswith("hand_script/data/licenses/") for f in data_files)
-    missing = [f for f in data_files if f not in names]
-    assert not missing, f"data files missing from the wheel: {missing}"
-
-    modules = sorted(p.relative_to(PACKAGE.parent).as_posix() for p in PACKAGE.glob("*.py"))
-    assert not [m for m in modules if m not in names]
+    assert release_candidate.wheel_problems(wheel, ROOT) == []
 
     assert entry_points["console_scripts"]["hand-script"] == "hand_script.launcher:main"
     assert metadata["Name"] == "hand-script"
@@ -120,28 +122,11 @@ def test_wheel_builds_byte_identical(wheel: Path, tmp_path: Path) -> None:
 
 def test_sdist_contents_and_reproducibility(sdist: Path, tmp_path: Path) -> None:
     """The reproducible source archive is an allowlist of redistributable inputs."""
-    prefix = f"hand_script-{hand_script.__version__}/"
-    expected = {
-        "CHANGELOG.md",
-        ".gitignore",
-        "README.md",
-        "pyproject.toml",
-        "PKG-INFO",
-        *(p.relative_to(ROOT).as_posix() for p in PACKAGE.glob("*.py")),
-        *(p.relative_to(ROOT).as_posix() for p in DATA.rglob("*") if p.is_file()),
-    }
+    assert release_candidate.sdist_problems(sdist, hand_script.__version__, ROOT) == []
     with tarfile.open(sdist, "r:gz") as archive:
-        members = archive.getmembers()
-        assert all(member.name.startswith(prefix) for member in members)
-        files = {member.name.removeprefix(prefix) for member in members if member.isfile()}
-
-    assert files == expected, f"unexpected sdist contents: {sorted(files ^ expected)}"
+        files = {m.name.split("/", 1)[1] for m in archive.getmembers() if m.isfile()}
     assert "README.md" in files
     assert any(name.startswith("src/hand_script/data/licenses/") for name in files)
-    assert {p.relative_to(ROOT).as_posix() for p in PACKAGE.glob("*.py")} <= files
-    forbidden_parts = {"__pycache__", ".pytest_cache", ".ruff_cache", "fonts", "sheets"}
-    assert not [name for name in files if forbidden_parts & set(Path(name).parts)]
-    assert not [name for name in files if name.endswith((".log", ".jsonl", ".pyc"))]
 
     again = _build_sdist(tmp_path)
     assert again.read_bytes() == sdist.read_bytes()
