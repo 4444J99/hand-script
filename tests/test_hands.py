@@ -165,7 +165,7 @@ def test_hand_sheet_paginates_unprintable_row_count_and_labels_fallbacks() -> No
     assert letter.count('<section class="rows">') >= 3
     assert "@page { size: letter; margin: 12.7mm; }" in letter
     html = hands.hand_sheet(hand, 2)
-    assert "not copying models" in html
+    assert "never copying models" in html
     assert 'fill="#bbb"' not in html
 
 
@@ -197,7 +197,7 @@ def test_many_practice_rows_paginate_into_printable_blocks(hid: str, size: str) 
 def test_ductus_letters_are_neutral_labels_not_models() -> None:
     hand = next(h for h in hands.load_hands()["hands"] if h["id"] == "italic")
     html = hands.hand_sheet(hand, 2)
-    assert "never as copying models" in html
+    assert "never copying models" in html
     assert 'class="label"' in html
     assert f"font-family:{hand['font']}" not in html
     assert 'fill="#bbb"' not in html
@@ -220,7 +220,7 @@ def test_hand_sheet_contents_and_committed_copies() -> None:
 def test_large_row_request_is_paginated_and_fallbacks_are_not_copy_models() -> None:
     html = hands.hand_sheet(hands.get_hand("secretary"), rows=30)
     assert html.count('<section class="rows">') >= 3
-    assert "Letter labels are not copying models" in html
+    assert "neutral labels, never copying models" in html
     copy = html.split("Copy:", 1)[1]
     assert "<text " not in copy
 
@@ -229,7 +229,9 @@ def test_practice_chunks_reserve_room_for_the_heading() -> None:
     hand = hands.get_hand("modern-cursive")
     html = hands.hand_sheet(hand, rows=30)
     row_height = hands.line_offsets(hand)["descender"] + hands.ROW_GAP
-    capacity = int((hands.paper.get("a4").content_height - hands.PRACTICE_HEADING_MM) / row_height)
+    capacity = hands.rows_per_page(hand, hands.paper.get("a4"))
+    page = hands.paper.get("a4")
+    assert capacity * row_height <= page.content_height - hands.HEADING_MM
     assert capacity == 12
     assert "Practice rows 1-12</h2>" in html
     assert f'height="{capacity * row_height:g}mm"' in html

@@ -67,6 +67,15 @@ pull request that brought it in.
   on one pytest-xdist worker per core (`-n auto --dist loadscope`); no test is dropped,
   skipped or loosened (#116).
 
+### Fixed
+
+- `build_plan` and `next_step` cap active scripts at the number of weekly copy days, so a
+  seventh script is never started with no day to copy letters or a passage (#147).
+- `hand-sheet --paper letter` writes a Letter `@page` rule, paginates practice rows to the
+  page with room for the heading, and prints the letter labels and passage text as neutral
+  labels, never copying models (#147).
+- A trailing jamo after a precomposed Hangul syllable stays in that square-grid cell (#147).
+
 ## [0.1.0] - unreleased
 
 The first version. Its date is set when the owner releases it.

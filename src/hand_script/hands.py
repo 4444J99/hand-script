@@ -25,7 +25,6 @@ UNITS = ("nib widths", "x-heights")
 MEASURES = ("x_height", "ascender", "descender", "slant_deg")
 PAGE_W = 186.0  # mm of ruled width inside A4 with 12 mm margins
 ROW_GAP = 3.0  # mm between the descender line of one row and the ascender line of the next
-PRACTICE_HEADING_MM = 10.0  # h2 line box plus its top and bottom margins
 
 
 class HandError(ValueError):
@@ -189,9 +188,6 @@ def ruled_rows(
         ]
         return '<div class="page-break"></div>'.join(blocks)
     height = rows * row_h
-    page = paper.get(paper_size)
-    if height > page.content_height:
-        raise ValueError(f"{rows} rows do not fit on a {page.name} page at {hand['name']} scale")
     slant = math.tan(math.radians(hand["slant_deg"]["nominal"]))
     parts = [
         f'<svg class="hand-rows" width="{_f(PAGE_W)}mm" height="{_f(height)}mm" '
@@ -407,12 +403,10 @@ def hand_sheet(hand: dict, rows: int = 6, paper_size: str | paper.Paper = "a4") 
         f"{nib_ladder(hand)}</div>"
         f"<h2>Letter forms and ductus</h2>"
         f'<div class="sub">Strokes in writing order. Letter glyphs and passage text are '
-        f"neutral labels, "
-        f"never as copying models: ordinary font fallback may not reproduce this historical hand. "
+        f"neutral labels, never copying models: ordinary font fallback may not reproduce "
+        f"this historical hand. "
         f"Follow the cited form descriptions and ductus on the blank ruled lines. Lines: ascender "
         f"line, waistline, baseline, descender line.</div>"
-        f'<div class="sub"><b>Letter labels are not copying models.</b> Their appearance may '
-        f"fall back to an ordinary browser font; follow the cited stroke descriptions.</div>"
         f'<div class="ductus">{ductus}</div>'
         f'<section class="rows"><h2>Copy: {escape(c["source"])}</h2>'
         f'<div class="copy"><div class="sub">The passage below is a text label, not a letterform '
