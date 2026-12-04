@@ -158,7 +158,19 @@ def test_copy_wraps_into_model_rows() -> None:
     assert any(r.startswith("The droghte") for r in rows)  # verse break starts a row
 
 
+def test_hand_sheet_paginates_unprintable_row_count_and_labels_fallbacks() -> None:
+    hand = next(h for h in hands.load_hands()["hands"] if h["id"] == "italic")
+    assert hands.hand_sheet(hand, 20).count('<section class="rows">') >= 3
+    letter = hands.hand_sheet(hand, 12, paper_size="letter")
+    assert letter.count('<section class="rows">') >= 3
+    assert "@page { size: letter; margin: 12.7mm; }" in letter
+    html = hands.hand_sheet(hand, 2)
+    assert "never copying models" in html
+    assert 'fill="#bbb"' not in html
+
+
 def test_copy_rows_fit_the_ruled_width() -> None:
+
     for hid in IDS:
         h = hands.get_hand(hid)
         per_row = int((hands.PAGE_W - 10) / (hands.font_size(h) * 0.5))
@@ -185,7 +197,7 @@ def test_many_practice_rows_paginate_into_printable_blocks(hid: str, size: str) 
 def test_ductus_letters_are_neutral_labels_not_models() -> None:
     hand = next(h for h in hands.load_hands()["hands"] if h["id"] == "italic")
     html = hands.hand_sheet(hand, 2)
-    assert "never as copying models" in html
+    assert "never copying models" in html
     assert 'class="label"' in html
     assert f"font-family:{hand['font']}" not in html
     assert 'fill="#bbb"' not in html
@@ -208,9 +220,21 @@ def test_hand_sheet_contents_and_committed_copies() -> None:
 def test_large_row_request_is_paginated_and_fallbacks_are_not_copy_models() -> None:
     html = hands.hand_sheet(hands.get_hand("secretary"), rows=30)
     assert html.count('<section class="rows">') >= 3
-    assert "Letter labels are not copying models" in html
+    assert "neutral labels, never copying models" in html
     copy = html.split("Copy:", 1)[1]
     assert "<text " not in copy
+
+
+def test_practice_chunks_reserve_room_for_the_heading() -> None:
+    hand = hands.get_hand("modern-cursive")
+    html = hands.hand_sheet(hand, rows=30)
+    row_height = hands.line_offsets(hand)["descender"] + hands.ROW_GAP
+    capacity = hands.rows_per_page(hand, hands.paper.get("a4"))
+    page = hands.paper.get("a4")
+    assert capacity * row_height <= page.content_height - hands.HEADING_MM
+    assert capacity == 12
+    assert "Practice rows 1-12</h2>" in html
+    assert f'height="{capacity * row_height:g}mm"' in html
 
 
 def test_cli_hands_and_hand_sheet(capsys, tmp_path: Path) -> None:
@@ -227,6 +251,14 @@ def test_cli_hands_and_hand_sheet(capsys, tmp_path: Path) -> None:
     capsys.readouterr()
     assert main(["hand-sheet", "all", "--out", str(tmp_path), "--rows", "3"]) == 0
     assert sorted(p.name for p in tmp_path.iterdir()) == sorted(f"hand-{i}.html" for i in IDS)
+
+    assert (
+        main(["hand-sheet", "italic", "--out", str(tmp_path), "--rows", "12", "--paper", "letter"])
+        == 0
+    )
+    with pytest.raises(SystemExit, match="0"):
+        main(["hand-sheet", "--help"])
+    assert "paginated as needed" in capsys.readouterr().out
 
 
 def test_letter_paper_paginates_rows_that_only_fit_a4(tmp_path: Path) -> None:

@@ -46,6 +46,12 @@ class DailyTests(unittest.TestCase):
         plain = next(c for c in greek["copy_lines"] if c["source"] == "Iliad 1.1 (plain)")
         self.assertIn("wrath", plain["gloss"].lower())
 
+    def test_full_width_models_are_scaled_by_display_width(self):
+        rot = daily.rotation()
+        for day in (date(2026, 3, 9), date(2026, 4, 6), date(2026, 5, 4)):
+            html = daily.day_section(day, rot)
+            self.assertRegex(html, r'class="line model dark"[^>]*font-size:(?:1\d|2[0-5])\.\dpt')
+
     def test_full_width_hangul_models_fit_the_printable_line(self):
         rot = daily.rotation()
         for day in (date(2026, 3, 9), date(2026, 4, 6), date(2026, 5, 4)):

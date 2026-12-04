@@ -139,11 +139,42 @@ def test_checkpoints_gate_the_next_script_and_report_weeks(plans):
     assert not any("hand-script report" in c for c in p.weeks[0].checkpoint)
 
 
+def test_copy_day_capacity_limits_admissions():
+    p = plan.build_plan(date(2026, 1, 1), track="typological-distance", cap=10)
+    assert p.cap == plan.COPY_DAYS
+    assert len(p.weeks[8].active) == plan.COPY_DAYS
+    assert p.after == ("ethiopic", "cherokee", "tifinagh", "kanji")
+
+
+def test_every_admitted_script_gets_all_letter_groups_and_a_passage():
+    p = plan.build_plan(date(2026, 1, 1), track="typological-distance", cap=10)
+    names = {script.id: script.name for script in load_script_catalog().scripts}
+    for script_id, _ in p.weeks[8].active:
+        file_id = p.files[script_id]
+        actual = [d for week in p.weeks[8:12] for d in week.days[:6] if d.script == file_id]
+        assert [d.copy for d in actual[:3]] == [
+            plan._letters_copy(file_id, k, 0, 1)[0] for k in range(1, 4)
+        ]
+        sources = tuple(line["source"] for line in scripts.load(file_id)["copy_lines"])
+        assert actual[3].note.startswith(sources)
+        assert any(
+            item.startswith(f"{names[script_id]} stabilization:") for item in p.weeks[11].checkpoint
+        )
+
+
+def test_large_cap_rotates_copy_days_across_every_active_script():
+    p = plan.build_plan(START, track="typological-distance", cap=10)
+    active = {p.files[sid] for week in p.weeks for sid, _ in week.active}
+    copied = {day.script for week in p.weeks for day in week.days if day.script}
+    assert active <= copied
+
+
 @pytest.mark.parametrize("track", TRACKS)
 @pytest.mark.parametrize("cap", [1, 2, 3, 6, 10])
 def test_copy_rotation_reaches_every_active_script(track, cap):
     """A capped rotation must not strand an introduced script without copy work."""
     p = plan.build_plan(START, track=track, cap=cap)
+
     active = {p.files[sid] for week in p.weeks for sid, _ in week.active}
     copied = {day.script for week in p.weeks for day in week.days if day.script}
     assert active <= copied

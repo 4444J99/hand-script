@@ -161,6 +161,7 @@ def _line_style(script: dict) -> str:
     )
     size = min(26.0, max(10.0, MODEL_WIDTH_PT * 0.95 / max(1.0, units)))
     size = math.floor(size * 10) / 10
+
     rtl = ";direction:rtl;text-align:right" if script["direction"] == "rtl" else ""
     return f' style="font-family:{escape(script["font"])};font-size:{size:.1f}pt{rtl}"'
 

@@ -189,7 +189,7 @@ def next_step(
         raise ValueError("cap must be at least 1")
     catalog = load_script_catalog()
     trk = catalog.get_track(track)
-    cap = min(cap, plan.TRACK_CAPS.get(trk.id, cap))
+    cap = min(cap, plan.TRACK_CAPS.get(trk.id, cap), plan.COPY_DAYS)
     entries = [e for e in entries if date.fromisoformat(e["date"]) <= as_of]
 
     days_by: dict[str, set[date]] = {}

@@ -946,8 +946,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--rows",
         type=int,
         default=6,
-        help="blank practice rows (default 6; extra rows continue on further pages)",
+        help=(
+            "blank practice rows, paginated as needed "
+            "(default 6; extra rows continue on further pages)"
+        ),
     )
+
     _add_paper(p_hs)
     p_hs.set_defaults(fn=cmd_hand_sheet)
     s = sub.add_parser("sheets", help="write printable practice sheets (HTML)")

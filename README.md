@@ -1211,7 +1211,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `lookalikes [ID...]` | Cross-script look-alike letters among the scripts (all if none) | `--risk high\|medium\|low`, `--json` |
 | `do-not-confuse [ID...]` | Render the printable look-alike sheet (all scripts if none) | `-o/--output FILE` |
 | `hands [ID]` | List the Latin hands, or show one with pen angle, proportions and the ductus of every letter | `--json` |
-| `hand-sheet ID\|all` | Write the ruled exemplar sheet(s) for a Latin hand, drawn to its proportions | `--out DIR` (default `sheets`), `--rows N` (default 6) |
+| `hand-sheet ID\|all` | Write the ruled exemplar sheet(s) for a Latin hand, drawn to its proportions | `--out DIR` (default `sheets`), `--rows N` (default 6; paginated as needed) |
 | `rubric ID\|all` | Write the self-assessment rubric(s): criteria, levels, drawn good and poor examples, score boxes and a tally | `--out DIR` (default `sheets`), `--paper a4\|letter` |
 | `workbook [ID]` | Write the print-ready workbook (one HTML book per script and paper size) | `--all`, `--paper a4\|letter\|both` (default both), `--out DIR` (default `workbooks`) |
 | `site` | Write every sheet, workbook, daily page and reference chart into one folder with a searchable `index.html` | `--out DIR` (default `site`), `--date YYYY-MM-DD` (default today: first daily page and plan start), `--fonts` (bundle the registered faces into `OUT/fonts/` with `OFL.txt` and give every page `@font-face` rules; exit 1 naming `fonts --fetch` if a face is missing or differs), `--font-dir DIR` (default `$HAND_SCRIPT_FONTS` or `fonts/`) |

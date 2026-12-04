@@ -517,13 +517,21 @@ def _is_leading_jamo(ch: str) -> bool:
     return 0x1100 <= cp <= 0x115F or 0xA960 <= cp <= 0xA97F
 
 
-def _square_clusters(text: str) -> list[str]:
+def _is_hangul_syllable(ch: str) -> bool:
+    return 0xAC00 <= ord(ch) <= 0xD7A3
+
+
+def _graphemes(text: str) -> list[str]:
     """Visible cells, including one conjoining-jamo syllable per cell."""
     out: list[str] = []
+
     for ch in text:
         mark = unicodedata.combining(ch) or unicodedata.category(ch).startswith("M")
         joins_jamo = (
-            bool(out) and _is_jamo(ch) and _is_jamo(out[-1][-1]) and not _is_leading_jamo(ch)
+            bool(out)
+            and _is_jamo(ch)
+            and not _is_leading_jamo(ch)
+            and (_is_jamo(out[-1][-1]) or _is_hangul_syllable(out[-1][-1]))
         )
         if out and (mark or joins_jamo):
             out[-1] += ch
@@ -532,8 +540,9 @@ def _square_clusters(text: str) -> list[str]:
     return out
 
 
-# Backward-compatible private name used by existing callers and tests.
-_graphemes = _square_clusters
+def _square_clusters(text: str) -> list[str]:
+    """Compatibility name for square-grid grapheme clustering."""
+    return _graphemes(text)
 
 
 def _rule_h(kind: str) -> float:
@@ -635,7 +644,8 @@ def copy_page(script: dict, item: dict, ctx: dict, paper: Paper, index: int = 1)
     kind = ruling(script, ctx)
     if kind == "square-grid":
         n_cells = int(paper.content_width // CELL)
-        cells = _square_clusters(item["text"])
+
+        cells = _graphemes(item["text"])
         lines = ["".join(cells[i : i + n_cells]) for i in range(0, len(cells), n_cells)]
     else:
         lines = wrap_text(item["text"], copy_units(script, paper))
@@ -707,9 +717,7 @@ def recall_pages(script: dict, paper: Paper, ctx: dict) -> list[Page]:
         q = f'<p class="q" style="font-size:9pt">{escape(cue)}</p>'
         lines = len(wrap_text(item["text"], copy_units(script, paper)))
         if kind == "square-grid":
-            lines = math.ceil(
-                len(_square_clusters(item["text"])) / int(paper.content_width // CELL)
-            )
+            lines = math.ceil(len(_graphemes(item["text"])) / int(paper.content_width // CELL))
         h = qh + lines * _rule_h(kind)
         blocks.append(_block(h, q + ruled_lines(kind, lines, rtl, paper)))
     sub = "Cover the chart. Write from memory, then check against the key at the back."

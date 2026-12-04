@@ -280,7 +280,10 @@ def build_plan(
         trk = catalog.get_track(track)
     except KeyError as exc:
         raise PlanError(exc.args[0]) from exc
-    cap = min(cap, TRACK_CAPS.get(trk.id, cap))
+    # A script needs one copy day in every teaching week.  Admitting more active
+    # scripts than the week has copy days would silently omit letter groups and
+    # passages while their four-week stabilization clocks continued to advance.
+    cap = min(cap, TRACK_CAPS.get(trk.id, cap), COPY_DAYS)
     files = {s: f for s in trk.scripts if (f := data_file_for(s)) is not None}
     no_data = tuple(s for s in trk.scripts if s not in files and s not in BASELINE)
     baseline = tuple(s for s in trk.scripts if s in BASELINE)

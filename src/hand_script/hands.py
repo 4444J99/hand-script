@@ -175,6 +175,7 @@ def ruled_rows(
     but is deliberately not rendered: an unavailable specialty font must never turn an
     ordinary fallback face into a copying model. More rows than fit on one page are
     split into page-sized blocks, each its own SVG, separated by a page break.
+
     """
     off = line_offsets(hand)
     row_h = off["descender"] + ROW_GAP
@@ -384,7 +385,12 @@ def hand_sheet(hand: dict, rows: int = 6, paper_size: str | paper.Paper = "a4") 
     )
     c = hand["copy"]
     model = wrap(hand, c["text"])
-    per_page = rows_per_page(hand, paper_size)
+
+    # The named historical-hand fonts are optional local fonts. Ordinary
+    # browser fallbacks are useful for labels but must never masquerade as a
+    # copyable exemplar of a secretary, uncial, or chancery form.
+    page = paper.get(paper_size)
+    per_page = rows_per_page(hand, page)
     practice = '<div class="page-break"></div>'.join(
         f'<section class="rows"><h2>Practice rows {first + 1}-{min(first + per_page, rows)}</h2>'
         f"{ruled_rows(hand, min(per_page, rows - first), paper_size=paper_size)}</section>"
@@ -396,21 +402,24 @@ def hand_sheet(hand: dict, rows: int = 6, paper_size: str | paper.Paper = "a4") 
         f'<div class="top"><div><table class="spec">{spec}</table>{sources}</div>'
         f"{nib_ladder(hand)}</div>"
         f"<h2>Letter forms and ductus</h2>"
-        f'<div class="sub">Strokes in writing order. Letter labels are not copying models; '
-        f"they are shown in a neutral face, never as copying models, because ordinary fonts "
-        f"do not reproduce this historical hand. "
+        f'<div class="sub">Strokes in writing order. Letter glyphs and passage text are '
+        f"neutral labels, never copying models: ordinary font fallback may not reproduce "
+        f"this historical hand. "
         f"Follow the cited form descriptions and ductus on the blank ruled lines. Lines: ascender "
         f"line, waistline, baseline, descender line.</div>"
         f'<div class="ductus">{ductus}</div>'
         f'<section class="rows"><h2>Copy: {escape(c["source"])}</h2>'
-        f'<div class="copy"><div class="reference-text">{escape(c["text"])}</div>'
+        f'<div class="copy"><div class="sub">The passage below is a text label, not a letterform '
+        f"model. Use the cited exemplar and ductus above.</div>"
+        f'<div class="reference-text">{escape(c["text"])}</div>'
         f"{ruled_rows(hand, len(model), paper_size=paper_size)}"
         f'<div class="gloss">{escape(c["gloss"])}</div>'
         f'<div class="ed">{escape(c["edition"])}</div></div>'
         f"</section>{practice}"
     )
-    return (
+    html = (
         "<!doctype html>\n"
         f'<html lang="en"><head><meta charset="utf-8"><title>{escape(hand["name"])} '
         f"hand sheet</title><style>{CSS}</style></head><body>{body}</body></html>\n"
     )
+    return paper.apply(html, page)

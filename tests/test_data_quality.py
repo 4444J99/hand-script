@@ -17,6 +17,8 @@ import re
 import unittest
 from pathlib import Path
 
+import pytest
+
 from hand_script import alphabet_schema as A
 from hand_script import conventions, scripts
 
@@ -356,16 +358,21 @@ if __name__ == "__main__":
     unittest.main()
 
 
-def test_schema_reports_malformed_letter_collections_without_crashing():
-    for letters in (None, 42, "abc", [None]):
-        doc = {"letters": letters}
-        problems = A.validate(doc, "broken")
-        assert problems
-
-
-def test_schema_reports_malformed_supplements_without_crashing():
-    for supplement in ([None], {"title": "bad", "letters": None}):
-        doc = {"letters": [], "supplement": supplement}
-        problems = A.validate(doc, "broken")
-        assert any("supplement[0]" in problem for problem in problems)
-        assert list(A.letter_entries(doc)) == []
+@pytest.mark.parametrize(
+    ("document", "expected_error"),
+    (
+        ({"letters": 5}, "x: 'letters' has the wrong type"),
+        ({"letters": None}, "x: 'letters' has the wrong type"),
+        ({"letters": "abc"}, "x: 'letters' has the wrong type"),
+        ({"letters": [None]}, "x letters[0]: must be an object"),
+        ({"letters": [], "supplement": [None]}, "x supplement[0]: must be an object"),
+        (
+            {"letters": [], "supplement": [{"letters": None}]},
+            "x supplement[0]: 'letters' has the wrong type",
+        ),
+        ({"letters": [], "supplement": "abc"}, "x: 'supplement' has the wrong type"),
+        ({"letters": [], "supplement": 5}, "x: 'supplement' has the wrong type"),
+    ),
+)
+def test_schema_reports_malformed_letter_tables_without_raising(document, expected_error):
+    assert expected_error in A.validate(document, "x")

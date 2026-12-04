@@ -175,6 +175,17 @@ class StructureTests(unittest.TestCase):
             for item in data["copy_lines"]:
                 self.assertIn(escape(item["text"]), key, sid)
 
+    def test_decomposed_hangul_uses_one_grid_cell_per_syllable(self):
+        assert workbook._graphemes("ᄉᆞᄆᆞᆺ") == ["ᄉᆞ", "ᄆᆞᆺ"]
+        assert workbook._graphemes("ᄍᆞᆼᄅᆞᆯ") == ["ᄍᆞᆼ", "ᄅᆞᆯ"]
+        assert workbook._graphemes("듀ᇰ") == ["듀ᇰ"]
+        assert workbook._graphemes("ᇰ듀") == ["ᇰ", "듀"]
+        data = scripts.load("hangul")
+        item = next(line for line in data["copy_lines"] if "ᄉᆞᄆᆞᆺ" in line["text"])
+        page = workbook.copy_page(data, item, workbook.context(data), workbook.PAPERS["a4"])
+        assert "<span>ᄉᆞ</span>" in page.body
+        assert "<span>ᄆᆞᆺ</span>" in page.body
+
     def test_rendered_document(self):
         for paper in PAPERS:
             html = workbook.workbook(scripts.load("hebrew"), paper)
