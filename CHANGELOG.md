@@ -9,6 +9,12 @@ pull request that brought it in.
 
 ### Added
 
+- `tests/test_cli_docs.py` keeps the manual and the parser together: every public
+  subcommand (hidden, deprecated and alias entries excluded, as `completion.py` does) must
+  be named in README.md or docs/, and every `hand-script ...` line in a fenced shell block
+  of those files must parse with the real parser (parsed, never run). A failure names the
+  file, line and command. The first run found no drift (#186).
+
 - `AGENTS.md` (the gate, layout, data-file rules, the owner's steps, review rules and the
   changelog convention) and a one-line `CLAUDE.md` pointing to it; `tests/test_agent_docs.py`
   fails if a command in a fenced block of AGENTS.md names a `hand-script` subcommand the
