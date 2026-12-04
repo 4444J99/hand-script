@@ -24,7 +24,7 @@ def test_every_registry_script_appears_in_matrix_and_has_a_page() -> None:
     assert [p.spec.id for p in typology_atlas.profiles()] == [s.id for s in CATALOG.scripts]
     for spec, page in zip(CATALOG.scripts, pages, strict=True):
         assert f'<td class="s">{escape(spec.name)}</td>' in matrix
-        assert page.startswith(f"<h1>{escape(spec.name)}</h1>")
+        assert page.startswith(f"<h2>{escape(spec.name)}</h2>")
         for prop in typology_atlas.PROPERTIES:
             assert f'<td class="p">{prop}</td>' in page, (spec.id, prop)
     assert matrix.count('<td class="s">') == len(CATALOG.scripts)

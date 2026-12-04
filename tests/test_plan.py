@@ -210,7 +210,7 @@ def test_render_has_wall_chart_then_one_page_per_week(plans):
     assert html.count('<section class="plan') == 13
     assert html.index('class="plan wall"') < html.index('class="plan week"')
     for n in range(1, 13):
-        assert f"<h1>Week {n} - " in html
+        assert f"<h2>Week {n} - " in html
     assert "<script" not in html.lower()
     assert "Unicode code chart" in html  # exemplars are cited
     assert "Passage editions." in html or "edition" in html

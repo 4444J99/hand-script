@@ -349,8 +349,9 @@ _CSS = """
 body { font-family: Helvetica, Arial, FALLBACK_FONTS, sans-serif;
        color: #222; margin: 0; font-size: 10pt; }
 section.key { break-before: page; page-break-before: always; }
-h1 { font-size: 15pt; margin: 0 0 1mm; }
+h1, h2 { font-size: 15pt; margin: 0 0 1mm; }
 h2 { font-size: 11.5pt; margin: 3mm 0 1mm; }
+h2.title { font-size: 15pt; margin: 0 0 1mm; }
 .sub { font-size: 8.5pt; color: #666; margin-bottom: 1.5mm; }
 .status { font-size: 9pt; color: #8a2b2b; margin: 0 0 1mm; }
 .letters { font-size: 22pt; line-height: 1.35; color: #444; }
@@ -466,7 +467,7 @@ def _front(t: Today) -> str:
 def _key(t: Today) -> str:
     les = t.lesson
     parts = [
-        f"<h1>Answer key - {escape(t.day.strftime('%a %d %b %Y'))}</h1>",
+        f'<h2 class="title">Answer key - {escape(t.day.strftime("%a %d %b %Y"))}</h2>',
         f'<div class="sub">Lesson {t.done + 1 if les is not None else "-"} of {t.lessons}; '
         f"{t.done} practice day{'s' if t.done != 1 else ''} logged since "
         f"{t.start.isoformat()}.</div>",
@@ -509,6 +510,7 @@ def render_today(t: Today) -> str:
     return (
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f"<title>Today {t.day.isoformat()}</title><style>{_CSS}</style></head>"
         f"<body>{_front(t)}{_key(t)}</body></html>\n"
     )

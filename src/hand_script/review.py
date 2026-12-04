@@ -346,7 +346,7 @@ _CSS = """
 * { box-sizing: border-box; }
 body { font-family: Helvetica, Arial, FALLBACK_FONTS, sans-serif;
        color: #222; margin: 0; font-size: 10pt; }
-h1 { font-size: 15pt; margin: 0 0 1mm; }
+h1, h2 { font-size: 15pt; margin: 0 0 1mm; }
 .sub { font-size: 8.5pt; color: #666; margin-bottom: 2mm; }
 section.day, section.key { break-before: page; page-break-before: always; }
 section.day:first-of-type { break-before: auto; page-break-before: auto; }
@@ -387,7 +387,8 @@ def _prompt_html(item: Item) -> str:
     return f'<bdi dir="ltr">{escape(item.prompt)}</bdi>'
 
 
-def _day_html(d: Day, seed: int) -> str:
+def _day_html(d: Day, seed: int, first: bool = False) -> str:
+    h = "h1" if first else "h2"  # one h1 per page: the first day's title
     rows = "".join(
         f'<div class="item"><div class="n">{i}</div><div class="p">'
         f'<div class="k">{escape(_KINDS[it.kind])} &middot; {escape(it.script)}</div>'
@@ -396,7 +397,7 @@ def _day_html(d: Day, seed: int) -> str:
         for i, it in enumerate(d.items, 1)
     )
     return (
-        f'<section class="day"><h1>Review - {escape(d.day.strftime("%a %d %b %Y"))}</h1>'
+        f'<section class="day"><{h}>Review - {escape(d.day.strftime("%a %d %b %Y"))}</{h}>'
         f'<div class="sub">Write each in its box from memory (the words marked "copy it '
         'joined" are copied), then check the answer key at the back. Look-alike pairs first, '
         f"then joining, then letters. Seed {seed}.</div>{rows}</section>"
@@ -405,7 +406,7 @@ def _day_html(d: Day, seed: int) -> str:
 
 def _key_html(days: list[Day], seed: int) -> str:
     parts = [
-        '<section class="key"><h1>Answer key</h1>'
+        '<section class="key"><h2>Answer key</h2>'
         f'<div class="sub">Seed {seed}. Look-alike notes from lookalikes.json; joined forms '
         "from joining.json; letters from the alphabet data files.</div>"
     ]
@@ -424,10 +425,11 @@ def render(days: list[Day], seed: int = DEFAULT_SEED) -> str:
     """The review pack as one printable A4 HTML document: the days, then the key."""
     first, last = days[0].day.isoformat(), days[-1].day.isoformat()
     title = f"Review {first}" if first == last else f"Review {first} to {last}"
-    body = "".join(_day_html(d, seed) for d in days) + _key_html(days, seed)
+    body = "".join(_day_html(d, seed, i == 0) for i, d in enumerate(days)) + _key_html(days, seed)
     return (
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f"<title>{escape(title)}</title><style>{_CSS}</style></head>"
         f"<body>{body}</body></html>\n"
     )

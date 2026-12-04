@@ -285,7 +285,7 @@ def test_spaced_review_key_matches_its_days_item_for_item(paper_id: str) -> None
     assert paper.audit(html, paper_id) == []
     days_html, key_html = html.split('<section class="key">', 1)
     day_sections = days_html.split('<section class="day">')[1:]
-    key_days = key_html.split("<h2>")[1:]
+    key_days = key_html.split("<h2>")[2:]  # [1] is the key title
     built = review.build(start, n)
     assert len(day_sections) == len(key_days) == len(built) == n
     for d, page, key in zip(built, day_sections, key_days, strict=True):

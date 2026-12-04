@@ -179,7 +179,7 @@ def diagram(paths: list[str], label: str = "", size_mm: float = 20.0) -> str:
             f'<polygon points="{_arrow(path)}"/>'
             f'<text x="{_n(lx)}" y="{_n(ly)}">{i}</text>'
         )
-    title = f"<title>{escape(label)}: {len(paths)} strokes</title>" if label else ""
+    title = f"<title>{escape(label or 'Character')}: {len(paths)} strokes</title>"
     return (
         f'<svg class="strokes" xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 112 112" '
         f'width="{_n(size_mm)}mm" height="{_n(size_mm)}mm" role="img">{title}'

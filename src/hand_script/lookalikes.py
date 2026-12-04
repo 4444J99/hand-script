@@ -350,6 +350,7 @@ def render_do_not_confuse_sheet(
         '<html lang="en">\n'
         "<head>\n"
         '  <meta charset="utf-8">\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
         "  <title>Hand-Script Do Not Confuse Sheet</title>\n"
         f"  <style>{_SHEET_CSS}{_CONFUSE_CSS}</style>\n"
         "</head>\n"

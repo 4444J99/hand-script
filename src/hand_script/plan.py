@@ -675,7 +675,7 @@ def _week_page(wk: Week, names: dict[str, str]) -> str:
     resources = load_study_resources()
     head = ", ".join(f"{escape(names[s])} (week {k} of {STABILIZE_WEEKS})" for s, k in wk.active)
     parts = [
-        f"<h1>Week {wk.number} - {_dates(wk)}</h1>",
+        f"<h2>Week {wk.number} - {_dates(wk)}</h2>",
         f'<div class="sub">Active: {head or "none"}'
         + (
             f" &middot; Review: {escape(', '.join(names[s] for s in wk.review))}"
@@ -757,7 +757,8 @@ def _week_page(wk: Week, names: dict[str, str]) -> str:
 CSS_EXTRA = (
     "<style>"
     ".plan{page-break-after:always}.plan:last-child{page-break-after:auto}"
-    "h2{font-size:10.5pt;margin:2.5mm 0 1mm}.week h1{font-size:14pt}.week .sub{margin-bottom:2mm}"
+    "h2{font-size:10.5pt;margin:2.5mm 0 1mm}.week>h2:first-child{font-size:14pt}"
+    ".week .sub{margin-bottom:2mm}"
     "table{border-collapse:collapse;width:100%;font-size:8.5pt}"
     "th,td{border:0.2mm solid #bbb;padding:0.9mm;vertical-align:top;text-align:left}"
     "th{background:#eee}.chart td{height:15mm}"
