@@ -9,6 +9,10 @@ pull request that brought it in.
 
 ### Added
 
+- `AGENTS.md` (the gate, layout, data-file rules, the owner's steps, review rules and the
+  changelog convention) and a one-line `CLAUDE.md` pointing to it; `tests/test_agent_docs.py`
+  fails if a command in a fenced block of AGENTS.md names a `hand-script` subcommand the
+  parser lacks, or if CLAUDE.md does not point to AGENTS.md (#PR).
 - Lossless, deterministic CSV backups for the append-only practice log, with explicit
   export and atomic, validated import commands that refuse accidental overwrites (#141).
   An `omitted` column keeps absent `focus`/`note` apart from empty ones, imports keep the
