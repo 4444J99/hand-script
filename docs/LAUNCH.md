@@ -62,15 +62,16 @@ Fetch the faces once (pinned, SHA-256 checked), then build the site with them:
 
 ```bash
 .venv/bin/hand-script fonts --fetch
+rm -rf site
 .venv/bin/hand-script site --out site --fonts
 ```
 
-`site/` is now a folder of plain files. Copy it to any static host (an object store, a web
+`site/` is now a folder of plain files (the `rm -rf` clears pages an earlier build left behind, so nothing stale is copied to the host). Copy it to any static host (an object store, a web
 server's document root, a branch served by Pages); no server-side code, redirects or
 headers are needed. To keep a copy for a release as well, add `--zip`:
 
 ```bash
-.venv/bin/hand-script site --out site --fonts --zip hand-script-site.zip
+.venv/bin/hand-script site --out site --fonts --zip hand-script-site.zip --overwrite --date "$(git log -1 --format=%cs)"
 ```
 
 ## Attaching the candidate to a release
@@ -96,12 +97,12 @@ To rebuild the same folder instead of downloading it, run this from a clean chec
 
 The artifact has no source distribution and no site zip. Build both from the same commit
 as the candidate: check out the commit the artifact name gives (`COMMIT` below), then
-build the sdist as the README's "Releasing" step 3 does and the zip as in option 2.
+build the sdist as the README's "Releasing" step 3 does and the zip as in option 2; the zip takes the commit's own date so its dated pages match the candidate's.
 
 ```bash
 git checkout "$COMMIT"
 .venv/bin/python -c 'import hatchling.build; hatchling.build.build_sdist("dist")'
-.venv/bin/hand-script site --out site --fonts --zip hand-script-site.zip
+.venv/bin/hand-script site --out site --fonts --zip hand-script-site.zip --overwrite --date "$(git log -1 --format=%cs)"
 ```
 
 Put the exact release assets in one folder under their published names, and write the
