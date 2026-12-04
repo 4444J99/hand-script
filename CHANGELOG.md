@@ -19,6 +19,14 @@ pull request that brought it in.
   family-tree, hand-sheet and stroke SVGs, and one `<h1>` per document (the workbook cover,
   the first review day, today's front page, the plan and the typology atlas; later page
   titles are `<h2>`); committed `sheets/` regenerated (#191).
+- `docs/LAUNCH.md` (how the owner publishes the offline site, attaches the candidate's
+  wheel, sdist, `SHA256SUMS` and site zip to a release, what the site holds and what a
+  first visitor sees, and the owner's decisions before announcing) and
+  `.github/workflows/pages.yml` (`workflow_dispatch` only, builds the candidate with
+  `tools/release_candidate.py` and deploys the site with the official Pages actions pinned
+  by commit SHA; Pages is not enabled and it has not run). `tests/test_launch.py` checks
+  every command in the guide, its site figures against the generated site, and the
+  workflow's triggers, permissions and pins (#190).
 - `tools/release_check.py` (stdlib only): one command that exits 0 only when everything an
   agent can do for the release is done (wheel version equals `__version__`; the
   `[Unreleased]` changelog items each cite a PR, none is empty, sections in Keep a
