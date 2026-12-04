@@ -9,6 +9,13 @@ pull request that brought it in.
 
 ### Added
 
+- `tools/release_check.py` (stdlib only): one command that exits 0 only when everything an
+  agent can do for the release is done (wheel version equals `__version__`; the
+  `[Unreleased]` changelog items each cite a PR, none is empty, sections in Keep a
+  Changelog order; README "Releasing" lists the owner's steps; wheel and sdist pass the
+  packaging allowlist, now shared with `tests/test_packaging.py`; the coverage block is
+  current) and always prints the owner-only steps left, with the licence reported as
+  pending rather than as a failure. `tests/test_release_check.py` covers it (#188).
 - `tests/test_cli_docs.py` keeps the manual and the parser together: every public
   subcommand (hidden, deprecated and alias entries excluded, as `completion.py` does) must
   be named in README.md or docs/, and every `hand-script ...` line in a fenced shell block
