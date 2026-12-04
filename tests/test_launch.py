@@ -68,7 +68,12 @@ def test_guide_exists_and_readme_links_to_it():
 
 def test_every_command_is_known_and_valid():
     commands = guide_commands()
-    assert len(commands) >= 8
+    assert len(commands) >= 12
+    version = re.search(
+        r'__version__ = "([^"]+)"', (ROOT / "src" / "hand_script" / "__init__.py").read_text()
+    ).group(1)
+    wheel = f"hand_script-{version}-py3-none-any.whl"
+    sdist = f"hand_script-{version}.tar.gz"
     seen = set()
     for words in commands:
         line = shlex.join(words)
@@ -83,30 +88,60 @@ def test_every_command_is_known_and_valid():
             assert "hatchling.build.build_sdist" in words[2], line
             seen.add("sdist")
         elif words[0] == "sha256sum":
-            assert words[1:] == ["--check", "--strict", "--quiet", "candidate/SHA256SUMS"] or (
-                len(words) == 3 and words[1].startswith("dist/hand_script-")
-            ), line
+            if words[1] == "--check":
+                assert words[1:] == ["--check", "--strict", "--quiet", "SHA256SUMS"], line
+            else:
+                assert words[1:] == [wheel, sdist, "hand-script-site.zip"], line
             seen.add("sha256sum")
+        elif words[0] == "cd":
+            assert words[1] in {"candidate", "release", ".."}, line
+        elif words == ["mkdir", "release"]:
+            seen.add("mkdir")
+        elif words[:2] == ["git", "checkout"]:
+            assert words[2] == "$COMMIT", line
+        elif words[0] == "cp":
+            assert words[1:] == [
+                f"candidate/{wheel}",
+                f"dist/{sdist}",
+                "hand-script-site.zip",
+                "release/",
+            ], line
+            seen.add("cp")
         elif words[:3] == ["gh", "release", "create"]:
-            version = (ROOT / "src" / "hand_script" / "__init__.py").read_text()
-            number = re.search(r'__version__ = "([^"]+)"', version).group(1)
-            assert words[3] == f"v{number}", line
-            assert f"candidate/hand_script-{number}-py3-none-any.whl" in words, line
-            assert f"dist/hand_script-{number}.tar.gz" in words, line
+            assert words[3] == f"v{version}", line
+            assert words[4:8] == [
+                f"release/{wheel}",
+                f"release/{sdist}",
+                "release/hand-script-site.zip",
+                "release/SHA256SUMS",
+            ], line
+            assert words[8:] == ["--target", "$COMMIT"], line
             seen.add("gh release create")
         else:
             raise AssertionError(f"unknown command in LAUNCH.md: {line}")
-    assert {"fonts", "site", "release_candidate", "sdist", "sha256sum", "gh release create"} <= seen
+    assert {
+        "fonts",
+        "site",
+        "release_candidate",
+        "sdist",
+        "sha256sum",
+        "mkdir",
+        "cp",
+        "gh release create",
+    } <= seen
 
 
-def test_the_sdist_and_checksum_names_match_the_version():
-    number = re.search(
-        r'__version__ = "([^"]+)"', (ROOT / "src" / "hand_script" / "__init__.py").read_text()
-    ).group(1)
+def test_checksums_are_checked_from_the_folder_that_holds_them():
+    """`SHA256SUMS` paths are relative to its own folder, so each check follows a `cd` there."""
+    folder = None
+    checked = []
     for words in guide_commands():
-        for word in words:
-            if word.startswith("dist/hand_script-"):
-                assert word == f"dist/hand_script-{number}.tar.gz"
+        if words[0] == "cd":
+            folder = None if words[1] == ".." else words[1]
+        elif words[0] == "sha256sum" and words[1] == "--check":
+            assert folder in {"candidate", "release"}, shlex.join(words)
+            checked.append(folder)
+    assert checked == ["candidate", "release"]
 
 
 def test_the_site_build_it_describes_runs():
@@ -217,23 +252,47 @@ def test_the_workflow_runs_only_on_dispatch():
         assert not re.search(rf"^\s*{word}\s*:", text, re.M), word
 
 
+def job_block(text: str, job: str) -> str:
+    """The text of one job of the workflow (from its key to the next job)."""
+    m = re.search(rf"^  {job}:\n(.*?)(?=^  \w[\w-]*:\n|\Z)", text, re.S | re.M)
+    assert m, job
+    return m.group(1)
+
+
 def test_the_workflow_permissions_are_minimal():
-    perms = [line.strip() for line in top_level_block(workflow_text(), "permissions")]
-    assert sorted(perms) == ["contents: read", "id-token: write", "pages: write"]
-    assert "permissions:" not in re.sub(r"(?m)^permissions:", "", workflow_text())
+    text = workflow_text()
+    assert [line.strip() for line in top_level_block(text, "permissions")] == ["contents: read"]
+    # Only the deploy job may write Pages or ask for an OIDC token; the build job runs the
+    # repository's build code and gets nothing beyond read access.
+    assert "permissions:" not in job_block(text, "build")
+    deploy = job_block(text, "deploy")
+    perms = re.search(r"    permissions:\n((?:      .*\n)+)", deploy)
+    assert perms
+    assert sorted(line.strip() for line in perms.group(1).splitlines()) == [
+        "contents: read",
+        "id-token: write",
+        "pages: write",
+    ]
+    assert not re.search(r"pages: write|id-token: write", text.replace(deploy, ""))
+
+
+def test_only_the_main_branch_is_built_and_deployed():
+    text = workflow_text()
+    for job in ("build", "deploy"):
+        assert "if: github.ref == 'refs/heads/main'" in job_block(text, job), job
+
+
+def test_the_builder_is_pinned_to_one_version():
+    assert re.search(r'pip install "hatchling==\d+\.\d+\.\d+" \.', workflow_text())
 
 
 def test_every_action_is_pinned_by_full_commit_sha():
     uses = re.findall(r"^\s*-?\s*uses:\s*(\S+)", workflow_text(), re.M)
-    assert len(uses) >= 5
+    assert len(uses) >= 4
     for ref in uses:
         assert re.fullmatch(r"[\w.-]+/[\w.-]+@[0-9a-f]{40}", ref), ref
     names = {ref.split("@")[0] for ref in uses}
-    assert {
-        "actions/configure-pages",
-        "actions/upload-pages-artifact",
-        "actions/deploy-pages",
-    } <= names
+    assert {"actions/upload-pages-artifact", "actions/deploy-pages"} <= names
 
 
 def test_the_workflow_builds_like_the_release_candidate_and_deploys_the_site():
@@ -241,6 +300,7 @@ def test_the_workflow_builds_like_the_release_candidate_and_deploys_the_site():
     candidate = CANDIDATE.read_text(encoding="utf-8")
     command = "python tools/release_candidate.py --out candidate"
     assert command in text and command in candidate
+    assert "pip install" in text
     assert "sha256sum --check --strict --quiet SHA256SUMS" in text
     assert "path: candidate/site" in text
     assert "name: github-pages" in text

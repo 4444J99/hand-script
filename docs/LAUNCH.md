@@ -51,7 +51,8 @@ full commit SHA. Its permissions are `contents: read`, `pages: write` and `id-to
 4. The deploy job prints the address (`https://<owner>.github.io/<repository>/`). Open it
    and check the index loads, a filter works, and one contents page prints.
 
-The workflow's site is the candidate's: built without `--fonts`, so a visitor's machine
+It deploys only when started on `main`; a run on another branch or tag builds nothing
+public. The workflow's site is the candidate's: built without `--fonts`, so a visitor's machine
 draws Tibetan, Ethiopic, Ogham, Runic, Coptic and Tifinagh in whatever faces it has. To
 publish with the bundled faces, use option 2.
 
@@ -76,32 +77,51 @@ headers are needed. To keep a copy for a release as well, add `--zip`:
 
 Every push to `main` builds the candidate (`.github/workflows/release-candidate.yml`).
 Take it from the **Actions** tab, in the run for the commit to release: the artifact
-`hand-script-<version>-<commit sha>`. Unzip it and check it:
+`hand-script-<version>-<commit sha>`. Unzip it into an empty folder named `candidate`. It
+holds the wheel, `site/` and `SHA256SUMS`, which lists the wheel and every file of the
+site. Check it from inside that folder, because the list's paths are relative to it:
+
+```bash
+cd candidate
+sha256sum --check --strict --quiet SHA256SUMS
+cd ..
+```
+
+To rebuild the same folder instead of downloading it, run this from a clean checkout
+(`candidate` must be absent or empty, so do not also unzip the artifact into it):
 
 ```bash
 .venv/bin/python tools/release_candidate.py --out candidate
 ```
 
-builds the same folder locally from a clean checkout. It holds the wheel, `site/` and
-`SHA256SUMS`, which lists the wheel and every file of the site. Check it with:
+The artifact has no source distribution and no site zip. Build both from the same commit
+as the candidate: check out the commit the artifact name gives (`COMMIT` below), then
+build the sdist as the README's "Releasing" step 3 does and the zip as in option 2.
 
 ```bash
-sha256sum --check --strict --quiet candidate/SHA256SUMS
-```
-
-The artifact has no source distribution and no site zip. Build the sdist as the README's
-"Releasing" step 3 does, and the zip as in option 2, and give them checksums of their own:
-
-```bash
+git checkout "$COMMIT"
 .venv/bin/python -c 'import hatchling.build; hatchling.build.build_sdist("dist")'
-sha256sum dist/hand_script-0.1.0.tar.gz hand-script-site.zip > SHA256SUMS.extra
+.venv/bin/hand-script site --out site --fonts --zip hand-script-site.zip
 ```
 
-Then attach the wheel, the sdist, `SHA256SUMS` (and `SHA256SUMS.extra`) and the site zip to
-the release the owner creates:
+Put the exact release assets in one folder under their published names, and write the
+checksums there, so a recipient can check what they download:
 
 ```bash
-gh release create v0.1.0 candidate/hand_script-0.1.0-py3-none-any.whl dist/hand_script-0.1.0.tar.gz candidate/SHA256SUMS SHA256SUMS.extra hand-script-site.zip
+mkdir release
+cp candidate/hand_script-0.1.0-py3-none-any.whl dist/hand_script-0.1.0.tar.gz hand-script-site.zip release/
+cd release
+sha256sum hand_script-0.1.0-py3-none-any.whl hand_script-0.1.0.tar.gz hand-script-site.zip > SHA256SUMS
+sha256sum --check --strict --quiet SHA256SUMS
+cd ..
+```
+
+The candidate's own `SHA256SUMS` (the wheel and the site's files) stays in the workflow
+artifact; the one in `release/` lists the three files attached. Then create the release
+at the candidate's commit with those four files:
+
+```bash
+gh release create v0.1.0 release/hand_script-0.1.0-py3-none-any.whl release/hand_script-0.1.0.tar.gz release/hand-script-site.zip release/SHA256SUMS --target "$COMMIT"
 ```
 
 Tagging `v0.1.0` and creating the release are the owner's. `tools/release_check.py` says
@@ -112,7 +132,10 @@ what is still open before that.
 - [ ] **Licence.** Choose one, set the `license` field in `pyproject.toml` and add a
   `LICENSE` file. Until then the package says "owner decision pending" and the site should
   not be announced as free to copy. The bundled faces are under the SIL Open Font License
-  1.1 whatever the owner chooses; `fonts/OFL.txt` travels with them.
+  1.1 whatever the owner chooses; `fonts/OFL.txt` travels with them. The sdist's file list
+  (`[tool.hatch.build.targets.sdist]` in `pyproject.toml`, and the allowlist in
+  `tests/test_packaging.py` and `tools/release_check.py`) does not yet include a root
+  `LICENSE`; add it to all three when the file is added, so the sdist carries the licence.
 - [ ] **Name.** The repository was `chaucer` until 2026-11-15 and is `hand-script` now;
   decide the public name and the address the site will sit at.
 - [ ] **Date the changelog.** Date the version's section in `CHANGELOG.md`.
