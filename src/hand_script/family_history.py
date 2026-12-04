@@ -279,6 +279,7 @@ def tree_svg(family: Family) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{_n(width)}mm" '
         f'height="{_n(height)}mm" viewBox="0 0 {_n(width)} {_n(height)}" '
         f'role="img" aria-label="{escape(family.name)}: family tree">'
+        f"<title>{escape(family.name)}: family tree</title>"
     ]
 
     def centre(n: Node) -> tuple[float, float]:
@@ -420,6 +421,7 @@ def render(family: Family) -> str:
     return (
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f"<title>{escape(family.name)}: history</title>"
         f"<style>{_CSS}</style></head><body>{''.join(parts)}</body></html>\n"
     )

@@ -193,6 +193,7 @@ def ruled_rows(
         f'<svg class="hand-rows" width="{_f(PAGE_W)}mm" height="{_f(height)}mm" '
         f'viewBox="0 0 {_f(PAGE_W)} {_f(height)}" xmlns="http://www.w3.org/2000/svg" '
         f'role="img" aria-label="{escape(hand["name"])} guide lines">'
+        f"<title>{escape(hand['name'])} guide lines</title>"
     ]
     angle = hand.get("pen_angle_deg")
     for r in range(rows):
@@ -269,6 +270,7 @@ def nib_ladder(hand: dict) -> str:
         f'<svg class="nib-ladder" width="{_f(w)}mm" height="{_f(off["descender"])}mm" '
         f'viewBox="0 0 {_f(w)} {_f(off["descender"])}" xmlns="http://www.w3.org/2000/svg" '
         f'role="img" aria-label="nib-width ladder">'
+        "<title>nib-width ladder</title>"
     ]
     zones = (("ascender", off["ascender"]), ("x_height", off["waist"]), ("descender", off["base"]))
     for key, start in zones:
@@ -419,7 +421,9 @@ def hand_sheet(hand: dict, rows: int = 6, paper_size: str | paper.Paper = "a4") 
     )
     html = (
         "<!doctype html>\n"
-        f'<html lang="en"><head><meta charset="utf-8"><title>{escape(hand["name"])} '
+        f'<html lang="en"><head><meta charset="utf-8">'
+        f'<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f"<title>{escape(hand['name'])} "
         f"hand sheet</title><style>{CSS}</style></head><body>{body}</body></html>\n"
     )
     return paper.apply(html, page)

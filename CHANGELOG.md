@@ -9,6 +9,16 @@ pull request that brought it in.
 
 ### Added
 
+- `tests/test_page_audit.py` audits every page the site builds and the packet, report, next,
+  review and today pages with `html.parser`: `<html lang>`, a non-empty title, a viewport
+  meta, exactly one `<h1>`, heading levels that never skip down, balanced and nested tags,
+  a `<title>` in every `<svg role="img">`, `alt` on every `<img>`, unique ids, and no network
+  reference in `src`, `<link href>` or CSS `url()`/`@import`; a failure names the page, rule
+  and element. The generators it flagged are fixed: a viewport meta on every page (the sheets,
+  workbooks, packets, reports, review and today pages lacked one), titles on the ruling,
+  family-tree, hand-sheet and stroke SVGs, and one `<h1>` per document (the workbook cover,
+  the first review day, today's front page, the plan and the typology atlas; later page
+  titles are `<h2>`); committed `sheets/` regenerated (#191).
 - `tools/release_check.py` (stdlib only): one command that exits 0 only when everything an
   agent can do for the release is done (wheel version equals `__version__`; the
   `[Unreleased]` changelog items each cite a PR, none is empty, sections in Keep a

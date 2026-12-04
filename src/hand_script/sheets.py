@@ -64,7 +64,9 @@ GUIDES = '<i class="top"></i><i class="mid"></i><i class="base"></i>'
 def _page(title: str, body: str, direction: str, font: str, extra_css: str = "") -> str:
     return (
         "<!doctype html>\n"
-        f'<html lang="en"><head><meta charset="utf-8"><title>{escape(title)}</title>'
+        f'<html lang="en"><head><meta charset="utf-8">'
+        f'<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f"<title>{escape(title)}</title>"
         f"<style>{CSS}\n.cell, .line.model {{ font-family: {font}; }}{extra_css}</style></head>"
         f'<body dir="ltr">{body}</body></html>\n'
     )

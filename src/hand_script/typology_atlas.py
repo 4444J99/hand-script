@@ -570,7 +570,7 @@ def script_page_html(p: Profile) -> str:
     )
     cites = "".join(f"<li>{escape(s)}</li>" for s in p.sources)
     return (
-        f'<section class="page"><h1>{escape(p.spec.name)}</h1>'
+        f'<section class="page"><h2>{escape(p.spec.name)}</h2>'
         f'<div class="files">Alphabet data files: {escape(files)}. '
         f"{isolate_rtl(p.spec.inventory_summary)}.</div>"
         f"{_history_link(p.spec.id)}"

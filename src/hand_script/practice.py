@@ -167,6 +167,7 @@ def render_ruling_svg(
             f'viewBox="0 0 {total_w} {total_h}" '
             f'xmlns="http://www.w3.org/2000/svg" role="img" '
             f'aria-label="square-grid handwriting ruling">'
+            "<title>square-grid handwriting ruling</title>"
         ]
         if escaped_label:
             parts.append(f'<text x="0" y="9" font-size="8" fill="#666666">{escaped_label}</text>')
@@ -202,6 +203,7 @@ def render_ruling_svg(
         f'viewBox="0 0 {width} {height}" '
         f'xmlns="http://www.w3.org/2000/svg" role="img" '
         f'aria-label="{html.escape(ruling)} handwriting ruling">'
+        f"<title>{html.escape(ruling)} handwriting ruling</title>"
     ]
     if escaped_label:
         parts.append(f'<text x="2" y="9" font-size="8" fill="#666666">{escaped_label}</text>')
@@ -346,6 +348,7 @@ def render_glyph_sheet(
         '<html lang="en">\n'
         "<head>\n"
         '  <meta charset="utf-8">\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
         f"  <title>Hand-Script Glyph Sheet — {html.escape(spec.name)}</title>\n"
         f"  <style>{_SHEET_CSS}</style>\n"
         "</head>\n"
@@ -483,6 +486,7 @@ def render_practice_sheet(
         '<html lang="en">\n'
         "<head>\n"
         '  <meta charset="utf-8">\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
         "  <title>Hand-Script Canonical Passage Practice Sheet</title>\n"
         f"  <style>{_SHEET_CSS}</style>\n"
         "</head>\n"

@@ -193,6 +193,7 @@ def render_concept_sheet(
         '<html lang="en">\n'
         "<head>\n"
         '  <meta charset="utf-8">\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
         f"  <title>Hand-Script Concept Sheet — {html.escape(view.cluster.title)}</title>\n"
         f"  <style>{_SHEET_CSS}{_CONCEPT_CSS}</style>\n"
         "</head>\n"

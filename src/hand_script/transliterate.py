@@ -1232,6 +1232,7 @@ def sheet(sid: str, grade: int = PASSAGES_GRADE) -> str:
     return (
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f"<title>{escape(doc['name'])} transliteration drills</title>"
         f"<style>{_CSS}</style></head><body>{''.join(parts)}</body></html>\n"
     )

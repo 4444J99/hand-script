@@ -243,6 +243,7 @@ def render_atlas(
         '<html lang="en">\n'
         "<head>\n"
         '  <meta charset="utf-8">\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
         "  <title>Hand-Script Comparative Atlas</title>\n"
         f"  <style>{_ATLAS_CSS}</style>\n"
         "</head>\n"

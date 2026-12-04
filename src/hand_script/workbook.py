@@ -795,13 +795,13 @@ def cover_body(script: dict, paper: Paper, ctx: dict, contents: list[tuple[str, 
         f'<div class="cover-glyphs s">{escape(" ".join(_glyphs(x) for x in script["letters"][:6]))}'
         "</div>"
         f'<p class="lede">{escape(script["reason"])}</p>'
-        f'<h3>Contents</h3><table class="toc">{rows}</table>'
-        f'<h3>Printing</h3><p class="note">{escape(m.name)} ({escape(m.standard)}). Margins: '
+        f'<h2>Contents</h2><table class="toc">{rows}</table>'
+        f'<h2>Printing</h2><p class="note">{escape(m.name)} ({escape(m.standard)}). Margins: '
         f"top {m.top:g} mm, bottom {m.bottom:g} mm, inner {m.inner:g} mm, outer {m.outer:g} mm, "
         "mirrored for binding. In the print dialog choose this paper size, margins "
         "<i>Default</i>, scale 100%, and turn headers and footers off; print double-sided, "
         "flipping on the long edge, so each gloss faces its copy page.</p>"
-        f'<h3>Sources</h3><ul class="src">{src}</ul>'
+        f'<h2>Sources</h2><ul class="src">{src}</ul>'
     )
 
 
@@ -830,7 +830,7 @@ body {{ font-family: Helvetica, Arial, {paper_fonts.FALLBACK_FONTS}, sans-serif;
            box-shadow: 0 0 0 {p.outer}mm #fff; }}
 }}
 .head {{ height: {HEAD_H}mm; overflow: hidden; }}
-.head h2 {{ font-size: 13pt; margin: 0; line-height: 7mm; white-space: nowrap;
+.head h1, .head h2 {{ font-size: 13pt; margin: 0; line-height: 7mm; white-space: nowrap;
             overflow: hidden; text-overflow: ellipsis; }}
 .head .sub {{ font-size: 8pt; color: #666; line-height: 4mm; white-space: nowrap;
               overflow: hidden; text-overflow: ellipsis; }}
@@ -841,7 +841,7 @@ body {{ font-family: Helvetica, Arial, {paper_fonts.FALLBACK_FONTS}, sans-serif;
 .page.recto .folio {{ text-align: right; }}
 .page.verso .folio {{ text-align: left; }}
 .blk, .row, .tiles, .stroke {{ overflow: hidden; }}
-h3 {{ font-size: 10pt; margin: 0; padding-top: 2.5mm; line-height: 5mm; }}
+h3, .cover .body h2 {{ font-size: 10pt; margin: 0; padding-top: 2.5mm; line-height: 5mm; }}
 p {{ margin: 0; line-height: {LINE_HEIGHT}; }}
 .note {{ padding-top: 1mm; }}
 .dim {{ color: #888; }}
@@ -918,7 +918,7 @@ table.wg td {{ border-bottom: 0.2mm solid #ddd; height: 6.5mm; padding: 0 2mm 0 
 table.wg td.s {{ font-size: 13pt; width: 45%; }}
 .q {{ font-size: 9pt; padding-top: 1mm; }}
 .ans {{ line-height: {LINE_HEIGHT}; }}
-.cover .head h2 {{ font-size: 22pt; line-height: 10mm; }}
+.cover .head h1, .cover .head h2 {{ font-size: 22pt; line-height: 10mm; }}
 .cover-glyphs {{ font-size: 30pt; line-height: 16mm; height: 16mm; overflow: hidden;
                  white-space: nowrap; color: #555; }}
 .lede {{ font-size: 10pt; color: #444; padding: 2mm 0; }}
@@ -959,10 +959,11 @@ def _render_page(page: Page) -> str:
         if side == "recto"
         else f'{page.number}<span class="sec">{escape(page.section)}</span>'
     )
+    tag = "h1" if page.kind == "cover" else "h2"  # the cover title is the one h1
     return (
         f'<section class="page {page.kind} {side}" data-page="{page.number}" '
         f'data-kind="{page.kind}" data-section="{escape(page.section)}">'
-        f'<div class="head"><h2>{escape(page.title)}</h2><div class="sub">{sub}</div></div>'
+        f'<div class="head"><{tag}>{escape(page.title)}</{tag}><div class="sub">{sub}</div></div>'
         f'<div class="body">{page.body}</div>'
         f'<div class="folio">{folio}</div></section>'
     )
@@ -981,6 +982,7 @@ def workbook(script: dict, paper: str = "a4") -> str:
     return (
         "<!doctype html>\n"
         f'<html lang="en"><head><meta charset="utf-8">'
+        f'<meta name="viewport" content="width=device-width, initial-scale=1">'
         f"<title>{escape(script['name'])} workbook ({escape(p.name)})</title>"
         f"<style>{css(script, p)}</style></head>"
         f'<body data-paper="{p.id}">{"".join(_render_page(pg) for pg in pages)}</body></html>\n'

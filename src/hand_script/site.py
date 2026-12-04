@@ -817,6 +817,7 @@ def render_contents(group: Group, listed: list[Page], start: date) -> str:
     return (
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f"<title>{escape(group.name)}: contents</title>"
         f"<style>{paper.get(paper.DEFAULT).page_rule()}\n{paper.page_css(CONTENTS_CSS)}</style>"
         "</head><body>"

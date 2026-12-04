@@ -354,6 +354,7 @@ def render_report(r: Report) -> str:
     page = (
         "<!doctype html>\n"
         '<html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f"<title>Practice report {escape(r.as_of.isoformat())}</title>"
         f"<style>{_CSS}</style></head><body>{body}</body></html>\n"
     )

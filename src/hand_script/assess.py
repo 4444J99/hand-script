@@ -649,6 +649,7 @@ def rubric_sheet(script: dict) -> str:
     page = (
         "<!doctype html>\n"
         f'<html lang="en"><head><meta charset="utf-8">'
+        f'<meta name="viewport" content="width=device-width, initial-scale=1">'
         f"<title>{escape(script['name'])} self-assessment rubric</title>"
         f"<style>{_CSS}</style></head><body>{body}</body></html>\n"
     )
