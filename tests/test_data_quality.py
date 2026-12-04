@@ -328,6 +328,12 @@ class ValidatorTests(unittest.TestCase):
 
 
 class SchemaDocumentTests(unittest.TestCase):
+    def test_malformed_letter_tables_are_reported_without_crashing(self):
+        for doc in ({"letters": None}, {"letters": [None]}):
+            problems = A.validate(doc, "x")
+            self.assertTrue(problems)
+            self.assertTrue(any("letters" in problem for problem in problems))
+
     def test_schema_document_names_every_key_the_validator_knows(self):
         text = DOC.read_text(encoding="utf-8")
         keys = (

@@ -1360,7 +1360,16 @@ contains is in [`CHANGELOG.md`](CHANGELOG.md), item by item with its pull reques
    `sha256sum --check SHA256SUMS` inside. The workflow publishes, tags and releases
    nothing. The same build runs locally from a clean checkout:
    `.venv/bin/python tools/release_candidate.py --out candidate`.
-5. **The owner's steps**, which no agent takes: choose a licence (and set the
+5. **The release check.** `.venv/bin/python tools/release_check.py` (stdlib only, offline,
+   writes nothing into the checkout) exits 0 only when everything an agent can do is done:
+   `hand_script.__version__` equals the version the wheel builds; `CHANGELOG.md` has an
+   `[Unreleased]` section whose items each cite a pull request as `(#N)`, none is empty, and
+   whose sections run Added, Changed, Fixed, Removed; this section lists the owner's steps
+   below; the wheel and source distribution pass the allowlist of
+   `tests/test_packaging.py`; and the block of `docs/COVERAGE.md` is current. It always
+   ends by printing the owner's steps still open, which is the page to read before
+   releasing.
+6. **The owner's steps**, which no agent takes: choose a licence (and set the
    `license` field and a `LICENSE` file to match), date the version's section in
    `CHANGELOG.md`, tag the release commit (`v0.1.0`), and publish both artifacts.
 

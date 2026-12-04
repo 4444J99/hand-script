@@ -33,6 +33,7 @@ class DailyTests(unittest.TestCase):
         plain = next(p for p in greek if p["source"] == "Iliad 1.1 (plain)")
         self.assertIn("Achilles", plain["gloss"])
 
+<<<<<<< HEAD
     def test_long_models_are_scaled_and_plain_greek_has_a_translation(self):
         rot = daily.rotation()
         long_day = next(
@@ -52,6 +53,52 @@ class DailyTests(unittest.TestCase):
             html = daily.day_section(day, rot)
             self.assertRegex(html, r'class="line model dark"[^>]*font-size:(?:1\d|2[0-5])\.\dpt')
 
+||||||| e4eb9e1
+=======
+    def test_long_models_are_scaled_and_plain_greek_has_a_translation(self):
+        rot = daily.rotation()
+        long_day = next(
+            date(2026, 1, 1) + timedelta(days=i)
+            for i in range(400)
+            if len(daily.pick(date(2026, 1, 1) + timedelta(days=i), rot)["passage"]["text"]) > 60
+        )
+        html = daily.day_section(long_day, rot)
+        self.assertRegex(html, r'class="line model dark"[^>]*font-size:(?:1\d|20)\.\dpt')
+        greek = scripts.load("greek")
+        plain = next(c for c in greek["copy_lines"] if c["source"] == "Iliad 1.1 (plain)")
+        self.assertIn("wrath", plain["gloss"].lower())
+
+    def test_full_width_hangul_models_fit_the_printable_line(self):
+        rot = daily.rotation()
+        for day in (date(2026, 3, 9), date(2026, 4, 6), date(2026, 5, 4)):
+            picked = daily.pick(day, rot)
+            self.assertEqual(picked["script"]["id"], "hangul")
+            style = daily._line_style({**picked["script"], "_text": picked["passage"]["text"]})
+            size = float(style.split("font-size:", 1)[1].split("pt", 1)[0])
+            # Hangul syllables are full-em in the registered Noto Serif KR.
+            units = sum(not ch.isspace() for ch in picked["passage"]["text"])
+            self.assertLessEqual(size * units, daily.MODEL_WIDTH_PT * 0.95 + 0.1)
+
+    def test_georgian_and_armenian_models_fit_registered_font_measurements(self):
+        # Advances measured in em from the first available registered font stack:
+        # Noto Serif Georgian for Georgian and DejaVu Serif for Armenian.  These
+        # are independent of _line_style's character-count estimate.
+        cases = (
+            (date(2026, 1, 10), 26.46),
+            (date(2026, 2, 7), 25.92),
+            (date(2026, 2, 27), 33.37),
+        )
+        for day, measured_advance_em in cases:
+            picked = daily.pick(day)
+            style = daily._line_style({**picked["script"], "_text": picked["passage"]["text"]})
+            size = float(style.split("font-size:", 1)[1].split("pt", 1)[0])
+            self.assertLessEqual(
+                size * measured_advance_em,
+                daily.MODEL_WIDTH_PT * 0.95,
+                f"{day}: {picked['script']['id']}",
+            )
+
+>>>>>>> origin/main
     def test_passage_advances_each_time_the_script_returns(self):
         rot = daily.rotation()
         d = date(2026, 12, 1)

@@ -9,6 +9,23 @@ pull request that brought it in.
 
 ### Added
 
+- `tools/release_check.py` (stdlib only): one command that exits 0 only when everything an
+  agent can do for the release is done (wheel version equals `__version__`; the
+  `[Unreleased]` changelog items each cite a PR, none is empty, sections in Keep a
+  Changelog order; README "Releasing" lists the owner's steps; wheel and sdist pass the
+  packaging allowlist, now shared with `tests/test_packaging.py`; the coverage block is
+  current) and always prints the owner-only steps left, with the licence reported as
+  pending rather than as a failure. `tests/test_release_check.py` covers it (#188).
+- `tests/test_cli_docs.py` keeps the manual and the parser together: every public
+  subcommand (hidden, deprecated and alias entries excluded, as `completion.py` does) must
+  be named in README.md or docs/, and every `hand-script ...` line in a fenced shell block
+  of those files must parse with the real parser (parsed, never run). A failure names the
+  file, line and command. The first run found no drift (#186).
+
+- `AGENTS.md` (the gate, layout, data-file rules, the owner's steps, review rules and the
+  changelog convention) and a one-line `CLAUDE.md` pointing to it; `tests/test_agent_docs.py`
+  fails if a command in a fenced block of AGENTS.md names a `hand-script` subcommand the
+  parser lacks, or if CLAUDE.md does not point to AGENTS.md (#185).
 - Lossless, deterministic CSV backups for the append-only practice log, with explicit
   export and atomic, validated import commands that refuse accidental overwrites (#141).
   An `omitted` column keeps absent `focus`/`note` apart from empty ones, imports keep the

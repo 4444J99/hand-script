@@ -20,6 +20,7 @@ import ast
 import hashlib
 import subprocess
 import sys
+import tarfile
 import zipfile
 from datetime import date
 from email.parser import HeaderParser
@@ -97,6 +98,71 @@ def build_wheel(out: Path, root: Path = ROOT) -> Path:
     if done.returncode != 0:
         raise CandidateError(f"wheel build failed:\n{done.stderr}")
     return out / done.stdout.strip().splitlines()[-1]
+
+
+def build_sdist(out: Path, root: Path = ROOT) -> Path:
+    """Build the source distribution with hatchling's PEP 517 hook in ``root``."""
+    code = "import sys, hatchling.build; print(hatchling.build.build_sdist(sys.argv[1]))"
+    done = subprocess.run(
+        [sys.executable, "-c", code, str(out.resolve())],
+        cwd=root,
+        capture_output=True,
+        text=True,
+    )
+    if done.returncode != 0:
+        raise CandidateError(f"sdist build failed:\n{done.stderr}")
+    return out / done.stdout.strip().splitlines()[-1]
+
+
+FORBIDDEN_SDIST_PARTS = frozenset(
+    {"__pycache__", ".pytest_cache", ".ruff_cache", "fonts", "sheets"}
+)
+FORBIDDEN_SDIST_SUFFIXES = (".log", ".jsonl", ".pyc")
+
+
+def expected_sdist_files(root: Path = ROOT) -> set[str]:
+    """The sdist's allowlist: the files it must contain, and no others."""
+    package = root / "src" / "hand_script"
+    return {
+        "CHANGELOG.md",
+        ".gitignore",
+        "README.md",
+        "pyproject.toml",
+        "PKG-INFO",
+        *(p.relative_to(root).as_posix() for p in package.glob("*.py")),
+        *(p.relative_to(root).as_posix() for p in (package / "data").rglob("*") if p.is_file()),
+    }
+
+
+def sdist_problems(sdist: Path, version: str, root: Path = ROOT) -> list[str]:
+    """What is wrong with ``sdist`` against the allowlist (empty when it is right)."""
+    prefix = f"hand_script-{version}/"
+    with tarfile.open(sdist, "r:gz") as archive:
+        members = archive.getmembers()
+    problems = [f"{m.name}: outside {prefix}" for m in members if not m.name.startswith(prefix)]
+    files = {m.name.removeprefix(prefix) for m in members if m.isfile()}
+    expected = expected_sdist_files(root)
+    problems += [f"unexpected in sdist: {n}" for n in sorted(files - expected)]
+    problems += [f"missing from sdist: {n}" for n in sorted(expected - files)]
+    problems += [
+        f"generated or cached file in sdist: {n}"
+        for n in sorted(files)
+        if FORBIDDEN_SDIST_PARTS & set(Path(n).parts) or n.endswith(FORBIDDEN_SDIST_SUFFIXES)
+    ]
+    return problems
+
+
+def wheel_problems(wheel: Path, root: Path = ROOT) -> list[str]:
+    """Packaged data files and modules the wheel lacks (empty when it is right)."""
+    package = root / "src" / "hand_script"
+    with zipfile.ZipFile(wheel) as zf:
+        names = set(zf.namelist())
+    wanted = [
+        p.relative_to(package.parent).as_posix()
+        for p in [*(package / "data").rglob("*"), *package.glob("*.py")]
+        if p.is_file()
+    ]
+    return [f"missing from wheel: {n}" for n in sorted(wanted) if n not in names]
 
 
 def build_site(out: Path, day: date) -> None:

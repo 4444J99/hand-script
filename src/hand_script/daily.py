@@ -9,7 +9,13 @@ back `RECALL_OFFSETS` days, so a passage returns after one, three and seven days
 
 from __future__ import annotations
 
+<<<<<<< HEAD
 import unicodedata
+||||||| e4eb9e1
+=======
+import math
+import unicodedata
+>>>>>>> origin/main
 from datetime import date, timedelta
 from functools import cache
 from html import escape
@@ -22,6 +28,7 @@ RECALL_OFFSETS = (1, 3, 7)
 COPY_LINES = 4  # blank ruled lines under the model and ghost lines
 MAX_DAYS = 366
 NO_TRANSLIT = "(no transliteration recorded for this line)"
+MODEL_WIDTH_PT = 186 / 25.4 * 72
 
 # Each recall kind: (prompt template, which passage field is the cue, which is the answer).
 RECALL_KINDS = (
@@ -141,6 +148,7 @@ def _span(text: str, script: dict | None) -> str:
 
 
 def _line_style(script: dict) -> str:
+<<<<<<< HEAD
     text = script.get("_text", "")
     em_width = sum(
         0.0
@@ -155,6 +163,27 @@ def _line_style(script: dict) -> str:
     # font metrics so nowrap/overflow cannot clip a complete passage.
     fit_pt = 186.0 * 72 / 25.4 * 0.9 / max(1.0, em_width)
     size = min(26.0, max(10.0, fit_pt))
+||||||| e4eb9e1
+=======
+    text = script.get("_text", "")
+    # Full-width glyphs occupy about one em.  Do not use the Latin average for
+    # every other script: Georgian and Armenian glyphs in the registered faces
+    # are substantially wider and that estimate clipped real bundled passages.
+    # 0.75 em is a deliberately conservative cross-script advance; spaces are
+    # narrower and combining marks have no independent advance.
+    units = sum(
+        0.0
+        if unicodedata.combining(ch)
+        else 0.35
+        if ch.isspace()
+        else 1.0
+        if unicodedata.east_asian_width(ch) in "WF"
+        else 0.75
+        for ch in text
+    )
+    size = min(26.0, max(10.0, MODEL_WIDTH_PT * 0.95 / max(1.0, units)))
+    size = math.floor(size * 10) / 10
+>>>>>>> origin/main
     rtl = ";direction:rtl;text-align:right" if script["direction"] == "rtl" else ""
     return f' style="font-family:{escape(script["font"])};font-size:{size:.1f}pt{rtl}"'
 

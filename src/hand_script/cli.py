@@ -942,9 +942,20 @@ def build_parser() -> argparse.ArgumentParser:
     p_hs = sub.add_parser("hand-sheet", help="ruled exemplar sheet(s) for a Latin hand (HTML)")
     p_hs.add_argument("hand", help="hand id or 'all'")
     p_hs.add_argument("--out", default="sheets")
+<<<<<<< HEAD
     p_hs.add_argument(
         "--rows", type=int, default=6, help="blank practice rows, paginated as needed (default 6)"
     )
+||||||| e4eb9e1
+    p_hs.add_argument("--rows", type=int, default=6, help="blank practice rows (default 6)")
+=======
+    p_hs.add_argument(
+        "--rows",
+        type=int,
+        default=6,
+        help="blank practice rows (default 6; extra rows continue on further pages)",
+    )
+>>>>>>> origin/main
     _add_paper(p_hs)
     p_hs.set_defaults(fn=cmd_hand_sheet)
     s = sub.add_parser("sheets", help="write printable practice sheets (HTML)")

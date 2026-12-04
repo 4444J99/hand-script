@@ -342,21 +342,21 @@ class _Rule:
             self.compile()
         return any(_chain_matches(node, chain) for chain in self.compiled or ())
 
-    def specificity(self, node: _Node) -> tuple[int, int, int] | None:
-        """Highest specificity among this rule's selectors that match ``node``."""
+    def specificity(self, node: _Node) -> tuple[int, int, int]:
+        """Highest CSS specificity among this rule's selectors matching ``node``."""
         if self.compiled is None:
             self.compile()
-        matches = [chain for chain in self.compiled or () if _chain_matches(node, chain)]
-        if not matches:
-            return None
-        return max(
-            (
-                sum(len(compound[2]) for compound, _ in chain),
-                sum(len(compound[1]) + len(compound[3]) for compound, _ in chain),
-                sum(compound[0] is not None for compound, _ in chain),
-            )
-            for chain in matches
-        )
+        vals = []
+        for chain in self.compiled or ():
+            if _chain_matches(node, chain):
+                vals.append(
+                    (
+                        sum(len(c[0][2]) for c in chain),
+                        sum(len(c[0][1]) + len(c[0][3]) for c in chain),
+                        sum(c[0][0] is not None for c in chain),
+                    )
+                )
+        return max(vals, default=(-1, -1, -1))
 
 
 def _chain_matches(node: _Node, chain: list[tuple[_Compound, str]]) -> bool:
@@ -469,17 +469,16 @@ def _style_tree(root: _Node, rules: list[_Rule]) -> None:
         node = stack.pop()
         if node.tag == "#text":
             continue
-        style: dict[str, str] = {}
-        priority: dict[str, tuple[tuple[int, int, int], int]] = {}
+        chosen: dict[str, tuple[tuple[int, int, int], int, str]] = {}
         for order, rule in enumerate(rules):
-            specificity = rule.specificity(node)
-            if specificity is None:
-                continue
-            for prop, value in rule.decls.items():
-                candidate = (specificity, order)
-                if candidate >= priority.get(prop, ((-1, -1, -1), -1)):
-                    style[prop] = value
-                    priority[prop] = candidate
+            if rule.matches(node):
+                spec = rule.specificity(node)
+                for prop, value in rule.decls.items():
+                    candidate = (spec, order, value)
+                    if prop not in chosen or candidate[:2] >= chosen[prop][:2]:
+                        chosen[prop] = candidate
+        style = {prop: value for prop, (_spec, _order, value) in chosen.items()}
+        priority = {prop: (spec, order) for prop, (spec, order, _value) in chosen.items()}
         if "font-family" in node.attrs:  # SVG presentation attribute
             candidate = ((0, 0, 0), len(rules))
             if candidate >= priority.get("font-family", ((-1, -1, -1), -1)):

@@ -156,6 +156,7 @@ def test_copy_wraps_into_model_rows() -> None:
     rows = hands.wrap(sec, sec["copy"]["text"])
     assert " ".join(rows) == sec["copy"]["text"].replace(" / ", " ")
     assert any(r.startswith("The droghte") for r in rows)  # verse break starts a row
+<<<<<<< HEAD
 
 
 def test_hand_sheet_paginates_unprintable_row_count_and_labels_fallbacks() -> None:
@@ -167,10 +168,42 @@ def test_hand_sheet_paginates_unprintable_row_count_and_labels_fallbacks() -> No
     html = hands.hand_sheet(hand, 2)
     assert "not copying models" in html
     assert 'fill="#bbb"' not in html
+||||||| e4eb9e1
+=======
+
+
+def test_copy_rows_fit_the_ruled_width() -> None:
+>>>>>>> origin/main
     for hid in IDS:
         h = hands.get_hand(hid)
         per_row = int((hands.PAGE_W - 10) / (hands.font_size(h) * 0.5))
         assert all(len(r) <= per_row for r in hands.wrap(h, h["copy"]["text"]))
+
+
+@pytest.mark.parametrize("size", ["a4", "letter"])
+@pytest.mark.parametrize("hid", IDS)
+def test_many_practice_rows_paginate_into_printable_blocks(hid: str, size: str) -> None:
+    hand = hands.get_hand(hid)
+    page = hands.paper.get(size)
+    per_page = hands.rows_per_page(hand, size)
+    assert per_page >= 1
+    html = hands.hand_sheet(hand, per_page * 2 + 1, paper_size=size)
+    svgs = re.findall(r"<svg\b.*?</svg>", html, flags=re.DOTALL)
+    for svg in svgs:
+        ET.fromstring(svg)
+        assert float(re.search(r'height="([\d.]+)mm"', svg).group(1)) <= page.content_height
+    counts = [v.count('class="g-base"') for v in svgs[-3:]]
+    assert counts == [per_page, per_page, 1]
+    assert html.count('class="page-break"') >= 2
+
+
+def test_ductus_letters_are_neutral_labels_not_models() -> None:
+    hand = next(h for h in hands.load_hands()["hands"] if h["id"] == "italic")
+    html = hands.hand_sheet(hand, 2)
+    assert "never as copying models" in html
+    assert 'class="label"' in html
+    assert f"font-family:{hand['font']}" not in html
+    assert 'fill="#bbb"' not in html
 
 
 def test_hand_sheet_contents_and_committed_copies() -> None:
@@ -219,6 +252,7 @@ def test_cli_hands_and_hand_sheet(capsys, tmp_path: Path) -> None:
     capsys.readouterr()
     assert main(["hand-sheet", "all", "--out", str(tmp_path), "--rows", "3"]) == 0
     assert sorted(p.name for p in tmp_path.iterdir()) == sorted(f"hand-{i}.html" for i in IDS)
+<<<<<<< HEAD
     assert (
         main(["hand-sheet", "italic", "--out", str(tmp_path), "--rows", "12", "--paper", "letter"])
         == 0
@@ -226,3 +260,16 @@ def test_cli_hands_and_hand_sheet(capsys, tmp_path: Path) -> None:
     with pytest.raises(SystemExit, match="0"):
         main(["hand-sheet", "--help"])
     assert "paginated as needed" in capsys.readouterr().out
+||||||| e4eb9e1
+=======
+
+
+def test_letter_paper_paginates_rows_that_only_fit_a4(tmp_path: Path) -> None:
+    rc = main(["hand-sheet", "italic", "--out", str(tmp_path), "--rows", "9", "--paper", "letter"])
+    assert rc == 0
+    html = (tmp_path / "hand-italic.html").read_text(encoding="utf-8")
+    assert html.count('class="page-break"') >= 1
+    page = hands.paper.get("letter")
+    for svg in re.findall(r"<svg\b.*?</svg>", html, flags=re.DOTALL):
+        assert float(re.search(r'height="([\d.]+)mm"', svg).group(1)) <= page.content_height
+>>>>>>> origin/main
