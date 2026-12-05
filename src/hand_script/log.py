@@ -11,8 +11,9 @@ import os
 import sys
 import tempfile
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from contextlib import suppress
+from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
@@ -312,6 +313,12 @@ def import_csv(source: Path, destination: Path, *, overwrite: bool = False) -> i
         finally:
             csv.field_size_limit(previous_limit)
 
+    _write_jsonl(entries, destination, overwrite=overwrite)
+    return len(entries)
+
+
+def _write_jsonl(entries: list[dict], destination: Path, *, overwrite: bool) -> None:
+    """Write `entries` as a JSONL log, atomically, never replacing a file unless asked."""
     destination.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix=f".{destination.name}.", dir=destination.parent)
     try:
@@ -329,7 +336,108 @@ def import_csv(source: Path, destination: Path, *, overwrite: bool = False) -> i
     finally:
         with suppress(FileNotFoundError):
             os.unlink(temporary)
-    return len(entries)
+
+
+@dataclass(frozen=True)
+class MergeResult:
+    """What `merge` wrote: records kept from each side and the duplicates it dropped."""
+
+    from_first: int
+    from_second: int
+    duplicates: int
+
+    @property
+    def total(self) -> int:
+        return self.from_first + self.from_second
+
+
+def merge(first: Path, second: Path, destination: Path, *, overwrite: bool = False) -> MergeResult:
+    """Join two practice logs into a new one, ordered by date.
+
+    Both files are read with `read`, the validation every log command uses, so a
+    malformed line on either side refuses the merge and is named.  A record of the
+    second log that is identical in every field to a record of the first is a
+    duplicate and is dropped, once per copy: two identical sittings inside one file
+    are two sittings and both are kept.  The result is ordered by date, and records of
+    one date keep the order of first appearance (the first log, then the second).
+
+    Raises:
+        FileExistsError: If `destination` exists and `overwrite` is false.
+        FileNotFoundError: If either input does not exist.
+        ValueError: If a line of either input is malformed (the message names the file
+            and line).
+    """
+    if destination.exists() and not overwrite:
+        raise FileExistsError(f"destination exists (use --overwrite): {destination}")
+    if destination.is_dir():
+        raise IsADirectoryError(errno.EISDIR, os.strerror(errno.EISDIR), str(destination))
+    for source in (first, second):
+        if not source.is_file():
+            raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), str(source))
+    left = read(first)
+    right = read(second)
+    unmatched = Counter(json.dumps(e, sort_keys=True, ensure_ascii=False) for e in left)
+    kept_right = []
+    duplicates = 0
+    for entry in right:
+        key = json.dumps(entry, sort_keys=True, ensure_ascii=False)
+        if unmatched[key] > 0:
+            unmatched[key] -= 1
+            duplicates += 1
+        else:
+            kept_right.append(entry)
+    merged = sorted(
+        [*left, *kept_right], key=lambda e: date.fromisoformat(e["date"])
+    )  # stable: first, then second
+    _write_jsonl(merged, destination, overwrite=overwrite)
+    return MergeResult(len(left), len(kept_right), duplicates)
+
+
+@dataclass(frozen=True)
+class Problem:
+    """One thing wrong with a log: the line it is on and why."""
+
+    line: int
+    reason: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"line": self.line, "reason": self.reason}
+
+
+def check(path: Path, known_scripts: set[str] | frozenset[str] | None = None) -> list[Problem]:
+    """Report every problem of a JSONL log without stopping at the first; read-only.
+
+    Covers a line that is not JSON or fails entry validation (including an impossible
+    date), a script id outside `known_scripts` (when given), and a date earlier than the
+    one on the last valid line before it.
+
+    Raises:
+        FileNotFoundError: If `path` does not exist.
+    """
+    text = path.read_text(encoding="utf-8")
+    problems: list[Problem] = []
+    last: tuple[int, str] | None = None
+    for n, raw in enumerate(text.splitlines(), 1):
+        if not raw.strip():
+            continue
+        try:
+            obj = json.loads(raw)
+        except json.JSONDecodeError as e:
+            problems.append(Problem(n, f"invalid JSON ({e.msg})"))
+            continue
+        try:
+            entry = _validate(obj, path, n)
+        except ValueError as e:
+            problems.append(Problem(n, str(e).removeprefix(f"{path}:{n}: ")))
+            continue
+        if known_scripts is not None and entry["script"] not in known_scripts:
+            problems.append(Problem(n, f"unknown script {entry['script']!r}"))
+        day = date.fromisoformat(entry["date"]).isoformat()
+        if last is not None and day < last[1]:
+            problems.append(Problem(n, f"date {day} is earlier than {last[1]} on line {last[0]}"))
+        if last is None or day >= last[1]:
+            last = (n, day)
+    return problems
 
 
 def _publish_no_clobber(temporary: Path, destination: Path) -> None:

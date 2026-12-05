@@ -9,6 +9,12 @@ pull request that brought it in.
 
 ### Added
 
+- `hand-script log merge A.jsonl B.jsonl -o OUT.jsonl` joins two practice logs, validating both
+  as every log command does, dropping records identical in every field, ordering by date and
+  then first appearance, refusing an existing `OUT` without `--overwrite`, and printing the
+  records from each side and the duplicates; `hand-script log check` is a read-only check that
+  lists each malformed line, unknown script ID, impossible date and out-of-order date with its
+  line number, exits 1 if any (`--json` supported). The log format is unchanged (#194)
 - A static type check gate: `mypy` in the `dev` extra, a `[tool.mypy]` section (Python 3.11,
   `strict`, `warn_unused_ignores`, `check_untyped_defs`), a `Type check` step in the CI `test`
   job, and the command in the README "Verification" section, the release gate and

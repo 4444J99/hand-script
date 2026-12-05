@@ -1237,6 +1237,8 @@ commands also accept `--json`; the render commands write to stdout when
 | `log summary` | Show totals, per-script totals, and streaks | Use `log --file PATH` before `add` or `summary`; `--date YYYY-MM-DD` (streaks as of that day, default today), `--json` (the same totals plus `as_of`) |
 | `log export` | Export the selected append-only JSONL log as deterministic CSV | Use `log --file PATH` before `export`; `-o/--output FILE` (default stdout) |
 | `log import CSV` | Validate and atomically import a CSV backup into a new JSONL log | `-o/--output FILE` (required), `--overwrite` to replace an existing destination |
+| `log merge A B` | Join two JSONL logs (for example from two machines) into a new one, ordered by date, identical records dropped | `-o/--output FILE` (required), `--overwrite` to replace an existing destination |
+| `log check` | Read-only check of a log: malformed lines, unknown script IDs, impossible and out-of-order dates; exit 1 if any | `--file PATH` (before or after `check`), `--json` |
 | `completion bash\|zsh\|fish` | Print a tab-completion script for the shell to stdout (installs nothing; see "Shell completion" below) | none |
 
 `sheets` and `packet` take alphabet-data IDs (the JSON files with a `letters`
@@ -1271,6 +1273,26 @@ log: `hand-script log import BACKUP.csv -o RESTORED.jsonl`. Every row is checked
 same validator used to read the canonical log. The complete CSV is validated before a
 temporary JSONL file is written and atomically moved into place. An existing destination
 is refused unless `--overwrite` is given.
+
+### Joining logs from two machines, and checking a log
+
+A learner who practises on a laptop and a tablet has two logs. `hand-script log merge
+laptop.jsonl tablet.jsonl -o joined.jsonl` reads both with the validator every log command
+uses, so a malformed line on either side refuses the merge and names the file and line.
+A record of the second log that is identical in every field to a record of the first is a
+duplicate and is dropped, once per copy (two identical sittings inside one file are two
+sittings and both stay). The result is ordered by date; sittings of one date keep the order
+of first appearance, the first log before the second. The output goes through the same
+no-clobber publish as `log import`: an existing `-o` file is refused unless `--overwrite`
+is given. It prints how many records came from each side and how many duplicates it
+dropped. The log format is unchanged.
+
+`hand-script log check` (`--file PATH`, or `$HAND_SCRIPT_LOG`, or the default path) never
+writes. It lists every problem with its line number and reason, not only the first: a line
+that is not JSON or fails entry validation (an impossible date such as `2026-02-30`
+included), a script ID that is not one of the alphabet or typology IDs, and a date earlier
+than a date already seen above it. It exits 1 if it found any, 0 if none, 2 if the file
+cannot be read; `--json` prints `{file, ok, problems: [{line, reason}], schema}`.
 
 ### Shell completion
 
