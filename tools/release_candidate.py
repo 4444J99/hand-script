@@ -1,12 +1,13 @@
-"""Build the release candidate: the wheel, the offline site, and their SHA-256 list.
+"""Build the complete release candidate and its SHA-256 list.
 
 Run from a clean checkout of the commit to package, with ``hatchling`` and the
 project itself installed (``python -m pip install "hatchling>=1.24" .``)::
 
     python tools/release_candidate.py --out candidate
 
-It writes ``candidate/<wheel>``, ``candidate/site/`` and ``candidate/SHA256SUMS``
-(``sha256sum -c`` format, paths relative to ``candidate``). The site is dated from
+It writes the versioned wheel and source distribution, ``hand-script-site.zip``,
+``candidate/site/`` and ``candidate/SHA256SUMS`` (``sha256sum -c`` format, paths
+relative to ``candidate``). The site is dated from
 the commit's committer date (``git log -1 --format=%cs``), never the wall clock, so
 a rerun on the same commit writes the same files. It fails if the wheel's version is
 not ``hand_script.__version__``. It publishes, tags and uploads nothing:
@@ -21,6 +22,7 @@ import hashlib
 import subprocess
 import sys
 import tarfile
+import tomllib
 import zipfile
 from datetime import date
 from email.parser import HeaderParser
@@ -47,6 +49,15 @@ def source_version(init: Path = INIT) -> str:
         ):
             return node.value.value
     raise CandidateError(f"no __version__ string in {init}")
+
+
+def project_name(root: Path = ROOT) -> str:
+    """The distribution name declared by the repository's ``pyproject.toml``."""
+    data = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
+    name = data.get("project", {}).get("name")
+    if not isinstance(name, str) or not name:
+        raise CandidateError("pyproject.toml has no project.name")
+    return name
 
 
 def commit_date(root: Path = ROOT, rev: str = "HEAD") -> date:
@@ -176,6 +187,19 @@ def build_site(out: Path, day: date) -> None:
         raise CandidateError(f"site build failed:\n{done.stdout}{done.stderr}")
 
 
+def build_site_zip(site_dir: Path, destination: Path) -> Path:
+    """Archive every generated site file with the package's deterministic writer."""
+    from hand_script.site import SiteArchiveError, verify_zip, write_zip
+
+    files = [path for path in site_dir.rglob("*") if path.is_file()]
+    try:
+        archive = write_zip(destination, site_dir, files)
+        verify_zip(archive)
+    except SiteArchiveError as e:
+        raise CandidateError(f"site zip build failed: {e}") from e
+    return archive
+
+
 def _digest(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -239,11 +263,23 @@ def build(out: Path, day: date | None = None, root: Path = ROOT) -> dict[str, ob
         )
     wheel = build_wheel(out, root)
     check_wheel_version(wheel, expected)
+    sdist = build_sdist(out, root)
+    problems = sdist_problems(sdist, expected, root)
+    if problems:
+        raise CandidateError("source distribution failed validation:\n" + "\n".join(problems))
     day = day or commit_date(root)
     build_site(out / SITE, day)
+    site_zip = build_site_zip(out / SITE, out / f"{project_name(root)}-site.zip")
     write_sums(out)
     count = verify_sums(out)
-    return {"version": expected, "wheel": wheel.name, "date": day.isoformat(), "files": count}
+    return {
+        "version": expected,
+        "wheel": wheel.name,
+        "sdist": sdist.name,
+        "site_zip": site_zip.name,
+        "date": day.isoformat(),
+        "files": count,
+    }
 
 
 def main(argv: list[str] | None = None) -> int:

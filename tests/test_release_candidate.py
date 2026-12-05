@@ -40,6 +40,7 @@ def _fake_wheel(folder: Path, name_version: str, meta_version: str) -> Path:
 
 def test_source_version_is_the_package_version() -> None:
     assert rc.source_version() == hand_script.__version__
+    assert rc.project_name() == "hand-script"
 
 
 def test_wheel_version_check(tmp_path: Path) -> None:
@@ -54,16 +55,20 @@ def test_wheel_version_check(tmp_path: Path) -> None:
 def test_sums_round_trip_and_catch_changes(tmp_path: Path) -> None:
     (tmp_path / "site" / "sub").mkdir(parents=True)
     (tmp_path / "a.whl").write_bytes(b"wheel")
+    (tmp_path / "a.tar.gz").write_bytes(b"sdist")
+    (tmp_path / "hand-script-site.zip").write_bytes(b"site zip")
     (tmp_path / "site" / "index.html").write_text("<p>i</p>", encoding="utf-8")
     (tmp_path / "site" / "sub" / "x.html").write_text("<p>x</p>", encoding="utf-8")
     sums = rc.write_sums(tmp_path)
     lines = sums.read_text(encoding="utf-8").splitlines()
     assert [line.split("  ")[1] for line in lines] == [
+        "a.tar.gz",
         "a.whl",
+        "hand-script-site.zip",
         "site/index.html",
         "site/sub/x.html",
     ]
-    assert rc.verify_sums(tmp_path) == 3
+    assert rc.verify_sums(tmp_path) == 5
     if shutil.which("sha256sum"):
         subprocess.run(
             ["sha256sum", "--check", "--strict", "--quiet", rc.SUMS], cwd=tmp_path, check=True
@@ -121,9 +126,39 @@ def test_build_dates_the_site_from_the_commit(
     assert given == [rc.commit_date()]
     assert made["version"] == hand_script.__version__
     assert made["wheel"] == f"hand_script-{hand_script.__version__}-py3-none-any.whl"
-    assert made["files"] == 2
-    assert sorted(p.name for p in out.iterdir()) == [rc.SUMS, made["wheel"], "site"]
-    assert rc.verify_sums(out) == 2
+    assert made["sdist"] == f"hand_script-{hand_script.__version__}.tar.gz"
+    assert made["site_zip"] == "hand-script-site.zip"
+    assert made["files"] == 4
+    assert {p.name for p in out.iterdir()} == {
+        rc.SUMS,
+        "hand-script-site.zip",
+        made["sdist"],
+        made["wheel"],
+        "site",
+    }
+    assert rc.verify_sums(out) == 4
+
+
+def test_two_candidate_builds_have_identical_archives_and_manifest(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def fake_site(out: Path, day: date) -> None:
+        out.mkdir()
+        (out / "index.html").write_text(f"<p>{day}</p>\n", encoding="utf-8")
+
+    monkeypatch.setattr(rc, "build_site", fake_site)
+    first = tmp_path / "first"
+    second = tmp_path / "second"
+    rc.build(first, date(2026, 12, 1))
+    rc.build(second, date(2026, 12, 1))
+    release_files = {
+        f"hand_script-{hand_script.__version__}-py3-none-any.whl",
+        f"hand_script-{hand_script.__version__}.tar.gz",
+        "hand-script-site.zip",
+        rc.SUMS,
+    }
+    for name in release_files:
+        assert (first / name).read_bytes() == (second / name).read_bytes(), name
 
 
 def test_main_reports_failures_without_a_traceback(

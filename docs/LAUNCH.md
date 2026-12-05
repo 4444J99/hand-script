@@ -79,7 +79,8 @@ headers are needed. To keep a copy for a release as well, add `--zip`:
 Every push to `main` builds the candidate (`.github/workflows/release-candidate.yml`).
 Take it from the **Actions** tab, in the run for the commit to release: the artifact
 `hand-script-<version>-<commit sha>`. Unzip it into an empty folder named `candidate`. It
-holds the wheel, `site/` and `SHA256SUMS`, which lists the wheel and every file of the
+holds the wheel, source distribution, deterministic `hand-script-site.zip`, expanded
+`site/` and `SHA256SUMS`, which lists all three publishable archives and every file of the
 site. Check it from inside that folder, because the list's paths are relative to it:
 
 ```bash
@@ -95,30 +96,22 @@ To rebuild the same folder instead of downloading it, run this from a clean chec
 .venv/bin/python tools/release_candidate.py --out candidate
 ```
 
-The artifact has no source distribution and no site zip. Build both from the same commit
-as the candidate: check out the commit the artifact name gives (`COMMIT` below), then
-build the sdist as the README's "Releasing" step 3 does and the zip as in option 2; the zip takes the commit's own date so its dated pages match the candidate's.
-
-```bash
-git checkout "$COMMIT"
-.venv/bin/python -c 'import hatchling.build; hatchling.build.build_sdist("dist")'
-.venv/bin/hand-script site --out site --fonts --zip hand-script-site.zip --overwrite --date "$(git log -1 --format=%cs)"
-```
-
-Put the exact release assets in one folder under their published names, and write the
-checksums there, so a recipient can check what they download:
+The three release archives are already complete and deterministic; do not rebuild either
+package or the site zip. Put those exact assets in one folder under their published names,
+and write a release-only checksum list there, so a recipient can check exactly what they
+download (the candidate manifest also covers the expanded site used by Pages):
 
 ```bash
 mkdir release
-cp candidate/hand_script-0.1.0-py3-none-any.whl dist/hand_script-0.1.0.tar.gz hand-script-site.zip release/
+cp candidate/hand_script-0.1.0-py3-none-any.whl candidate/hand_script-0.1.0.tar.gz candidate/hand-script-site.zip release/
 cd release
 sha256sum hand_script-0.1.0-py3-none-any.whl hand_script-0.1.0.tar.gz hand-script-site.zip > SHA256SUMS
 sha256sum --check --strict --quiet SHA256SUMS
 cd ..
 ```
 
-The candidate's own `SHA256SUMS` (the wheel and the site's files) stays in the workflow
-artifact; the one in `release/` lists the three files attached. Then create the release
+The candidate's own `SHA256SUMS` (all three archives and the expanded site's files) stays
+in the workflow artifact; the one in `release/` lists the three files attached. Then create the release
 at the candidate's commit with those four files:
 
 ```bash

@@ -84,9 +84,6 @@ def test_every_command_is_known_and_valid():
             assert (ROOT / "tools" / "release_candidate.py").is_file()
             assert words[2:] == ["--out", "candidate"], line
             seen.add("release_candidate")
-        elif words[:2] == [PYTHON, "-c"]:
-            assert "hatchling.build.build_sdist" in words[2], line
-            seen.add("sdist")
         elif words[0] == "sha256sum":
             if words[1] == "--check":
                 assert words[1:] == ["--check", "--strict", "--quiet", "SHA256SUMS"], line
@@ -104,8 +101,8 @@ def test_every_command_is_known_and_valid():
         elif words[0] == "cp":
             assert words[1:] == [
                 f"candidate/{wheel}",
-                f"dist/{sdist}",
-                "hand-script-site.zip",
+                f"candidate/{sdist}",
+                "candidate/hand-script-site.zip",
                 "release/",
             ], line
             seen.add("cp")
@@ -125,7 +122,6 @@ def test_every_command_is_known_and_valid():
         "fonts",
         "site",
         "release_candidate",
-        "sdist",
         "sha256sum",
         "mkdir",
         "cp",

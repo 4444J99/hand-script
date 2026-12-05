@@ -1377,16 +1377,19 @@ contains is in [`CHANGELOG.md`](CHANGELOG.md), item by item with its pull reques
 4. **The candidate from `main`.** Every push to `main` (and a manual run from the
    Actions tab) runs `.github/workflows/release-candidate.yml`, which builds the release
    candidate from a clean checkout of that commit with `tools/release_candidate.py`: the
-   wheel (hatchling), the offline site (`hand-script site --out site --date <date>`, dated
-   from the commit's committer date, never the wall clock, so a rerun writes the same
-   files) and `SHA256SUMS` over both. The job fails if the wheel's version is not
+   wheel and source distribution (hatchling), deterministic `hand-script-site.zip`, the
+   expanded offline site (`hand-script site --out site --date <date>`, dated from the
+   commit's committer date, never the wall clock, so a rerun writes the same files), and
+   `SHA256SUMS` over all three archives and every expanded site file. The job fails if the wheel's version is not
    `hand_script.__version__` or if `sha256sum --check` disagrees with the list. To
    download it: open the repository's **Actions** tab, choose the `release-candidate` run
    for the commit, and take the artifact `hand-script-<version>-<commit sha>` from its
    **Artifacts** list (or `gh run download <run id>`); unzip it and run
    `sha256sum --check SHA256SUMS` inside. The workflow publishes, tags and releases
    nothing. The same build runs locally from a clean checkout:
-   `.venv/bin/python tools/release_candidate.py --out candidate`.
+   `.venv/bin/python tools/release_candidate.py --out candidate`. Two builds for the same
+   commit date produce byte-identical archives and manifests; no release asset needs a
+   separate build.
 5. **The release check.** `.venv/bin/python tools/release_check.py` (stdlib only, offline,
    writes nothing into the checkout) exits 0 only when everything an agent can do is done:
    `hand_script.__version__` equals the version the wheel builds; `CHANGELOG.md` has an
