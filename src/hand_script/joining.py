@@ -85,14 +85,15 @@ def _require(cond: bool, msg: str) -> None:
 
 def _str(d: dict, key: str, ctx: str) -> str:
     v = d.get(key)
-    _require(isinstance(v, str) and bool(v.strip()), f"{ctx}: missing or empty string '{key}'")
+    if not (isinstance(v, str) and v.strip()):
+        raise JoiningError(f"{ctx}: missing or empty string '{key}'")
     return v
 
 
 def _strs(d: dict, key: str, ctx: str, *, empty_ok: bool = False) -> list[str]:
     v = d.get(key)
-    ok = isinstance(v, list) and (empty_ok or bool(v))
-    _require(ok, f"{ctx}: '{key}' must be a non-empty list")
+    if not (isinstance(v, list) and (empty_ok or v)):
+        raise JoiningError(f"{ctx}: '{key}' must be a non-empty list")
     for i, s in enumerate(v):
         _require(isinstance(s, str) and bool(s.strip()), f"{ctx}.{key}[{i}]: empty string")
     return v
@@ -137,7 +138,8 @@ def validate(data: dict) -> dict:
     _require(data.get("schema") == EXPECTED_SCHEMA, f"schema must be {EXPECTED_SCHEMA}")
     _str(data, "scope", "joining")
     entries = data.get("scripts")
-    _require(isinstance(entries, list) and bool(entries), "joining: 'scripts' must be a list")
+    if not (isinstance(entries, list) and entries):
+        raise JoiningError("joining: 'scripts' must be a list")
     seen: set[str] = set()
     for i, entry in enumerate(entries):
         ctx = f"scripts[{i}]"
@@ -599,15 +601,15 @@ def audit(data: dict | None = None) -> list[str]:
                 problems.append(f"{sid}: no hand '{entry['hand_id']}' in hands.json")
                 hand_letters = []
             for hl in hand_letters:
-                letter = table.get(hl["letter"])
-                if letter is None:
+                hl_letter = table.get(hl["letter"])
+                if hl_letter is None:
                     continue
                 text = " ".join(hl["strokes"])
-                if (letter.get("exit") == "waistline") != ("tie" in text):
+                if (hl_letter.get("exit") == "waistline") != ("tie" in text):
                     problems.append(f"{sid}: exit of {hl['letter']} disagrees with the hand")
-                if letter.get("entry") != _hand_entry(text):
+                if hl_letter.get("entry") != _hand_entry(text):
                     problems.append(f"{sid}: entry of {hl['letter']} disagrees with the hand")
-                if ("lift" in letter) != (len(hl["strokes"]) > 1):
+                if ("lift" in hl_letter) != (len(hl["strokes"]) > 1):
                     problems.append(f"{sid}: lift of {hl['letter']} disagrees with the hand")
         for lig in entry["ligatures"]:
             if "unicode" in lig:

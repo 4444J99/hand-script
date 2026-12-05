@@ -37,6 +37,7 @@ from functools import cache
 from html import escape
 from importlib import resources
 from pathlib import Path
+from typing import Any
 
 from hand_script import fontcheck, paper, sheets
 
@@ -495,7 +496,7 @@ def check_fonts(directory: str | Path | None = None) -> dict:
             "(hand-script marks --fetch-fonts)"
         )
     fonts = {face: fontcheck.Font(files[face]) for face in sorted(faces)}
-    record = {
+    record: dict[str, Any] = {
         "schema": RENDERING_SCHEMA,
         "method": (
             "hand_script.fontcheck: the combination shaped with the face's GSUB default "

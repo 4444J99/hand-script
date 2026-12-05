@@ -36,6 +36,7 @@ Every number on the page is fixed here, so the output is deterministic.
 from __future__ import annotations
 
 import unicodedata
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
 from html import escape
@@ -160,7 +161,9 @@ def _mean(scores: dict[str, int]) -> float:
     return round(sum(scores.values()) / len(scores), 2)
 
 
-def latest(entries: list[dict], as_of: date, key=lambda script: script) -> dict[str, Assessment]:
+def latest(
+    entries: list[dict], as_of: date, key: Callable[[str], str | None] = lambda script: script
+) -> dict[str, Assessment]:
     """The latest scored sitting per script, as of `as_of`.
 
     Args:

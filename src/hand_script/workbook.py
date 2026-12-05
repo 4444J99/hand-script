@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import math
 import unicodedata
+from collections.abc import Sequence
 from dataclasses import dataclass
 from html import escape
 
@@ -485,7 +486,9 @@ def ruling(script: dict, ctx: dict) -> str:
     return spec.ruling if spec is not None else "four-line"
 
 
-def ruled_lines(kind: str, count: int, rtl: bool, paper: Paper, texts=(), ghost=False) -> str:
+def ruled_lines(
+    kind: str, count: int, rtl: bool, paper: Paper, texts: Sequence[str] = (), ghost: bool = False
+) -> str:
     """`count` ruled writing lines in the geometry `kind`; the first `len(texts)` carry
     model text (dark, or light when `ghost`)."""
     if kind == "square-grid":

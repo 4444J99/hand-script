@@ -15,6 +15,7 @@ from collections import defaultdict
 from contextlib import suppress
 from datetime import date, timedelta
 from pathlib import Path
+from typing import Any
 
 DEFAULT_PATH = Path("data/practice-log.jsonl")
 DAILY_MINIMUM_MINUTES = 10  # the owner's daily minimum for script copying
@@ -435,8 +436,10 @@ def streaks(entries: list[dict], today: date) -> tuple[int, int]:
 
 def summarize(entries: list[dict], today: date) -> dict:
     """Aggregate log entries into totals, daily-minimum status and streaks."""
-    per = defaultdict(lambda: {"minutes": 0, "characters": 0, "lines": 0, "days": set()})
-    by_day = defaultdict(int)
+    per: defaultdict[str, dict[str, Any]] = defaultdict(
+        lambda: {"minutes": 0, "characters": 0, "lines": 0, "days": set()}
+    )
+    by_day: defaultdict[str, int] = defaultdict(int)
     for e in entries:
         p = per[e["script"]]
         p["minutes"] += e["minutes"]

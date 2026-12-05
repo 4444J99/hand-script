@@ -245,7 +245,9 @@ def _checked(values: list[str] | tuple[str, ...], where: str) -> tuple[str, ...]
     return tuple(out)
 
 
-def _values(path: tuple[str, ...], action: argparse.Action, cache: dict[str, list[str]]):
+def _values(
+    path: tuple[str, ...], action: argparse.Action, cache: dict[str, list[str]]
+) -> tuple[str, ...]:
     where = f"{PROG} {' '.join(path)} {action.dest}".replace("  ", " ")
     if action.choices is not None and not isinstance(action.choices, dict):
         return _checked(list(action.choices), where)
@@ -270,7 +272,7 @@ def commands(parser: argparse.ArgumentParser) -> list[Command]:
         children: list[tuple[str, argparse.ArgumentParser]] = []
         for action in p._actions:
             if isinstance(action, argparse._SubParsersAction):
-                deprecated = getattr(action, "_deprecated", set())
+                deprecated: set[str] = getattr(action, "_deprecated", set())
                 for pseudo in action._choices_actions:
                     name = pseudo.dest
                     if pseudo.help == argparse.SUPPRESS or name in deprecated:

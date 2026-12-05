@@ -217,7 +217,7 @@ def parse(raw: Any) -> dict[str, Any]:
             src = s.get("source", default)
             if src not in sources:
                 raise ConfusableError(f"{sctx}: unknown source {src!r}")
-            used.add(src)
+            used.add(str(src))
     unused = sorted(set(sources) - used)
     if unused:
         raise ConfusableError(f"sources never cited: {', '.join(unused)}")

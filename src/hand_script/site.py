@@ -451,7 +451,7 @@ def tags(page: Page) -> Tags:
                 # Compatibility letters decompose to a single initial jamo.  Match that
                 # component and its final-position counterpart, but never decompose a
                 # complete syllable entry (아 must not match the start of 안).
-                components = []
+                components: list[str] = []
                 for form in forms:
                     component = unicodedata.normalize("NFKD", form)
                     if len(component) == 1 and "HANGUL" in unicodedata.name(component, ""):
@@ -964,7 +964,7 @@ INDEX_JS = """
 
 
 def _search_terms(page: Page, by_key: dict[str, Group]) -> str:
-    terms = []
+    terms: list[str] = []
     for g in page.groups:
         terms.extend(by_key[g].terms)
     terms.append(page.title)
@@ -1033,18 +1033,18 @@ def render_index(all_pages: list[Page], start: date) -> str:
     )
 
     script_parts = []
-    for g in grps:
-        listed = [p for p in all_pages if g.key in p.groups]
+    for grp in grps:
+        listed = [p for p in all_pages if grp.key in p.groups]
         if not listed:
             continue
-        terms = escape(" ".join(g.terms).lower())
+        terms = escape(" ".join(grp.terms).lower())
         rows = "".join(
             f'<li data-search="{terms} {escape(p.title.lower())}"><a href="{escape(p.filename)}">'
             f'{escape(p.title)}</a> <span class="kind">({escape(KIND_LABEL[p.kind])})</span></li>'
             for p in listed
         )
         script_parts.append(
-            f'<section data-section id="script-{escape(g.key)}"><h3>{escape(g.name)} '
+            f'<section data-section id="script-{escape(grp.key)}"><h3>{escape(grp.name)} '
             f'<span class="count">{len(listed)} pages</span></h3><ul>{rows}</ul></section>'
         )
 

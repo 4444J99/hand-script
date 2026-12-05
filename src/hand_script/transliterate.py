@@ -963,9 +963,10 @@ def passage_from_latin(sid: str, latin: str, line: dict | None = None) -> str | 
             if _doc(sid)["copy_lines"][n] == line:
                 toks = latin.split(" ")
                 back = [_lexical_back(sid, t, g) for t, (_, _, g) in zip(toks, units, strict=True)]
-                if None in back:
+                back_words = [w for w in back if w is not None]
+                if len(back_words) != len(back):
                     return None
-                return _rejoin(sid, line["text"], back)
+                return _rejoin(sid, line["text"], back_words)
         return None
     out = []
     for piece in _SPLIT.split(latin):
@@ -973,10 +974,10 @@ def passage_from_latin(sid: str, latin: str, line: dict | None = None) -> str | 
             out.append(piece)
             continue
         lead, word, trail = _strip_latin_punct(sid, piece)
-        back = word_from_latin(sid, word) if word else ""
-        if back is None:
+        word_back = word_from_latin(sid, word) if word else ""
+        if word_back is None:
             return None
-        out.append(lead + back + trail)
+        out.append(lead + word_back + trail)
     return "".join(out)
 
 
@@ -1082,6 +1083,8 @@ def passage_drills(sid: str) -> list[tuple[dict, str, int]]:
         if not passage_round_trips(sid, line):
             continue
         latin = passage_to_latin(sid, line)
+        if latin is None:
+            continue
         grades = [grade_of(sid, _nfc(w["w"])) for w in line["words"]]
         grade = max((g for g in grades if g is not None), default=PASSAGES_GRADE)
         out.append((line, latin, max(grade, PASSAGES_GRADE)))

@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from html.parser import HTMLParser
 
@@ -433,7 +434,7 @@ class _Tree(HTMLParser):
         self.css: list[str] = []
         self._in_style = False
 
-    def handle_starttag(self, tag, attrs) -> None:
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         node = _Node(tag, {k: v or "" for k, v in attrs}, self.cur, [])
         self.cur.children.append(node)
         if tag == "style":
@@ -441,10 +442,10 @@ class _Tree(HTMLParser):
         if tag not in _VOID:
             self.cur = node
 
-    def handle_startendtag(self, tag, attrs) -> None:
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self.cur.children.append(_Node(tag, {k: v or "" for k, v in attrs}, self.cur, []))
 
-    def handle_endtag(self, tag) -> None:
+    def handle_endtag(self, tag: str) -> None:
         if tag == "style":
             self._in_style = False
         node = self.cur
@@ -453,7 +454,7 @@ class _Tree(HTMLParser):
         if node is not self.root:
             self.cur = node.parent  # type: ignore[assignment]
 
-    def handle_data(self, data) -> None:
+    def handle_data(self, data: str) -> None:
         if self._in_style:
             self.css.append(data)
         elif data.strip():
@@ -480,8 +481,8 @@ def _style_tree(root: _Node, rules: list[_Rule]) -> None:
         style = {prop: value for prop, (_spec, _order, value) in chosen.items()}
         priority = {prop: (spec, order) for prop, (spec, order, _value) in chosen.items()}
         if "font-family" in node.attrs:  # SVG presentation attribute
-            candidate = ((0, 0, 0), len(rules))
-            if candidate >= priority.get("font-family", ((-1, -1, -1), -1)):
+            svg_priority = ((0, 0, 0), len(rules))
+            if svg_priority >= priority.get("font-family", ((-1, -1, -1), -1)):
                 style["font-family"] = node.attrs["font-family"]
         inline = _decls(node.attrs.get("style", ""))
         for prop, value in inline.items():
@@ -490,7 +491,7 @@ def _style_tree(root: _Node, rules: list[_Rule]) -> None:
         stack.extend(node.children)
 
 
-def _walk(node: _Node):
+def _walk(node: _Node) -> Iterator[_Node]:
     yield node
     for child in node.children:
         yield from _walk(child)
@@ -653,7 +654,7 @@ def audit(html: str, paper: str | Paper) -> list[str]:
     return problems
 
 
-def _check_text(node: _Node, report) -> None:
+def _check_text(node: _Node, report: Callable[[str], None]) -> None:
     parent = node.parent
     needed = {k for k in map(script_of, node.text) if k}
     if not needed or parent is None:

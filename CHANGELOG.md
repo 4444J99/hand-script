@@ -9,6 +9,12 @@ pull request that brought it in.
 
 ### Added
 
+- A static type check gate: `mypy` in the `dev` extra, a `[tool.mypy]` section (Python 3.11,
+  `strict`, `warn_unused_ignores`, `check_untyped_defs`), a `Type check` step in the CI `test`
+  job, and the command in the README "Verification" section, the release gate and
+  `AGENTS.md`. `mypy src/hand_script` exits 0; the annotations and narrowing it asked for
+  change no behaviour (#193)
+
 - `--json` for `log summary` (with `--date`, so streaks need no wall clock) and `review` (the
   prompts and answers of each day). The JSON of `report`, `next`, `today`, `plan`, `doctor`
   and `check-log` is now one UTF-8 document with sorted keys and a `schema` integer, and
