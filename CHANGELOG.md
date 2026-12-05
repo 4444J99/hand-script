@@ -11,7 +11,7 @@ pull request that brought it in.
 
 - The release-candidate artifact now contains the deterministic source distribution and
   `hand-script-site.zip` beside the wheel and expanded site; its single `SHA256SUMS`
-  covers all three publishable archives and every expanded site file (#196).
+  covers all three publishable archives and every expanded site file (#204).
 
 - `hand-script log merge A.jsonl B.jsonl -o OUT.jsonl` joins two practice logs, validating both
   as every log command does, dropping records identical in every field, ordering by date and

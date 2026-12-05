@@ -1377,7 +1377,8 @@ contains is in [`CHANGELOG.md`](CHANGELOG.md), item by item with its pull reques
 4. **The candidate from `main`.** Every push to `main` (and a manual run from the
    Actions tab) runs `.github/workflows/release-candidate.yml`, which builds the release
    candidate from a clean checkout of that commit with `tools/release_candidate.py`: the
-   wheel and source distribution (hatchling), deterministic `hand-script-site.zip`, the
+   wheel and source distribution (hatchling), deterministic `hand-script-site.zip` with
+   the checked open-licence faces and `fonts/OFL.txt`, the
    expanded offline site (`hand-script site --out site --date <date>`, dated from the
    commit's committer date, never the wall clock, so a rerun writes the same files), and
    `SHA256SUMS` over all three archives and every expanded site file. The job fails if the wheel's version is not
@@ -1387,6 +1388,7 @@ contains is in [`CHANGELOG.md`](CHANGELOG.md), item by item with its pull reques
    **Artifacts** list (or `gh run download <run id>`); unzip it and run
    `sha256sum --check SHA256SUMS` inside. The workflow publishes, tags and releases
    nothing. The same build runs locally from a clean checkout:
+   `.venv/bin/hand-script fonts --fetch`, then
    `.venv/bin/python tools/release_candidate.py --out candidate`. Two builds for the same
    commit date produce byte-identical archives and manifests; no release asset needs a
    separate build.

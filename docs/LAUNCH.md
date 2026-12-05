@@ -81,7 +81,8 @@ Take it from the **Actions** tab, in the run for the commit to release: the arti
 `hand-script-<version>-<commit sha>`. Unzip it into an empty folder named `candidate`. It
 holds the wheel, source distribution, deterministic `hand-script-site.zip`, expanded
 `site/` and `SHA256SUMS`, which lists all three publishable archives and every file of the
-site. Check it from inside that folder, because the list's paths are relative to it:
+site. The ZIP bundles the checked open-licence faces and `fonts/OFL.txt`; the expanded
+site remains fontless for Pages. Check it from inside that folder, because the list's paths are relative to it:
 
 ```bash
 cd candidate
@@ -93,6 +94,7 @@ To rebuild the same folder instead of downloading it, run this from a clean chec
 (`candidate` must be absent or empty, so do not also unzip the artifact into it):
 
 ```bash
+.venv/bin/hand-script fonts --fetch
 .venv/bin/python tools/release_candidate.py --out candidate
 ```
 
@@ -112,9 +114,11 @@ cd ..
 
 The candidate's own `SHA256SUMS` (all three archives and the expanded site's files) stays
 in the workflow artifact; the one in `release/` lists the three files attached. Then create the release
-at the candidate's commit with those four files:
+at the candidate's commit with those four files. Set `COMMIT` to the `<commit sha>` in the
+downloaded artifact's `hand-script-<version>-<commit sha>` name:
 
 ```bash
+COMMIT=<commit-sha-from-artifact-name>
 gh release create v0.1.0 release/hand_script-0.1.0-py3-none-any.whl release/hand_script-0.1.0.tar.gz release/hand-script-site.zip release/SHA256SUMS --target "$COMMIT"
 ```
 

@@ -96,6 +96,8 @@ def test_every_command_is_known_and_valid():
             seen.add("rm")
         elif words == ["mkdir", "release"]:
             seen.add("mkdir")
+        elif words == ["COMMIT=<commit-sha-from-artifact-name>"]:
+            seen.add("COMMIT")
         elif words[:2] == ["git", "checkout"]:
             assert words[2] == "$COMMIT", line
         elif words[0] == "cp":
@@ -125,6 +127,7 @@ def test_every_command_is_known_and_valid():
         "sha256sum",
         "mkdir",
         "cp",
+        "COMMIT",
         "gh release create",
     } <= seen
 

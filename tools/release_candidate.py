@@ -22,6 +22,7 @@ import hashlib
 import subprocess
 import sys
 import tarfile
+import tempfile
 import tomllib
 import zipfile
 from datetime import date
@@ -176,10 +177,22 @@ def wheel_problems(wheel: Path, root: Path = ROOT) -> list[str]:
     return [f"missing from wheel: {n}" for n in sorted(wanted) if n not in names]
 
 
-def build_site(out: Path, day: date) -> None:
+def build_site(out: Path, day: date, *, fonts: bool = False) -> None:
     """Write the offline site with the installed ``hand_script``, dated ``day``."""
+    command = [
+        sys.executable,
+        "-m",
+        "hand_script",
+        "site",
+        "--out",
+        str(out),
+        "--date",
+        day.isoformat(),
+    ]
+    if fonts:
+        command.append("--fonts")
     done = subprocess.run(
-        [sys.executable, "-m", "hand_script", "site", "--out", str(out), "--date", day.isoformat()],
+        command,
         capture_output=True,
         text=True,
     )
@@ -269,7 +282,10 @@ def build(out: Path, day: date | None = None, root: Path = ROOT) -> dict[str, ob
         raise CandidateError("source distribution failed validation:\n" + "\n".join(problems))
     day = day or commit_date(root)
     build_site(out / SITE, day)
-    site_zip = build_site_zip(out / SITE, out / f"{project_name(root)}-site.zip")
+    with tempfile.TemporaryDirectory() as temporary:
+        bundled_site = Path(temporary) / SITE
+        build_site(bundled_site, day, fonts=True)
+        site_zip = build_site_zip(bundled_site, out / f"{project_name(root)}-site.zip")
     write_sums(out)
     count = verify_sums(out)
     return {

@@ -113,17 +113,20 @@ def test_build_refuses_a_non_empty_folder(tmp_path: Path) -> None:
 def test_build_dates_the_site_from_the_commit(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    given: list[date] = []
+    given: list[tuple[date, bool]] = []
 
-    def fake_site(out: Path, day: date) -> None:
-        given.append(day)
+    def fake_site(out: Path, day: date, *, fonts: bool = False) -> None:
+        given.append((day, fonts))
         out.mkdir()
         (out / "index.html").write_text(f"<p>{day}</p>", encoding="utf-8")
+        if fonts:
+            (out / "fonts").mkdir()
+            (out / "fonts" / "OFL.txt").write_text("font licence", encoding="utf-8")
 
     monkeypatch.setattr(rc, "build_site", fake_site)
     out = tmp_path / "candidate"
     made = rc.build(out)
-    assert given == [rc.commit_date()]
+    assert given == [(rc.commit_date(), False), (rc.commit_date(), True)]
     assert made["version"] == hand_script.__version__
     assert made["wheel"] == f"hand_script-{hand_script.__version__}-py3-none-any.whl"
     assert made["sdist"] == f"hand_script-{hand_script.__version__}.tar.gz"
@@ -137,14 +140,19 @@ def test_build_dates_the_site_from_the_commit(
         "site",
     }
     assert rc.verify_sums(out) == 4
+    with zipfile.ZipFile(out / "hand-script-site.zip") as archive:
+        assert "fonts/OFL.txt" in archive.namelist()
 
 
 def test_two_candidate_builds_have_identical_archives_and_manifest(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    def fake_site(out: Path, day: date) -> None:
+    def fake_site(out: Path, day: date, *, fonts: bool = False) -> None:
         out.mkdir()
         (out / "index.html").write_text(f"<p>{day}</p>\n", encoding="utf-8")
+        if fonts:
+            (out / "fonts").mkdir()
+            (out / "fonts" / "face.ttf").write_bytes(b"font")
 
     monkeypatch.setattr(rc, "build_site", fake_site)
     first = tmp_path / "first"
@@ -173,6 +181,7 @@ def test_workflow_builds_on_main_and_publishes_nothing() -> None:
     assert "  push:\n    branches: [main]\n  workflow_dispatch:\n" in text
     assert "permissions:\n  contents: read\n" in text
     assert "python tools/release_candidate.py --out candidate" in text
+    assert "hand-script fonts --fetch" in text
     assert "sha256sum --check --strict --quiet SHA256SUMS" in text
     assert "actions/upload-artifact@v4" in text
     assert "path: candidate/" in text
