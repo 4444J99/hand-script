@@ -40,10 +40,11 @@ to print and write on; it records nothing.
 ## Option 1: GitHub Pages, from the workflow
 
 `.github/workflows/pages.yml` runs only when the owner starts it by hand
-(`workflow_dispatch`); it does not run on push, tag or release. It builds the candidate
-with `tools/release_candidate.py` as the `release-candidate` workflow does, checks
-`SHA256SUMS`, and deploys `candidate/site` with the official Pages actions, each pinned by
-full commit SHA. Before building, it restores a cache keyed by `fonts.json` and the font
+(`workflow_dispatch`); it does not run on push, tag or release. Like the
+`release-candidate` workflow, it builds with `tools/release_candidate.py`, but Pages adds
+`--fonts` so that its `candidate/site` includes the registered faces. It checks
+`SHA256SUMS` and deploys that site with the official Pages actions, each pinned by full
+commit SHA. Before building, it restores a cache keyed by `fonts.json` and the font
 licence registry. On a cache miss it runs `hand-script fonts --fetch`, which downloads only
 the registry's commit-pinned URLs and refuses a SHA-256 mismatch; on a hit it downloads
 nothing. The `site --fonts` build verifies the cached files again before they can enter the

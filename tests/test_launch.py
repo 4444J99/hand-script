@@ -314,7 +314,7 @@ def test_the_workflow_builds_like_the_release_candidate_and_deploys_the_site():
 def test_pages_fetches_only_on_a_cache_miss_and_builds_with_verified_fonts():
     text = workflow_text()
     assert "HAND_SCRIPT_FONTS: ${{ github.workspace }}/.cache/hand-script/fonts" in text
-    assert "uses: actions/cache@" in text
+    assert "uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4" in text
     assert "hashFiles('src/hand_script/data/fonts.json', " in text
     assert "'src/hand_script/data/font_licenses.json')" in text
     fetch = re.search(
@@ -326,3 +326,9 @@ def test_pages_fetches_only_on_a_cache_miss_and_builds_with_verified_fonts():
     assert fetch, "the registered fetch must run only after a cache miss"
     assert "python tools/release_candidate.py --out candidate --fonts" in text
     assert "path: candidate/site" in text
+
+
+def test_guide_distinguishes_the_pages_and_release_candidate_site_builds():
+    text = GUIDE.read_text(encoding="utf-8")
+    assert "Pages adds\n`--fonts`" in text
+    assert "`candidate/site` includes the registered faces" in text
