@@ -108,22 +108,37 @@ def test_build_refuses_a_non_empty_folder(tmp_path: Path) -> None:
 def test_build_dates_the_site_from_the_commit(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    given: list[date] = []
+    given: list[tuple[date, bool]] = []
 
-    def fake_site(out: Path, day: date) -> None:
-        given.append(day)
+    def fake_site(out: Path, day: date, *, bundle_fonts: bool = False) -> None:
+        given.append((day, bundle_fonts))
         out.mkdir()
         (out / "index.html").write_text(f"<p>{day}</p>", encoding="utf-8")
 
     monkeypatch.setattr(rc, "build_site", fake_site)
     out = tmp_path / "candidate"
     made = rc.build(out)
-    assert given == [rc.commit_date()]
+    assert given == [(rc.commit_date(), False)]
     assert made["version"] == hand_script.__version__
     assert made["wheel"] == f"hand_script-{hand_script.__version__}-py3-none-any.whl"
     assert made["files"] == 2
     assert sorted(p.name for p in out.iterdir()) == [rc.SUMS, made["wheel"], "site"]
     assert rc.verify_sums(out) == 2
+
+
+def test_build_can_request_the_verified_font_site(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    bundled: list[bool] = []
+
+    def fake_site(out: Path, day: date, *, bundle_fonts: bool = False) -> None:
+        bundled.append(bundle_fonts)
+        out.mkdir()
+        (out / "index.html").write_text(f"<p>{day}</p>", encoding="utf-8")
+
+    monkeypatch.setattr(rc, "build_site", fake_site)
+    rc.build(tmp_path / "candidate", bundle_fonts=True)
+    assert bundled == [True]
 
 
 def test_main_reports_failures_without_a_traceback(
