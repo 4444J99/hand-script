@@ -8,6 +8,7 @@ import json
 import platform
 import shlex
 import tempfile
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from importlib import resources
 from pathlib import Path
@@ -83,7 +84,7 @@ class Check:
     warning: bool = False
 
 
-def _result(name: str, required: bool, action, repair: str) -> Check:
+def _result(name: str, required: bool, action: Callable[[], object], repair: str) -> Check:
     try:
         detail = action()
     except Exception as exc:  # report the concrete exception; diagnostics must continue
@@ -172,7 +173,7 @@ def run(
         filename = f"{stem}.json"
         path = root.joinpath(filename)
 
-        def validate(path=path, stem=stem):
+        def validate(path: Path = path, stem: str = stem) -> object:
             return _validate_registry(stem, path.read_bytes())
 
         checks.append(

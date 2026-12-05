@@ -211,28 +211,29 @@ def next_step(
     paused: list[str] = []
     for sid in sorted(days_by):
         n, last = len(days_by[sid]), max(days_by[sid])
-        if n >= STABILIZE_DAYS or files[sid] is None:
+        file_id = files[sid]
+        if n >= STABILIZE_DAYS or file_id is None:
             continue
         if (as_of - last).days >= report.STALE_DAYS:
             paused.append(sid)
         else:
-            in_progress.append(_stage(sid, files[sid], n, weak.get(sid, ())))
+            in_progress.append(_stage(sid, file_id, n, weak.get(sid, ())))
 
     active = [s.script for s in in_progress]
-    queue = [
-        s
-        for s in trk.scripts
-        if s not in BASELINE and s not in days_by and plan.data_file_for(s) is not None
-    ]
+    queue: dict[str, str] = {}
+    for s in trk.scripts:
+        queued_file = plan.data_file_for(s)
+        if s not in BASELINE and s not in days_by and queued_file is not None:
+            queue[s] = queued_file
     start: Stage | None = None
     held: tuple[str, ...] = ()
     if queue:
-        cand = queue[0]
+        cand, cand_file = next(iter(queue.items()))
         rep = check_interference([*active, cand], catalog, recommended_active_cap=cap)
         if rep.group_collisions or rep.exceeds_recommended_cap:
             held = (f"{cand} waits.", *rep.warnings)
         else:
-            start = _stage(cand, plan.data_file_for(cand), 0)
+            start = _stage(cand, cand_file, 0)
     if start is not None:
         action = "start"
     elif in_progress:

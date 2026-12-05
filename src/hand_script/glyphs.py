@@ -97,7 +97,7 @@ def _shorthand_families(value: str) -> str | None:
     return m.group(1).strip() if m else None
 
 
-def _stack(node) -> str:
+def _stack(node: paper._Node | None) -> str:
     """The font-family stack in effect for a node: its own or the nearest ancestor's
     `font-family`, or the family list of a `font` shorthand; an element the browser's
     own stylesheet sets a family on (`UA_STACKS`: code, kbd, pre ...) stops the search
@@ -128,18 +128,20 @@ def text_runs(html: str) -> list[tuple[str, str]]:
     tree.feed(html)
     rules, _ = paper._parse_css("\n".join(tree.css))
     paper._style_tree(tree.root, rules)
-    runs = []
+    runs: list[tuple[str, str]] = []
     for node in paper._walk(tree.root):
-        if node.tag != "#text" or node.parent is None:
+        parent = node.parent
+        if node.tag != "#text" or parent is None:
             continue
-        anc, hidden = node.parent, False
+        anc: paper._Node | None = parent
+        hidden = False
         while anc is not None:
             if anc.tag in _SKIP_TAGS:
                 hidden = True
                 break
             anc = anc.parent
         if not hidden:
-            runs.append((_stack(node.parent), node.text))
+            runs.append((_stack(parent), node.text))
     return runs
 
 

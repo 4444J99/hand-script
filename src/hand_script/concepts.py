@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 from dataclasses import dataclass
+from typing import Any
 
 from hand_script.etymology import (
     ConceptCluster,
@@ -76,7 +77,7 @@ def concept_view(
         for nid in (e.source, e.target):
             if nid not in ordered:
                 ordered.append(nid)
-    incoming = {}
+    incoming: dict[str, Any] = {}
     for e in edges:
         incoming.setdefault(e.target, e)
 

@@ -44,9 +44,11 @@ from __future__ import annotations
 import hashlib
 import struct
 import unicodedata
+from collections.abc import Callable
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
+from typing import TypeAlias
 
 PT_MM = 25.4 / 72
 
@@ -121,6 +123,19 @@ def class_def(b: bytes, o: int) -> dict[int, int]:
 
 def _anchor(b: bytes, o: int) -> tuple[int, int]:
     return (_i16(b, o + 2), _i16(b, o + 4))
+
+
+_Test: TypeAlias = Callable[[int], bool]
+_Maker: TypeAlias = Callable[[int], _Test]
+
+
+def _class_maker(classes: dict[int, int]) -> _Maker:
+    """A test factory: `maker(v)` accepts the glyphs whose class is `v` (class 0 by default)."""
+
+    def maker(v: int) -> _Test:
+        return lambda x: classes.get(x, 0) == v
+
+    return maker
 
 
 @dataclass(frozen=True)
@@ -360,7 +375,9 @@ class Font:
 
     # --- GSUB ----------------------------------------------------------------------------
 
-    def substitute(self, glyphs: list[int], features: frozenset[str] = DEFAULT_FEATURES):
+    def substitute(
+        self, glyphs: list[int], features: frozenset[str] = DEFAULT_FEATURES
+    ) -> list[int]:
         """The glyph run after the GSUB lookups of `features`, applied in lookup order."""
         run = list(glyphs)
         for i in self.feature_lookups("GSUB", features):
@@ -432,7 +449,9 @@ class Font:
             return self._contextual(ltype, fmt, flag, st, run, pos)
         return None
 
-    def _match(self, run: list[int], pos: int, flag: int, tests, step: int) -> list[int] | None:
+    def _match(
+        self, run: list[int], pos: int, flag: int, tests: list[_Test], step: int
+    ) -> list[int] | None:
         """Positions matching each test in turn from `pos` (exclusive), or None."""
         out, at = [], pos
         for test in tests:
@@ -447,7 +466,8 @@ class Font:
     ) -> tuple[list[int], int] | None:
         b = self.data
         g = run[pos]
-        rules: list[tuple[list, list, list, int, int]] = []  # back, input (after 1st), ahead
+        # Each rule: back, input (after the first) and ahead tests, records offset, count.
+        rules: list[tuple[list[_Test], list[_Test], list[_Test], int, int]] = []
         if fmt == 3:
             if ltype == 5:  # glyphCount, substCount, input coverages, records
                 n_in, n_sub = _u16(b, st + 2), _u16(b, st + 4)
@@ -465,7 +485,7 @@ class Font:
             if not inputs or not self._covers(inputs[0], g):
                 return None
 
-            def cov(off: int):
+            def cov(off: int) -> _Test:
                 return lambda x: self._covers(off, x)
 
             rules.append(
@@ -478,6 +498,9 @@ class Font:
                 )
             )
         elif fmt in (1, 2):
+            back_c: _Maker
+            in_c: _Maker
+            ahead_c: _Maker
             k = self._cov_index(st + _u16(b, st + 2), g)
             if k < 0:
                 return None
@@ -485,7 +508,7 @@ class Font:
                 sets_at = st + 6
                 key = k
 
-                def same(v: int):
+                def same(v: int) -> _Test:
                     return lambda x: x == v
 
                 back_c = in_c = ahead_c = same
@@ -493,15 +516,15 @@ class Font:
                 if ltype == 5:
                     cd = class_def(b, st + _u16(b, st + 4))
                     sets_at, key = st + 8, cd.get(g, 0)
-                    in_c = back_c = ahead_c = lambda v, cd=cd: lambda x: cd.get(x, 0) == v
+                    in_c = back_c = ahead_c = _class_maker(cd)
                 else:
                     bcd = class_def(b, st + _u16(b, st + 4))
                     icd = class_def(b, st + _u16(b, st + 6))
                     acd = class_def(b, st + _u16(b, st + 8))
                     sets_at, key = st + 12, icd.get(g, 0)
-                    back_c = lambda v, cd=bcd: lambda x: cd.get(x, 0) == v  # noqa: E731
-                    in_c = lambda v, cd=icd: lambda x: cd.get(x, 0) == v  # noqa: E731
-                    ahead_c = lambda v, cd=acd: lambda x: cd.get(x, 0) == v  # noqa: E731
+                    back_c = _class_maker(bcd)
+                    in_c = _class_maker(icd)
+                    ahead_c = _class_maker(acd)
             n_sets = _u16(b, sets_at - 2)
             if key >= n_sets:
                 return None
@@ -534,14 +557,14 @@ class Font:
                         _u16(b, o),
                     )
                 )
-        for back, ins, ahead, records, n_sub in rules:
-            in_pos = self._match(run, pos, flag, ins, 1)
+        for back_tests, in_tests, ahead_tests, records, n_sub in rules:
+            in_pos = self._match(run, pos, flag, in_tests, 1)
             if in_pos is None:
                 continue
             last = in_pos[-1] if in_pos else pos
-            if self._match(run, last, flag, ahead, 1) is None:
+            if self._match(run, last, flag, ahead_tests, 1) is None:
                 continue
-            if self._match(run, pos, flag, back, -1) is None:
+            if self._match(run, pos, flag, back_tests, -1) is None:
                 continue
             positions = [pos, *in_pos]
             out = list(run)

@@ -43,6 +43,7 @@ def test_agents_md_names_the_gate_and_the_rules():
         '.venv/bin/pip install -e ".[dev]"',
         ".venv/bin/ruff check .",
         ".venv/bin/ruff format --check .",
+        ".venv/bin/mypy src/hand_script",
         ".venv/bin/pytest",
         "alphabet-data-schema.md",
         "CHANGELOG.md",
@@ -63,3 +64,18 @@ def test_the_checker_rejects_an_unknown_subcommand():
     fake = "```bash\n.venv/bin/hand-script frobnicate --now\n```"
     (words,) = _commands(fake)
     assert words[1] not in _subcommands()
+
+
+def test_the_type_check_is_wired_into_ci_and_the_docs():
+    import tomllib
+
+    config = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert config["tool"]["mypy"]["strict"] is True
+    assert config["tool"]["mypy"]["warn_unused_ignores"] is True
+    assert config["tool"]["mypy"]["check_untyped_defs"] is True
+    assert any(dep.startswith("mypy") for dep in config["project"]["optional-dependencies"]["dev"])
+    assert config["project"]["dependencies"] == []
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    assert "run: mypy src/hand_script" in ci
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert readme.count(".venv/bin/mypy src/hand_script") >= 2

@@ -9,6 +9,7 @@ import sys
 from dataclasses import asdict
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 from hand_script import (
     __version__,
@@ -521,7 +522,7 @@ def cmd_concept(args: argparse.Namespace) -> int:
     """List the concept groups, or show one concept across every script it is written in."""
     net = load_lexical_network()
     if args.concept is None:
-        rows = []
+        rows: list[dict[str, Any]] = []
         for cl in net.clusters:
             view = concept_view(cl.id, network=net)
             rows.append(
@@ -536,7 +537,7 @@ def cmd_concept(args: argparse.Namespace) -> int:
         if args.json:
             _write_output(json.dumps(rows, indent=2, ensure_ascii=False), None)
         else:
-            lines = [f"{len(rows)} concept groups"]
+            lines: list[str] = [f"{len(rows)} concept groups"]
             lines += [
                 f"{r['id']:20s} {r['forms']:3d} forms  {len(r['scripts']):2d} scripts  {r['title']}"
                 for r in rows
@@ -1517,7 +1518,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "languages":
         lmap = load_language_map()
-        entries = lmap.filter_languages(
+        languages = lmap.filter_languages(
             family=args.family,
             tier=args.tier,
             script=args.script,
@@ -1526,7 +1527,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.json:
             payload = {
                 "audit": lmap.count_audit(),
-                "languages": [asdict(e) for e in entries],
+                "languages": [asdict(lang) for lang in languages],
             }
             _write_output(json.dumps(payload, indent=2, ensure_ascii=False), None)
         else:
@@ -1534,12 +1535,12 @@ def main(argv: list[str] | None = None) -> int:
             lines = [
                 f"Audit: {audit['turn6_core_languages']} Turn-6 core languages + "
                 f"{audit['archive_expansion_languages']} archive expansions "
-                f"({len(entries)} matched)"
+                f"({len(languages)} matched)"
             ]
-            for e in entries:
+            for lang in languages:
                 lines.append(
-                    f"- {e.id} ({e.name}) | family={e.family} | tier={e.tier} | "
-                    f"status={e.archive_status} | scripts={','.join(e.scripts)}"
+                    f"- {lang.id} ({lang.name}) | family={lang.family} | tier={lang.tier} | "
+                    f"status={lang.archive_status} | scripts={','.join(lang.scripts)}"
                 )
             _write_output("\n".join(lines), None)
         return 0
@@ -1573,17 +1574,17 @@ def main(argv: list[str] | None = None) -> int:
             )
         if args.json:
             _write_output(
-                json.dumps([asdict(e) for e in edges], indent=2, ensure_ascii=False),
+                json.dumps([asdict(edge) for edge in edges], indent=2, ensure_ascii=False),
                 None,
             )
         else:
             lines = [f"Matched edges: {len(edges)}"]
-            for e in edges:
-                src = nodes_lookup[e.source]
-                tgt = nodes_lookup[e.target]
+            for edge in edges:
+                src = nodes_lookup[edge.source]
+                tgt = nodes_lookup[edge.target]
                 lines.append(
-                    f"- [{e.cluster} | {e.relation}] {src.form} ({src.language}) -> "
-                    f"{tgt.form} ({tgt.language}): {e.evidence}"
+                    f"- [{edge.cluster} | {edge.relation}] {src.form} ({src.language}) -> "
+                    f"{tgt.form} ({tgt.language}): {edge.evidence}"
                 )
             _write_output("\n".join(lines), None)
         return 0
@@ -1607,8 +1608,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "check-log":
-        entries = load_practice_log(args.log_path)
-        summary = summarize_practice_log(entries)
+        practice_entries = load_practice_log(args.log_path)
+        summary = summarize_practice_log(practice_entries)
         if args.json:
             _write_output(_json_text(summary), None)
         else:

@@ -316,33 +316,33 @@ def build_plan(
                 week_letter_groups[sid] = (completed + 1, due)
         for d in range(1, COPY_DAYS + 1):
             day_date = wk_start + timedelta(days=d - 1)
-            sid = week_turn[(d - 1) % len(week_turn)] if week_turn else None
+            day_sid = week_turn[(d - 1) % len(week_turn)] if week_turn else None
             copy = note = ""
             minutes = 0
             editions: list[str] = []
-            if sid is not None:
-                mine = [i for i in range(COPY_DAYS) if week_turn[i % len(week_turn)] == sid]
+            if day_sid is not None:
+                mine = [i for i in range(COPY_DAYS) if week_turn[i % len(week_turn)] == day_sid]
                 part = mine.index(d - 1)
-                k = dict(active_k).get(sid)
-                if sid in week_letter_groups:
-                    first_group, last_group = week_letter_groups[sid]
+                k = dict(active_k).get(day_sid)
+                if day_sid in week_letter_groups:
+                    first_group, last_group = week_letter_groups[day_sid]
                     copy, note = _letter_groups_copy(
-                        files[sid], first_group, last_group, part, len(mine)
+                        files[day_sid], first_group, last_group, part, len(mine)
                     )
                     if (
                         last_group == LETTER_WEEKS
-                        and sid in delayed_letters
+                        and day_sid in delayed_letters
                         and part == len(mine) - 1
                     ):
-                        p_copy, p_note, ed = _passage(files[sid], copy_counts.get(sid, 0))
+                        p_copy, p_note, ed = _passage(files[day_sid], copy_counts.get(day_sid, 0))
                         copy = f"{copy}  {p_copy}"
                         note = f"{note}; passage: {p_note}"
                         editions.append(ed)
                 else:
-                    copy, note, ed = _passage(files[sid], (w - 1) * len(mine) + part)
+                    copy, note, ed = _passage(files[day_sid], (w - 1) * len(mine) + part)
                     editions.append(ed)
                 minutes = ACTIVE_MINUTES
-                copy_counts[sid] = copy_counts.get(sid, 0) + 1
+                copy_counts[day_sid] = copy_counts.get(day_sid, 0) + 1
             rv = review[(w + d) % len(review)] if review and active_k else None
             r_copy = r_note = ""
             if rv is not None:
@@ -352,7 +352,7 @@ def build_plan(
                 Day(
                     day_date,
                     d,
-                    files[sid] if sid else None,
+                    files[day_sid] if day_sid else None,
                     copy,
                     note,
                     minutes,

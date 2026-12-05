@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import unicodedata
 from dataclasses import dataclass
+from typing import Literal
 
 
 @dataclass(frozen=True)
@@ -53,7 +54,10 @@ def inspect_codepoint(ch: str) -> CodepointInfo:
 
 
 def inspect_text(
-    text: str, *, normalize: str | None = "NFC", skip_whitespace: bool = False
+    text: str,
+    *,
+    normalize: Literal["NFC", "NFD", "NFKC", "NFKD"] | None = "NFC",
+    skip_whitespace: bool = False,
 ) -> tuple[GraphemeBreakdown, ...]:
     """Segment `text` into base characters plus attached combining marks.
 

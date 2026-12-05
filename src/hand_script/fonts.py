@@ -28,6 +28,7 @@ import json
 import os
 import re
 import urllib.request
+from collections.abc import Iterable
 from functools import cache
 from importlib import resources
 from pathlib import Path
@@ -68,7 +69,7 @@ def parse_ranges(text: str) -> list[tuple[int, int]]:
     return out
 
 
-def format_ranges(codepoints) -> str:
+def format_ranges(codepoints: Iterable[int]) -> str:
     """Sorted code points as compact hex ranges: {0x20, 0x21, 0x41} -> '20-21 41'."""
     cps = sorted(set(codepoints))
     parts = []

@@ -1327,7 +1327,7 @@ The version has one source, `__version__` in `src/hand_script/__init__.py`;
 `pyproject.toml` reads it through hatch's dynamic version. What each version
 contains is in [`CHANGELOG.md`](CHANGELOG.md), item by item with its pull request.
 
-1. **The gate.** `.venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/pytest`
+1. **The gate.** `.venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/mypy src/hand_script && .venv/bin/pytest`
    passes, and `.venv/bin/hand-script glyphs` exits 0.
 2. **The packaging tests** (`tests/test_packaging.py`, part of `pytest`, offline):
    the wheel and source distribution are built from the working tree with hatchling
@@ -1385,8 +1385,13 @@ Run the same checks locally before changing code:
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
+.venv/bin/mypy src/hand_script
 .venv/bin/pytest
 ```
+
+`mypy` is configured in `[tool.mypy]` in `pyproject.toml` (Python 3.11, `strict`, with the two
+relaxations that file explains: bare `dict` / `list` for the JSON-shaped data, and returns of
+values read from it). A `# type: ignore` needs an error code and a reason.
 
 CI runs those checks in the existing Python 3.11, 3.12 and 3.13 test matrix. A separate
 `glyphs` job caches the open-licence faces under a key derived from the font registries,
