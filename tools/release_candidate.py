@@ -177,7 +177,7 @@ def wheel_problems(wheel: Path, root: Path = ROOT) -> list[str]:
     return [f"missing from wheel: {n}" for n in sorted(wanted) if n not in names]
 
 
-def build_site(out: Path, day: date, *, fonts: bool = False) -> None:
+def build_site(out: Path, day: date, *, bundle_fonts: bool = False) -> None:
     """Write the offline site with the installed ``hand_script``, dated ``day``."""
     command = [
         sys.executable,
@@ -189,7 +189,7 @@ def build_site(out: Path, day: date, *, fonts: bool = False) -> None:
         "--date",
         day.isoformat(),
     ]
-    if fonts:
+    if bundle_fonts:
         command.append("--fonts")
     done = subprocess.run(
         command,
@@ -261,7 +261,9 @@ def verify_sums(folder: Path) -> int:
     return len(listed)
 
 
-def build(out: Path, day: date | None = None, root: Path = ROOT) -> dict[str, object]:
+def build(
+    out: Path, day: date | None = None, root: Path = ROOT, *, bundle_fonts: bool = False
+) -> dict[str, object]:
     """Build the whole candidate into ``out``, which must be absent or empty."""
     if out.exists() and any(out.iterdir()):
         raise CandidateError(f"{out} is not empty; the candidate is built into a fresh folder")
@@ -281,10 +283,10 @@ def build(out: Path, day: date | None = None, root: Path = ROOT) -> dict[str, ob
     if problems:
         raise CandidateError("source distribution failed validation:\n" + "\n".join(problems))
     day = day or commit_date(root)
-    build_site(out / SITE, day)
+    build_site(out / SITE, day, bundle_fonts=bundle_fonts)
     with tempfile.TemporaryDirectory() as temporary:
         bundled_site = Path(temporary) / SITE
-        build_site(bundled_site, day, fonts=True)
+        build_site(bundled_site, day, bundle_fonts=True)
         site_zip = build_site_zip(bundled_site, out / f"{project_name(root)}-site.zip")
     write_sums(out)
     count = verify_sums(out)
@@ -304,9 +306,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--date", help="YYYY-MM-DD for the site (default: the HEAD commit's committer date)"
     )
+    ap.add_argument(
+        "--fonts",
+        action="store_true",
+        help="bundle the registered, SHA-256-verified faces with the site",
+    )
     args = ap.parse_args(argv)
     try:
-        made = build(Path(args.out), date.fromisoformat(args.date) if args.date else None)
+        made = build(
+            Path(args.out),
+            date.fromisoformat(args.date) if args.date else None,
+            bundle_fonts=args.fonts,
+        )
     except (CandidateError, ValueError) as e:
         print(f"release-candidate: {e}", file=sys.stderr)
         return 1

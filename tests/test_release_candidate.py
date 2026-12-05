@@ -115,11 +115,11 @@ def test_build_dates_the_site_from_the_commit(
 ) -> None:
     given: list[tuple[date, bool]] = []
 
-    def fake_site(out: Path, day: date, *, fonts: bool = False) -> None:
-        given.append((day, fonts))
+    def fake_site(out: Path, day: date, *, bundle_fonts: bool = False) -> None:
+        given.append((day, bundle_fonts))
         out.mkdir()
         (out / "index.html").write_text(f"<p>{day}</p>", encoding="utf-8")
-        if fonts:
+        if bundle_fonts:
             (out / "fonts").mkdir()
             (out / "fonts" / "OFL.txt").write_text("font licence", encoding="utf-8")
 
@@ -147,10 +147,10 @@ def test_build_dates_the_site_from_the_commit(
 def test_two_candidate_builds_have_identical_archives_and_manifest(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    def fake_site(out: Path, day: date, *, fonts: bool = False) -> None:
+    def fake_site(out: Path, day: date, *, bundle_fonts: bool = False) -> None:
         out.mkdir()
         (out / "index.html").write_text(f"<p>{day}</p>\n", encoding="utf-8")
-        if fonts:
+        if bundle_fonts:
             (out / "fonts").mkdir()
             (out / "fonts" / "face.ttf").write_bytes(b"font")
 
@@ -167,6 +167,21 @@ def test_two_candidate_builds_have_identical_archives_and_manifest(
     }
     for name in release_files:
         assert (first / name).read_bytes() == (second / name).read_bytes(), name
+
+
+def test_build_can_request_the_verified_font_site(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    bundled: list[bool] = []
+
+    def fake_site(out: Path, day: date, *, bundle_fonts: bool = False) -> None:
+        bundled.append(bundle_fonts)
+        out.mkdir()
+        (out / "index.html").write_text(f"<p>{day}</p>", encoding="utf-8")
+
+    monkeypatch.setattr(rc, "build_site", fake_site)
+    rc.build(tmp_path / "candidate", bundle_fonts=True)
+    assert bundled == [True, True]
 
 
 def test_main_reports_failures_without_a_traceback(

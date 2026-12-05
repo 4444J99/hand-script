@@ -13,6 +13,11 @@ pull request that brought it in.
   `hand-script-site.zip` beside the wheel and expanded site; its single `SHA256SUMS`
   covers all three publishable archives and every expanded site file (#204).
 
+- The manual, main-only GitHub Pages workflow caches the registered faces, fetches them
+  only on a cache miss with their pinned URLs and SHA-256 checks, and builds the deployed
+  site with `--fonts`, so its local CSS, every named face and `fonts/OFL.txt` travel in the
+  Pages artifact (#197).
+
 - `hand-script log merge A.jsonl B.jsonl -o OUT.jsonl` joins two practice logs, validating both
   as every log command does, dropping records identical in every field, ordering by date and
   then first appearance, refusing an existing `OUT` without `--overwrite`, and printing the
