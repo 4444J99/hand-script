@@ -601,16 +601,16 @@ def audit(data: dict | None = None) -> list[str]:
                 problems.append(f"{sid}: no hand '{entry['hand_id']}' in hands.json")
                 hand_letters = []
             for hl in hand_letters:
-                hl_letter = table.get(hl["hl_letter"])
+                hl_letter = table.get(hl["letter"])
                 if hl_letter is None:
                     continue
                 text = " ".join(hl["strokes"])
                 if (hl_letter.get("exit") == "waistline") != ("tie" in text):
-                    problems.append(f"{sid}: exit of {hl['hl_letter']} disagrees with the hand")
+                    problems.append(f"{sid}: exit of {hl['letter']} disagrees with the hand")
                 if hl_letter.get("entry") != _hand_entry(text):
-                    problems.append(f"{sid}: entry of {hl['hl_letter']} disagrees with the hand")
+                    problems.append(f"{sid}: entry of {hl['letter']} disagrees with the hand")
                 if ("lift" in hl_letter) != (len(hl["strokes"]) > 1):
-                    problems.append(f"{sid}: lift of {hl['hl_letter']} disagrees with the hand")
+                    problems.append(f"{sid}: lift of {hl['letter']} disagrees with the hand")
         for lig in entry["ligatures"]:
             if "unicode" in lig:
                 try:
