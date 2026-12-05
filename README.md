@@ -640,6 +640,8 @@ where the Church Slavonic titlo sits, or Coptic 900.
 .venv/bin/hand-script report --focus 3 --json
 ```
 
+`--json` prints one UTF-8 JSON document with sorted keys and a `schema` integer (1); `log summary`, `next`, `today`, `plan`, `doctor`, `check-log` and `review` follow the same shape.
+
 `report` only reads the log (`--file`, then `$HAND_SCRIPT_LOG`, then
 `data/practice-log.jsonl`). It never appends to the log, never creates it, and refuses an
 output path that is the log itself. It works on an empty or missing log. Entries dated
@@ -1127,6 +1129,7 @@ script with a criterion at 1 or below back for review (see above).
 ```bash
 .venv/bin/hand-script review                     # 7 days from today, to stdout
 .venv/bin/hand-script review --days 14 --date 2026-12-01 --seed 3 --paper letter -o review.html
+.venv/bin/hand-script review --days 3 --date 2026-12-01 --json   # the prompts and answers, no page
 ```
 
 One page per day of recall prompts. The prompts are drawn from every script that has an
@@ -1231,7 +1234,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `reading ID\|all` | Reading passages: founding-text excerpts with transliteration, word-by-word gloss (new words marked) and translation, graded by plan stage; or check them against the word lists | `--json`, `--check` (exit 1 on a problem), `-o/--output FILE`, `--out DIR` (default `reading`, for `all`), `--paper a4\|letter` |
 | `packet ID\|all` | Write weekly packet HTML | `--out DIR` (default `packets`), `--file LOG`, `--date YYYY-MM-DD` |
 | `log add ID` | Append one sitting to the practice log, optionally scored on the script's rubric | `--minutes`, `--characters`, `--lines`, `--focus`, `--note`, `--confused A/B` (repeatable), `--date`, `--score CRITERION=N` (0-3, repeatable) |
-| `log summary` | Show totals, per-script totals, and streaks | Use `log --file PATH` before `add` or `summary` |
+| `log summary` | Show totals, per-script totals, and streaks | Use `log --file PATH` before `add` or `summary`; `--date YYYY-MM-DD` (streaks as of that day, default today), `--json` (the same totals plus `as_of`) |
 | `log export` | Export the selected append-only JSONL log as deterministic CSV | Use `log --file PATH` before `export`; `-o/--output FILE` (default stdout) |
 | `log import CSV` | Validate and atomically import a CSV backup into a new JSONL log | `-o/--output FILE` (required), `--overwrite` to replace an existing destination |
 | `completion bash\|zsh\|fish` | Print a tab-completion script for the shell to stdout (installs nothing; see "Shell completion" below) | none |

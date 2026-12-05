@@ -9,6 +9,11 @@ pull request that brought it in.
 
 ### Added
 
+- `--json` for `log summary` (with `--date`, so streaks need no wall clock) and `review` (the
+  prompts and answers of each day). The JSON of `report`, `next`, `today`, `plan`, `doctor`
+  and `check-log` is now one UTF-8 document with sorted keys and a `schema` integer, and
+  `tests/test_cli_json.py` runs each on a fixture log for valid JSON, the `schema` field,
+  identical output on two runs and an unchanged text form (#192)
 - `tests/test_page_audit.py` audits every page the site builds and the packet, report, next,
   review and today pages with `html.parser`: `<html lang>`, a non-empty title, a viewport
   meta, exactly one `<h1>`, heading levels that never skip down, balanced and nested tags,

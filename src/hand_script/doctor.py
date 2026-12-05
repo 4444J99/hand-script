@@ -258,6 +258,7 @@ def as_json(checks: list[Check]) -> dict[str, Any]:
     return {
         "checks": [asdict(check) for check in checks],
         "ok": not any(c.required and c.status == "FAIL" for c in checks),
+        "schema": 1,
     }
 
 
@@ -274,7 +275,7 @@ def report(args: argparse.Namespace) -> int:
     """Print the report for parsed ``args``; exit status 1 on any required failure."""
     checks = run(output_dir=args.output_dir, font_dir=args.font_dir)
     if args.json:
-        print(json.dumps(as_json(checks), indent=2))
+        print(json.dumps(as_json(checks), indent=2, sort_keys=True))
     else:
         for check in checks:
             suffix = " (optional warning)" if check.warning else ""
