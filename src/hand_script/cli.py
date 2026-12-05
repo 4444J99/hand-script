@@ -82,6 +82,16 @@ def _write_output(content: str, output_path: Path | None, *, newline: str | None
         output_path.write_text(content, encoding="utf-8", newline=newline)
 
 
+JSON_SCHEMA = 1
+
+
+def _json_text(data: dict) -> str:
+    """One UTF-8 JSON document: sorted keys, a `schema` integer, no wall-clock additions."""
+    return json.dumps(
+        {**data, "schema": JSON_SCHEMA}, indent=2, sort_keys=True, ensure_ascii=False, default=str
+    )
+
+
 def _sheet(html: str, args: argparse.Namespace) -> str:
     """A rendered page set for the paper chosen with --paper (A4 by default)."""
     return paper.apply(html, getattr(args, "paper", paper.DEFAULT))
@@ -216,7 +226,12 @@ def cmd_log_add(args: argparse.Namespace) -> int:
 def cmd_log_summary(args: argparse.Namespace) -> int:
     """Print totals, per-script breakdown and streaks for the practice log."""
     entries = log.read(_log_path(args))
-    print(log.format_summary(log.summarize(entries, date.today())))
+    as_of = date.fromisoformat(args.date) if args.date else date.today()
+    summary = log.summarize(entries, as_of)
+    if args.json:
+        print(_json_text({**summary, "as_of": as_of.isoformat()}))
+    else:
+        print(log.format_summary(summary))
     return 0
 
 
@@ -310,7 +325,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
     start = date.fromisoformat(args.start) if args.start else date.today()
     built = plan.build_plan(start, track=args.track, stage=args.stage, cap=args.cap)
     if args.json:
-        print(json.dumps(plan.plan_to_dict(built), ensure_ascii=False, indent=2))
+        print(_json_text(plan.plan_to_dict(built)))
         return 0
     calendar = args.format == "ical" or (
         args.format == "auto" and args.output is not None and args.output.suffix.lower() == ".ics"
@@ -340,6 +355,10 @@ def cmd_review(args: argparse.Namespace) -> int:
     """Write the mixed-script review pages for `args.days` days, answer key at the back."""
     start = date.fromisoformat(args.date) if args.date else date.today()
     try:
+        if args.json:
+            built = review.build(start, args.days, args.seed)
+            print(_json_text({"days": [asdict(d) for d in built], "seed": args.seed}))
+            return 0
         html = review.review(start, args.days, args.seed)
     except ValueError as e:
         print(f"hand-script review: {e}", file=sys.stderr)
@@ -743,7 +762,7 @@ def cmd_next(args: argparse.Namespace) -> int:
     if args.output is not None:
         report.write_report(_sheet(sequencing.render_next(step), args), args.output, log_path)
     if args.json:
-        print(json.dumps(asdict(step), indent=2, default=str, ensure_ascii=False))
+        print(_json_text(json.loads(json.dumps(asdict(step), default=str))))
     else:
         print(sequencing.format_next(step))
     if args.output is not None:
@@ -762,7 +781,7 @@ def cmd_today(args: argparse.Namespace) -> int:
     out = args.output or Path("reports") / f"today-{day.isoformat()}.html"
     report.write_report(_sheet(today.render_today(t), args), out, log_path)
     if args.json:
-        print(json.dumps(asdict(t), indent=2, default=str, ensure_ascii=False))
+        print(_json_text(json.loads(json.dumps(asdict(t), default=str))))
     else:
         print(today.format_today(t))
     if not args.json:
@@ -778,7 +797,7 @@ def cmd_report(args: argparse.Namespace) -> int:
     out = args.output or report.default_output(as_of)
     report.write_report(report.render_report(rep), out, log_path)
     if args.json:
-        print(json.dumps(asdict(rep), indent=2, default=str))
+        print(_json_text(json.loads(json.dumps(asdict(rep), default=str))))
     else:
         print(report.format_report(rep))
         print(out)
@@ -1046,6 +1065,9 @@ def build_parser() -> argparse.ArgumentParser:
         "--seed", type=int, default=review.DEFAULT_SEED, help="seed for the draw (default 0)"
     )
     rv.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
+    rv.add_argument(
+        "--json", action="store_true", help="Emit the prompts and answers as JSON, no page"
+    )
     _add_paper(rv)
     rv.set_defaults(fn=cmd_review)
     tr = sub.add_parser(
@@ -1243,6 +1265,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     a.set_defaults(fn=cmd_log_add)
     sm = ls.add_parser("summary", help="totals, per-script, streaks")
+    sm.add_argument("--date", help="count streaks as of this day, YYYY-MM-DD (default today)")
+    sm.add_argument("--json", action="store_true", help="Emit JSON output")
     sm.set_defaults(fn=cmd_log_summary)
     ex = ls.add_parser("export", help="export the practice log as CSV")
     ex.add_argument("-o", "--output", type=Path, help="CSV path (default stdout)")
@@ -1586,7 +1610,7 @@ def main(argv: list[str] | None = None) -> int:
         entries = load_practice_log(args.log_path)
         summary = summarize_practice_log(entries)
         if args.json:
-            _write_output(json.dumps(summary, indent=2, sort_keys=True), None)
+            _write_output(_json_text(summary), None)
         else:
             lines = [
                 f"Sessions: {summary['total_sessions']} | Total minutes: {summary['total_minutes']}"
