@@ -306,6 +306,48 @@ def cmd_log_import(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_log_merge(args: argparse.Namespace) -> int:
+    """Join two practice logs into a new, date-ordered one."""
+    try:
+        result = log.merge(args.first, args.second, args.output, overwrite=args.overwrite)
+    except FileExistsError:
+        raise
+    except OSError as e:
+        where = e.filename if e.filename is not None else args.output
+        print(f"error: {where}: {e.strerror or e}")
+        return 2
+    print(
+        f"merged {result.total} records to {args.output}: "
+        f"{result.from_first} from {args.first}, {result.from_second} from {args.second}, "
+        f"{result.duplicates} duplicates dropped"
+    )
+    return 0
+
+
+def cmd_log_check(args: argparse.Namespace) -> int:
+    """Report every malformed line, unknown script, impossible or out-of-order date; read-only."""
+    path = _log_path(args)
+    known = set(load_script_catalog().by_id()) | set(scripts.available())
+    try:
+        problems = log.check(path, known)
+    except OSError as e:
+        print(f"error: cannot read {e.filename or path}: {e.strerror or e}")
+        return 2
+    if args.json:
+        print(
+            _json_text(
+                {"file": str(path), "ok": not problems, "problems": [p.to_dict() for p in problems]}
+            )
+        )
+    elif problems:
+        for problem in problems:
+            print(f"{path}:{problem.line}: {problem.reason}")
+        print(f"{len(problems)} problem(s) in {path}")
+    else:
+        print(f"{path}: no problems")
+    return 1 if problems else 0
+
+
 def cmd_packet(args: argparse.Namespace) -> int:
     """Write one weekly packet HTML file per script into `args.out`."""
     ids = scripts.available() if args.script == "all" else [args.script]
@@ -1281,6 +1323,29 @@ def build_parser() -> argparse.ArgumentParser:
         "--overwrite", action="store_true", help="replace an existing destination atomically"
     )
     im.set_defaults(fn=cmd_log_import)
+    mg = ls.add_parser(
+        "merge", help="join two practice logs into a new one, ordered by date, duplicates dropped"
+    )
+    mg.add_argument("first", type=Path, help="first JSONL log")
+    mg.add_argument("second", type=Path, help="second JSONL log")
+    mg.add_argument(
+        "-o", "--output", type=Path, required=True, help="destination JSONL path (required)"
+    )
+    mg.add_argument(
+        "--overwrite", action="store_true", help="replace an existing destination atomically"
+    )
+    mg.set_defaults(fn=cmd_log_merge)
+    ck = ls.add_parser(
+        "check", help="report malformed lines, unknown scripts and out-of-order dates (read-only)"
+    )
+    # SUPPRESS: a `--file` before `check` (the log-level option) is not overwritten by a default.
+    ck.add_argument(
+        "--file",
+        default=argparse.SUPPRESS,
+        help="log path (default data/practice-log.jsonl or $HAND_SCRIPT_LOG)",
+    )
+    ck.add_argument("--json", action="store_true", help="Emit JSON output")
+    ck.set_defaults(fn=cmd_log_check)
 
     # Cross-script layer: concepts, founding texts, resources, look-alikes.
     p_con = sub.add_parser("concept", help="list concept groups, or one concept in every script")
