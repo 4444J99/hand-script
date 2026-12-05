@@ -40,10 +40,15 @@ to print and write on; it records nothing.
 ## Option 1: GitHub Pages, from the workflow
 
 `.github/workflows/pages.yml` runs only when the owner starts it by hand
-(`workflow_dispatch`); it does not run on push, tag or release. It builds the candidate
-with `tools/release_candidate.py` as the `release-candidate` workflow does, checks
-`SHA256SUMS`, and deploys `candidate/site` with the official Pages actions, each pinned by
-full commit SHA. Its permissions are `contents: read`, `pages: write` and `id-token: write`.
+(`workflow_dispatch`); it does not run on push, tag or release. Like the
+`release-candidate` workflow, it builds with `tools/release_candidate.py`, but Pages adds
+`--fonts` so that its `candidate/site` includes the registered faces. It checks
+`SHA256SUMS` and deploys that site with the official Pages actions, each pinned by full
+commit SHA. Before building, it restores a cache keyed by `fonts.json` and the font
+licence registry. On a cache miss it runs `hand-script fonts --fetch`, which downloads only
+the registry's commit-pinned URLs and refuses a SHA-256 mismatch; on a hit it downloads
+nothing. The `site --fonts` build verifies the cached files again before they can enter the
+artifact. Its permissions are `contents: read`, `pages: write` and `id-token: write`.
 
 1. Decide the owner's questions below, the licence first.
 2. In the repository's **Settings > Pages**, set **Source** to **GitHub Actions**.
@@ -52,9 +57,10 @@ full commit SHA. Its permissions are `contents: read`, `pages: write` and `id-to
    and check the index loads, a filter works, and one contents page prints.
 
 It deploys only when started on `main`; a run on another branch or tag builds nothing
-public. The workflow's site is the candidate's: built without `--fonts`, so a visitor's machine
-draws Tibetan, Ethiopic, Ogham, Runic, Coptic and Tifinagh in whatever faces it has. To
-publish with the bundled faces, use option 2.
+public. The deployed tree contains every registered face its pages name and
+`fonts/OFL.txt`; its generated `@font-face` rules point only to those local files. Thus
+Tibetan, Ethiopic, Ogham, Runic, Coptic and Tifinagh do not depend on faces installed on a
+visitor's machine.
 
 ## Option 2: any static host, with the bundled faces
 

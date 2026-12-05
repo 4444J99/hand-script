@@ -301,7 +301,7 @@ def test_the_workflow_builds_like_the_release_candidate_and_deploys_the_site():
     text = workflow_text()
     candidate = CANDIDATE.read_text(encoding="utf-8")
     command = "python tools/release_candidate.py --out candidate"
-    assert command in text and command in candidate
+    assert f"{command} --fonts" in text and command in candidate
     assert "pip install" in text
     assert "sha256sum --check --strict --quiet SHA256SUMS" in text
     assert "path: candidate/site" in text
@@ -309,3 +309,26 @@ def test_the_workflow_builds_like_the_release_candidate_and_deploys_the_site():
     assert "needs: build" in text
     for line in text.splitlines():
         assert "\t" not in line
+
+
+def test_pages_fetches_only_on_a_cache_miss_and_builds_with_verified_fonts():
+    text = workflow_text()
+    assert "HAND_SCRIPT_FONTS: ${{ github.workspace }}/.cache/hand-script/fonts" in text
+    assert "uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4" in text
+    assert "hashFiles('src/hand_script/data/fonts.json', " in text
+    assert "'src/hand_script/data/font_licenses.json')" in text
+    fetch = re.search(
+        r"- name: Fetch registered faces\n"
+        r"\s+if: steps\.font-cache\.outputs\.cache-hit != 'true'\n"
+        r"\s+run: hand-script fonts --fetch",
+        text,
+    )
+    assert fetch, "the registered fetch must run only after a cache miss"
+    assert "python tools/release_candidate.py --out candidate --fonts" in text
+    assert "path: candidate/site" in text
+
+
+def test_guide_distinguishes_the_pages_and_release_candidate_site_builds():
+    text = GUIDE.read_text(encoding="utf-8")
+    assert "Pages adds\n`--fonts`" in text
+    assert "`candidate/site` includes the registered faces" in text

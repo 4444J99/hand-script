@@ -165,10 +165,22 @@ def wheel_problems(wheel: Path, root: Path = ROOT) -> list[str]:
     return [f"missing from wheel: {n}" for n in sorted(wanted) if n not in names]
 
 
-def build_site(out: Path, day: date) -> None:
+def build_site(out: Path, day: date, *, bundle_fonts: bool = False) -> None:
     """Write the offline site with the installed ``hand_script``, dated ``day``."""
+    command = [
+        sys.executable,
+        "-m",
+        "hand_script",
+        "site",
+        "--out",
+        str(out),
+        "--date",
+        day.isoformat(),
+    ]
+    if bundle_fonts:
+        command.append("--fonts")
     done = subprocess.run(
-        [sys.executable, "-m", "hand_script", "site", "--out", str(out), "--date", day.isoformat()],
+        command,
         capture_output=True,
         text=True,
     )
@@ -224,7 +236,9 @@ def verify_sums(folder: Path) -> int:
     return len(listed)
 
 
-def build(out: Path, day: date | None = None, root: Path = ROOT) -> dict[str, object]:
+def build(
+    out: Path, day: date | None = None, root: Path = ROOT, *, bundle_fonts: bool = False
+) -> dict[str, object]:
     """Build the whole candidate into ``out``, which must be absent or empty."""
     if out.exists() and any(out.iterdir()):
         raise CandidateError(f"{out} is not empty; the candidate is built into a fresh folder")
@@ -240,7 +254,7 @@ def build(out: Path, day: date | None = None, root: Path = ROOT) -> dict[str, ob
     wheel = build_wheel(out, root)
     check_wheel_version(wheel, expected)
     day = day or commit_date(root)
-    build_site(out / SITE, day)
+    build_site(out / SITE, day, bundle_fonts=bundle_fonts)
     write_sums(out)
     count = verify_sums(out)
     return {"version": expected, "wheel": wheel.name, "date": day.isoformat(), "files": count}
@@ -252,9 +266,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--date", help="YYYY-MM-DD for the site (default: the HEAD commit's committer date)"
     )
+    ap.add_argument(
+        "--fonts",
+        action="store_true",
+        help="bundle the registered, SHA-256-verified faces with the site",
+    )
     args = ap.parse_args(argv)
     try:
-        made = build(Path(args.out), date.fromisoformat(args.date) if args.date else None)
+        made = build(
+            Path(args.out),
+            date.fromisoformat(args.date) if args.date else None,
+            bundle_fonts=args.fonts,
+        )
     except (CandidateError, ValueError) as e:
         print(f"release-candidate: {e}", file=sys.stderr)
         return 1

@@ -111,10 +111,14 @@ class BundledSiteTests(unittest.TestCase):
         }
         on_disk = {f"fonts/{p.name}" for p in fonts_dir.iterdir()}
         self.assertEqual(on_disk, used | {f"fonts/{site_fonts.LICENSE_FILE}"})
+        self.assertEqual(
+            on_disk,
+            {f"fonts/{face['file']}" for face in self.registry["faces"]}
+            | {f"fonts/{site_fonts.LICENSE_FILE}"},
+        )
         for face in self.registry["faces"]:
             path = fonts_dir / face["file"]
-            if path.exists():
-                self.assertEqual(path.read_bytes(), (self.font_dir / face["file"]).read_bytes())
+            self.assertEqual(path.read_bytes(), (self.font_dir / face["file"]).read_bytes())
         # The fonts are listed before the index, which stays last.
         self.assertEqual(self.written[-1].name, "index.html")
         self.assertIn(fonts_dir / site_fonts.LICENSE_FILE, self.written)
