@@ -37,6 +37,10 @@ _spec.loader.exec_module(release_candidate)
 PACKAGE = ROOT / "src" / "hand_script"
 DATA = PACKAGE / "data"
 
+# The workflows export pip constraint variables; pip rejects --build-constraint together
+# with --no-build-isolation, and these offline installs need neither.
+CLEAN_ENV = {"PYTHONPATH", "VIRTUAL_ENV", "PIP_CONSTRAINT", "PIP_BUILD_CONSTRAINT"}
+
 
 def _build_wheel(out: Path) -> Path:
     """Build the wheel with hatchling's PEP 517 hook, run in the project root."""
@@ -137,7 +141,7 @@ def test_installed_wheel_runs_outside_the_repository(wheel: Path, tmp_path: Path
     venv.EnvBuilder(with_pip=True, clear=True).create(env_dir)
     bindir = env_dir / ("Scripts" if os.name == "nt" else "bin")
     python = bindir / "python"
-    env = {k: v for k, v in os.environ.items() if k not in {"PYTHONPATH", "VIRTUAL_ENV"}}
+    env = {k: v for k, v in os.environ.items() if k not in CLEAN_ENV}
     env["PIP_DISABLE_PIP_VERSION_CHECK"] = "1"
     subprocess.run(
         [str(python), "-m", "pip", "install", "--quiet", "--no-deps", "--no-index", str(wheel)],
@@ -200,7 +204,7 @@ def test_installed_sdist_runs_outside_the_repository(sdist: Path, tmp_path: Path
     venv.EnvBuilder(with_pip=True, clear=True).create(env_dir)
     bindir = env_dir / ("Scripts" if os.name == "nt" else "bin")
     python = bindir / "python"
-    env = {k: v for k, v in os.environ.items() if k not in {"PYTHONPATH", "VIRTUAL_ENV"}}
+    env = {k: v for k, v in os.environ.items() if k not in CLEAN_ENV}
     env["PIP_DISABLE_PIP_VERSION_CHECK"] = "1"
     site_packages = subprocess.run(
         [str(python), "-c", "import site; print(site.getsitepackages()[0])"],
