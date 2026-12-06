@@ -15,7 +15,7 @@ license = { text = "Proprietary - owner decision pending" }
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["hatchling>=1.24", "mypy>=1.10", "pytest>=8", "pytest-xdist>=3.5", "ruff>=0.6"]
+dev = ["hatchling>=1.24", "mypy>=1.10", "playwright>=1.50", "pytest>=8", "pytest-xdist>=3.5", "ruff>=0.6"]
 
 [project.scripts]
 hand-script = "hand_script.launcher:main"

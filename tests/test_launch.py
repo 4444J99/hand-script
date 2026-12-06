@@ -92,6 +92,11 @@ def test_every_command_is_known_and_valid():
             seen.add("sha256sum")
         elif words[0] == "cd":
             assert words[1] in {"candidate", "release", ".."}, line
+        elif words == [".venv/bin/playwright", "install", "chromium"]:
+            seen.add("playwright")
+        elif words == [".venv/bin/pytest", "-n", "0", "tests/test_site_browser.py"]:
+            assert (ROOT / words[3]).is_file()
+            seen.add("browser test")
         elif words == ["rm", "-rf", "site"]:
             seen.add("rm")
         elif words == ["mkdir", "release"]:

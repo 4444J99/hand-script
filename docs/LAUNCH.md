@@ -37,6 +37,26 @@ corner, hidden when printed. A learner picks a script, opens its contents page, 
 the letter sheet, the copy lines and the workbook on A4 or US Letter. The site holds sheets
 to print and write on; it records nothing.
 
+### Browser smoke check
+
+`tests/test_site_browser.py` opens a freshly generated site (fixed date 2026-12-01) from
+`file:` in headless Chromium and does what a visitor does: it types in the search box, uses
+each of the four filters (script, letter, exercise, stage) and clears them, opens a
+`#script=...&stage=...` link, follows a contents-page link, and checks that the *Index* link
+and *Print* button disappear in print media. Any HTTP(S) request, or any file read from
+outside the site folder, fails it. The `browser` job of the `ci` and `release-candidate`
+workflows runs it with the browser download pinned by the `playwright` version in
+`.github/constraints.txt` and cached. Locally:
+
+```bash
+.venv/bin/playwright install chromium        # once
+.venv/bin/pytest -n 0 tests/test_site_browser.py
+```
+
+Set `HAND_SCRIPT_CHROMIUM` to use a Chromium you already have. Without the browser the tests
+skip; `HAND_SCRIPT_REQUIRE_BROWSER=1` (set in CI) makes a missing browser a failure. This
+replaces the manual "open the site and try one filter" step of the Pages checklist.
+
 ## Option 1: GitHub Pages, from the workflow
 
 `.github/workflows/pages.yml` runs only when the owner starts it by hand
