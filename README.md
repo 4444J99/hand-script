@@ -1037,6 +1037,9 @@ carry no passage until one can be confirmed from a facsimile.
 
 ## Quickstart
 
+Handed a wheel instead of a checkout? Follow
+[Installing a release](docs/INSTALLING-A-RELEASE.md): offline, no package index.
+
 ```bash
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -e ".[dev]"

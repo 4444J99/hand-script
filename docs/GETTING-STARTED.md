@@ -22,6 +22,10 @@ python3 -m venv .venv
 Every command is `.venv/bin/hand-script <command>`; `--help` after any command lists its
 options. The [Quickstart](../README.md#quickstart) shows the same install with `uv`.
 
+Installing from a downloaded wheel instead of a checkout: see
+[Installing a release](INSTALLING-A-RELEASE.md). It covers the offline, no-index path a
+learner receives after a release, ending in a first printable sheet.
+
 ## 2. Fetch the fonts
 
 The sheets name open-licence Noto faces for every script. Most machines lack some of them
