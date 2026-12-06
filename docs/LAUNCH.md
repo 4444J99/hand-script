@@ -116,6 +116,18 @@ sha256sum --check --strict --quiet SHA256SUMS
 cd ..
 ```
 
+Then validate the whole folder in one read-only step (set `--date` to the committer date
+of the candidate's commit; it extracts nothing and changes nothing):
+
+```bash
+.venv/bin/python tools/release_check.py --candidate candidate --date YYYY-MM-DD
+```
+
+It exits 0 only for a complete candidate of the current version: right file names and
+versions, readable archives, a `SHA256SUMS` that lists every file with the right digest,
+matching wheel and sdist metadata, the site's `index.html` and `fonts/OFL.txt`, and
+current generated dates. A failure names the exact member, checksum or version at fault.
+
 To rebuild the same folder instead of downloading it, run this from a clean checkout
 (`candidate` must be absent or empty, so do not also unzip the artifact into it):
 
