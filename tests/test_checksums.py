@@ -85,6 +85,7 @@ def test_write_refuses_missing_traversal_duplicate_and_list_itself(tmp_path: Pat
         (["f", "f"], "is listed twice"),
         (["SHA256SUMS"], "the list itself"),
         (["a\\b"], "backslash"),
+        (["D:outside.txt"], "colon"),
         (["a\nb"], "control character"),
     ):
         with pytest.raises(cs.ChecksumError, match=text):
@@ -229,3 +230,21 @@ def test_release_candidate_and_checker_use_this_implementation() -> None:
     spec.loader.exec_module(rc)
     assert rc.checksums.SUMS == rc.SUMS == cs.SUMS
     assert rc.checksums.write_manifest.__code__.co_code == cs.write_manifest.__code__.co_code
+
+
+@pytest.mark.skipif(not hasattr(os, "symlink"), reason="no symlinks")
+def test_a_symlinked_manifest_is_never_written_or_read_through(tmp_path: Path) -> None:
+    target = tmp_path / "target.txt"
+    target.write_bytes(b"keep me")
+    root = tmp_path / "root"
+    root.mkdir()
+    (root / "artifact").write_bytes(b"a")
+    try:
+        (root / "SHA256SUMS").symlink_to(target)
+    except OSError:
+        pytest.skip("cannot create symlinks here")
+    for files in (["artifact"], None):
+        with pytest.raises(cs.ChecksumError, match="symbolic link"):
+            cs.write_manifest(root, files)
+    assert target.read_bytes() == b"keep me"
+    assert cs.check_manifest(root)[1] == ["SHA256SUMS: is a symbolic link"]

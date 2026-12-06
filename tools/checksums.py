@@ -14,8 +14,8 @@ bytes do not depend on the operating system. Files are hashed in binary mode.
 ``verify`` reads ``DIR/SHA256SUMS`` and reports, per file, every digest that differs, every
 listed file that is missing, every file in ``DIR`` that the list omits, every malformed line,
 duplicate path and unsafe path. It exits 1 if anything is wrong, 0 if the list is complete
-and right. A path that is absolute, climbs out with ``..``, names a drive, uses a backslash
-or a control character, or resolves through a symbolic link is refused, never opened.
+and right. A path that is absolute, climbs out with ``..``, contains a colon (a drive), uses a
+backslash or a control character, or resolves through a symbolic link is refused, never opened.
 """
 
 from __future__ import annotations
@@ -48,9 +48,9 @@ def unsafe_path(name: str) -> str | None:
         return "contains a control character"
     if name.startswith("/"):
         return "is absolute"
+    if ":" in name:
+        return "contains a colon (a Windows drive or stream)"
     parts = name.split("/")
-    if len(parts[0]) == 2 and parts[0][1] == ":":
-        return "names a drive"
     if ".." in parts:
         return "climbs out of the folder"
     if "." in parts or "" in parts:
@@ -99,6 +99,8 @@ def _walk(root: Path, sums_name: str = SUMS) -> list[str]:
 def write_manifest(root: Path, files: list[str] | None = None) -> Path:
     """Write ``root/SHA256SUMS`` for ``files`` (default: every file under ``root``)."""
     root = Path(root)
+    if (root / SUMS).is_symlink():
+        raise ChecksumError([f"{SUMS}: is a symbolic link; refusing to write through it"])
     names = _walk(root) if files is None else sorted(files)
     problems: list[str] = []
     seen: set[str] = set()
@@ -121,6 +123,8 @@ def check_manifest(root: Path) -> tuple[int, list[str]]:
     """Check ``root/SHA256SUMS``; return (lines listed, one message per problem found)."""
     root = Path(root)
     sums = root / SUMS
+    if sums.is_symlink():
+        return 0, [f"{SUMS}: is a symbolic link"]
     try:
         raw = sums.read_bytes()
         text = raw.decode("utf-8")
