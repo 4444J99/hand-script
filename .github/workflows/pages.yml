@@ -6,6 +6,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  PIP_CONSTRAINT: ${{ github.workspace }}/.github/constraints.txt
 concurrency:
   group: pages
   cancel-in-progress: false

@@ -104,6 +104,11 @@ pull request that brought it in.
 
 ### Changed
 
+- All three workflows now pin every action by full commit SHA with a version comment, and
+  install Python packages only at exact versions from `.github/constraints.txt` (exported
+  as `PIP_CONSTRAINT`, so build backends are fixed too); `tests/test_workflow_pins.py`
+  enforces this and documents the update procedure (#198).
+
 - The version has one source, `hand_script.__version__`; `pyproject.toml` reads it through
   hatch's dynamic version, and `hatchling` is part of the `dev` extra (#115).
 - The test gate runs in under four minutes on four cores instead of about seventeen:
