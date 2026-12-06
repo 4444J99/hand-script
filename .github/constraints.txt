@@ -1,0 +1,21 @@
+# Reviewed versions of every Python package the CI and release workflows install,
+# including build backends and transitive dependencies. Workflows export
+# PIP_CONSTRAINT to this file so pip's isolated build environments obey it too.
+# To upgrade: see the "Updating a pin" section in tests/test_workflow_pins.py.
+ast_serialize==0.13.1
+execnet==2.1.2
+hatchling==1.27.0
+iniconfig==2.3.1
+librt==0.17.0
+mypy==2.4.1
+mypy_extensions==1.2.0
+packaging==26.4
+pathspec==1.1.1
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+pytest-xdist==3.8.0
+ruff==0.17.6
+tomlkit==0.15.3
+trove-classifiers==2026.9.21.13
+typing_extensions==4.16.0
