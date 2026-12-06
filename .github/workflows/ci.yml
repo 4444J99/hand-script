@@ -9,12 +9,29 @@ env:
   PIP_CONSTRAINT: ${{ github.workspace }}/.github/constraints.txt
   PIP_BUILD_CONSTRAINT: ${{ github.workspace }}/.github/constraints.txt
 jobs:
+  policy:
+    # The supported Python versions come from .github/python-support.json only.
+    runs-on: ubuntu-latest
+    outputs:
+      versions: ${{ steps.read.outputs.versions }}
+      lines: ${{ steps.read.outputs.lines }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - id: read
+        run: |
+          echo "versions=$(python3 tools/python_support.py matrix)" >> "$GITHUB_OUTPUT"
+          {
+            echo "lines<<EOF"
+            python3 tools/python_support.py matrix --lines
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
   test:
+    needs: policy
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ${{ fromJSON(needs.policy.outputs.versions) }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -30,6 +47,30 @@ jobs:
         run: mypy src/hand_script
       - name: Test
         run: pytest
+  compat:
+    # Builds the wheel and sdist once, then installs each on every supported interpreter
+    # with no index and runs the packaged-data smoke check from outside the checkout.
+    # Failures are labelled INCOMPATIBLE-BUILD / -INSTALL / -METADATA / -RUNTIME.
+    needs: policy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: ${{ needs.policy.outputs.lines }}
+      - name: Install the build tool
+        run: python -m pip install "pip==26.2.2" && python -m pip install "hatchling==1.27.0"
+      - name: Build the wheel and sdist once
+        run: python tools/python_support.py build --out dist
+      - name: Install and smoke-test both archives on every supported Python
+        shell: bash
+        run: |
+          status=0
+          for version in $(python tools/python_support.py matrix --lines); do
+            python tools/python_support.py smoke --interpreter "python$version" --dist dist \
+              --keep-going || status=1
+          done
+          exit $status
   glyphs:
     runs-on: ubuntu-latest
     env:

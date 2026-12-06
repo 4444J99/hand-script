@@ -1,0 +1,5 @@
+{
+  "_comment": "The one checked policy for supported Python versions. tests/test_python_support.py ties pyproject.toml, the Ruff and Mypy targets, the README and the workflows to it; change it only with an explicit repository record (an issue or CHANGELOG entry).",
+  "requires_python": ">=3.11",
+  "versions": ["3.11", "3.12", "3.13"]
+}

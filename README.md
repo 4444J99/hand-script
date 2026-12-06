@@ -1429,7 +1429,14 @@ Run the same checks locally before changing code:
 relaxations that file explains: bare `dict` / `list` for the JSON-shaped data, and returns of
 values read from it). A `# type: ignore` needs an error code and a reason.
 
-CI runs those checks in the existing Python 3.11, 3.12 and 3.13 test matrix. A separate
+CI runs those checks in the existing Python 3.11, 3.12 and 3.13 test matrix. The supported
+versions live in one checked policy, `.github/python-support.json`; the workflow matrix reads
+it, and `tests/test_python_support.py` fails if `requires-python`, the Ruff and Mypy targets,
+this section or the workflow drift from it (changing the range needs an explicit repository
+record). A `compat` job builds the wheel and sdist once, then installs each on every supported
+interpreter with no index and runs `tools/python_support.py smoke` from outside the checkout
+(`--version`, `doctor --json`, registry validation, a deterministic `sheets greek`); a failure
+is labelled `INCOMPATIBLE-BUILD`, `-INSTALL`, `-METADATA` or `-RUNTIME`. A separate
 `glyphs` job caches the open-licence faces under a key derived from the font registries,
 fetches them from their registered pinned URLs on a cache miss, runs `hand-script glyphs`,
 and reruns `tests/test_glyphs.py`, `tests/test_marks.py` and
