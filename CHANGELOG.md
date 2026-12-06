@@ -9,6 +9,14 @@ pull request that brought it in.
 
 ### Added
 
+- A hermetic browser smoke check of the generated site (`tests/test_site_browser.py`, headless
+  Chromium over `file:`): the search box, each of the four Find-a-sheet filters and clearing
+  them, a URL-hash deep link, a contents-page link, the Print controls hidden in print media,
+  and failure on any HTTP(S) request or read outside the site folder; broken-script and leak
+  fault cases prove it fails clearly. `playwright` is pinned in the `dev` extra and
+  `.github/constraints.txt` (test tooling only, no runtime dependency); a `browser` job in
+  the `ci` and `release-candidate` workflows caches the pinned browser (#213).
+
 - The release-candidate artifact now contains the deterministic source distribution and
   `hand-script-site.zip` beside the wheel and expanded site; its single `SHA256SUMS`
   covers all three publishable archives and every expanded site file (#204).

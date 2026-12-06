@@ -26,6 +26,10 @@ faces; see README, "Verification"):
 .venv/bin/hand-script glyphs
 ```
 
+If you touch the site's index, inline script or print CSS, also run the browser smoke
+check (`.venv/bin/playwright install chromium` once, then
+`.venv/bin/pytest -n 0 tests/test_site_browser.py`; it skips when no browser is installed).
+
 `pytest` runs in parallel (`-n auto`); use `.venv/bin/pytest -n 0` for one process or
 `--pdb`. `tests/test_packaging.py` and `tests/test_release_candidate.py` need `hatchling`
 (in the `dev` extra).
