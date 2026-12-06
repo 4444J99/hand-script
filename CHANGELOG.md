@@ -15,7 +15,7 @@ pull request that brought it in.
   and failure on any HTTP(S) request or read outside the site folder; broken-script and leak
   fault cases prove it fails clearly. `playwright` is pinned in the `dev` extra and
   `.github/constraints.txt` (test tooling only, no runtime dependency); a `browser` job in
-  the `ci` and `release-candidate` workflows caches the pinned browser (#212).
+  the `ci` and `release-candidate` workflows caches the pinned browser (#213).
 
 - The release-candidate artifact now contains the deterministic source distribution and
   `hand-script-site.zip` beside the wheel and expanded site; its single `SHA256SUMS`
