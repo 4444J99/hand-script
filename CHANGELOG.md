@@ -9,6 +9,13 @@ pull request that brought it in.
 
 ### Added
 
+- Python support policy `.github/python-support.json` (one source for the supported versions),
+  a CI `compat` job that builds the wheel and sdist once and installs both offline on every
+  supported interpreter, running `tools/python_support.py smoke` (`--version`, `doctor --json`,
+  registry validation, deterministic sheet generation) from outside the checkout with
+  failures labelled build, install, metadata or runtime, and `tests/test_python_support.py`,
+  which fails when `requires-python`, the Ruff/Mypy targets, the README and the workflow
+  matrix drift apart (#217).
 - `tools/checksums.py write DIR [FILE ...]` / `verify DIR`: a stdlib writer and verifier for
   `SHA256SUMS` that behaves the same on Linux, macOS and Windows (sorted POSIX paths, UTF-8,
   `\n` ends, binary hashing; rejects duplicates, traversal, links and malformed lines, and
