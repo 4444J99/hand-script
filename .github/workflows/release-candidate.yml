@@ -8,6 +8,7 @@ permissions:
   contents: read
 env:
   PIP_CONSTRAINT: ${{ github.workspace }}/.github/constraints.txt
+  PIP_BUILD_CONSTRAINT: ${{ github.workspace }}/.github/constraints.txt
 jobs:
   candidate:
     runs-on: ubuntu-latest
@@ -17,7 +18,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install
-        run: python -m pip install "hatchling==1.27.0" .
+        run: python -m pip install "pip==26.2.2" && python -m pip install "hatchling==1.27.0" .
       - name: Fetch checked fonts for the release site archive
         run: hand-script fonts --fetch
       - name: Build the wheel, sdist, site zip, expanded site and SHA256SUMS
