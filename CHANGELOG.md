@@ -9,6 +9,11 @@ pull request that brought it in.
 
 ### Added
 
+- `tools/checksums.py write DIR [FILE ...]` / `verify DIR`: a stdlib writer and verifier for
+  `SHA256SUMS` that behaves the same on Linux, macOS and Windows (sorted POSIX paths, UTF-8,
+  `\n` ends, binary hashing; rejects duplicates, traversal, links and malformed lines, and
+  names every bad file). The release-candidate build and check, both workflows, README and
+  `docs/LAUNCH.md` use it instead of `sha256sum` (#216).
 - `tools/release_check.py --candidate DIR [--date YYYY-MM-DD]`: a read-only validator for
   the candidate folder (file names and versions, archive readability, traversal, duplicate
   and link members, `SHA256SUMS` completeness and digests, wheel/sdist metadata, the site's

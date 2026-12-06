@@ -25,8 +25,7 @@ jobs:
         id: build
         run: python tools/release_candidate.py --out candidate | tee -a "$GITHUB_OUTPUT"
       - name: Check SHA256SUMS
-        working-directory: candidate
-        run: sha256sum --check --strict --quiet SHA256SUMS
+        run: python tools/checksums.py verify candidate
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: hand-script-${{ steps.build.outputs.version }}-${{ github.sha }}

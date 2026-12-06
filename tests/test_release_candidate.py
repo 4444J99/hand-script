@@ -75,7 +75,7 @@ def test_sums_round_trip_and_catch_changes(tmp_path: Path) -> None:
         )
 
     (tmp_path / "site" / "index.html").write_text("<p>changed</p>", encoding="utf-8")
-    with pytest.raises(rc.CandidateError, match="mismatch"):
+    with pytest.raises(rc.CandidateError, match="differs"):
         rc.verify_sums(tmp_path)
     rc.write_sums(tmp_path)
     (tmp_path / "extra.txt").write_text("x", encoding="utf-8")
@@ -197,7 +197,7 @@ def test_workflow_builds_on_main_and_publishes_nothing() -> None:
     assert "permissions:\n  contents: read\n" in text
     assert "python tools/release_candidate.py --out candidate" in text
     assert "hand-script fonts --fetch" in text
-    assert "sha256sum --check --strict --quiet SHA256SUMS" in text
+    assert "python tools/checksums.py verify candidate" in text and "sha256sum" not in text
     assert "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2" in text
     assert "path: candidate/" in text
     for word in ("secrets.", "release create", "git tag", "twine", "pypi", "softprops"):
