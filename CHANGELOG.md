@@ -9,6 +9,11 @@ pull request that brought it in.
 
 ### Added
 
+- `tools/release_check.py --candidate DIR [--date YYYY-MM-DD]`: a read-only validator for
+  the candidate folder (file names and versions, archive readability, traversal, duplicate
+  and link members, `SHA256SUMS` completeness and digests, wheel/sdist metadata, the site's
+  `index.html` and `fonts/OFL.txt`, stale generated dates); README and `docs/LAUNCH.md`
+  use it in their release steps, and the default source-only mode is unchanged (#215).
 - A hermetic browser smoke check of the generated site (`tests/test_site_browser.py`, headless
   Chromium over `file:`): the search box, each of the four Find-a-sheet filters and clearing
   them, a URL-hash deep link, a contents-page link, the Print controls hidden in print media,

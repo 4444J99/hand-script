@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import ast
 import hashlib
+import re
 import subprocess
 import sys
 import tarfile
@@ -33,6 +34,9 @@ ROOT = Path(__file__).resolve().parents[1]
 INIT = ROOT / "src" / "hand_script" / "__init__.py"
 SUMS = "SHA256SUMS"
 SITE = "site"
+
+
+DAILY_PAGE = re.compile(r"daily-(\d{4}-\d{2}-\d{2})\.html")
 
 
 class CandidateError(Exception):
@@ -59,6 +63,30 @@ def project_name(root: Path = ROOT) -> str:
     if not isinstance(name, str) or not name:
         raise CandidateError("pyproject.toml has no project.name")
     return name
+
+
+def candidate_names(version: str, root: Path = ROOT) -> dict[str, str]:
+    """The file names a complete candidate holds at its top level, by role."""
+    name = project_name(root).replace("-", "_")
+    return {
+        "wheel": f"{name}-{version}-py3-none-any.whl",
+        "sdist": f"{name}-{version}.tar.gz",
+        "site_zip": f"{project_name(root)}-site.zip",
+        "sums": SUMS,
+        "site": SITE,
+    }
+
+
+def unsafe_member_name(name: str) -> bool:
+    """True for an archive member name that is absolute, climbs out, or is ambiguous."""
+    parts = name.replace("\\", "/").split("/")
+    return (
+        not name
+        or name.startswith("/")
+        or "\\" in name
+        or ".." in parts
+        or (len(parts[0]) == 2 and parts[0][1] == ":")
+    )
 
 
 def commit_date(root: Path = ROOT, rev: str = "HEAD") -> date:
@@ -287,7 +315,7 @@ def build(
     with tempfile.TemporaryDirectory() as temporary:
         bundled_site = Path(temporary) / SITE
         build_site(bundled_site, day, bundle_fonts=True)
-        site_zip = build_site_zip(bundled_site, out / f"{project_name(root)}-site.zip")
+        site_zip = build_site_zip(bundled_site, out / candidate_names(expected, root)["site_zip"])
     write_sums(out)
     count = verify_sums(out)
     return {

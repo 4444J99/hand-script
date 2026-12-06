@@ -1394,7 +1394,13 @@ contains is in [`CHANGELOG.md`](CHANGELOG.md), item by item with its pull reques
    `.venv/bin/hand-script fonts --fetch`, then
    `.venv/bin/python tools/release_candidate.py --out candidate`. Two builds for the same
    commit date produce byte-identical archives and manifests; no release asset needs a
-   separate build.
+   separate build. Before attaching anything, check the folder itself, read-only:
+   `.venv/bin/python tools/release_check.py --candidate candidate --date "$(git log -1 --format=%cs)"`
+   exits 0 only when the filenames and versions, archive readability, `SHA256SUMS`
+   (complete and correct), wheel and sdist metadata, the site's `index.html` and
+   `fonts/OFL.txt`, and the generated dates all agree, and it names the exact member,
+   checksum or version that does not. It rejects path traversal, duplicate members,
+   symlinks and any unexpected top-level file, and never extracts or changes anything.
 5. **The release check.** `.venv/bin/python tools/release_check.py` (stdlib only, offline,
    writes nothing into the checkout) exits 0 only when everything an agent can do is done:
    `hand_script.__version__` equals the version the wheel builds; `CHANGELOG.md` has an

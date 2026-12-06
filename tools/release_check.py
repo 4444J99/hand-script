@@ -3,6 +3,7 @@
 Run from a checkout with the project installed (``pip install -e ".[dev]"``)::
 
     .venv/bin/python tools/release_check.py
+    .venv/bin/python tools/release_check.py --candidate candidate [--date YYYY-MM-DD]
 
 Every check an agent can satisfy is run: the version in the built wheel, the
 ``[Unreleased]`` section of ``CHANGELOG.md``, the README "Releasing" section, the wheel
@@ -11,16 +12,27 @@ that ``tests/test_packaging.py`` also uses), and the generated block of
 ``docs/COVERAGE.md``. The exit status is 0 only when none of them fails. The steps
 that only the owner takes are always printed afterwards. The tool is stdlib-only, writes
 nothing into the checkout, and publishes, tags and uploads nothing.
+
+With ``--candidate DIR`` the tool instead validates the folder of files meant for the
+release (see ``tools/release_candidate.py``) and nothing else: it reads, never extracts
+or changes anything, and exits 0 only for a complete candidate built from the current
+version. The default mode is unchanged.
 """
 
 from __future__ import annotations
 
 import argparse
+import gzip
+import hashlib
 import importlib.util
 import re
 import sys
+import tarfile
 import tempfile
 import tomllib
+import zipfile
+import zlib
+from email.parser import HeaderParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -155,6 +167,198 @@ def check_artifacts(root: Path, version: str) -> list[str]:
     return problems
 
 
+def _digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _tree_problems(folder: Path) -> list[str]:
+    """Symlinks anywhere in ``folder``, and (for the caller) nothing else."""
+    return [
+        f"{p.relative_to(folder).as_posix()}: is a symlink"
+        for p in sorted(folder.rglob("*"))
+        if p.is_symlink()
+    ]
+
+
+def _sums_problems(folder: Path, rc) -> list[str]:
+    """``SHA256SUMS`` must list every file of the folder, once, with the right digest."""
+    sums = folder / rc.SUMS
+    problems: list[str] = []
+    listed: dict[str, str] = {}
+    for number, line in enumerate(sums.read_text(encoding="utf-8").splitlines(), 1):
+        digest, sep, name = line.partition("  ")
+        if not sep or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            problems.append(f"{rc.SUMS}:{number}: malformed line")
+        elif rc.unsafe_member_name(name):
+            problems.append(f"{rc.SUMS}:{number}: unsafe path {name!r}")
+        elif name in listed:
+            problems.append(f"{rc.SUMS}:{number}: {name} is listed twice")
+        else:
+            listed[name] = digest
+    present = {
+        p.relative_to(folder).as_posix()
+        for p in folder.rglob("*")
+        if p.is_file() and not p.is_symlink() and p != sums
+    }
+    problems += [f"{rc.SUMS} omits {n}" for n in sorted(present - set(listed))]
+    problems += [
+        f"{rc.SUMS} lists {n}, which is not in the candidate" for n in sorted(set(listed) - present)
+    ]
+    for name in sorted(set(listed) & present):
+        if _digest((folder / name).read_bytes()) != listed[name]:
+            problems.append(f"{name}: checksum differs from {rc.SUMS}")
+    return problems
+
+
+def _member_problems(label: str, infos: list, rc) -> list[str]:
+    """Traversal, duplicate and link members of an archive's member list."""
+    problems: list[str] = []
+    seen: set[str] = set()
+    for member in infos:
+        if isinstance(member, tarfile.TarInfo):
+            name, link = member.name, member.issym() or member.islnk()
+            special = member.isdev()
+        else:
+            name = member.filename
+            mode = (member.external_attr >> 16) & 0o170000
+            link, special = mode == 0o120000, False
+        if rc.unsafe_member_name(name):
+            problems.append(f"{label}: unsafe member path {name!r}")
+        if name in seen:
+            problems.append(f"{label}: duplicate member {name}")
+        seen.add(name)
+        if link:
+            problems.append(f"{label}: member {name} is a link")
+        if special:
+            problems.append(f"{label}: member {name} is a device or fifo")
+    return problems
+
+
+def _metadata(text: str) -> tuple[str | None, str | None]:
+    meta = HeaderParser().parsestr(text)
+    return meta.get("Name"), meta.get("Version")
+
+
+def _dates(names: list[str], rc) -> set[str]:
+    return {m.group(1) for n in names if (m := rc.DAILY_PAGE.fullmatch(Path(n).name)) is not None}
+
+
+def check_candidate(folder: Path, version: str, expected_date: str | None = None) -> list[str]:
+    """Problems in a release-candidate folder; empty when it is complete and current.
+
+    Read-only: archives are inspected in memory, never extracted, and nothing in the
+    folder is touched. Each problem names the file, member or checksum that is wrong.
+    """
+    rc = _load_candidate()
+    if not folder.is_dir():
+        return [f"{folder}: not a candidate folder"]
+    names = rc.candidate_names(version)
+    wheel, sdist, zip_name = names["wheel"], names["sdist"], names["site_zip"]
+    problems = _tree_problems(folder)
+
+    wanted = set(names.values())
+    present = {p.name for p in folder.iterdir()}
+    problems += [f"missing top-level entry: {n}" for n in sorted(wanted - present)]
+    problems += [f"unexpected top-level entry: {n}" for n in sorted(present - wanted)]
+    if names["sums"] in present:
+        try:
+            problems += _sums_problems(folder, rc)
+        except (OSError, UnicodeDecodeError) as e:
+            problems.append(f"{names['sums']}: unreadable ({e})")
+
+    wheel_meta = sdist_meta = (None, None)
+    if wheel in present:
+        try:
+            with zipfile.ZipFile(folder / wheel) as zf:
+                bad = zf.testzip()
+                if bad:
+                    problems.append(f"{wheel}: corrupt member {bad}")
+                problems += _member_problems(wheel, zf.infolist(), rc)
+                metas = [n for n in zf.namelist() if n.endswith(".dist-info/METADATA")]
+                if len(metas) == 1:
+                    wheel_meta = _metadata(zf.read(metas[0]).decode("utf-8"))
+            rc.check_wheel_version(folder / wheel, version)
+            problems += [f"{wheel}: {p}" for p in rc.wheel_problems(folder / wheel, ROOT)]
+        except (zipfile.BadZipFile, rc.CandidateError, OSError, UnicodeDecodeError) as e:
+            problems.append(f"{wheel}: {e}")
+    if sdist in present:
+        try:
+            with gzip.open(folder / sdist) as stream:
+                while stream.read(1 << 20):  # to the trailer, so a cut or damaged file fails
+                    pass
+            with tarfile.open(folder / sdist, "r:gz") as archive:
+                members = archive.getmembers()
+                problems += _member_problems(sdist, members, rc)
+                info = next(
+                    (m for m in members if m.name == f"hand_script-{version}/PKG-INFO"), None
+                )
+                handle = archive.extractfile(info) if info and info.isfile() else None
+                if handle:
+                    sdist_meta = _metadata(handle.read().decode("utf-8"))
+            problems += [f"{sdist}: {p}" for p in rc.sdist_problems(folder / sdist, version, ROOT)]
+        except (tarfile.TarError, OSError, EOFError, zlib.error, UnicodeDecodeError) as e:
+            problems.append(f"{sdist}: {e}")
+    for label, meta in ((wheel, wheel_meta), (sdist, sdist_meta)):
+        if label in present and not all(meta):
+            problems.append(f"{label}: metadata lacks a Name or Version field")
+    if all(wheel_meta) and all(sdist_meta) and wheel_meta != sdist_meta:
+        problems.append(
+            f"{wheel} and {sdist} disagree: wheel {wheel_meta}, source distribution {sdist_meta}"
+        )
+    for label, meta in ((wheel, wheel_meta), (sdist, sdist_meta)):
+        if meta[1] is not None and meta[1] != version:
+            problems.append(f"{label}: metadata Version {meta[1]} is not {version}")
+
+    zip_dates: set[str] = set()
+    if zip_name in present:
+        from hand_script.site import SiteArchiveError, verify_zip
+
+        try:
+            members = verify_zip(folder / zip_name)
+            with zipfile.ZipFile(folder / zip_name) as zf:
+                problems += _member_problems(zip_name, zf.infolist(), rc)
+            problems += [
+                f"{zip_name}: missing {required}"
+                for required in ("index.html", "fonts/OFL.txt")
+                if required not in members
+            ]
+            zip_dates = _dates(members, rc)
+        except (SiteArchiveError, zipfile.BadZipFile, OSError) as e:
+            problems.append(f"{zip_name}: {e}")
+
+    site_dates: set[str] = set()
+    site = folder / rc.SITE
+    if rc.SITE in present and not site.is_dir():
+        problems.append(f"{rc.SITE}: is not a directory")
+    if site.is_dir() and not site.is_symlink():
+        files = [p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()]
+        if "index.html" not in files:
+            problems.append(f"{rc.SITE}/: missing index.html")
+        if (site / "fonts").exists() and "fonts/OFL.txt" not in files:
+            problems.append(f"{rc.SITE}/: has fonts but no fonts/OFL.txt")
+        site_dates = _dates(files, rc)
+
+    for label, found in ((zip_name, zip_dates), (f"{rc.SITE}/", site_dates)):
+        if not found:
+            if label == zip_name and zip_name not in present:
+                continue
+            if label != zip_name and not site.is_dir():
+                continue
+            problems.append(f"{label}: no dated daily pages")
+    built = {min(d) for d in (zip_dates, site_dates) if d}
+    if len(built) > 1:
+        problems.append(
+            f"stale generated dates: {zip_name} is dated {min(zip_dates)}, "
+            f"{rc.SITE}/ is dated {min(site_dates)}"
+        )
+    if expected_date and built and built != {expected_date}:
+        problems.append(
+            f"stale generated date: the site is dated {', '.join(sorted(built))}, "
+            f"expected {expected_date}"
+        )
+    return problems
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--changelog", type=Path, help="CHANGELOG file to check (default: the repo's)")
@@ -163,12 +367,36 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="do not build the wheel and sdist; the result is then never 'ready'",
     )
+    ap.add_argument(
+        "--candidate",
+        type=Path,
+        help="validate this release-candidate folder (read-only) instead of the source tree",
+    )
+    ap.add_argument(
+        "--date",
+        help="with --candidate: the date the site must carry (`git log -1 --format=%%cs`)",
+    )
     args = ap.parse_args(argv)
 
     rc = _load_candidate()
     import hand_script
 
     version = hand_script.__version__
+    if args.candidate is not None:
+        if rc.source_version() != version:
+            print(
+                f"FAIL  version\n      installed hand_script is {version}, "
+                f"source says {rc.source_version()}"
+            )
+            return 1
+        problems = check_candidate(args.candidate, version, args.date)
+        for problem in problems:
+            print(f"FAIL  candidate: {problem}")
+        if not problems:
+            print(f"ok    candidate {args.candidate} is complete for {version}")
+        return 1 if problems else 0
+    if args.date:
+        ap.error("--date needs --candidate")
     pending = licence_pending(ROOT / "pyproject.toml")
     results: list[tuple[str, list[str]]] = [
         ("version", []),
