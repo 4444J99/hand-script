@@ -176,3 +176,11 @@ def test_runtime_failure_is_labelled(dist: Path, tmp_path: Path) -> None:
     with pytest.raises(python_support.Failure) as caught:
         python_support.smoke_one("wheel", hollow, sys.executable, tmp_path)
     assert caught.value.phase == "RUNTIME"
+
+
+def test_relative_dist_directory_is_resolved(
+    dist: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """CI passes ``--dist dist``; pip runs elsewhere, so the path must be made absolute."""
+    monkeypatch.chdir(dist.parent)
+    assert python_support.smoke(sys.executable, Path(dist.name), keep_going=False) == 0

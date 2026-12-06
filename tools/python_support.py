@@ -212,7 +212,7 @@ def smoke_one(kind: str, archive: Path, interpreter: str, scratch: Path) -> None
 def smoke(interpreter: str, dist: Path, keep_going: bool) -> int:
     failures: list[str] = []
     try:
-        wheel, sdist = find_archives(dist)
+        wheel, sdist = find_archives(dist.resolve())
     except Failure as exc:
         print(exc, file=sys.stderr)
         return 1
