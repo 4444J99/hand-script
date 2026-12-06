@@ -1041,6 +1041,8 @@ carry no passage until one can be confirmed from a facsimile.
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -e ".[dev]"
 
+# Installing from a downloaded wheel (offline, no package index): docs/INSTALLING-A-RELEASE.md
+
 # Entry points: installed console script, or the equivalent module form
 .venv/bin/hand-script --help
 .venv/bin/hand-script --version

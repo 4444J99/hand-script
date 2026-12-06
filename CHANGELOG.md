@@ -101,6 +101,11 @@ pull request that brought it in.
   and that its version is the package's, then installs it into a fresh virtual environment
   and runs `--version`, `sheets` and `reading all` outside the repository (#115).
 - This changelog and a "Releasing" section in the README (#115).
+- `docs/INSTALLING-A-RELEASE.md` and `tests/test_release_install_guide.py`: a tested,
+  offline path from a downloaded wheel to a first printable sheet — fresh virtual
+  environment, no index, no dependencies, every documented command run and executed
+  outside the repository, nothing written outside the learner's directory, no fonts
+  downloaded; linked from README and `docs/GETTING-STARTED.md` (#199).
 
 ### Changed
 
