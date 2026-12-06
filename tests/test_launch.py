@@ -2,7 +2,7 @@
 
 The guide: every command in its fenced blocks is one of a known few programs and is
 checked (``hand-script`` commands against the real parser, the release-candidate tool
-against its own options, ``sha256sum`` and ``gh`` for their local arguments); the
+against its own options, ``tools/checksums.py`` and ``gh`` for their local arguments); the
 ``site --fonts`` build it describes is run for real, on stand-in faces, into a temporary
 folder; the figures between its ``site-facts`` markers equal what the generated site holds.
 
@@ -84,12 +84,17 @@ def test_every_command_is_known_and_valid():
             assert (ROOT / "tools" / "release_candidate.py").is_file()
             assert words[2:] == ["--out", "candidate"], line
             seen.add("release_candidate")
-        elif words[0] == "sha256sum":
-            if words[1] == "--check":
-                assert words[1:] == ["--check", "--strict", "--quiet", "SHA256SUMS"], line
+        elif words[:3] == [PYTHON, "tools/release_check.py", "--candidate"]:
+            assert (ROOT / "tools" / "release_check.py").is_file()
+            assert words[3] == "candidate" and words[4] == "--date", line
+            seen.add("release_check")
+        elif words[:2] == [PYTHON, "tools/checksums.py"]:
+            assert (ROOT / "tools" / "checksums.py").is_file()
+            if words[2] == "verify":
+                assert words[3:] in (["candidate"], ["release"]), line
             else:
-                assert words[1:] == [wheel, sdist, "hand-script-site.zip"], line
-            seen.add("sha256sum")
+                assert words[2:] == ["write", "release", wheel, sdist, "hand-script-site.zip"], line
+            seen.add("checksums")
         elif words[0] == "cd":
             assert words[1] in {"candidate", "release", ".."}, line
         elif words == [".venv/bin/playwright", "install", "chromium"]:
@@ -129,7 +134,7 @@ def test_every_command_is_known_and_valid():
         "fonts",
         "site",
         "release_candidate",
-        "sha256sum",
+        "checksums",
         "mkdir",
         "cp",
         "COMMIT",
@@ -137,17 +142,16 @@ def test_every_command_is_known_and_valid():
     } <= seen
 
 
-def test_checksums_are_checked_from_the_folder_that_holds_them():
-    """`SHA256SUMS` paths are relative to its own folder, so each check follows a `cd` there."""
-    folder = None
+def test_checksums_use_the_stdlib_tool_not_sha256sum():
+    """Candidate, then release folder: written (release only) and verified, never `sha256sum`."""
     checked = []
     for words in guide_commands():
-        if words[0] == "cd":
-            folder = None if words[1] == ".." else words[1]
-        elif words[0] == "sha256sum" and words[1] == "--check":
-            assert folder in {"candidate", "release"}, shlex.join(words)
-            checked.append(folder)
-    assert checked == ["candidate", "release"]
+        assert words[0] != "sha256sum", shlex.join(words)
+        if words[:2] == [PYTHON, "tools/checksums.py"]:
+            checked.append((words[2], words[3]))
+    assert checked == [("verify", "candidate"), ("write", "release"), ("verify", "release")]
+    assert "sha256sum" not in GUIDE.read_text(encoding="utf-8")
+    assert "sha256sum" not in README.read_text(encoding="utf-8")
 
 
 def test_the_site_build_it_describes_runs():
@@ -307,7 +311,7 @@ def test_the_workflow_builds_like_the_release_candidate_and_deploys_the_site():
     command = "python tools/release_candidate.py --out candidate"
     assert f"{command} --fonts" in text and command in candidate
     assert "pip install" in text
-    assert "sha256sum --check --strict --quiet SHA256SUMS" in text
+    assert "python tools/checksums.py verify candidate" in text and "sha256sum" not in text
     assert "path: candidate/site" in text
     assert "name: github-pages" in text
     assert "needs: build" in text

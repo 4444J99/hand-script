@@ -23,7 +23,6 @@ from __future__ import annotations
 
 import argparse
 import gzip
-import hashlib
 import importlib.util
 import re
 import sys
@@ -167,10 +166,6 @@ def check_artifacts(root: Path, version: str) -> list[str]:
     return problems
 
 
-def _digest(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
 def _tree_problems(folder: Path) -> list[str]:
     """Symlinks anywhere in ``folder``, and (for the caller) nothing else."""
     return [
@@ -182,32 +177,7 @@ def _tree_problems(folder: Path) -> list[str]:
 
 def _sums_problems(folder: Path, rc) -> list[str]:
     """``SHA256SUMS`` must list every file of the folder, once, with the right digest."""
-    sums = folder / rc.SUMS
-    problems: list[str] = []
-    listed: dict[str, str] = {}
-    for number, line in enumerate(sums.read_text(encoding="utf-8").splitlines(), 1):
-        digest, sep, name = line.partition("  ")
-        if not sep or not re.fullmatch(r"[0-9a-f]{64}", digest):
-            problems.append(f"{rc.SUMS}:{number}: malformed line")
-        elif rc.unsafe_member_name(name):
-            problems.append(f"{rc.SUMS}:{number}: unsafe path {name!r}")
-        elif name in listed:
-            problems.append(f"{rc.SUMS}:{number}: {name} is listed twice")
-        else:
-            listed[name] = digest
-    present = {
-        p.relative_to(folder).as_posix()
-        for p in folder.rglob("*")
-        if p.is_file() and not p.is_symlink() and p != sums
-    }
-    problems += [f"{rc.SUMS} omits {n}" for n in sorted(present - set(listed))]
-    problems += [
-        f"{rc.SUMS} lists {n}, which is not in the candidate" for n in sorted(set(listed) - present)
-    ]
-    for name in sorted(set(listed) & present):
-        if _digest((folder / name).read_bytes()) != listed[name]:
-            problems.append(f"{name}: checksum differs from {rc.SUMS}")
-    return problems
+    return rc.checksums.check_manifest(folder)[1]
 
 
 def _member_problems(label: str, infos: list, rc) -> list[str]:

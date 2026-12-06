@@ -38,8 +38,7 @@ jobs:
       - name: Build the wheel, the site and SHA256SUMS
         run: python tools/release_candidate.py --out candidate --fonts
       - name: Check SHA256SUMS
-        working-directory: candidate
-        run: sha256sum --check --strict --quiet SHA256SUMS
+        run: python tools/checksums.py verify candidate
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: candidate/site

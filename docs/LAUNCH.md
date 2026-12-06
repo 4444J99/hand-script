@@ -108,12 +108,12 @@ Take it from the **Actions** tab, in the run for the commit to release: the arti
 holds the wheel, source distribution, deterministic `hand-script-site.zip`, expanded
 `site/` and `SHA256SUMS`, which lists all three publishable archives and every file of the
 site. The ZIP bundles the checked open-licence faces and `fonts/OFL.txt`; the expanded
-`site/` is fontless unless the build is given `--fonts` (the Pages workflow does). Check it from inside that folder, because the list's paths are relative to it:
+`site/` is fontless unless the build is given `--fonts` (the Pages workflow does). Check it with the stdlib checksum tool, which works the same on Linux, macOS and Windows
+(the list's paths are relative to the folder you name; every missing, changed or
+unlisted file is reported and the exit status is nonzero):
 
 ```bash
-cd candidate
-sha256sum --check --strict --quiet SHA256SUMS
-cd ..
+.venv/bin/python tools/checksums.py verify candidate
 ```
 
 Then validate the whole folder in one read-only step (set `--date` to the committer date
@@ -144,10 +144,8 @@ download (the candidate manifest also covers the expanded site used by Pages):
 ```bash
 mkdir release
 cp candidate/hand_script-0.1.0-py3-none-any.whl candidate/hand_script-0.1.0.tar.gz candidate/hand-script-site.zip release/
-cd release
-sha256sum hand_script-0.1.0-py3-none-any.whl hand_script-0.1.0.tar.gz hand-script-site.zip > SHA256SUMS
-sha256sum --check --strict --quiet SHA256SUMS
-cd ..
+.venv/bin/python tools/checksums.py write release hand_script-0.1.0-py3-none-any.whl hand_script-0.1.0.tar.gz hand-script-site.zip
+.venv/bin/python tools/checksums.py verify release
 ```
 
 The candidate's own `SHA256SUMS` (all three archives and the expanded site's files) stays

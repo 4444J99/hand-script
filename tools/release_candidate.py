@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import argparse
 import ast
-import hashlib
+import importlib.util
 import re
 import subprocess
 import sys
@@ -34,6 +34,19 @@ ROOT = Path(__file__).resolve().parents[1]
 INIT = ROOT / "src" / "hand_script" / "__init__.py"
 SUMS = "SHA256SUMS"
 SITE = "site"
+
+
+def _load_checksums():
+    """``tools/checksums.py``, the one implementation of the ``SHA256SUMS`` format."""
+    spec = importlib.util.spec_from_file_location(
+        "checksums", Path(__file__).with_name("checksums.py")
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+checksums = _load_checksums()
 
 
 DAILY_PAGE = re.compile(r"daily-(\d{4}-\d{2}-\d{2})\.html")
@@ -241,26 +254,16 @@ def build_site_zip(site_dir: Path, destination: Path) -> Path:
     return archive
 
 
-def _digest(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
-            h.update(block)
-    return h.hexdigest()
-
-
 def write_sums(folder: Path) -> Path:
     """List every file under ``folder`` (except the list itself) with its SHA-256.
 
-    One ``<hex>  <path>`` line per file, POSIX paths relative to ``folder``, sorted,
-    so ``cd folder && sha256sum -c SHA256SUMS`` checks them.
+    One ``<hex>  <path>`` line per file, POSIX paths relative to ``folder``, sorted;
+    ``tools/checksums.py`` writes and checks it the same way on every platform.
     """
-    sums = folder / SUMS
-    files = sorted(
-        p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file() and p != sums
-    )
-    sums.write_text("".join(f"{_digest(folder / f)}  {f}\n" for f in files), encoding="utf-8")
-    return sums
+    try:
+        return checksums.write_manifest(folder)
+    except checksums.ChecksumError as e:
+        raise CandidateError(f"{SUMS}: {e}") from e
 
 
 def verify_sums(folder: Path) -> int:
@@ -268,25 +271,10 @@ def verify_sums(folder: Path) -> int:
 
     Fails if a listed file is missing or differs, or a file is present but unlisted.
     """
-    sums = folder / SUMS
-    listed: dict[str, str] = {}
-    for line in sums.read_text(encoding="utf-8").splitlines():
-        digest, sep, name = line.partition("  ")
-        if not sep or len(digest) != 64:
-            raise CandidateError(f"{SUMS}: malformed line {line!r}")
-        listed[name] = digest
-    present = {
-        p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file() and p != sums
-    }
-    if present != set(listed):
-        raise CandidateError(
-            f"{SUMS} does not match the files: unlisted {sorted(present - set(listed))}, "
-            f"missing {sorted(set(listed) - present)}"
-        )
-    bad = [name for name, digest in listed.items() if _digest(folder / name) != digest]
-    if bad:
-        raise CandidateError(f"{SUMS}: checksum mismatch for {bad}")
-    return len(listed)
+    try:
+        return checksums.verify_manifest(folder)
+    except checksums.ChecksumError as e:
+        raise CandidateError(f"{SUMS} does not match the files: {e}") from e
 
 
 def build(

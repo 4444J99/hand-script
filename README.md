@@ -1385,11 +1385,11 @@ contains is in [`CHANGELOG.md`](CHANGELOG.md), item by item with its pull reques
    expanded offline site (`hand-script site --out site --date <date>`, dated from the
    commit's committer date, never the wall clock, so a rerun writes the same files), and
    `SHA256SUMS` over all three archives and every expanded site file. The job fails if the wheel's version is not
-   `hand_script.__version__` or if `sha256sum --check` disagrees with the list. To
+   `hand_script.__version__` or if `tools/checksums.py verify` disagrees with the list. To
    download it: open the repository's **Actions** tab, choose the `release-candidate` run
    for the commit, and take the artifact `hand-script-<version>-<commit sha>` from its
    **Artifacts** list (or `gh run download <run id>`); unzip it and run
-   `sha256sum --check SHA256SUMS` inside. The workflow publishes, tags and releases
+   `.venv/bin/python tools/checksums.py verify candidate` on that folder (the stdlib tool, same on every platform). The workflow publishes, tags and releases
    nothing. The same build runs locally from a clean checkout:
    `.venv/bin/hand-script fonts --fetch`, then
    `.venv/bin/python tools/release_candidate.py --out candidate`. Two builds for the same
