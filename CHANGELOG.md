@@ -104,7 +104,7 @@ pull request that brought it in.
 - `docs/INSTALLING-A-RELEASE.md` and `tests/test_release_install_guide.py`: a tested,
   offline path from a downloaded wheel to a first printable sheet — fresh virtual
   environment, no index, no dependencies, every documented command run and executed
-  outside the repository, nothing written outside the learner's directory, no fonts
+  outside the repository, Windows equivalents, nothing written or observed written outside the learner's directory, no fonts
   downloaded; linked from README and `docs/GETTING-STARTED.md` (#199).
 
 ### Changed
