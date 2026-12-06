@@ -255,3 +255,33 @@ def test_stale_generated_dates(candidate: Path, tmp_path: Path) -> None:
 def test_default_mode_rejects_a_stray_date_option() -> None:
     with pytest.raises(SystemExit):
         rcheck.main(["--date", DAY])
+
+
+def test_site_must_be_a_directory(candidate: Path) -> None:
+    shutil.rmtree(candidate / "site")
+    (candidate / "site").write_text("not a folder", encoding="utf-8")
+    _resum(candidate)
+    assert "site: is not a directory" in _check(candidate)
+
+
+def test_sdist_without_pkg_info_fields_is_rejected(candidate: Path) -> None:
+    sdist = candidate / rc.candidate_names(VERSION)["sdist"]
+
+    def edit(members):
+        for info, data in members:
+            if info.name.endswith("/PKG-INFO"):
+                info.size, data = 0, b""
+            yield info, data
+
+    _rewrite_tar(sdist, edit)
+    _resum(candidate)
+    assert any(
+        p == f"{sdist.name}: metadata lacks a Name or Version field" for p in _check(candidate)
+    )
+
+
+def test_truncated_sdist_gzip_trailer_is_rejected(candidate: Path) -> None:
+    sdist = candidate / rc.candidate_names(VERSION)["sdist"]
+    sdist.write_bytes(sdist.read_bytes()[:-8])
+    _resum(candidate)
+    assert any(p.startswith(f"{sdist.name}:") for p in _check(candidate))

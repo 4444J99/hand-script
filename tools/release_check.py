@@ -22,6 +22,7 @@ version. The default mode is unchanged.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import importlib.util
 import re
@@ -30,6 +31,7 @@ import tarfile
 import tempfile
 import tomllib
 import zipfile
+import zlib
 from email.parser import HeaderParser
 from pathlib import Path
 
@@ -281,6 +283,9 @@ def check_candidate(folder: Path, version: str, expected_date: str | None = None
             problems.append(f"{wheel}: {e}")
     if sdist in present:
         try:
+            with gzip.open(folder / sdist) as stream:
+                while stream.read(1 << 20):  # to the trailer, so a cut or damaged file fails
+                    pass
             with tarfile.open(folder / sdist, "r:gz") as archive:
                 members = archive.getmembers()
                 problems += _member_problems(sdist, members, rc)
@@ -291,8 +296,11 @@ def check_candidate(folder: Path, version: str, expected_date: str | None = None
                 if handle:
                     sdist_meta = _metadata(handle.read().decode("utf-8"))
             problems += [f"{sdist}: {p}" for p in rc.sdist_problems(folder / sdist, version, ROOT)]
-        except (tarfile.TarError, OSError, EOFError, UnicodeDecodeError) as e:
+        except (tarfile.TarError, OSError, EOFError, zlib.error, UnicodeDecodeError) as e:
             problems.append(f"{sdist}: {e}")
+    for label, meta in ((wheel, wheel_meta), (sdist, sdist_meta)):
+        if label in present and not all(meta):
+            problems.append(f"{label}: metadata lacks a Name or Version field")
     if all(wheel_meta) and all(sdist_meta) and wheel_meta != sdist_meta:
         problems.append(
             f"{wheel} and {sdist} disagree: wheel {wheel_meta}, source distribution {sdist_meta}"
@@ -320,6 +328,8 @@ def check_candidate(folder: Path, version: str, expected_date: str | None = None
 
     site_dates: set[str] = set()
     site = folder / rc.SITE
+    if rc.SITE in present and not site.is_dir():
+        problems.append(f"{rc.SITE}: is not a directory")
     if site.is_dir() and not site.is_symlink():
         files = [p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()]
         if "index.html" not in files:
