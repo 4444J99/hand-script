@@ -79,7 +79,7 @@ def test_sums_round_trip_and_catch_changes(tmp_path: Path) -> None:
         rc.verify_sums(tmp_path)
     rc.write_sums(tmp_path)
     (tmp_path / "extra.txt").write_text("x", encoding="utf-8")
-    with pytest.raises(rc.CandidateError, match="unlisted"):
+    with pytest.raises(rc.CandidateError, match="omits extra.txt"):
         rc.verify_sums(tmp_path)
 
 
