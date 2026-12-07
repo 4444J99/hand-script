@@ -92,6 +92,10 @@ def test_every_command_is_known_and_valid():
             assert (ROOT / "tools" / "release_notes.py").is_file()
             assert words[2:] == [version, "--changelog", "candidate-changelog.md"], line
             seen.add("release_notes")
+        elif words[:2] == [PYTHON, "tools/publish_pages.py"]:
+            assert (ROOT / "tools" / "publish_pages.py").is_file()
+            assert words[2:] in (["--check"], ["--enable"]), line
+            seen.add("publish_pages")
         elif words[:2] == [PYTHON, "tools/checksums.py"]:
             assert (ROOT / "tools" / "checksums.py").is_file()
             if words[2] == "verify":
@@ -166,6 +170,7 @@ def test_every_command_is_known_and_valid():
         "COMMIT",
         "gh release create",
         "release_notes",
+        "publish_pages",
         "set -e",
         "git show",
         "gh workflow run",
@@ -307,7 +312,18 @@ def top_level_block(text: str, key: str) -> list[str]:
 
 def test_the_workflow_runs_only_on_dispatch():
     text = workflow_text()
-    assert [line.strip() for line in top_level_block(text, "on")] == ["workflow_dispatch:"]
+    raw_on = top_level_block(text, "on")
+    on_block = [line.strip() for line in raw_on]
+    assert on_block[0] == "workflow_dispatch:"
+    # Only one trigger: every direct child of `on` (two-space indent) is workflow_dispatch.
+    assert [ln.strip() for ln in raw_on if ln.startswith("  ") and not ln.startswith("   ")] == [
+        "workflow_dispatch:"
+    ]
+    assert [ln for ln in on_block if ln.endswith(":") and ln != "inputs:"] == [
+        "workflow_dispatch:",
+        "expected_sha:",
+        "dispatch_id:",
+    ]
     for word in ("push", "tag", "release", "pull_request", "schedule", "workflow_run"):
         assert not re.search(rf"^\s*{word}\s*:", text, re.M), word
 

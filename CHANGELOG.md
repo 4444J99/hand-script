@@ -9,6 +9,11 @@ pull request that brought it in.
 
 ### Added
 
+- `tools/publish_pages.py` (`--check` read-only preflight over `.github/workflows/pages.yml`,
+  `tools/release_check.py`, `main` CI runs and `repos/{repo}/pages`; `--enable` to configure
+  workflow mode, dispatch `pages.yml` on `main` and verify live SHA-256 digests against
+  `site-manifest.json`), documented in `docs/LAUNCH.md` and covered by
+  `tests/test_publish_pages.py` (#240).
 - `tests/test_site_browser.py` prints a fixed sample (a contents page, and for Arabic, Devanagari and Tibetan a letter sheet, a copy-lines sheet and the workbook) to PDF in Chromium at A4 and US Letter and checks page counts against the generator's (or `tests/fixtures/print-page-counts.json`), blank pages and clipped text (#235).
 - The mypy type gate now also checks `tools/` (`.venv/bin/mypy src/hand_script tools`; `ruff` already covers it), with per-file overrides in `[tool.mypy]` only with a stated reason: `AGENTS.md`, README "Verification" and the CI `test` job name the new command, and `tests/test_agent_docs.py` fails when AGENTS.md and ci.yml name different targets (#223).
 - `CONTRIBUTING.md`, `SECURITY.md`, issue forms (bug, data correction with a mandatory source, new script) and a pull request template; `tests/test_community_files.py` checks them against README and AGENTS.md (#232).
