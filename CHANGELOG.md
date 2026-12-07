@@ -10,6 +10,7 @@ pull request that brought it in.
 ### Added
 
 - The mypy type gate now also checks `tools/` (`.venv/bin/mypy src/hand_script tools`; `ruff` already covers it), with per-file overrides in `[tool.mypy]` only with a stated reason: `AGENTS.md`, README "Verification" and the CI `test` job name the new command, and `tests/test_agent_docs.py` fails when AGENTS.md and ci.yml name different targets (#223).
+- `CONTRIBUTING.md`, `SECURITY.md`, issue forms (bug, data correction with a mandatory source, new script) and a pull request template; `tests/test_community_files.py` checks them against README and AGENTS.md (#232).
 - `hand-script verify-site DIR [--json]` and a `site-manifest.json` that `hand-script site`
   now writes (and `--zip` includes): an offline check of a site folder for missing, changed
   and unlisted files, broken or outside-the-folder links and network references (#230).

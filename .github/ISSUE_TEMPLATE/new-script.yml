@@ -1,0 +1,23 @@
+name: New script request
+description: Propose a writing system to add
+labels: [enhancement]
+body:
+  - type: input
+    id: script
+    attributes:
+      label: Writing system
+    validations:
+      required: true
+  - type: textarea
+    id: standard
+    attributes:
+      label: Inventory and transliteration standard
+      description: The cited standard for the letters and their transliteration (see docs/alphabet-data-schema.md).
+    validations:
+      required: true
+  - type: textarea
+    id: texts
+    attributes:
+      label: Founding texts and editions to copy from
+    validations:
+      required: true

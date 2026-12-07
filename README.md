@@ -12,6 +12,9 @@ languages in nine families). Its Middle English turn of 2026-11-10 moved to `cha
 
 Plan: `.claude/plans/2026-11-16-handwriting-practice-and-tracker.md`.
 
+**Contributing.** [CONTRIBUTING.md](CONTRIBUTING.md) has the set-up, the gate and the
+citation rule for data; report a vulnerability as [SECURITY.md](SECURITY.md) describes.
+
 **New here?** [Getting started](docs/GETTING-STARTED.md) walks a new learner from install
 to the first written lines and the daily and weekly loop, in under 200 lines; every
 command in it is run by `tests/test_getting_started.py`.
