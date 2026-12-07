@@ -10,9 +10,11 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
 import shutil
 import sys
+import tempfile
 import tomllib
 from pathlib import Path
 
@@ -184,3 +186,49 @@ def test_relative_dist_directory_is_resolved(
     """CI passes ``--dist dist``; pip runs elsewhere, so the path must be made absolute."""
     monkeypatch.chdir(dist.parent)
     assert python_support.smoke(sys.executable, Path(dist.name), keep_going=False) == 0
+
+
+def _job(name: str) -> str:
+    match = re.search(rf"^  {name}:\n((?:    .*\n|\n)+)", CI, re.M)
+    assert match, name
+    return match.group(1)
+
+
+def test_portable_job_runs_the_offline_subset_on_macos_and_windows() -> None:
+    job = _job("portable")
+    assert "needs: policy" in job
+    assert "os: [macos-latest, windows-latest]" in job
+    assert "python-version: ${{ needs.policy.outputs.newest }}" in job
+    assert "python tools/python_support.py smoke --interpreter python --dist dist" in job
+    for test_file in (
+        "test_checksums",
+        "test_log",
+        "test_log_csv",
+        "test_log_merge",
+        "test_site_zip",
+    ):
+        assert f"tests/{test_file}.py" in job
+
+
+def test_policy_job_publishes_the_newest_supported_version() -> None:
+    assert (
+        'echo "newest=$(python3 tools/python_support.py matrix --lines | sort -V | tail -n 1)"'
+        in CI
+    )
+    assert "newest: ${{ steps.read.outputs.newest }}" in CI
+    newest = max(POLICY["versions"], key=_tuple)
+    assert newest == sorted(POLICY["versions"], key=_tuple)[-1]
+
+
+@pytest.mark.skipif(not hasattr(os, "symlink") or os.name == "nt", reason="needs POSIX symlinks")
+def test_smoke_accepts_a_scratch_folder_reached_through_a_symlink(
+    dist: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """macOS temp folders live under /var, a link to /private/var; the check must resolve it."""
+    real = tmp_path / "real"
+    real.mkdir()
+    link = tmp_path / "link"
+    link.symlink_to(real, target_is_directory=True)
+    monkeypatch.setenv("TMPDIR", str(link))
+    monkeypatch.setattr(tempfile, "tempdir", None)
+    assert python_support.smoke(sys.executable, dist, keep_going=False) == 0

@@ -1453,6 +1453,11 @@ fetches them from their registered pinned URLs on a cache miss, runs `hand-scrip
 and reruns `tests/test_glyphs.py`, `tests/test_marks.py` and
 `tests/test_getting_started.py`; that job fails if any test is skipped. The ordinary test
 matrix remains independent of the downloaded faces and needs no additional network access.
+A `portable` job runs the offline-capable subset (`tools/python_support.py smoke` on a
+freshly built wheel, then `tests/test_checksums.py`, `tests/test_log.py`,
+`tests/test_log_csv.py`, `tests/test_log_merge.py` and `tests/test_site_zip.py`) on
+`macos-latest` and `windows-latest` with the newest Python in the policy file, because the
+learner prints on whatever machine they own.
 
 Before a local release, the full release gate still needs a local run. Fetch the faces once
 and keep `HAND_SCRIPT_FONTS` set for both the glyph command and the face-dependent tests:
