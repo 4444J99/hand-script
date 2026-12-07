@@ -28,6 +28,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 from collections.abc import Callable
 from pathlib import Path
 from types import ModuleType
@@ -323,14 +324,7 @@ def _dispatch_and_wait(
     if not re.fullmatch(r"[0-9a-f]{40}", main_sha):
         raise PublishError(f"preflighted main SHA is not a 40-char hex commit: {main_sha!r}")
 
-    before = _gh_api_json(
-        f"repos/{repo}/actions/workflows/pages.yml/runs?branch=main&event=workflow_dispatch&per_page=10"
-    )
-    raw_before = before.get("workflow_runs") if isinstance(before, dict) else []
-    before_runs = raw_before if isinstance(raw_before, list) else []
-    seen_ids = {
-        int(r["id"]) for r in before_runs if isinstance(r, dict) and r.get("id") is not None
-    }
+    dispatch_id = uuid.uuid4().hex
 
     latest_commit = _gh_api_json(f"repos/{repo}/commits/main")
     current_sha = str(latest_commit.get("sha") or "") if isinstance(latest_commit, dict) else ""
@@ -351,6 +345,8 @@ def _dispatch_and_wait(
             "main",
             "-f",
             f"expected_sha={main_sha}",
+            "-f",
+            f"dispatch_id={dispatch_id}",
         ]
     )
     if code != 0:
@@ -370,10 +366,7 @@ def _dispatch_and_wait(
             for r in runs
             if isinstance(r, dict)
             and r.get("id") is not None
-            and (
-                (target_id is not None and int(r["id"]) == target_id)
-                or (target_id is None and int(r["id"]) not in seen_ids)
-            )
+            and dispatch_id in str(r.get("display_title") or r.get("name") or "")
         ]
         if candidates:
             run = candidates[0]
@@ -432,6 +425,8 @@ def enable_pages(
     html_url = str(refreshed.get("html_url") or "")
     if not html_url:
         raise PublishError(f"repos/{repo}/pages returned no html_url after deploy")
+    if urllib.parse.urlparse(html_url).scheme != "https":
+        raise PublishError(f"repos/{repo}/pages returned a non-HTTPS html_url: {html_url}")
 
     verified = verify_live_site(html_url, fetcher=fetcher)
     return {

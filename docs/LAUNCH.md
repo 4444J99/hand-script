@@ -76,12 +76,17 @@ artifact. Its permissions are `contents: read`, `pages: write` and `id-token: wr
 4. The deploy job prints the address (`https://<owner>.github.io/<repository>/`). Open it
    and check the index loads, a filter works, and one contents page prints.
 
-Or run the read-only preflight check and, once the owner says to enable GitHub Pages, the
-single command that enables workflow mode, dispatches `pages.yml` on `main`, and checks the
-live site against `site-manifest.json`:
+Or run the read-only preflight check:
 
 ```bash
 .venv/bin/python tools/publish_pages.py --check
+```
+
+Only once the owner says to enable GitHub Pages, run the single command that enables
+workflow mode, dispatches `pages.yml` on `main`, and checks the live site against
+`site-manifest.json`:
+
+```bash
 .venv/bin/python tools/publish_pages.py --enable
 ```
 

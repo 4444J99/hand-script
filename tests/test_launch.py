@@ -312,11 +312,17 @@ def top_level_block(text: str, key: str) -> list[str]:
 
 def test_the_workflow_runs_only_on_dispatch():
     text = workflow_text()
-    on_block = [line.strip() for line in top_level_block(text, "on")]
+    raw_on = top_level_block(text, "on")
+    on_block = [line.strip() for line in raw_on]
     assert on_block[0] == "workflow_dispatch:"
+    # Only one trigger: every direct child of `on` (two-space indent) is workflow_dispatch.
+    assert [ln.strip() for ln in raw_on if ln.startswith("  ") and not ln.startswith("   ")] == [
+        "workflow_dispatch:"
+    ]
     assert [ln for ln in on_block if ln.endswith(":") and ln != "inputs:"] == [
         "workflow_dispatch:",
         "expected_sha:",
+        "dispatch_id:",
     ]
     for word in ("push", "tag", "release", "pull_request", "schedule", "workflow_run"):
         assert not re.search(rf"^\s*{word}\s*:", text, re.M), word

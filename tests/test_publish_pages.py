@@ -122,6 +122,7 @@ def test_enable_creates_pages_dispatches_and_verifies_live_digests() -> None:
     calls: list[list[str]] = []
     pages_exists = False
     dispatched = False
+    ids: list[str] = []
 
     sample_files = {
         "index.html": b"<!doctype html><title>hand-script</title>",
@@ -137,6 +138,7 @@ def test_enable_creates_pages_dispatches_and_verifies_live_digests() -> None:
         calls.append(args)
         if args[:2] == ["workflow", "run"]:
             dispatched = True
+            ids.append(args[-1].removeprefix("dispatch_id="))
             return 0, "", ""
         if args[:3] == ["api", "-X", "POST"] and args[3].endswith("/pages"):
             pages_exists = True
@@ -182,7 +184,13 @@ def test_enable_creates_pages_dispatches_and_verifies_live_digests() -> None:
             if dispatched:
                 runs.insert(
                     0,
-                    {"id": 205, "head_sha": SHA, "status": "completed", "conclusion": "success"},
+                    {
+                        "id": 205,
+                        "display_title": f"pages {ids[0]}",
+                        "head_sha": SHA,
+                        "status": "completed",
+                        "conclusion": "success",
+                    },
                 )
             return 0, json.dumps({"workflow_runs": runs}), ""
         raise AssertionError(f"unexpected gh call: {args}")
@@ -223,6 +231,8 @@ def test_enable_creates_pages_dispatches_and_verifies_live_digests() -> None:
         "main",
         "-f",
         f"expected_sha={SHA}",
+        "-f",
+        f"dispatch_id={ids[0]}",
     ] in calls
 
 
@@ -230,12 +240,14 @@ def test_enable_updates_legacy_pages_and_rejects_digest_mismatch() -> None:
     calls: list[list[str]] = []
     build_type = "legacy"
     dispatched = False
+    ids: list[str] = []
 
     def fake_gh(args: list[str]) -> tuple[int, str, str]:
         nonlocal build_type, dispatched
         calls.append(args)
         if args[:2] == ["workflow", "run"]:
             dispatched = True
+            ids.append(args[-1].removeprefix("dispatch_id="))
             return 0, "", ""
         if args[:3] == ["api", "-X", "PUT"] and args[3].endswith("/pages"):
             build_type = "workflow"
@@ -268,7 +280,15 @@ def test_enable_updates_legacy_pages_and_rejects_digest_mismatch() -> None:
             )
         if "pages.yml/runs" in endpoint:
             runs = (
-                [{"id": 301, "head_sha": SHA, "status": "completed", "conclusion": "success"}]
+                [
+                    {
+                        "id": 301,
+                        "display_title": f"pages {ids[0]}",
+                        "head_sha": SHA,
+                        "status": "completed",
+                        "conclusion": "success",
+                    }
+                ]
                 if dispatched
                 else []
             )
@@ -380,12 +400,14 @@ def test_enable_aborts_if_main_moves_before_dispatch() -> None:
 
 def test_enable_fails_immediately_if_dispatched_run_has_different_sha() -> None:
     dispatched = False
+    ids: list[str] = []
     other_sha = "fedcba9876543210fedcba9876543210fedcba98"
 
     def fake_gh(args: list[str]) -> tuple[int, str, str]:
         nonlocal dispatched
         if args[:2] == ["workflow", "run"]:
             dispatched = True
+            ids.append(args[-1].removeprefix("dispatch_id="))
             return 0, "", ""
         endpoint = args[-1]
         if endpoint.endswith("/commits/main"):
@@ -415,7 +437,15 @@ def test_enable_fails_immediately_if_dispatched_run_has_different_sha() -> None:
             )
         if "pages.yml/runs" in endpoint:
             runs = (
-                [{"id": 401, "head_sha": other_sha, "status": "in_progress", "conclusion": None}]
+                [
+                    {
+                        "id": 401,
+                        "display_title": f"pages {ids[0]}",
+                        "head_sha": other_sha,
+                        "status": "in_progress",
+                        "conclusion": None,
+                    }
+                ]
                 if dispatched
                 else []
             )
@@ -428,3 +458,49 @@ def test_enable_fails_immediately_if_dispatched_run_has_different_sha() -> None:
         pytest.raises(publish_pages.PublishError, match="checked out fedcba9 instead of"),
     ):
         publish_pages.enable_pages(ROOT, repo="4444J99/hand-script", timeout=600, poll_interval=1.0)
+
+
+def test_enable_ignores_a_concurrent_run_with_another_dispatch_id() -> None:
+    ids: list[str] = []
+
+    def fake_gh(args: list[str]) -> tuple[int, str, str]:
+        if args[:2] == ["workflow", "run"]:
+            ids.append(args[-1].removeprefix("dispatch_id="))
+            return 0, "", ""
+        endpoint = args[-1]
+        if endpoint.endswith("/commits/main"):
+            return 0, json.dumps({"sha": SHA}), ""
+        if "ci.yml/runs" in endpoint or "release-candidate.yml/runs" in endpoint:
+            ok = {"head_sha": SHA, "status": "completed", "conclusion": "success"}
+            return 0, json.dumps({"workflow_runs": [ok]}), ""
+        if endpoint.endswith("/pages"):
+            return 0, json.dumps({"build_type": "workflow", "html_url": "http://x.example/"}), ""
+        if "pages.yml/runs" in endpoint:
+            runs = []
+            if ids:
+                runs = [
+                    {
+                        "id": 503,
+                        "display_title": "pages someone-else",
+                        "head_sha": SHA,
+                        "status": "completed",
+                        "conclusion": "failure",
+                    },
+                    {
+                        "id": 502,
+                        "display_title": f"pages {ids[0]}",
+                        "head_sha": SHA,
+                        "status": "completed",
+                        "conclusion": "success",
+                    },
+                ]
+            return 0, json.dumps({"workflow_runs": runs}), ""
+        raise AssertionError(f"unexpected gh call: {args}")
+
+    with (
+        mock.patch.object(publish_pages, "_run_gh", side_effect=fake_gh),
+        mock.patch.object(publish_pages, "check_local_release", return_value=("0.1.0", True, [])),
+        pytest.raises(publish_pages.PublishError, match="non-HTTPS"),
+    ):
+        # The own run (502) was selected, not 503; the plain-http URL is then refused.
+        publish_pages.enable_pages(ROOT, repo="4444J99/hand-script", timeout=10, poll_interval=0.0)

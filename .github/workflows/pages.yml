@@ -2,11 +2,17 @@ name: pages
 # Publishes the offline site to GitHub Pages when the owner starts it by hand from the
 # Actions tab. It never runs on push, tag or release. Pages must first be enabled by the
 # owner (Settings > Pages > Source: GitHub Actions); see docs/LAUNCH.md.
+run-name: pages ${{ inputs.dispatch_id }}
 on:
   workflow_dispatch:
     inputs:
       expected_sha:
         description: "Optional 40-char main commit SHA verified by preflight"
+        required: false
+        default: ""
+        type: string
+      dispatch_id:
+        description: "Optional unique id so a helper can find the run it started"
         required: false
         default: ""
         type: string
