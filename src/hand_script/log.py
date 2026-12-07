@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import csv
+import ctypes
+import ctypes.util
 import errno
 import io
 import itertools
@@ -443,12 +445,18 @@ def check(path: Path, known_scripts: set[str] | frozenset[str] | None = None) ->
 def _publish_no_clobber(temporary: Path, destination: Path) -> None:
     """Move `temporary` to `destination` in one step that fails if it already exists.
 
-    A hard link is created atomically and raises `FileExistsError` when the name is
-    taken, so a destination created after the early existence check (for example
-    by a concurrent import) is never replaced.  The caller removes `temporary`.
-    On a filesystem without hard links, an exclusive create is used instead: still
-    no-clobber.  If that write fails, only the inode this call created is removed,
-    so a concurrent `--overwrite` that has already replaced the path is left intact.
+    `temporary` is a complete, fsynced file in `destination.parent`.  A hard link is
+    created atomically and raises `FileExistsError` when the name is taken, so a
+    destination created after the early existence check (for example by a concurrent
+    import) is never replaced.  The caller removes `temporary`.
+
+    Where hard links are unavailable (`_NO_HARD_LINKS`), the staged file is renamed
+    into place with an OS-level non-replacing rename (`_rename_noreplace`), so a
+    reader sees either no file or the whole file, never a partial one.  Only where
+    the platform or filesystem has no such rename is an exclusive create and copy
+    used: still no-clobber, and if that write fails only the inode this call created
+    is removed, so a concurrent `--overwrite` that has already replaced the path is
+    left intact.
     """
     try:
         os.link(temporary, destination)
@@ -458,6 +466,8 @@ def _publish_no_clobber(temporary: Path, destination: Path) -> None:
     except OSError as e:
         if e.errno not in _NO_HARD_LINKS:
             raise
+    if _rename_noreplace(temporary, destination):
+        return
     data = temporary.read_bytes()
     try:
         fd = os.open(destination, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
@@ -480,6 +490,69 @@ def _publish_no_clobber(temporary: Path, destination: Path) -> None:
                 os.close(fd)
         _unlink_if_same_inode(destination, owned)
         raise
+
+
+_RENAME_UNSUPPORTED = frozenset(
+    code
+    for code in (
+        getattr(errno, "ENOSYS", None),
+        getattr(errno, "EINVAL", None),
+        getattr(errno, "ENOTSUP", None),
+        getattr(errno, "EOPNOTSUPP", None),
+        getattr(errno, "EPERM", None),
+    )
+    if code is not None
+)
+
+
+def _rename_noreplace(source: Path, destination: Path) -> bool:
+    """Rename `source` to `destination` atomically, never replacing `destination`.
+
+    Returns True when the rename happened and False when this platform or filesystem
+    has no non-replacing rename (the caller then falls back).  Raises
+    `FileExistsError` when `destination` exists, and `OSError` for any other failure.
+    Windows `os.rename` already refuses to replace; Linux uses `renameat2` with
+    `RENAME_NOREPLACE` and macOS `renamex_np` with `RENAME_EXCL`, both through the
+    standard library's `ctypes`.
+    """
+    exists = FileExistsError(f"destination exists (use --overwrite): {destination}")
+    if sys.platform == "win32":
+        try:
+            os.rename(source, destination)
+        except FileExistsError:
+            raise exists from None
+        return True
+    if sys.platform not in ("linux", "darwin"):
+        return False
+    try:
+        libc = ctypes.CDLL(ctypes.util.find_library("c") or None, use_errno=True)
+        if sys.platform == "darwin":
+            call = libc.renamex_np
+            call.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint]
+            args: tuple[Any, ...] = (os.fsencode(source), os.fsencode(destination), 0x4)
+        else:
+            call = libc.renameat2
+            call.argtypes = [
+                ctypes.c_int,
+                ctypes.c_char_p,
+                ctypes.c_int,
+                ctypes.c_char_p,
+                ctypes.c_uint,
+            ]
+            at_fdcwd = -100
+            args = (at_fdcwd, os.fsencode(source), at_fdcwd, os.fsencode(destination), 0x1)
+        call.restype = ctypes.c_int
+    except (AttributeError, OSError):
+        return False  # no libc, or an old libc without the symbol
+    ctypes.set_errno(0)
+    if call(*args) == 0:
+        return True
+    code = ctypes.get_errno()
+    if code == errno.EEXIST:
+        raise exists
+    if code in _RENAME_UNSUPPORTED:
+        return False
+    raise OSError(code, os.strerror(code), str(destination))
 
 
 def _unlink_if_same_inode(path: Path, owned: os.stat_result | None) -> None:
