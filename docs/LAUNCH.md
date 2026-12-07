@@ -171,6 +171,29 @@ outside `release/` (as is `candidate-changelog.md`), so neither is attached or l
 Tagging `v0.1.0` and creating the release are the owner's. `tools/release_check.py` says
 what is still open before that.
 
+## Drafting the release from Actions
+
+Instead of attaching the files by hand, the owner can start `.github/workflows/release.yml`
+from the **Actions** tab (**Run workflow**, on `main`, with the `tag` input, for example
+`v0.1.0`), or from a terminal:
+
+```bash
+gh workflow run release.yml --ref main -f tag=v0.1.0
+```
+
+The workflow runs only when started by hand, and only on `main`. It refuses a tag that is
+not `v` plus the package version, and a tag or release that already exists. It builds the
+candidate with `tools/release_candidate.py`, then runs `tools/checksums.py verify` and
+`tools/release_check.py --candidate` on it, writes the release text with
+`tools/release_notes.py`, and creates a **draft** release at the built commit with four
+files attached: the wheel, the sdist, `hand-script-site.zip` and a `SHA256SUMS` that lists
+those three. Only that one job has `contents: write`. The workflow never publishes, never
+pushes a tag (the tag is created when the draft is published) and never runs on push.
+
+Open the draft under **Releases**, read the notes and the file list, and press **Publish**.
+Pressing Publish is the owner's step, as are the licence, the dated changelog section and
+the announcement below. Delete the draft to discard it.
+
 ## Owner decisions before announcing
 
 - [ ] **Licence.** Choose one, set the `license` field in `pyproject.toml` and add a
