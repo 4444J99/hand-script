@@ -112,6 +112,18 @@ def test_every_command_is_known_and_valid():
             seen.add("mkdir")
         elif words == ["COMMIT=<commit-sha-from-artifact-name>"]:
             seen.add("COMMIT")
+        elif words == [
+            "gh",
+            "workflow",
+            "run",
+            "release.yml",
+            "--ref",
+            "main",
+            "-f",
+            "tag=v" + version,
+        ]:
+            assert (ROOT / ".github" / "workflows" / "release.yml").is_file()
+            seen.add("gh workflow run")
         elif words == ["set", "-e"]:
             seen.add("set -e")
         elif words[:2] == ["git", "show"]:
@@ -156,6 +168,7 @@ def test_every_command_is_known_and_valid():
         "release_notes",
         "set -e",
         "git show",
+        "gh workflow run",
     } <= seen
 
 

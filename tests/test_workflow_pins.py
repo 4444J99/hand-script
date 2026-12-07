@@ -108,8 +108,13 @@ def constraint_problems(text: str) -> list[str]:
     return problems
 
 
-def test_there_are_three_workflows() -> None:
-    assert {p.name for p in WORKFLOWS} == {"ci.yml", "pages.yml", "release-candidate.yml"}
+def test_there_are_four_workflows() -> None:
+    assert {p.name for p in WORKFLOWS} == {
+        "ci.yml",
+        "pages.yml",
+        "release-candidate.yml",
+        "release.yml",
+    }
 
 
 @pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
@@ -197,3 +202,86 @@ def test_constraint_policy_rejects_lower_bounds_and_wildcards() -> None:
     for bad in ("ruff>=0.6", "ruff==0.*", "ruff", "ruff~=0.6"):
         assert constraint_problems(bad), bad
     assert constraint_problems("# comment\nruff==0.6.1") == []
+
+
+# The draft-release workflow ---------------------------------------------------------------
+
+RELEASE = ROOT / ".github" / "workflows" / "release.yml"
+
+
+def release_text() -> str:
+    return RELEASE.read_text(encoding="utf-8")
+
+
+def block(text: str, key: str) -> list[str]:
+    """Stripped, non-comment lines under a top-level ``key:`` of a workflow."""
+    lines = text.splitlines()
+    out = []
+    for line in lines[lines.index(f"{key}:") + 1 :]:
+        if line and not line.startswith(" "):
+            break
+        if line.strip() and not line.strip().startswith("#"):
+            out.append(line.strip())
+    return out
+
+
+def test_release_runs_only_on_manual_dispatch_with_a_tag_input() -> None:
+    text = release_text()
+    assert block(text, "on")[0] == "workflow_dispatch:"
+    assert [ln for ln in block(text, "on") if ln.endswith(":") and ln != "inputs:"] == [
+        "workflow_dispatch:",
+        "tag:",
+    ]
+    for word in ("push", "tags", "release", "pull_request", "schedule", "workflow_run"):
+        assert not re.search(rf"^\s*{word}\s*:", text, re.M), word
+    assert "required: true" in text
+
+
+def test_release_write_permission_is_on_the_one_job_only() -> None:
+    text = release_text()
+    assert block(text, "permissions") == ["contents: read"]
+    assert text.count("contents: write") == 1
+    jobs = block(text, "jobs")
+    assert next(ln for ln in jobs if re.fullmatch(r"[\w-]+:", ln) and ln != "steps:") == "draft:"
+    job = text[text.index("\n  draft:") :]
+    assert "    permissions:\n      contents: write\n" in job
+    assert not re.search(r"id-token|pages: write|packages: write", text)
+
+
+def test_release_only_drafts_and_never_tags_or_publishes() -> None:
+    text = release_text()
+    creates = [ln for ln in text.splitlines() if "gh release create" in ln]
+    assert len(creates) == 1 and " --draft " in creates[0] and "--target" in creates[0]
+    for forbidden in ("--latest", "--prerelease=false", "git tag", "git push", "gh release edit"):
+        assert forbidden not in text, forbidden
+    assert "if: github.ref == 'refs/heads/main'" in text
+
+
+def test_release_passes_the_tag_through_the_environment_not_the_script() -> None:
+    text = release_text()
+    assert "TAG: ${{ inputs.tag }}" in text
+    assert text.count("inputs.tag") == 1
+    assert 'test "$TAG" = "v${{ steps.build.outputs.version }}"' in text
+
+
+def test_release_builds_checks_and_describes_with_the_repository_tools() -> None:
+    text = release_text()
+    order = [
+        "python tools/release_candidate.py --out candidate",
+        "python tools/checksums.py verify candidate",
+        "python tools/release_check.py --candidate candidate --date",
+        "python tools/release_notes.py",
+        "python tools/checksums.py write release",
+        "python tools/checksums.py verify release",
+        "gh release create",
+    ]
+    positions = [text.index(item) for item in order]
+    assert positions == sorted(positions)
+    assert "sha256sum" not in text
+    assert "--notes-file release-notes.md" in text
+
+
+def test_release_refuses_an_existing_release_or_tag() -> None:
+    text = release_text()
+    assert 'gh release view "$TAG"' in text
+    assert "git ls-remote --exit-code --tags origin" in text

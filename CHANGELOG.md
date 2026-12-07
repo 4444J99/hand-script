@@ -9,6 +9,14 @@ pull request that brought it in.
 
 ### Added
 
+- `.github/workflows/release.yml`: a manual-only (`workflow_dispatch`, input `tag`) workflow
+  that builds the candidate, runs `tools/checksums.py verify` and
+  `tools/release_check.py --candidate`, writes the notes with `tools/release_notes.py` and
+  creates a draft GitHub release with the wheel, sdist, site zip and a `SHA256SUMS` of
+  them. It never publishes or pushes a tag, refuses a tag that is not `v` plus the package
+  version or already exists, gives `contents: write` to its one job, and pins every action
+  by commit SHA. `docs/LAUNCH.md` documents it and `tests/test_workflow_pins.py` checks its
+  triggers, permissions, pins and step order (#228).
 - `tools/release_notes.py VERSION [--changelog PATH]`: a stdlib-only, byte-deterministic
   builder of the GitHub release body (a fixed header naming the version and the wheel, sdist,
   `hand-script-site.zip` and `SHA256SUMS`, then the `## [VERSION]` section of `CHANGELOG.md`,
