@@ -9,6 +9,7 @@ pull request that brought it in.
 
 ### Added
 
+- `tests/test_site_browser.py` prints a fixed sample (a contents page, and for Arabic, Devanagari and Tibetan a letter sheet, a copy-lines sheet and the workbook) to PDF in Chromium at A4 and US Letter and checks page counts against the generator's (or `tests/fixtures/print-page-counts.json`), blank pages and clipped text (#PR).
 - The mypy type gate now also checks `tools/` (`.venv/bin/mypy src/hand_script tools`; `ruff` already covers it), with per-file overrides in `[tool.mypy]` only with a stated reason: `AGENTS.md`, README "Verification" and the CI `test` job name the new command, and `tests/test_agent_docs.py` fails when AGENTS.md and ci.yml name different targets (#223).
 - `CONTRIBUTING.md`, `SECURITY.md`, issue forms (bug, data correction with a mandatory source, new script) and a pull request template; `tests/test_community_files.py` checks them against README and AGENTS.md (#232).
 - `hand-script verify-site DIR [--json]` and a `site-manifest.json` that `hand-script site`
@@ -170,6 +171,7 @@ pull request that brought it in.
 
 ### Fixed
 
+- Workbook letter tiles wrap long names and sounds (and the tile row grows by the wrapped lines) instead of cutting them off with an ellipsis; a long source line on a copy page wraps to two lines, and a long cover glyph row shows each letter's first form (#PR).
 - `build_plan` and `next_step` cap active scripts at the number of weekly copy days, so a
   seventh script is never started with no day to copy letters or a passage (#147).
 - `hand-sheet --paper letter` writes a Letter `@page` rule, paginates practice rows to the
