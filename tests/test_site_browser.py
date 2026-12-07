@@ -21,6 +21,7 @@ tests skip, unless `HAND_SCRIPT_REQUIRE_BROWSER=1` (set in CI), which makes that
 from __future__ import annotations
 
 import functools
+import json
 import os
 import re
 import shutil
@@ -289,3 +290,189 @@ def test_print_controls_missing_from_the_stylesheet_fail(
         )
     problems = smoke(broken, browser)
     assert any("Print controls are visible in print media" in p for p in problems), problems
+
+
+# --- print to PDF: one sheet per page ------------------------------------------------
+#
+# The product is paper. `test_print_quality.py` checks the CSS by text; these tests print a
+# fixed sample with Chromium (`page.pdf`, A4 and US Letter) and check what comes out: the
+# page count, that no page is blank and that no text is clipped by a box too narrow for it.
+# A workbook declares its own page count (`len(workbook.build(...))`); the loose sheets and
+# the contents page declare none, so `fixtures/print-page-counts.json` holds the counts the
+# browser prints, per paper (regenerate it with `PRINT_COUNTS_WRITE=1`, then review it).
+
+PRINT_COUNTS = Path(__file__).parent / "fixtures" / "print-page-counts.json"
+PRINT_SCRIPTS = ("arabic", "devanagari", "tibetan")  # right to left, and two with tall marks
+PRINT_PAPERS = ("a4", "letter")
+CLIP_TOLERANCE_PX = 2  # sub-pixel rounding and a glyph's side bearing, not clipped text
+
+# Boxes whose content must not be larger than the box: any element with layout whose content
+# is wider than itself, or taller than itself where its overflow is hidden (a box that
+# scrolls on screen simply grows on paper). Hidden overflow is what clips the printed page.
+_CLIPPED_JS = """() => [...document.querySelectorAll('body, body *')]
+  .filter(e => e.clientWidth > 0 && (
+    e.scrollWidth > e.clientWidth + %d ||
+    (['hidden', 'clip'].includes(getComputedStyle(e).overflowY) &&
+     e.scrollHeight > e.clientHeight + %d)))
+  .map(e => `${e.tagName.toLowerCase()}.${e.className} ` +
+    `${e.scrollWidth}x${e.scrollHeight}>${e.clientWidth}x${e.clientHeight}`)"""
+
+
+def _print_sample() -> dict[str, dict[str, str]]:
+    """The fixed sample, by paper: name -> HTML of one contents page, and per script the
+    letter sheet, the copy-lines sheet and the workbook."""
+    from hand_script import paper as paper_mod
+    from hand_script import scripts, sheets, workbook
+
+    pages = site.pages(START)
+    contents = site.contents_pages(pages, START)
+    first = next(p for p in contents if p.filename == "contents-arabic.html")
+    sample: dict[str, dict[str, str]] = {}
+    for paper in PRINT_PAPERS:
+        one = {"contents": paper_mod.apply(first.html, paper)}
+        for sid in PRINT_SCRIPTS:
+            script = scripts.load(sid)
+            one[f"letters-{sid}"] = paper_mod.apply(sheets.letter_sheet(script), paper)
+            one[f"copy-{sid}"] = paper_mod.apply(sheets.copy_sheet(script), paper)
+            one[f"workbook-{sid}"] = workbook.workbook(script, paper)
+        sample[paper] = one
+    return sample
+
+
+def _declared(paper: str) -> dict[str, int]:
+    """Page counts the generators declare: the workbooks'."""
+    from hand_script import scripts, workbook
+
+    return {
+        f"workbook-{sid}": len(workbook.build(scripts.load(sid), workbook.PAPERS[paper]))
+        for sid in PRINT_SCRIPTS
+    }
+
+
+def _pdf_pages(pdf: bytes) -> int:
+    return len(re.findall(rb"/Type\s*/Page(?![a-z])", pdf))
+
+
+def print_problems(browser: Any, name: str, html: str, tmp: Path, expect: int) -> list[str]:
+    """Print `html` to PDF; return what is wrong with the result (empty if nothing)."""
+    problems: list[str] = []
+    file = tmp / f"{name}.html"
+    file.write_text(html, encoding="utf-8")
+    ctx = browser.new_context()
+    ctx.route(re.compile(r"^https?://"), lambda route: route.abort())
+    page = ctx.new_page()
+    try:
+        page.goto(file.as_uri())
+        page.emulate_media(media="print")
+        pdf = page.pdf(prefer_css_page_size=True, print_background=True)
+        got = _pdf_pages(pdf)
+        if got != expect:
+            problems.append(f"{name}: printed {got} pages, expected {expect}")
+        # A blank page prints as a page with no marks; a page with marks is larger than the
+        # same page printed empty. Print each page alone and compare with an empty one.
+        blank = _pdf_pages(page.pdf(prefer_css_page_size=True, page_ranges="1"))
+        if blank != 1:
+            problems.append(f"{name}: page_ranges=1 printed {blank} pages")
+        sizes = [
+            len(page.pdf(prefer_css_page_size=True, print_background=True, page_ranges=str(n)))
+            for n in range(1, got + 1)
+        ]
+        empty = len(_empty_pdf(browser, html, tmp))
+        for n, size in enumerate(sizes, 1):
+            if size <= empty + 200:
+                problems.append(f"{name}: page {n} of {got} is blank")
+        for item in page.evaluate(_CLIPPED_JS % (CLIP_TOLERANCE_PX, CLIP_TOLERANCE_PX)):
+            problems.append(f"{name}: text clipped: {item}")
+    except Exception as exc:
+        problems.append(f"{name}: print check aborted: {str(exc).splitlines()[0]}")
+    finally:
+        ctx.close()
+    return problems
+
+
+def _empty_pdf(browser: Any, html: str, tmp: Path) -> bytes:
+    """One page printed with the same `@page` rules and no content at all."""
+    head = html.split("</head>", 1)[0] + "</head><body></body></html>"
+    file = tmp / "empty.html"
+    file.write_text(head, encoding="utf-8")
+    ctx = browser.new_context()
+    try:
+        page = ctx.new_page()
+        page.goto(file.as_uri())
+        page.emulate_media(media="print")
+        return bytes(page.pdf(prefer_css_page_size=True, print_background=True))
+    finally:
+        ctx.close()
+
+
+def _print_all(browser: Any, tmp: Path) -> tuple[list[str], dict[str, dict[str, int]]]:
+    counts = json.loads(PRINT_COUNTS.read_text(encoding="utf-8")) if PRINT_COUNTS.is_file() else {}
+    problems: list[str] = []
+    printed: dict[str, dict[str, int]] = {}
+    for paper, sample in _print_sample().items():
+        declared = _declared(paper)
+        printed[paper] = {}
+        for name, html in sample.items():
+            expect = declared.get(name, counts.get(paper, {}).get(name, 0))
+            found = print_problems(browser, f"{name}-{paper}", html, tmp, expect)
+            problems += found
+            for p in found:
+                m = re.search(r"printed (\d+) pages", p)
+                if m:
+                    printed[paper][name] = int(m.group(1))
+            printed[paper].setdefault(name, expect)
+    return problems, printed
+
+
+def test_printed_pages_match_the_expected_count_and_nothing_is_clipped(
+    browser: Any, tmp_path: Path
+) -> None:
+    problems, printed = _print_all(browser, tmp_path)
+    if os.environ.get("PRINT_COUNTS_WRITE") == "1":
+        loose = {
+            paper: {k: v for k, v in sorted(names.items()) if not k.startswith("workbook-")}
+            for paper, names in printed.items()
+        }
+        PRINT_COUNTS.write_text(json.dumps(loose, indent=2) + "\n", encoding="utf-8")
+        pytest.skip("page counts written")
+    assert problems == []
+
+
+def test_fixture_counts_cover_every_loose_sheet_of_the_sample() -> None:
+    counts = json.loads(PRINT_COUNTS.read_text(encoding="utf-8"))
+    for paper, sample in _print_sample().items():
+        loose = {k for k in sample if not k.startswith("workbook-")}
+        assert set(counts[paper]) == loose
+        assert all(isinstance(v, int) and v >= 1 for v in counts[paper].values())
+
+
+def test_an_overflowing_box_and_a_wrong_count_fail_clearly(browser: Any, tmp_path: Path) -> None:
+    html = (
+        "<!doctype html><html><head><style>@page{size:A4;margin:12mm}"
+        ".sheet{width:30mm;overflow:hidden;white-space:nowrap}</style></head>"
+        '<body><div class="sheet">a long line of text that cannot fit in thirty millimetres'
+        "</div></body></html>"
+    )
+    problems = print_problems(browser, "overflow", html, tmp_path, expect=2)
+    assert any("printed 1 pages, expected 2" in p for p in problems), problems
+    assert any("text clipped: div.sheet" in p for p in problems), problems
+
+
+def test_a_vertically_overflowing_box_fails_clearly(browser: Any, tmp_path: Path) -> None:
+    html = (
+        "<!doctype html><html><head><style>@page{size:A4;margin:12mm}"
+        ".tile{width:30mm;height:5mm;overflow:hidden}</style></head>"
+        '<body><div class="tile">one two three four five six seven eight nine ten eleven'
+        "</div></body></html>"
+    )
+    problems = print_problems(browser, "tall", html, tmp_path, expect=1)
+    assert any("text clipped: div.tile" in p for p in problems), problems
+
+
+def test_a_blank_page_is_reported(browser: Any, tmp_path: Path) -> None:
+    html = (
+        "<!doctype html><html><head><style>@page{size:A4;margin:12mm}"
+        "p{break-after:page}</style></head><body><p>one</p><p></p><p>three</p></body></html>"
+    )
+    problems = print_problems(browser, "blank", html, tmp_path, expect=3)
+    assert any("page 2 of 3 is blank" in p for p in problems), problems

@@ -1,0 +1,20 @@
+{
+  "a4": {
+    "contents": 3,
+    "copy-arabic": 3,
+    "copy-devanagari": 2,
+    "copy-tibetan": 1,
+    "letters-arabic": 5,
+    "letters-devanagari": 7,
+    "letters-tibetan": 5
+  },
+  "letter": {
+    "contents": 4,
+    "copy-arabic": 3,
+    "copy-devanagari": 2,
+    "copy-tibetan": 1,
+    "letters-arabic": 6,
+    "letters-devanagari": 7,
+    "letters-tibetan": 5
+  }
+}
