@@ -1,0 +1,24 @@
+name: Data correction
+description: A letter, reading, transliteration or translation is wrong
+labels: [data]
+body:
+  - type: input
+    id: script
+    attributes:
+      label: Script and data file
+      description: For example the alphabet data file id and the letter or passage id.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong and what it should be
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Work, edition and place (page or section) that supports the correction. A correction without a source cannot be accepted.
+    validations:
+      required: true

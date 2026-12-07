@@ -1,0 +1,26 @@
+name: Bug report
+description: Something in hand-script does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and input
+      description: The exact hand-script command you ran.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Output of hand-script --version and your Python version
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: A security problem goes to private vulnerability reporting, not here (see SECURITY.md).
