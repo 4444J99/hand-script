@@ -10,7 +10,7 @@ FENCE = re.compile(r"```[a-z]*\n(.*?)```", re.DOTALL)
 GATE = (
     ".venv/bin/ruff check .",
     ".venv/bin/ruff format --check .",
-    ".venv/bin/mypy src/hand_script",
+    ".venv/bin/mypy src/hand_script tools",
     ".venv/bin/pytest",
 )
 FORMS = {
