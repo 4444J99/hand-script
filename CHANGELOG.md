@@ -9,6 +9,9 @@ pull request that brought it in.
 
 ### Added
 
+- `hand-script verify-site DIR [--json]` and a `site-manifest.json` that `hand-script site`
+  now writes (and `--zip` includes): an offline check of a site folder for missing, changed
+  and unlisted files, broken or outside-the-folder links and network references (#230).
 - A `portable` CI job runs the checksum, practice-log and site-zip tests plus the wheel smoke
   check on `macos-latest` and `windows-latest` (newest supported Python); the `policy` job
   now also outputs `newest` (#221).

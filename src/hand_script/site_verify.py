@@ -1,0 +1,163 @@
+"""Offline check of a built site folder against its ``site-manifest.json``.
+
+``hand-script site`` writes the manifest (sorted POSIX paths, a SHA-256 per file, the
+package version and the build date) as the last file it hashes. ``verify`` reads it back
+and reports every missing, changed or unlisted file, every relative ``href``/``src`` that
+leaves the folder or points at nothing, and every reference to the network.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import posixpath
+from dataclasses import dataclass, field
+from html.parser import HTMLParser
+from pathlib import Path, PurePosixPath
+from urllib.parse import unquote, urlsplit
+
+MANIFEST_NAME = "site-manifest.json"
+# ``hand-script site --zip`` adds this checksum list to the archive; unzipping leaves it.
+ARCHIVE_SUMS = "SHA256SUMS"
+SCHEMA = "hand-script.site-manifest/1"
+LINK_ATTRIBUTES = frozenset({"href", "src"})
+# A fragment, a mail link, an inline image or a script URL never leaves the page.
+LOCAL_SCHEMES = frozenset({"mailto", "tel", "data", "javascript"})
+
+
+@dataclass(frozen=True)
+class Problem:
+    kind: str
+    path: str
+    detail: str
+
+    def as_dict(self) -> dict[str, str]:
+        return {"kind": self.kind, "path": self.path, "detail": self.detail}
+
+    def __str__(self) -> str:
+        return f"{self.kind}: {self.path}: {self.detail}"
+
+
+@dataclass
+class Report:
+    folder: str
+    version: str | None = None
+    date: str | None = None
+    files: int = 0
+    problems: list[Problem] = field(default_factory=list)
+
+    @property
+    def ok(self) -> bool:
+        return not self.problems
+
+    def summary(self) -> str:
+        if self.ok:
+            return (
+                f"site ok: {self.files} files match {MANIFEST_NAME} "
+                f"(hand-script {self.version}, built for {self.date})"
+            )
+        return f"site NOT ok: {len(self.problems)} problem(s) in {self.folder}"
+
+    def as_dict(self) -> dict[str, object]:
+        return {
+            "ok": self.ok,
+            "folder": self.folder,
+            "version": self.version,
+            "date": self.date,
+            "files": self.files,
+            "problems": [p.as_dict() for p in self.problems],
+        }
+
+
+def build_manifest(root: Path, files: list[Path], version: str, day: str) -> bytes:
+    """Deterministic manifest bytes for ``files`` (all beneath ``root``)."""
+    digests = {}
+    for path in files:
+        name = path.resolve().relative_to(root.resolve()).as_posix()
+        if name != MANIFEST_NAME:
+            digests[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    doc = {
+        "schema": SCHEMA,
+        "version": version,
+        "date": day,
+        "files": {name: digests[name] for name in sorted(digests)},
+    }
+    return (json.dumps(doc, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+class _Links(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.found: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.found.extend(v for k, v in attrs if k in LINK_ATTRIBUTES and v)
+
+    handle_startendtag = handle_starttag
+
+
+def _links(path: Path) -> list[str]:
+    parser = _Links()
+    parser.feed(path.read_text(encoding="utf-8", errors="replace"))
+    parser.close()
+    return parser.found
+
+
+def _check_link(page: str, link: str, listed: set[str]) -> Problem | None:
+    parts = urlsplit(link.strip())
+    if parts.scheme in LOCAL_SCHEMES:
+        return None
+    if parts.scheme or parts.netloc:
+        return Problem("network-reference", page, f"{link} is not inside the folder")
+    if not parts.path:
+        return None  # "#top" or "?x": the page itself
+    target = posixpath.normpath(posixpath.join(posixpath.dirname(page), unquote(parts.path)))
+    if target == ".." or target.startswith("../") or PurePosixPath(target).is_absolute():
+        return Problem("outside-link", page, f"{link} points outside the folder")
+    if parts.path.endswith("/") or target == ".":
+        target = posixpath.join(target, "index.html") if target != "." else "index.html"
+    if target not in listed:
+        return Problem("broken-link", page, f"{link} points at a missing file")
+    return None
+
+
+def verify(folder: Path) -> Report:
+    """Check ``folder`` against its manifest; every finding is a ``Problem``."""
+    report = Report(str(folder))
+    manifest_path = folder / MANIFEST_NAME
+    if not folder.is_dir():
+        report.problems.append(Problem("no-folder", str(folder), "not a folder"))
+        return report
+    try:
+        doc = json.loads(manifest_path.read_text(encoding="utf-8"))
+        listed = doc["files"]
+        if doc["schema"] != SCHEMA or not isinstance(listed, dict):
+            raise ValueError(f"schema is not {SCHEMA}")
+        report.version, report.date = str(doc["version"]), str(doc["date"])
+    except FileNotFoundError:
+        report.problems.append(Problem("no-manifest", MANIFEST_NAME, "the manifest is missing"))
+        return report
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        report.problems.append(Problem("bad-manifest", MANIFEST_NAME, str(e)))
+        return report
+
+    present = {
+        p.relative_to(folder).as_posix()
+        for p in folder.rglob("*")
+        if p.is_file() and not p.is_symlink()
+    } - {MANIFEST_NAME, ARCHIVE_SUMS}
+    report.files = len(listed)
+    for name in sorted(listed):
+        if name not in present:
+            report.problems.append(Problem("missing", name, "listed in the manifest, not found"))
+        elif hashlib.sha256((folder / name).read_bytes()).hexdigest() != listed[name]:
+            report.problems.append(Problem("changed", name, "contents differ from the manifest"))
+    for name in sorted(present - set(listed)):
+        report.problems.append(Problem("unlisted", name, "not in the manifest"))
+    names = set(listed)
+    for name in sorted(n for n in names & present if n.endswith((".html", ".htm"))):
+        for link in _links(folder / name):
+            problem = _check_link(name, link, names)
+            if problem:
+                report.problems.append(problem)
+    return report

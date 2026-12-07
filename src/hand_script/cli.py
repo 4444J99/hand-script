@@ -37,6 +37,7 @@ from hand_script import (
     sheets,
     site,
     site_fonts,
+    site_verify,
     today,
     translate,
     transliterate,
@@ -163,13 +164,25 @@ def cmd_site(args: argparse.Namespace) -> int:
         print(f"site: {e}", file=sys.stderr)
         return 1
     bundled = [p for p in written if p.parent == Path(args.out) / site_fonts.FONTS_SUBDIR]
-    print(f"{len(written) - 1 - len(bundled)} pages")
+    print(f"{len(written) - 2 - len(bundled)} pages")
     if bundled:
         print(f"{len(bundled) - 1} fonts and {site_fonts.LICENSE_FILE} in {bundled[0].parent}")
     print(written[-1])
     if args.zip:
         print(args.zip)
     return 0
+
+
+def cmd_verify_site(args: argparse.Namespace) -> int:
+    """Check a built or unzipped site folder against its site-manifest.json."""
+    report = site_verify.verify(Path(args.dir))
+    if args.json:
+        _write_output(json.dumps(report.as_dict(), indent=2, ensure_ascii=False), None)
+    else:
+        for problem in report.problems:
+            print(problem, file=sys.stderr)
+        print(report.summary())
+    return 0 if report.ok else 1
 
 
 def cmd_hands(args: argparse.Namespace) -> int:
@@ -1060,6 +1073,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     _add_paper(st)
     st.set_defaults(fn=cmd_site)
+    vs = sub.add_parser(
+        "verify-site",
+        help="check a site folder offline against its site-manifest.json (files, links)",
+    )
+    vs.add_argument("dir", help="the folder hand-script site wrote, or an unzipped copy of it")
+    vs.add_argument("--json", action="store_true", help="Emit JSON output")
+    vs.set_defaults(fn=cmd_verify_site)
     pk = sub.add_parser("packet", help="weekly packet: progress summary + graded daily drills")
     pk.add_argument("script", help="script id or 'all'")
     pk.add_argument("--out", default="packets")
