@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import posixpath
+import re
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
@@ -85,15 +86,42 @@ def build_manifest(root: Path, files: list[Path], version: str, day: str) -> byt
     return (json.dumps(doc, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
 
 
+CSS_REFERENCE = re.compile(
+    r"""url\(\s*(?:"([^"]*)"|'([^']*)'|([^)\s'"]*))|@import\s+(?:"([^"]*)"|'([^']*)')""", re.I
+)
+
+
+def _css_links(css: str) -> list[str]:
+    return [next(g for g in m.groups() if g is not None) for m in CSS_REFERENCE.finditer(css)]
+
+
 class _Links(HTMLParser):
+    """Every ``href``/``src`` plus every ``url(...)`` and ``@import`` in ``<style>``/``style=``."""
+
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.found: list[str] = []
+        self._in_style = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        self.found.extend(v for k, v in attrs if k in LINK_ATTRIBUTES and v)
+        self._in_style = tag == "style"
+        for key, value in attrs:
+            if not value:
+                continue
+            if key in LINK_ATTRIBUTES:
+                self.found.append(value)
+            elif key == "style":
+                self.found.extend(_css_links(value))
 
     handle_startendtag = handle_starttag
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "style":
+            self._in_style = False
+
+    def handle_data(self, data: str) -> None:
+        if self._in_style:
+            self.found.extend(_css_links(data))
 
 
 def _links(path: Path) -> list[str]:
@@ -104,7 +132,10 @@ def _links(path: Path) -> list[str]:
 
 
 def _check_link(page: str, link: str, listed: set[str]) -> Problem | None:
-    parts = urlsplit(link.strip())
+    try:
+        parts = urlsplit(link.strip())
+    except ValueError as e:
+        return Problem("malformed-link", page, f"{link!r}: {e}")
     if parts.scheme in LOCAL_SCHEMES:
         return None
     if parts.scheme or parts.netloc:
@@ -142,22 +173,37 @@ def verify(folder: Path) -> Report:
         return report
 
     present = {
-        p.relative_to(folder).as_posix()
-        for p in folder.rglob("*")
-        if p.is_file() and not p.is_symlink()
+        p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_symlink() or p.is_file()
     } - {MANIFEST_NAME, ARCHIVE_SUMS}
     report.files = len(listed)
     for name in sorted(listed):
+        path = folder / name
         if name not in present:
             report.problems.append(Problem("missing", name, "listed in the manifest, not found"))
-        elif hashlib.sha256((folder / name).read_bytes()).hexdigest() != listed[name]:
-            report.problems.append(Problem("changed", name, "contents differ from the manifest"))
+        elif path.is_symlink():
+            report.problems.append(Problem("changed", name, "is a link, not the listed file"))
+        else:
+            try:
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            except OSError as e:
+                report.problems.append(Problem("unreadable", name, str(e)))
+                continue
+            if digest != listed[name]:
+                report.problems.append(
+                    Problem("changed", name, "contents differ from the manifest")
+                )
     for name in sorted(present - set(listed)):
         report.problems.append(Problem("unlisted", name, "not in the manifest"))
-    names = set(listed)
-    for name in sorted(n for n in names & present if n.endswith((".html", ".htm"))):
-        for link in _links(folder / name):
-            problem = _check_link(name, link, names)
+    targets = set(listed) | {MANIFEST_NAME}
+    for name in sorted(n for n in set(listed) & present if n.endswith((".html", ".htm"))):
+        if (folder / name).is_symlink():
+            continue
+        try:
+            links = _links(folder / name)
+        except OSError:
+            continue  # already reported as unreadable
+        for link in links:
+            problem = _check_link(name, link, targets)
             if problem:
                 report.problems.append(problem)
     return report

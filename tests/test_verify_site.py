@@ -168,3 +168,56 @@ def test_the_zip_contains_the_manifest_and_unzips_to_a_verified_site(
         assert site_verify.MANIFEST_NAME in z.namelist()
         z.extractall(tmp_path / "unzipped")
     assert site_verify.verify(tmp_path / "unzipped").ok
+
+
+def test_css_url_and_import_references_are_checked(folder: Path) -> None:
+    rebuilt_with(
+        folder,
+        "index.html",
+        '<style>@import "https://example.org/a.css"; a{background:url(missing.png)}'
+        "b{background:url('http://example.org/b.png')}c{background:url(data:image/png;base64,AA)}"
+        '</style><p style="background:url(//example.org/c.png)">x</p>',
+    )
+    problems = site_verify.verify(folder).problems
+    assert sorted(p.kind for p in problems) == [
+        "broken-link",
+        "network-reference",
+        "network-reference",
+        "network-reference",
+    ]
+
+
+def test_a_malformed_url_is_a_problem_not_a_crash(folder: Path) -> None:
+    rebuilt_with(folder, "index.html", '<a href="http://[">x</a><a href="//]y">y</a>')
+    assert [p.kind for p in site_verify.verify(folder).problems] == ["malformed-link"] * 2
+
+
+def test_a_link_to_the_manifest_is_not_broken(folder: Path) -> None:
+    rebuilt_with(folder, "index.html", '<a href="site-manifest.json">m</a>')
+    assert site_verify.verify(folder).ok
+
+
+def test_an_unlisted_symlink_is_reported(folder: Path) -> None:
+    try:
+        (folder / "notes.html").symlink_to(folder / "index.html")
+    except (OSError, NotImplementedError):
+        pytest.skip("cannot create symlinks here")
+    assert [(p.kind, p.path) for p in site_verify.verify(folder).problems] == [
+        ("unlisted", "notes.html")
+    ]
+
+
+def test_an_unreadable_file_is_a_problem_not_a_crash(
+    folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    victim = folder / sorted(p.name for p in folder.glob("*.html") if p.name != "index.html")[0]
+    real = Path.read_bytes
+
+    def read_bytes(self: Path) -> bytes:
+        if self == victim:
+            raise PermissionError("denied")
+        return real(self)
+
+    monkeypatch.setattr(Path, "read_bytes", read_bytes)
+    problems = site_verify.verify(folder).problems
+    assert [(p.kind, p.path) for p in problems] == [("unreadable", victim.name)]

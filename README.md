@@ -172,7 +172,8 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
     by kind of sheet, a script-name search box, and a print button on each page.
   - `site_verify.py`: `hand-script verify-site DIR [--json]`: checks a site folder offline
     against the `site-manifest.json` that `site` writes (missing, changed and unlisted
-    files; relative links that leave the folder or miss; any `http(s)://` reference).
+    files; relative links that leave the folder or miss; any `http(s)://` reference in an `href`,
+    `src` or CSS `url()`/`@import`).
   - `site_fonts.py`: The registered faces bundled with the site (`site --fonts`): the
     families each page's CSS names, their SHA-256 check, `@font-face` rules and `OFL.txt`.
   - `workbook.py`: Print-ready workbook, one bound document per script and paper size
@@ -547,8 +548,9 @@ with a glyph no registered face draws.
 .venv/bin/hand-script site --out site
 .venv/bin/hand-script site --out site --date 2026-12-01
 .venv/bin/hand-script site --out site --zip hand-script-site.zip
-# `site` also writes site-manifest.json (SHA-256 of every file); check a folder, such as an
-# unzipped copy on a USB stick, with no network. Exit status 1 on any problem; --json for data.
+# `site` also writes site-manifest.json (SHA-256 of every other file); check a folder built into
+# an empty OUT (a later build leaves earlier dated pages behind, which are reported as unlisted),
+# such as an unzipped copy on a USB stick, with no network. Exit status 1 on any problem; --json for data.
 .venv/bin/hand-script verify-site site
 .venv/bin/hand-script verify-site site --json
 # Existing archives are preserved unless --overwrite is explicitly supplied.
