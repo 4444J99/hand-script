@@ -1362,7 +1362,7 @@ The version has one source, `__version__` in `src/hand_script/__init__.py`;
 `pyproject.toml` reads it through hatch's dynamic version. What each version
 contains is in [`CHANGELOG.md`](CHANGELOG.md), item by item with its pull request.
 
-1. **The gate.** `.venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/mypy src/hand_script && .venv/bin/pytest`
+1. **The gate.** `.venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/mypy src/hand_script tools && .venv/bin/pytest`
    passes, and `.venv/bin/hand-script glyphs` exits 0.
 2. **The packaging tests** (`tests/test_packaging.py`, part of `pytest`, offline):
    the wheel and source distribution are built from the working tree with hatchling
@@ -1442,7 +1442,7 @@ Run the same checks locally before changing code:
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
-.venv/bin/mypy src/hand_script
+.venv/bin/mypy src/hand_script tools
 .venv/bin/pytest
 ```
 

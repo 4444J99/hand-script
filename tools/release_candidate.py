@@ -29,6 +29,7 @@ import zipfile
 from datetime import date
 from email.parser import HeaderParser
 from pathlib import Path
+from types import ModuleType
 
 ROOT = Path(__file__).resolve().parents[1]
 INIT = ROOT / "src" / "hand_script" / "__init__.py"
@@ -36,11 +37,13 @@ SUMS = "SHA256SUMS"
 SITE = "site"
 
 
-def _load_checksums():
+def _load_checksums() -> ModuleType:
     """``tools/checksums.py``, the one implementation of the ``SHA256SUMS`` format."""
     spec = importlib.util.spec_from_file_location(
         "checksums", Path(__file__).with_name("checksums.py")
     )
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load {Path(__file__).with_name('checksums.py')}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

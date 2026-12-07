@@ -14,7 +14,7 @@ The gate every change must pass (CI runs the same checks):
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
-.venv/bin/mypy src/hand_script
+.venv/bin/mypy src/hand_script tools
 .venv/bin/pytest
 ```
 
