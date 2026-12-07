@@ -392,6 +392,7 @@ def test_failed_fallback_does_not_unlink_a_replaced_destination(
         raise PermissionError(log.errno.EPERM, "hard links not supported")
 
     monkeypatch.setattr(log.os, "link", no_links)
+    monkeypatch.setattr(log, "_rename_noreplace", lambda *_a: False)
 
     dest_fd: int | None = None
     real_open = os.open
@@ -417,3 +418,128 @@ def test_failed_fallback_does_not_unlink_a_replaced_destination(
     with pytest.raises(OSError, match="disk full"):
         log.import_csv(source, destination)
     assert destination.read_text(encoding="utf-8") == "overwrite won\n"
+
+
+def _no_links(monkeypatch: pytest.MonkeyPatch, code: int | None = None) -> None:
+    code = log.errno.EPERM if code is None else code
+
+    def refuse(*_args: object, **_kwargs: object) -> None:
+        raise OSError(code, "hard links not supported")
+
+    monkeypatch.setattr(log.os, "link", refuse)
+
+
+def _leftovers(directory: Path) -> list[str]:
+    return sorted(p.name for p in directory.iterdir() if p.name.startswith("."))
+
+
+@pytest.mark.parametrize("code", [log.errno.EPERM, log.errno.EXDEV, log.errno.ENOSYS])
+def test_import_without_hard_links_publishes_whole_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, code: int
+) -> None:
+    """With os.link refused, the import still lands byte-identical and leaves no temp file."""
+    source = tmp_path / "backup.csv"
+    logged = _logged(tmp_path)
+    source.write_text(log.export_csv(logged), encoding="utf-8")
+    expected = logged.read_bytes()
+    destination = tmp_path / "restored.jsonl"
+    _no_links(monkeypatch, code)
+
+    assert log.import_csv(source, destination) == 2
+    assert destination.read_bytes() == expected
+    assert _leftovers(tmp_path) == []
+
+
+def test_import_without_hard_links_never_clobbers(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = tmp_path / "backup.csv"
+    source.write_text(log.export_csv(_logged(tmp_path)), encoding="utf-8")
+    destination = tmp_path / "restored.jsonl"
+    destination.write_text("keep me\n", encoding="utf-8")
+    _no_links(monkeypatch)
+
+    # Past the early existence check, as a concurrent import would be.
+    staged = tmp_path / "staged"
+    staged.write_text("new\n", encoding="utf-8")
+    with pytest.raises(FileExistsError, match="destination exists"):
+        log._publish_no_clobber(staged, destination)
+    assert destination.read_text(encoding="utf-8") == "keep me\n"
+
+
+def test_rename_noreplace_is_atomic_and_refuses_existing(tmp_path: Path) -> None:
+    staged = tmp_path / "staged"
+    staged.write_bytes(b"whole\n")
+    destination = tmp_path / "dest"
+    if not log._rename_noreplace(staged, destination):
+        pytest.skip("no non-replacing rename on this platform or filesystem")
+    assert destination.read_bytes() == b"whole\n"
+    assert not staged.exists()
+
+    other = tmp_path / "other"
+    other.write_bytes(b"other\n")
+    with pytest.raises(FileExistsError):
+        log._rename_noreplace(other, destination)
+    assert destination.read_bytes() == b"whole\n"
+    assert other.read_bytes() == b"other\n"
+
+
+def test_destination_is_never_partial_while_staged_file_is_published(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """At the moment the destination name appears, it already holds the full content."""
+    source = tmp_path / "backup.csv"
+    logged = _logged(tmp_path)
+    source.write_text(log.export_csv(logged), encoding="utf-8")
+    expected = logged.read_bytes()
+    destination = tmp_path / "restored.jsonl"
+    _no_links(monkeypatch)
+    seen: list[bytes | None] = []
+    real = log._rename_noreplace
+
+    def observe(src: Path, dst: Path) -> bool:
+        seen.append(dst.read_bytes() if dst.exists() else None)
+        done = real(src, dst)
+        if done:
+            seen.append(dst.read_bytes())
+        return done
+
+    monkeypatch.setattr(log, "_rename_noreplace", observe)
+    log.import_csv(source, destination)
+    assert seen[0] is None
+    assert all(item in (None, expected) for item in seen)
+    assert destination.read_bytes() == expected
+
+
+def test_write_error_before_publish_leaves_no_destination(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = tmp_path / "backup.csv"
+    source.write_text(log.export_csv(_logged(tmp_path)), encoding="utf-8")
+    destination = tmp_path / "restored.jsonl"
+    _no_links(monkeypatch)
+
+    def disk_full(_fd: int) -> None:
+        raise OSError("disk full")
+
+    monkeypatch.setattr(log.os, "fsync", disk_full)
+    with pytest.raises(OSError, match="disk full"):
+        log.import_csv(source, destination)
+    assert not destination.exists()
+    assert _leftovers(tmp_path) == []
+
+
+def test_unsupported_rename_falls_back_to_exclusive_copy(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = tmp_path / "backup.csv"
+    logged = _logged(tmp_path)
+    source.write_text(log.export_csv(logged), encoding="utf-8")
+    expected = logged.read_bytes()
+    destination = tmp_path / "restored.jsonl"
+    _no_links(monkeypatch)
+    monkeypatch.setattr(log, "_rename_noreplace", lambda *_a: False)
+
+    assert log.import_csv(source, destination) == 2
+    assert destination.read_bytes() == expected
+    assert _leftovers(tmp_path) == []
