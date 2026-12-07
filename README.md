@@ -548,12 +548,13 @@ with a glyph no registered face draws.
 .venv/bin/hand-script site --out site
 .venv/bin/hand-script site --out site --date 2026-12-01
 .venv/bin/hand-script site --out site --zip hand-script-site.zip
+# Existing archives are preserved unless --overwrite is explicitly supplied.
 # `site` also writes site-manifest.json (SHA-256 of every other file); check a folder built into
 # an empty OUT (a later build leaves earlier dated pages behind, which are reported as unlisted),
 # such as an unzipped copy on a USB stick, with no network. Exit status 1 on any problem; --json for data.
+rm -rf site && .venv/bin/hand-script site --out site --date 2026-12-01
 .venv/bin/hand-script verify-site site
 .venv/bin/hand-script verify-site site --json
-# Existing archives are preserved unless --overwrite is explicitly supplied.
 # The same, with the registered faces bundled so every page draws alike on any machine
 .venv/bin/hand-script fonts --fetch                    # once: the faces into fonts/
 .venv/bin/hand-script site --out site --fonts          # or --font-dir DIR, or $HAND_SCRIPT_FONTS

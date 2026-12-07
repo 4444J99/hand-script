@@ -11,7 +11,6 @@ from __future__ import annotations
 import hashlib
 import json
 import posixpath
-import re
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
@@ -86,13 +85,51 @@ def build_manifest(root: Path, files: list[Path], version: str, day: str) -> byt
     return (json.dumps(doc, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
 
 
-CSS_REFERENCE = re.compile(
-    r"""url\(\s*(?:"([^"]*)"|'([^']*)'|([^)\s'"]*))|@import\s+(?:"([^"]*)"|'([^']*)')""", re.I
-)
-
-
 def _css_links(css: str) -> list[str]:
-    return [next(g for g in m.groups() if g is not None) for m in CSS_REFERENCE.finditer(css)]
+    """Resource references in ``css``: ``url(...)`` and ``@import "..."``.
+
+    Comments and ordinary string literals (``content: "url(x)"``) are skipped, so only a
+    reference a browser would fetch is returned.
+    """
+    found: list[str] = []
+    i, n = 0, len(css)
+
+    def string(at: int) -> tuple[str, int]:
+        quote, j = css[at], at + 1
+        while j < n and css[j] != quote:
+            j += 2 if css[j] == "\\" else 1
+        return css[at + 1 : j], j + 1
+
+    while i < n:
+        ch = css[i]
+        if css.startswith("/*", i):
+            end = css.find("*/", i + 2)
+            i = n if end < 0 else end + 2
+        elif ch in "\"'":
+            i = string(i)[1]
+        elif css[i : i + 4].lower() == "url(":
+            j = i + 4
+            while j < n and css[j].isspace():
+                j += 1
+            if j < n and css[j] in "\"'":
+                value, j = string(j)
+            else:
+                end = css.find(")", j)
+                end = n if end < 0 else end
+                value, j = css[j:end].strip(), end
+            found.append(value)
+            i = j
+        elif css[i : i + 7].lower() == "@import":
+            j = i + 7
+            while j < n and css[j].isspace():
+                j += 1
+            if j < n and css[j] in "\"'":
+                value, j = string(j)
+                found.append(value)
+            i = j
+        else:
+            i += 1
+    return found
 
 
 class _Links(HTMLParser):

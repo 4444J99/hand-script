@@ -221,3 +221,14 @@ def test_an_unreadable_file_is_a_problem_not_a_crash(
     monkeypatch.setattr(Path, "read_bytes", read_bytes)
     problems = site_verify.verify(folder).problems
     assert [(p.kind, p.path) for p in problems] == [("unreadable", victim.name)]
+
+
+def test_css_comments_and_string_literals_are_not_references(folder: Path) -> None:
+    rebuilt_with(
+        folder,
+        "index.html",
+        '<style>/* @import "https://example.org/unused.css"; url(gone.png) */'
+        'a::before{content:"url(missing.png) @import"}'
+        "b{background:url( 'index.html' )}</style>",
+    )
+    assert site_verify.verify(folder).ok
