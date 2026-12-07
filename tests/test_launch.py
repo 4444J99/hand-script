@@ -92,6 +92,10 @@ def test_every_command_is_known_and_valid():
             assert (ROOT / "tools" / "release_notes.py").is_file()
             assert words[2:] == [version, "--changelog", "candidate-changelog.md"], line
             seen.add("release_notes")
+        elif words[:2] == [PYTHON, "tools/publish_pages.py"]:
+            assert (ROOT / "tools" / "publish_pages.py").is_file()
+            assert words[2:] in (["--check"], ["--enable"]), line
+            seen.add("publish_pages")
         elif words[:2] == [PYTHON, "tools/checksums.py"]:
             assert (ROOT / "tools" / "checksums.py").is_file()
             if words[2] == "verify":
@@ -166,6 +170,7 @@ def test_every_command_is_known_and_valid():
         "COMMIT",
         "gh release create",
         "release_notes",
+        "publish_pages",
         "set -e",
         "git show",
         "gh workflow run",
