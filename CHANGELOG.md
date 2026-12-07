@@ -171,7 +171,7 @@ pull request that brought it in.
 
 ### Fixed
 
-- Workbook letter tiles wrap long names and sounds (and the tile row grows by the wrapped lines) instead of cutting them off with an ellipsis; a long source line on a copy page wraps to two lines, and a long cover glyph row shows each letter's first form (#235).
+- Workbook drill rows grow to fit a long name and sound and practice cells are 22 pt so clusters fit; workbook letter tiles wrap long names and sounds (and the tile row grows by the wrapped lines) instead of cutting them off with an ellipsis; a long source line on a copy page wraps to two lines, and a long cover glyph row shows each letter's first form (#235).
 - `build_plan` and `next_step` cap active scripts at the number of weekly copy days, so a
   seventh script is never started with no day to copy letters or a passage (#147).
 - `hand-sheet --paper letter` writes a Letter `@page` rule, paginates practice rows to the

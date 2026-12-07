@@ -306,11 +306,16 @@ PRINT_SCRIPTS = ("arabic", "devanagari", "tibetan")  # right to left, and two wi
 PRINT_PAPERS = ("a4", "letter")
 CLIP_TOLERANCE_PX = 2  # sub-pixel rounding and a glyph's side bearing, not clipped text
 
-# Boxes whose text must not be wider than the box: any element with layout whose content is
-# wider than itself. Hidden overflow is what clips the printed page.
+# Boxes whose content must not be larger than the box: any element with layout whose content
+# is wider than itself, or taller than itself where its overflow is hidden (a box that
+# scrolls on screen simply grows on paper). Hidden overflow is what clips the printed page.
 _CLIPPED_JS = """() => [...document.querySelectorAll('body, body *')]
-  .filter(e => e.clientWidth > 0 && e.scrollWidth > e.clientWidth + %d)
-  .map(e => `${e.tagName.toLowerCase()}.${e.className} ${e.scrollWidth}>${e.clientWidth}`)"""
+  .filter(e => e.clientWidth > 0 && (
+    e.scrollWidth > e.clientWidth + %d ||
+    (['hidden', 'clip'].includes(getComputedStyle(e).overflowY) &&
+     e.scrollHeight > e.clientHeight + %d)))
+  .map(e => `${e.tagName.toLowerCase()}.${e.className} ` +
+    `${e.scrollWidth}x${e.scrollHeight}>${e.clientWidth}x${e.clientHeight}`)"""
 
 
 def _print_sample() -> dict[str, dict[str, str]]:
@@ -376,7 +381,7 @@ def print_problems(browser: Any, name: str, html: str, tmp: Path, expect: int) -
         for n, size in enumerate(sizes, 1):
             if size <= empty + 200:
                 problems.append(f"{name}: page {n} of {got} is blank")
-        for item in page.evaluate(_CLIPPED_JS % CLIP_TOLERANCE_PX):
+        for item in page.evaluate(_CLIPPED_JS % (CLIP_TOLERANCE_PX, CLIP_TOLERANCE_PX)):
             problems.append(f"{name}: text clipped: {item}")
     except Exception as exc:
         problems.append(f"{name}: print check aborted: {str(exc).splitlines()[0]}")
@@ -451,6 +456,17 @@ def test_an_overflowing_box_and_a_wrong_count_fail_clearly(browser: Any, tmp_pat
     problems = print_problems(browser, "overflow", html, tmp_path, expect=2)
     assert any("printed 1 pages, expected 2" in p for p in problems), problems
     assert any("text clipped: div.sheet" in p for p in problems), problems
+
+
+def test_a_vertically_overflowing_box_fails_clearly(browser: Any, tmp_path: Path) -> None:
+    html = (
+        "<!doctype html><html><head><style>@page{size:A4;margin:12mm}"
+        ".tile{width:30mm;height:5mm;overflow:hidden}</style></head>"
+        '<body><div class="tile">one two three four five six seven eight nine ten eleven'
+        "</div></body></html>"
+    )
+    problems = print_problems(browser, "tall", html, tmp_path, expect=1)
+    assert any("text clipped: div.tile" in p for p in problems), problems
 
 
 def test_a_blank_page_is_reported(browser: Any, tmp_path: Path) -> None:

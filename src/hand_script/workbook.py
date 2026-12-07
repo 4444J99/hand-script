@@ -84,6 +84,7 @@ SAFETY = 1.0  # mm kept free at the foot of each page against rounding in print 
 FOLIO_H = 6.0  # page-number strip
 HEAD_H = 14.0  # page heading and one line of instructions
 CELL = 14.0  # practice cell (square), as on the loose sheets
+META_PT = 7.5  # name / sound text of a drill row (`.meta`)
 META_W = 26.0  # name / sound column of a drill row
 TILE_W = 25.0
 CHART_TILE_H = 20.0
@@ -498,8 +499,11 @@ def _drill_row(form: str, name: str, sound: str, rtl: bool, paper: Paper) -> tup
     cells = [sheets._cell(form, "model")] + [sheets._cell(form, "ghost")] * 2
     cells += [sheets._cell(form, "blank")] * (n - 3)
     meta = f"<b>{escape(name)}</b><br>{escape(sound)}"
+    text_h = 1 + 1.2 * PT * (
+        text_lines(name, META_W, 9) * 9 + text_lines(sound, META_W, META_PT) * META_PT
+    )
     return _block(
-        CELL,
+        max(CELL, text_h),
         f'<div class="meta">{meta}</div><div class="cells{" rtl" if rtl else ""}">'
         f"{''.join(cells)}</div>",
         "row",
@@ -881,7 +885,7 @@ p {{ margin: 0; line-height: {LINE_HEIGHT}; }}
 .dim {{ color: #888; }}
 .ed {{ font-size: 7pt; color: #888; padding-top: 1mm; }}
 .row {{ display: flex; align-items: stretch; border-bottom: 0.2mm solid #ddd; }}
-.meta {{ width: {META_W}mm; font-size: 7.5pt; line-height: 1.2; flex: none; overflow: hidden;
+.meta {{ width: {META_W}mm; font-size: {META_PT}pt; line-height: 1.2; flex: none; overflow: hidden;
          padding-top: 1mm; }}
 .meta b {{ font-size: 9pt; }}
 .cells {{ display: flex; flex: none; }}
