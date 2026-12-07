@@ -15,6 +15,17 @@ class CoverageTests(unittest.TestCase):
         start, end = text.index(coverage.START), text.index(coverage.END) + len(coverage.END)
         self.assertEqual(text[start:end], coverage.render_block())
 
+    def test_every_incomplete_script_is_named_in_left_open(self):
+        text = DOC.read_text(encoding="utf-8")
+        block = text[text.index(coverage.START) : text.index(coverage.END)]
+        tail = text[text.index("## Left open, and why") :]
+        for line in block.splitlines():
+            if not line.startswith("- **") or line.endswith(": complete"):
+                continue
+            sid = line[4 : line.index("**", 4)]
+            with self.subTest(script=sid):
+                self.assertIn(f"  - {sid.capitalize()} (issue #", tail)
+
     def test_one_line_per_script(self):
         lines = coverage.lines()
         self.assertEqual(len(lines), len(scripts.available()) + len(coverage.unfiled_systems()))

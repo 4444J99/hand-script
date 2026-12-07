@@ -9,6 +9,7 @@ pull request that brought it in.
 
 ### Added
 
+- `docs/COVERAGE.md` "Left open, and why" now records the Tifinagh stroke-order source audit (no per-letter order verified, none drawn), and `tests/test_coverage.py` fails when a script that `coverage.render_block()` lists as incomplete is not named there (#241).
 - `tools/publish_pages.py` (`--check` read-only preflight over `.github/workflows/pages.yml`,
   `tools/release_check.py`, `main` CI runs and `repos/{repo}/pages`; `--enable` to configure
   workflow mode, dispatch `pages.yml` on `main` and verify live SHA-256 digests against

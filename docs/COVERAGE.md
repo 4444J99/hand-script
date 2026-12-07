@@ -310,3 +310,16 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
     from the file's own formation notes.
     The file keeps no `stroke_source`, so its sheet says the diagrams are not yet drawn,
     and nothing is drawn until a cited standard exists — as with Phoenician (issue #111).
+  - Tifinagh (issue #236) has no cited stroke order and is not drawn. The 33 letters of
+    the IRCAM (*Institut Royal de la Culture Amazighe*) alphabet are in `tifinagh.json`
+    with their shapes and formation notes only. This audit tried to reach: the IRCAM
+    site (ircam.ma; no connection from the build sandbox), Omniglot's Tifinagh page
+    (omniglot.com/writing/tifinagh.htm; refused, HTTP 403), Wikipedia's Tifinagh article
+    (HTTP 429, rate limited) and the Unicode code chart for the Tifinagh block
+    (U+2D30..U+2D7F; reachable, but a code chart gives letter shapes, not stroke
+    order). None of these could be read for a numbered, directed stroke order, so no
+    IRCAM handwriting manual or other primer giving a per-letter order was verified.
+    Nothing was taken from memory or inferred from the letter shapes. The file keeps no
+    `stroke_source`, so its sheet says the diagrams are not yet drawn. The audit is open
+    to a later pass by someone who can read the IRCAM handwriting manuals: record
+    `stroke_source` and `stroke_paths` for all 33 letters only if one gives the order.
