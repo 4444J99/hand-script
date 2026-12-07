@@ -100,6 +100,15 @@ headers are needed. To keep a copy for a release as well, add `--zip`:
 .venv/bin/hand-script site --out site --fonts --zip hand-script-site.zip --overwrite --date "$(git log -1 --format=%cs)"
 ```
 
+Every build writes `site-manifest.json` into the folder (sorted paths, a SHA-256 for every other file,
+the version and the build date), and the ZIP contains it. To check that a copy is whole,
+for instance after unzipping on a USB stick or a school computer, run
+`hand-script verify-site DIR` (add `--json` for data). It needs no network and reports every
+missing, changed or unlisted file, every relative link or `src` that points outside the folder
+or at a missing file (in `href`, `src`, CSS `url()` and `@import`), and any `http://` or
+`https://` reference there; it exits 1 on any problem
+and prints a one-line summary otherwise.
+
 ## Attaching the candidate to a release
 
 Every push to `main` builds the candidate (`.github/workflows/release-candidate.yml`).

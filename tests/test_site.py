@@ -96,7 +96,9 @@ class SiteTests(unittest.TestCase):
                 self.assertTrue((self.out / name).is_file())
 
     def test_every_written_page_is_indexed_under_a_script_and_a_kind(self):
-        files = sorted(p.name for p in self.out.iterdir() if p.name != "index.html")
+        files = sorted(
+            p.name for p in self.out.iterdir() if p.name not in ("index.html", "site-manifest.json")
+        )
         by_script = self.index.split('id="by-script"', 1)[1].split('id="by-kind"', 1)[0]
         by_kind = self.index.split('id="by-kind"', 1)[1]
         for name in files:
@@ -105,7 +107,7 @@ class SiteTests(unittest.TestCase):
                 self.assertIn(f'href="{name}"', by_kind)
 
     def test_every_link_resolves_inside_the_site(self):
-        for page in sorted(self.out.iterdir()):
+        for page in sorted(self.out.glob("*.html")):
             for href in HREF.findall(page.read_text(encoding="utf-8")):
                 if href.startswith(("http://", "https://")):
                     continue
@@ -114,12 +116,12 @@ class SiteTests(unittest.TestCase):
 
     def test_pages_load_nothing_from_the_network(self):
         external = re.compile(r'<(?:script|link|img|iframe)\b[^>]*(?:src|href)="(?:https?:)?//')
-        for page in sorted(self.out.iterdir()):
+        for page in sorted(self.out.glob("*.html")):
             with self.subTest(page=page.name):
                 self.assertIsNone(external.search(page.read_text(encoding="utf-8")))
 
     def test_every_page_has_a_print_button_hidden_in_print(self):
-        for page in sorted(self.out.iterdir()):
+        for page in sorted(self.out.glob("*.html")):
             if page.name == "index.html":
                 continue
             text = page.read_text(encoding="utf-8")
@@ -167,7 +169,9 @@ class SiteTests(unittest.TestCase):
         return self.index.split('<ul id="catalog">', 1)[1].split("</ul>", 1)[0]
 
     def test_every_sheet_appears_exactly_once_in_the_find_list(self):
-        files = sorted(p.name for p in self.out.iterdir() if p.name != "index.html")
+        files = sorted(
+            p.name for p in self.out.iterdir() if p.name not in ("index.html", "site-manifest.json")
+        )
         entries = HREF.findall(self.catalog())
         self.assertEqual(len(entries), len(files))
         self.assertEqual(sorted(entries), files)

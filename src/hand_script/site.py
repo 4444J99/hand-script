@@ -43,6 +43,7 @@ from html import escape
 from pathlib import Path, PurePosixPath
 
 from hand_script import (
+    __version__,
     assess,
     confusables,
     daily,
@@ -55,6 +56,7 @@ from hand_script import (
     scripts,
     sheets,
     site_fonts,
+    site_verify,
     typology_atlas,
     vocabulary,
     workbook,
@@ -1151,5 +1153,9 @@ def build_site(
     written.extend(font_paths)
     index, html = rendered[-1]
     index.write_text(html, encoding="utf-8")
-    written.append(index)
+    manifest = out / site_verify.MANIFEST_NAME
+    manifest.write_bytes(
+        site_verify.build_manifest(out, [*written, index], __version__, start.isoformat())
+    )
+    written.extend([manifest, index])
     return written
