@@ -46,7 +46,7 @@ jobs:
       - name: Format check
         run: ruff format --check .
       - name: Type check
-        run: mypy src/hand_script
+        run: mypy src/hand_script tools
       - name: Test
         run: pytest
   compat:

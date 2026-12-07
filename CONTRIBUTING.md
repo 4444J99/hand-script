@@ -17,7 +17,7 @@ Every change must pass the same checks CI runs:
 ```bash
 .venv/bin/ruff check .
 .venv/bin/ruff format --check .
-.venv/bin/mypy src/hand_script
+.venv/bin/mypy src/hand_script tools
 .venv/bin/pytest
 ```
 

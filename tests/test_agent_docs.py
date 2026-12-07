@@ -79,3 +79,21 @@ def test_the_type_check_is_wired_into_ci_and_the_docs():
     assert "run: mypy src/hand_script" in ci
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert readme.count(".venv/bin/mypy src/hand_script") >= 2
+
+
+def test_agents_md_and_ci_name_the_same_mypy_targets():
+    import re
+
+    agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+
+    def mypy_gate_args(text: str) -> str | None:
+        # Capture the mypy arguments on that one line only (stop at the newline).
+        match = re.search(r"\bmypy\s+([^\n]+)", text)
+        return match.group(1).strip() if match else None
+
+    agents_args = mypy_gate_args(agents)
+    ci_args = mypy_gate_args(ci)
+    assert agents_args is not None, "AGENTS.md names no mypy gate target"
+    assert ci_args is not None, "ci.yml names no mypy gate target"
+    assert agents_args == ci_args

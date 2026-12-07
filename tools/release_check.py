@@ -31,19 +31,23 @@ import tempfile
 import tomllib
 import zipfile
 import zlib
+from collections.abc import Sequence
 from email.parser import HeaderParser
 from pathlib import Path
+from types import ModuleType
 
 ROOT = Path(__file__).resolve().parents[1]
 SECTION_ORDER = ("Added", "Changed", "Fixed", "Removed")
 PR_CITATION = re.compile(r"\(#\d+(?:[,;]? ?#\d+)*\)")
 
 
-def _load_candidate():
+def _load_candidate() -> ModuleType:
     """``tools/release_candidate.py``, which holds the build and allowlist helpers."""
     spec = importlib.util.spec_from_file_location(
         "release_candidate", Path(__file__).with_name("release_candidate.py")
     )
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load {Path(__file__).with_name('release_candidate.py')}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -175,12 +179,16 @@ def _tree_problems(folder: Path) -> list[str]:
     ]
 
 
-def _sums_problems(folder: Path, rc) -> list[str]:
+def _sums_problems(folder: Path, rc: ModuleType) -> list[str]:
     """``SHA256SUMS`` must list every file of the folder, once, with the right digest."""
     return rc.checksums.check_manifest(folder)[1]
 
 
-def _member_problems(label: str, infos: list, rc) -> list[str]:
+def _member_problems(
+    label: str,
+    infos: Sequence[tarfile.TarInfo | zipfile.ZipInfo],
+    rc: ModuleType,
+) -> list[str]:
     """Traversal, duplicate and link members of an archive's member list."""
     problems: list[str] = []
     seen: set[str] = set()
@@ -209,7 +217,7 @@ def _metadata(text: str) -> tuple[str | None, str | None]:
     return meta.get("Name"), meta.get("Version")
 
 
-def _dates(names: list[str], rc) -> set[str]:
+def _dates(names: list[str], rc: ModuleType) -> set[str]:
     return {m.group(1) for n in names if (m := rc.DAILY_PAGE.fullmatch(Path(n).name)) is not None}
 
 
@@ -236,7 +244,8 @@ def check_candidate(folder: Path, version: str, expected_date: str | None = None
         except (OSError, UnicodeDecodeError) as e:
             problems.append(f"{names['sums']}: unreadable ({e})")
 
-    wheel_meta = sdist_meta = (None, None)
+    wheel_meta: tuple[str | None, str | None] = (None, None)
+    sdist_meta: tuple[str | None, str | None] = (None, None)
     if wheel in present:
         try:
             with zipfile.ZipFile(folder / wheel) as zf:
@@ -284,15 +293,16 @@ def check_candidate(folder: Path, version: str, expected_date: str | None = None
         from hand_script.site import SiteArchiveError, verify_zip
 
         try:
-            members = verify_zip(folder / zip_name)
+            zip_members = verify_zip(folder / zip_name)
             with zipfile.ZipFile(folder / zip_name) as zf:
-                problems += _member_problems(zip_name, zf.infolist(), rc)
+                tar_members = zf.infolist()
+                problems += _member_problems(zip_name, tar_members, rc)
             problems += [
                 f"{zip_name}: missing {required}"
                 for required in ("index.html", "fonts/OFL.txt")
-                if required not in members
+                if required not in zip_members
             ]
-            zip_dates = _dates(members, rc)
+            zip_dates = _dates(zip_members, rc)
         except (SiteArchiveError, zipfile.BadZipFile, OSError) as e:
             problems.append(f"{zip_name}: {e}")
 
