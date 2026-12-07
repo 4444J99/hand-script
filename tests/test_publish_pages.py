@@ -221,6 +221,8 @@ def test_enable_creates_pages_dispatches_and_verifies_live_digests() -> None:
         "4444J99/hand-script",
         "--ref",
         "main",
+        "-f",
+        f"expected_sha={SHA}",
     ] in calls
 
 
@@ -323,3 +325,106 @@ def test_cli_validation_errors(capsys: pytest.CaptureFixture[str]) -> None:
 
     assert publish_pages.main(["--check", "--offline", "--repo", "bad slug", "--json"]) == 1
     assert "invalid repository slug" in capsys.readouterr().out
+
+
+def test_enable_aborts_if_main_moves_before_dispatch() -> None:
+    calls: list[list[str]] = []
+    commit_reads = 0
+    moved_sha = "fedcba9876543210fedcba9876543210fedcba98"
+
+    def fake_gh(args: list[str]) -> tuple[int, str, str]:
+        nonlocal commit_reads
+        calls.append(args)
+        if args[:2] == ["workflow", "run"]:
+            raise AssertionError("workflow run must not execute after main moves")
+        endpoint = args[-1]
+        if endpoint.endswith("/commits/main"):
+            commit_reads += 1
+            return 0, json.dumps({"sha": SHA if commit_reads == 1 else moved_sha}), ""
+        if "ci.yml/runs" in endpoint or "release-candidate.yml/runs" in endpoint:
+            return (
+                0,
+                json.dumps(
+                    {
+                        "workflow_runs": [
+                            {"head_sha": SHA, "status": "completed", "conclusion": "success"}
+                        ]
+                    }
+                ),
+                "",
+            )
+        if endpoint.endswith("/pages"):
+            return (
+                0,
+                json.dumps(
+                    {
+                        "build_type": "workflow",
+                        "html_url": "https://4444j99.github.io/hand-script/",
+                    }
+                ),
+                "",
+            )
+        if "pages.yml/runs" in endpoint:
+            return 0, json.dumps({"workflow_runs": []}), ""
+        raise AssertionError(f"unexpected gh call: {args}")
+
+    with (
+        mock.patch.object(publish_pages, "_run_gh", side_effect=fake_gh),
+        mock.patch.object(publish_pages, "check_local_release", return_value=("0.1.0", True, [])),
+        pytest.raises(publish_pages.PublishError, match="main moved from preflighted"),
+    ):
+        publish_pages.enable_pages(ROOT, repo="4444J99/hand-script", timeout=10, poll_interval=0.0)
+
+    assert not any(cmd[:2] == ["workflow", "run"] for cmd in calls)
+
+
+def test_enable_fails_immediately_if_dispatched_run_has_different_sha() -> None:
+    dispatched = False
+    other_sha = "fedcba9876543210fedcba9876543210fedcba98"
+
+    def fake_gh(args: list[str]) -> tuple[int, str, str]:
+        nonlocal dispatched
+        if args[:2] == ["workflow", "run"]:
+            dispatched = True
+            return 0, "", ""
+        endpoint = args[-1]
+        if endpoint.endswith("/commits/main"):
+            return 0, json.dumps({"sha": SHA}), ""
+        if "ci.yml/runs" in endpoint or "release-candidate.yml/runs" in endpoint:
+            return (
+                0,
+                json.dumps(
+                    {
+                        "workflow_runs": [
+                            {"head_sha": SHA, "status": "completed", "conclusion": "success"}
+                        ]
+                    }
+                ),
+                "",
+            )
+        if endpoint.endswith("/pages"):
+            return (
+                0,
+                json.dumps(
+                    {
+                        "build_type": "workflow",
+                        "html_url": "https://4444j99.github.io/hand-script/",
+                    }
+                ),
+                "",
+            )
+        if "pages.yml/runs" in endpoint:
+            runs = (
+                [{"id": 401, "head_sha": other_sha, "status": "in_progress", "conclusion": None}]
+                if dispatched
+                else []
+            )
+            return 0, json.dumps({"workflow_runs": runs}), ""
+        raise AssertionError(f"unexpected gh call: {args}")
+
+    with (
+        mock.patch.object(publish_pages, "_run_gh", side_effect=fake_gh),
+        mock.patch.object(publish_pages, "check_local_release", return_value=("0.1.0", True, [])),
+        pytest.raises(publish_pages.PublishError, match="checked out fedcba9 instead of"),
+    ):
+        publish_pages.enable_pages(ROOT, repo="4444J99/hand-script", timeout=600, poll_interval=1.0)

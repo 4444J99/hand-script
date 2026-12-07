@@ -74,6 +74,8 @@ def check_pages_workflow(root: Path = ROOT) -> list[str]:
         if re.search(rf"^\s*{forbidden}\s*:", text, re.M):
             problems.append(f"pages.yml: forbidden automatic trigger `{forbidden}:`")
     for needle in (
+        "expected_sha:",
+        "EXPECTED_SHA: ${{ inputs.expected_sha }}",
         "if: github.ref == 'refs/heads/main'",
         "python tools/release_candidate.py --out candidate --fonts",
         "python tools/checksums.py verify candidate",
@@ -317,7 +319,10 @@ def _dispatch_and_wait(
     timeout: int,
     poll_interval: float,
 ) -> dict[str, Any]:
-    """Dispatch ``pages.yml`` on ``main`` and wait for completion."""
+    """Pin ``pages.yml`` to ``main_sha``, dispatch on ``main``, and wait for completion."""
+    if not re.fullmatch(r"[0-9a-f]{40}", main_sha):
+        raise PublishError(f"preflighted main SHA is not a 40-char hex commit: {main_sha!r}")
+
     before = _gh_api_json(
         f"repos/{repo}/actions/workflows/pages.yml/runs?branch=main&event=workflow_dispatch&per_page=10"
     )
@@ -327,8 +332,26 @@ def _dispatch_and_wait(
         int(r["id"]) for r in before_runs if isinstance(r, dict) and r.get("id") is not None
     }
 
+    latest_commit = _gh_api_json(f"repos/{repo}/commits/main")
+    current_sha = str(latest_commit.get("sha") or "") if isinstance(latest_commit, dict) else ""
+    if current_sha != main_sha:
+        raise PublishError(
+            f"main moved from preflighted {main_sha[:7]} to {current_sha[:7] or 'unknown'} "
+            "before dispatch; rerun --enable"
+        )
+
     code, stdout, stderr = _run_gh(
-        ["workflow", "run", "pages.yml", "--repo", repo, "--ref", "main"]
+        [
+            "workflow",
+            "run",
+            "pages.yml",
+            "--repo",
+            repo,
+            "--ref",
+            "main",
+            "-f",
+            f"expected_sha={main_sha}",
+        ]
     )
     if code != 0:
         detail = (stderr or stdout).strip() or f"gh workflow run exited {code}"
@@ -349,16 +372,18 @@ def _dispatch_and_wait(
             and r.get("id") is not None
             and (
                 (target_id is not None and int(r["id"]) == target_id)
-                or (
-                    target_id is None
-                    and int(r["id"]) not in seen_ids
-                    and r.get("head_sha") == main_sha
-                )
+                or (target_id is None and int(r["id"]) not in seen_ids)
             )
         ]
         if candidates:
             run = candidates[0]
             target_id = int(run["id"])
+            run_sha = str(run.get("head_sha") or "")
+            if run_sha != main_sha:
+                raise PublishError(
+                    f"pages.yml run {target_id} checked out {run_sha[:7] or 'unknown'} "
+                    f"instead of preflighted {main_sha[:7]}"
+                )
             if run.get("status") == "completed":
                 if run.get("conclusion") != "success":
                     raise PublishError(
