@@ -166,7 +166,7 @@ def smoke_one(kind: str, archive: Path, interpreter: str, scratch: Path) -> None
         raise Failure(
             "METADATA", f"Python {running} is not in the policy versions {policy['versions']}"
         )
-    if not Path(meta["file"]).is_relative_to(env_dir):
+    if not Path(meta["file"]).resolve().is_relative_to(env_dir.resolve()):
         raise Failure(
             "RUNTIME", f"hand_script imported from {meta['file']}, not the installed {kind}"
         )

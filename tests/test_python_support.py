@@ -10,9 +10,11 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
 import shutil
 import sys
+import tempfile
 import tomllib
 from pathlib import Path
 
@@ -216,3 +218,17 @@ def test_policy_job_publishes_the_newest_supported_version() -> None:
     assert "newest: ${{ steps.read.outputs.newest }}" in CI
     newest = max(POLICY["versions"], key=_tuple)
     assert newest == sorted(POLICY["versions"], key=_tuple)[-1]
+
+
+@pytest.mark.skipif(not hasattr(os, "symlink") or os.name == "nt", reason="needs POSIX symlinks")
+def test_smoke_accepts_a_scratch_folder_reached_through_a_symlink(
+    dist: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """macOS temp folders live under /var, a link to /private/var; the check must resolve it."""
+    real = tmp_path / "real"
+    real.mkdir()
+    link = tmp_path / "link"
+    link.symlink_to(real, target_is_directory=True)
+    monkeypatch.setenv("TMPDIR", str(link))
+    monkeypatch.setattr(tempfile, "tempdir", None)
+    assert python_support.smoke(sys.executable, dist, keep_going=False) == 0

@@ -6,6 +6,7 @@ import csv
 import io
 import json
 import os
+import sys
 import types
 from datetime import date
 from pathlib import Path
@@ -373,6 +374,10 @@ def test_cli_export_refuses_output_that_aliases_the_source(
     assert log.read(source)[0]["note"] == "keep me"
 
 
+@pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="Windows refuses to replace a file that is open, so this race cannot occur there",
+)
 def test_failed_fallback_does_not_unlink_a_replaced_destination(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
