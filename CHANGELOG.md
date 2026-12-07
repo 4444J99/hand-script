@@ -9,6 +9,12 @@ pull request that brought it in.
 
 ### Added
 
+- `tools/release_notes.py VERSION [--changelog PATH]`: a stdlib-only, byte-deterministic
+  builder of the GitHub release body (a fixed header naming the version and the wheel, sdist,
+  `hand-script-site.zip` and `SHA256SUMS`, then the `## [VERSION]` section of `CHANGELOG.md`,
+  or `## [Unreleased]` while the version is undated); it exits nonzero when the section is
+  missing or empty. `docs/LAUNCH.md` and README "Releasing" use it with
+  `gh release create --notes-file`, and `tests/test_release_notes.py` covers it (#PRNUM).
 - Python support policy `.github/python-support.json` (one source for the supported versions),
   a CI `compat` job that builds the wheel and sdist once and installs both offline on every
   supported interpreter, running `tools/python_support.py smoke` (`--version`, `doctor --json`,

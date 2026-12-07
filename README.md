@@ -1410,6 +1410,17 @@ contains is in [`CHANGELOG.md`](CHANGELOG.md), item by item with its pull reques
    `tests/test_packaging.py`; and the block of `docs/COVERAGE.md` is current. It always
    ends by printing the owner's steps still open, which is the page to read before
    releasing.
+   The release text is built from the changelog, not typed by hand:
+
+   ```bash
+   .venv/bin/python tools/release_notes.py 0.1.0 > release-notes.md
+   ```
+
+   It prints a fixed header (the version and the wheel, sdist, `hand-script-site.zip` and
+   `SHA256SUMS` it attaches) and the body of `## [0.1.0]` in `CHANGELOG.md` (the
+   `[Unreleased]` section while the version is not dated), is byte-deterministic, and
+   exits nonzero when that section is missing or empty; `docs/LAUNCH.md` passes the file to
+   `gh release create --notes-file`.
 6. **The owner's steps**, which no agent takes: choose a licence (and set the
    `license` field and a `LICENSE` file to match), date the version's section in
    `CHANGELOG.md`, tag the release commit (`v0.1.0`), and publish both artifacts.

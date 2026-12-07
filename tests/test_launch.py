@@ -88,6 +88,10 @@ def test_every_command_is_known_and_valid():
             assert (ROOT / "tools" / "release_check.py").is_file()
             assert words[3] == "candidate" and words[4] == "--date", line
             seen.add("release_check")
+        elif words[:2] == [PYTHON, "tools/release_notes.py"]:
+            assert (ROOT / "tools" / "release_notes.py").is_file()
+            assert words[2:] == [version], line
+            seen.add("release_notes")
         elif words[:2] == [PYTHON, "tools/checksums.py"]:
             assert (ROOT / "tools" / "checksums.py").is_file()
             if words[2] == "verify":
@@ -126,7 +130,12 @@ def test_every_command_is_known_and_valid():
                 "release/hand-script-site.zip",
                 "release/SHA256SUMS",
             ], line
-            assert words[8:] == ["--target", "$COMMIT"], line
+            assert words[8:] == [
+                "--target",
+                "$COMMIT",
+                "--notes-file",
+                "release-notes.md",
+            ], line
             seen.add("gh release create")
         else:
             raise AssertionError(f"unknown command in LAUNCH.md: {line}")
@@ -139,7 +148,28 @@ def test_every_command_is_known_and_valid():
         "cp",
         "COMMIT",
         "gh release create",
+        "release_notes",
     } <= seen
+
+
+def test_release_notes_command_runs_and_matches_the_changelog():
+    """The guide's `release_notes.py` line is run for real and builds the body."""
+    import subprocess
+    import sys
+
+    version = re.search(
+        r'__version__ = "([^"]+)"', (ROOT / "src" / "hand_script" / "__init__.py").read_text()
+    ).group(1)
+    lines = [w for w in guide_commands() if w[:2] == [PYTHON, "tools/release_notes.py"]]
+    assert len(lines) == 1
+    done = subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "release_notes.py"), lines[0][2]],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    assert done.returncode == 0, done.stderr
+    assert done.stdout.startswith(f"hand-script {version}\n")
 
 
 def test_checksums_use_the_stdlib_tool_not_sha256sum():
