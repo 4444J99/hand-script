@@ -90,7 +90,7 @@ def test_every_command_is_known_and_valid():
             seen.add("release_check")
         elif words[:2] == [PYTHON, "tools/release_notes.py"]:
             assert (ROOT / "tools" / "release_notes.py").is_file()
-            assert words[2:] == [version], line
+            assert words[2:] == [version, "--changelog", "candidate-changelog.md"], line
             seen.add("release_notes")
         elif words[:2] == [PYTHON, "tools/checksums.py"]:
             assert (ROOT / "tools" / "checksums.py").is_file()
@@ -112,6 +112,11 @@ def test_every_command_is_known_and_valid():
             seen.add("mkdir")
         elif words == ["COMMIT=<commit-sha-from-artifact-name>"]:
             seen.add("COMMIT")
+        elif words == ["set", "-e"]:
+            seen.add("set -e")
+        elif words[:2] == ["git", "show"]:
+            assert words[2:] == ["$COMMIT:CHANGELOG.md"], line
+            seen.add("git show")
         elif words[:2] == ["git", "checkout"]:
             assert words[2] == "$COMMIT", line
         elif words[0] == "cp":
@@ -149,6 +154,8 @@ def test_every_command_is_known_and_valid():
         "COMMIT",
         "gh release create",
         "release_notes",
+        "set -e",
+        "git show",
     } <= seen
 
 

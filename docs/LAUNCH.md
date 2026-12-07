@@ -154,16 +154,19 @@ at the candidate's commit with those four files. Set `COMMIT` to the `<commit sh
 downloaded artifact's `hand-script-<version>-<commit sha>` name:
 
 ```bash
+set -e
 COMMIT=<commit-sha-from-artifact-name>
-.venv/bin/python tools/release_notes.py 0.1.0 > release-notes.md
+git show "$COMMIT:CHANGELOG.md" > candidate-changelog.md
+.venv/bin/python tools/release_notes.py 0.1.0 --changelog candidate-changelog.md > release-notes.md
 gh release create v0.1.0 release/hand_script-0.1.0-py3-none-any.whl release/hand_script-0.1.0.tar.gz release/hand-script-site.zip release/SHA256SUMS --target "$COMMIT" --notes-file release-notes.md
 ```
 
 The release text comes from the changelog: `tools/release_notes.py` (stdlib only,
 byte-deterministic) prints a short header naming the version and the four attached files,
-then the body of `## [0.1.0]` in `CHANGELOG.md` (or `## [Unreleased]` while the version is
-not dated). It exits nonzero if the section is missing or empty. The notes file is kept
-outside `release/`, so it is never attached or listed in `SHA256SUMS`.
+then the body of `## [0.1.0]` in the candidate commit's `CHANGELOG.md` (or `## [Unreleased]` while the version is
+not dated). It exits nonzero if the section is missing or empty, and `set -e` then stops the
+block before `gh release create` runs, so no release is made without notes. The notes file is kept
+outside `release/` (as is `candidate-changelog.md`), so neither is attached or listed in `SHA256SUMS`.
 
 Tagging `v0.1.0` and creating the release are the owner's. `tools/release_check.py` says
 what is still open before that.
