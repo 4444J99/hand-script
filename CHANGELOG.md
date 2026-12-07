@@ -9,7 +9,7 @@ pull request that brought it in.
 
 ### Added
 
-- `CONTRIBUTING.md`, `SECURITY.md`, issue forms (bug, data correction with a mandatory source, new script) and a pull request template; `tests/test_community_files.py` checks them against README and AGENTS.md (#231).
+- `CONTRIBUTING.md`, `SECURITY.md`, issue forms (bug, data correction with a mandatory source, new script) and a pull request template; `tests/test_community_files.py` checks them against README and AGENTS.md (#232).
 - `hand-script verify-site DIR [--json]` and a `site-manifest.json` that `hand-script site`
   now writes (and `--zip` includes): an offline check of a site folder for missing, changed
   and unlisted files, broken or outside-the-folder links and network references (#230).
