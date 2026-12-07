@@ -9,6 +9,9 @@ pull request that brought it in.
 
 ### Added
 
+- A `portable` CI job runs the checksum, practice-log and site-zip tests plus the wheel smoke
+  check on `macos-latest` and `windows-latest` (newest supported Python); the `policy` job
+  now also outputs `newest` (#221).
 - `.github/workflows/release.yml`: a manual-only (`workflow_dispatch`, input `tag`) workflow
   that builds the candidate, runs `tools/checksums.py verify` and
   `tools/release_check.py --candidate`, writes the notes with `tools/release_notes.py` and
