@@ -84,12 +84,14 @@ SAFETY = 1.0  # mm kept free at the foot of each page against rounding in print 
 FOLIO_H = 6.0  # page-number strip
 HEAD_H = 14.0  # page heading and one line of instructions
 CELL = 14.0  # practice cell (square), as on the loose sheets
+META_PT = 7.5  # name / sound text of a drill row (`.meta`)
 META_W = 26.0  # name / sound column of a drill row
 TILE_W = 25.0
 CHART_TILE_H = 20.0
 RECALL_TILE_H = 22.0
 KEY_TILE_H = 18.0
 SUBHEAD_H = 8.0
+COVER_GLYPH_UNITS = 14  # half-em units of 30 pt glyphs that fit the cover's line
 SRCLINE_H = 6.0  # source line at the top of a copy page
 RULE_H = 16.0  # one ruled writing line
 COPY_PT = 20.0  # model text size on copy and gloss pages
@@ -310,11 +312,25 @@ def _subhead(text: str) -> tuple[float, str]:
     return _block(SUBHEAD_H, f"<h3>{escape(text)}</h3>")
 
 
-def _tile_rows(tiles: list[str], cols: int, height: float, rtl: bool) -> list[tuple[float, str]]:
+TILE_TEXT_PT = 6.5  # the name and sound lines of a tile (`.tile .n`)
+TILE_LINE_H = 3.2  # their line height in mm
+TILE_TEXT_W = TILE_W - 2.6  # a tile's width less its padding and border
+
+
+def _extra_lines(*texts: str) -> int:
+    """Lines beyond the first that the name and sound lines of a tile wrap onto."""
+    return sum(text_lines(t, TILE_TEXT_W, TILE_TEXT_PT) - 1 for t in texts)
+
+
+def _tile_rows(
+    tiles: list[str], cols: int, height: float, rtl: bool, extra: list[int] | None = None
+) -> list[tuple[float, str]]:
+    """Rows of `cols` tiles; a row is taller by the wrapped lines its fullest tile needs."""
     rows = []
     for i in range(0, len(tiles), cols):
         inner = "".join(tiles[i : i + cols])
-        rows.append(_block(height, inner, "tiles rtl" if rtl else "tiles"))
+        more = max(extra[i : i + cols], default=0) if extra else 0
+        rows.append(_block(height + more * TILE_LINE_H, inner, "tiles rtl" if rtl else "tiles"))
     return rows
 
 
@@ -324,6 +340,16 @@ def _glyphs(letter: dict) -> str:
     if not forms:
         forms = [f for f in (letter.get("upper"), letter.get("lower")) if f]
     return " ".join(forms)
+
+
+def _cover_glyphs(script: dict) -> str:
+    """The first six letters for the cover, each with its first form only when all forms
+    would not fit on one line."""
+    letters = script["letters"][:6]
+    full = " ".join(_glyphs(x) for x in letters)
+    if _units(full) <= COVER_GLYPH_UNITS:
+        return full
+    return " ".join(_glyphs(x).split(" ")[0] for x in letters)
 
 
 def all_letter_groups(script: dict) -> list[tuple[str, list[dict]]]:
@@ -352,14 +378,16 @@ def chart_pages(script: dict, paper: Paper) -> list[Page]:
     for heading, letters in all_letter_groups(script):
         blocks.append(_subhead(heading))
         tiles = []
+        extra = []
         for letter in letters:
             g = _glyphs(letter)
+            extra.append(_extra_lines(letter["name"], letter["sound"]))
             tiles.append(
                 f'<div class="tile chart"><div class="g s{_small_glyph(g)}">{escape(g)}</div>'
                 f'<div class="n">{escape(letter["name"])}</div>'
                 f'<div class="n">{escape(letter["sound"])}</div></div>'
             )
-        blocks += _tile_rows(tiles, _cols(paper), CHART_TILE_H, rtl)
+        blocks += _tile_rows(tiles, _cols(paper), CHART_TILE_H, rtl, extra)
     sub = "Every letter with its name and sound. Read the chart aloud before each sitting."
     return [
         Page("Letter chart", "chart", f"{script['name']}: letter chart", sub, body)
@@ -471,8 +499,11 @@ def _drill_row(form: str, name: str, sound: str, rtl: bool, paper: Paper) -> tup
     cells = [sheets._cell(form, "model")] + [sheets._cell(form, "ghost")] * 2
     cells += [sheets._cell(form, "blank")] * (n - 3)
     meta = f"<b>{escape(name)}</b><br>{escape(sound)}"
+    text_h = 1 + 1.2 * PT * (
+        text_lines(name, META_W, 9) * 9 + text_lines(sound, META_W, META_PT) * META_PT
+    )
     return _block(
-        CELL,
+        max(CELL, text_h),
         f'<div class="meta">{meta}</div><div class="cells{" rtl" if rtl else ""}">'
         f"{''.join(cells)}</div>",
         "row",
@@ -705,14 +736,16 @@ def recall_pages(script: dict, paper: Paper, ctx: dict) -> list[Page]:
     for heading, letters in all_letter_groups(script):
         blocks.append(_subhead(heading))
         tiles = []
+        extra = []
         for letter in letters:
             n += 1
+            extra.append(_extra_lines(f"{n}. {letter['name']}", letter["sound"]))
             tiles.append(
                 f'<div class="tile recall"><div class="n"><b>{n}.</b> '
                 f'{escape(letter["name"])}</div><div class="n">{escape(letter["sound"])}</div>'
                 '<div class="box"></div></div>'
             )
-        blocks += _tile_rows(tiles, _cols(paper), RECALL_TILE_H, rtl)
+        blocks += _tile_rows(tiles, _cols(paper), RECALL_TILE_H, rtl, extra)
     blocks.append(_subhead("Write each line from its translation"))
     for i, item in enumerate(script["copy_lines"], 1):
         cue = f"{i}. {item['gloss']} ({item['source']})"
@@ -738,14 +771,16 @@ def key_pages(script: dict, paper: Paper, ctx: dict) -> list[Page]:
     for heading, letters in all_letter_groups(script):
         blocks.append(_subhead(heading))
         tiles = []
+        extra = []
         for letter in letters:
             n += 1
             g = _glyphs(letter)
+            extra.append(_extra_lines(f"{n}. {letter['name']}"))
             tiles.append(
                 f'<div class="tile key"><div class="n"><b>{n}.</b> {escape(letter["name"])}</div>'
                 f'<div class="g s{_small_glyph(g)}">{escape(g)}</div></div>'
             )
-        blocks += _tile_rows(tiles, _cols(paper), KEY_TILE_H, rtl)
+        blocks += _tile_rows(tiles, _cols(paper), KEY_TILE_H, rtl, extra)
     blocks.append(_subhead("Lines"))
     width = paper.content_width
     d = ' dir="rtl"' if rtl else ""
@@ -795,7 +830,7 @@ def cover_body(script: dict, paper: Paper, ctx: dict, contents: list[tuple[str, 
     src = "".join(f"<li>{escape(s)}</li>" for s in sources)
     m = paper
     return (
-        f'<div class="cover-glyphs s">{escape(" ".join(_glyphs(x) for x in script["letters"][:6]))}'
+        f'<div class="cover-glyphs s">{escape(_cover_glyphs(script))}'
         "</div>"
         f'<p class="lede">{escape(script["reason"])}</p>'
         f'<h2>Contents</h2><table class="toc">{rows}</table>'
@@ -850,13 +885,13 @@ p {{ margin: 0; line-height: {LINE_HEIGHT}; }}
 .dim {{ color: #888; }}
 .ed {{ font-size: 7pt; color: #888; padding-top: 1mm; }}
 .row {{ display: flex; align-items: stretch; border-bottom: 0.2mm solid #ddd; }}
-.meta {{ width: {META_W}mm; font-size: 7.5pt; line-height: 1.2; flex: none; overflow: hidden;
+.meta {{ width: {META_W}mm; font-size: {META_PT}pt; line-height: 1.2; flex: none; overflow: hidden;
          padding-top: 1mm; }}
 .meta b {{ font-size: 9pt; }}
 .cells {{ display: flex; flex: none; }}
 .cells.rtl {{ flex-direction: row-reverse; }}
 .cell {{ position: relative; width: {CELL}mm; height: {CELL}mm; flex: none;
-         border-left: 0.2mm solid #ccc; text-align: center; font-size: 26pt;
+         border-left: 0.2mm solid #ccc; text-align: center; font-size: 22pt;
          line-height: {CELL}mm; overflow: hidden; }}
 .cell i {{ position: absolute; left: 0; right: 0; height: 0; border-top: 0.2mm solid #9bd; }}
 .cell i.base {{ border-top: 0.35mm solid #47a; top: 10.5mm; }}
@@ -871,14 +906,12 @@ p {{ margin: 0; line-height: {LINE_HEIGHT}; }}
 .tiles.rtl {{ flex-direction: row-reverse; }}
 .tile {{ width: {TILE_W}mm; flex: none; border: 0.2mm solid #ddd; margin: 0 -0.2mm -0.2mm 0;
          padding: 0.8mm 1mm; overflow: hidden; text-align: center; }}
-.tile.chart {{ height: {CHART_TILE_H}mm; }}
-.tile.recall {{ height: {RECALL_TILE_H}mm; }}
-.tile.key {{ height: {KEY_TILE_H}mm; }}
+.tiles {{ align-items: stretch; }}
 .tile .g {{ font-size: 17pt; line-height: 10mm; height: 10mm; white-space: nowrap;
             overflow: hidden; }}
 .tile .g.small {{ font-size: 10pt; white-space: normal; line-height: 5mm; }}
-.tile .n {{ font-size: 6.5pt; line-height: 3.2mm; white-space: nowrap; overflow: hidden;
-            text-overflow: ellipsis; color: #444; }}
+.tile .n {{ font-size: {TILE_TEXT_PT}pt; line-height: {TILE_LINE_H}mm; overflow-wrap: anywhere;
+            color: #444; }}
 .tile .box {{ margin: 1mm auto 0; width: 21mm; height: 12mm; border-bottom: 0.35mm solid #47a; }}
 .rl {{ position: relative; height: {RULE_H}mm; font-size: {COPY_PT}pt; white-space: nowrap;
        overflow: hidden; color: transparent; }}
@@ -909,8 +942,8 @@ p {{ margin: 0; line-height: {LINE_HEIGHT}; }}
 .grid .cell::after {{ content: ""; position: absolute; top: 0; bottom: 0; left: 7mm;
                       border-left: 0.2mm dashed #9bd; }}
 .srcline {{ font-size: 10pt; font-weight: bold; }}
-.srcline.one {{ line-height: {SRCLINE_H}mm; white-space: nowrap; overflow: hidden;
-                text-overflow: ellipsis; }}
+.srcline.one {{ font-size: 8.5pt; line-height: {SRCLINE_H / 2}mm; display: flex;
+                align-items: center; overflow: hidden; }}
 .passage {{ line-height: 1.5; padding: 2mm 0; }}
 .tr {{ font-size: 10pt; font-style: italic; color: #444; padding: 1mm 0; }}
 .tl {{ font-size: 11pt; padding: 1mm 0 2mm; }}

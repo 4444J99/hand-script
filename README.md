@@ -1488,6 +1488,14 @@ runtime dependency). Install the browser once with `.venv/bin/playwright install
 and run `.venv/bin/pytest -n 0 tests/test_site_browser.py`; without a browser it skips (see
 `docs/LAUNCH.md`, "Browser smoke check").
 
+The same file prints a fixed sample to PDF with Chromium at A4 and US Letter (a contents
+page, and for Arabic, Devanagari and Tibetan a letter sheet, a copy-lines sheet and the
+workbook) and checks that the page count is the one the generator declares (the workbook's)
+or the one committed in `tests/fixtures/print-page-counts.json` (the loose sheets), that no
+page is blank and that no box clips its text. If a count changes on purpose, regenerate the
+fixture with `PRINT_COUNTS_WRITE=1 .venv/bin/pytest -n 0 tests/test_site_browser.py -k
+printed_pages` and review the diff.
+
 `pytest` runs in parallel, one worker per core: `pyproject.toml` passes
 `-n auto --dist loadscope` to pytest-xdist (in the `dev` extra). `loadscope` keeps a
 module's test functions, and a class's methods, on one worker, so what they share is
