@@ -887,7 +887,7 @@ p {{ margin: 0; line-height: {LINE_HEIGHT}; }}
 .cells {{ display: flex; flex: none; }}
 .cells.rtl {{ flex-direction: row-reverse; }}
 .cell {{ position: relative; width: {CELL}mm; height: {CELL}mm; flex: none;
-         border-left: 0.2mm solid #ccc; text-align: center; font-size: 26pt;
+         border-left: 0.2mm solid #ccc; text-align: center; font-size: 22pt;
          line-height: {CELL}mm; overflow: hidden; }}
 .cell i {{ position: absolute; left: 0; right: 0; height: 0; border-top: 0.2mm solid #9bd; }}
 .cell i.base {{ border-top: 0.35mm solid #47a; top: 10.5mm; }}
