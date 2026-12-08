@@ -256,7 +256,7 @@ def local_sheets(
     out: list[LocalSheet] = []
 
     def committed(kind: str, file: str, name: str) -> LocalSheet:
-        return LocalSheet(kind, file, f"sheets/{name}", False, (base / name).is_file())
+        return LocalSheet(kind, file, (base / name).as_posix(), False, (base / name).is_file())
 
     for file in alphabet_files(reg, cat, available, sid):
         expected = [k for k, _ in sheet_kinds(alphabet_scripts.load(file))]

@@ -65,7 +65,7 @@ def test_workbooks_listed_as_generated_for_both_papers() -> None:
 def test_glyph_sheets_listed_where_they_exist() -> None:
     for sid, name in GLYPH_SHEETS.items():
         glyph = [s for s in local_sheets(sid, sheets_dir=SHEETS) if s.kind == "glyph"]
-        assert [g.path for g in glyph] == [f"sheets/{name}"]
+        assert [g.path for g in glyph] == [(SHEETS / name).as_posix()]
     assert not [s for s in local_sheets("hebrew", sheets_dir=SHEETS) if s.kind == "glyph"]
 
 
@@ -89,7 +89,8 @@ def test_cli_json_output(capsys: pytest.CaptureFixture[str]) -> None:
     assert len(data) == 1 and data[0]["script"] == "kana"
     assert {"digital", "paper", "sheets"} <= set(data[0])
     paths = {s["path"] for s in data[0]["sheets"]}
-    assert "sheets/hiragana-copy.html" in paths and "sheets/katakana-copy.html" in paths
+    assert (SHEETS / "hiragana-copy.html").as_posix() in paths
+    assert (SHEETS / "katakana-copy.html").as_posix() in paths
 
 
 def test_cli_check_ok(capsys: pytest.CaptureFixture[str]) -> None:
@@ -132,4 +133,16 @@ def test_check_detects_missing_optional_sheets(tmp_path: Path) -> None:
 
 def test_family_tree_sheet_listed_for_phoenician() -> None:
     kinds = {s.kind: s.path for s in local_sheets("phoenician", sheets_dir=SHEETS)}
-    assert kinds["family-tree"] == "sheets/phoenician-family-tree.html"
+    assert kinds["family-tree"] == (SHEETS / "phoenician-family-tree.html").as_posix()
+
+
+def test_reported_path_is_the_path_checked(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    copy = tmp_path / "printables"
+    shutil.copytree(SHEETS, copy)
+    for sheet in local_sheets("greek", sheets_dir=copy):
+        if not sheet.generated:
+            assert sheet.path.startswith(copy.as_posix())
+            assert Path(sheet.path).is_file() == sheet.exists
+    monkeypatch.chdir(ROOT)
+    default = [s for s in local_sheets("greek") if s.kind == "letters"]
+    assert default[0].path == "sheets/greek-letters.html"
