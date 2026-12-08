@@ -78,6 +78,11 @@ MIRROR_LIMIT = 1.0  # stricter limit for a reflected pair: only near-exact mirro
 # (ሀ ለ በ ዘ ...), so at these limits letters no learner mixes up pair off; its sets come
 # from the literature (the Amharic letters and their bases).
 SHAPE_SKIP = frozenset({"ethiopic"})
+# A lined script is compared only where a limit is calibrated for it. Georgian's
+# Mkhedruli letters are single round strokes on the writing lines; at 2.0 only the three
+# closest pairs (დ / ღ, მ / ძ, თ / ო) match, where the cell-filling limit of 4.0 would
+# pair about half of the 38 letters. The other lined scripts keep to the literature.
+LINED_LIMITS = {"georgian": 2.0}
 RECENT_DAYS = 30  # a logged confusion this recent counts twice
 REVIEW_SETS = 8  # sets in a review pack by default
 CELLS_PER_ROW = 10
@@ -316,8 +321,11 @@ def shape_distance(paths_a: list[str], paths_b: list[str]) -> tuple[float, str]:
 @cache
 def _stroke_pairs(sid: str) -> tuple[tuple[str, str, float, str], ...]:
     script = scripts.load(sid)
-    if sid in strokes.LINED or sid in SHAPE_SKIP or not strokes.has_strokes(script):
+    if sid in SHAPE_SKIP or not strokes.has_strokes(script):
         return ()
+    if sid in strokes.LINED and sid not in LINED_LIMITS:
+        return ()
+    same_limit = LINED_LIMITS.get(sid, SHAPE_LIMIT)
     drawn = [
         (unicodedata.normalize("NFC", x["lower"] or x["upper"]), x["stroke_paths"])
         for x in _all_letters(script)
@@ -326,7 +334,7 @@ def _stroke_pairs(sid: str) -> tuple[tuple[str, str, float, str], ...]:
     out = []
     for (ga, pa), (gb, pb) in itertools.combinations(drawn, 2):
         d, rel = shape_distance(pa, pb)
-        limit = SHAPE_LIMIT if rel == "same shape" else MIRROR_LIMIT
+        limit = same_limit if rel == "same shape" else MIRROR_LIMIT
         if d <= limit:
             out.append((ga, gb, round(d, 1), rel))
     return tuple(out)
@@ -400,7 +408,8 @@ def _sets(sid: str) -> tuple[ConfusableSet, ...]:
                 f"{rel.capitalize()} by the stroke paths: distance {d:.1f} on the 100-unit "
                 "grid. Compare the strokes one by one on the letter sheet.",
                 f"Stroke paths of {script['id']}.json ({script['stroke_source']}); "
-                f"symmetric chamfer distance over {SAMPLES} points, limit {SHAPE_LIMIT:g} "
+                f"symmetric chamfer distance over {SAMPLES} points, limit "
+                f"{LINED_LIMITS.get(script['id'], SHAPE_LIMIT):g} "
                 f"(mirror images {MIRROR_LIMIT:g}).",
             )
         )
@@ -456,6 +465,11 @@ def gap(script: dict) -> str:
     """Why a script has no confusable set ("" when it has some)."""
     if sets(script):
         return ""
+    return load()["scripts"][script["id"]].get("gap", "")
+
+
+def audit(script: dict) -> str:
+    """The recorded source audit of a script (what was checked and found), "" if none."""
     return load()["scripts"][script["id"]].get("gap", "")
 
 
@@ -987,6 +1001,7 @@ def to_dict(script: dict) -> dict:
     return {
         "script": script["id"],
         "gap": gap(script),
+        "audit": audit(script),
         "sets": [
             {
                 "letters": [

@@ -260,12 +260,12 @@
     "georgian": {
       "source": "",
       "sets": [],
-      "gap": "No set recorded yet: the file has no stroke data, no letter differs from another by a mark, and no cited teaching table naming confusable Mkhedruli letters has been checked."
+      "gap": "No taught set recorded: no consultable teaching table naming confusable Mkhedruli letters has been checked, and none is cited here. The sets this script has are computed from its 38 stroke paths (limit 2.0, calibrated for letters on writing lines); no letter differs from another by a mark."
     },
     "cherokee": {
       "source": "",
       "sets": [],
-      "gap": "No set recorded yet: the file has no stroke data, no sign differs from another by a mark, and no cited teaching table naming confusable syllabary signs has been checked. The signs that look like Latin, Greek and Cyrillic letters are on the do-not-confuse sheet."
+      "gap": "No set recorded: the file has no stroke data (0 of 86 signs drawn; docs/COVERAGE.md records the stroke-order search), no sign differs from another by a mark, and no consultable teaching table naming confusable syllabary signs has been checked, so none is cited. The signs that look like Latin, Greek and Cyrillic letters are on the do-not-confuse sheet."
     },
     "tifinagh": {
       "source": "unicode-tifinagh",
