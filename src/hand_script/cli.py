@@ -50,7 +50,14 @@ from hand_script.atlas import render_atlas
 from hand_script.concepts import concept_view, format_concept_view, render_concept_sheet
 from hand_script.curriculum import load_language_map, load_linguistics_canon
 from hand_script.etymology import load_lexical_network
-from hand_script.founding import format_founding_text, load_founding_texts
+from hand_script.founding import (
+    audit as founding_audit,
+)
+from hand_script.founding import (
+    format_audit,
+    format_founding_text,
+    load_founding_texts,
+)
 from hand_script.lookalikes import load_lookalikes, render_do_not_confuse_sheet
 from hand_script.manifest import load_manifest, verify_preserved_copies
 from hand_script.notebook import (
@@ -622,6 +629,37 @@ def cmd_founding_texts(args: argparse.Namespace) -> int:
         if not reg.for_language(args.language):
             raise KeyError(f"no founding text for language '{args.language}'")
         texts = tuple(t for t in texts if t.language == args.language)
+    if args.json:
+        _write_output(json.dumps([asdict(t) for t in texts], indent=2, ensure_ascii=False), None)
+    else:
+        _write_output("\n\n".join(format_founding_text(t) for t in texts), None)
+    return 0
+
+
+def cmd_founding(args: argparse.Namespace) -> int:
+    """Inspect founding texts, or audit their edition and verification status.
+
+    With `--audit`, report every pathway and exit 1 when any pathway has no founding
+    text; `--strict` also exits 1 while any entry still needs verification.
+    """
+    reg = load_founding_texts()
+    if args.audit:
+        if args.language and args.language not in {
+            lang.id for lang in load_language_map().languages
+        }:
+            raise KeyError(f"unknown language '{args.language}'")
+        report = founding_audit(reg, language=args.language)
+        if args.json:
+            _write_output(json.dumps(report, indent=2, ensure_ascii=False), None)
+        else:
+            _write_output(format_audit(report), None)
+        failed = bool(report["coverage_gaps"]) or (
+            args.strict and report["summary"]["needs_verification"] > 0
+        )
+        return 1 if failed else 0
+    if args.language and not reg.for_language(args.language):
+        raise KeyError(f"no founding text for language '{args.language}'")
+    texts = tuple(t for t in reg.texts if not args.language or t.language == args.language)
     if args.json:
         _write_output(json.dumps([asdict(t) for t in texts], indent=2, ensure_ascii=False), None)
     else:
@@ -1421,6 +1459,18 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_ft.add_argument("--json", action="store_true", help="Emit JSON output")
     p_ft.set_defaults(fn=cmd_founding_texts)
+    p_fd = sub.add_parser(
+        "founding", help="inspect founding texts, or --audit their edition verification"
+    )
+    p_fd.add_argument("--audit", action="store_true", help="Audit every pathway's status")
+    p_fd.add_argument("--language", default=None, help="Language ID")
+    p_fd.add_argument(
+        "--strict",
+        action="store_true",
+        help="With --audit, also exit 1 while any entry needs verification",
+    )
+    p_fd.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_fd.set_defaults(fn=cmd_founding)
     p_res = sub.add_parser(
         "resources", help="digital exemplar, paper source and local printable sheets per script"
     )

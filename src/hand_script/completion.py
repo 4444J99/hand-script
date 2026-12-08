@@ -185,6 +185,7 @@ REGISTRY_ARGUMENTS: dict[tuple[tuple[str, ...], str], tuple[str, tuple[str, ...]
     (("concept",), "concept"): ("concepts", ()),
     (("concept-sheet",), "concept"): ("concepts", ()),
     (("founding-texts",), "language"): ("founding-languages", ()),
+    (("founding",), "language"): ("founding-languages", ()),
     (("resources",), "script"): ("catalog-scripts", ()),
     (("conventions",), "script"): ("convention-scripts", ()),
     (("joining",), "script"): ("joined-scripts", ()),

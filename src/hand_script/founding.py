@@ -270,3 +270,88 @@ def format_founding_text(text: FoundingText) -> str:
         for w in p.word_gloss:
             lines.append(f"      {w.form} = {w.transliteration} = {w.gloss}")
     return "\n".join(lines)
+
+
+def audit(
+    founding_texts: FoundingTexts | None = None,
+    language_map: LanguageMap | None = None,
+    language: str | None = None,
+) -> dict[str, Any]:
+    """Audit every pathway's founding text: edition, verification and passage status.
+
+    Returns a JSON-ready dict with one row per registry entry (`entries`), the
+    `(language, pathway)` pairs of `languages.json` with no entry (`coverage_gaps`), and
+    `summary` counts; `language` restricts all three to one language.
+    An entry counts as `needs-verification` when either its passage
+    verification or its edition status is unverified.
+    """
+    lmap = language_map or load_language_map()
+    reg = founding_texts or load_founding_texts(language_map=lmap)
+    langs = [lang for lang in lmap.languages if language is None or lang.id == language]
+    rows: list[dict[str, Any]] = []
+    for t in reg.texts:
+        if language is not None and t.language != language:
+            continue
+        rows.append(
+            {
+                "language": t.language,
+                "pathway": t.pathway,
+                "work": t.work,
+                "edition": t.edition,
+                "edition_status": t.edition_status,
+                "public_domain": t.public_domain,
+                "verification": t.verification,
+                "verification_note": t.verification_note,
+                "has_passage": t.passage is not None,
+                "word_count": len(t.passage.word_gloss) if t.passage else 0,
+            }
+        )
+    gaps = [
+        {"language": lang, "pathway": pw}
+        for lang, pw in reg.coverage_gaps(lmap)
+        if language is None or lang == language
+    ]
+    unverified = sum(
+        1
+        for r in rows
+        if r["verification"] == "needs-verification" or r["edition_status"] == "needs-verification"
+    )
+    return {
+        "schema": "hand-script.founding-audit/1",
+        "summary": {
+            "pathways": sum(len(lang.pathways) for lang in langs),
+            "entries": len(rows),
+            "certain": len(rows) - unverified,
+            "needs_verification": unverified,
+            "without_passage": sum(1 for r in rows if not r["has_passage"]),
+            "coverage_gaps": len(gaps),
+        },
+        "entries": rows,
+        "coverage_gaps": gaps,
+    }
+
+
+def format_audit(report: dict[str, Any]) -> str:
+    """Render an `audit` report as plain text."""
+    s = report["summary"]
+    lines = [
+        f"Founding texts: {s['entries']} of {s['pathways']} pathways; "
+        f"{s['certain']} certain, {s['needs_verification']} needs-verification, "
+        f"{s['without_passage']} without a passage, {s['coverage_gaps']} coverage gaps"
+    ]
+    for r in report["entries"]:
+        flag = (
+            "certain"
+            if r["verification"] == "certain" and r["edition_status"] == "confident"
+            else "needs-verification"
+        )
+        words = f"{r['word_count']} words" if r["has_passage"] else "no passage"
+        lines.append(
+            f"  {r['language']}/{r['pathway']}: {flag} (edition {r['edition_status']}, "
+            f"{r['public_domain']}, {words})"
+        )
+        if r["verification_note"]:
+            lines.append(f"      check: {r['verification_note']}")
+    for g in report["coverage_gaps"]:
+        lines.append(f"  GAP: {g['language']}/{g['pathway']} has no founding text")
+    return "\n".join(lines)
