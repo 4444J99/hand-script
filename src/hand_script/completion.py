@@ -191,6 +191,7 @@ REGISTRY_ARGUMENTS: dict[tuple[tuple[str, ...], str], tuple[str, tuple[str, ...]
     (("marks",), "script"): ("marked-scripts", ()),
     (("lookalikes",), "script_ids"): ("catalog-scripts", ()),
     (("do-not-confuse",), "script_ids"): ("catalog-scripts", ()),
+    (("compare",), "script_ids"): ("catalog-scripts", ()),
 }
 
 
