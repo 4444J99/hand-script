@@ -45,6 +45,7 @@ from hand_script import (
     vocabulary,
     workbook,
 )
+from hand_script import compare as compare_mod
 from hand_script.atlas import render_atlas
 from hand_script.concepts import concept_view, format_concept_view, render_concept_sheet
 from hand_script.curriculum import load_language_map, load_linguistics_canon
@@ -832,6 +833,18 @@ def cmd_do_not_confuse(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_compare(args: argparse.Namespace) -> int:
+    """Compare two or more scripts side by side: text, `--json`, or a printable `--out` sheet."""
+    cmp = compare_mod.build_comparison(args.script_ids)
+    if args.out is not None:
+        _write_output(_sheet(compare_mod.render_compare_sheet(cmp), args), args.out)
+    if args.json:
+        _write_output(compare_mod.to_json(cmp), None)
+    elif args.out is None:
+        _write_output(compare_mod.format_text(cmp), None)
+    return 0
+
+
 def cmd_next(args: argparse.Namespace) -> int:
     """Print what to start, review and drill today; optionally write it as one page."""
     log_path = _log_path(args)
@@ -1501,6 +1514,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_dnc.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
     _add_paper(p_dnc)
     p_dnc.set_defaults(fn=cmd_do_not_confuse)
+    p_cpr = sub.add_parser(
+        "compare", help="compare two or more scripts side by side (text, JSON or printable sheet)"
+    )
+    p_cpr.add_argument("script_ids", nargs="+", help="two or more script IDs")
+    p_cpr.add_argument("--out", "-o", type=Path, default=None, help="write the printable sheet")
+    p_cpr.add_argument("--json", action="store_true", help="Emit JSON output")
+    _add_paper(p_cpr)
+    p_cpr.set_defaults(fn=cmd_compare)
     p_cmp = sub.add_parser(
         "completion", help="print a shell completion script for bash, zsh or fish"
     )

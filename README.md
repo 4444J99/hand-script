@@ -1039,6 +1039,9 @@ at a time across every script. Look-alike letters are drilled where scripts meet
 .venv/bin/hand-script lookalikes greek cyrillic --risk high
 .venv/bin/hand-script check-interference latin kana kanji   # now lists look-alikes to drill
 .venv/bin/hand-script do-not-confuse latin greek cyrillic -o sheets/do-not-confuse.html
+.venv/bin/hand-script compare greek cyrillic              # typology, interference, look-alikes, shared concepts
+.venv/bin/hand-script compare greek cyrillic --out compare.html --paper letter
+.venv/bin/hand-script compare greek cyrillic --json
 ```
 
 Relation discipline carries through: in a concept view, `cognate` means inherited from the
@@ -1232,6 +1235,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `resources [ID]` | Digital exemplar, paper source and local printable sheets per script (aliases accepted); `--check` verifies every pairing and sheet | `--json`, `--check`, `--sheets-dir` |
 | `lookalikes [ID...]` | Cross-script look-alike letters among the scripts (all if none) | `--risk high\|medium\|low`, `--json` |
 | `do-not-confuse [ID...]` | Render the printable look-alike sheet (all scripts if none) | `-o/--output FILE` |
+| `compare ID ID...` | Compare two or more scripts side by side (catalog or alphabet-file IDs): typology, ruling, interference warnings, every look-alike pair and the concept clusters that link them; text on stdout, or the printable sheet with ruled trace cells for each look-alike | `--out/-o FILE`, `--paper a4\|letter`, `--json` |
 | `hands [ID]` | List the Latin hands, or show one with pen angle, proportions and the ductus of every letter | `--json` |
 | `hand-sheet ID\|all` | Write the ruled exemplar sheet(s) for a Latin hand, drawn to its proportions | `--out DIR` (default `sheets`), `--rows N` (default 6; paginated as needed) |
 | `rubric ID\|all` | Write the self-assessment rubric(s): criteria, levels, drawn good and poor examples, score boxes and a tally | `--out DIR` (default `sheets`), `--paper a4\|letter` |
