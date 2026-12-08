@@ -83,3 +83,20 @@ def test_cli_language_inspection(capsys) -> None:
     assert main(["founding", "--audit", "--language", "latin", "--json"]) == 0
     entries = json.loads(capsys.readouterr().out)["entries"]
     assert {e["language"] for e in entries} == {"latin"}
+
+
+def test_language_scoped_audit_recomputes_summary_and_strict(monkeypatch, capsys) -> None:
+    report = audit(language="latin")
+    assert report["summary"]["pathways"] == report["summary"]["entries"] == 2
+    assert report["summary"]["needs_verification"] == 0
+    assert report["summary"]["without_passage"] == 0
+    reg = load_founding_texts()
+    short = type(reg)(
+        schema=reg.schema,
+        scope=reg.scope,
+        texts=tuple(t for t in reg.texts if t.language != "geez"),
+    )
+    assert audit(short, language="latin")["coverage_gaps"] == []
+    monkeypatch.setattr("hand_script.cli.load_founding_texts", lambda: short)
+    assert main(["founding", "--audit", "--language", "latin", "--strict"]) == 0
+    capsys.readouterr()

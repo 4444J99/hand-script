@@ -273,19 +273,25 @@ def format_founding_text(text: FoundingText) -> str:
 
 
 def audit(
-    founding_texts: FoundingTexts | None = None, language_map: LanguageMap | None = None
+    founding_texts: FoundingTexts | None = None,
+    language_map: LanguageMap | None = None,
+    language: str | None = None,
 ) -> dict[str, Any]:
     """Audit every pathway's founding text: edition, verification and passage status.
 
     Returns a JSON-ready dict with one row per registry entry (`entries`), the
     `(language, pathway)` pairs of `languages.json` with no entry (`coverage_gaps`), and
-    `summary` counts. An entry counts as `needs-verification` when either its passage
+    `summary` counts; `language` restricts all three to one language.
+    An entry counts as `needs-verification` when either its passage
     verification or its edition status is unverified.
     """
     lmap = language_map or load_language_map()
     reg = founding_texts or load_founding_texts(language_map=lmap)
+    langs = [lang for lang in lmap.languages if language is None or lang.id == language]
     rows: list[dict[str, Any]] = []
     for t in reg.texts:
+        if language is not None and t.language != language:
+            continue
         rows.append(
             {
                 "language": t.language,
@@ -300,7 +306,11 @@ def audit(
                 "word_count": len(t.passage.word_gloss) if t.passage else 0,
             }
         )
-    gaps = [{"language": lang, "pathway": pw} for lang, pw in reg.coverage_gaps(lmap)]
+    gaps = [
+        {"language": lang, "pathway": pw}
+        for lang, pw in reg.coverage_gaps(lmap)
+        if language is None or lang == language
+    ]
     unverified = sum(
         1
         for r in rows
@@ -309,7 +319,7 @@ def audit(
     return {
         "schema": "hand-script.founding-audit/1",
         "summary": {
-            "pathways": sum(len(lang.pathways) for lang in lmap.languages),
+            "pathways": sum(len(lang.pathways) for lang in langs),
             "entries": len(rows),
             "certain": len(rows) - unverified,
             "needs_verification": unverified,

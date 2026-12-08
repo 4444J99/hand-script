@@ -646,9 +646,7 @@ def cmd_founding(args: argparse.Namespace) -> int:
     if args.language and not reg.for_language(args.language):
         raise KeyError(f"no founding text for language '{args.language}'")
     if args.audit:
-        report = founding_audit(reg)
-        if args.language:
-            report["entries"] = [e for e in report["entries"] if e["language"] == args.language]
+        report = founding_audit(reg, language=args.language)
         if args.json:
             _write_output(json.dumps(report, indent=2, ensure_ascii=False), None)
         else:
