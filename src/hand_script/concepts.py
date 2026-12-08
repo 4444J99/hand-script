@@ -53,6 +53,15 @@ class ConceptView:
         return tuple(seen)
 
 
+_INDEX_CSS = """\
+table.concepts { width: 100%; border-collapse: collapse; table-layout: fixed; }
+table.concepts th, table.concepts td { border-bottom: 0.3mm solid #bbbbbb; padding: 1mm 1.5mm;
+  text-align: left; vertical-align: top; overflow-wrap: anywhere; font-size: 9pt; }
+table.concepts tr { break-inside: avoid; }
+table.concepts thead { display: table-header-group; }
+"""
+
+
 def concept_view(
     cluster_id: str,
     *,
@@ -215,6 +224,86 @@ def render_concept_sheet(
         "<em>comparison</em> means the same meaning with no shared origin.</div>\n"
         f"  {root_lines}\n"
         f"  {''.join(cards)}\n"
+        "</main>\n"
+        "</body>\n"
+        "</html>\n"
+    )
+
+
+RELATION_ORDER = (
+    "cognate",
+    "borrowing",
+    "word_formation",
+    "comparison",
+    "translation",
+    "interpretation",
+)
+
+INDEX_FILENAME = "concepts-index.html"
+
+
+def concept_filename(cluster_id: str) -> str:
+    """The file name of a concept's sheet in the site."""
+    return f"concept-{cluster_id}.html"
+
+
+def render_concepts_index(
+    *,
+    network: LexicalNetwork | None = None,
+    catalog: ScriptCatalog | None = None,
+) -> str:
+    """Render the printable landing sheet of every concept cluster.
+
+    One row per cluster: its title (linking to `concept-<id>.html`), the scripts it
+    spans and its edges counted by relation type. Only Latin text is set, so the page
+    needs no script fonts.
+    """
+    cat = catalog or load_script_catalog()
+    net = network or load_lexical_network(script_catalog=cat)
+    names = {s.id: s.name for s in cat.scripts}
+    rows: list[str] = []
+    totals: dict[str, int] = {}
+    for cluster in net.clusters:
+        view = concept_view(cluster.id, network=net, catalog=cat)
+        counts: dict[str, int] = {}
+        for e in net.get_cluster_edges(cluster.id):
+            counts[e.relation] = counts.get(e.relation, 0) + 1
+            totals[e.relation] = totals.get(e.relation, 0) + 1
+        rels = "; ".join(f"{r} {counts[r]}" for r in RELATION_ORDER if r in counts) or "none"
+        spanned = ", ".join(html.escape(names.get(sid, sid)) for sid in view.scripts)
+        rows.append(
+            "<tr>"
+            f'<td><a href="{concept_filename(cluster.id)}">{html.escape(cluster.title)}</a></td>'
+            f"<td>{len(view.scripts)}: {spanned}</td>"
+            f"<td>{html.escape(rels)}</td>"
+            "</tr>"
+        )
+    total_text = "; ".join(f"{r} {totals[r]}" for r in RELATION_ORDER if r in totals)
+    return (
+        "<!DOCTYPE html>\n"
+        '<html lang="en">\n'
+        "<head>\n"
+        '  <meta charset="utf-8">\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        "  <title>Hand-Script Concepts: one concept in every script</title>\n"
+        f"  <style>{_SHEET_CSS}{_INDEX_CSS}</style>\n"
+        "</head>\n"
+        "<body>\n"
+        "<main>\n"
+        '  <header class="sheet-header">\n'
+        "    <h1>Concepts: one meaning across the scripts</h1>\n"
+        '    <div class="meta-strip">\n'
+        f"      <span><strong>Concepts:</strong> {len(net.clusters)}</span>\n"
+        f"      <span><strong>Relations:</strong> {html.escape(total_text)}</span>\n"
+        "    </div>\n"
+        "  </header>\n"
+        '  <div class="caveat-box">Each concept sheet writes the same meaning in every '
+        "script it appears in, with the relation that ties each form to its root: "
+        "<em>cognate</em> (inherited), <em>borrowing</em>, <em>word_formation</em>, "
+        "<em>comparison</em> (same meaning, no shared origin) or <em>translation</em>.</div>\n"
+        '  <table class="concepts">\n'
+        "<thead><tr><th>Concept</th><th>Scripts spanned</th><th>Relations</th></tr></thead>\n"
+        f"<tbody>{''.join(rows)}</tbody></table>\n"
         "</main>\n"
         "</body>\n"
         "</html>\n"

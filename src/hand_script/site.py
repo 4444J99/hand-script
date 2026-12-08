@@ -62,7 +62,13 @@ from hand_script import (
     workbook,
 )
 from hand_script.atlas import render_atlas
-from hand_script.concepts import concept_view, render_concept_sheet
+from hand_script.concepts import (
+    INDEX_FILENAME,
+    concept_filename,
+    concept_view,
+    render_concept_sheet,
+    render_concepts_index,
+)
 from hand_script.etymology import load_lexical_network
 from hand_script.lookalikes import render_do_not_confuse_sheet
 from hand_script.practice import render_glyph_sheet, render_practice_sheet
@@ -688,12 +694,14 @@ def pages(start: date) -> list[Page]:
         )
 
     net = load_lexical_network()
+    every_group: set[str] = set()
     for cluster in net.clusters:
         view = concept_view(cluster.id, network=net)
         groups_of = sorted({g for c in view.scripts for g in files_for_catalog(c)})
+        every_group.update(groups_of)
         result.append(
             Page(
-                f"concept-{cluster.id}.html",
+                concept_filename(cluster.id),
                 f"Concept: {cluster.title}",
                 "concept",
                 (CROSS, *groups_of),
@@ -701,6 +709,15 @@ def pages(start: date) -> list[Page]:
             )
         )
 
+    result.append(
+        Page(
+            INDEX_FILENAME,
+            "Concepts: one meaning across the scripts (index)",
+            "concept",
+            (CROSS, *sorted(every_group)),
+            render_concepts_index(network=net),
+        )
+    )
     result.append(
         Page(
             "do-not-confuse.html",
