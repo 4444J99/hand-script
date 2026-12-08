@@ -12,10 +12,8 @@ from hand_script.scripts import ScriptCatalog, load_script_catalog
 
 EXPECTED_SCHEMA = "hand-script.study-resources/1"
 
-# Sheets every alphabet data file must have committed in `sheets/` (`<file>-<kind>.html`).
-REQUIRED_SHEET_KINDS = ("letters", "copy", "conventions", "key", "rubric")
-# Sheets that exist only for files with the matching data (forms table, joining, marks).
-OPTIONAL_SHEET_KINDS = ("forms", "joining", "marks")
+# Sheet kinds beyond those `sheets.sheet_kinds` derives from the data (rubric, every file).
+EXTRA_SHEET_KINDS = ("rubric",)
 # Committed exemplar glyph sheets, keyed by catalog script id.
 GLYPH_SHEETS = {
     "greek": "greek_alphabet.glyph.html",
@@ -236,9 +234,10 @@ def local_sheets(
 ) -> tuple[LocalSheet, ...]:
     """Return the local printable resources for a catalog script id or alias.
 
-    Each alphabet data file of the script contributes its letter sheet, copy lines,
-    numerals/punctuation/dates sheet, answer key and rubric, plus the forms, joining and
-    marks sheets where the file has them, and its generated workbooks (A4 and Letter).
+    Each alphabet data file of the script contributes every sheet `sheets.sheet_kinds`
+    derives from its data (letters, copy, forms, family tree, joining, marks, conventions,
+    key) plus its rubric, so a missing optional sheet is reported, and its generated
+    workbooks (A4 and Letter).
     A script with an exemplar glyph sheet lists it too. `exists` is checked against
     `sheets_dir` for committed sheets; workbooks are generated on demand, so they are
     listed with `generated=True` and `exists=False`.
@@ -247,6 +246,7 @@ def local_sheets(
         KeyError: If the id is neither a script nor an alias.
     """
     from hand_script import scripts as alphabet_scripts
+    from hand_script.sheets import sheet_kinds
 
     reg = registry or load_study_resources()
     cat = catalog or load_script_catalog()
@@ -259,12 +259,9 @@ def local_sheets(
         return LocalSheet(kind, file, f"sheets/{name}", False, (base / name).is_file())
 
     for file in alphabet_files(reg, cat, available, sid):
-        for kind in REQUIRED_SHEET_KINDS:
+        expected = [k for k, _ in sheet_kinds(alphabet_scripts.load(file))]
+        for kind in (*expected, *EXTRA_SHEET_KINDS):
             out.append(committed(kind, file, f"{file}-{kind}.html"))
-        for kind in OPTIONAL_SHEET_KINDS:
-            name = f"{file}-{kind}.html"
-            if (base / name).is_file():
-                out.append(committed(kind, file, name))
         for paper in WORKBOOK_PAPERS:
             out.append(
                 LocalSheet(

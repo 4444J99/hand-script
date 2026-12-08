@@ -118,3 +118,18 @@ def test_check_reports_unmapped_file_and_script_without_files() -> None:
     problems = check_resources(reg, SHEETS, files=["greek", "mystery"])
     assert any("'mystery' maps to no catalog script" in p for p in problems)
     assert any("'latin' has no alphabet data file" in p for p in problems)
+
+
+def test_check_detects_missing_optional_sheets(tmp_path: Path) -> None:
+    copy = tmp_path / "sheets"
+    shutil.copytree(SHEETS, copy)
+    for kind in ("forms", "joining", "marks"):
+        (copy / f"arabic-{kind}.html").unlink()
+    problems = check_resources(sheets_dir=copy)
+    for kind in ("forms", "joining", "marks"):
+        assert any(f"sheets/arabic-{kind}.html" in p for p in problems), kind
+
+
+def test_family_tree_sheet_listed_for_phoenician() -> None:
+    kinds = {s.kind: s.path for s in local_sheets("phoenician", sheets_dir=SHEETS)}
+    assert kinds["family-tree"] == "sheets/phoenician-family-tree.html"
