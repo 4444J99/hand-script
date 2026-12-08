@@ -60,7 +60,7 @@ from hand_script.notebook import (
 from hand_script.practice import render_glyph_sheet, render_practice_sheet
 from hand_script.renderings import audit_rendering, load_renderings
 from hand_script.scripts import check_interference, load_script_catalog
-from hand_script.study_resources import load_study_resources
+from hand_script.study_resources import check_resources, load_study_resources, local_sheets
 from hand_script.unicode_inspect import inspect_text
 
 
@@ -629,17 +629,39 @@ def cmd_founding_texts(args: argparse.Namespace) -> int:
 
 
 def cmd_resources(args: argparse.Namespace) -> int:
-    """Show the digital exemplar and paper source for one script, or for all of them."""
+    """Show digital exemplar, paper source and local printable sheets per script.
+
+    With `--check`, verify every pairing and sheet and exit 1 on any problem.
+    """
     reg = load_study_resources()
+    sheets_dir = Path(args.sheets_dir) if args.sheets_dir else None
+    if args.check:
+        problems = check_resources(reg, sheets_dir)
+        if args.json:
+            report = {"ok": not problems, "problems": list(problems)}
+            _write_output(json.dumps(report, indent=2, ensure_ascii=False), None)
+        elif problems:
+            _write_output("\n".join(problems), None)
+        else:
+            _write_output(f"ok: {len(reg.resources)} scripts paired, every sheet present", None)
+        return 1 if problems else 0
     entries = [reg.for_script(args.script)] if args.script else list(reg.resources)
+    sheets = {e.script: local_sheets(e.script, reg, sheets_dir) for e in entries}
     if args.json:
-        _write_output(json.dumps([asdict(e) for e in entries], indent=2, ensure_ascii=False), None)
+        payload = [{**asdict(e), "sheets": [asdict(x) for x in sheets[e.script]]} for e in entries]
+        _write_output(json.dumps(payload, indent=2, ensure_ascii=False), None)
     else:
         lines = []
         for e in entries:
             lines.append(f"[{e.script}]")
             lines.append(f"  digital: {e.digital.citation()}")
             lines.append(f"  paper:   {e.paper.citation()}")
+            for x in sheets[e.script]:
+                if x.generated:
+                    note = "  (generate: hand-script workbook)"
+                else:
+                    note = "" if x.exists else "  (MISSING)"
+                lines.append(f"  sheet:   {x.kind:<16} {x.path}{note}")
         _write_output("\n".join(lines), None)
     return 0
 
@@ -1386,9 +1408,19 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_ft.add_argument("--json", action="store_true", help="Emit JSON output")
     p_ft.set_defaults(fn=cmd_founding_texts)
-    p_res = sub.add_parser("resources", help="digital exemplar and paper source per script")
+    p_res = sub.add_parser(
+        "resources", help="digital exemplar, paper source and local printable sheets per script"
+    )
     p_res.add_argument("script", nargs="?", default=None, help="Script ID or alphabet alias")
     p_res.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_res.add_argument(
+        "--check",
+        action="store_true",
+        help="Verify every script is paired and every printable sheet exists; exit 1 if not",
+    )
+    p_res.add_argument(
+        "--sheets-dir", default=None, help="Folder of committed sheets (default: ./sheets)"
+    )
     p_res.set_defaults(fn=cmd_resources)
     p_cv = sub.add_parser(
         "conventions", help="numerals, punctuation and dates for an alphabet data file"
