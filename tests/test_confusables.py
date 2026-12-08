@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LOG = ROOT / "tests" / "fixtures" / "confused-log.jsonl"
 DAY = date(2026, 12, 1)
 ALL = scripts.available()
-GAPS = {"georgian", "cherokee"}
+GAPS = {"cherokee"}
 
 
 def _raw() -> dict:
@@ -31,7 +31,7 @@ def test_registry_loads_and_covers_every_alphabet_file() -> None:
     reg = confusables.load()
     assert reg["schema"] == confusables.EXPECTED_SCHEMA
     assert set(reg["scripts"]) == set(ALL)
-    assert {sid for sid in ALL if not reg["scripts"][sid]["sets"]} == GAPS
+    assert {sid for sid in ALL if not reg["scripts"][sid]["sets"]} == GAPS | {"georgian"}
 
 
 @pytest.mark.parametrize("sid", ALL)
@@ -330,7 +330,7 @@ def test_cli_lists_and_prints_json(capsys) -> None:
     assert cli.main(["confusables", "katakana"]) == 0
     out = capsys.readouterr().out
     assert "シ shi  ツ tsu" in out
-    assert cli.main(["confusables", "georgian", "--json"]) == 0
+    assert cli.main(["confusables", "cherokee", "--json"]) == 0
     doc = json.loads(capsys.readouterr().out)
     assert doc["sets"] == [] and doc["gap"]
 

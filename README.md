@@ -99,7 +99,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
     A hand may list the alphabet data files written in it (`scripts`): the italic hand
     writes `latin` and `italian`, and their workbooks print its ductus.
   - `lookalikes.json` (`hand-script.lookalikes/1`): 192 cross-script look-alike letter pairs rated `high` / `medium` / `low`. Each of the 253 script pairs either lists its look-alikes or is marked clear.
-  - `confusables.json` (`hand-script.confusables/1`): letters of one script that a learner mixes up, for every alphabet data file. Each set gives its letters, what tells them apart and the cited teaching work whose letter table teaches them (22 works); where a data file's formation note records the distinguishing feature, the set's note agrees with it. Georgian and Cherokee have no set yet and say why.
+  - `confusables.json` (`hand-script.confusables/1`): letters of one script that a learner mixes up, for every alphabet data file. Each set gives its letters, what tells them apart and the cited teaching work whose letter table teaches them (22 works); where a data file's formation note records the distinguishing feature, the set's note agrees with it. Georgian has no taught set (none verified) and gets three computed shape pairs; Cherokee has no set and says why.
   - `writing_conventions.json` (`hand-script.conventions/1`): numerals, punctuation and dates for every alphabet data file. It has 26 entries covering all 28 files: Japanese covers hiragana and katakana, and Chinese covers the Hanzi and the Kangxi radicals. Each entry gives:
     - the native numeral system or systems, with every sign and its value, how numbers are composed, and worked examples;
     - the punctuation marks, each with its Unicode character name, and the spacing conventions, with examples;
@@ -917,8 +917,9 @@ sets come from four places, and every sheet says which:
 - **Computed from stroke counts**: Ogham letters of one aicme whose counts differ by one.
 
 A computed pair that a cited set already holds is not repeated; the set lists it as
-evidence. Georgian and Cherokee have no set yet: no stroke data, no letter differing by a
-mark, and no checked teaching table; their sheets say so.
+evidence. Georgian has no checked teaching table, so its sets (დ / ღ, მ / ძ, თ / ო) are
+computed from its stroke paths at a limit of 2, calibrated for letters on writing lines. Cherokee has no set: no
+stroke data, no sign differing by a mark, and no checked teaching table; its sheets say so.
 
 Three sheets per script, all in the static site:
 

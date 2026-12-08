@@ -310,6 +310,13 @@ writing_conventions.json"). Both were filled by issue #96, and the atlas now rep
     from the file's own formation notes.
     The file keeps no `stroke_source`, so its sheet says the diagrams are not yet drawn,
     and nothing is drawn until a cited standard exists — as with Phoenician (issue #111).
+  - Confusable sets for Georgian and Cherokee (issue #248): no consultable teaching
+    table naming confusable Mkhedruli letters or syllabary signs was verified, so none is
+    cited (`confusables.json` records this in each script's `gap` note). Georgian's
+    sets are computed from its 38 stroke paths at a chamfer limit of 2 (letters on
+    writing lines; the cell-filling limit of 4 would pair about half the letters):
+    დ / ღ, მ / ძ and თ / ო. Cherokee has no stroke paths (0 of 86 signs drawn), so its
+    sheets state the audit outcome instead of a set.
   - Tifinagh (issue #236) has no cited stroke order and is not drawn. The 33 letters of
     the IRCAM (*Institut Royal de la Culture Amazighe*) alphabet are in `tifinagh.json`
     with their shapes and formation notes only. This audit tried to reach: the IRCAM
