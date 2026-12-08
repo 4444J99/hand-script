@@ -63,15 +63,19 @@ def test_audit_reports_gaps_and_strict_exit(monkeypatch: pytest.MonkeyPatch, cap
     assert len(report["coverage_gaps"]) == 1
     assert "GAP" in format_audit(report)
     monkeypatch.setattr("hand_script.cli.load_founding_texts", lambda: short)
+    assert main(["founding", "--audit", "--json"]) == 1
+    capsys.readouterr()
+    full = load_founding_texts()
+    monkeypatch.setattr("hand_script.cli.load_founding_texts", lambda: full)
     assert main(["founding", "--audit", "--json"]) == 0
-    assert main(["founding", "--audit", "--json", "--strict"]) == 1
+    assert main(["founding", "--audit", "--json", "--strict"]) == 1  # unverified entries
     capsys.readouterr()
 
 
 def test_cli_audit_json_is_deterministic(capsys) -> None:
     assert main(["founding", "--audit", "--json"]) == 0
     first = capsys.readouterr().out
-    assert main(["founding", "--audit", "--json", "--strict"]) == 0
+    assert main(["founding", "--audit", "--json", "--strict"]) == 1
     second = capsys.readouterr().out
     assert first == second
     assert json.loads(first)["summary"]["entries"] == 21
@@ -100,3 +104,13 @@ def test_language_scoped_audit_recomputes_summary_and_strict(monkeypatch, capsys
     monkeypatch.setattr("hand_script.cli.load_founding_texts", lambda: short)
     assert main(["founding", "--audit", "--language", "latin", "--strict"]) == 0
     capsys.readouterr()
+    assert main(["founding", "--audit", "--language", "geez", "--json"]) == 1
+    out = json.loads(capsys.readouterr().out)
+    assert out["coverage_gaps"] == [{"language": "geez", "pathway": "axumite-liturgical"}]
+    capsys.readouterr()
+
+
+def test_founding_language_completes() -> None:
+    from hand_script import completion
+
+    assert completion.REGISTRY_ARGUMENTS[(("founding",), "language")][0] == "founding-languages"

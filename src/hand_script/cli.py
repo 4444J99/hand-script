@@ -639,19 +639,26 @@ def cmd_founding_texts(args: argparse.Namespace) -> int:
 def cmd_founding(args: argparse.Namespace) -> int:
     """Inspect founding texts, or audit their edition and verification status.
 
-    With `--audit`, report every pathway and exit 1 under `--strict` when any
-    pathway has no founding text.
+    With `--audit`, report every pathway and exit 1 when any pathway has no founding
+    text; `--strict` also exits 1 while any entry still needs verification.
     """
     reg = load_founding_texts()
-    if args.language and not reg.for_language(args.language):
-        raise KeyError(f"no founding text for language '{args.language}'")
     if args.audit:
+        if args.language and args.language not in {
+            lang.id for lang in load_language_map().languages
+        }:
+            raise KeyError(f"unknown language '{args.language}'")
         report = founding_audit(reg, language=args.language)
         if args.json:
             _write_output(json.dumps(report, indent=2, ensure_ascii=False), None)
         else:
             _write_output(format_audit(report), None)
-        return 1 if args.strict and report["coverage_gaps"] else 0
+        failed = bool(report["coverage_gaps"]) or (
+            args.strict and report["summary"]["needs_verification"] > 0
+        )
+        return 1 if failed else 0
+    if args.language and not reg.for_language(args.language):
+        raise KeyError(f"no founding text for language '{args.language}'")
     texts = tuple(t for t in reg.texts if not args.language or t.language == args.language)
     if args.json:
         _write_output(json.dumps([asdict(t) for t in texts], indent=2, ensure_ascii=False), None)
@@ -1458,7 +1465,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_fd.add_argument("--audit", action="store_true", help="Audit every pathway's status")
     p_fd.add_argument("--language", default=None, help="Language ID")
     p_fd.add_argument(
-        "--strict", action="store_true", help="With --audit, exit 1 on a coverage gap"
+        "--strict",
+        action="store_true",
+        help="With --audit, also exit 1 while any entry needs verification",
     )
     p_fd.add_argument("--json", action="store_true", help="Emit JSON output")
     p_fd.set_defaults(fn=cmd_founding)

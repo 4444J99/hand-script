@@ -1024,8 +1024,8 @@ at a time across every script. Look-alike letters are drilled where scripts meet
 # Founding text per language pathway: edition, public-domain status, glossed opening
 .venv/bin/hand-script founding-texts --language ancient-greek
 .venv/bin/hand-script founding-texts --unverified      # what still needs checking
-.venv/bin/hand-script founding --audit                 # status of every pathway: edition, verification, passage
-.venv/bin/hand-script founding --audit --json --strict # machine-readable; exit 1 on a pathway with no founding text
+.venv/bin/hand-script founding --audit                 # exit 1 on a pathway with no founding text; status of every pathway: edition, verification, passage
+.venv/bin/hand-script founding --audit --json --strict # machine-readable; exit 1 on a gap, and under --strict while any entry needs verification
 .venv/bin/hand-script founding --language latin        # one language, as founding-texts
 
 # One concept across all scripts (25 concept groups)
