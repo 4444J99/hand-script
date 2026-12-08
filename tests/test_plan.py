@@ -383,7 +383,11 @@ def stale_plan_claims(text: str) -> list[str]:
     from hand_script import coverage
 
     found: list[str] = []
-    sentences = [x for x in re.split(r"(?<=[.;:])\s+|\n+", text) if LACK_WORDS.search(x)]
+    # Soft line breaks inside a paragraph do not end a sentence.
+    paragraphs = [" ".join(p.split()) for p in re.split(r"\n\s*\n", text)]
+    sentences = [
+        x for para in paragraphs for x in re.split(r"(?<=[.;:])\s+", para) if LACK_WORDS.search(x)
+    ]
     for sid in scripts.available():
         gaps = coverage.gaps(sid)
         name = _script_names(sid)
@@ -415,11 +419,49 @@ def test_open_stroke_claim_for_an_incomplete_script_is_allowed():
     assert stale_plan_claims("Tifinagh stroke diagrams are not drawn.") == []
 
 
-def test_plan_names_every_incomplete_script_as_open():
+OPEN_HEADING = "## What is still open"
+
+
+def open_section(text: str) -> str:
+    """The body of the plan's open-work section ('' when the heading is missing)."""
+    if OPEN_HEADING not in text:
+        return ""
+    body = text.split(OPEN_HEADING, 1)[1]
+    return body.split("\n## ", 1)[0].lower()
+
+
+def unnamed_incomplete_scripts(text: str) -> list[str]:
+    """Incomplete scripts (per `coverage.lines`) not named in the open-work section."""
     from hand_script import coverage
 
-    text = PLAN_FILE.read_text(encoding="utf-8").lower()
+    section = open_section(text)
+    out = []
     for line in coverage.lines():
         if ": complete" not in line:
             sid = line[4 : line.index("**", 4)]
-            assert sid in text, sid
+            if sid not in section:
+                out.append(sid)
+    return out
+
+
+def test_plan_names_every_incomplete_script_as_open():
+    assert unnamed_incomplete_scripts(PLAN_FILE.read_text(encoding="utf-8")) == []
+
+
+def test_open_section_check_fails_when_a_script_is_dropped_or_the_section_removed():
+    text = PLAN_FILE.read_text(encoding="utf-8")
+    assert "cherokee" in open_section(text)
+    head, body = text.split(OPEN_HEADING, 1)
+    without_section = (
+        head + "\n## Elsewhere" + body[body.index("\n## ") :] if "\n## " in body else head
+    )
+    assert "cherokee" in head.lower()  # still named in the shipped slices
+    assert set(unnamed_incomplete_scripts(head)) >= {"cherokee", "phoenician", "tifinagh"}
+    assert unnamed_incomplete_scripts(without_section)
+    dropped = text.replace("Phoenician, Cherokee and Tifinagh", "Phoenician and Tifinagh")
+    assert unnamed_incomplete_scripts(dropped) == ["cherokee"]
+
+
+def test_wrapped_stale_claim_is_detected():
+    claims = stale_plan_claims("Greek copy lines\nstill lack word-for-word glosses.")
+    assert any(c.startswith("greek: gloss") for c in claims)
