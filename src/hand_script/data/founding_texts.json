@@ -395,7 +395,7 @@
         ]
       },
       "verification": "needs-verification",
-      "verification_note": "Spelling is modernized from the 1800 edition (which writes лѣпо, бяшетъ, братіе, начяти); whether the opening is a rhetorical question or an assertion is disputed. Check against the 1800 facsimile before treating the gloss as settled."
+      "verification_note": "Spelling is modernized from the 1800 edition (which writes лѣпо, бяшетъ, братіе, начяти); whether the opening is a rhetorical question or an assertion is disputed. Check against the 1800 facsimile before treating the gloss as settled. Witness still to consult: the 1800 Musin-Pushkin first edition (facsimile); not consulted in this audit."
     },
     {
       "language": "old-english",
@@ -798,7 +798,7 @@
         ]
       },
       "verification": "needs-verification",
-      "verification_note": "The Chinese-character text is secure; the Japanese reading is a kundoku reconstruction (Norinaga's tradition) and competing readings exist (e.g. hajimete arawareshi toki). Verify the reading before memorising it."
+      "verification_note": "The Chinese-character text is secure; the Japanese reading is a kundoku reconstruction (Norinaga's tradition) and competing readings exist (e.g. hajimete arawareshi toki). Verify the reading before memorising it. Witnesses still to consult: Norinaga's Kojiki-den kundoku and Chamberlain's 1882 translation; not consulted in this audit."
     },
     {
       "language": "tamil",
@@ -841,7 +841,7 @@
         ]
       },
       "verification": "certain",
-      "verification_note": "Line is secure (Kaṇiyaṉ Pūṅkuṉṟaṉ, Puṟam 192.1); the bibliographic details of the editio princeps should be checked before citing."
+      "verification_note": "Line is secure (Kaṇiyaṉ Pūṅkuṉṟaṉ, Puṟam 192.1); the bibliographic details of the editio princeps should be checked before citing. Witness still to consult: a library catalogue record of Cāminātaiyar's 1894 Madras edition; not consulted in this audit."
     },
     {
       "language": "classical-malay",
@@ -852,7 +852,7 @@
       "public_domain": "public-domain",
       "public_domain_note": "Seventeenth-century text; the 1896 edition is out of copyright.",
       "verification": "needs-verification",
-      "verification_note": "No opening passage is recorded: the opening of the Raffles MS 18 and Shellabear recensions differ, and neither Jawi nor Rumi text could be confirmed here. Transcribe from a facsimile before adding one."
+      "verification_note": "No opening passage is recorded: the opening of the Raffles MS 18 and Shellabear recensions differ, and neither Jawi nor Rumi text could be confirmed here. Transcribe from a facsimile before adding one. Witnesses still to consult: Shellabear (1896) and Raffles MS 18 facsimiles; not consulted in this audit."
     },
     {
       "language": "finnish",
@@ -910,7 +910,7 @@
       "public_domain": "not-public-domain",
       "public_domain_note": "The eighteenth-century poem is public domain, but the 1958 critical edition is in copyright; copy from the manuscript tradition or quote briefly.",
       "verification": "needs-verification",
-      "verification_note": "No opening stanza is recorded because it could not be confirmed; the edition citation also needs checking against a library catalogue."
+      "verification_note": "No opening stanza is recorded because it could not be confirmed; the edition citation also needs checking against a library catalogue. Witness still to consult: a catalogue record and the opening stanza of Knappert (1958); not consulted in this audit."
     },
     {
       "language": "turkish",
@@ -963,7 +963,7 @@
         ]
       },
       "verification": "needs-verification",
-      "verification_note": "A well-known Yunus Emre line in modern Turkish spelling, not the opening of the Divan; the original is in Ottoman Arabic script. Confirm the poem number and the edition before citing."
+      "verification_note": "A well-known Yunus Emre line in modern Turkish spelling, not the opening of the Divan; the original is in Ottoman Arabic script. Confirm the poem number and the edition before citing. Witness still to consult: Gölpınarlı (1943) for the poem number and wording; not consulted in this audit."
     },
     {
       "language": "classical-nahuatl",
@@ -974,7 +974,7 @@
       "public_domain": "not-public-domain",
       "public_domain_note": "The 1577 manuscript (Biblioteca Medicea Laurenziana) is public domain and digitized; the Anderson–Dibble edition is in copyright.",
       "verification": "needs-verification",
-      "verification_note": "No opening passage is recorded: the Nahuatl column of Book 1 could not be confirmed here. Transcribe it from the manuscript facsimile."
+      "verification_note": "No opening passage is recorded: the Nahuatl column of Book 1 could not be confirmed here. Transcribe it from the manuscript facsimile. Witness still to consult: the Florentine Codex Book 1 manuscript facsimile (Nahuatl column); not consulted in this audit."
     },
     {
       "language": "korean",
@@ -1037,7 +1037,7 @@
         ]
       },
       "verification": "needs-verification",
-      "verification_note": "The original 1459 spelling uses obsolete letters (ㆍ, ᅀ, ᅙ) and tone dots (e.g. 나랏말ᄊᆞ미 듀ᇰ귁에); this modernized spelling is a teaching approximation. Copy the original from a facsimile once the archaic jamo are learned."
+      "verification_note": "The original 1459 spelling uses obsolete letters (ㆍ, ᅀ, ᅙ) and tone dots (e.g. 나랏말ᄊᆞ미 듀ᇰ귁에); this modernized spelling is a teaching approximation. Copy the original from a facsimile once the archaic jamo are learned. Witnesses still to consult: the Haerye woodblock and Eonhae 1459 facsimiles; not consulted in this audit."
     },
     {
       "language": "geez",
@@ -1085,7 +1085,7 @@
         ]
       },
       "verification": "needs-verification",
-      "verification_note": "Word division marks (፡) are omitted and the text is recalled rather than collated; check against Dillmann's edition before treating as exact."
+      "verification_note": "Word division marks (፡) are omitted and the text is recalled rather than collated; check against Dillmann's edition before treating as exact. Witness still to consult: Dillmann's Octateuchus Aethiopicus, collated word for word; not consulted in this audit."
     }
   ]
 }
