@@ -1,5 +1,6 @@
 import io
 import json
+import re
 import sys
 from contextlib import redirect_stdout
 from datetime import date, timedelta
@@ -349,3 +350,76 @@ def test_cli_plan_stdout_preserves_crlf_and_utf8_under_windows_textio(monkeypatc
     assert data == expected.encode("utf-8")
     assert b"\r\r\n" not in data
     assert "日本語".encode() in data
+
+
+# The plan file must not claim a script lacks something that `coverage` reports as present.
+PLAN_FILE = (
+    Path(__file__).resolve().parents[1]
+    / ".claude"
+    / "plans"
+    / "2026-11-16-handwriting-practice-and-tracker.md"
+)
+LACK_WORDS = re.compile(
+    r"\b(?:still\s+)?lacks?\b|\bnot yet\b|\bmissing\b|\bnot drawn\b|\bundrawn\b"
+)
+# coverage category -> words in a sentence that name that feature
+COVERAGE_TERMS = {
+    "gloss": re.compile(r"gloss", re.I),
+    "stroke diagram": re.compile(r"stroke", re.I),
+    "joining data": re.compile(r"joining", re.I),
+    "numerals": re.compile(r"numerals?", re.I),
+    "formation notes": re.compile(r"formation", re.I),
+    "founding passage": re.compile(r"copy lines?|founding passage", re.I),
+}
+
+
+def _script_names(sid: str) -> re.Pattern[str]:
+    names = {sid, sid.replace("-", " ")}
+    return re.compile(r"\b(?:" + "|".join(re.escape(n) for n in names) + r")\b", re.I)
+
+
+def stale_plan_claims(text: str) -> list[str]:
+    """Sentences claiming a script lacks a feature that `coverage.gaps` says it has."""
+    from hand_script import coverage
+
+    found: list[str] = []
+    sentences = [x for x in re.split(r"(?<=[.;:])\s+|\n+", text) if LACK_WORDS.search(x)]
+    for sid in scripts.available():
+        gaps = coverage.gaps(sid)
+        name = _script_names(sid)
+        for sentence in sentences:
+            if not name.search(sentence):
+                continue
+            for category, term in COVERAGE_TERMS.items():
+                if category not in gaps and term.search(sentence):
+                    found.append(f"{sid}: {category}: {sentence.strip()}")
+    return found
+
+
+def test_plan_does_not_claim_a_complete_feature_is_missing():
+    assert stale_plan_claims(PLAN_FILE.read_text(encoding="utf-8")) == []
+
+
+def test_stale_gloss_claim_is_detected():
+    stale = (
+        "Next slice (open): Greek, Hebrew, Latin, Old English and Persian copy lines "
+        "still lack word-for-word glosses."
+    )
+    claims = stale_plan_claims(stale)
+    assert any(c.startswith("greek: gloss") for c in claims)
+    assert any(c.startswith("old-english: gloss") for c in claims)
+
+
+def test_open_stroke_claim_for_an_incomplete_script_is_allowed():
+    assert stale_plan_claims("Phoenician has no stroke diagram; stroke order is not drawn.") == []
+    assert stale_plan_claims("Tifinagh stroke diagrams are not drawn.") == []
+
+
+def test_plan_names_every_incomplete_script_as_open():
+    from hand_script import coverage
+
+    text = PLAN_FILE.read_text(encoding="utf-8").lower()
+    for line in coverage.lines():
+        if ": complete" not in line:
+            sid = line[4 : line.index("**", 4)]
+            assert sid in text, sid
