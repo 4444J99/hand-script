@@ -58,6 +58,17 @@ the owner's "minutes or characters practiced" metric and the 10-minute daily min
 10. Ancient and historical scripts (issue #27): Phoenician (22 letters, each with its descent into Greek, Latin, Hebrew, Syriac and Arabic; Ahiram sarcophagus, KAI 1), Elder Futhark (24 runes in three ættir; Gallehus horn, Tune stone), Ogham (20 letters in four aicmí + forfeda; Eglwys Cymmyn and Castell Dwyran bilingual stones), Coptic (30 Sahidic letters + Bohairic ϧ; John 1:1, Horner) and Syriac Estrangela (22 letters; Genesis 1:1, John 1:1, Matthew 6:9, Peshitta). Every letter records its Unicode name. The printable family tree of the alphabet (`phoenician-family-tree.html`) is generated from the descent data. The five join the script catalog, study resources and look-alike registry (all 253 script pairs reviewed), and the sheets, weekly packet and daily rotation automatically.
 11. Latin hands (issue #29): `hands.json` with italic (chancery cursive), uncial, Carolingian minuscule, English secretary hand and modern cursive. Each has its pen angle, proportions and slant, and the ductus of every letter. `hand-script hands` and `hand-script hand-sheet` print the ruled exemplar sheets with guide lines, a nib ladder, slant and pen-angle guides, and a cited copy passage.
 
-Next slice (open): Greek, Hebrew, Latin, Old English and Persian copy lines still lack word-for-word glosses.
+12. Word-for-word glosses and cited editions for every copy line (issue #59): Greek, Hebrew, Latin, Old English and Persian, the last scripts that had none, now carry `edition` and `words` like the rest; `docs/COVERAGE.md` records all 28 alphabet files as having a cited founding passage and a gloss.
+13. Stroke-order diagrams, one cited standard per script where one exists: Greek, Latin, Cyrillic and Old English (issue #91), Hebrew, Arabic, Persian and Syriac (issue #92), the Hanzi (issue #94) and the 245 Kangxi entries (issue #112), Armenian, Georgian and Ethiopic (issue #109), Thai and Tibetan (issue #110), Elder Futhark, Ogham and Coptic (issue #111), Italian (issue #114). The remaining non-stroke gaps (Old English joining, Masnavi edition, Tifinagh case and numerals) closed in issue #96.
+14. Source audits for the scripts with no cited stroke order: Phoenician (issue #111), Cherokee (issue #113) and Tifinagh (issue #236, test in #241) are recorded in `docs/COVERAGE.md` "Left open, and why", and a test requires every incomplete script to be named there.
+15. Study resources (`hand-script resources`): one digital exemplar and one paper source for each of the 23 writing systems, now with each script's local printable sheets and `resources --check` (issue #238, PR #243).
+
+## What is still open
+
+- Stroke diagrams for Phoenician, Cherokee and Tifinagh: none can be drawn until a single cited stroke order is found (`docs/COVERAGE.md`, "Left open, and why"). Every other script is `complete` there.
+- Learner progress tooling beyond the log summary (issue #226: log streak and a printable progress card).
+- Owner steps before launch (`docs/LAUNCH.md`, README "The owner's steps"): the licence, a dated `CHANGELOG.md` section, tagging `v0.1.0`, publishing, and enabling GitHub Pages.
+
+`tests/test_plan.py` checks that this file does not say a script lacks a feature that `hand_script.coverage` reports as complete.
 
 Out of scope for now: translation workflow, audio, OCR/feedback on scans.
