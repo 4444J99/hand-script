@@ -12,6 +12,19 @@ from hand_script.scripts import ScriptCatalog, load_script_catalog
 
 EXPECTED_SCHEMA = "hand-script.study-resources/1"
 
+# Sheets every alphabet data file must have committed in `sheets/` (`<file>-<kind>.html`).
+REQUIRED_SHEET_KINDS = ("letters", "copy", "conventions", "key", "rubric")
+# Sheets that exist only for files with the matching data (forms table, joining, marks).
+OPTIONAL_SHEET_KINDS = ("forms", "joining", "marks")
+# Committed exemplar glyph sheets, keyed by catalog script id.
+GLYPH_SHEETS = {
+    "greek": "greek_alphabet.glyph.html",
+    "kanji": "kanji_radicals.glyph.html",
+    "arabic": "arabic_abjad.glyph.html",
+    "devanagari": "devanagari_abugida.glyph.html",
+}
+WORKBOOK_PAPERS = ("a4", "letter")
+
 
 class StudyResourceError(ValueError):
     """Raised when `study_resources.json` breaks a structural or reference invariant."""
@@ -184,3 +197,116 @@ def load_study_resources(
     else:
         raw_text = path.read_text(encoding="utf-8")
     return parse_study_resources(json.loads(raw_text), script_catalog=script_catalog)
+
+
+@dataclass(frozen=True)
+class LocalSheet:
+    """One local printable resource of a script: a committed sheet or a generated workbook."""
+
+    kind: str
+    file: str
+    path: str
+    generated: bool
+    exists: bool
+
+
+def default_sheets_dir() -> Path:
+    """Return `./sheets` when it exists, else the `sheets/` of the source checkout."""
+    cwd = Path("sheets")
+    if cwd.is_dir():
+        return cwd
+    return Path(__file__).resolve().parents[2] / "sheets"
+
+
+def alphabet_files(
+    registry: StudyResources, catalog: ScriptCatalog, files: list[str], script_id: str
+) -> tuple[str, ...]:
+    """Return the alphabet data files of a catalog script: its own id, plus its aliases."""
+    own = [f for f in files if f == script_id and script_id in catalog.by_id()]
+    via_alias = [f for f in files if registry.aliases.get(f) == script_id]
+    return tuple(sorted(set(own + via_alias)))
+
+
+def local_sheets(
+    script_id: str,
+    registry: StudyResources | None = None,
+    sheets_dir: Path | None = None,
+    catalog: ScriptCatalog | None = None,
+    files: list[str] | None = None,
+) -> tuple[LocalSheet, ...]:
+    """Return the local printable resources for a catalog script id or alias.
+
+    Each alphabet data file of the script contributes its letter sheet, copy lines,
+    numerals/punctuation/dates sheet, answer key and rubric, plus the forms, joining and
+    marks sheets where the file has them, and its generated workbooks (A4 and Letter).
+    A script with an exemplar glyph sheet lists it too. `exists` is checked against
+    `sheets_dir` for committed sheets; workbooks are generated on demand, so they are
+    listed with `generated=True` and `exists=False`.
+
+    Raises:
+        KeyError: If the id is neither a script nor an alias.
+    """
+    from hand_script import scripts as alphabet_scripts
+
+    reg = registry or load_study_resources()
+    cat = catalog or load_script_catalog()
+    base = sheets_dir if sheets_dir is not None else default_sheets_dir()
+    available = files if files is not None else alphabet_scripts.available()
+    sid = reg.for_script(script_id).script
+    out: list[LocalSheet] = []
+
+    def committed(kind: str, file: str, name: str) -> LocalSheet:
+        return LocalSheet(kind, file, f"sheets/{name}", False, (base / name).is_file())
+
+    for file in alphabet_files(reg, cat, available, sid):
+        for kind in REQUIRED_SHEET_KINDS:
+            out.append(committed(kind, file, f"{file}-{kind}.html"))
+        for kind in OPTIONAL_SHEET_KINDS:
+            name = f"{file}-{kind}.html"
+            if (base / name).is_file():
+                out.append(committed(kind, file, name))
+        for paper in WORKBOOK_PAPERS:
+            out.append(
+                LocalSheet(
+                    f"workbook-{paper}",
+                    file,
+                    f"workbooks/{file}-workbook-{paper}.html",
+                    True,
+                    False,
+                )
+            )
+    if sid in GLYPH_SHEETS:
+        out.append(committed("glyph", sid, GLYPH_SHEETS[sid]))
+    return tuple(out)
+
+
+def check_resources(
+    registry: StudyResources | None = None,
+    sheets_dir: Path | None = None,
+    catalog: ScriptCatalog | None = None,
+    files: list[str] | None = None,
+) -> tuple[str, ...]:
+    """Return every problem found in the pairings; an empty tuple means complete.
+
+    Checks that each catalog script has a digital and a paper pairing, that every
+    alphabet data file resolves to a catalog script, that each script has at least one
+    alphabet file, and that every committed sheet it lists exists.
+    """
+    from hand_script import scripts as alphabet_scripts
+
+    reg = registry or load_study_resources()
+    cat = catalog or load_script_catalog()
+    available = files if files is not None else alphabet_scripts.available()
+    problems = [f"script '{g}' has no digital and paper pairing" for g in reg.coverage_gaps(cat)]
+    known = set(cat.by_id())
+    for file in available:
+        if reg.aliases.get(file, file) not in known:
+            problems.append(f"alphabet file '{file}' maps to no catalog script")
+    for res in reg.resources:
+        if not alphabet_files(reg, cat, available, res.script):
+            problems.append(f"script '{res.script}' has no alphabet data file")
+            continue
+        for sheet in local_sheets(res.script, reg, sheets_dir, cat, available):
+            if not sheet.generated and not sheet.exists:
+                problems.append(f"script '{res.script}': missing {sheet.kind} sheet {sheet.path}")
+    return tuple(problems)

@@ -9,6 +9,7 @@ pull request that brought it in.
 
 ### Added
 
+- `hand-script resources` now lists each script's local printable sheets (letters, copy lines, conventions, answer key, rubric, forms/joining/marks where present, exemplar glyph sheet, and the generated A4/Letter workbooks) beside its digital exemplar and paper source, and `resources --check [--json] [--sheets-dir DIR]` exits nonzero unless every script is paired, every alphabet data file maps to a script and every committed sheet exists (#238).
 - `log import` without `--overwrite` now publishes atomically even where hard links are unavailable: the staged file is renamed into place with a non-replacing rename (`renameat2` `RENAME_NOREPLACE` on Linux, `renamex_np` `RENAME_EXCL` on macOS via `ctypes`, `os.rename` on Windows), so a reader never sees an empty or partial destination; the exclusive-create copy remains only where no such rename exists (#242).
 - `docs/COVERAGE.md` "Left open, and why" now records the Tifinagh stroke-order source audit (no per-letter order verified, none drawn), and `tests/test_coverage.py` fails when a script that `coverage.render_block()` lists as incomplete is not named there (#241).
 - `tools/publish_pages.py` (`--check` read-only preflight over `.github/workflows/pages.yml`,

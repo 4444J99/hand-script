@@ -1033,6 +1033,7 @@ at a time across every script. Look-alike letters are drilled where scripts meet
 # One digital exemplar and one paper source per script
 .venv/bin/hand-script resources                        # all 23 scripts
 .venv/bin/hand-script resources persian                # alphabet-file aliases resolve
+.venv/bin/hand-script resources --check                # every script paired, every sheet present
 
 # Look-alike letters across script pairs, and the printable "do not confuse" sheet
 .venv/bin/hand-script lookalikes greek cyrillic --risk high
@@ -1228,7 +1229,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `concept [ID]` | List concept groups, or show one concept grouped by script | `--json` |
 | `concept-sheet ID` | Render one concept across every script with each script's ruling | `-o/--output FILE` |
 | `conventions [ID]` | Numerals, punctuation and dates for an alphabet data file (all if omitted) | `--json` |
-| `resources [ID]` | Digital exemplar and paper source per script (aliases accepted) | `--json` |
+| `resources [ID]` | Digital exemplar, paper source and local printable sheets per script (aliases accepted); `--check` verifies every pairing and sheet | `--json`, `--check`, `--sheets-dir` |
 | `lookalikes [ID...]` | Cross-script look-alike letters among the scripts (all if none) | `--risk high\|medium\|low`, `--json` |
 | `do-not-confuse [ID...]` | Render the printable look-alike sheet (all scripts if none) | `-o/--output FILE` |
 | `hands [ID]` | List the Latin hands, or show one with pen angle, proportions and the ductus of every letter | `--json` |
