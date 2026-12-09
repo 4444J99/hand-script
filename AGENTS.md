@@ -18,6 +18,14 @@ The gate every change must pass (CI runs the same checks):
 .venv/bin/pytest
 ```
 
+One command runs the four gate commands above in order and stops at the first failure
+(`--glyphs` and `--browser` add the extra checks below, each skipping with a message when
+the fonts or a browser are missing):
+
+```bash
+.venv/bin/python tools/gate.py [--glyphs] [--browser]
+```
+
 If you touch fonts or glyph code, also run the glyph check (it needs the open-licence
 faces; see README, "Verification"):
 

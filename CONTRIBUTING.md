@@ -21,6 +21,14 @@ Every change must pass the same checks CI runs:
 .venv/bin/pytest
 ```
 
+One command runs the four gate commands above in order and stops at the first failure
+(`--glyphs` and `--browser` add the extra checks below, each skipping with a message when
+the fonts or a browser are missing):
+
+```bash
+.venv/bin/python tools/gate.py [--glyphs] [--browser]
+```
+
 `pytest` runs in parallel; use `.venv/bin/pytest -n 0` for one process or `--pdb`. If you
 touch fonts, glyph code, or the site's index, inline script or print CSS, AGENTS.md lists
 the extra checks to run.
