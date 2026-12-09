@@ -1366,7 +1366,10 @@ old file byte for byte to `<log>.<YYYYMMDDTHHMMSSZ>.bak` beside the log (a secon
 the same second gets `-2`; an existing backup is never replaced), then replaces the log
 atomically with its earlier lines, unchanged. `--dry-run` prints the sitting and the
 backup name and writes nothing; `--json` prints `{file, removed, backup, dry_run,
-remaining}`. An empty or missing log exits 1.
+remaining}`. An empty or missing log exits 1. A symlinked log is followed (the link stays, its
+target changes). `log add` and `log undo` share an advisory lock file `<log>.lock` where the
+platform has `fcntl`, and undo re-reads the log just before replacing it and changes nothing
+if it moved.
 
 ### Shell completion
 

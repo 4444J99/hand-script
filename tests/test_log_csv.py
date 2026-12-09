@@ -253,7 +253,7 @@ def test_import_never_replaces_a_destination_created_during_the_import(
     with pytest.raises(FileExistsError, match="--overwrite"):
         log.import_csv(source, destination)
     assert destination.read_text(encoding="utf-8") == "someone else's log\n"
-    assert sorted(p.name for p in tmp_path.iterdir()) == sorted(
+    assert sorted(p.name for p in tmp_path.iterdir() if p.suffix != ".lock") == sorted(
         ["backup.csv", "log.jsonl", "restored.jsonl"]
     )
 
@@ -271,7 +271,7 @@ def test_import_falls_back_to_exclusive_create_without_hard_links(
     monkeypatch.setattr(log.os, "link", no_links)
     assert log.import_csv(source, destination) == 2
     assert log.read(destination) == entries()
-    assert sorted(p.name for p in tmp_path.iterdir()) == sorted(
+    assert sorted(p.name for p in tmp_path.iterdir() if p.suffix != ".lock") == sorted(
         ["backup.csv", "log.jsonl", "restored.jsonl"]
     )
 

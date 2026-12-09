@@ -14,7 +14,8 @@ import sys
 import tempfile
 import unicodedata
 from collections import Counter, defaultdict
-from contextlib import suppress
+from collections.abc import Iterator
+from contextlib import contextmanager, suppress
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -123,10 +124,30 @@ def check_confused(value: str) -> str:
     return "/".join(parts)
 
 
+@contextmanager
+def _locked(path: Path) -> Iterator[None]:
+    """Hold an exclusive advisory lock on `<log>.lock` where `fcntl` exists (POSIX).
+
+    `append` and `undo` both take it, so an undo cannot drop a sitting added while it
+    works.  Elsewhere it does nothing; `undo` still re-reads the log before replacing it.
+    """
+    try:
+        import fcntl
+    except ImportError:
+        yield
+        return
+    with path.with_name(path.name + ".lock").open("a") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(handle, fcntl.LOCK_UN)
+
+
 def append(path: Path, entry: dict) -> None:
     """Append one entry as a JSON line, creating the parent directory if needed."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as f:
+    with _locked(path), path.open("a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 
@@ -425,6 +446,14 @@ def undo(
         LookupError: If the log holds no entries.
         ValueError: If `check` reports any problem; the message lists them.
     """
+    path = path.resolve()  # a symlinked log: work on its target, never replace the link
+    with _locked(path):
+        return _undo_locked(path, known_scripts, dry_run, now)
+
+
+def _undo_locked(
+    path: Path, known_scripts: set[str] | frozenset[str] | None, dry_run: bool, now: datetime | None
+) -> UndoResult:
     data = path.read_bytes()
     problems = check(path, known_scripts)
     if problems:
@@ -442,6 +471,8 @@ def undo(
     if dry_run:
         return UndoResult(entry, backup, remaining, False)
     backup = _write_backup(data, backup)
+    if path.read_bytes() != data:  # a writer without the lock got in: change nothing
+        raise ValueError(f"{path} changed while undoing; nothing was removed, try again")
     fd, temporary = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
     try:
         with os.fdopen(fd, "wb") as output:

@@ -103,6 +103,38 @@ class UndoTests(unittest.TestCase):
         self.assertTrue(Path(data["backup"]).read_bytes().endswith(b"\n"))
         self.assertEqual(len(self.path.read_text(encoding="utf-8").splitlines()), 1)
 
+    def test_symlinked_log_keeps_the_link_and_edits_the_target(self):
+        target = self.dir / "real.jsonl"
+        target.write_text(lines(("2026-12-01", 10), ("2026-12-02", 15)), encoding="utf-8")
+        link = self.dir / "link.jsonl"
+        try:
+            link.symlink_to(target)
+        except OSError:
+            self.skipTest("symlinks unavailable")
+        log.undo(link, now=NOW)
+        self.assertTrue(link.is_symlink())
+        self.assertEqual(target.read_text(encoding="utf-8"), lines(("2026-12-01", 10)))
+        self.assertEqual(
+            [p.name for p in self.dir.glob("*.bak")], ["real.jsonl.20261209T201530Z.bak"]
+        )
+
+    def test_append_during_undo_is_not_lost(self):
+        self.path.write_text(lines(("2026-12-01", 10), ("2026-12-02", 15)), encoding="utf-8")
+        real = log._write_backup
+
+        def racing(data, wanted):
+            out = real(data, wanted)
+            with self.path.open("a", encoding="utf-8") as f:  # writer that ignores the lock
+                f.write(lines(("2026-12-03", 99)))
+            return out
+
+        log._write_backup = racing
+        self.addCleanup(setattr, log, "_write_backup", real)
+        with self.assertRaises(ValueError):
+            log.undo(self.path, now=NOW)
+        self.assertIn('"minutes": 99', self.path.read_text(encoding="utf-8"))
+        self.assertEqual(len(self.path.read_text(encoding="utf-8").splitlines()), 3)
+
     def test_missing_final_newline_and_blank_lines(self):
         first = lines(("2026-12-01", 10))
         last = lines(("2026-12-02", 15)).rstrip("\n")
