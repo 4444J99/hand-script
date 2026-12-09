@@ -31,6 +31,8 @@ LINE_GAP_MM = 2.2  # the 4px margin above and below each `.ruling-wrap`
 _PAPER_CSS = """
 .paper-lines { margin: 0; }
 .paper-line { break-inside: avoid; }
+/* the page may be right-to-left; the drawn ruling and its cue keep their own geometry */
+svg.ruling { direction: ltr; }
 """
 
 
