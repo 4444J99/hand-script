@@ -78,6 +78,12 @@ def test_right_to_left_scripts_get_a_right_to_left_page() -> None:
     assert 'text-anchor="end"' in svg and "RTL" in svg  # the cue sits at the right edge
 
 
+def test_page_direction_does_not_flip_the_ruling_cue() -> None:
+    page = blank_paper.render_paper(FIRST_OF["abjad-rtl"], lines=1)
+    assert 'dir="rtl"' in page
+    assert re.search(r"svg\.ruling\s*\{\s*direction:\s*ltr;", page)
+
+
 def test_lines_option_and_capacity() -> None:
     sid = FIRST_OF["four-line"]
     assert len(_svgs(blank_paper.render_paper(sid, lines=5))) == 5
