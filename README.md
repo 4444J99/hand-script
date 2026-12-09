@@ -1302,6 +1302,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `log export` | Export the selected append-only JSONL log as deterministic CSV | Use `log --file PATH` before `export`; `-o/--output FILE` (default stdout) |
 | `log import CSV` | Validate and atomically import a CSV backup into a new JSONL log | `-o/--output FILE` (required), `--overwrite` to replace an existing destination |
 | `log merge A B` | Join two JSONL logs (for example from two machines) into a new one, ordered by date, identical records dropped | `-o/--output FILE` (required), `--overwrite` to replace an existing destination |
+| `log undo` | Remove the last sitting after printing it, first writing the old file byte for byte to `<log>.<UTC timestamp>.bak` beside it; refuses a damaged log (see `log check`), exit 1 on an empty or missing log | `--file PATH`, `--dry-run`, `--json` |
 | `log check` | Read-only check of a log: malformed lines, unknown script IDs, impossible and out-of-order dates; exit 1 if any | `--file PATH` (before or after `check`), `--json` |
 | `completion bash\|zsh\|fish` | Print a tab-completion script for the shell to stdout (installs nothing; see "Shell completion" below) | none |
 
@@ -1357,6 +1358,15 @@ that is not JSON or fails entry validation (an impossible date such as `2026-02-
 included), a script ID that is not one of the alphabet or typology IDs, and a date earlier
 than a date already seen above it. It exits 1 if it found any, 0 if none, 2 if the file
 cannot be read; `--json` prints `{file, ok, problems: [{line, reason}], schema}`.
+
+`hand-script log undo` removes the most recent sitting (the last non-blank line) when a
+typo in `log add` has spoiled the totals. It runs the `log check` rules first and refuses a
+damaged log without touching it. Otherwise it prints the sitting it removes, writes the
+old file byte for byte to `<log>.<YYYYMMDDTHHMMSSZ>.bak` beside the log (a second backup in
+the same second gets `-2`; an existing backup is never replaced), then replaces the log
+atomically with its earlier lines, unchanged. `--dry-run` prints the sitting and the
+backup name and writes nothing; `--json` prints `{file, removed, backup, dry_run,
+remaining}`. An empty or missing log exits 1.
 
 ### Shell completion
 

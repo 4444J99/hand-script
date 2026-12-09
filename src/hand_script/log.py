@@ -16,7 +16,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from contextlib import suppress
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -393,6 +393,87 @@ def merge(first: Path, second: Path, destination: Path, *, overwrite: bool = Fal
     )  # stable: first, then second
     _write_jsonl(merged, destination, overwrite=overwrite)
     return MergeResult(len(left), len(kept_right), duplicates)
+
+
+@dataclass(frozen=True)
+class UndoResult:
+    """What `undo` removed (or would remove), the backup path and the entries left."""
+
+    entry: dict
+    backup: Path
+    remaining: int
+    written: bool
+
+
+def undo(
+    path: Path,
+    known_scripts: set[str] | frozenset[str] | None = None,
+    *,
+    dry_run: bool = False,
+    now: datetime | None = None,
+) -> UndoResult:
+    """Remove the last sitting from a JSONL log, after backing up the old bytes.
+
+    The log is first checked with `check`; a damaged log is refused, so a bad line is
+    never silently shifted or lost.  The old file is copied byte for byte to
+    `<name>.<UTC timestamp>.bak` beside it (never replacing an existing backup), then the
+    log is replaced atomically by its earlier lines, byte for byte.  With `dry_run`
+    nothing is written.
+
+    Raises:
+        FileNotFoundError: If `path` does not exist.
+        LookupError: If the log holds no entries.
+        ValueError: If `check` reports any problem; the message lists them.
+    """
+    data = path.read_bytes()
+    problems = check(path, known_scripts)
+    if problems:
+        listed = "; ".join(f"line {p.line}: {p.reason}" for p in problems)
+        raise ValueError(f"{path} is damaged ({len(problems)} problem(s): {listed})")
+    lines = data.splitlines(keepends=True)
+    last = max((i for i, raw in enumerate(lines) if raw.strip()), default=None)
+    if last is None:
+        raise LookupError(f"{path} has no entries to undo")
+    entry = _validate(json.loads(lines[last].decode("utf-8")), path, last + 1)
+    kept = b"".join(lines[:last])
+    remaining = sum(1 for raw in lines[:last] if raw.strip())
+    stamp = (now or datetime.now(UTC)).astimezone(UTC).strftime("%Y%m%dT%H%M%SZ")
+    backup = path.with_name(f"{path.name}.{stamp}.bak")
+    if dry_run:
+        return UndoResult(entry, backup, remaining, False)
+    backup = _write_backup(data, backup)
+    fd, temporary = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as output:
+            output.write(kept)
+            output.flush()
+            os.fsync(output.fileno())
+        os.replace(temporary, path)
+    finally:
+        with suppress(FileNotFoundError):
+            os.unlink(temporary)
+    return UndoResult(entry, backup, remaining, True)
+
+
+def _write_backup(data: bytes, wanted: Path) -> Path:
+    """Write `data` to `wanted`, or to `wanted` with `-2`, `-3`... before `.bak` if taken."""
+    for n in itertools.count(1):
+        target = wanted if n == 1 else wanted.with_name(f"{wanted.stem}-{n}{wanted.suffix}")
+        fd, temporary = tempfile.mkstemp(prefix=f".{wanted.name}.", dir=wanted.parent)
+        try:
+            with os.fdopen(fd, "wb") as output:
+                output.write(data)
+                output.flush()
+                os.fsync(output.fileno())
+            try:
+                _publish_no_clobber(Path(temporary), target)
+            except FileExistsError:
+                continue
+            return target
+        finally:
+            with suppress(FileNotFoundError):
+                os.unlink(temporary)
+    raise AssertionError("unreachable")
 
 
 @dataclass(frozen=True)
