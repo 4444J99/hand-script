@@ -13,7 +13,7 @@ by `tests/test_launch.py`.
 until the numbers here are updated.
 
 <!-- site-facts:begin -->
-- 521 pages, plus `index.html`, in one flat folder.
+- 549 pages, plus `index.html`, in one flat folder.
 - 28 scripts, each with a printable contents page (`contents-<id>.html`).
 - 56 workbooks: one A4 and one US Letter for each of the 28 scripts.
 - 23 exemplar glyph sheets, one for each writing system in `scripts.json`.
