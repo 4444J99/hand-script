@@ -15,7 +15,7 @@ from pathlib import Path
 
 from hand_script import paper
 
-from . import assess, log, scripts
+from . import assess, log, review, scripts
 
 STALE_DAYS = 14  # a script not written in this many days is flagged
 FOCUS_SCRIPTS = 2  # scripts in the suggested week: the conservative concurrency cap
@@ -73,6 +73,13 @@ class Report:
     plan_minutes: int
     paper: str = paper.DEFAULT
     assessments: tuple[assess.Assessment, ...] = ()
+    # The practice card: streak rhythm and today's next review items, computed
+    # from the log alone and printed on every report page.
+    practised_last_7: int = 0
+    practised_last_28: int = 0
+    days_since_last_entry: int | None = None
+    last_entry: date | None = None
+    review_items: tuple[review.Item, ...] = ()
 
 
 def pages_for(characters: int, lines: int, paper_id: str = paper.DEFAULT) -> float:
@@ -115,6 +122,7 @@ def build_report(
     paper.get(paper_id)
     entries = [e for e in entries if date.fromisoformat(e["date"]) <= as_of]
     summary = log.summarize(entries, as_of)
+    streak = log.streak_report(entries, as_of)
     known = list(scripts.available() if known_scripts is None else known_scripts)
 
     names = sorted(set(known) | {e["script"] for e in entries})
@@ -195,6 +203,11 @@ def build_report(
         plan_minutes=sum(d.minutes for d in plan),
         paper=paper_id,
         assessments=tuple(scored.values()),
+        practised_last_7=streak["practised_last_7"],
+        practised_last_28=streak["practised_last_28"],
+        days_since_last_entry=streak["days_since_last_entry"],
+        last_entry=(date.fromisoformat(streak["last_entry"]) if streak["last_entry"] else None),
+        review_items=tuple(review.build_day(as_of).items),
     )
 
 
@@ -241,6 +254,21 @@ def format_report(r: Report) -> str:
     out.append(f"suggested next week ({r.plan_minutes} min):")
     for d in r.plan:
         out.append(f"  {d.day.strftime('%a %Y-%m-%d')}  {d.script}  {d.minutes} min  {d.activity}")
+    out.append("")
+    out.append("practice card:")
+    out.append(
+        f"  streak: current {r.current_streak}, longest {r.longest_streak}; "
+        f"practised {r.practised_last_7} of the last 7 days, "
+        f"{r.practised_last_28} of the last 28 days"
+    )
+    if r.last_entry is None:
+        out.append("  no entries yet")
+    else:
+        when = "today" if r.days_since_last_entry == 0 else f"{r.days_since_last_entry} days ago"
+        out.append(f"  last entry {r.last_entry.isoformat()} ({when})")
+    out.append(f"  next review ({len(r.review_items)} items):")
+    for it in r.review_items:
+        out.append(f"    {it.kind} · {it.script}: {it.prompt}")
     return "\n".join(out)
 
 
@@ -263,6 +291,11 @@ tr.stale td { color: #8a2b2b; }
 td.weak { color: #8a2b2b; font-weight: bold; }
 .bar { height: 2.5mm; background: #47a; break-inside: avoid; }
 .box { display: inline-block; width: 4mm; height: 4mm; border: 0.3mm solid #555; }
+.card { border: 0.4mm solid #222; padding: 3mm; margin: 2mm 0; break-inside: avoid;
+        page-break-inside: avoid; }
+.card p { margin: 1mm 0; }
+table.review td, table.review th { font-size: 8.5pt; padding: 0.6mm 1.5mm; }
+table.review th { background: #f5f5f5; }
 """
 _CSS = paper.page_css(_CSS)
 
@@ -350,6 +383,31 @@ def render_report(r: Report) -> str:
         "<code>hand-script log add SCRIPT --minutes N</code>.</div>"
         "<table><thead><tr><th>day</th><th>script</th><th class=num>min</th>"
         f"<th>activity</th><th>done</th></tr></thead><tbody>{plan_rows}</tbody></table>"
+    )
+    if r.last_entry is None:
+        last_text = "no entries yet"
+    else:
+        when = "today" if r.days_since_last_entry == 0 else f"{r.days_since_last_entry} days ago"
+        last_text = f"{escape(r.last_entry.isoformat())} ({when})"
+    item_rows = "".join(
+        f"<tr><td>{escape(it.kind)}</td><td>{escape(it.script)}</td>"
+        f"<td>{review._prompt_html(it)}</td><td class='a'>{review._glyph(it.answer, it)}</td></tr>"
+        for it in r.review_items
+    )
+    body += (
+        f"<h2>Practice card</h2>"
+        '<div class="card">'
+        f"<p><b>streak:</b> current {r.current_streak} d, longest {r.longest_streak} d</p>"
+        f"<p><b>practised:</b> {r.practised_last_7} of the last 7 days, "
+        f"{r.practised_last_28} of the last 28 days</p>"
+        f"<p><b>last entry:</b> {last_text}</p>"
+        "</div>"
+        f"<h2>Next review ({len(r.review_items)} items)</h2>"
+        "<p>Write each prompt from memory in its script, then check the answer. "
+        "Drawn from the date alone, so the same date always gives the same items.</p>"
+        '<table class="review"><thead><tr><th>kind</th><th>script</th>'
+        "<th>write from memory</th><th>answer</th></tr></thead><tbody>"
+        f"{item_rows}</tbody></table>"
     )
     page = (
         "<!doctype html>\n"

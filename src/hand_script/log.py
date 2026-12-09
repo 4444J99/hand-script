@@ -658,3 +658,41 @@ def format_summary(s: dict) -> str:
             f"{v['lines']} lines, {v['days']} days"
         )
     return "\n".join(out)
+
+
+def streak_report(entries: list[dict], as_of: date) -> dict[str, Any]:
+    """Current and longest streak, days practised in the last 7 and 28, and the
+    gap since the last entry on or before `as_of`, with the same date rules as `summarize`: every
+    entry counts, and the current streak counts back from `as_of`, or from
+    yesterday when `as_of` itself is not logged."""
+    summary = summarize(entries, as_of)
+    days = sorted({date.fromisoformat(e["date"]) for e in entries})
+    up_to = [d for d in days if d <= as_of]
+    last = up_to[-1] if up_to else None
+    return {
+        "current_streak": summary["current_streak"],
+        "longest_streak": summary["longest_streak"],
+        "practised_last_7": sum(1 for d in days if as_of - timedelta(days=6) <= d <= as_of),
+        "practised_last_28": sum(1 for d in days if as_of - timedelta(days=27) <= d <= as_of),
+        "last_entry": last.isoformat() if last else None,
+        "days_since_last_entry": (as_of - last).days if last is not None else None,
+    }
+
+
+def format_streak(figures: dict[str, Any], as_of: date) -> str:
+    """Render `streak_report` figures as the text the CLI prints."""
+    lines = [
+        f"streak: current {figures['current_streak']}, longest {figures['longest_streak']}",
+        (
+            f"practised {figures['practised_last_7']} of the last 7 days, "
+            f"{figures['practised_last_28']} of the last 28"
+        ),
+    ]
+    last = figures["last_entry"]
+    if last is None:
+        lines.append("no entries yet")
+    else:
+        gap = figures["days_since_last_entry"]
+        when = "today" if gap == 0 else f"{gap} days ago"
+        lines.append(f"last entry {last} ({when})")
+    return "\n".join(lines)
