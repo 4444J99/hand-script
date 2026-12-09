@@ -193,6 +193,7 @@ REGISTRY_ARGUMENTS: dict[tuple[tuple[str, ...], str], tuple[str, tuple[str, ...]
     (("lookalikes",), "script_ids"): ("catalog-scripts", ()),
     (("do-not-confuse",), "script_ids"): ("catalog-scripts", ()),
     (("compare",), "script_ids"): ("catalog-scripts", ()),
+    (("paper",), "script"): ("catalog-scripts", ()),
 }
 
 
