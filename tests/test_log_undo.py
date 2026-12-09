@@ -91,6 +91,7 @@ class UndoTests(unittest.TestCase):
         self.assertIn("would remove greek 15 min on 2026-12-02", out)
         self.assertEqual(self.path.read_text(encoding="utf-8"), old)
         self.assertEqual(self.backups(), [])
+        self.assertEqual(sorted(p.name for p in self.dir.iterdir()), ["practice.jsonl"])
 
     def test_cli_json(self):
         self.path.write_text(lines(("2026-12-01", 10), ("2026-12-02", 15)), encoding="utf-8")

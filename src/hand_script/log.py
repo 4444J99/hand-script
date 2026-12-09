@@ -447,6 +447,8 @@ def undo(
         ValueError: If `check` reports any problem; the message lists them.
     """
     path = path.resolve()  # a symlinked log: work on its target, never replace the link
+    if dry_run:  # writes nothing, not even the lock file
+        return _undo_locked(path, known_scripts, dry_run, now)
     with _locked(path):
         return _undo_locked(path, known_scripts, dry_run, now)
 
