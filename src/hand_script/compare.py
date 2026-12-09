@@ -86,6 +86,22 @@ class Comparison:
     bridges: tuple[ConceptBridge, ...]
 
 
+def resolve_script_id(raw: str, catalog: ScriptCatalog | None = None) -> str:
+    """Map a catalog id, an alphabet-file id or a study-resources alias (any case) to a catalog id.
+
+    Raises:
+        KeyError: If the id names no script.
+    """
+    cat = catalog or load_script_catalog()
+    known = {s.id for s in cat.scripts}
+    aliases = dict(load_study_resources(script_catalog=cat).aliases)
+    key = raw.strip().lower()
+    sid = key if key in known else PRACTICE_TO_CATALOG.get(key, aliases.get(key, key))
+    if sid not in known:
+        raise KeyError(f"unknown script '{raw}' (known: {', '.join(sorted(known))})")
+    return sid
+
+
 def normalize_script_ids(
     script_ids: list[str] | tuple[str, ...], catalog: ScriptCatalog | None = None
 ) -> list[str]:
@@ -99,14 +115,9 @@ def normalize_script_ids(
         ValueError: If fewer than two distinct scripts remain.
     """
     cat = catalog or load_script_catalog()
-    known = {s.id for s in cat.scripts}
-    aliases = dict(load_study_resources(script_catalog=cat).aliases)
     out: list[str] = []
     for raw in script_ids:
-        key = raw.strip().lower()
-        sid = key if key in known else PRACTICE_TO_CATALOG.get(key, aliases.get(key, key))
-        if sid not in known:
-            raise KeyError(f"unknown script '{raw}' (known: {', '.join(sorted(known))})")
+        sid = resolve_script_id(raw, cat)
         if sid not in out:
             out.append(sid)
     if len(out) < 2:

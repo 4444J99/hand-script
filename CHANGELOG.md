@@ -8,6 +8,7 @@ pull request that brought it in.
 ## [Unreleased]
 
 ### Added
+- `hand-script paper SCRIPT [--lines N] [--paper a4|letter] [-o FILE]` (`src/hand_script/blank_paper.py`) writes one byte-deterministic page of blank ruled paper in the ruling geometry `scripts.json` records for the script (`four-line`, `abjad-rtl`, `head-line`, `square-grid`), for all 23 writing systems, with no model text and a right-to-left page for `abjad-rtl`; it passes `paper.audit` at A4 and US Letter and exits 2 on an unknown script or a line count that does not fit one page; `compare.resolve_script_id` is the shared id lookup (#264).
 - `hand-script log streak` prints the current and longest run of consecutive practice days, the days practised in the last 7 and 28, and the gap since the last entry, computed from the existing log with the same date rules as `log summary`; `--json` emits the same figures sorted and keyed (`log.py.streak_report`, `log.format_streak`) (#253).
 - `hand-script report` now prints and renders a practice card: the streak figures, the last entry and its gap, plus today's next review items drawn from `review`; tests cover an empty log, one day, a gap, a run across a month boundary, a run across a DST boundary, duplicate same-day entries, `--json` schema and byte-determinism of the card (`tests/test_log_streak.py`) (#253).
 

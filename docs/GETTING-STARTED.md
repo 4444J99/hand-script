@@ -76,6 +76,7 @@ self-assessment rubric first.
 .venv/bin/hand-script sheets greek --out sheets
 .venv/bin/hand-script rubric greek --out sheets
 .venv/bin/hand-script plan --start 2026-12-07 -o reports/plan.html
+.venv/bin/hand-script paper greek -o reports/paper-greek.html
 .venv/bin/hand-script site --out site --fonts
 ```
 
@@ -86,6 +87,10 @@ self-assessment rubric first.
   letters a third at a time, week 4 copies passages, day 7 of each week is a checkpoint.
   Print the wall chart and pin it up. See
   [12-week study plan](../README.md#12-week-study-plan).
+- `paper` writes one page of blank ruled paper in the script's own ruling geometry
+  (`--lines N` for fewer lines, `--paper letter`), with no model text: use it for a
+  diary line or a word from your log. See
+  [Blank ruled paper](../README.md#blank-ruled-paper).
 - `site` puts every sheet in `site/` with a searchable `index.html`; `--fonts` copies
   the faces from step 2 into it. Open `site/index.html`. See
   [Static site of every sheet](../README.md#static-site-of-every-sheet).

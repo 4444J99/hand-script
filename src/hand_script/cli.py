@@ -14,6 +14,7 @@ from typing import Any
 from hand_script import (
     __version__,
     assess,
+    blank_paper,
     completion,
     confusables,
     conventions,
@@ -909,6 +910,23 @@ def cmd_compare(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_paper(args: argparse.Namespace) -> int:
+    """Write one page of blank ruled paper in a script's ruling geometry."""
+    try:
+        page = blank_paper.render_paper(args.script, lines=args.lines, paper_id=args.paper)
+    except (KeyError, ValueError) as exc:
+        print(
+            f"hand-script paper: {exc.args[0] if isinstance(exc, KeyError) else exc}",
+            file=sys.stderr,
+        )
+        return 2
+    spec = blank_paper.resolve(args.script)
+    out = args.output or Path(f"paper-{spec.id}-{args.paper}.html")
+    _write_output(_sheet(page, args), out)
+    print(out)
+    return 0
+
+
 def cmd_next(args: argparse.Namespace) -> int:
     """Print what to start, review and drill today; optionally write it as one page."""
     log_path = _log_path(args)
@@ -1609,6 +1627,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_cpr.add_argument("--json", action="store_true", help="Emit JSON output")
     _add_paper(p_cpr)
     p_cpr.set_defaults(fn=cmd_compare)
+    p_pap = sub.add_parser(
+        "paper", help="write one page of blank ruled paper in a script's ruling geometry"
+    )
+    p_pap.add_argument("script", help="script id (catalog id, alphabet-file id or alias)")
+    p_pap.add_argument(
+        "--lines", type=int, default=None, help="ruled lines on the page (default: a full page)"
+    )
+    p_pap.add_argument("-o", "--output", type=Path, default=None, help="output HTML path")
+    _add_paper(p_pap)
+    p_pap.set_defaults(fn=cmd_paper)
     p_cmp = sub.add_parser(
         "completion", help="print a shell completion script for bash, zsh or fish"
     )
