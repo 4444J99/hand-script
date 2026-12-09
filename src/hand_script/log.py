@@ -662,12 +662,13 @@ def format_summary(s: dict) -> str:
 
 def streak_report(entries: list[dict], as_of: date) -> dict[str, Any]:
     """Current and longest streak, days practised in the last 7 and 28, and the
-    gap since the last entry, with the same date rules as `summarize`: every
+    gap since the last entry on or before `as_of`, with the same date rules as `summarize`: every
     entry counts, and the current streak counts back from `as_of`, or from
     yesterday when `as_of` itself is not logged."""
     summary = summarize(entries, as_of)
     days = sorted({date.fromisoformat(e["date"]) for e in entries})
-    last = days[-1] if days else None
+    up_to = [d for d in days if d <= as_of]
+    last = up_to[-1] if up_to else None
     return {
         "current_streak": summary["current_streak"],
         "longest_streak": summary["longest_streak"],

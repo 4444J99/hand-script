@@ -210,6 +210,15 @@ class StreakTests(unittest.TestCase):
         self.assertIn("font-style:italic", html)
         self.assertIn("<bdi", html)
 
+    def test_last_entry_ignores_entries_after_as_of(self):
+        entries = [e(D(2026, 11, 10)), e(D(2026, 12, 2))]
+        figures = log.streak_report(entries, D(2026, 11, 30))
+        self.assertEqual(figures["last_entry"], "2026-11-10")
+        self.assertEqual(figures["days_since_last_entry"], 20)
+        none = log.streak_report([e(D(2026, 12, 2))], D(2026, 11, 30))
+        self.assertIsNone(none["last_entry"])
+        self.assertIsNone(none["days_since_last_entry"])
+
 
 if __name__ == "__main__":
     unittest.main()
