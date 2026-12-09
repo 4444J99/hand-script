@@ -15,6 +15,7 @@ from hand_script import (
     __version__,
     assess,
     blank_paper,
+    cards,
     completion,
     confusables,
     conventions,
@@ -927,6 +928,19 @@ def cmd_paper(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_cards(args: argparse.Namespace) -> int:
+    """Write printable letter flashcards (fronts and backs alternating) for one script."""
+    try:
+        page = cards.render_cards(args.script)
+    except KeyError as exc:
+        print(f"hand-script cards: {exc.args[0]}", file=sys.stderr)
+        return 2
+    out = args.output or Path(f"cards-{args.script}-{args.paper}.html")
+    _write_output(_sheet(page, args), out)
+    print(out)
+    return 0
+
+
 def cmd_next(args: argparse.Namespace) -> int:
     """Print what to start, review and drill today; optionally write it as one page."""
     log_path = _log_path(args)
@@ -1637,6 +1651,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_pap.add_argument("-o", "--output", type=Path, default=None, help="output HTML path")
     _add_paper(p_pap)
     p_pap.set_defaults(fn=cmd_paper)
+    p_crd = sub.add_parser(
+        "cards", help="write printable letter flashcards (front: letter, back: name and sound)"
+    )
+    p_crd.add_argument("script", help="alphabet data file id, e.g. greek or hebrew")
+    p_crd.add_argument("-o", "--output", type=Path, default=None, help="output HTML path")
+    _add_paper(p_crd)
+    p_crd.set_defaults(fn=cmd_cards)
     p_cmp = sub.add_parser(
         "completion", help="print a shell completion script for bash, zsh or fish"
     )
