@@ -168,6 +168,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
   - `translate.py`: Gloss-it-yourself translation sheets, three A4 pages per glossed copy line: the passage word by word over blank gloss lines; the same with a first-letter hint per gloss word, an alphabetical vocabulary box and the transliteration; and the full interlinear gloss with translation, source, cited edition and the file's transliteration standard as the answer key.
   - `transliterate.py`: Transliteration both ways (`hand-script transliterate`): one cited romanisation standard per script, four engines (letter table with each standard's context rules, abugida, Hangul RR transliteration, and reading-plus-meaning for pinyin, RTGS and Wylie), graded drills from the founding-text word lists by the plan's letter groups, whole-passage drills that round-trip, and an answer key on its own pages.
   - `blank_paper.py`: Blank ruled guide paper (`hand-script paper`): one page of empty lines in the script's ruling geometry, drawn by `practice.render_ruling_svg`, with the lines per page worked out from the paper size.
+  - `cards.py`: Printable letter flashcards (`hand-script cards`): front the letter, back its name, transliteration, sound and formation note from the alphabet data file; 8 cards a page, fronts and backs alternating, back columns mirrored for a duplex print.
   - `vocabulary.py`: Per-script vocabulary from the founding-text passages (`hand-script vocab`): every distinct glossed word of the file's `copy_lines` (forms compared after Unicode NFC and full case folding), its gloss(es), its root where `lexical_network.json` links the same form to a `root` node by a `cognate` edge (or to a base by `word_formation`), and each passage line it occurs in. It renders a printable word list and a fold-over self-test, and supplies the packet's word-recall drill.
   - `reading.py`: Reading passages (`hand-script reading`): loads and checks `reading_passages.json` (every word in the word list or flagged new, and the flags exact; the words spelling the passage; characters beyond the file's inventory only inside new words; no passage repeating a copy line), grades each script's passages by the study plan's stages, and renders the reading sheet (`<id>-reading.html`).
   - `daily.py`: Daily copy-and-translate page, deterministic from the date: one founding-text passage in one script (rotating through every alphabet data file), ruled copy lines, three recall prompts from 1, 3 and 7 days earlier, and a fold-under answer side with the transliteration, gloss and recall answers.
@@ -1075,6 +1076,22 @@ byte-deterministic and passes `paper.audit` at both papers.
 .venv/bin/hand-script paper devanagari --lines 8 --paper letter
 ```
 
+### Letter flashcards
+
+`hand-script cards SCRIPT [--paper a4|letter] [-o FILE]` writes cut-out flashcards from an
+alphabet data file's letter table (all 28 files): the front is the letter (capital and
+small form where the script has both), the back its name, transliteration, sound and
+formation note as the file records them, so nothing new needs citing. A page holds 8
+cards (2 columns, 4 rows); fronts and backs alternate page by page. Print duplex, flipping
+on the long edge: the back columns are mirrored so each back sits behind its front. A
+right-to-left script (Arabic, Hebrew, Persian, Phoenician, Syriac) fills each front row
+from the right. The pages are byte-deterministic and pass `paper.audit` at both papers.
+
+```bash
+.venv/bin/hand-script cards hebrew -o cards-hebrew.html
+.venv/bin/hand-script cards greek --paper letter
+```
+
 ## Quickstart
 
 Handed a wheel instead of a checkout? Follow
@@ -1260,6 +1277,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `do-not-confuse [ID...]` | Render the printable look-alike sheet (all scripts if none) | `-o/--output FILE` |
 | `compare ID ID...` | Compare two or more scripts side by side (catalog or alphabet-file IDs): typology, ruling, interference warnings, every look-alike pair and the concept clusters that link them; text on stdout, or the printable sheet with ruled trace cells for each look-alike | `--out/-o FILE`, `--paper a4\|letter`, `--json` |
 | `paper ID` | Write one page of blank ruled paper in the script's ruling geometry (`four-line`, `abjad-rtl`, `head-line` or `square-grid`, from `scripts.json`), no model text; a right-to-left script gets a right-to-left page; exit 2 on an unknown script or a line count that does not fit one page | `--lines N` (default: a full page), `-o/--output FILE` (default `paper-ID-PAPER.html`), `--paper a4\|letter` |
+| `cards ID` | Write printable letter flashcards for an alphabet data file: front the letter, back its name, transliteration, sound and formation; 8 per page, fronts and backs alternating with mirrored back columns for a duplex print; exit 2 on an unknown script | `-o/--output FILE` (default `cards-ID-PAPER.html`), `--paper a4\|letter` |
 | `hands [ID]` | List the Latin hands, or show one with pen angle, proportions and the ductus of every letter | `--json` |
 | `hand-sheet ID\|all` | Write the ruled exemplar sheet(s) for a Latin hand, drawn to its proportions | `--out DIR` (default `sheets`), `--rows N` (default 6; paginated as needed) |
 | `rubric ID\|all` | Write the self-assessment rubric(s): criteria, levels, drawn good and poor examples, score boxes and a tally | `--out DIR` (default `sheets`), `--paper a4\|letter` |
