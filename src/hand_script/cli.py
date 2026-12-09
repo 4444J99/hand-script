@@ -369,6 +369,32 @@ def cmd_log_check(args: argparse.Namespace) -> int:
     return 1 if problems else 0
 
 
+def _streak_log_path(args: argparse.Namespace) -> Path:
+    return Path(args.log or os.environ.get("HAND_SCRIPT_LOG") or log.DEFAULT_PATH)
+
+
+def cmd_log_streak(args: argparse.Namespace) -> int:
+    """Print the current and longest streak, days practised in the last 7 and 28,
+    and the gap since the last entry, with the same date rules as `log summary`."""
+    as_of = date.fromisoformat(args.date) if args.date else date.today()
+    path = _streak_log_path(args)
+    try:
+        entries = log.read(path)
+    except OSError as e:
+        where = e.filename if e.filename is not None else path
+        print(f"error: cannot read {where}: {e.strerror or e}", file=sys.stderr)
+        return 2
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    figures = log.streak_report(entries, as_of)
+    if args.json:
+        print(_json_text({**figures, "as_of": as_of.isoformat(), "log": str(path)}))
+    else:
+        print(log.format_streak(figures, as_of))
+    return 0
+
+
 def cmd_packet(args: argparse.Namespace) -> int:
     """Write one weekly packet HTML file per script into `args.out`."""
     ids = scripts.available() if args.script == "all" else [args.script]
@@ -1439,6 +1465,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     ck.add_argument("--json", action="store_true", help="Emit JSON output")
     ck.set_defaults(fn=cmd_log_check)
+    sk = ls.add_parser(
+        "streak",
+        help=(
+            "current and longest streak, days practised in the last 7 and 28, "
+            "gap since the last entry"
+        ),
+    )
+    sk.add_argument("--log", help="log path (default data/practice-log.jsonl or $HAND_SCRIPT_LOG)")
+    sk.add_argument("--date", help="count streaks as of this day, YYYY-MM-DD (default today)")
+    sk.add_argument("--json", action="store_true", help="Emit JSON output")
+    sk.set_defaults(fn=cmd_log_streak)
 
     # Cross-script layer: concepts, founding texts, resources, look-alikes.
     p_con = sub.add_parser("concept", help="list concept groups, or one concept in every script")

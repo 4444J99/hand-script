@@ -973,7 +973,9 @@ automatically. An optional `forms` table (`{"title", "edition", "sections":
 [{"title", "items": [{"form", "name", "sound"}]}]}`) adds a forms sheet and the
 packet's forms recall drill. Note the two log tools differ by design: `log add` / `log summary`
 is the append-only sitting log above, while `check-log` validates a JSONL log in
-the Notebook Practice Protocol format (`notebook.py`).
+the Notebook Practice Protocol format (`notebook.py`). `log streak` reports the
+rhythm of the log: the current and longest run of consecutive practice days, the
+days practised in the last 7 and 28, and the gap since the last entry.
 
 ## 12-week study plan
 
@@ -1249,7 +1251,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `glyphs` | Check every glyph on every page, at A4 and US Letter, against the registered faces of its font stack | `--json`, `--write [PATH]` (default `docs/GLYPHS.md`); exit 1 if any is undrawable |
 | `fonts` | List the registered faces with version and licence; fetch them; check their recorded coverage | `--json`, `--fetch`, `--coverage` (exit 1 if it differs), `--write`, `--font-dir DIR` |
 | `marks [ID\|all]` | Every combining mark on every base it can take, with its sound; or fetch the checked faces and run the font check | `--json`, `--fetch-fonts`, `--check-fonts` (exit 1 if the committed record differs), `--write`, `--font-dir DIR` |
-| `report` | Read-only progress report: prints it and writes a printable page | `--file LOG`, `--date YYYY-MM-DD`, `-o/--output FILE` (default `reports/practice-report-DATE.html`), `--focus N` (default 2), `--json` |
+| `report` | Read-only progress report: prints it and writes a printable page; the page includes the practice card (streak, days practised in the last 7 and 28, gap since the last entry, and today's next review items) | `--file LOG`, `--date YYYY-MM-DD`, `-o/--output FILE` (default `reports/practice-report-DATE.html`), `--focus N` (default 2), `--json` |
 | `next` | Read-only: the next script or letter group to start, what is due for review today, and the look-alike pairs to drill, on one page | `--file LOG`, `--date YYYY-MM-DD`, `--track ID` (default `greek-first-protocol`), `--cap N` (default 2), `-o/--output FILE`, `--json` |
 | `today` | Today's page from the plan, the review queue and the log, with the answer key on a second page | `--file LOG`, `--date YYYY-MM-DD`, `--start YYYY-MM-DD` (default the first logged day), `--track ID`, `--stage`, `--cap N`, `-o/--output FILE` (default `reports/today-DATE.html`), `--paper a4\|letter`, `--json` |
 | `plan` | Dated 12-week study plan: one-page wall chart plus one page per week, or 84 all-day iCalendar events | `--start YYYY-MM-DD` (default today), `--track ID`, `--stage undergraduate\|graduate\|doctoral\|all`, `--cap N` (default 2), `--format auto\|html\|ical`, `--calendar-name NAME`, `-o/--output FILE` (`.ics` selects iCalendar), `--json` |
@@ -1260,6 +1262,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `packet ID\|all` | Write weekly packet HTML | `--out DIR` (default `packets`), `--file LOG`, `--date YYYY-MM-DD` |
 | `log add ID` | Append one sitting to the practice log, optionally scored on the script's rubric | `--minutes`, `--characters`, `--lines`, `--focus`, `--note`, `--confused A/B` (repeatable), `--date`, `--score CRITERION=N` (0-3, repeatable) |
 | `log summary` | Show totals, per-script totals, and streaks | Use `log --file PATH` before `add` or `summary`; `--date YYYY-MM-DD` (streaks as of that day, default today), `--json` (the same totals plus `as_of`) |
+| `log streak` | Show the current and longest run of consecutive practice days, days practised in the last 7 and 28, and the gap since the last entry | Use `log --file PATH` or `log --log PATH` before `streak`; `--date YYYY-MM-DD` (default today), `--json` |
 | `log export` | Export the selected append-only JSONL log as deterministic CSV | Use `log --file PATH` before `export`; `-o/--output FILE` (default stdout) |
 | `log import CSV` | Validate and atomically import a CSV backup into a new JSONL log | `-o/--output FILE` (required), `--overwrite` to replace an existing destination |
 | `log merge A B` | Join two JSONL logs (for example from two machines) into a new one, ordered by date, identical records dropped | `-o/--output FILE` (required), `--overwrite` to replace an existing destination |
