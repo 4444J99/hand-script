@@ -45,6 +45,7 @@ from pathlib import Path, PurePosixPath
 from hand_script import (
     __version__,
     assess,
+    cheatsheet,
     confusables,
     daily,
     family_history,
@@ -187,6 +188,7 @@ def verify_zip(path: Path) -> list[str]:
 # Kinds of sheet, in index order: (kind, heading).
 KINDS: tuple[tuple[str, str], ...] = (
     ("letters", "Letter sheets"),
+    ("cheatsheet", "One-page cheat sheets"),
     ("copy", "Line-copy sheets"),
     ("forms", "Forms sheets"),
     ("family-tree", "Family tree"),
@@ -238,6 +240,7 @@ EXERCISE_LABEL = dict(EXERCISES)
 # The exercise type of each kind of sheet.
 KIND_EXERCISE: dict[str, str] = {
     "letters": "copy-letters",
+    "cheatsheet": "reference",
     "copy": "copy-lines",
     "forms": "letter-forms",
     "family-tree": "reference",
@@ -297,6 +300,7 @@ KIND_STAGES: dict[str, tuple[str, ...]] = {
     "confusables-review": ("review",),
     "workbook-a4": ("letters", "passages", "checkpoint"),
     "workbook-letter": ("letters", "passages", "checkpoint"),
+    "cheatsheet": ("any",),
     "concept": ("any",),
     "reference": ("any",),
     "plan": ("any",),
@@ -534,6 +538,8 @@ def kind_source(kind: str, data: dict, start: date | None = None) -> str:
     if kind == "conventions":
         entry = conventions.for_script(data["id"]) or {}
         return "\n".join(_strings(entry, frozenset({"glyph", "written", "mark", "text"})))
+    if kind == "cheatsheet":
+        return cheatsheet.source_text(data)
     if kind == "confusables-review":
         chosen, _tally = confusables.review(data, [], start or date.today())
         return "\n".join(letter.glyph for rs in chosen for letter in rs.cset.letters)
@@ -569,6 +575,16 @@ def pages(start: date) -> list[Page]:
             result.append(
                 Page(f"{sid}-{kind}.html", title, kind, (sid,), fn(data), kind_source(kind, data))
             )
+        result.append(
+            Page(
+                f"{sid}-cheatsheet.html",
+                f"{name}: one-page cheat sheet",
+                "cheatsheet",
+                (sid,),
+                cheatsheet.render_cheatsheet(sid),
+                kind_source("cheatsheet", data),
+            )
+        )
         result.append(
             Page(
                 f"{sid}-rubric.html",

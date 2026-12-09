@@ -16,6 +16,7 @@ from hand_script import (
     assess,
     blank_paper,
     cards,
+    cheatsheet,
     completion,
     confusables,
     conventions,
@@ -970,6 +971,19 @@ def cmd_paper(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_cheatsheet(args: argparse.Namespace) -> int:
+    """Write the one-page cheat sheet for one script."""
+    try:
+        page = cheatsheet.render_cheatsheet(args.script)
+    except KeyError as exc:
+        print(f"hand-script cheatsheet: {exc.args[0]}", file=sys.stderr)
+        return 2
+    out = args.output or Path(f"cheatsheet-{args.script}-{args.paper}.html")
+    _write_output(_sheet(page, args), out)
+    print(out)
+    return 0
+
+
 def cmd_cards(args: argparse.Namespace) -> int:
     """Write printable letter flashcards (fronts and backs alternating) for one script."""
     try:
@@ -1707,6 +1721,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_pap.add_argument("-o", "--output", type=Path, default=None, help="output HTML path")
     _add_paper(p_pap)
     p_pap.set_defaults(fn=cmd_paper)
+    p_chs = sub.add_parser(
+        "cheatsheet",
+        help="write a one-page cheat sheet: letters, joining, numerals and look-alikes",
+    )
+    p_chs.add_argument("script", help="alphabet data file id, e.g. greek or hebrew")
+    p_chs.add_argument("-o", "--output", type=Path, default=None, help="output HTML path")
+    _add_paper(p_chs)
+    p_chs.set_defaults(fn=cmd_cheatsheet)
+
     p_crd = sub.add_parser(
         "cards", help="write printable letter flashcards (front: letter, back: name and sound)"
     )

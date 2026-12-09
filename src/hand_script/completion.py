@@ -195,6 +195,7 @@ REGISTRY_ARGUMENTS: dict[tuple[tuple[str, ...], str], tuple[str, tuple[str, ...]
     (("compare",), "script_ids"): ("catalog-scripts", ()),
     (("paper",), "script"): ("catalog-scripts", ()),
     (("cards",), "script"): ("alphabets", ()),
+    (("cheatsheet",), "script"): ("alphabets", ()),
 }
 
 
