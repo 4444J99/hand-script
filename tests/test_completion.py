@@ -96,7 +96,7 @@ def test_every_public_subcommand_is_offered(scripts: dict[str, str], cmds) -> No
     assert offered == set(expected)
     root = next(c for c in cmds if c.path == ())
     top = " ".join(name for name, _ in root.subcommands)
-    log_subs = "add summary export import merge check streak"
+    log_subs = "add summary export import merge check undo streak"
     assert f"'') echo '{top}' ;;" in scripts["bash"]
     assert f"'log') echo '{log_subs}' ;;" in scripts["bash"]
     for shell in ("zsh", "fish"):
@@ -279,7 +279,7 @@ def _cases(cmds) -> list[tuple[list[str], list[str] | None]]:
         (["plan", "--format", ""], ["auto", "html", "ical"]),
         (["plan", "--track", ""], tracks),
         (["plan", "--stage", "a"], ["all"]),
-        (["log", ""], ["add", "summary", "export", "import", "merge", "check", "streak"]),
+        (["log", ""], ["add", "summary", "export", "import", "merge", "check", "undo", "streak"]),
         (["log", "--file", "x.jsonl", "su"], ["summary"]),
         (["check-interference", "latin", "g"], [s for s in catalog if s.startswith("g")]),
         (["hand-sheet", "a"], ["all"]),

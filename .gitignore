@@ -38,3 +38,7 @@ transliteration/
 
 # Noto faces of the font registry (hand-script fonts --fetch)
 fonts/
+
+# practice-log lock and `log undo` backups
+*.jsonl.lock
+*.jsonl.*.bak

@@ -347,6 +347,48 @@ def cmd_log_merge(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_log_undo(args: argparse.Namespace) -> int:
+    """Remove the last sitting from the log, after a timestamped `.bak` of the old file."""
+    path = _log_path(args)
+    known = set(load_script_catalog().by_id()) | set(scripts.available())
+    try:
+        result = log.undo(path, known, dry_run=args.dry_run)
+    except FileNotFoundError:
+        print(f"error: {path} has no entries to undo (no such file)")
+        return 1
+    except LookupError as e:
+        print(f"error: {e}")
+        return 1
+    except ValueError as e:
+        print(f"error: {e}; run `hand-script log check` and fix it first")
+        return 1
+    except OSError as e:
+        print(f"error: {e.filename or path}: {e.strerror or e}")
+        return 2
+    if args.json:
+        print(
+            _json_text(
+                {
+                    "file": str(path),
+                    "removed": result.entry,
+                    "backup": str(result.backup),
+                    "dry_run": args.dry_run,
+                    "remaining": result.remaining,
+                }
+            )
+        )
+        return 0
+    removed = result.entry
+    verb = "would remove" if args.dry_run else "removed"
+    print(f"{verb} {removed['script']} {removed['minutes']} min on {removed['date']} from {path}")
+    print(f"{result.remaining} entries remain")
+    if args.dry_run:
+        print(f"dry run: nothing written (backup would be {result.backup})")
+    else:
+        print(f"backup: {result.backup}")
+    return 0
+
+
 def cmd_log_check(args: argparse.Namespace) -> int:
     """Report every malformed line, unknown script, impossible or out-of-order date; read-only."""
     path = _log_path(args)
@@ -1497,6 +1539,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     ck.add_argument("--json", action="store_true", help="Emit JSON output")
     ck.set_defaults(fn=cmd_log_check)
+    un = ls.add_parser(
+        "undo",
+        help="remove the last sitting from the log, after writing a timestamped .bak beside it",
+    )
+    un.add_argument(
+        "--file",
+        default=argparse.SUPPRESS,
+        help="log path (default data/practice-log.jsonl or $HAND_SCRIPT_LOG)",
+    )
+    un.add_argument(
+        "--dry-run", action="store_true", help="show the sitting that would go; write nothing"
+    )
+    un.add_argument("--json", action="store_true", help="Emit JSON output")
+    un.set_defaults(fn=cmd_log_undo)
     sk = ls.add_parser(
         "streak",
         help=(
