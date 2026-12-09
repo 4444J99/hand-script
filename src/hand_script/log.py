@@ -146,6 +146,7 @@ def _locked(path: Path) -> Iterator[None]:
 
 def append(path: Path, entry: dict) -> None:
     """Append one entry as a JSON line, creating the parent directory if needed."""
+    path = path.resolve()  # lock the same `<target>.lock` that `undo` takes for a symlinked log
     path.parent.mkdir(parents=True, exist_ok=True)
     with _locked(path), path.open("a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")

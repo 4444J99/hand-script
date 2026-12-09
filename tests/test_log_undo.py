@@ -119,6 +119,18 @@ class UndoTests(unittest.TestCase):
             [p.name for p in self.dir.glob("*.bak")], ["real.jsonl.20261209T201530Z.bak"]
         )
 
+    def test_append_through_symlink_locks_the_target(self):
+        target = self.dir / "real.jsonl"
+        target.write_text(lines(("2026-12-01", 10)), encoding="utf-8")
+        link = self.dir / "link.jsonl"
+        try:
+            link.symlink_to(target)
+        except OSError:
+            self.skipTest("symlinks unavailable")
+        log.append(link, log.make_entry(date(2026, 12, 2), "greek", 5))
+        self.assertEqual(len(target.read_text(encoding="utf-8").splitlines()), 2)
+        self.assertFalse((self.dir / "link.jsonl.lock").exists())
+
     def test_append_during_undo_is_not_lost(self):
         self.path.write_text(lines(("2026-12-01", 10), ("2026-12-02", 15)), encoding="utf-8")
         real = log._write_backup
