@@ -198,6 +198,18 @@ class StreakTests(unittest.TestCase):
         self.assertIn("practice card:", text)
         self.assertIn("streak: current 1, longest 1", text)
 
+    def test_parent_file_option_selects_the_log(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = write_log([e(D(2026, 11, 14)), e(D(2026, 11, 15))], Path(tmp) / "log.jsonl")
+            code, out = run(["log", "--file", str(path), "streak", "--date", "2026-11-15"])
+            self.assertEqual(code, 0)
+            self.assertIn("current 2, longest 2", out)
+
+    def test_card_keeps_cursive_italic_for_joining_drill(self):
+        html = report.render_report(report.build_report([e(D(2026, 11, 1))], D(2026, 11, 1)))
+        self.assertIn("font-style:italic", html)
+        self.assertIn("<bdi", html)
+
 
 if __name__ == "__main__":
     unittest.main()

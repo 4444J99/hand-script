@@ -1262,7 +1262,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `packet ID\|all` | Write weekly packet HTML | `--out DIR` (default `packets`), `--file LOG`, `--date YYYY-MM-DD` |
 | `log add ID` | Append one sitting to the practice log, optionally scored on the script's rubric | `--minutes`, `--characters`, `--lines`, `--focus`, `--note`, `--confused A/B` (repeatable), `--date`, `--score CRITERION=N` (0-3, repeatable) |
 | `log summary` | Show totals, per-script totals, and streaks | Use `log --file PATH` before `add` or `summary`; `--date YYYY-MM-DD` (streaks as of that day, default today), `--json` (the same totals plus `as_of`) |
-| `log streak` | Show the current and longest run of consecutive practice days, days practised in the last 7 and 28, and the gap since the last entry | Use `log --file PATH` or `log --log PATH` before `streak`; `--date YYYY-MM-DD` (default today), `--json` |
+| `log streak` | Show the current and longest run of consecutive practice days, days practised in the last 7 and 28, and the gap since the last entry | Use `log --file PATH` before `streak`, or `log streak --log PATH`; `--date YYYY-MM-DD` (default today), `--json` |
 | `log export` | Export the selected append-only JSONL log as deterministic CSV | Use `log --file PATH` before `export`; `-o/--output FILE` (default stdout) |
 | `log import CSV` | Validate and atomically import a CSV backup into a new JSONL log | `-o/--output FILE` (required), `--overwrite` to replace an existing destination |
 | `log merge A B` | Join two JSONL logs (for example from two machines) into a new one, ordered by date, identical records dropped | `-o/--output FILE` (required), `--overwrite` to replace an existing destination |

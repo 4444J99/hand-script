@@ -391,7 +391,7 @@ def render_report(r: Report) -> str:
         last_text = f"{escape(r.last_entry.isoformat())} ({when})"
     item_rows = "".join(
         f"<tr><td>{escape(it.kind)}</td><td>{escape(it.script)}</td>"
-        f"<td>{escape(it.prompt)}</td><td class='a'>{escape(it.answer)}</td></tr>"
+        f"<td>{review._prompt_html(it)}</td><td class='a'>{review._glyph(it.answer, it)}</td></tr>"
         for it in r.review_items
     )
     body += (

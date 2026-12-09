@@ -370,7 +370,7 @@ def cmd_log_check(args: argparse.Namespace) -> int:
 
 
 def _streak_log_path(args: argparse.Namespace) -> Path:
-    return Path(args.log or os.environ.get("HAND_SCRIPT_LOG") or log.DEFAULT_PATH)
+    return Path(args.log or args.file or os.environ.get("HAND_SCRIPT_LOG") or log.DEFAULT_PATH)
 
 
 def cmd_log_streak(args: argparse.Namespace) -> int:
