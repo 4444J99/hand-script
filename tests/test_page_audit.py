@@ -302,16 +302,20 @@ def test_index_dark_mode_recolours_filter_labels_and_result_count() -> None:
     assert _contrast(colour, "#111") >= 4.5
 
 
-def test_sheet_dark_style_is_screen_only_and_focus_outline_contrasts() -> None:
-    from hand_script import sheets
+def test_every_sheet_dark_style_is_screen_only_and_inverts_the_whole_page() -> None:
+    from hand_script import paper
 
-    css = sheets.CSS
-    assert DARK in css
+    css = paper.page_css("body { color: #222; }")
+    dark = _media_block(css, DARK)
+    assert "filter: invert(1)" in _decls(dark, "html")
     assert "@media (prefers-color-scheme: dark)" not in css
     focus = _decls(css, ":focus-visible")
     outline_colour = re.search(r"#[0-9a-fA-F]{6}", _prop(focus, "outline"))
     assert outline_colour is not None
     assert _contrast(outline_colour.group(0), "#fff") >= 3.0
+    assert "outline: none" in _decls(_media_block(css, "@media print"), ":focus-visible")
+    # Applying the helper twice does not stack the rules.
+    assert paper.page_css(css).count(DARK) == 1
 
 
 def test_index_has_a_skip_to_content_link() -> None:
