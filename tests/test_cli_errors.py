@@ -260,3 +260,20 @@ def test_require_writable_checks_an_existing_folder_itself(tmp_path, monkeypatch
     cli._require_writable(site_dir)  # does not raise
     with pytest.raises(PermissionError):
         cli._require_writable(tmp_path / "new" / "site")
+
+
+def test_parser_errors_with_json_also_print_a_json_error(tmp_path):
+    result = _run(["languages", "--tier", "abc", "--json"], tmp_path)
+    assert result.returncode == 2
+    assert "Traceback" not in result.stderr
+    body = json.loads(result.stdout)
+    assert body["schema"] == 1 and "abc" in body["error"]
+    assert "--help" not in result.stdout
+    helped = _run(["languages", "--help", "--json"], tmp_path)
+    assert helped.returncode == 0 and helped.stdout.startswith("usage:")
+
+
+def test_ranges_match_what_the_commands_accept():
+    assert _INT_RANGES[("plan-session", "minutes")] == (6, 120)
+    assert _INT_RANGES[("practice-sheet", "rows")] == (1, 5)
+    assert _INT_RANGES[("transliterate", "grade")] == (1, 4)

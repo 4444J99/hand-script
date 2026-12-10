@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import json
 import os
 import sys
@@ -1749,6 +1751,9 @@ _INT_RANGES: dict[str | tuple[str, str], tuple[int, int]] = {
     "lines": (0, 10000),
     "days": (1, 366),
     ("review", "days"): (1, review.MAX_DAYS),
+    ("plan-session", "minutes"): (6, 120),
+    ("practice-sheet", "rows"): (1, 5),
+    ("transliterate", "grade"): (1, 4),
 }
 _INT_ANY = frozenset({"seed"})
 # Options and arguments naming a file or folder the command reads. An explicit one that does
@@ -1812,7 +1817,9 @@ def _require_writable(path: Path) -> None:
     exist yet is checked through its nearest existing ancestor, which must be a folder.
     """
     if path.exists():
-        need = os.W_OK | os.X_OK if path.is_dir() else os.W_OK
+        # An in-place rebuild overwrites existing files, so a folder needs no write bit here;
+        # creating an entry in it fails with its own message.
+        need = os.X_OK if path.is_dir() else os.W_OK
         if not os.access(path, need):
             raise PermissionError(13, "Permission denied", str(path))
         return
@@ -1841,6 +1848,24 @@ def _known_check(kind: str, value: str | None, known: set[str]) -> None:
         raise ValueError(f"unknown {kind} '{value}' (known: {', '.join(sorted(known))})")
 
 
+def _parse(parser: argparse.ArgumentParser, argv: list[str] | None) -> argparse.Namespace:
+    """Parse the command line; with `--json`, a parser error also prints a JSON error."""
+    words = sys.argv[1:] if argv is None else argv
+    if "--json" not in words:
+        return parser.parse_args(argv)
+    captured = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(captured):
+            return parser.parse_args(argv)
+    except SystemExit as exc:
+        text = captured.getvalue()
+        sys.stderr.write(text)
+        if exc.code not in (0, None):
+            line = next((x for x in reversed(text.splitlines()) if "error:" in x), "")
+            print(_json_text({"error": " ".join(line.split("error:", 1)[-1].split())}))
+        raise
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the CLI and return a process exit status.
 
@@ -1853,7 +1878,7 @@ def main(argv: list[str] | None = None) -> int:
         commands also print `{"schema": 1, "error": ...}` on stdout.
     """
     parser = build_parser()
-    args = parser.parse_args(argv)
+    args = _parse(parser, argv)
     try:
         _check_arguments(parser, args)
         return _dispatch(parser, args)
