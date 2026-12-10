@@ -192,6 +192,109 @@ def test_the_audit_covers_the_site_and_every_other_generator() -> None:
     assert any(n.startswith("workbook") or "workbook" in n for n in names)
 
 
+def _index_html() -> str:
+    """The generated index page as text, from the same render the site build writes."""
+    return site.render_index(site.pages(START), START)
+
+
+def _css(html: str) -> str:
+    match = re.search(r"<style>(.*?)</style>", html, re.S)
+    assert match is not None, "page has no inline stylesheet"
+    return match.group(1)
+
+
+def _block(css: str, open_at: int) -> str:
+    """The text inside the braces that open at ``open_at`` (index of "{"), brace-balanced."""
+    depth = 0
+    i = open_at
+    while i < len(css):
+        if css[i] == "{":
+            depth += 1
+        elif css[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return css[open_at + 1 : i]
+        i += 1
+    return ""
+
+
+def _media_block(css: str, prelude: str) -> str:
+    start = css.find(prelude + " {")
+    assert start >= 0, f"no {prelude} block in the stylesheet"
+    brace = css.find("{", start)
+    return _block(css, brace)
+
+
+def _decls(block: str, selector: str) -> str:
+    start = block.find(selector + " {")
+    assert start >= 0, f"no {selector!r} rule in the block"
+    brace = block.find("{", start)
+    return _block(block, brace)
+
+
+def _prop(decls: str, name: str) -> str:
+    match = re.search(rf"(?:^|;)\s*{name}:\s*([^;}}]+)", decls)
+    assert match is not None, f"no {name} property in {decls!r}"
+    return match.group(1).split("!")[0].strip()
+
+
+def _luminance(hex_color: str) -> float:
+    """Relative luminance of an sRGB colour (#fff or #111 style)."""
+    hex_color = hex_color.lstrip("#").strip()
+    if len(hex_color) == 3:
+        hex_color = "".join(c * 2 for c in hex_color)
+    channels = [int(hex_color[i : i + 2], 16) / 255 for i in (0, 2, 4)]
+    linear = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def _contrast(fg: str, bg: str) -> float:
+    """WCAG contrast ratio of foreground text on a background."""
+    darker, lighter = sorted((_luminance(fg), _luminance(bg)))
+    return (lighter + 0.05) / (darker + 0.05)
+
+
+def test_index_has_a_dark_screen_style() -> None:
+    css = _css(_index_html())
+    assert "@media (prefers-color-scheme: dark)" in css
+    dark_body = _decls(_media_block(css, "@media (prefers-color-scheme: dark)"), "body")
+    assert _prop(dark_body, "color") == "#e5e5e5"
+    assert _prop(dark_body, "background") == "#111"
+
+
+def test_index_dark_style_is_absent_from_print_media() -> None:
+    css = _css(_index_html())
+    print_body = _decls(_media_block(css, "@media print"), "body")
+    assert _prop(print_body, "color") == "#111"
+    assert _prop(print_body, "background") == "#fff"
+
+
+def test_index_text_meets_wcag_aa_in_both_colour_schemes() -> None:
+    css = _css(_index_html())
+    light_body = _decls(css, "body")
+    dark_body = _decls(_media_block(css, "@media (prefers-color-scheme: dark)"), "body")
+    for scheme, decls in (("light", light_body), ("dark", dark_body)):
+        ratio = _contrast(_prop(decls, "color"), _prop(decls, "background"))
+        assert ratio >= 4.5, f"{scheme} scheme body contrast {ratio:.2f}:1 is below 4.5:1"
+
+
+def test_index_has_a_visible_focus_outline() -> None:
+    css = _css(_index_html())
+    assert ":focus-visible" in css
+    focus = _decls(css, ":focus-visible")
+    assert "outline" in focus
+
+
+def test_index_has_a_skip_to_content_link() -> None:
+    html = _index_html()
+    assert '<a href="#content" class="skip-link">Skip to content</a>' in html
+    assert html.count('id="content"') == 1
+    # Every page keeps unique ids; the audit runs on all pages, so this also
+    # guards a second copy of the target slipping in elsewhere.
+    for name, page_html in pages():
+        assert page_html.count('id="content"') <= 1, name
+
+
 # --- the audit itself: each rule fails on a page built to break it ---------------------
 
 GOOD = (

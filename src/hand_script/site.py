@@ -891,7 +891,7 @@ def contents_pages(sheet_pages: list[Page], start: date) -> list[Page]:
 
 INDEX_CSS = """
 :root { color-scheme: light; }
-body { font: 15px/1.45 system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+body { font: 1rem/1.45 system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
   margin: 0 auto; max-width: 980px; padding: 16px; color: #111; background: #fff; }
 h1 { font-size: 1.6rem; margin: 0 0 4px; }
 h2 { font-size: 1.25rem; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-top: 28px; }
@@ -915,7 +915,39 @@ li { margin: 2px 0; }
 #shown { color: #444; font-size: 0.9em; }
 .count { color: #666; font-weight: normal; font-size: 0.9em; }
 [hidden] { display: none !important; }
-@media print { .search, .facets, nav.toc { display: none; } }
+.skip-link { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px;
+  margin: -1px; padding: 0; overflow: hidden; border: 0; }
+.skip-link:focus { position: fixed; top: 6px; left: 16px; z-index: 10000;
+  width: auto; height: auto; margin: 0; padding: 6px 10px;
+  border: 1px solid #888; border-radius: 4px; background: #fff; color: #111;
+  text-decoration: none; font: inherit; }
+:focus-visible { outline: 3px solid #ffd23c; outline-offset: 2px; }
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; }
+  body { color: #e5e5e5; background: #111; }
+  .search { background: #111; }
+  .search input { background: #1a1a1a; border-color: #555; color: #e5e5e5; }
+  .facets select, .facets input { background: #1a1a1a; border-color: #555; color: #e5e5e5; }
+  h2 { border-bottom-color: #555; }
+  p.lede, .kind, .count, nav.toc a { color: #aaa; }
+  .tags { color: #888; }
+  .tags .letters { color: #e5e5e5; }
+  a { color: #8ab4f8; }
+  .skip-link:focus { background: #1a1a1a; border-color: #555; color: #e5e5e5; }
+  .hs-site-bar a, .hs-site-bar button { background: #1a1a1a; border-color: #555; color: #e5e5e5; }
+}
+@media print { .search, .facets, nav.toc, .skip-link { display: none !important; }
+  :focus-visible { outline: none !important; }
+  body { color: #111 !important; background: #fff !important; }
+  .search input, .facets select, .facets input { color: #111 !important;
+    background: #fff !important; border-color: #888 !important; }
+  h2 { border-bottom-color: #ccc !important; }
+  p.lede, .kind, .count, nav.toc a, .tags { color: #444 !important; }
+  .tags .letters { color: #222 !important; }
+  a { color: #111 !important; }
+  .hs-site-bar a, .hs-site-bar button { color: #111 !important; background: #fff !important;
+    border-color: #888 !important; }
+}
 """
 
 INDEX_JS = """
@@ -1104,7 +1136,8 @@ def render_index(all_pages: list[Page], start: date) -> str:
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         "<title>hand-script sheets</title>"
         f"<style>{INDEX_CSS.replace('FALLBACK_FONTS', paper.FALLBACK_FONTS)}</style></head><body>"
-        "<h1>hand-script sheets</h1>"
+        '<a href="#content" class="skip-link">Skip to content</a>'
+        '<h1 id="content" tabindex="-1">hand-script sheets</h1>'
         f'<p class="lede">{len(all_pages)} printable pages, generated from the data files. '
         f"Daily pages and the plan start {start.isoformat()}. Open any page and use its "
         "<em>Print</em> button (top right; it is not printed). Workbooks print on the paper "

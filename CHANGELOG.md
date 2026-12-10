@@ -174,6 +174,7 @@ pull request that brought it in.
   environment, no index, no dependencies, every documented command run and executed
   outside the repository, Windows equivalents, nothing written or observed written outside the learner's directory, no fonts
   downloaded; linked from README and `docs/GETTING-STARTED.md` (#199).
+- `hand-script site` gains an accessible screen style: `prefers-color-scheme: dark` on the index and every sheet (never applied in print), a visible `:focus-visible` outline, and a skip-to-content link on the index; `tests/test_page_audit.py` checks print keeps light output and WCAG AA contrast in both schemes, and `tests/test_site_browser.py` verifies the dark style, focus outline and skip link headless (#N).
 
 ### Changed
 

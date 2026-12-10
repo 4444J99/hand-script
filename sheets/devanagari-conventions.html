@@ -39,6 +39,24 @@ ol.notes li { margin-bottom: 1mm; page-break-inside: avoid; }
 .line.model { font-size: 26pt; line-height: 16mm; color: #bbb;
                white-space: nowrap; overflow: hidden; }
 .line.model.dark { color: #555; }
+:focus-visible { outline: 3px solid #ffd23c; outline-offset: 2px; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e5e5e5; background: #111; }
+  .row { border-bottom-color: #555; }
+  .cell { border-left-color: #555; }
+  .cell i { border-top-color: #5a9bd; }
+  .cell i.base { border-top-color: #47a; }
+  .line { border-bottom-color: #47a; }
+  .line::before { border-top-color: #5a9bd; }
+  .copy .src { color: #888; }
+  .copy .gloss { color: #888; }
+  .copy .ed { color: #999; }
+  .words b { color: #ddd; }
+  h2.supp { color: #e5e5e5; }
+  ol.notes { color: #e5e5e5; }
+}
+@media print { body { color: #222 !important; background: #fff !important; }
+  :focus-visible { outline: none !important; } }
 
 code, kbd, samp, pre, tt { font-family: "SFMono-Regular", Consolas, "Liberation Mono", "Noto Sans Mono", monospace; }
 
