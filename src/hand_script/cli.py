@@ -191,7 +191,12 @@ def cmd_site(args: argparse.Namespace) -> int:
 
 def cmd_verify_site(args: argparse.Namespace) -> int:
     """Check a built or unzipped site folder against its site-manifest.json."""
-    report = site_verify.verify(Path(args.dir))
+    if bool(args.dir) == bool(args.url):
+        raise ValueError("verify-site takes either a folder or --url BASE, not both or neither")
+    if args.url:
+        report = site_verify.verify_published(args.url, font_dir=args.font_dir)
+    else:
+        report = site_verify.verify(Path(args.dir))
     if args.json:
         _write_output(json.dumps(report.as_dict(), indent=2, ensure_ascii=False), None)
     else:
@@ -1255,7 +1260,20 @@ def build_parser() -> argparse.ArgumentParser:
         "verify-site",
         help="check a site folder offline against its site-manifest.json (files, links)",
     )
-    vs.add_argument("dir", help="the folder hand-script site wrote, or an unzipped copy of it")
+    vs.add_argument(
+        "dir", nargs="?", help="the folder hand-script site wrote, or an unzipped copy of it"
+    )
+    vs.add_argument(
+        "--url",
+        help="instead of a folder, read-only check of the published site at this base URL: "
+        "fetch its site-manifest.json and listed files, compare with the manifest and a fresh "
+        "local build, and report anything behind main",
+    )
+    vs.add_argument(
+        "--font-dir",
+        help="with --url, for a site published with bundled fonts: folder of the faces "
+        "(default $HAND_SCRIPT_FONTS or fonts/)",
+    )
     vs.add_argument("--json", action="store_true", help="Emit JSON output")
     vs.set_defaults(fn=cmd_verify_site)
     pk = sub.add_parser("packet", help="weekly packet: progress summary + graded daily drills")
