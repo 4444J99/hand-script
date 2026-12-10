@@ -11,10 +11,14 @@ from __future__ import annotations
 import hashlib
 import json
 import posixpath
+import tempfile
+import urllib.error
+import urllib.request
 from dataclasses import dataclass, field
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 MANIFEST_NAME = "site-manifest.json"
 # ``hand-script site --zip`` adds this checksum list to the archive; unzipping leaves it.
@@ -45,12 +49,20 @@ class Report:
     date: str | None = None
     files: int = 0
     problems: list[Problem] = field(default_factory=list)
+    published: bool = False  # a published site (``--url``), not a folder
 
     @property
     def ok(self) -> bool:
         return not self.problems
 
     def summary(self) -> str:
+        if self.published:
+            if self.ok:
+                return (
+                    f"published site ok: {self.files} files match the published manifest "
+                    f"and a fresh build (hand-script {self.version}, built for {self.date})"
+                )
+            return f"published site NOT ok: {len(self.problems)} problem(s) at {self.folder}"
         if self.ok:
             return (
                 f"site ok: {self.files} files match {MANIFEST_NAME} "
@@ -61,7 +73,7 @@ class Report:
     def as_dict(self) -> dict[str, object]:
         return {
             "ok": self.ok,
-            "folder": self.folder,
+            ("url" if self.published else "folder"): self.folder,
             "version": self.version,
             "date": self.date,
             "files": self.files,
@@ -243,4 +255,112 @@ def verify(folder: Path) -> Report:
             problem = _check_link(name, link, targets)
             if problem:
                 report.problems.append(problem)
+    return report
+
+
+# Bounds for the published check: it is sequential and reads at most this much.
+MAX_PUBLISHED_FILES = 2000
+MAX_FILE_BYTES = 8 * 1024 * 1024
+FETCH_TIMEOUT = 15.0
+
+
+class _FetchError(Exception):
+    def __init__(self, kind: str, detail: str) -> None:
+        super().__init__(detail)
+        self.kind = kind
+        self.detail = detail
+
+
+def _fetch(url: str, timeout: float, limit: int) -> bytes:
+    """GET ``url`` (http or https only) and return at most ``limit`` bytes of body."""
+    if urlsplit(url).scheme not in ("http", "https"):
+        raise _FetchError("unreachable", f"{url} is not an http or https URL")
+    request = urllib.request.Request(url, headers={"User-Agent": "hand-script verify-site"})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            body: bytes = response.read(limit + 1)
+    except urllib.error.HTTPError as e:
+        kind = "missing" if e.code in (404, 410) else "unreachable"
+        raise _FetchError(kind, f"HTTP {e.code}") from None
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        reason = getattr(e, "reason", e)
+        raise _FetchError("unreachable", str(reason)) from None
+    if len(body) > limit:
+        raise _FetchError("too-large", f"more than {limit} bytes")
+    return body
+
+
+def _parse_manifest(raw: bytes) -> tuple[dict[str, str], str, str]:
+    doc = json.loads(raw.decode("utf-8"))
+    listed = doc["files"]
+    if doc["schema"] != SCHEMA or not isinstance(listed, dict):
+        raise ValueError(f"schema is not {SCHEMA}")
+    for name, digest in listed.items():
+        parts = PurePosixPath(name).parts
+        if not isinstance(digest, str) or not parts or ".." in parts or name.startswith("/"):
+            raise ValueError(f"bad entry {name!r}")
+    return listed, str(doc["version"]), str(doc["date"])
+
+
+def verify_published(
+    base_url: str,
+    *,
+    timeout: float = FETCH_TIMEOUT,
+    max_files: int = MAX_PUBLISHED_FILES,
+    max_bytes: int = MAX_FILE_BYTES,
+) -> Report:
+    """Check a published site against its own manifest and against a fresh local build.
+
+    Read-only: it only issues GET requests, one at a time, for ``site-manifest.json`` and
+    every file it lists (at most ``max_files``, each at most ``max_bytes``). A file that
+    is absent or whose SHA-256 differs from the published manifest is ``missing`` or
+    ``changed``. The local build is made with the published manifest's date; any
+    difference from it (another version, a file main has that the site lacks, a file the
+    site has that main no longer builds, other contents) is ``behind``.
+    """
+    from . import site  # local import: site imports this module
+
+    base = base_url if base_url.endswith("/") else base_url + "/"
+    report = Report(base, published=True)
+    try:
+        raw = _fetch(base + MANIFEST_NAME, timeout, max_bytes)
+        listed, report.version, report.date = _parse_manifest(raw)
+        day = date.fromisoformat(report.date)
+    except _FetchError as e:
+        report.problems.append(Problem(e.kind, MANIFEST_NAME, e.detail))
+        return report
+    except (ValueError, KeyError, TypeError) as e:
+        report.problems.append(Problem("bad-manifest", MANIFEST_NAME, str(e)))
+        return report
+    report.files = len(listed)
+    if len(listed) > max_files:
+        detail = f"lists {len(listed)} files, more than the limit of {max_files}"
+        report.problems.append(Problem("too-large", MANIFEST_NAME, detail))
+        return report
+
+    for name in sorted(listed):
+        try:
+            body = _fetch(base + quote(name), timeout, max_bytes)
+        except _FetchError as e:
+            report.problems.append(Problem(e.kind, name, e.detail))
+            continue
+        if hashlib.sha256(body).hexdigest() != listed[name]:
+            report.problems.append(
+                Problem("changed", name, "published contents differ from the published manifest")
+            )
+
+    with tempfile.TemporaryDirectory(prefix="hand-script-verify-") as tmp:
+        root = Path(tmp) / "site"
+        site.build_site(root, day)
+        local, local_version, _ = _parse_manifest((root / MANIFEST_NAME).read_bytes())
+    if local_version != report.version:
+        detail = f"published hand-script {report.version}, main builds {local_version}"
+        report.problems.append(Problem("behind", MANIFEST_NAME, detail))
+    for name in sorted(set(local) | set(listed)):
+        if name not in listed:
+            report.problems.append(Problem("behind", name, "main builds it; not published"))
+        elif name not in local:
+            report.problems.append(Problem("behind", name, "published; main no longer builds it"))
+        elif local[name] != listed[name]:
+            report.problems.append(Problem("behind", name, "main builds other contents"))
     return report

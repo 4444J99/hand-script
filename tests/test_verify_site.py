@@ -232,3 +232,103 @@ def test_css_comments_and_string_literals_are_not_references(folder: Path) -> No
         "b{background:url( 'index.html' )}</style>",
     )
     assert site_verify.verify(folder).ok
+
+
+# --- the published site (``--url``): a local http.server fixture, no network -------------
+
+
+@pytest.fixture()
+def served(folder: Path):  # type: ignore[no-untyped-def]
+    import functools
+    import http.server
+    import threading
+
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args: object) -> None:
+            pass
+
+    handler = functools.partial(Quiet, directory=str(folder))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f"http://127.0.0.1:{server.server_address[1]}/"
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()
+
+
+def test_a_published_copy_of_main_verifies(served: str, capsys: pytest.CaptureFixture[str]) -> None:
+    assert cli.main(["verify-site", "--url", served]) == 0
+    out = capsys.readouterr()
+    assert out.err == ""
+    assert out.out.startswith("published site ok: ")
+
+
+def test_a_published_page_gone_or_edited_is_reported(served: str, folder: Path) -> None:
+    pages = sorted(p for p in folder.glob("*.html") if p.name != "index.html")
+    pages[0].unlink()
+    pages[1].write_bytes(pages[1].read_bytes() + b"<!-- edited -->")
+    problems = site_verify.verify_published(served).problems
+    got = {(p.kind, p.path) for p in problems}
+    assert ("missing", pages[0].name) in got
+    assert ("changed", pages[1].name) in got
+    assert not any(p.kind == "behind" for p in problems)
+
+
+def test_a_site_behind_main_is_reported(served: str, folder: Path) -> None:
+    pages = sorted(p for p in folder.glob("*.html") if p.name != "index.html")
+    # Re-seal the manifest over an old page and an extra one, as an older build would.
+    pages[0].write_text("<p>older</p>", encoding="utf-8")
+    ghost = folder / "retired.html"
+    ghost.write_text("<p>retired</p>", encoding="utf-8")
+    pages[1].unlink()
+    files = [p for p in folder.rglob("*") if p.is_file()]
+    (folder / site_verify.MANIFEST_NAME).write_bytes(
+        site_verify.build_manifest(folder, files, "0.0.1", "2026-12-01")
+    )
+    problems = site_verify.verify_published(served).problems
+    got = {(p.kind, p.path) for p in problems}
+    assert ("behind", site_verify.MANIFEST_NAME) in got
+    assert ("behind", pages[0].name) in got
+    assert ("behind", "retired.html") in got
+    assert ("behind", pages[1].name) in got
+    assert {p.kind for p in problems} == {"behind"}
+
+
+def test_an_unreachable_or_bad_published_manifest_is_a_problem(served: str, folder: Path) -> None:
+    report = site_verify.verify_published("http://127.0.0.1:9/", timeout=2)
+    assert [p.kind for p in report.problems] == ["unreachable"]
+    assert [p.kind for p in site_verify.verify_published("ftp://example.org/").problems] == [
+        "unreachable"
+    ]
+    (folder / site_verify.MANIFEST_NAME).write_text("{not json", encoding="utf-8")
+    assert [p.kind for p in site_verify.verify_published(served).problems] == ["bad-manifest"]
+    (folder / site_verify.MANIFEST_NAME).unlink()
+    assert [p.kind for p in site_verify.verify_published(served).problems] == ["missing"]
+
+
+def test_the_published_check_is_bounded(served: str) -> None:
+    small = site_verify.verify_published(served, max_files=3).problems
+    assert [p.kind for p in small] == ["too-large"]
+    big = site_verify.verify_published(served, max_bytes=10).problems
+    assert any(p.kind == "unreachable" or p.kind == "too-large" for p in big)
+
+
+def test_published_json_output_names_the_url(
+    served: str, folder: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (folder / "index.html").write_bytes(b"changed")
+    assert cli.main(["verify-site", "--url", served, "--json"]) == 1
+    doc = json.loads(capsys.readouterr().out)
+    assert doc["url"] == served and "folder" not in doc and doc["ok"] is False
+    assert any(p["kind"] == "changed" and p["path"] == "index.html" for p in doc["problems"])
+
+
+def test_a_folder_and_a_url_together_or_neither_is_an_error(
+    folder: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert cli.main(["verify-site"]) == 2
+    assert cli.main(["verify-site", str(folder), "--url", "http://127.0.0.1:9/"]) == 2
+    assert capsys.readouterr().err.count("error:") == 2

@@ -176,7 +176,7 @@ and deterministic printable HTML handwriting sheets for A4 or US Letter.
   - `site.py`: Static offline site (`hand-script site`): every generated sheet,
     workbook, daily page and reference chart in one folder, with an index by script and
     by kind of sheet, a script-name search box, and a print button on each page.
-  - `site_verify.py`: `hand-script verify-site DIR [--json]`: checks a site folder offline
+  - `site_verify.py`: `hand-script verify-site DIR [--json]` (or `--url BASE` for the published site, read-only): checks a site folder offline
     against the `site-manifest.json` that `site` writes (missing, changed and unlisted
     files; relative links that leave the folder or miss; any `http(s)://` reference in an `href`,
     `src` or CSS `url()`/`@import`).
@@ -561,6 +561,11 @@ with a glyph no registered face draws.
 rm -rf site && .venv/bin/hand-script site --out site --date 2026-12-01
 .venv/bin/hand-script verify-site site
 .venv/bin/hand-script verify-site site --json
+# Read-only check of the PUBLISHED site (GET requests only, sequential, bounded): fetches
+# site-manifest.json and every listed file, compares them with that manifest and with a fresh
+# local build for the same date, and reports anything missing, changed or behind main. It never
+# publishes or dispatches anything.
+.venv/bin/hand-script verify-site --url https://OWNER.github.io/hand-script/
 # The same, with the registered faces bundled so every page draws alike on any machine
 .venv/bin/hand-script fonts --fetch                    # once: the faces into fonts/
 .venv/bin/hand-script site --out site --fonts          # or --font-dir DIR, or $HAND_SCRIPT_FONTS

@@ -132,6 +132,15 @@ or at a missing file (in `href`, `src`, CSS `url()` and `@import`), and any `htt
 `https://` reference there; it exits 1 on any problem
 and prints a one-line summary otherwise.
 
+To see whether the published site matches `main`, run `hand-script verify-site --url BASE`
+(the Pages address, with or without the trailing slash). It only issues GET requests, one at a
+time and with limits on the number of files and their size; it fetches `site-manifest.json` and
+every file it lists, and reports a file that is missing or differs from that manifest, and every
+difference between the published manifest and a fresh local build for the same date (`behind`: a
+different version, a page `main` builds that is not published, a published page `main` no longer
+builds, or other contents). It does not publish or dispatch anything; refreshing the site is
+still the manual dispatch described above.
+
 ## Attaching the candidate to a release
 
 Every push to `main` builds the candidate (`.github/workflows/release-candidate.yml`).
