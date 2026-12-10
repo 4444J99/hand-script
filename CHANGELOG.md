@@ -177,6 +177,11 @@ pull request that brought it in.
 
 ### Changed
 
+- `docs/LAUNCH.md` and `.github/workflows/pages.yml` now say GitHub Pages is enabled
+  (source: GitHub Actions): run 48033605952 deployed the site on 2026-12-08 from main
+  1f37f25 and https://4444j99.github.io/hand-script/ answers 200. Refresh is a manual
+  workflow dispatch only, never on push, tag or release, and the guide explains how to
+  take the site down; `tests/test_launch.py` covers the text (#274).
 - All three workflows now pin every action by full commit SHA with a version comment, and
   install Python packages only at exact versions from `.github/constraints.txt` (exported
   as `PIP_CONSTRAINT` and `PIP_BUILD_CONSTRAINT`, so build backends are fixed too); `tests/test_workflow_pins.py`
