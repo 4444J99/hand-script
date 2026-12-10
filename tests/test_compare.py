@@ -101,6 +101,6 @@ def test_cli_text_json_and_sheet(tmp_path: Path, capsys: pytest.CaptureFixture[s
 
 def test_cli_exit_codes(capsys: pytest.CaptureFixture[str]) -> None:
     assert cli.main(["compare", "greek", "klingon"]) == 2
-    assert "unknown script" in capsys.readouterr().out
+    assert "unknown script" in capsys.readouterr().err
     assert cli.main(["compare", "greek"]) == 2
-    assert "at least two" in capsys.readouterr().out
+    assert "at least two" in capsys.readouterr().err

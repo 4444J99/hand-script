@@ -1,7 +1,7 @@
 import io
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from html import escape
 from pathlib import Path
 
@@ -93,7 +93,7 @@ class TranslateTests(unittest.TestCase):
                 translate.translate_sheet(scripts.load("greek"), passage=2),
             )
         buf = io.StringIO()
-        with redirect_stdout(buf):
+        with redirect_stderr(buf):
             self.assertEqual(cli.main(["translate", "greek", "--passage", "99"]), 2)
             self.assertEqual(cli.main(["translate", "no-such-script"]), 2)
         self.assertIn("--passage must be between 1 and", buf.getvalue())

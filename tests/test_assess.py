@@ -6,7 +6,7 @@ import io
 import itertools
 import json
 import re
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import date
 from pathlib import Path
 
@@ -215,7 +215,7 @@ def test_site_lists_every_rubric() -> None:
 
 def _run(argv: list[str]) -> tuple[int, str]:
     buf = io.StringIO()
-    with redirect_stdout(buf):
+    with redirect_stdout(buf), redirect_stderr(buf):
         rc = cli.main(argv)
     return rc, buf.getvalue()
 

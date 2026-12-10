@@ -220,7 +220,7 @@ def test_cli_reports_missing_source_and_directory_destination(
 ) -> None:
     missing = tmp_path / "nope.csv"
     assert cli.main(["log", "import", str(missing), "-o", str(tmp_path / "x.jsonl")]) == 2
-    out = capsys.readouterr().out
+    out = capsys.readouterr().err
     assert out.startswith("error: ") and "nope.csv" in out
     assert not (tmp_path / "x.jsonl").exists()
 
@@ -229,7 +229,7 @@ def test_cli_reports_missing_source_and_directory_destination(
     folder = tmp_path / "some_dir"
     folder.mkdir()
     assert cli.main(["log", "import", str(good), "-o", str(folder), "--overwrite"]) == 2
-    out = capsys.readouterr().out
+    out = capsys.readouterr().err
     assert out.startswith("error: ") and "some_dir" in out
     assert folder.is_dir() and list(folder.iterdir()) == []
     assert [p.name for p in tmp_path.iterdir() if p.name.startswith(".")] == []
@@ -282,7 +282,7 @@ def test_cli_export_reports_an_unreadable_log(
     folder = tmp_path / "not-a-log"
     folder.mkdir()
     assert cli.main(["log", "--file", str(folder), "export"]) == 2
-    out = capsys.readouterr().out
+    out = capsys.readouterr().err
     assert out.startswith("error: cannot read ")
     assert str(folder) in out
 
@@ -356,20 +356,20 @@ def test_cli_export_refuses_output_that_aliases_the_source(
     original = source.read_bytes()
 
     assert cli.main(["log", "--file", str(source), "export", "-o", str(source)]) == 2
-    assert "error:" in capsys.readouterr().out
+    assert "error:" in capsys.readouterr().err
     assert source.read_bytes() == original
     assert log.read(source)[0]["note"] == "keep me"
 
     alias = tmp_path / "alias.jsonl"
     alias.symlink_to(source)
     assert cli.main(["log", "--file", str(source), "export", "-o", str(alias)]) == 2
-    assert "error:" in capsys.readouterr().out
+    assert "error:" in capsys.readouterr().err
     assert source.read_bytes() == original
 
     hard = tmp_path / "hard.jsonl"
     os.link(source, hard)
     assert cli.main(["log", "--file", str(source), "export", "-o", str(hard)]) == 2
-    assert "error:" in capsys.readouterr().out
+    assert "error:" in capsys.readouterr().err
     assert source.read_bytes() == original
     assert log.read(source)[0]["note"] == "keep me"
 

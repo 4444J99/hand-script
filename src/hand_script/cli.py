@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import json
 import os
 import sys
@@ -165,6 +167,9 @@ def cmd_workbook(args: argparse.Namespace) -> int:
 def cmd_site(args: argparse.Namespace) -> int:
     """Write the static offline site: every sheet plus a searchable index.html."""
     start = date.fromisoformat(args.date) if args.date else date.today()
+    for target in (args.out, args.zip):
+        if target:
+            _require_writable(Path(target))
     try:
         written = site.build_site(
             Path(args.out), start, args.paper, bundle_fonts=args.fonts, font_dir=args.font_dir
@@ -229,6 +234,8 @@ def _log_path(args: argparse.Namespace) -> Path:
 def cmd_log_add(args: argparse.Namespace) -> int:
     """Record one practice sitting in the log file chosen by `_log_path`."""
     day = date.fromisoformat(args.date) if args.date else date.today()
+    known = set(load_script_catalog().by_id()) | set(scripts.available())
+    _known_check("script", args.script.strip().lower(), known)
     scores = assess.parse_scores(args.score)
     assess.check_scores(args.script, scores)
     entry = log.make_entry(
@@ -277,11 +284,11 @@ def cmd_log_export(args: argparse.Namespace) -> int:
         content = log.export_csv(source)
     except OSError as e:
         where = e.filename if e.filename is not None else source
-        print(f"error: cannot read {where}: {e.strerror or e}")
-        return 2
+        return _fail(f"cannot read {where}: {e.strerror or e}", args)
     if args.output is not None and _same_file(source, args.output):
-        print(f"error: export output {args.output} is the same file as the source log {source}")
-        return 2
+        return _fail(
+            f"export output {args.output} is the same file as the source log {source}", args
+        )
     try:
         if args.output is None:
             _write_stdout_verbatim(content)
@@ -292,11 +299,8 @@ def cmd_log_export(args: argparse.Namespace) -> int:
         with args.output.open("w", encoding="utf-8", newline="") as f:
             f.write(content)
     except OSError as e:
-        if args.output is None:
-            print(f"error: cannot write stdout: {e.strerror or e}", file=sys.stderr)
-        else:
-            print(f"error: cannot write {args.output}: {e.strerror or e}")
-        return 2
+        where = "stdout" if args.output is None else str(args.output)
+        return _fail(f"cannot write {where}: {e.strerror or e}", args)
     return 0
 
 
@@ -324,8 +328,7 @@ def cmd_log_import(args: argparse.Namespace) -> int:
         raise
     except OSError as e:
         where = e.filename if e.filename is not None else args.output
-        print(f"error: {where}: {e.strerror or e}")
-        return 2
+        return _fail(f"{where}: {e.strerror or e}", args)
     print(f"imported {count} entries to {args.output}")
     return 0
 
@@ -338,8 +341,7 @@ def cmd_log_merge(args: argparse.Namespace) -> int:
         raise
     except OSError as e:
         where = e.filename if e.filename is not None else args.output
-        print(f"error: {where}: {e.strerror or e}")
-        return 2
+        return _fail(f"{where}: {e.strerror or e}", args)
     print(
         f"merged {result.total} records to {args.output}: "
         f"{result.from_first} from {args.first}, {result.from_second} from {args.second}, "
@@ -355,17 +357,16 @@ def cmd_log_undo(args: argparse.Namespace) -> int:
     try:
         result = log.undo(path, known, dry_run=args.dry_run)
     except FileNotFoundError:
-        print(f"error: {path} has no entries to undo (no such file)")
+        _fail(f"{path} has no entries to undo (no such file)", args)
         return 1
     except LookupError as e:
-        print(f"error: {e}")
+        _fail(f"{e}", args)
         return 1
     except ValueError as e:
-        print(f"error: {e}; run `hand-script log check` and fix it first")
+        _fail(f"{e}; run `hand-script log check` and fix it first", args)
         return 1
     except OSError as e:
-        print(f"error: {e.filename or path}: {e.strerror or e}")
-        return 2
+        return _fail(f"{e.filename or path}: {e.strerror or e}", args)
     if args.json:
         print(
             _json_text(
@@ -397,8 +398,7 @@ def cmd_log_check(args: argparse.Namespace) -> int:
     try:
         problems = log.check(path, known)
     except OSError as e:
-        print(f"error: cannot read {e.filename or path}: {e.strerror or e}")
-        return 2
+        return _fail(f"cannot read {e.filename or path}: {e.strerror or e}", args)
     if args.json:
         print(
             _json_text(
@@ -427,11 +427,9 @@ def cmd_log_streak(args: argparse.Namespace) -> int:
         entries = log.read(path)
     except OSError as e:
         where = e.filename if e.filename is not None else path
-        print(f"error: cannot read {where}: {e.strerror or e}", file=sys.stderr)
-        return 2
+        return _fail(f"cannot read {where}: {e.strerror or e}", args)
     except ValueError as e:
-        print(f"error: {e}", file=sys.stderr)
-        return 2
+        return _fail(f"{e}", args)
     figures = log.streak_report(entries, as_of)
     if args.json:
         print(_json_text({**figures, "as_of": as_of.isoformat(), "log": str(path)}))
@@ -496,8 +494,7 @@ def cmd_review(args: argparse.Namespace) -> int:
             return 0
         html = review.review(start, args.days, args.seed)
     except ValueError as e:
-        print(f"hand-script review: {e}", file=sys.stderr)
-        return 2
+        return _fail(f"{e}", args)
     _write_output(_sheet(html, args), args.output)
     if args.output is not None:
         print(args.output)
@@ -523,13 +520,12 @@ def cmd_transliterate(args: argparse.Namespace) -> int:
             print(path)
         return 0
     if args.script not in transliterate.STANDARDS:
-        print(f"hand-script transliterate: no standard for '{args.script}'", file=sys.stderr)
-        return 2
+        known = ", ".join(sorted(transliterate.STANDARDS))
+        return _fail(f"no standard for '{args.script}' (known: {known}, or 'all')", args)
     try:
         html = transliterate.sheet(args.script, args.grade)
     except ValueError as e:
-        print(f"hand-script transliterate: {e}", file=sys.stderr)
-        return 2
+        return _fail(f"{e}", args)
     _write_output(_sheet(html, args), args.output)
     if args.output is not None:
         print(args.output)
@@ -561,13 +557,12 @@ def cmd_reading(args: argparse.Namespace) -> int:
             print(f"reading passages: {n} passages, every word in its word list or flagged new")
         return 1 if found else 0
     if args.script is None:
-        print("hand-script reading: give a script id or 'all' (or --check)", file=sys.stderr)
-        return 2
+        return _fail("give a script id or 'all' (or --check)", args)
     ids = reading.scripts_with_word_lists() if args.script == "all" else [args.script]
     for sid in ids:
         if not reading.entries(sid):
-            print(f"hand-script reading: no reading passages for '{sid}'", file=sys.stderr)
-            return 2
+            known = ", ".join(reading.scripts_with_word_lists())
+            return _fail(f"no reading passages for '{sid}' (known: {known}, or 'all')", args)
     if args.json:
         payload = [reading.to_dict(sid) for sid in ids]
         print(
@@ -628,10 +623,7 @@ def cmd_family_history(args: argparse.Namespace) -> int:
     name = f"family-{args.family}.html"
     if name not in pages:
         known = ", ".join(f.id for f in family_history.families())
-        print(
-            f"hand-script family-history: unknown family {args.family!r} ({known})", file=sys.stderr
-        )
-        return 2
+        return _fail(f"unknown family {args.family!r} ({known})", args)
     _write_output(_sheet(pages[name], args), args.output)
     if args.output is not None:
         print(args.output)
@@ -692,13 +684,18 @@ def cmd_concept_sheet(args: argparse.Namespace) -> int:
     return 0
 
 
+def _no_founding_language(reg: Any, language: str) -> str:
+    known = ", ".join(sorted({t.language for t in reg.texts}))
+    return f"no founding text for language '{language}' (known: {known})"
+
+
 def cmd_founding_texts(args: argparse.Namespace) -> int:
     """Show the founding text, edition and glossed opening passage per language pathway."""
     reg = load_founding_texts()
     texts = reg.needing_verification() if args.unverified else reg.texts
     if args.language:
         if not reg.for_language(args.language):
-            raise KeyError(f"no founding text for language '{args.language}'")
+            raise KeyError(_no_founding_language(reg, args.language))
         texts = tuple(t for t in texts if t.language == args.language)
     if args.json:
         _write_output(json.dumps([asdict(t) for t in texts], indent=2, ensure_ascii=False), None)
@@ -729,7 +726,7 @@ def cmd_founding(args: argparse.Namespace) -> int:
         )
         return 1 if failed else 0
     if args.language and not reg.for_language(args.language):
-        raise KeyError(f"no founding text for language '{args.language}'")
+        raise KeyError(_no_founding_language(reg, args.language))
     texts = tuple(t for t in reg.texts if not args.language or t.language == args.language)
     if args.json:
         _write_output(json.dumps([asdict(t) for t in texts], indent=2, ensure_ascii=False), None)
@@ -959,11 +956,7 @@ def cmd_paper(args: argparse.Namespace) -> int:
     try:
         page = blank_paper.render_paper(args.script, lines=args.lines, paper_id=args.paper)
     except (KeyError, ValueError) as exc:
-        print(
-            f"hand-script paper: {exc.args[0] if isinstance(exc, KeyError) else exc}",
-            file=sys.stderr,
-        )
-        return 2
+        return _fail(f"{exc.args[0] if isinstance(exc, KeyError) else exc}", args)
     spec = blank_paper.resolve(args.script)
     out = args.output or Path(f"paper-{spec.id}-{args.paper}.html")
     _write_output(_sheet(page, args), out)
@@ -976,8 +969,7 @@ def cmd_cheatsheet(args: argparse.Namespace) -> int:
     try:
         page = cheatsheet.render_cheatsheet(args.script)
     except KeyError as exc:
-        print(f"hand-script cheatsheet: {exc.args[0]}", file=sys.stderr)
-        return 2
+        return _fail(f"{exc.args[0]}", args)
     out = args.output or Path(f"cheatsheet-{args.script}-{args.paper}.html")
     _write_output(_sheet(page, args), out)
     print(out)
@@ -989,8 +981,7 @@ def cmd_cards(args: argparse.Namespace) -> int:
     try:
         page = cards.render_cards(args.script)
     except KeyError as exc:
-        print(f"hand-script cards: {exc.args[0]}", file=sys.stderr)
-        return 2
+        return _fail(f"{exc.args[0]}", args)
     out = args.output or Path(f"cards-{args.script}-{args.paper}.html")
     _write_output(_sheet(page, args), out)
     print(out)
@@ -1746,6 +1737,135 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+# Allowed range of every integer option, as (low, high). The default covers counts such as
+# `--rows`; an entry keyed by `(command, dest)` or `dest` overrides it. `--seed` is any integer.
+_INT_DEFAULT_RANGE = (1, 1000)
+_INT_RANGES: dict[str | tuple[str, str], tuple[int, int]] = {
+    "tier": (1, 3),
+    "cap": (1, 50),
+    "focus": (1, 100),
+    "boxes": (1, 40),
+    "sets": (1, 100),
+    "minutes": (0, 1440),
+    "characters": (0, 100000),
+    "lines": (0, 10000),
+    "days": (1, 366),
+    ("review", "days"): (1, review.MAX_DAYS),
+    ("plan-session", "minutes"): (6, 120),
+    ("practice-sheet", "rows"): (1, 5),
+    ("transliterate", "grade"): (1, 4),
+}
+_INT_ANY = frozenset({"seed"})
+# Options and arguments naming a file or folder the command reads. An explicit one that does
+# not exist is an error. A practice-log path (`--file`, `--log`) is not here: a missing log
+# is an empty one, and `log check` and `log undo` report it themselves.
+_INPUT_PATH_DESTS = frozenset(
+    {
+        "log_path",
+        "renderings_path",
+        "sources_json",
+        "csv",
+        "first",
+        "second",
+        "repo_root",
+        "sheets_dir",
+    }
+)
+
+
+def _parser_chain(
+    parser: argparse.ArgumentParser, args: argparse.Namespace
+) -> list[argparse.ArgumentParser]:
+    """Return the parsers the command line selected, outermost first."""
+    chain = [parser]
+    for dest in ("command", "log_cmd"):
+        name = getattr(args, dest, None)
+        for action in chain[-1]._actions:
+            if (
+                isinstance(action, argparse._SubParsersAction)
+                and action.dest == dest
+                and name in action.choices
+            ):
+                chain.append(action.choices[name])
+    return chain
+
+
+def _check_arguments(parser: argparse.ArgumentParser, args: argparse.Namespace) -> None:
+    """Raise ValueError for an out-of-range integer or a missing input file or folder."""
+    creates_log = args.command == "log" and getattr(args, "log_cmd", None) == "add"
+    for sub in _parser_chain(parser, args):
+        for action in sub._actions:
+            value = getattr(args, action.dest, None)
+            if value is None or action.dest == "help":
+                continue
+            flag = action.option_strings[-1] if action.option_strings else action.dest
+            if action.type is int and action.dest not in _INT_ANY and isinstance(value, int):
+                low, high = _INT_RANGES.get(
+                    (args.command, action.dest),
+                    _INT_RANGES.get(action.dest, _INT_DEFAULT_RANGE),
+                )
+                if not low <= value <= high:
+                    raise ValueError(f"{flag} must be between {low} and {high}, not {value}")
+            elif action.dest in _INPUT_PATH_DESTS and not creates_log and not Path(value).exists():
+                raise ValueError(f"cannot read {value}: no such file or directory")
+
+
+def _require_writable(path: Path) -> None:
+    """Fail before a long build when nothing can be written at `path`.
+
+    An existing folder is checked itself (its parent may be read-only); a path that does not
+    exist yet is checked through its nearest existing ancestor, which must be a folder.
+    """
+    if path.exists():
+        # An in-place rebuild overwrites existing files, so a folder needs no write bit here;
+        # creating an entry in it fails with its own message.
+        need = os.X_OK if path.is_dir() else os.W_OK
+        if not os.access(path, need):
+            raise PermissionError(13, "Permission denied", str(path))
+        return
+    parent = path.parent
+    while not parent.exists() and parent != parent.parent:
+        parent = parent.parent
+    if not parent.is_dir():
+        raise NotADirectoryError(20, "Not a directory", str(path))
+    if not os.access(parent, os.W_OK | os.X_OK):
+        raise PermissionError(13, "Permission denied", str(path))
+
+
+def _fail(message: object, args: argparse.Namespace) -> int:
+    """Print a one-line error on stderr (and a JSON error on stdout under `--json`); return 2."""
+    text = " ".join(str(message).split())
+    if text.startswith("error: "):
+        text = text[len("error: ") :]
+    print(f"error: {text}", file=sys.stderr)
+    if getattr(args, "json", False) is True:
+        print(_json_text({"error": text}))
+    return 2
+
+
+def _known_check(kind: str, value: str | None, known: set[str]) -> None:
+    if value is not None and value not in known:
+        raise ValueError(f"unknown {kind} '{value}' (known: {', '.join(sorted(known))})")
+
+
+def _parse(parser: argparse.ArgumentParser, argv: list[str] | None) -> argparse.Namespace:
+    """Parse the command line; with `--json`, a parser error also prints a JSON error."""
+    words = sys.argv[1:] if argv is None else argv
+    if "--json" not in words:
+        return parser.parse_args(argv)
+    captured = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(captured):
+            return parser.parse_args(argv)
+    except SystemExit as exc:
+        text = captured.getvalue()
+        sys.stderr.write(text)
+        if exc.code not in (0, None):
+            line = next((x for x in reversed(text.splitlines()) if "error:" in x), "")
+            print(_json_text({"error": " ".join(line.split("error:", 1)[-1].split())}))
+        raise
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the CLI and return a process exit status.
 
@@ -1753,25 +1873,30 @@ def main(argv: list[str] | None = None) -> int:
         argv: Argument list to parse; defaults to `sys.argv[1:]`.
 
     Returns:
-        0 on success, 2 for a user error such as an unknown script or bad value.
+        0 on success, 2 for a user error such as an unknown script, a missing file, an
+        unwritable output or a bad value. The message is one line on stderr, and `--json`
+        commands also print `{"schema": 1, "error": ...}` on stdout.
     """
     parser = build_parser()
-    args = parser.parse_args(argv)
+    args = _parse(parser, argv)
+    try:
+        _check_arguments(parser, args)
+        return _dispatch(parser, args)
+    except KeyError as e:
+        return _fail(e.args[0] if e.args else e, args)
+    except OSError as e:
+        where = f"{e.filename}: " if e.filename else ""
+        return _fail(f"{where}{e.strerror or e}", args)
+    except ValueError as e:
+        return _fail(e, args)
 
+
+def _dispatch(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
+    """Run the parsed command; user errors propagate as KeyError, ValueError or OSError."""
     # Commands registered with an fn (sheets / packet / log) dispatch directly.
     fn = getattr(args, "fn", None)
     if fn is not None:
-        try:
-            return fn(args)
-        except KeyError as e:
-            print(f"error: {e.args[0]}")
-            return 2
-        except ValueError as e:
-            print(f"error: {e}")
-            return 2
-        except FileExistsError as e:
-            print(f"error: {e}")
-            return 2
+        return int(fn(args))
 
     if args.command == "manifest":
         mf = load_manifest()
@@ -1871,6 +1996,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "languages":
         lmap = load_language_map()
+        _known_check("family", args.family, {x.family for x in lmap.languages})
+        _known_check("script", args.script, {sid for x in lmap.languages for sid in x.scripts})
+        _known_check("status", args.status, {x.archive_status for x in lmap.languages})
         languages = lmap.filter_languages(
             family=args.family,
             tier=args.tier,
@@ -1918,6 +2046,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "network":
         net = load_lexical_network()
+        _known_check("relation", args.relation, {e.relation for e in net.edges})
         nodes_lookup = net.nodes_by_id()
         if args.cluster:
             edges = net.get_cluster_edges(args.cluster, relation=args.relation)

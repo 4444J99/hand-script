@@ -6,7 +6,7 @@ import io
 import json
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import UTC, date, datetime
 from pathlib import Path
 
@@ -17,7 +17,7 @@ NOW = datetime(2026, 12, 9, 20, 15, 30, tzinfo=UTC)
 
 def run(args):
     buffer = io.StringIO()
-    with redirect_stdout(buffer):
+    with redirect_stdout(buffer), redirect_stderr(buffer):
         code = cli.main(args)
     return code, buffer.getvalue()
 

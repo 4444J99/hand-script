@@ -253,7 +253,7 @@ def test_cli_never_writes_the_log(tmp_path: Path, capsys) -> None:
     before = path.read_bytes()
     argv = ["today", "--file", str(path), "--date", "2026-12-09", "-o", str(path)]
     assert cli.main(argv) == 2
-    assert "refusing" in capsys.readouterr().out
+    assert "refusing" in capsys.readouterr().err
     assert path.read_bytes() == before
     missing = tmp_path / "none.jsonl"
     assert cli.main(["today", "--file", str(missing), "-o", str(tmp_path / "t.html")]) == 0
@@ -264,7 +264,7 @@ def test_cli_rejects_a_bad_track(capsys) -> None:
     assert (
         cli.main(["today", "--file", str(FIXTURE_LOG), "--track", "nope", "-o", "/dev/null"]) == 2
     )
-    assert "error" in capsys.readouterr().out
+    assert "error" in capsys.readouterr().err
 
 
 def test_stale_days_threshold_is_the_reports() -> None:
