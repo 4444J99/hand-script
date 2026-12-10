@@ -124,7 +124,7 @@ def test_merge_cli_prints_the_counts_and_refuses_cleanly(tmp_path: Path, capsys)
     assert "1 from" in printed
     assert "1 duplicates dropped" in printed
     assert cli.main(["log", "merge", str(a), str(b), "-o", str(out)]) == 2
-    assert "--overwrite" in capsys.readouterr().out
+    assert "--overwrite" in capsys.readouterr().err
     assert (
         cli.main(["log", "merge", str(a), str(tmp_path / "none"), "-o", str(tmp_path / "x")]) == 2
     )
@@ -185,4 +185,4 @@ def test_check_cli_exit_codes_text_and_json(tmp_path: Path, capsys) -> None:
 
 def test_check_on_a_missing_file_is_a_usage_error(tmp_path: Path, capsys) -> None:
     assert cli.main(["log", "check", "--file", str(tmp_path / "none.jsonl")]) == 2
-    assert "cannot read" in capsys.readouterr().out
+    assert "cannot read" in capsys.readouterr().err

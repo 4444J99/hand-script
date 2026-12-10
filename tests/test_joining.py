@@ -369,7 +369,7 @@ def test_cli(capsys: pytest.CaptureFixture[str]) -> None:
     assert cli.main(["joining", "--json"]) == 0
     assert [e["script"] for e in json.loads(capsys.readouterr().out)] == JOINED
     assert cli.main(["joining", "hebrew"]) == 2
-    assert "no joining data" in capsys.readouterr().out
+    assert "no joining data" in capsys.readouterr().err
 
 
 def test_review_fixes() -> None:
