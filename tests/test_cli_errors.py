@@ -173,7 +173,7 @@ def _command_line(path, dest, kind, tmp_path):
                 positionals.append(scripts.available()[1])
         elif override and action.dest in {"script", "family"}:
             positionals.append(override)
-        elif action.required:
+        elif action.option_strings and action.required:
             after.setdefault(depth, []).extend(
                 [action.option_strings[-1], str(tmp_path / "ok.out")]
             )
