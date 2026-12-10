@@ -921,9 +921,11 @@ li { margin: 2px 0; }
   width: auto; height: auto; margin: 0; padding: 6px 10px;
   border: 1px solid #888; border-radius: 4px; background: #fff; color: #111;
   text-decoration: none; font: inherit; }
-:focus-visible { outline: 3px solid #ffd23c; outline-offset: 2px; }
-@media (prefers-color-scheme: dark) {
+:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+@media screen and (prefers-color-scheme: dark) {
   :root { color-scheme: dark; }
+  :focus-visible { outline-color: #ffd23c; }
+  .facets label, #shown { color: #aaa; }
   body { color: #e5e5e5; background: #111; }
   .search { background: #111; }
   .search input { background: #1a1a1a; border-color: #555; color: #e5e5e5; }

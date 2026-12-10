@@ -254,10 +254,13 @@ def _contrast(fg: str, bg: str) -> float:
     return (lighter + 0.05) / (darker + 0.05)
 
 
+DARK = "@media screen and (prefers-color-scheme: dark)"
+
+
 def test_index_has_a_dark_screen_style() -> None:
     css = _css(_index_html())
-    assert "@media (prefers-color-scheme: dark)" in css
-    dark_body = _decls(_media_block(css, "@media (prefers-color-scheme: dark)"), "body")
+    assert DARK in css
+    dark_body = _decls(_media_block(css, DARK), "body")
     assert _prop(dark_body, "color") == "#e5e5e5"
     assert _prop(dark_body, "background") == "#111"
 
@@ -272,7 +275,7 @@ def test_index_dark_style_is_absent_from_print_media() -> None:
 def test_index_text_meets_wcag_aa_in_both_colour_schemes() -> None:
     css = _css(_index_html())
     light_body = _decls(css, "body")
-    dark_body = _decls(_media_block(css, "@media (prefers-color-scheme: dark)"), "body")
+    dark_body = _decls(_media_block(css, DARK), "body")
     for scheme, decls in (("light", light_body), ("dark", dark_body)):
         ratio = _contrast(_prop(decls, "color"), _prop(decls, "background"))
         assert ratio >= 4.5, f"{scheme} scheme body contrast {ratio:.2f}:1 is below 4.5:1"
@@ -283,6 +286,32 @@ def test_index_has_a_visible_focus_outline() -> None:
     assert ":focus-visible" in css
     focus = _decls(css, ":focus-visible")
     assert "outline" in focus
+    # Light theme: the outline must reach 3:1 against the white page (WCAG 1.4.11).
+    outline_colour = re.search(r"#[0-9a-fA-F]{6}", _prop(focus, "outline"))
+    assert outline_colour is not None
+    assert _contrast(outline_colour.group(0), "#fff") >= 3.0
+    dark = _media_block(css, DARK)
+    dark_outline = _prop(_decls(dark, ":focus-visible"), "outline-color")
+    assert _contrast(dark_outline, "#111") >= 3.0
+
+
+def test_index_dark_mode_recolours_filter_labels_and_result_count() -> None:
+    css = _css(_index_html())
+    dark = _media_block(css, DARK)
+    colour = _prop(_decls(dark, ".facets label, #shown"), "color")
+    assert _contrast(colour, "#111") >= 4.5
+
+
+def test_sheet_dark_style_is_screen_only_and_focus_outline_contrasts() -> None:
+    from hand_script import sheets
+
+    css = sheets.CSS
+    assert DARK in css
+    assert "@media (prefers-color-scheme: dark)" not in css
+    focus = _decls(css, ":focus-visible")
+    outline_colour = re.search(r"#[0-9a-fA-F]{6}", _prop(focus, "outline"))
+    assert outline_colour is not None
+    assert _contrast(outline_colour.group(0), "#fff") >= 3.0
 
 
 def test_index_has_a_skip_to_content_link() -> None:

@@ -39,8 +39,9 @@ ol.notes li { margin-bottom: 1mm; page-break-inside: avoid; }
 .line.model { font-size: 26pt; line-height: 16mm; color: #bbb;
                white-space: nowrap; overflow: hidden; }
 .line.model.dark { color: #555; }
-:focus-visible { outline: 3px solid #ffd23c; outline-offset: 2px; }
-@media (prefers-color-scheme: dark) {
+:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+@media screen and (prefers-color-scheme: dark) {
+  :focus-visible { outline-color: #ffd23c; }
   body { color: #e5e5e5; background: #111; }
   .row { border-bottom-color: #555; }
   .cell { border-left-color: #555; }
