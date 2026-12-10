@@ -229,7 +229,7 @@ def test_cli_reports_missing_source_and_directory_destination(
     folder = tmp_path / "some_dir"
     folder.mkdir()
     assert cli.main(["log", "import", str(good), "-o", str(folder), "--overwrite"]) == 2
-    out = capsys.readouterr().out
+    out = capsys.readouterr().err
     assert out.startswith("error: ") and "some_dir" in out
     assert folder.is_dir() and list(folder.iterdir()) == []
     assert [p.name for p in tmp_path.iterdir() if p.name.startswith(".")] == []
