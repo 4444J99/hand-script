@@ -39,8 +39,6 @@ NAME_DESTS = {
     "status": None,
 }
 INPUT_DESTS = {
-    "file",
-    "log",
     "log_path",
     "renderings_path",
     "sources_json",
@@ -125,7 +123,9 @@ def _cases():
                 yield pytest.param(
                     path, action.dest, "name", id=f"{'-'.join(path)}:{action.dest}:name"
                 )
-            if action.dest in INPUT_DESTS and path != ("log", "add"):  # `log add` creates it
+            if action.dest in INPUT_DESTS or (
+                action.dest == "file" and path in {("log", "check"), ("log", "undo")}
+            ):  # a missing practice log is otherwise an empty one
                 yield pytest.param(
                     path, action.dest, "missing", id=f"{'-'.join(path)}:{action.dest}:missing"
                 )

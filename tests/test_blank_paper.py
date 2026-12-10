@@ -135,4 +135,4 @@ def test_bad_input_exits_2_with_a_message(argv: list[str], capsys) -> None:
     assert cli.main(argv) == 2
     captured = capsys.readouterr()
     assert captured.out == ""
-    assert captured.err.startswith("hand-script paper: ")
+    assert captured.err.startswith("error: ")

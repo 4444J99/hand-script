@@ -355,7 +355,7 @@ def test_cli_review_never_writes_over_the_log(tmp_path: Path, capsys) -> None:
     before = path.read_bytes()
     args = ["confusables", "katakana", "--sheet", "review", "--file", str(path)]
     assert cli.main([*args, "-o", str(path)]) == 2
-    assert "refusing" in capsys.readouterr().out
+    assert "refusing" in capsys.readouterr().err
     assert path.read_bytes() == before
 
 

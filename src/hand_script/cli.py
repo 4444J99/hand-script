@@ -233,7 +233,7 @@ def cmd_log_add(args: argparse.Namespace) -> int:
     """Record one practice sitting in the log file chosen by `_log_path`."""
     day = date.fromisoformat(args.date) if args.date else date.today()
     known = set(load_script_catalog().by_id()) | set(scripts.available())
-    _known_check("script", args.script, known)
+    _known_check("script", args.script.strip().lower(), known)
     scores = assess.parse_scores(args.score)
     assess.check_scores(args.script, scores)
     entry = log.make_entry(
@@ -297,10 +297,8 @@ def cmd_log_export(args: argparse.Namespace) -> int:
         with args.output.open("w", encoding="utf-8", newline="") as f:
             f.write(content)
     except OSError as e:
-        if args.output is None:
-            print(f"error: cannot write stdout: {e.strerror or e}", file=sys.stderr)
-        else:
-            return _fail(f"cannot write {args.output}: {e.strerror or e}", args)
+        where = "stdout" if args.output is None else str(args.output)
+        return _fail(f"cannot write {where}: {e.strerror or e}", args)
     return 0
 
 
@@ -1754,11 +1752,10 @@ _INT_RANGES: dict[str | tuple[str, str], tuple[int, int]] = {
 }
 _INT_ANY = frozenset({"seed"})
 # Options and arguments naming a file or folder the command reads. An explicit one that does
-# not exist is an error (a default path may be absent: no log yet is an empty log).
+# not exist is an error. A practice-log path (`--file`, `--log`) is not here: a missing log
+# is an empty one, and `log check` and `log undo` report it themselves.
 _INPUT_PATH_DESTS = frozenset(
     {
-        "file",
-        "log",
         "log_path",
         "renderings_path",
         "sources_json",
