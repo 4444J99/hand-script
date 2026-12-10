@@ -284,6 +284,26 @@ def test_the_guide_covers_what_the_issue_asks():
         assert needle.lower() in text.lower(), needle
 
 
+def test_the_guide_states_that_pages_is_enabled_and_how_it_is_refreshed_and_taken_down():
+    text = GUIDE.read_text(encoding="utf-8")
+    for needle in (
+        "GitHub Pages is enabled",
+        "https://4444j99.github.io/hand-script/",
+        "workflow_dispatch",
+        "manual",
+        "take the site down",
+        "Settings > Pages",
+    ):
+        assert needle.lower() in text.lower(), needle
+    workflow = WORKFLOW.read_text(encoding="utf-8")
+    for needle in (
+        "never runs on push, tag or release",
+        "https://4444j99.github.io/hand-script/",
+        "manual dispatch",
+    ):
+        assert needle.lower() in workflow.lower(), needle
+
+
 def test_every_relative_link_resolves():
     text = GUIDE.read_text(encoding="utf-8")
     for target in re.findall(r"\]\((?!https?:)([^)#]+)", text):
@@ -406,3 +426,12 @@ def test_guide_distinguishes_the_pages_and_release_candidate_site_builds():
     text = GUIDE.read_text(encoding="utf-8")
     assert "Pages adds\n`--fonts`" in text
     assert "`candidate/site` includes the registered faces" in text
+
+
+def test_the_guide_describes_check_and_takedown_exactly():
+    text = GUIDE.read_text(encoding="utf-8")
+    assert "site --date 2026-12-01 --fonts" in text
+    assert "does not fetch the live site" in text
+    assert "**None**" in text and "Unpublish" in text
+    workflow = WORKFLOW.read_text(encoding="utf-8")
+    assert "choose None" in workflow

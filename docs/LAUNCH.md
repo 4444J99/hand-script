@@ -1,10 +1,13 @@
 # Launch: putting the offline site on the web
 
 How the owner turns the release candidate into something a learner can open in a
-browser. Nothing here has been done: Pages is not enabled, no workflow has run, no
-release exists. Every step below is the owner's (README, "The owner's steps"); an agent
-only keeps this page and its checks true. Every command in the fenced blocks is checked
-by `tests/test_launch.py`.
+browser. GitHub Pages is enabled for this repository (source: GitHub Actions): the
+`pages` workflow ran on 2026-12-08 (run 48033605952, main 1f37f25) and the site is
+published at https://4444j99.github.io/hand-script/ (answers 200; byte-identical to a
+fresh `hand-script site --date 2026-12-01 --fonts` build). No release exists yet: tagging
+`v0.1.0` and creating the release are the owner's. Every step below is the owner's
+(README, "The owner's steps"); an agent only keeps this page and its checks true.
+Every command in the fenced blocks is checked by `tests/test_launch.py`.
 
 ## What the site contains
 
@@ -59,42 +62,48 @@ replaces the manual "open the site and try one filter" step of the Pages checkli
 
 ## Option 1: GitHub Pages, from the workflow
 
-`.github/workflows/pages.yml` runs only when the owner starts it by hand
-(`workflow_dispatch`); it does not run on push, tag or release. Like the
-`release-candidate` workflow, it builds with `tools/release_candidate.py`, but Pages adds
-`--fonts` so that its `candidate/site` includes the registered faces. It checks
+Pages is enabled for this repository: **Settings > Pages** has source **GitHub Actions**
+and the live address is https://4444j99.github.io/hand-script/. The deployed tree is what
+run 48033605952 of the `pages` workflow built on 2026-12-08 from main commit 1f37f25.
+
+`.github/workflows/pages.yml` still runs only when the owner starts it by hand
+(`workflow_dispatch`); it does not run on push, tag or release. Keep it manual: never
+dispatch it on a schedule and never add a push or release trigger. Like the
+`release-candidate` workflow, it builds the release candidate with
+`tools/release_candidate.py`, and Pages adds
+`--fonts` so that `candidate/site` includes the registered faces. It checks
 `SHA256SUMS` and deploys that site with the official Pages actions, each pinned by full
 commit SHA. Before building, it restores a cache keyed by `fonts.json` and the font
-licence registry. On a cache miss it runs `hand-script fonts --fetch`, which downloads only
-the registry's commit-pinned URLs and refuses a SHA-256 mismatch; on a hit it downloads
-nothing. The `site --fonts` build verifies the cached files again before they can enter the
-artifact. Its permissions are `contents: read`, `pages: write` and `id-token: write`.
+licence registry. On a
+cache miss it runs `hand-script fonts --fetch`, which downloads only the registry's
+commit-pinned URLs and refuses a SHA-256 mismatch; on a hit it downloads nothing. The
+`site --fonts` build verifies the cached files again before they can enter the artifact.
+Its permissions are `contents: read`, `pages: write` and `id-token: write`. <!-- allow-secret: documents workflow permissions, not a secret -->
 
-1. Decide the owner's questions below, the licence first.
-2. In the repository's **Settings > Pages**, set **Source** to **GitHub Actions**.
-3. Open the **Actions** tab, choose **pages**, and choose **Run workflow** on `main`.
-4. The deploy job prints the address (`https://<owner>.github.io/<repository>/`). Open it
-   and check the index loads, a filter works, and one contents page prints.
+To refresh the published site, open the **Actions** tab, choose **pages**, and choose
+**Run workflow** on `main`. The deploy job prints the address (`https://<owner>.github.io/<repository>/`). Open it
+and check the index loads, a filter works, and one contents page prints.
 
-Or run the read-only preflight check:
+A read-only preflight check verifies the workflow, the release-candidate tooling, the
+`main` CI runs and the GitHub Pages metadata; it does not fetch the live site. Only
+`--enable` compares the live files' SHA-256 digests with `site-manifest.json`, after it
+dispatches a deployment:
 
 ```bash
 .venv/bin/python tools/publish_pages.py --check
 ```
 
-Only once the owner says to enable GitHub Pages, run the single command that enables
-workflow mode, dispatches `pages.yml` on `main`, and checks the live site against
-`site-manifest.json`:
+To take the site down, open **Settings > Pages**, change **Source** away from **GitHub
+Actions**, then choose **None** in the branch dropdown and save (or use **Unpublish
+site** to remove the current deployment and keep the settings): the deployment is removed
+and the github.io address stops serving.
+The `pages` workflow stays in the repository and deploys nothing until it is started by
+hand again and Pages source points back at GitHub Actions.
 
-```bash
-.venv/bin/python tools/publish_pages.py --enable
-```
-
-It deploys only when started on `main`; a run on another branch or tag builds nothing
-public. The deployed tree contains every registered face its pages name and
-`fonts/OFL.txt`; its generated `@font-face` rules point only to those local files. Thus
-Tibetan, Ethiopic, Ogham, Runic, Coptic and Tifinagh do not depend on faces installed on a
-visitor's machine.
+The deployed tree contains every registered face its pages name and `fonts/OFL.txt`;
+its generated `@font-face` rules point only to those local files. Thus Tibetan, Ethiopic,
+Ogham, Runic, Coptic and Tifinagh do not depend on faces installed on a visitor's
+machine.
 
 ## Option 2: any static host, with the bundled faces
 

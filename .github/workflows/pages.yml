@@ -1,7 +1,11 @@
 name: pages
 # Publishes the offline site to GitHub Pages when the owner starts it by hand from the
-# Actions tab. It never runs on push, tag or release. Pages must first be enabled by the
-# owner (Settings > Pages > Source: GitHub Actions); see docs/LAUNCH.md.
+# Actions tab. It never runs on push, tag or release. Pages is enabled for this
+# repository (source: GitHub Actions) and the site is live at
+# https://4444j99.github.io/hand-script/; refresh it only by a manual dispatch of this
+# workflow from the Actions tab. To take the site down, change Pages source away from
+# GitHub Actions in Settings > Pages and choose None in the branch dropdown, then save
+# (or use Unpublish site): the deployment is removed and the address stops serving. See docs/LAUNCH.md.
 run-name: pages ${{ inputs.dispatch_id }}
 on:
   workflow_dispatch:
