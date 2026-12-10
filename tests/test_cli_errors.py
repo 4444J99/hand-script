@@ -243,3 +243,20 @@ def test_cases_cover_every_command_with_an_argument_to_get_wrong():
         "inspect-text",
         "verify-site",
     }, commands - covered
+
+
+def test_require_writable_checks_an_existing_folder_itself(tmp_path, monkeypatch):
+    from hand_script import cli
+
+    site_dir = tmp_path / "site"
+    site_dir.mkdir()
+    real_access = cli.os.access
+
+    def access(path, mode):
+        # The parent is read-only; the existing folder itself is writable.
+        return False if Path(path) == tmp_path else real_access(path, mode)
+
+    monkeypatch.setattr(cli.os, "access", access)
+    cli._require_writable(site_dir)  # does not raise
+    with pytest.raises(PermissionError):
+        cli._require_writable(tmp_path / "new" / "site")

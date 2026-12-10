@@ -1806,7 +1806,16 @@ def _check_arguments(parser: argparse.ArgumentParser, args: argparse.Namespace) 
 
 
 def _require_writable(path: Path) -> None:
-    """Fail before a long build when no file or folder can be created at `path`."""
+    """Fail before a long build when nothing can be written at `path`.
+
+    An existing folder is checked itself (its parent may be read-only); a path that does not
+    exist yet is checked through its nearest existing ancestor, which must be a folder.
+    """
+    if path.exists():
+        need = os.W_OK | os.X_OK if path.is_dir() else os.W_OK
+        if not os.access(path, need):
+            raise PermissionError(13, "Permission denied", str(path))
+        return
     parent = path.parent
     while not parent.exists() and parent != parent.parent:
         parent = parent.parent
