@@ -387,3 +387,14 @@ def test_an_interrupted_download_is_a_problem_not_a_crash() -> None:
         listener.close()
         thread.join(timeout=5)
     assert [p.kind for p in report.problems] == ["unreachable"]
+
+
+def test_a_manifest_date_the_builder_cannot_use_is_a_problem(served: str, folder: Path) -> None:
+    (folder / site_verify.MANIFEST_NAME).write_bytes(
+        site_verify.build_manifest(folder, [], "0.0.1", "9999-12-31")
+    )
+    assert [p.kind for p in site_verify.verify_published(served).problems] == ["bad-manifest"]
+
+
+def test_the_file_bound_admits_the_registered_fonts() -> None:
+    assert site_verify.MAX_FILE_BYTES >= 12 * 1024 * 1024

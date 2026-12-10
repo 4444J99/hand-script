@@ -261,7 +261,7 @@ def verify(folder: Path) -> Report:
 
 # Bounds for the published check: it is sequential and reads at most this much.
 MAX_PUBLISHED_FILES = 2000
-MAX_FILE_BYTES = 8 * 1024 * 1024
+MAX_FILE_BYTES = 32 * 1024 * 1024
 FETCH_TIMEOUT = 15.0
 
 
@@ -356,6 +356,11 @@ def verify_published(
         bundled = any(name.startswith(f"{site_fonts.FONTS_SUBDIR}/") for name in listed)
         try:
             site.build_site(root, day, bundle_fonts=bundled, font_dir=font_dir)
+        except OverflowError:
+            report.problems.append(
+                Problem("bad-manifest", MANIFEST_NAME, f"date {day} is too late")
+            )
+            return report
         except fonts.FontsError as e:
             first = str(e).splitlines()[0] if str(e) else "faces unavailable"
             detail = (
