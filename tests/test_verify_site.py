@@ -332,3 +332,58 @@ def test_a_folder_and_a_url_together_or_neither_is_an_error(
     assert cli.main(["verify-site"]) == 2
     assert cli.main(["verify-site", str(folder), "--url", "http://127.0.0.1:9/"]) == 2
     assert capsys.readouterr().err.count("error:") == 2
+
+
+def test_a_published_site_with_bundled_fonts_is_built_with_them(
+    served: str, folder: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (folder / "fonts").mkdir()
+    (folder / "fonts" / "Face.ttf").write_bytes(b"face")
+    files = [p for p in folder.rglob("*") if p.is_file()]
+    (folder / site_verify.MANIFEST_NAME).write_bytes(
+        site_verify.build_manifest(folder, files, "0.0.1", "2026-12-01")
+    )
+    # Without the faces the build cannot be compared: said so, not reported as behind.
+    problems = site_verify.verify_published(served, font_dir=tmp_path / "none").problems
+    assert [p.kind for p in problems] == ["not-compared"]
+    assert "fonts --fetch" in problems[0].detail
+    # With them the local build bundles fonts from the given folder.
+    seen: dict[str, object] = {}
+    real = site.build_site
+
+    def build(out: Path, start: date, *args: object, **kwargs: object) -> list[Path]:
+        seen.update(kwargs)
+        return real(out, start)
+
+    monkeypatch.setattr(site, "build_site", build)
+    site_verify.verify_published(served, font_dir=tmp_path)
+    assert seen == {"bundle_fonts": True, "font_dir": tmp_path}
+
+
+def test_an_interrupted_download_is_a_problem_not_a_crash() -> None:
+    import socket
+    import threading
+
+    listener = socket.socket()
+    listener.bind(("127.0.0.1", 0))
+    listener.listen(5)
+
+    def serve() -> None:
+        while True:
+            try:
+                conn, _ = listener.accept()
+            except OSError:
+                return
+            conn.recv(4096)
+            conn.sendall(b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\na\r\nabc")
+            conn.close()
+
+    thread = threading.Thread(target=serve, daemon=True)
+    thread.start()
+    try:
+        url = f"http://127.0.0.1:{listener.getsockname()[1]}/"
+        report = site_verify.verify_published(url, timeout=5)
+    finally:
+        listener.close()
+        thread.join(timeout=5)
+    assert [p.kind for p in report.problems] == ["unreachable"]

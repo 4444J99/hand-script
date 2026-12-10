@@ -9,6 +9,7 @@ leaves the folder or points at nothing, and every reference to the network.
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
 import posixpath
 import tempfile
@@ -282,7 +283,7 @@ def _fetch(url: str, timeout: float, limit: int) -> bytes:
     except urllib.error.HTTPError as e:
         kind = "missing" if e.code in (404, 410) else "unreachable"
         raise _FetchError(kind, f"HTTP {e.code}") from None
-    except (urllib.error.URLError, OSError, ValueError) as e:
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as e:
         reason = getattr(e, "reason", e)
         raise _FetchError("unreachable", str(reason)) from None
     if len(body) > limit:
@@ -308,6 +309,7 @@ def verify_published(
     timeout: float = FETCH_TIMEOUT,
     max_files: int = MAX_PUBLISHED_FILES,
     max_bytes: int = MAX_FILE_BYTES,
+    font_dir: str | Path | None = None,
 ) -> Report:
     """Check a published site against its own manifest and against a fresh local build.
 
@@ -318,7 +320,7 @@ def verify_published(
     difference from it (another version, a file main has that the site lacks, a file the
     site has that main no longer builds, other contents) is ``behind``.
     """
-    from . import site  # local import: site imports this module
+    from . import fonts, site, site_fonts  # local import: site imports this module
 
     base = base_url if base_url.endswith("/") else base_url + "/"
     report = Report(base, published=True)
@@ -351,7 +353,17 @@ def verify_published(
 
     with tempfile.TemporaryDirectory(prefix="hand-script-verify-") as tmp:
         root = Path(tmp) / "site"
-        site.build_site(root, day)
+        bundled = any(name.startswith(f"{site_fonts.FONTS_SUBDIR}/") for name in listed)
+        try:
+            site.build_site(root, day, bundle_fonts=bundled, font_dir=font_dir)
+        except fonts.FontsError as e:
+            first = str(e).splitlines()[0] if str(e) else "faces unavailable"
+            detail = (
+                f"the published site bundles fonts, so the comparison needs them: {first} "
+                "(run hand-script fonts --fetch, or pass --font-dir)"
+            )
+            report.problems.append(Problem("not-compared", MANIFEST_NAME, detail))
+            return report
         local, local_version, _ = _parse_manifest((root / MANIFEST_NAME).read_bytes())
     if local_version != report.version:
         detail = f"published hand-script {report.version}, main builds {local_version}"

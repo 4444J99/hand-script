@@ -194,7 +194,7 @@ def cmd_verify_site(args: argparse.Namespace) -> int:
     if bool(args.dir) == bool(args.url):
         raise ValueError("verify-site takes either a folder or --url BASE, not both or neither")
     if args.url:
-        report = site_verify.verify_published(args.url)
+        report = site_verify.verify_published(args.url, font_dir=args.font_dir)
     else:
         report = site_verify.verify(Path(args.dir))
     if args.json:
@@ -1268,6 +1268,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="instead of a folder, read-only check of the published site at this base URL: "
         "fetch its site-manifest.json and listed files, compare with the manifest and a fresh "
         "local build, and report anything behind main",
+    )
+    vs.add_argument(
+        "--font-dir",
+        help="with --url, for a site published with bundled fonts: folder of the faces "
+        "(default $HAND_SCRIPT_FONTS or fonts/)",
     )
     vs.add_argument("--json", action="store_true", help="Emit JSON output")
     vs.set_defaults(fn=cmd_verify_site)
