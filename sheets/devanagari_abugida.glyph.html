@@ -126,6 +126,12 @@ svg.ruling {
   main { max-width: none; border: none; padding: 0; }
 }
 
+:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+@media screen and (prefers-color-scheme: dark) {
+  html { filter: invert(1) hue-rotate(180deg); background: #fff; }
+}
+@media print { :focus-visible { outline: none !important; } }
+
 code, kbd, samp, pre, tt { font-family: "SFMono-Regular", Consolas, "Liberation Mono", "Noto Sans Mono", monospace; }
 </style>
 </head>

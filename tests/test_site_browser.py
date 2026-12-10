@@ -120,6 +120,48 @@ def smoke(site_dir: Path, browser: Any) -> list[str]:
         page.goto(index)
         _state(page, total, "initial list", problems)
 
+        def body_styles() -> dict[str, str]:
+            return page.evaluate(
+                "() => ({ bg: getComputedStyle(document.body).backgroundColor,"
+                " fg: getComputedStyle(document.body).color })"
+            )
+
+        # A dark screen style exists and print never shows it.
+        page.emulate_media(color_scheme="dark")
+        dark = body_styles()
+        if dark["bg"] != "rgb(17, 17, 17)" or dark["fg"] != "rgb(229, 229, 229)":
+            problems.append(
+                f"dark scheme body: {dark}, expected rgb(17, 17, 17) on rgb(229, 229, 229)"
+            )
+        page.emulate_media(color_scheme="light")
+        light = body_styles()
+        if light["bg"] != "rgb(255, 255, 255)" or light["fg"] != "rgb(17, 17, 17)":
+            problems.append(
+                f"light scheme body: {light}, expected rgb(255, 255, 255) on rgb(17, 17, 17)"
+            )
+        page.emulate_media(media="print", color_scheme="dark")
+        printed = body_styles()
+        if printed["bg"] != "rgb(255, 255, 255)" or printed["fg"] != "rgb(17, 17, 17)":
+            problems.append(f"dark style shows in print media: {printed}")
+        page.emulate_media(media="screen", color_scheme="light")
+
+        # Keyboard focus: Tab reaches the skip link and it shows a visible outline.
+        page.keyboard.press("Tab")
+        skip = page.locator(".skip-link").first
+        if not skip.is_visible():
+            problems.append("skip link is not visible when focused")
+        outline = page.evaluate(
+            "(el) => getComputedStyle(el).outlineStyle + ' ' + getComputedStyle(el).outlineWidth",
+            skip.element_handle(),
+        )
+        if "0px" in outline or outline.startswith("none"):
+            problems.append(f"focused skip link has no visible outline: {outline}")
+        # Activating the skip link moves focus to #content.
+        page.keyboard.press("Enter")
+        target = page.evaluate("document.activeElement ? document.activeElement.id : null")
+        if target != "content":
+            problems.append(f"skip link did not move focus to #content ({target!r})")
+
         # The search box narrows the list and clearing it restores it.
         page.fill("#q", "greek")
         narrowed = _visible(page)

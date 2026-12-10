@@ -47,6 +47,7 @@ ol.notes li { margin-bottom: 1mm; page-break-inside: avoid; }
 .line.model { font-size: 26pt; line-height: 16mm; color: #bbb;
                white-space: nowrap; overflow: hidden; }
 .line.model.dark { color: #555; }
+@media print { body { color: #222 !important; background: #fff !important; } }
 """
 CSS = paper.page_css(CSS)
 

@@ -182,9 +182,24 @@ MONO_FONTS = '"SFMono-Regular", Consolas, "Liberation Mono", "Noto Sans Mono", m
 MONO_RULE = f"code, kbd, samp, pre, tt {{ font-family: {MONO_FONTS}; }}"
 
 
+# Screen-only accessibility rules shared by every sheet. A dark colour preference inverts
+# the whole page (white paper becomes near-black, every explicit text, ruling and glyph
+# colour stays as far from the background as before), so no per-element colour is left
+# behind; print media never matches. The focus outline is dark blue on the light page.
+SCREEN_RULES = """:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+@media screen and (prefers-color-scheme: dark) {
+  html { filter: invert(1) hue-rotate(180deg); background: #fff; }
+}
+@media print { :focus-visible { outline: none !important; } }
+"""
+
+
 def page_css(css: str) -> str:
     """A page stylesheet with `FALLBACK_FONTS` filled in and the monospace rule added."""
-    return css.replace("FALLBACK_FONTS", FALLBACK_FONTS) + "\n" + MONO_RULE + "\n"
+    css = css.replace("FALLBACK_FONTS", FALLBACK_FONTS)
+    if SCREEN_RULES not in css:
+        css += "\n" + SCREEN_RULES
+    return css + "\n" + MONO_RULE + "\n"
 
 
 _PREFIX_SCRIPT = (
