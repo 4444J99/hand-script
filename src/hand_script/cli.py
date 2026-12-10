@@ -43,6 +43,7 @@ from hand_script import (
     site,
     site_fonts,
     site_verify,
+    stills,
     today,
     translate,
     transliterate,
@@ -204,6 +205,13 @@ def cmd_verify_site(args: argparse.Namespace) -> int:
             print(problem, file=sys.stderr)
         print(report.summary())
     return 0 if report.ok else 1
+
+
+def cmd_stills(args: argparse.Namespace) -> int:
+    """Render one 1080 x 1350 PNG practice-sheet still per complete script, with a manifest."""
+    manifest = stills.render(Path(args.out), args.script or None)
+    print(f"wrote {len(manifest['images'])} stills and {stills.MANIFEST} to {args.out}")
+    return 0
 
 
 def cmd_hands(args: argparse.Namespace) -> int:
@@ -1738,6 +1746,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_chs.add_argument("-o", "--output", type=Path, default=None, help="output HTML path")
     _add_paper(p_chs)
     p_chs.set_defaults(fn=cmd_cheatsheet)
+
+    p_stl = sub.add_parser(
+        "stills",
+        help="render one 1080x1350 PNG practice-sheet still per complete script (headless "
+        "Chromium) with a sha256 manifest",
+    )
+    p_stl.add_argument("script", nargs="*", help="limit to these complete scripts (default: all)")
+    p_stl.add_argument("--out", metavar="DIR", default="stills", help="output folder")
+    p_stl.set_defaults(fn=cmd_stills)
 
     p_crd = sub.add_parser(
         "cards", help="write printable letter flashcards (front: letter, back: name and sound)"
