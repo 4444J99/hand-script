@@ -562,7 +562,8 @@ rm -rf site && .venv/bin/hand-script site --out site --date 2026-12-01
 .venv/bin/hand-script verify-site site
 .venv/bin/hand-script verify-site site --json
 # One 1080 x 1350 PNG practice-sheet still per complete script, plus stills-manifest.json
-# (script, source, sha256); needs playwright and Chromium (HAND_SCRIPT_CHROMIUM)
+# (script, source, sha256); needs playwright, Chromium (HAND_SCRIPT_CHROMIUM) and the faces
+# from `hand-script fonts --fetch`
 .venv/bin/hand-script stills --out stills
 # Read-only check of the PUBLISHED site (GET requests only, sequential, bounded): fetches
 # site-manifest.json and every listed file, compares them with that manifest and with a fresh

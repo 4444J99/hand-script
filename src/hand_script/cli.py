@@ -209,7 +209,7 @@ def cmd_verify_site(args: argparse.Namespace) -> int:
 
 def cmd_stills(args: argparse.Namespace) -> int:
     """Render one 1080 x 1350 PNG practice-sheet still per complete script, with a manifest."""
-    manifest = stills.render(Path(args.out), args.script or None)
+    manifest = stills.render(Path(args.out), args.script or None, args.font_dir)
     print(f"wrote {len(manifest['images'])} stills and {stills.MANIFEST} to {args.out}")
     return 0
 
@@ -1754,6 +1754,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_stl.add_argument("script", nargs="*", help="limit to these complete scripts (default: all)")
     p_stl.add_argument("--out", metavar="DIR", default="stills", help="output folder")
+    p_stl.add_argument(
+        "--font-dir",
+        help="folder of the registered faces (default $HAND_SCRIPT_FONTS or fonts/; "
+        "fetch them with `hand-script fonts --fetch`)",
+    )
     p_stl.set_defaults(fn=cmd_stills)
 
     p_crd = sub.add_parser(

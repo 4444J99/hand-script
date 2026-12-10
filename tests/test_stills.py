@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from hand_script import cli, coverage, stills
+from hand_script import cli, coverage, fonts, stills
 from hand_script import scripts as alphabet_data
 
 IDS = ["greek", "hebrew", "latin"]
@@ -61,8 +61,53 @@ def test_script_without_a_source_is_refused() -> None:
         stills.render_html(script)
 
 
+def test_both_practice_forms_are_shown() -> None:
+    script = alphabet_data.load("latin")
+    html = stills.render_html(script)
+    first = script["letters"][0]["practice"]
+    assert " ".join(first[:2]) in html
+
+
+def test_shown_notes_are_short_when_the_file_has_enough() -> None:
+    for sid in stills.complete_scripts():
+        script = alphabet_data.load(sid)
+        shown = stills.shown_letters(script)
+        assert len(shown) == min(stills.LETTERS, len(script["letters"]))
+        short = [x for x in script["letters"] if len(x.get("formation", "")) <= stills.NOTE_LIMIT]
+        if len(short) >= stills.LETTERS:
+            assert all(len(x.get("formation", "")) <= stills.NOTE_LIMIT for x in shown)
+
+
+def test_missing_fonts_are_reported_not_rendered(tmp_path: Path) -> None:
+    script = alphabet_data.load("tibetan")
+    with pytest.raises(fonts.FontsError, match="missing"):
+        stills.faces_for(script, tmp_path)
+    with pytest.raises(fonts.FontsError, match="fonts --fetch"):
+        stills.render(tmp_path / "out", ["tibetan"], font_dir=tmp_path)
+    assert not (tmp_path / "out" / stills.MANIFEST).exists()
+
+
+def test_html_names_registered_faces_by_file_url(tmp_path: Path) -> None:
+    script = alphabet_data.load("greek")
+    face = tmp_path / "NotoSerif-Regular.ttf"
+    html = stills.render_html(script, {"Noto Serif": face})
+    assert "@font-face{font-family:'Noto Serif'" in html
+    assert face.resolve().as_uri() in html
+
+
+def _require_fonts() -> Path:
+    directory = fonts.font_dir()
+    try:
+        for sid in IDS:
+            stills.faces_for(alphabet_data.load(sid), directory)
+    except fonts.FontsError:
+        pytest.skip("faces not fetched (hand-script fonts --fetch)")
+    return directory
+
+
 def test_render_size_manifest_and_determinism(tmp_path: Path) -> None:
     _require_browser(tmp_path)
+    _require_fonts()
     first = stills.render(tmp_path / "a", IDS)
     second = stills.render(tmp_path / "b", IDS)
     assert [e["script"] for e in first["images"]] == IDS
