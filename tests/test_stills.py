@@ -139,17 +139,28 @@ def test_hanzi_notes_come_from_stroke_order() -> None:
     assert '<div class="note"></div>' not in html
 
 
-def test_text_characters_beyond_the_letters_face_get_registered_faces() -> None:
+def test_text_characters_beyond_the_letters_face_get_registered_faces(tmp_path: Path) -> None:
+    """The faces chosen for Ethiopic are named in the error for an empty font folder, so the
+    selection is checked without the font files."""
     script = alphabet_data.load("ethiopic")
-    needed = set()
-    directory = fonts.font_dir()
-    try:
-        needed = set(stills.faces_for(script, directory))
-    except fonts.FontsError as exc:
-        # the registry picks the same faces whether or not the files are present
-        assert "Noto Serif Ethiopic" in str(exc)
-        return
-    assert "Noto Serif Ethiopic" in needed and "Noto Serif" in needed
+    with pytest.raises(fonts.FontsError) as err:
+        stills.faces_for(script, tmp_path)
+    assert "NotoSerifEthiopic-Regular.ttf" in str(err.value)
+    assert "NotoSerif-Regular.ttf" in str(err.value)
+
+
+def test_png_and_manifest_are_replaced_atomically(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    target = tmp_path / "x.png"
+    target.write_bytes(b"old")
+    stills._replace(target, b"new")
+    assert target.read_bytes() == b"new"
+    monkeypatch.setattr(os, "replace", lambda *_: (_ for _ in ()).throw(OSError("boom")))
+    with pytest.raises(OSError):
+        stills._replace(target, b"newer")
+    assert target.read_bytes() == b"new"
+    assert [p.name for p in tmp_path.iterdir()] == ["x.png"]
 
 
 def test_stills_completes_script_ids() -> None:

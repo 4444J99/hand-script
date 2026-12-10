@@ -263,7 +263,7 @@ def render(out: Path, ids: list[str] | None = None, font_dir: str | Path | None 
                     raise ValueError(f"{sid}: formation note does not fit: {', '.join(clipped)}")
                 png = page.screenshot(type="png", animations="disabled")
                 name = f"{sid}.png"
-                (out / name).write_bytes(png)
+                _replace(out / name, png)
                 entries.append(
                     {
                         "script": sid,
