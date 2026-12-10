@@ -44,7 +44,7 @@ h1 {{ font-size: 64px; margin: 0 0 28px; }}
 .info b {{ font-size: 28px; display: block; }}
 .note {{ color: #555; margin-top: 6px; font-size: 18px; }}
 footer {{ border-top: 3px solid #222; margin-top: 24px; padding-top: 14px; font-size: 20px;
-          line-height: 1.35; color: #333; max-height: 130px; overflow: hidden; }}
+          line-height: 1.35; color: #333; flex: none; }}
 """
 
 # Letters whose formation note is longer than this are passed over while enough shorter
@@ -62,6 +62,10 @@ _FIT_JS = """(min) => {
     }
     if (card.scrollHeight > card.clientHeight) bad.push(card.querySelector('b').textContent);
   }
+  const page = document.documentElement;
+  if (page.scrollHeight > page.clientHeight || page.scrollWidth > page.clientWidth) {
+    bad.push('page');
+  }
   return bad;
 }"""
 
@@ -74,11 +78,16 @@ def source_of(script: dict) -> tuple[str, str] | None:
     return None
 
 
+def note_of(letter: dict) -> str:
+    """The letter's formation note, or its `stroke_order` where the file keeps it there."""
+    return str(letter.get("formation") or letter.get("stroke_order") or "")
+
+
 def shown_letters(script: dict) -> list[dict]:
     """The six letters pictured: the first ones whose formation note is short enough to
     show whole, topped up with the next in order if the file has fewer than six."""
     letters = script["letters"]
-    short = [x for x in letters if len(x.get("formation", "")) <= NOTE_LIMIT]
+    short = [x for x in letters if len(note_of(x)) <= NOTE_LIMIT]
     chosen = short[:LETTERS]
     if len(chosen) < LETTERS:
         chosen += [x for x in letters if x not in chosen][: LETTERS - len(chosen)]
@@ -88,6 +97,15 @@ def shown_letters(script: dict) -> list[dict]:
 
 def _codepoints(letters: list[dict]) -> set[int]:
     return {ord(c) for x in letters for c in "".join(x["practice"][:2]) if not c.isspace()}
+
+
+def _text_codepoints(script: dict) -> set[int]:
+    """Every character of the words printed in the cards and the footer."""
+    src = source_of(script) or ("", "")
+    parts = [script["name"], *src]
+    for x in shown_letters(script):
+        parts += [x["name"], x.get("sound", ""), note_of(x)]
+    return {ord(c) for part in parts for c in part if not c.isspace() and ord(c) > 0x7F}
 
 
 def faces_for(script: dict, directory: str | Path | None = None) -> dict[str, Path]:
@@ -110,8 +128,21 @@ def faces_for(script: dict, directory: str | Path | None = None) -> dict[str, Pa
             f"{script['id']}: no registered face covers every letter shown "
             f"(font list: {script['font']})"
         )
-    needed = list(dict.fromkeys([candidates[0], "Noto Serif"]))
-    return site_fonts.verified_files(needed, directory)
+    needed = [candidates[0], "Noto Serif"]
+    # Characters of the printed words that neither face covers (the Phoenician or Ethiopic
+    # examples in a formation note, say) come from other registered faces: the script's own
+    # font list first, then the rest of the registry. A character no registered face
+    # covers is left to the machine's own fonts.
+    stack = site_fonts.named_families(f"<style>{probe}</style>")
+    pool = [*stack, *(f for f in fonts.families() if f not in stack)]
+    missing = {c for c in _text_codepoints(script) if not any(fonts.covers(f, c) for f in needed)}
+    while missing:
+        family = next((f for f in pool if any(fonts.covers(f, c) for c in missing)), None)
+        if family is None:
+            break
+        needed.append(family)
+        missing = {c for c in missing if not fonts.covers(family, c)}
+    return site_fonts.verified_files(list(dict.fromkeys(needed)), directory)
 
 
 def render_html(script: dict, files: dict[str, Path] | None = None) -> str:
@@ -134,7 +165,11 @@ def render_html(script: dict, files: dict[str, Path] | None = None) -> str:
             for fam, path in files.items()
         )
         glyph_font = next(iter(files))
-        text_font = "Noto Serif" if "Noto Serif" in files else glyph_font
+        text_font = "', '".join(
+            ["Noto Serif", *(f for f in files if f != "Noto Serif")]
+            if "Noto Serif" in files
+            else list(files)
+        )
     cards = []
     for letter in shown_letters(script):
         forms = " ".join(letter["practice"][:2])
@@ -142,7 +177,7 @@ def render_html(script: dict, files: dict[str, Path] | None = None) -> str:
             f'<div class="card"><div class="glyph" style="font-family: \'{glyph_font}\', '
             f'serif">{escape(forms)}</div>'
             f'<div class="info"><b>{escape(letter["name"])}</b>{escape(letter.get("sound", ""))}'
-            f'<div class="note">{escape(letter.get("formation", ""))}</div></div></div>'
+            f'<div class="note">{escape(note_of(letter))}</div></div></div>'
         )
     return (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
@@ -158,6 +193,16 @@ def render_html(script: dict, files: dict[str, Path] | None = None) -> str:
 def complete_scripts() -> list[str]:
     """Ids of the alphabet data files `coverage` marks complete, in registry order."""
     return [sid for sid in alphabet_data.available() if not coverage.gaps(sid)]
+
+
+def _replace(path: Path, data: bytes) -> None:
+    """Write `data` to a sibling file, then rename it over `path` (never a partial file)."""
+    tmp = path.with_name(path.name + ".part")
+    try:
+        tmp.write_bytes(data)
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def render(out: Path, ids: list[str] | None = None, font_dir: str | Path | None = None) -> dict:
@@ -181,6 +226,7 @@ def render(out: Path, ids: list[str] | None = None, font_dir: str | Path | None 
             raise KeyError(f"not a complete script: {', '.join(bad)}; choose from {complete}")
         complete = [i for i in complete if i in ids]
     out.mkdir(parents=True, exist_ok=True)
+    (out / MANIFEST).unlink(missing_ok=True)  # no stale manifest beside half-replaced images
     needed = {sid: faces_for(alphabet_data.load(sid), font_dir) for sid in complete}
     entries, skipped = [], []
     with (
@@ -232,8 +278,8 @@ def render(out: Path, ids: list[str] | None = None, font_dir: str | Path | None 
         finally:
             ctx.close()
     manifest = {"schema": SCHEMA, "images": entries, "skipped": skipped}
-    (out / MANIFEST).write_text(
-        json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
-        encoding="utf-8",
+    _replace(
+        out / MANIFEST,
+        (json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode(),
     )
     return manifest

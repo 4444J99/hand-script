@@ -128,3 +128,31 @@ def test_render_size_manifest_and_determinism(tmp_path: Path) -> None:
 def test_cli_and_unknown_script(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert cli.main(["stills", "nonsense", "--out", str(tmp_path)]) == 2
     assert "nonsense" in capsys.readouterr().err
+
+
+def test_hanzi_notes_come_from_stroke_order() -> None:
+    script = alphabet_data.load("hanzi")
+    shown = stills.shown_letters(script)
+    assert all(stills.note_of(x) == x["stroke_order"] for x in shown)
+    html = stills.render_html(script)
+    assert all(x["stroke_order"].split(":")[0][:1] in html for x in shown)
+    assert '<div class="note"></div>' not in html
+
+
+def test_text_characters_beyond_the_letters_face_get_registered_faces() -> None:
+    script = alphabet_data.load("ethiopic")
+    needed = set()
+    directory = fonts.font_dir()
+    try:
+        needed = set(stills.faces_for(script, directory))
+    except fonts.FontsError as exc:
+        # the registry picks the same faces whether or not the files are present
+        assert "Noto Serif Ethiopic" in str(exc)
+        return
+    assert "Noto Serif Ethiopic" in needed and "Noto Serif" in needed
+
+
+def test_stills_completes_script_ids() -> None:
+    from hand_script import completion
+
+    assert completion.REGISTRY_ARGUMENTS[(("stills",), "script")][0] == "alphabets"
