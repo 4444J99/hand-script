@@ -27,6 +27,7 @@ EXPECTED_REGISTRIES: tuple[str, ...] = (
     "cherokee",
     "confusables",
     "coptic",
+    "copying_exercises",
     "cyrillic",
     "devanagari",
     "elder-futhark",
@@ -98,6 +99,7 @@ def _result(name: str, required: bool, action: Callable[[], object], repair: str
 # shipped registry not named here is an alphabet registry.
 REGISTRY_SCHEMAS: dict[str, str] = {
     "confusables": "hand-script.confusables/1",
+    "copying_exercises": "hand-script.copying-exercises/1",
     "font_licenses": "hand-script.font-licenses/1",
     "fonts": "hand-script.fonts/1",
     "founding_texts": "hand-script.founding-texts/1",

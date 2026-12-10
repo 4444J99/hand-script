@@ -76,6 +76,7 @@ class PracticePassage:
     gloss: str
     focus_nodes: tuple[str, ...]
     practice_note: str
+    source: str = ""
 
 
 @dataclass(frozen=True)

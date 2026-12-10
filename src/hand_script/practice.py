@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 
 from hand_script import paper
+from hand_script.copying import copying_passages
 from hand_script.etymology import (
     LexicalNetwork,
     PracticePassage,
@@ -407,6 +408,20 @@ def _render_passage_card(
         )
     lex_block = f'<ul class="lexical-list">{"".join(lex_items)}</ul>' if lex_items else ""
 
+    if passage.source:
+        notes_html = (
+            '<div class="subnote"><strong>Copying exercise.</strong> Copy the line exactly; '
+            "the text is taken verbatim from the public-domain edition below.<br>"
+            f"<strong>Source:</strong> {html.escape(passage.source)}</div>"
+        )
+    else:
+        notes_html = (
+            '<div class="subnote"><strong>Transliteration:</strong> '
+            f"{html.escape(passage.transliteration)}<br>"
+            f"<strong>Gloss:</strong> {html.escape(passage.gloss)}<br>"
+            f"<strong>Handwriting Focus:</strong> {html.escape(passage.practice_note)}</div>"
+        )
+
     rows_html: list[str] = []
     for row_idx in range(practice_rows):
         if row_idx == 0:
@@ -445,10 +460,7 @@ def _render_passage_card(
         "</div>"
         f'<div class="passage-specimen" dir="{text_dir}">'
         f"<bdi>{html.escape(passage.text)}</bdi></div>"
-        f'<div class="subnote"><strong>Transliteration:</strong> '
-        f"{html.escape(passage.transliteration)}<br>"
-        f"<strong>Gloss:</strong> {html.escape(passage.gloss)}<br>"
-        f"<strong>Handwriting Focus:</strong> {html.escape(passage.practice_note)}</div>"
+        f"{notes_html}"
         f"{lex_block}"
         f"{''.join(rows_html)}"
         f"{obs_row}"
@@ -469,10 +481,13 @@ def render_practice_sheet(
     cat = catalog or load_script_catalog()
     net = network or load_lexical_network(script_catalog=cat)
 
+    extra = {p.ref: p for p in copying_passages()}
     if passage_refs is None:
-        selected = net.passages
+        selected = net.passages + tuple(extra.values())
     else:
-        selected = tuple(net.get_passage(ref) for ref in passage_refs)
+        selected = tuple(
+            extra[ref] if ref in extra else net.get_passage(ref) for ref in passage_refs
+        )
     if not selected:
         raise ValueError("at least one passage is required to render a practice sheet")
 

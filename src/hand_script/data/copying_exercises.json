@@ -1,0 +1,73 @@
+{
+  "schema": "hand-script.copying-exercises/1",
+  "scope": "One entry for each language in languages.json that has no opening passage in lexical_network.json. An entry carries either a passage copied verbatim from a named public-domain edition (with the URL it was read from) or the reason none is recorded. Text is never composed or reconstructed.",
+  "entries": [
+    {
+      "language": "old-english",
+      "passage": {
+        "ref": "BEOWULF.WYATT.1-2",
+        "work": "Beowulf, lines 1-2 (Prelude)",
+        "script": "latin",
+        "text": "Hwæt! wē Gār-Dena in gēar-dagum þēod-cyninga þrym gefrūnon,",
+        "edition": "A. J. Wyatt (ed.), Beowulf, with the Finnsburg Fragment (Cambridge: Cambridge University Press, 1894), based on Zupitza's autotypes",
+        "url": "https://en.wikisource.org/wiki/Beowulf_(Wyatt)/Beowulf_00",
+        "public_domain": "public-domain",
+        "public_domain_note": "Anonymous poem; the 1894 edition was published before 1929."
+      }
+    },
+    {
+      "language": "middle-english",
+      "passage": {
+        "ref": "CANTERBURY.SKEAT.GP.1-2",
+        "work": "Geoffrey Chaucer, The Canterbury Tales, General Prologue, lines 1-2",
+        "script": "latin",
+        "text": "Whan that Aprille with his shoures sote The droghte of Marche hath perced to the rote,",
+        "edition": "Walter W. Skeat (ed.), The Complete Works of Geoffrey Chaucer, vol. IV: The Canterbury Tales (Oxford: Clarendon Press, 1894), as transcribed in Project Gutenberg eBook #22120",
+        "url": "https://www.gutenberg.org/ebooks/22120",
+        "public_domain": "public-domain",
+        "public_domain_note": "Fourteenth-century text; the 1894 edition is long out of copyright."
+      }
+    },
+    {
+      "language": "finnish",
+      "passage": {
+        "ref": "KALEVALA.1849.1.1-2",
+        "work": "Elias Lönnrot, Kalevala (1849 edition), poem 1, lines 1-2",
+        "script": "latin",
+        "text": "Mieleni minun tekevi, aivoni ajattelevi",
+        "edition": "Elias Lönnrot (comp.), Kalevala (1849 edition, Helsinki: Suomalaisen Kirjallisuuden Seura), as transcribed in Project Gutenberg eBook #7000",
+        "url": "https://www.gutenberg.org/ebooks/7000",
+        "public_domain": "public-domain",
+        "public_domain_note": "Lönnrot died in 1884; the 1849 edition is long out of copyright."
+      }
+    },
+    {
+      "language": "japanese",
+      "reason": "No verbatim transcription of a named public-domain edition (the Kokushi taikei Kojiki of 1897-1901 is the candidate) could be read from a stable page in this pass, so no text is recorded."
+    },
+    {
+      "language": "tamil",
+      "reason": "The Wikisource transcription of Puranaanuru 192 names no edition, and the Caminataiyar edition of 1894 could not be read as text, so no citable source for a passage was found."
+    },
+    {
+      "language": "classical-malay",
+      "reason": "No public-domain Jawi transcription of the Shellabear edition of Sejarah Melayu (1896) was found as text, so no passage is recorded."
+    },
+    {
+      "language": "swahili",
+      "reason": "The only edition in the registry, Knappert's Het epos van Heraklios (1958), is not in the public domain, and no public-domain edition of the Utendi wa Tambuka text was found."
+    },
+    {
+      "language": "turkish",
+      "reason": "The registry's edition (Golpinarli, 1943) is not recorded as public domain, and no public-domain edition of a Yunus Emre poem was found as text."
+    },
+    {
+      "language": "classical-nahuatl",
+      "reason": "The registry's edition (Anderson and Dibble, Florentine Codex, 1950-1982) is in copyright, and no public-domain transcription of the Nahuatl text was found."
+    },
+    {
+      "language": "geez",
+      "reason": "Dillmann's Octateuchus Aethiopicus (1853) is public domain, but no transcription of its Genesis text could be read as text, so no passage is recorded."
+    }
+  ]
+}
