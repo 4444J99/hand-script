@@ -4,7 +4,7 @@ How the owner turns the release candidate into something a learner can open in a
 browser. GitHub Pages is enabled for this repository (source: GitHub Actions): the
 `pages` workflow ran on 2026-12-08 (run 48033605952, main 1f37f25) and the site is
 published at https://4444j99.github.io/hand-script/ (answers 200; byte-identical to a
-fresh `hand-script site --date 2026-12-01` build). No release exists yet: tagging
+fresh `hand-script site --date 2026-12-01 --fonts` build). No release exists yet: tagging
 `v0.1.0` and creating the release are the owner's. Every step below is the owner's
 (README, "The owner's steps"); an agent only keeps this page and its checks true.
 Every command in the fenced blocks is checked by `tests/test_launch.py`.
@@ -85,14 +85,18 @@ To refresh the published site, open the **Actions** tab, choose **pages**, and c
 and check the index loads, a filter works, and one contents page prints.
 
 A read-only preflight check verifies the workflow, the release-candidate tooling, the
-`main` CI runs and the live site's SHA-256 digests against `site-manifest.json`:
+`main` CI runs and the GitHub Pages metadata; it does not fetch the live site. Only
+`--enable` compares the live files' SHA-256 digests with `site-manifest.json`, after it
+dispatches a deployment:
 
 ```bash
 .venv/bin/python tools/publish_pages.py --check
 ```
 
 To take the site down, open **Settings > Pages**, change **Source** away from **GitHub
-Actions**, and save: the deployment is removed and the github.io address stops serving.
+Actions**, then choose **None** in the branch dropdown and save (or use **Unpublish
+site** to remove the current deployment and keep the settings): the deployment is removed
+and the github.io address stops serving.
 The `pages` workflow stays in the repository and deploys nothing until it is started by
 hand again and Pages source points back at GitHub Actions.
 

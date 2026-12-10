@@ -4,8 +4,8 @@ name: pages
 # repository (source: GitHub Actions) and the site is live at
 # https://4444j99.github.io/hand-script/; refresh it only by a manual dispatch of this
 # workflow from the Actions tab. To take the site down, change Pages source away from
-# GitHub Actions in Settings > Pages: the deployment is removed and the address stops
-# serving. See docs/LAUNCH.md.
+# GitHub Actions in Settings > Pages and choose None in the branch dropdown, then save
+# (or use Unpublish site): the deployment is removed and the address stops serving. See docs/LAUNCH.md.
 run-name: pages ${{ inputs.dispatch_id }}
 on:
   workflow_dispatch:

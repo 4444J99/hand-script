@@ -426,3 +426,12 @@ def test_guide_distinguishes_the_pages_and_release_candidate_site_builds():
     text = GUIDE.read_text(encoding="utf-8")
     assert "Pages adds\n`--fonts`" in text
     assert "`candidate/site` includes the registered faces" in text
+
+
+def test_the_guide_describes_check_and_takedown_exactly():
+    text = GUIDE.read_text(encoding="utf-8")
+    assert "site --date 2026-12-01 --fonts" in text
+    assert "does not fetch the live site" in text
+    assert "**None**" in text and "Unpublish" in text
+    workflow = WORKFLOW.read_text(encoding="utf-8")
+    assert "choose None" in workflow
