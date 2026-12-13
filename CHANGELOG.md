@@ -7,6 +7,10 @@ pull request that brought it in.
 
 ## [Unreleased]
 
+### Fixed
+
+- `tools/doc_links.py`: trim whitespace on HTML ``href`` and ``src`` values before resolving paths, and dedent GitHub footnote continuation paragraphs so links inside them are checked (#280).
+
 ### Added
 
 - `tests/test_doc_links.py` and `tools/doc_links.py`: check every relative link in README.md, CONTRIBUTING.md, SECURITY.md, AGENTS.md, CHANGELOG.md and docs/*.md and fail on a link whose target file is missing or whose #anchor names no heading of the target page; external links are skipped and nothing touches the network, and the fixtures prove each failure kind is detected; pages are read with markdown-it-py, added to the `dev` extra and pinned (#280).
