@@ -80,6 +80,9 @@ def _problems(tmp_path: Path, page: str, **others: str) -> list[str]:
         ("[a](target.md#see-the-guide)", "# See [the guide](x.md)\n"),
         ("[a](target.md#हिन्दी)", "# हिन्दी\n"),
         ("[a](target.md#title)", "Title\n=====\n"),
+        ("[a](target.md#spaced)", '<a name = "spaced"></a>\n'),
+        ("Text[^1].\n\n[^1]: Explanation.\n", ""),
+        ('<a href="target.md#h">x</a> <!-- <img src="missing.png"> -->', "# H\n"),
         ("[a](target.md#quoted) [b](target.md#listed)", "> # Quoted\n\n- # Listed\n"),
         ("[a](target\\(one\\(two\\)\\).md) [b][r]\n\n[r]: target\\(one\\(two\\)\\).md\n", ""),
         ("[a](target.md#kept)", '<a name="kept"></a>\n'),
@@ -103,6 +106,9 @@ def test_valid_markdown_passes(tmp_path: Path, page: str, target: str):
     ("page", "target"),
     [
         ("[a](target.md#Real-heading)", "# Real heading\n"),
+        ('see <a href="missing.md">guide</a>', ""),
+        ('<p><img src="missing.png"></p>\n', ""),
+        ("Text[^1].\n\n[^1]: See [this](missing.md).\n", ""),
         ("[a](target.md#real-heading!)", "# Real heading\n"),
         ("[a](target.md#fake)", "~~~\n# Fake\n~~~\n"),
         ("[a](target.md#fake)", "````\n```\n# Fake\n````\n"),
@@ -124,3 +130,8 @@ def test_valid_markdown_passes(tmp_path: Path, page: str, target: str):
 )
 def test_broken_links_are_reported(tmp_path: Path, page: str, target: str):
     assert len(_problems(tmp_path, page, target_md=target)) == 1
+
+
+def test_anchor_on_a_folder_named_like_a_page_is_not_read(tmp_path: Path):
+    (tmp_path / "notes.md").mkdir()
+    assert _problems(tmp_path, "[a](notes.md#intro)") == []

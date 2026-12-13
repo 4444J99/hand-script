@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections.abc import Iterator
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -23,16 +24,36 @@ MARKDOWN = ("README.md", "CONTRIBUTING.md", "SECURITY.md", "AGENTS.md", "CHANGEL
 # Tables are enabled so that a "---|---" row is not read as a heading underline.
 PARSER = MarkdownIt("commonmark").enable("table")
 FRONT_MATTER_RE = re.compile(r"\A---\n(?s:.*?)\n---[ \t]*$", re.M)
-COMMENT_RE = re.compile(r"<!--(?s:.*?)-->")
-HTML_ID_RE = re.compile(r"""<[a-zA-Z][^<>]*?\s(?:id|name)=["']([^"']+)["']""")
+# "[^1]: note" is a GitHub footnote, which CommonMark would read as a link definition.
+FOOTNOTE_RE = re.compile(r"^( {0,3})\[\^[^\]\n]+\]:", re.M)
 SCHEME_RE = re.compile(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)")
 
 
 def _tokens(markdown: str) -> Iterator[Token]:
     """Every token of a page, block and inline, in reading order."""
-    for token in PARSER.parse(FRONT_MATTER_RE.sub("", markdown)):
+    body = FOOTNOTE_RE.sub(r"\1", FRONT_MATTER_RE.sub("", markdown))
+    for token in PARSER.parse(body):
         yield token
         yield from token.children or []
+
+
+class _Attributes(HTMLParser):
+    """The attributes of every tag in a piece of inline HTML; comments hold none."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.found: list[tuple[str, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.found.extend((name, value) for name, value in attrs if value is not None)
+
+
+def _html_attributes(node: Token) -> list[tuple[str, str]]:
+    if node.type not in ("html_block", "html_inline"):
+        return []
+    parser = _Attributes()
+    parser.feed(node.content)
+    return parser.found
 
 
 def slug(text: str) -> str:
@@ -70,20 +91,21 @@ def anchors(markdown: str) -> set[str]:
                 seen[base] += 1
                 name = f"{base}-{seen[base]}"
             seen[name] = 0
-        elif token.type in ("html_block", "html_inline"):
-            explicit.update(HTML_ID_RE.findall(COMMENT_RE.sub("", token.content)))
+        explicit.update(v for name, v in _html_attributes(token) if name in ("id", "name"))
         in_heading = token.type == "heading_open"
     return set(seen) | explicit
 
 
 def destinations(markdown: str) -> list[str]:
-    """The destination of every link and image a reader could follow."""
+    """The destination of every link and image a reader could follow, written in
+    Markdown or in HTML."""
     attributes = {"link_open": "href", "image": "src"}
-    return [
-        str(token.attrGet(attributes[token.type]))
-        for token in _tokens(markdown)
-        if token.type in attributes
-    ]
+    found: list[str] = []
+    for token in _tokens(markdown):
+        if token.type in attributes:
+            found.append(str(token.attrGet(attributes[token.type])))
+        found.extend(v for name, v in _html_attributes(token) if name in ("href", "src"))
+    return found
 
 
 def iter_problems(files: list[Path], root: Path | None = None) -> list[str]:
@@ -111,11 +133,8 @@ def iter_problems(files: list[Path], root: Path | None = None) -> list[str]:
                 problems.append(f"{path}: ({shown}) — target file not found")
                 continue
             line_number = "plain=1" in query and re.fullmatch(r"L\d+(?:-L\d+)?", fragment)
-            if (
-                line_number
-                or not fragment
-                or target_path.suffix.lower() not in (".md", ".markdown")
-            ):
+            page = target_path.is_file() and target_path.suffix.lower() in (".md", ".markdown")
+            if line_number or not fragment or not page:
                 continue
             if target_path not in cached:
                 cached[target_path] = anchors(target_path.read_text(encoding="utf-8"))
