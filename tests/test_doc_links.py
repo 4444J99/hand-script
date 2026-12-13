@@ -61,6 +61,7 @@ def _problems(tmp_path: Path, page: str, **others: str) -> list[str]:
     """The findings for ``page``, beside the files named in ``others`` (``_`` is ``.``)."""
     for name, text in others.items():
         (tmp_path / name.replace("_", ".")).write_text(text, encoding="utf-8")
+    (tmp_path / "target(one(two)).md").write_text("", encoding="utf-8")
     (tmp_path / "from.md").write_text(page, encoding="utf-8")
     return doc_links.iter_problems([tmp_path / "from.md"], tmp_path)
 
@@ -80,6 +81,9 @@ def _problems(tmp_path: Path, page: str, **others: str) -> list[str]:
         ("[a](target.md#हिन्दी)", "# हिन्दी\n"),
         ("[a](target.md#title)", "Title\n=====\n"),
         ("[a](target.md#kept)", '<a name="kept"></a>\n'),
+        ("[a](target.md#first-line-second-line)", "First line\nsecond line\n===========\n"),
+        ("[a](target(one(two)).md) `<!--` [b](target.md) `-->`", ""),
+        ("<!--\n[a](missing.md)\n```\n-->\n", ""),
         ("`[a](missing.md)` and ``[b](`missing.md)``", ""),
         ("```md\n[a](missing.md)\n```\n", ""),
         ("~~~\n[a](missing.md)\n~~~\n", ""),
@@ -102,6 +106,13 @@ def test_valid_markdown_passes(tmp_path: Path, page: str, target: str):
         ("[a](target.md#fake)", "````\n```\n# Fake\n````\n"),
         ("[a](target.md#fake)", "<!--\n# Fake\n-->\n"),
         ("[a](target.md#install-2)", "## Install\n## Install\n"),
+        ("<!--\n```\n-->\n[a](missing.md)\n", ""),
+        ("<!-- ` -->\n[a](missing.md)\n<!-- ` -->\n", ""),
+        ("`<!--` [a](missing.md) `-->`", ""),
+        ("[a](missing(foo(bar)).md)", ""),
+        ("[a](target.md#second-line)", "First line\nsecond line\n===========\n"),
+        ("[a](target.md#item-more)", "- item\nmore\n---\n"),
+        ("[a](target.md#key-v)", "---\nkey: v\n---\n"),
         ("[a][r]\n\n  [r]: missing.md\n", ""),
         ("[![badge](missing.svg)](target.md)", ""),
         ("[![badge](target.md)](missing.md)", ""),
