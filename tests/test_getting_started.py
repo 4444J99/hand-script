@@ -21,6 +21,7 @@ from pathlib import Path
 from unittest import mock
 
 from hand_script import cli
+from test_doc_links import doc_links
 from test_site_fonts import fixture_fonts
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -74,26 +75,6 @@ def snapshot(root: Path) -> dict[str, tuple[int, int]]:
             p = Path(dirpath) / name
             st = p.stat()
             out[str(p.relative_to(root))] = (st.st_size, st.st_mtime_ns)
-    return out
-
-
-def github_anchors(markdown: str) -> set[str]:
-    """The anchors GitHub gives the headings of a Markdown file: lower case, punctuation
-    dropped (hyphens and underscores kept), each space a hyphen, `-1`, `-2` ... on repeats."""
-    seen: dict[str, int] = {}
-    out = set()
-    in_fence = False
-    for line in markdown.splitlines():
-        if line.startswith("```"):
-            in_fence = not in_fence
-            continue
-        m = re.match(r"^#{1,6}\s+(.*?)\s*#*\s*$", line)
-        if in_fence or not m:
-            continue
-        slug = re.sub(r"[^\w\- ]", "", m.group(1).lower()).replace(" ", "-")
-        n = seen.get(slug, 0)
-        seen[slug] = n + 1
-        out.add(slug if n == 0 else f"{slug}-{n}")
     return out
 
 
@@ -205,7 +186,7 @@ class GettingStartedTests(unittest.TestCase):
 class GuideLinkTests(unittest.TestCase):
     def test_every_readme_anchor_the_guide_links_to_exists(self):
         guide = GUIDE.read_text(encoding="utf-8")
-        anchors = github_anchors(README.read_text(encoding="utf-8"))
+        anchors = doc_links.anchors(README.read_text(encoding="utf-8"))
         linked = re.findall(r"\]\(\.\./README\.md#([^)]+)\)", guide)
         self.assertGreater(len(linked), 8)
         for anchor in linked:
@@ -219,7 +200,7 @@ class GuideLinkTests(unittest.TestCase):
                 self.assertTrue((GUIDE.parent / target).exists(), target)
 
     def test_anchor_rule_matches_known_headings(self):
-        anchors = github_anchors(
+        anchors = doc_links.anchors(
             "## Practice sheets, log & weekly packet\n## Today's page\n"
             "### Bundled fonts (`--fonts`)\n## Today's page\n"
         )
