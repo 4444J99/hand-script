@@ -26,54 +26,11 @@ MARKDOWN = ("README.md", "CONTRIBUTING.md", "SECURITY.md", "AGENTS.md", "CHANGEL
 # Footnotes match GitHub; CommonMark alone reads [^1] as a reference link.
 PARSER = MarkdownIt("commonmark").enable("table").use(footnote_plugin)
 FRONT_MATTER_RE = re.compile(r"\A---\n(?s:.*?)\n---[ \t]*$", re.M)
-# "[^1]: note" is a GitHub footnote, which CommonMark would read as a link definition.
-FOOTNOTE_DEF_RE = re.compile(r"^( {0,3})\[\^[^\]\n]+\]:")
 SCHEME_RE = re.compile(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)")
 
 
-def _unwrap_footnotes(body: str) -> str:
-    """Dedent GitHub footnote continuation paragraphs; skip lines inside fenced code."""
-    lines = body.splitlines()
-    out: list[str] = []
-    i = 0
-    fence: str | None = None
-    while i < len(lines):
-        line = lines[i]
-        stripped = line.strip()
-        if fence is None and (stripped.startswith("```") or stripped.startswith("~~~")):
-            fence = stripped[:3]
-            out.append(line)
-            i += 1
-            continue
-        if fence is not None:
-            if stripped.startswith(fence) and len(stripped) >= len(fence):
-                fence = None
-            out.append(line)
-            i += 1
-            continue
-        match = FOOTNOTE_DEF_RE.match(line)
-        if not match:
-            out.append(line)
-            i += 1
-            continue
-        out.append(line)
-        i += 1
-        while i < len(lines):
-            cont = lines[i]
-            if not cont.strip():
-                out.append(cont)
-                i += 1
-                continue
-            if re.match(r"^ {4,}", cont):
-                out.append(cont[4:])
-                i += 1
-                continue
-            break
-    return "\n".join(out)
-
-
 def _body_for_parser(markdown: str) -> str:
-    return _unwrap_footnotes(FRONT_MATTER_RE.sub("", markdown))
+    return FRONT_MATTER_RE.sub("", markdown)
 
 
 def _tokens(markdown: str) -> Iterator[Token]:
@@ -153,9 +110,7 @@ def destinations(markdown: str) -> list[str]:
             href = token.attrGet(attributes[token.type])
             if href is not None:
                 found.append(str(href).strip())
-        found.extend(
-            v.strip() for name, v in _html_attributes(token) if name in ("href", "src")
-        )
+        found.extend(v.strip() for name, v in _html_attributes(token) if name in ("href", "src"))
     return found
 
 

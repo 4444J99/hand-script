@@ -100,6 +100,7 @@ def _problems(tmp_path: Path, page: str, **others: str) -> list[str]:
         ("````\n```\n[a](missing.md)\n````\n", ""),
         ("<!-- [a](missing.md) -->", ""),
         ("[^1]: a footnote\n\n[Note]: prose, not a link\n", ""),
+        ("Text[^1].\n\n[^1]: Note.\n\n        [example](missing.md)\n", ""),
         ("[a](/target.md) [b](target.md?plain=1#L3) [c](.) [d](tel:0)", "# Head\n"),
     ],
 )
