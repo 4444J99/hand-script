@@ -9,7 +9,7 @@ pull request that brought it in.
 
 ### Fixed
 
-- `tools/doc_links.py`: trim whitespace on HTML ``href`` and ``src`` values before resolving paths, and dedent GitHub footnote continuation paragraphs so links inside them are checked (#280).
+- `tools/doc_links.py`: trim whitespace on HTML ``href`` and ``src`` values before resolving paths; parse footnotes with ``mdit-py-plugins``; dedent footnote continuation lines outside fenced code so links inside them are checked (#280).
 
 ### Added
 

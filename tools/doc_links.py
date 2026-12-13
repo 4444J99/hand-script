@@ -18,11 +18,13 @@ from urllib.parse import unquote
 
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
+from mdit_py_plugins.footnote import footnote_plugin
 
 MARKDOWN = ("README.md", "CONTRIBUTING.md", "SECURITY.md", "AGENTS.md", "CHANGELOG.md")
 
 # Tables are enabled so that a "---|---" row is not read as a heading underline.
-PARSER = MarkdownIt("commonmark").enable("table")
+# Footnotes match GitHub; CommonMark alone reads [^1] as a reference link.
+PARSER = MarkdownIt("commonmark").enable("table").use(footnote_plugin)
 FRONT_MATTER_RE = re.compile(r"\A---\n(?s:.*?)\n---[ \t]*$", re.M)
 # "[^1]: note" is a GitHub footnote, which CommonMark would read as a link definition.
 FOOTNOTE_DEF_RE = re.compile(r"^( {0,3})\[\^[^\]\n]+\]:")
@@ -30,26 +32,40 @@ SCHEME_RE = re.compile(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)")
 
 
 def _unwrap_footnotes(body: str) -> str:
-    """Turn GitHub footnote blocks into plain paragraphs the parser reads as prose."""
+    """Dedent GitHub footnote continuation paragraphs; skip lines inside fenced code."""
     lines = body.splitlines()
     out: list[str] = []
     i = 0
+    fence: str | None = None
     while i < len(lines):
-        match = FOOTNOTE_DEF_RE.match(lines[i])
-        if not match:
-            out.append(lines[i])
+        line = lines[i]
+        stripped = line.strip()
+        if fence is None and (stripped.startswith("```") or stripped.startswith("~~~")):
+            fence = stripped[:3]
+            out.append(line)
             i += 1
             continue
-        out.append(lines[i][match.end() :].lstrip())
+        if fence is not None:
+            if stripped.startswith(fence) and len(stripped) >= len(fence):
+                fence = None
+            out.append(line)
+            i += 1
+            continue
+        match = FOOTNOTE_DEF_RE.match(line)
+        if not match:
+            out.append(line)
+            i += 1
+            continue
+        out.append(line)
         i += 1
         while i < len(lines):
-            line = lines[i]
-            if not line.strip():
-                out.append(line)
+            cont = lines[i]
+            if not cont.strip():
+                out.append(cont)
                 i += 1
                 continue
-            if re.match(r"^ {4,}", line):
-                out.append(line[4:])
+            if re.match(r"^ {4,}", cont):
+                out.append(cont[4:])
                 i += 1
                 continue
             break

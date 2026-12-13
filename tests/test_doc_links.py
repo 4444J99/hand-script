@@ -132,6 +132,7 @@ def test_valid_markdown_passes(tmp_path: Path, page: str, target: str):
         ("[![badge](missing.svg)](target.md)", ""),
         ("[![badge](target.md)](missing.md)", ""),
         ("- a stray ` mark\n- [a](missing.md)\n- another ` mark\n", ""),
+        ("````\n```md\n[^1]: ```\n````\n[a](missing.md)\n", ""),
     ],
 )
 def test_broken_links_are_reported(tmp_path: Path, page: str, target: str):
