@@ -10,6 +10,8 @@ from __future__ import annotations
 import importlib.util
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 TOOL = ROOT / "tools" / "doc_links.py"
 
@@ -18,14 +20,8 @@ doc_links = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(doc_links)
 
 
-def _all_files() -> list[Path]:
-    files = [ROOT / name for name in doc_links.MARKDOWN]
-    files.extend(sorted((ROOT / "docs").glob("*.md")))
-    return files
-
-
 def test_every_relative_link_in_the_markdown_files_resolves():
-    problems = doc_links.iter_problems(_all_files())
+    problems = doc_links.audit(ROOT)
     assert not problems, "\n".join(sorted(problems))
 
 
@@ -59,3 +55,58 @@ def test_http_and_mailto_links_are_skipped(tmp_path: Path):
         encoding="utf-8",
     )
     assert doc_links.iter_problems([tmp_path / "from.md"]) == []
+
+
+def _problems(tmp_path: Path, page: str, **others: str) -> list[str]:
+    """The findings for ``page``, beside the files named in ``others`` (``_`` is ``.``)."""
+    for name, text in others.items():
+        (tmp_path / name.replace("_", ".")).write_text(text, encoding="utf-8")
+    (tmp_path / "from.md").write_text(page, encoding="utf-8")
+    return doc_links.iter_problems([tmp_path / "from.md"], tmp_path)
+
+
+@pytest.mark.parametrize(
+    ("page", "target"),
+    [
+        ('[a](target.md "Example page")', "# Head\n"),
+        ("[a](target.md 'Title') [b](<target.md>) [c](target%2Emd)", "# Head\n"),
+        ('[a][r]\n\n  [r]: target.md#head "Title"\n', "# Head\n"),
+        ("[a](target.md#the%2Dhead)", "# The head\n"),
+        ("[a](target.md#install) [b](target.md#install-1)", "## Install\n## Install\n"),
+        ("[a](target.md#install)", "# _Install_\n"),
+        ("[a](target.md#the-my_tool-and-_x_)", "# The my_tool and `_x_`\n"),
+        ("[a](target.md#c)", "# C#\n"),
+        ("[a](target.md#see-the-guide)", "# See [the guide](x.md)\n"),
+        ("[a](target.md#हिन्दी)", "# हिन्दी\n"),
+        ("[a](target.md#title)", "Title\n=====\n"),
+        ("[a](target.md#kept)", '<a name="kept"></a>\n'),
+        ("`[a](missing.md)` and ``[b](`missing.md)``", ""),
+        ("```md\n[a](missing.md)\n```\n", ""),
+        ("~~~\n[a](missing.md)\n~~~\n", ""),
+        ("````\n```\n[a](missing.md)\n````\n", ""),
+        ("<!-- [a](missing.md) -->", ""),
+        ("[^1]: a footnote\n\n[Note]: prose, not a link\n", ""),
+        ("[a](/target.md) [b](target.md?plain=1#L3) [c](.) [d](tel:0)", "# Head\n"),
+    ],
+)
+def test_valid_markdown_passes(tmp_path: Path, page: str, target: str):
+    assert _problems(tmp_path, page, target_md=target) == []
+
+
+@pytest.mark.parametrize(
+    ("page", "target"),
+    [
+        ("[a](target.md#Real-heading)", "# Real heading\n"),
+        ("[a](target.md#real-heading!)", "# Real heading\n"),
+        ("[a](target.md#fake)", "~~~\n# Fake\n~~~\n"),
+        ("[a](target.md#fake)", "````\n```\n# Fake\n````\n"),
+        ("[a](target.md#fake)", "<!--\n# Fake\n-->\n"),
+        ("[a](target.md#install-2)", "## Install\n## Install\n"),
+        ("[a][r]\n\n  [r]: missing.md\n", ""),
+        ("[![badge](missing.svg)](target.md)", ""),
+        ("[![badge](target.md)](missing.md)", ""),
+        ("- a stray ` mark\n- [a](missing.md)\n- another ` mark\n", ""),
+    ],
+)
+def test_broken_links_are_reported(tmp_path: Path, page: str, target: str):
+    assert len(_problems(tmp_path, page, target_md=target)) == 1
