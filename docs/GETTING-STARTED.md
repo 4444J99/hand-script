@@ -43,9 +43,10 @@ carries them. See [Glyph check](../README.md#glyph-check-every-glyph-on-every-sh
 
 ## 3. Pick a first script
 
-The repository knows 23 writing systems and four *sequencing tracks*: orders in which to
+The repository knows 23 writing systems and six *sequencing tracks*: orders in which to
 take them up. `greek-first-protocol` is the default (Greek, Cyrillic, Hebrew, Arabic, kana,
-then kanji); `kanji-first-stack`, `typological-distance` and `brahmic-branch` are the others.
+then kanji); `kanji-first-stack`, `typological-distance`, `brahmic-branch`,
+`additional-scripts-a` and `additional-scripts-b` are the others.
 
 ```bash
 .venv/bin/hand-script scripts                                # every writing system
