@@ -32,6 +32,16 @@
         "kanji"
       ]
     },
+    "additional-scripts-a": {
+      "source": "hand-script issue #281",
+      "description": "Supplemental twelve-week track stabilizing Devanagari before Bengali (same head-line interference group), then pairing Bengali with Armenian and Coptic with Ge'ez/Ethiopic.",
+      "scripts": ["devanagari", "bengali", "armenian", "coptic", "ethiopic"]
+    },
+    "additional-scripts-b": {
+      "source": "hand-script issue #281",
+      "description": "Supplemental twelve-week track pairing Devanagari with Georgian, then Thai with Elder Futhark Runic and Syriac with Ogham, keeping all interference groups separate.",
+      "scripts": ["devanagari", "georgian", "thai", "runic", "syriac", "ogham"]
+    },
     "brahmic-branch": {
       "source": "hand-script issue #28 (2026-12-01)",
       "description": "Indic and Southeast Asian abugidas taken one at a time after Devanagari: Tamil (no head-line, no conjuncts), Tibetan (vertical stacks), Thai (tones, preposed vowels), then Bengali last, since it shares Devanagari's head-line regime and look-alike letters; check-interference flags Devanagari + Bengali run together.",
