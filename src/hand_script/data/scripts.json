@@ -34,13 +34,13 @@
     },
     "additional-scripts-a": {
       "source": "hand-script issue #281",
-      "description": "Supplemental twelve-week track stabilizing Devanagari before Bengali (same head-line interference group), then pairing Bengali with Armenian and Coptic with Ge'ez/Ethiopic.",
-      "scripts": ["devanagari", "bengali", "armenian", "coptic", "ethiopic"]
+      "description": "At the default cap, Armenian and Coptic in the first four weeks, then Ethiopic. Remaining weeks review the three scripts.",
+      "scripts": ["armenian", "coptic", "ethiopic"]
     },
     "additional-scripts-b": {
       "source": "hand-script issue #281",
-      "description": "Supplemental twelve-week track pairing Devanagari with Georgian, then Thai with Elder Futhark Runic and Syriac with Ogham, keeping all interference groups separate.",
-      "scripts": ["devanagari", "georgian", "thai", "runic", "syriac", "ogham"]
+      "description": "At the default cap, Georgian and Elder Futhark in the first four weeks, then Syriac and Ogham. Remaining weeks review the four scripts.",
+      "scripts": ["georgian", "runic", "syriac", "ogham"]
     },
     "brahmic-branch": {
       "source": "hand-script issue #28 (2026-12-01)",

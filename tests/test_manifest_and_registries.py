@@ -178,30 +178,3 @@ def test_every_catalog_script_has_exactly_one_study_resource_row() -> None:
     assert sorted(rows) == sorted(set(rows)), "duplicate study_resources.json rows"
     assert not set(catalog_ids) - set(rows), "scripts with no study_resources.json row"
     assert not set(rows) - set(catalog_ids), "orphan study_resources.json rows"
-
-
-def test_every_complete_script_is_on_a_plan_track_within_the_cap() -> None:
-    from datetime import date
-
-    from hand_script import coverage, plan, scripts
-    from hand_script.atlas import PRACTICE_TO_CATALOG
-
-    catalog = load_script_catalog()
-    complete = {PRACTICE_TO_CATALOG.get(s, s) for s in scripts.available() if not coverage.gaps(s)}
-    assert complete, "COVERAGE.md lists no complete script"
-    on_plan: set[str] = set()
-    for track in catalog.tracks:
-        p = plan.build_plan(date(2027, 1, 4), track=track.id)
-        scheduled = {s for wk in p.weeks for s, _ in wk.active}
-        # Latin is the established baseline; all other complete scripts must appear in active weeks.
-        on_plan |= scheduled | set(p.baseline)
-        for wk in p.weeks:
-            active = [s for s, _ in wk.active]
-            assert len(active) <= p.cap, (track.id, wk.number, active)
-            if active:
-                report = check_interference(active, catalog, recommended_active_cap=p.cap)
-                assert not report.group_collisions, (track.id, wk.number, active)
-                assert not report.exceeds_recommended_cap, (track.id, wk.number, active)
-                assert not report.warnings, (track.id, wk.number, active, report.warnings)
-    missing = complete - on_plan
-    assert not missing, f"complete scripts absent from active plan weeks: {sorted(missing)}"

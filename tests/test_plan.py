@@ -8,7 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from hand_script import cli, plan, scripts
+from hand_script import cli, coverage, plan, scripts
+from hand_script.atlas import PRACTICE_TO_CATALOG
 from hand_script.curriculum import load_linguistics_canon
 from hand_script.scripts import check_interference, load_script_catalog
 
@@ -40,15 +41,48 @@ def test_same_start_same_plan_and_dates_follow_the_start():
     assert later.weeks[-1].end == START + timedelta(days=3 + 83)
 
 
+def _active_scripts(p: plan.Plan) -> set[str]:
+    return {sid for week in p.weeks for sid, _ in week.active}
+
+
+def test_complete_scripts_in_active_weeks(plans):
+    complete = {PRACTICE_TO_CATALOG.get(s, s) for s in scripts.available() if not coverage.gaps(s)}
+    active = set().union(*(_active_scripts(p) for p in plans.values()))
+    # Thai and Bengali follow the first twelve Brahmic weeks (#281). Latin is
+    # the established baseline. Equality flags both new gaps and stale exceptions.
+    assert complete - active == {"latin", "thai", "bengali"}
+
+
+def test_after_only_complete_script_is_missing_from_active_weeks(plans):
+    greek_first = plans["greek-first-protocol"]
+    assert not coverage.gaps(greek_first.files["kanji"])
+    assert "kanji" in greek_first.after
+    assert "kanji" not in _active_scripts(greek_first)
+
+
+def test_default_tracks_give_each_active_script_four_teaching_weeks(plans):
+    for p in plans.values():
+        stages = {}
+        assert [week.number for week in p.weeks] == list(range(1, 13))
+        for week in p.weeks:
+            for sid, stage in week.active:
+                assert any(d.script == p.files[sid] and d.minutes == 15 for d in week.days)
+                stages.setdefault(sid, []).append((week.number, stage))
+        for sid, weeks in stages.items():
+            first = weeks[0][0]
+            assert weeks == [(first + i, i + 1) for i in range(4)], (p.track, sid)
+
+
 def test_every_week_respects_the_interference_rules(plans):
     catalog = load_script_catalog()
     for p in plans.values():
         for wk in p.weeks:
             active = [s for s, _ in wk.active]
-            assert len(active) <= p.cap
+            assert len(active) <= p.cap <= 2
             if active:
                 report = check_interference(active, catalog, recommended_active_cap=p.cap)
                 assert not report.group_collisions, (p.track, wk.number, active)
+                assert not report.warnings, (p.track, wk.number, active, report.warnings)
                 assert not report.exceeds_recommended_cap
 
 
@@ -79,8 +113,21 @@ def test_track_order_is_kept_and_unscheduled_scripts_are_listed(plans):
 def test_brahmic_branch_takes_one_script_at_a_time(plans):
     p = plans["brahmic-branch"]
     assert p.cap == 1
-    assert all(len(wk.active) <= 1 for wk in p.weeks)
-    assert [s for wk in p.weeks for s in wk.introduced] == ["devanagari", "tamil", "tibetan"]
+    order = ("devanagari", "tamil", "tibetan", "thai", "bengali")
+    assert [tuple(sid for sid, _ in wk.active) for wk in p.weeks] == [
+        (sid,) for sid in order[:3] for _ in range(4)
+    ]
+    assert p.after == order[3:]
+
+
+def test_supplemental_tracks_introduce_distinct_scripts(plans):
+    supplemental = ("additional-scripts-a", "additional-scripts-b")
+    seen = set().union(*(_active_scripts(p) for tid, p in plans.items() if tid not in supplemental))
+    for tid in supplemental:
+        introduced = [sid for week in plans[tid].weeks for sid in week.introduced]
+        for sid in introduced:
+            assert sid not in seen, (tid, sid)
+            seen.add(sid)
 
 
 def test_letter_weeks_copy_every_letter_once_then_passages(plans):
