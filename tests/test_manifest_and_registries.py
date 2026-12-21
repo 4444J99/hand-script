@@ -168,3 +168,88 @@ def test_language_map_and_canon_validation_errors() -> None:
     bad_canon["works"][0]["stage"] = "postdoctoral-mythic"
     with pytest.raises(CurriculumError, match="unknown stage"):
         parse_linguistics_canon(bad_canon)
+<<<<<<< ours
+||||||| base
+
+
+# Complete scripts that no sequencing track in scripts.json schedules yet. Adding a track
+# that covers one is the owner's decision (see issue #281); until then each is listed here,
+# and the test below fails if a listed script gets onto a track, so this set cannot go stale.
+COMPLETE_BUT_ON_NO_TRACK = {"coptic", "ogham", "runic", "syriac"}
+
+
+def test_every_catalog_script_has_exactly_one_study_resource_row() -> None:
+    from hand_script.study_resources import load_study_resources
+
+    catalog_ids = [s.id for s in load_script_catalog().scripts]
+    rows = [r.script for r in load_study_resources().resources]
+    assert sorted(rows) == sorted(set(rows)), "duplicate study_resources.json rows"
+    assert not set(catalog_ids) - set(rows), "scripts with no study_resources.json row"
+    assert not set(rows) - set(catalog_ids), "orphan study_resources.json rows"
+
+
+def test_every_complete_script_is_on_a_plan_track_within_the_cap() -> None:
+    from datetime import date
+
+    from hand_script import coverage, plan, scripts
+    from hand_script.atlas import PRACTICE_TO_CATALOG
+
+    catalog = load_script_catalog()
+    complete = {PRACTICE_TO_CATALOG.get(s, s) for s in scripts.available() if not coverage.gaps(s)}
+    assert complete, "COVERAGE.md lists no complete script"
+    on_plan: set[str] = set()
+    for track in catalog.tracks:
+        p = plan.build_plan(date(2027, 1, 4), track=track.id)
+        scheduled = {s for wk in p.weeks for s, _ in wk.active}
+        # Scripts the track names but the plan reaches only after week 12, or keeps as
+        # the baseline, are still on the plan; scripts without data cannot be scheduled.
+        on_plan |= scheduled | set(p.baseline) | set(p.after)
+        for wk in p.weeks:
+            active = [s for s, _ in wk.active]
+            assert len(active) <= p.cap, (track.id, wk.number, active)
+            if active:
+                report = check_interference(active, catalog, recommended_active_cap=p.cap)
+                assert not report.group_collisions, (track.id, wk.number, active)
+                assert not report.exceeds_recommended_cap, (track.id, wk.number, active)
+    missing = complete - on_plan
+    assert missing == COMPLETE_BUT_ON_NO_TRACK, (
+        f"complete scripts absent from every plan track: {sorted(missing)}"
+    )
+=======
+
+
+def test_every_catalog_script_has_exactly_one_study_resource_row() -> None:
+    from hand_script.study_resources import load_study_resources
+
+    catalog_ids = [s.id for s in load_script_catalog().scripts]
+    rows = [r.script for r in load_study_resources().resources]
+    assert sorted(rows) == sorted(set(rows)), "duplicate study_resources.json rows"
+    assert not set(catalog_ids) - set(rows), "scripts with no study_resources.json row"
+    assert not set(rows) - set(catalog_ids), "orphan study_resources.json rows"
+
+
+def test_every_complete_script_is_on_a_plan_track_within_the_cap() -> None:
+    from datetime import date
+
+    from hand_script import coverage, plan, scripts
+    from hand_script.atlas import PRACTICE_TO_CATALOG
+
+    catalog = load_script_catalog()
+    complete = {PRACTICE_TO_CATALOG.get(s, s) for s in scripts.available() if not coverage.gaps(s)}
+    assert complete, "COVERAGE.md lists no complete script"
+    on_plan: set[str] = set()
+    for track in catalog.tracks:
+        p = plan.build_plan(date(2027, 1, 4), track=track.id)
+        scheduled = {s for wk in p.weeks for s, _ in wk.active}
+        # Latin is the established baseline; all other complete scripts must be active.
+        on_plan |= scheduled | set(p.baseline)
+        for wk in p.weeks:
+            active = [s for s, _ in wk.active]
+            assert len(active) <= p.cap, (track.id, wk.number, active)
+            if active:
+                report = check_interference(active, catalog, recommended_active_cap=p.cap)
+                assert not report.group_collisions, (track.id, wk.number, active)
+                assert not report.exceeds_recommended_cap, (track.id, wk.number, active)
+    missing = complete - on_plan
+    assert not missing, f"complete scripts absent from active plan weeks: {sorted(missing)}"
+>>>>>>> theirs
