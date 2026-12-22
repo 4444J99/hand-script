@@ -53,7 +53,12 @@ from hand_script import (
 )
 from hand_script import compare as compare_mod
 from hand_script.atlas import render_atlas
-from hand_script.concepts import concept_view, format_concept_view, render_concept_sheet
+from hand_script.concepts import (
+    concept_view,
+    format_concept_view,
+    render_concept_sheet,
+    render_script_roots_sheet,
+)
 from hand_script.curriculum import load_language_map, load_linguistics_canon
 from hand_script.etymology import load_lexical_network
 from hand_script.founding import (
@@ -692,8 +697,14 @@ def cmd_concept(args: argparse.Namespace) -> int:
 
 
 def cmd_concept_sheet(args: argparse.Namespace) -> int:
-    """Write the printable sheet of one concept across all its scripts."""
-    _write_output(_sheet(render_concept_sheet(args.concept), args), args.output)
+    """Write one concept across its scripts, or with --script one script's roots and words."""
+    if (args.concept is None) == (args.script is None):
+        return _fail("give one concept ID or --script ID, not both", args)
+    if args.script is None:
+        doc = render_concept_sheet(args.concept)
+    else:
+        doc = render_script_roots_sheet(args.script)
+    _write_output(_sheet(doc, args), args.output)
     return 0
 
 
@@ -1601,8 +1612,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_con.add_argument("concept", nargs="?", default=None, help="Concept (cluster) ID")
     p_con.add_argument("--json", action="store_true", help="Emit JSON output")
     p_con.set_defaults(fn=cmd_concept)
-    p_cs = sub.add_parser("concept-sheet", help="printable sheet of one concept in every script")
-    p_cs.add_argument("concept", help="Concept (cluster) ID")
+    p_cs = sub.add_parser(
+        "concept-sheet", help="printable sheet of one concept, or one script's roots and words"
+    )
+    p_cs.add_argument("concept", nargs="?", default=None, help="Concept (cluster) ID")
+    p_cs.add_argument(
+        "--script", default=None, help="Script ID: every concept word in it, under its root"
+    )
     p_cs.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path")
     _add_paper(p_cs)
     p_cs.set_defaults(fn=cmd_concept_sheet)

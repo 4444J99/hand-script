@@ -1047,6 +1047,7 @@ at a time across every script. Look-alike letters are drilled where scripts meet
 .venv/bin/hand-script concept                          # list the groups
 .venv/bin/hand-script concept water                    # forms grouped by script, with relation to the root
 .venv/bin/hand-script concept-sheet water -o sheets/water.concept.html
+.venv/bin/hand-script concept-sheet --script greek -o greek-roots.html  # one script: passage, roots, words
 
 # One digital exemplar and one paper source per script
 .venv/bin/hand-script resources                        # all 23 scripts
@@ -1299,7 +1300,7 @@ commands also accept `--json`; the render commands write to stdout when
 | `typology-atlas` | Typology atlas: one-page matrix of every registry writing system, then a page per system with worked examples; with `-o`, the family history pages it links to are written beside it | `-o/--output FILE` |
 | `founding-texts` | Founding text, edition, public-domain status, and glossed passage per pathway | `--language ID`, `--unverified`, `--json` |
 | `concept [ID]` | List concept groups, or show one concept grouped by script | `--json` |
-| `concept-sheet ID` | Render one concept across every script with each script's ruling | `-o/--output FILE` |
+| `concept-sheet [ID]` | Render one concept across every script with each script's ruling, or with `--script` one script's opening passages and every concept word under its root | `--script ID`, `-o/--output FILE` |
 | `conventions [ID]` | Numerals, punctuation and dates for an alphabet data file (all if omitted) | `--json` |
 | `resources [ID]` | Digital exemplar, paper source and local printable sheets per script (aliases accepted); `--check` verifies every pairing and sheet | `--json`, `--check`, `--sheets-dir` |
 | `lookalikes [ID...]` | Cross-script look-alike letters among the scripts (all if none) | `--risk high\|medium\|low`, `--json` |

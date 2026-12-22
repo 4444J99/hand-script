@@ -244,6 +244,7 @@ COMMANDS = [
     (["translate", "greek", "-o", "{d}/out.html"], "out.html"),
     (["plan", "--start", "2026-12-07", "-o", "{d}/out.html"], "out.html"),
     (["concept-sheet", "water", "-o", "{d}/out.html"], "out.html"),
+    (["concept-sheet", "--script", "arabic", "-o", "{d}/out.html"], "out.html"),
     (["do-not-confuse", "greek", "latin", "-o", "{d}/out.html"], "out.html"),
     (
         ["packet", "greek", "--out", "{d}", "--file", str(FIXTURE_LOG), "--date", "2026-12-01"],

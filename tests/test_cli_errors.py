@@ -64,6 +64,7 @@ EXTRA = {
     ("confusables", "file"): ["--sheet", "review"],
     ("reading", "output"): ["greek"],
     ("workbook", "out"): ["--all"],
+    ("concept-sheet", "output"): ["water"],
 }
 # An option read only with another one gets a name that is valid, so only it is bad.
 SLOW = 120
