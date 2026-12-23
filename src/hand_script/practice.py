@@ -145,6 +145,11 @@ def _dir_attr(script: ScriptSpec) -> str:
     return "rtl" if script.direction == "rtl" else "ltr"
 
 
+def _grid_chars(text: str) -> list[str]:
+    """The characters of `text` that take a box on the square grid."""
+    return [ch for ch in text if not ch.isspace() and ch not in "()/·,"]
+
+
 def render_ruling_svg(
     ruling: str,
     *,
@@ -162,7 +167,7 @@ def render_ruling_svg(
         total_w = boxes_per_row * box_size + (boxes_per_row - 1) * gap
         total_h = box_size + (14 if escaped_label else 2)
         y0 = 12 if escaped_label else 1
-        trace_chars = [ch for ch in trace_text if not ch.isspace() and ch not in "()/·,"]
+        trace_chars = _grid_chars(trace_text)
         parts = [
             f'<svg class="ruling ruling-square-grid" '
             f'viewBox="0 0 {total_w} {total_h}" '
@@ -422,24 +427,31 @@ def _render_passage_card(
             f"<strong>Handwriting Focus:</strong> {html.escape(passage.practice_note)}</div>"
         )
 
+    # A square grid holds one character per box: a longer passage takes further grid lines.
+    lines = [passage.text]
+    if spec.ruling == "square-grid":
+        chars = _grid_chars(passage.text)
+        lines = ["".join(chars[i : i + 12]) for i in range(0, len(chars), 12)]
+
     rows_html: list[str] = []
     for row_idx in range(practice_rows):
         if row_idx == 0:
-            trace = passage.text
+            traces = lines
             row_label = "Step 2 — Guided Copying (trace / copy attentively)"
         else:
-            trace = ""
+            traces = [""] * len(lines)
             row_label = "Step 3 — Memory Rewrite (cover specimen above and write from recall)"
-        rows_html.append(
-            '<div class="ruling-wrap">'
-            + render_ruling_svg(
-                spec.ruling,
-                trace_text=trace,
-                boxes_per_row=12,
-                label=row_label,
+        for line_idx, trace in enumerate(traces):
+            rows_html.append(
+                '<div class="ruling-wrap">'
+                + render_ruling_svg(
+                    spec.ruling,
+                    trace_text=trace,
+                    boxes_per_row=12,
+                    label=row_label if line_idx == 0 else f"{row_label}, continued",
+                )
+                + "</div>"
             )
-            + "</div>"
-        )
 
     obs_row = (
         '<div class="ruling-wrap">'

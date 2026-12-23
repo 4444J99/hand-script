@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 from importlib import resources
 
 import pytest
@@ -96,3 +97,10 @@ def test_practice_sheet_carries_every_recorded_passage_and_its_source() -> None:
         assert p.ref in page
         assert p.source.split(". ")[-1] in page
     assert f"<strong>Passages:</strong> {8 + len(copying_passages())}" in page
+
+
+def test_square_grid_passage_gets_a_box_for_every_character() -> None:
+    page = render_practice_sheet(["KOJIKI.YUHODO.1"])
+    text = next(p.text for p in copying_passages() if p.ref == "KOJIKI.YUHODO.1")
+    traced = re.findall(r'fill="#cac6be">([^<]*)</text>', page)
+    assert "".join(traced) == text

@@ -43,7 +43,16 @@
     },
     {
       "language": "japanese",
-      "reason": "No verbatim transcription of a named public-domain edition (the Kokushi taikei Kojiki of 1897-1901 is the candidate) could be read from a stable page in this pass, so no text is recorded."
+      "passage": {
+        "ref": "KOJIKI.YUHODO.1",
+        "work": "Kojiki, Book 1, opening",
+        "script": "kanji",
+        "text": "天地初發之時於高天原成神名天之御中主神",
+        "edition": "Kojiki, Norito, Fudoki (Yūhōdō Bunko; Tokyo: Yūhōdō, 1915), p. 5, the Chinese-character text, read from the page image (leaf n587 of the scan); punctuation and reading marks dropped",
+        "url": "https://archive.org/details/kojikits00tsukuoft",
+        "public_domain": "public-domain",
+        "public_domain_note": "Eighth-century text; the edition was published in Tokyo in August 1915 (colophon), before 1929."
+      }
     },
     {
       "language": "tamil",
