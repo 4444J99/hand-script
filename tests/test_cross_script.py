@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import dataclasses
 import itertools
 import json
 import re
@@ -276,6 +277,26 @@ def test_script_roots_sheet_lists_only_roots_reached_by_descent() -> None:
     # Korean forms are tied to these groups by comparison only, so no root is claimed.
     assert "<strong>Root:</strong>" not in render_script_roots_sheet("hangul", network=net)
     assert "<strong>Root:</strong>" in render_script_roots_sheet("greek", network=net)
+
+
+def test_a_root_is_found_through_any_descent_edge_into_a_form() -> None:
+    net = load_lexical_network()
+    for cluster in net.clusters:
+        view = concept_view(cluster.id, network=net)
+        form = next((f for f in view.forms if inherited_root(f, view) is not None), None)
+        if form is not None:
+            break
+    assert form is not None
+    root = inherited_root(form, view)
+    # The same form, shown under another relation and with a dead-end parent listed first.
+    mixed = dataclasses.replace(
+        form,
+        relation="comparison",
+        via="elsewhere",
+        descends_from=("elsewhere", *form.descends_from),
+    )
+    assert inherited_root(mixed, view) == root
+    assert inherited_root(dataclasses.replace(form, descends_from=()), view) is None
 
 
 def test_concept_sheet_takes_a_concept_or_a_script(capsys, tmp_path: Path) -> None:

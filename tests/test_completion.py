@@ -394,3 +394,11 @@ def load_stages() -> list[str]:
     from hand_script.curriculum import load_linguistics_canon
 
     return list(load_linguistics_canon().stages)
+
+
+def test_concept_sheet_script_offers_the_scripts_that_have_concepts() -> None:
+    from hand_script.concepts import scripts_with_concepts
+
+    out = completion.script("bash")
+    assert completion.REGISTRY_ARGUMENTS[(("concept-sheet",), "script")][0] == "concept-scripts"
+    assert " ".join(scripts_with_concepts()) in out

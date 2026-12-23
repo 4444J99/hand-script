@@ -29,6 +29,8 @@ class ConceptForm:
     relation: str
     via: str | None
     evidence: str
+    # Every node a descent edge leads here from, whichever edge `relation` names.
+    descends_from: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -97,12 +99,19 @@ def concept_view(
         if node.kind == "root":
             continue
         edge = incoming.get(nid)
+        parents = tuple(
+            e.source for e in edges if e.target == nid and e.relation in INHERITED_RELATIONS
+        )
         if edge is None:
             forms.append(ConceptForm(node=node, relation="anchor", via=None, evidence=""))
         else:
             forms.append(
                 ConceptForm(
-                    node=node, relation=edge.relation, via=edge.source, evidence=edge.evidence
+                    node=node,
+                    relation=edge.relation,
+                    via=edge.source,
+                    evidence=edge.evidence,
+                    descends_from=parents,
                 )
             )
     script_order = [s.id for s in cat.scripts]
@@ -332,23 +341,23 @@ def scripts_with_concepts(network: LexicalNetwork | None = None) -> tuple[str, .
 
 
 def inherited_root(form: ConceptForm, view: ConceptView) -> LexicalNode | None:
-    """Follow a form's descent edges back to its root.
+    """Follow a form's descent edges back to a root.
 
-    Returns None when the chain passes through a borrowing, comparison or other
-    relation that does not mean shared descent, or ends without reaching a root.
+    Every descent edge into a form is tried, in the network's order. Returns None when
+    no chain of descent edges ends at a root: borrowing, comparison and other relations
+    do not mean shared descent.
     """
     by_id = {f.node.id: f for f in view.forms}
     roots = {r.id: r for r in view.roots}
-    seen: set[str] = set()
-    current = form
-    while current.relation in INHERITED_RELATIONS and current.via and current.node.id not in seen:
-        seen.add(current.node.id)
-        if current.via in roots:
-            return roots[current.via]
-        previous = by_id.get(current.via)
-        if previous is None:
-            return None
-        current = previous
+    seen: set[str] = {form.node.id}
+    pending = list(form.descends_from)
+    while pending:
+        parent = pending.pop(0)
+        if parent in roots:
+            return roots[parent]
+        if parent in by_id and parent not in seen:
+            seen.add(parent)
+            pending.extend(by_id[parent].descends_from)
     return None
 
 
