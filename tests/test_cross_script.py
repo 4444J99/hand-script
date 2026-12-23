@@ -270,7 +270,7 @@ def test_script_roots_sheet_lists_only_roots_reached_by_descent() -> None:
         view = concept_view(cluster.id, network=net)
         for f in view.forms:
             root = inherited_root(f, view)
-            if f.relation in {"comparison", "borrowing", "anchor"}:
+            if not f.descends_from:
                 assert root is None
             inherited += root is not None
     assert inherited > 0
@@ -279,7 +279,7 @@ def test_script_roots_sheet_lists_only_roots_reached_by_descent() -> None:
     assert "<strong>Root:</strong>" in render_script_roots_sheet("greek", network=net)
 
 
-def test_a_root_is_found_through_any_descent_edge_into_a_form() -> None:
+def test_a_root_is_found_when_another_relation_reaches_the_form_first() -> None:
     net = load_lexical_network()
     for cluster in net.clusters:
         view = concept_view(cluster.id, network=net)
@@ -287,16 +287,19 @@ def test_a_root_is_found_through_any_descent_edge_into_a_form() -> None:
         if form is not None:
             break
     assert form is not None
-    root = inherited_root(form, view)
-    # The same form, shown under another relation and with a dead-end parent listed first.
-    mixed = dataclasses.replace(
-        form,
-        relation="comparison",
-        via="elsewhere",
-        descends_from=("elsewhere", *form.descends_from),
-    )
-    assert inherited_root(mixed, view) == root
-    assert inherited_root(dataclasses.replace(form, descends_from=()), view) is None
+    other = next(f for f in view.forms if f.node.id not in {form.node.id, form.via})
+    first = next(e for e in net.get_cluster_edges(cluster.id) if e.target == form.node.id)
+    comparison = dataclasses.replace(first, source=other.node.id, relation="comparison")
+    mixed = dataclasses.replace(net, edges=(comparison, *net.edges))
+    again = concept_view(cluster.id, network=mixed)
+    shown = next(f for f in again.forms if f.node.id == form.node.id)
+    assert shown.relation == "comparison"
+    assert inherited_root(shown, again) == inherited_root(form, view)
+
+
+def test_the_opening_passage_may_wrap_inside_its_card() -> None:
+    page = render_script_roots_sheet("hangul")
+    assert 'style="flex: 1 1 auto; min-width: 0"' in page
 
 
 def test_concept_sheet_takes_a_concept_or_a_script(capsys, tmp_path: Path) -> None:

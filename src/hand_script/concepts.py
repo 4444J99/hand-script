@@ -432,7 +432,9 @@ def render_script_roots_sheet(
             f"<div><strong>{html.escape(p.work)}</strong> ({html.escape(p.language)})</div>"
             f'<span class="badge">{html.escape(p.ref)}</span>'
             "</div>"
-            f'<div class="form-row"><span class="form-specimen" dir="{text_dir}">'
+            # A passage is a sentence: let it wrap, unlike the one-word specimens.
+            '<div class="form-row"><span class="form-specimen" '
+            f'style="flex: 1 1 auto; min-width: 0" dir="{text_dir}">'
             f"<bdi>{html.escape(p.text)}</bdi></span></div>"
             f'<div class="form-meta">{html.escape(p.transliteration)}</div>'
             f'<div class="form-meta">{html.escape(p.gloss)}</div>'
