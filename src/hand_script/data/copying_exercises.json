@@ -56,7 +56,16 @@
     },
     {
       "language": "tamil",
-      "reason": "The Wikisource transcription of Puranaanuru 192 names no edition, and the Caminataiyar edition of 1894 could not be read as text, so no citable source for a passage was found."
+      "passage": {
+        "ref": "PURANANURU.CAMINATAIYAR.192.1",
+        "work": "Puṟanāṉūṟu 192, line 1 (Kaṇiyaṉ Pūṅkuṉṟaṉ)",
+        "script": "tamil",
+        "text": "யாது மூரே யாவருங் கேளிர்",
+        "edition": "U. Vē. Cāminātaiyar (ed.), Eṭṭuttokaiyuḷ oṉṟākiya Puṟanāṉūṟu mūlamum uraiyum (Madras, 1894), p. 185, read from the page image; word breaks and sandhi spelling kept as printed (yātum ūrē yāvarum kēḷir)",
+        "url": "https://archive.org/details/dli.jZY9lup2kZl6TuXGlZQdjZh2l0Iy",
+        "public_domain": "public-domain",
+        "public_domain_note": "Classical Sangam text; the edition was printed in Madras in 1894 (title page)."
+      }
     },
     {
       "language": "classical-malay",
