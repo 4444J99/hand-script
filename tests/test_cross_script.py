@@ -295,6 +295,10 @@ def test_a_root_is_found_when_another_relation_reaches_the_form_first() -> None:
     shown = next(f for f in again.forms if f.node.id == form.node.id)
     assert shown.relation == "comparison"
     assert inherited_root(shown, again) == inherited_root(form, view)
+    # A dead-end first parent must not hide the second; no root without a descent edge.
+    dead_end = dataclasses.replace(form, descends_from=("elsewhere", *form.descends_from))
+    assert inherited_root(dead_end, view) == inherited_root(form, view)
+    assert inherited_root(dataclasses.replace(form, descends_from=()), view) is None
 
 
 def test_the_opening_passage_may_wrap_inside_its_card() -> None:
