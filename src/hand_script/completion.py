@@ -125,6 +125,12 @@ def _concepts() -> list[str]:
     return [c.id for c in load_lexical_network().clusters]
 
 
+def _concept_scripts() -> list[str]:
+    from hand_script.concepts import scripts_with_concepts
+
+    return list(scripts_with_concepts())
+
+
 def _founding_languages() -> list[str]:
     from hand_script.founding import load_founding_texts
 
@@ -149,6 +155,7 @@ SOURCES: dict[str, Callable[[], list[str]]] = {
     "hands": _hands,
     "script-families": _script_families,
     "concepts": _concepts,
+    "concept-scripts": _concept_scripts,
     "founding-languages": _founding_languages,
 }
 
@@ -184,6 +191,7 @@ REGISTRY_ARGUMENTS: dict[tuple[tuple[str, ...], str], tuple[str, tuple[str, ...]
     (("today",), "stage"): ("stages", ("all",)),
     (("concept",), "concept"): ("concepts", ()),
     (("concept-sheet",), "concept"): ("concepts", ()),
+    (("concept-sheet",), "script"): ("concept-scripts", ()),
     (("founding-texts",), "language"): ("founding-languages", ()),
     (("founding",), "language"): ("founding-languages", ()),
     (("resources",), "script"): ("catalog-scripts", ()),

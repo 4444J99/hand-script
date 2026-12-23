@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import dataclasses
 import itertools
 import json
 import re
@@ -13,7 +14,13 @@ from pathlib import Path
 import pytest
 
 from hand_script.cli import main
-from hand_script.concepts import concept_view, render_concept_sheet
+from hand_script.concepts import (
+    concept_view,
+    inherited_root,
+    render_concept_sheet,
+    render_script_roots_sheet,
+    scripts_with_concepts,
+)
 from hand_script.curriculum import load_language_map
 from hand_script.etymology import load_lexical_network
 from hand_script.founding import (
@@ -240,6 +247,73 @@ def test_do_not_confuse_sheet() -> None:
         render_do_not_confuse_sheet(["greek"])
     with pytest.raises(KeyError):
         render_do_not_confuse_sheet(["greek", "klingon"])
+
+
+# --- One script's roots and words ------------------------------------------------
+
+
+def test_script_roots_sheet_has_every_form_and_the_opening_passage() -> None:
+    net = load_lexical_network()
+    for script_id in scripts_with_concepts(net):
+        page = render_script_roots_sheet(script_id, network=net)
+        for cluster in net.clusters:
+            for f in concept_view(cluster.id, network=net).forms_in_script(script_id):
+                assert f"<bdi>{f.node.form}</bdi>" in page
+        for passage in net.passages:
+            assert (passage.ref in page) == (passage.script == script_id)
+
+
+def test_script_roots_sheet_lists_only_roots_reached_by_descent() -> None:
+    net = load_lexical_network()
+    inherited = 0
+    for cluster in net.clusters:
+        view = concept_view(cluster.id, network=net)
+        for f in view.forms:
+            root = inherited_root(f, view)
+            if not f.descends_from:
+                assert root is None
+            inherited += root is not None
+    assert inherited > 0
+    # Korean forms are tied to these groups by comparison only, so no root is claimed.
+    assert "<strong>Root:</strong>" not in render_script_roots_sheet("hangul", network=net)
+    assert "<strong>Root:</strong>" in render_script_roots_sheet("greek", network=net)
+
+
+def test_a_root_is_found_when_another_relation_reaches_the_form_first() -> None:
+    net = load_lexical_network()
+    for cluster in net.clusters:
+        view = concept_view(cluster.id, network=net)
+        form = next((f for f in view.forms if inherited_root(f, view) is not None), None)
+        if form is not None:
+            break
+    assert form is not None
+    other = next(f for f in view.forms if f.node.id not in {form.node.id, form.via})
+    first = next(e for e in net.get_cluster_edges(cluster.id) if e.target == form.node.id)
+    comparison = dataclasses.replace(first, source=other.node.id, relation="comparison")
+    mixed = dataclasses.replace(net, edges=(comparison, *net.edges))
+    again = concept_view(cluster.id, network=mixed)
+    shown = next(f for f in again.forms if f.node.id == form.node.id)
+    assert shown.relation == "comparison"
+    assert inherited_root(shown, again) == inherited_root(form, view)
+    # A dead-end first parent must not hide the second; no root without a descent edge.
+    dead_end = dataclasses.replace(form, descends_from=("elsewhere", *form.descends_from))
+    assert inherited_root(dead_end, view) == inherited_root(form, view)
+    assert inherited_root(dataclasses.replace(form, descends_from=()), view) is None
+
+
+def test_the_opening_passage_may_wrap_inside_its_card() -> None:
+    page = render_script_roots_sheet("hangul")
+    assert 'style="flex: 1 1 auto; min-width: 0"' in page
+
+
+def test_concept_sheet_takes_a_concept_or_a_script(capsys, tmp_path: Path) -> None:
+    sheet = tmp_path / "greek.html"
+    assert main(["concept-sheet", "--script", "greek", "-o", str(sheet)]) == 0
+    assert "ὕδωρ" in sheet.read_text(encoding="utf-8")
+    assert main(["concept-sheet"]) == 2
+    assert main(["concept-sheet", "water", "--script", "greek"]) == 2
+    assert main(["concept-sheet", "--script", "georgian"]) == 2
+    assert "scripts with them" in capsys.readouterr().err
 
 
 # --- CLI ------------------------------------------------------------------------

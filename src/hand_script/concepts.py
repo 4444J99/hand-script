@@ -13,7 +13,7 @@ from hand_script.etymology import (
     load_lexical_network,
 )
 from hand_script.practice import _SHEET_CSS, render_ruling_svg
-from hand_script.scripts import ScriptCatalog, load_script_catalog
+from hand_script.scripts import ScriptCatalog, ScriptSpec, load_script_catalog
 
 
 @dataclass(frozen=True)
@@ -29,6 +29,8 @@ class ConceptForm:
     relation: str
     via: str | None
     evidence: str
+    # Every node a descent edge leads here from, whichever edge `relation` names.
+    descends_from: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -97,12 +99,19 @@ def concept_view(
         if node.kind == "root":
             continue
         edge = incoming.get(nid)
+        parents = tuple(
+            e.source for e in edges if e.target == nid and e.relation in INHERITED_RELATIONS
+        )
         if edge is None:
             forms.append(ConceptForm(node=node, relation="anchor", via=None, evidence=""))
         else:
             forms.append(
                 ConceptForm(
-                    node=node, relation=edge.relation, via=edge.source, evidence=edge.evidence
+                    node=node,
+                    relation=edge.relation,
+                    via=edge.source,
+                    evidence=edge.evidence,
+                    descends_from=parents,
                 )
             )
     script_order = [s.id for s in cat.scripts]
@@ -142,6 +151,33 @@ _CONCEPT_CSS = """\
 """
 
 
+def _form_rows(
+    spec: ScriptSpec,
+    forms: tuple[ConceptForm, ...],
+    nodes: dict[str, LexicalNode],
+) -> list[str]:
+    """Each form with its relation badge and evidence, over a trace row in the script's ruling."""
+    text_dir = "rtl" if spec.direction == "rtl" else "ltr"
+    rows: list[str] = []
+    for f in forms:
+        via = f" from <bdi>{html.escape(nodes[f.via].form)}</bdi>" if f.via else ""
+        evidence = f" — {html.escape(f.evidence)}" if f.evidence else ""
+        trace = f.node.form if spec.ruling == "square-grid" else f"{f.node.form}   " * 3
+        rows.append(
+            '<div class="form-row">'
+            f'<span class="form-specimen" dir="{text_dir}">'
+            f"<bdi>{html.escape(f.node.form)}</bdi></span>"
+            f'<span class="form-meta"><strong>{html.escape(f.node.transliteration)}</strong>'
+            f" · {html.escape(f.node.language)} · {html.escape(f.node.gloss)} "
+            f'<span class="badge">{html.escape(f.relation)}</span>{via}{evidence}</span>'
+            "</div>"
+            '<div class="ruling-wrap">'
+            + render_ruling_svg(spec.ruling, trace_text=trace.strip(), boxes_per_row=10)
+            + "</div>"
+        )
+    return rows
+
+
 def render_concept_sheet(
     cluster_id: str,
     *,
@@ -164,24 +200,7 @@ def render_concept_sheet(
     cards: list[str] = []
     for sid in view.scripts:
         spec = cat.get_script(sid)
-        text_dir = "rtl" if spec.direction == "rtl" else "ltr"
-        rows: list[str] = []
-        for f in view.forms_in_script(sid):
-            via = f" from <bdi>{html.escape(nodes[f.via].form)}</bdi>" if f.via else ""
-            evidence = f" — {html.escape(f.evidence)}" if f.evidence else ""
-            trace = f.node.form if spec.ruling == "square-grid" else f"{f.node.form}   " * 3
-            rows.append(
-                '<div class="form-row">'
-                f'<span class="form-specimen" dir="{text_dir}">'
-                f"<bdi>{html.escape(f.node.form)}</bdi></span>"
-                f'<span class="form-meta"><strong>{html.escape(f.node.transliteration)}</strong>'
-                f" · {html.escape(f.node.language)} · {html.escape(f.node.gloss)} "
-                f'<span class="badge">{html.escape(f.relation)}</span>{via}{evidence}</span>'
-                "</div>"
-                '<div class="ruling-wrap">'
-                + render_ruling_svg(spec.ruling, trace_text=trace.strip(), boxes_per_row=10)
-                + "</div>"
-            )
+        rows = _form_rows(spec, view.forms_in_script(sid), nodes)
         cards.append(
             '<section class="glyph-card">'
             '<div class="glyph-header">'
@@ -304,6 +323,149 @@ def render_concepts_index(
         '  <table class="concepts">\n'
         "<thead><tr><th>Concept</th><th>Scripts spanned</th><th>Relations</th></tr></thead>\n"
         f"<tbody>{''.join(rows)}</tbody></table>\n"
+        "</main>\n"
+        "</body>\n"
+        "</html>\n"
+    )
+
+
+# Relations that mean a form descends from the node the edge starts at.
+INHERITED_RELATIONS = frozenset({"cognate", "word_formation"})
+
+
+def scripts_with_concepts(network: LexicalNetwork | None = None) -> tuple[str, ...]:
+    """Return the ids of the scripts at least one concept form is written in, sorted."""
+    net = network or load_lexical_network()
+    clustered = {n for e in net.edges for n in (e.source, e.target)}
+    return tuple(sorted({n.script for n in net.nodes if n.kind != "root" and n.id in clustered}))
+
+
+def inherited_root(form: ConceptForm, view: ConceptView) -> LexicalNode | None:
+    """Follow a form's descent edges back to a root.
+
+    Every descent edge into a form is tried, in the network's order. Returns None when
+    no chain of descent edges ends at a root: borrowing, comparison and other relations
+    do not mean shared descent.
+    """
+    by_id = {f.node.id: f for f in view.forms}
+    roots = {r.id: r for r in view.roots}
+    seen: set[str] = {form.node.id}
+    pending = list(form.descends_from)
+    while pending:
+        parent = pending.pop(0)
+        if parent in roots:
+            return roots[parent]
+        if parent in by_id and parent not in seen:
+            seen.add(parent)
+            pending.extend(by_id[parent].descends_from)
+    return None
+
+
+def render_script_roots_sheet(
+    script_id: str,
+    *,
+    network: LexicalNetwork | None = None,
+    catalog: ScriptCatalog | None = None,
+) -> str:
+    """Render one script's concept words under their roots, after its opening passages.
+
+    The inverse of `render_concept_sheet`: one script, every concept written in it.
+    Only the network's own passages, nodes and edges are used.
+
+    Raises:
+        KeyError: If no concept is written in the script.
+    """
+    cat = catalog or load_script_catalog()
+    net = network or load_lexical_network(script_catalog=cat)
+    known = scripts_with_concepts(net)
+    if script_id not in known:
+        raise KeyError(
+            f"no concept words are written in '{script_id}' (scripts with them: {', '.join(known)})"
+        )
+    spec = cat.get_script(script_id)
+    text_dir = "rtl" if spec.direction == "rtl" else "ltr"
+    nodes = net.nodes_by_id()
+
+    cards: list[str] = []
+    concept_of: dict[str, str] = {}
+    total = 0
+    for cluster in net.clusters:
+        view = concept_view(cluster.id, network=net, catalog=cat)
+        forms = view.forms_in_script(script_id)
+        if not forms:
+            continue
+        total += len(forms)
+        roots: dict[str, LexicalNode] = {}
+        for f in forms:
+            concept_of[f.node.id] = cluster.title
+            root = inherited_root(f, view)
+            if root is not None:
+                roots[root.id] = root
+        root_lines = "".join(
+            f'<div class="root-line"><strong>Root:</strong> {html.escape(r.form)} '
+            f"({html.escape(r.language)}) — {html.escape(r.gloss)}</div>"
+            for r in roots.values()
+        )
+        cards.append(
+            '<section class="glyph-card">'
+            '<div class="glyph-header">'
+            f"<div><strong>{html.escape(cluster.title)}</strong></div>"
+            f'<span class="badge">{html.escape(cluster.id)}</span>'
+            "</div>"
+            f"{root_lines}{''.join(_form_rows(spec, forms, nodes))}"
+            "</section>"
+        )
+
+    passages: list[str] = []
+    for p in net.passages:
+        if p.script != script_id:
+            continue
+        focus = "; ".join(
+            f"<bdi>{html.escape(nodes[n].form)}</bdi> ({html.escape(concept_of[n])})"
+            for n in p.focus_nodes
+            if n in concept_of
+        )
+        focus_line = f'<div class="root-line">Words to find below: {focus}</div>' if focus else ""
+        passages.append(
+            '<section class="glyph-card">'
+            '<div class="glyph-header">'
+            f"<div><strong>{html.escape(p.work)}</strong> ({html.escape(p.language)})</div>"
+            f'<span class="badge">{html.escape(p.ref)}</span>'
+            "</div>"
+            # A passage is a sentence: let it wrap, unlike the one-word specimens.
+            '<div class="form-row"><span class="form-specimen" '
+            f'style="flex: 1 1 auto; min-width: 0" dir="{text_dir}">'
+            f"<bdi>{html.escape(p.text)}</bdi></span></div>"
+            f'<div class="form-meta">{html.escape(p.transliteration)}</div>'
+            f'<div class="form-meta">{html.escape(p.gloss)}</div>'
+            f"{focus_line}"
+            "</section>"
+        )
+
+    title = f"{spec.name}: roots and words"
+    return (
+        "<!DOCTYPE html>\n"
+        '<html lang="en">\n'
+        "<head>\n"
+        '  <meta charset="utf-8">\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f"  <title>Hand-Script Roots Sheet — {html.escape(spec.name)}</title>\n"
+        f"  <style>{_SHEET_CSS}{_CONCEPT_CSS}</style>\n"
+        "</head>\n"
+        "<body>\n"
+        "<main>\n"
+        '  <header class="sheet-header">\n'
+        f"    <h1>{html.escape(title)}</h1>\n"
+        '    <div class="meta-strip">\n'
+        f"      <span><strong>Concepts:</strong> {len(cards)}</span>\n"
+        f"      <span><strong>Forms:</strong> {total}</span>\n"
+        "    </div>\n"
+        "  </header>\n"
+        '  <div class="caveat-box">A root is listed only where a word on this sheet descends '
+        "from it. <em>Borrowing</em> means taken from another language, and "
+        "<em>comparison</em> means the same meaning with no shared origin.</div>\n"
+        f"  {''.join(passages)}\n"
+        f"  {''.join(cards)}\n"
         "</main>\n"
         "</body>\n"
         "</html>\n"
