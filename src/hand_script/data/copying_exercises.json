@@ -73,7 +73,16 @@
     },
     {
       "language": "swahili",
-      "reason": "The only edition in the registry, Knappert's Het epos van Heraklios (1958), is not in the public domain, and no public-domain edition of the Utendi wa Tambuka text was found."
+      "passage": {
+        "ref": "SHUFAKA.BUETTNER.1",
+        "work": "Utenzi wa Shufaka, stanza 1",
+        "script": "latin",
+        "text": "Akhi patia hiburi na lahu ya mistari na kalamu ya sifuri ipendezao kwolea.",
+        "edition": "C. G. Büttner (ed. and trans.), Anthologie aus der Suaheli-Litteratur (Berlin: Emil Felber, 1894), p. 1 of the poems, read from the page image (leaf n18 of the scan); the four printed lines are run together, spelling and punctuation as printed",
+        "url": "https://archive.org/details/bub_gb_ObtFAQAAIAAJ",
+        "public_domain": "public-domain",
+        "public_domain_note": "Traditional Swahili verse narrative; the edition was published in Berlin in 1894 (title page)."
+      }
     },
     {
       "language": "turkish",
