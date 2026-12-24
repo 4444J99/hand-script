@@ -81,7 +81,16 @@
     },
     {
       "language": "classical-nahuatl",
-      "reason": "The registry's edition (Anderson and Dibble, Florentine Codex, 1950-1982) is in copyright, and no public-domain transcription of the Nahuatl text was found."
+      "passage": {
+        "ref": "RIGVEDA.BRINTON.1.1",
+        "work": "Hymn of Huitzilopochtli (Vitzilopochtli icuic), verse 1, first clause, from Sahagún's Nahuatl collection",
+        "script": "latin",
+        "text": "Vitzilopuchi, yaquetlaya, yyaconay, ynohuihuihuia:",
+        "edition": "Daniel G. Brinton (ed.), Rig Veda Americanus (Library of Aboriginal American Literature VIII; Philadelphia, 1890), p. 15, read from the page image (leaf n26 of the scan); the text follows Sahagún's Madrid manuscript as the editor states, spelling and punctuation as printed",
+        "url": "https://archive.org/details/rigvedaamericanu00brin",
+        "public_domain": "public-domain",
+        "public_domain_note": "Sixteenth-century text; the edition was published in Philadelphia in 1890 (title page)."
+      }
     },
     {
       "language": "geez",
