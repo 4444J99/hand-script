@@ -1053,13 +1053,13 @@
         "unicode_scripts": [
           "ETHIOPIC"
         ],
-        "text": "ቀዳሚ ገብረ እግዚአብሔር ሰማየ ወምድረ",
-        "transliteration": "qädami gäbrä ʾƎgziʾabəḥer sämayä wä-mədrä",
+        "text": "በቀዳሚ ገብረ እግዚአብሔር ሰማየ ወምድረ",
+        "transliteration": "bäqädami gäbrä ʾƎgziʾabəḥer sämayä wä-mədrä",
         "translation": "In the beginning God made heaven and earth.",
         "word_gloss": [
           {
-            "form": "ቀዳሚ",
-            "transliteration": "qädami",
+            "form": "በቀዳሚ",
+            "transliteration": "bäqädami",
             "gloss": "in the beginning, first"
           },
           {
@@ -1084,8 +1084,8 @@
           }
         ]
       },
-      "verification": "needs-verification",
-      "verification_note": "Word division marks (፡) are omitted and the text is recalled rather than collated; check against Dillmann's edition before treating as exact. Witness still to consult: Dillmann's Octateuchus Aethiopicus, collated word for word; not consulted in this audit."
+      "verification": "certain",
+      "verification_note": "Collated word for word with the page image of Dillmann's edition, p. 3 (https://archive.org/details/bub_gb_v6fcT57q7qgC, leaf n9). The printed word separators (፡) and full stop are omitted here."
     }
   ]
 }

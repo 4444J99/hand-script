@@ -85,7 +85,16 @@
     },
     {
       "language": "geez",
-      "reason": "Dillmann's Octateuchus Aethiopicus (1853) is public domain, but no transcription of its Genesis text could be read as text, so no passage is recorded."
+      "passage": {
+        "ref": "GENESIS.DILLMANN.1.1",
+        "work": "Genesis 1:1 (Ge'ez)",
+        "script": "ethiopic",
+        "text": "በቀዳሚ፡ ገብረ፡ እግዚአብሔር፡ ሰማየ፡ ወምድረ።",
+        "edition": "August Dillmann (ed.), Veteris Testamenti Aethiopici tomus primus, sive Octateuchus Aethiopicus (Leipzig: F. C. G. Vogel, 1853), p. 3, read from the page image (leaf n9 of the scan); word separators and full stop kept, a space added after each separator so the line can wrap",
+        "url": "https://archive.org/details/bub_gb_v6fcT57q7qgC",
+        "public_domain": "public-domain",
+        "public_domain_note": "Late-antique translation; the edition was published in Leipzig in 1853 (title page)."
+      }
     }
   ]
 }
