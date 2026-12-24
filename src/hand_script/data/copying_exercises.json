@@ -69,7 +69,16 @@
     },
     {
       "language": "classical-malay",
-      "reason": "No public-domain Jawi transcription of the Shellabear edition of Sejarah Melayu (1896) was found as text, so no passage is recorded."
+      "passage": {
+        "ref": "PASAI.MEAD.1",
+        "work": "Hikayat Raja-Raja Pasai, opening clause",
+        "script": "latin",
+        "text": "Al-kesah pĕri mĕngatakan chĕritĕra raja yang pĕrtama masok igama islam ini Pasai;",
+        "edition": "J. P. Mead (ed.), \"A Romanized Version of the Hikayat Raja-Raja Pasai\", Journal of the Straits Branch of the Royal Asiatic Society 66 (1914), p. 1 (unnumbered), read from the page image (leaf n0 of the scan); the printed line break is run together, spelling and punctuation as printed",
+        "url": "https://archive.org/details/biostor-283431",
+        "public_domain": "public-domain",
+        "public_domain_note": "Classical Malay chronicle; this romanised printing is dated 1914 at the foot of its first page."
+      }
     },
     {
       "language": "swahili",
