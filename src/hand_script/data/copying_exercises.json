@@ -95,7 +95,16 @@
     },
     {
       "language": "turkish",
-      "reason": "The registry's edition (Golpinarli, 1943) is not recorded as public domain, and no public-domain edition of a Yunus Emre poem was found as text."
+      "passage": {
+        "ref": "EMRAH.KOPRULU.1",
+        "work": "Erzurumlu Emrah, koşma \"Gönül gurbet ele çıkma\", first quatrain",
+        "script": "latin",
+        "text": "Gönül gurbet ele çıkma Ya gelinir ya gelinmez Her dilbere meyil verme Ya sevilir ya sevilmez",
+        "edition": "Köprülüzade Mehmet Fuat, XIX uncu asır sazşairlerinden Erzurumlu Emrah (Istanbul: Evkaf Matbaası, 1929), p. 19, read from the page image (leaf n25 of the scan); the four printed lines are run together, spelling as printed",
+        "url": "https://archive.org/details/erzurumluemrahxi00kopr",
+        "public_domain": "public-domain",
+        "public_domain_note": "Nineteenth-century poem; the book was published in Istanbul in 1929 (title page), so it is public domain in the United States. The editor's own prose may still be protected elsewhere (Köprülü died in 1966); only the poet's lines are copied."
+      }
     },
     {
       "language": "classical-nahuatl",

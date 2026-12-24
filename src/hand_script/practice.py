@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+import textwrap
 
 from hand_script import paper
 from hand_script.copying import copying_passages
@@ -390,6 +391,11 @@ def render_glyph_sheet(
     )
 
 
+# A ruled line is 680 units wide and its trace is drawn unwrapped at 21-22 units, so a
+# longer passage takes further lines, broken between words.
+_TRACE_LINE_CHARS = 48
+
+
 def _render_passage_card(
     passage: PracticePassage,
     spec: ScriptSpec,
@@ -428,10 +434,16 @@ def _render_passage_card(
         )
 
     # A square grid holds one character per box: a longer passage takes further grid lines.
-    lines = [passage.text]
     if spec.ruling == "square-grid":
         chars = _grid_chars(passage.text)
         lines = ["".join(chars[i : i + 12]) for i in range(0, len(chars), 12)]
+    else:
+        lines = textwrap.wrap(
+            passage.text,
+            width=_TRACE_LINE_CHARS,
+            break_long_words=False,
+            break_on_hyphens=False,
+        )
 
     rows_html: list[str] = []
     for row_idx in range(practice_rows):
