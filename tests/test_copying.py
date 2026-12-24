@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import html
 import json
 import re
 from importlib import resources
@@ -104,3 +105,16 @@ def test_square_grid_passage_gets_a_box_for_every_character() -> None:
     text = next(p.text for p in copying_passages() if p.ref == "KOJIKI.YUHODO.1")
     traced = re.findall(r'fill="#cac6be">([^<]*)</text>', page)
     assert "".join(traced) == text
+
+
+def test_a_long_passage_is_traced_over_several_lines_broken_between_words() -> None:
+    page = render_practice_sheet()
+    traced = re.findall(r'fill="#c8c4bc">([^<]*)</text>', page)
+    for p in copying_passages():
+        if p.script != "latin":
+            continue
+        assert p.text not in traced or len(p.text) <= 48
+        rows = [t for t in traced if html.unescape(t) in p.text]
+        assert " ".join(html.unescape(t) for t in rows).startswith(p.text.split(" ")[0])
+        assert all(len(html.unescape(t)) <= 48 for t in rows)
+        assert set(p.text.split()) <= set(" ".join(map(html.unescape, rows)).split())
