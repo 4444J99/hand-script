@@ -132,6 +132,11 @@ class SheetTests(unittest.TestCase):
         self.assertIn("به نام خداوند جان و خرد", [c["text"] for c in d["copy_lines"]])
         self.assertIn("پ", sheets.letter_sheet(d))
         self.assertIn("بشنو", sheets.copy_sheet(d))
+        by_lower = {letter["lower"]: letter for letter in d["letters"]}
+        for ch, pos in (("پ", "below"), ("چ", "below"), ("ژ", "above")):
+            sound = by_lower[ch]["sound"]
+            self.assertNotIn("+ 3 dots", sound)
+            self.assertIn(f"three dots {pos} replacing the single dot", sound)
 
     def test_cyrillic_russian_letters_and_church_slavonic_supplement(self):
         d = scripts.load("cyrillic")
