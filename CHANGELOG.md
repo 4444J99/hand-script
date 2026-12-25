@@ -210,6 +210,7 @@ pull request that brought it in.
   skipped or loosened (#116).
 
 ### Fixed
+- Persian letter sheet and answer key (`persian.json`) now state that three dots replace the single dot for پ and چ (below) and ژ (above), instead of `+ 3 dots` (#296).
 - The Turkish passage's edition note cites leaf n24 of the scan, the position that shows printed page 19 (it gave n25, which shows page 20); the text and page number were already right (#295).
 - Bad input now ends every subcommand with exit 2 and a one-line `error:` message on stderr instead of a traceback or a message on stdout: an unknown script, track, cluster, stage, language, family, relation or `log add` script (the message lists the valid ones), a missing input file or folder named with `--repo-root`, `--sheets-dir`, `--sources-json` or as an argument (a missing practice log named with `--file` or `--log` stays an empty log for the reading commands; `log check` and `log undo` report it themselves, `log undo` with exit 1), an output path that cannot be created (`site` checks it before the long build), and an out-of-range integer (`--rows`, `--boxes`, `--days`, `--cap`, `--focus`, `--sets`, `--tier`, `--minutes`, `--characters`, `--lines`), which used to be accepted and could run for minutes or exhaust memory (#272).
 
