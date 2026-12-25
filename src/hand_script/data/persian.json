@@ -48,7 +48,7 @@
       "upper": "",
       "lower": "پ",
       "name": "pe",
-      "sound": "p (Persian addition: ب + 3 dots)",
+      "sound": "p (Persian addition: three dots below replacing the single dot of ب)",
       "translit": "p",
       "formation": "The bowl of ب with three dots below: a Persian addition to the Arabic letters.",
       "stroke_paths": [
@@ -113,7 +113,7 @@
       "upper": "",
       "lower": "چ",
       "name": "che",
-      "sound": "ch (Persian addition: ج + 3 dots)",
+      "sound": "ch (Persian addition: three dots below replacing the single dot of ج)",
       "translit": "ch",
       "formation": "The shape of ج with three dots in the bowl: a Persian addition to the Arabic letters.",
       "stroke_paths": [
@@ -217,7 +217,7 @@
       "upper": "",
       "lower": "ژ",
       "name": "zhe",
-      "sound": "zh (measure; Persian addition: ز + 3 dots)",
+      "sound": "zh (measure; Persian addition: three dots above replacing the single dot of ز)",
       "translit": "zh",
       "formation": "The stroke of ر with three dots above: a Persian addition to the Arabic letters.",
       "stroke_paths": [
