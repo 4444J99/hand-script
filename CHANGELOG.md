@@ -9,6 +9,8 @@ pull request that brought it in.
 
 ### Added
 
+- Terminal comparisons include each script’s digital exemplar, print reference and practice guidance. (#297)
+
 - `hand-script concept-sheet --script ID` renders one script's roots and words: its opening passages from `lexical_network.json`, then every concept word written in the script, listed under a root only where the network's edges record descent. No new data. (#286)
 - `scripts.json` adds two supplemental sequencing tracks (`additional-scripts-a` and `additional-scripts-b`) so every complete non-baseline script appears in active 12-week plan weeks without interference collisions, and `tests/test_manifest_and_registries.py` fails on missing, duplicate or orphan `study_resources.json` rows, complete scripts absent from active plan weeks, or plan weeks exceeding interference rules (#281, #283).
 - `tests/test_doc_links.py` and `tools/doc_links.py`: check every relative link in README.md, CONTRIBUTING.md, SECURITY.md, AGENTS.md, CHANGELOG.md and docs/*.md and fail on a link whose target file is missing or whose #anchor names no heading of the target page; external links are skipped and nothing touches the network, and the fixtures prove each failure kind is detected; pages are read with markdown-it-py and footnotes with mdit-py-plugins, both added to the `dev` extra and pinned (#280).
