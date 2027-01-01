@@ -112,9 +112,12 @@ def test_compare_sources_follow_selection() -> None:
     registry = load_study_resources()
     result = compare.format_text(compare.build_comparison(["cyrillic", "greek"]))
     section = result.split("Study sources\n")[1]
-    for script in ("cyrillic", "greek"):
+    cyrillic, greek = section.split("  Greek\n")
+    assert cyrillic.startswith("  Cyrillic (Russian inventory)\n")
+    for script, block in (("cyrillic", cyrillic), ("greek", greek)):
         sources = registry.for_script(script)
-        assert sources.digital.citation() in section
-        assert sources.paper.citation() in section
-    assert section.index("Cyrillic") < section.index("Greek")
+        assert block.splitlines()[-2:] == [
+            f"    Digital: {sources.digital.citation()} {sources.digital.use}",
+            f"    Print: {sources.paper.citation()} {sources.paper.use}",
+        ]
     assert registry.for_script("arabic").digital.citation() not in section
