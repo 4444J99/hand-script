@@ -275,6 +275,13 @@ def format_text(cmp: Comparison) -> str:
             lines.append(f"    {script} / {lang}: {form}: {gloss}")
         for src, rel, tgt in b.edges:
             lines.append(f"    {src} -{rel}-> {tgt}")
+    lines.extend(["", "Study sources"])
+    registry = load_study_resources()
+    for column in cmp.scripts:
+        sources = registry.for_script(column.id)
+        lines.append(f"  {column.name}")
+        lines.append(f"    Digital: {sources.digital.citation()} {sources.digital.use}")
+        lines.append(f"    Print: {sources.paper.citation()} {sources.paper.use}")
     return "\n".join(lines)
 
 

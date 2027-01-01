@@ -104,3 +104,20 @@ def test_cli_exit_codes(capsys: pytest.CaptureFixture[str]) -> None:
     assert "unknown script" in capsys.readouterr().err
     assert cli.main(["compare", "greek"]) == 2
     assert "at least two" in capsys.readouterr().err
+
+
+def test_compare_sources_follow_selection() -> None:
+    from hand_script.study_resources import load_study_resources
+
+    registry = load_study_resources()
+    result = compare.format_text(compare.build_comparison(["cyrillic", "greek"]))
+    section = result.split("Study sources\n")[1]
+    cyrillic, greek = section.split("  Greek\n")
+    assert cyrillic.startswith("  Cyrillic (Russian inventory)\n")
+    for script, block in (("cyrillic", cyrillic), ("greek", greek)):
+        sources = registry.for_script(script)
+        assert block.splitlines()[-2:] == [
+            f"    Digital: {sources.digital.citation()} {sources.digital.use}",
+            f"    Print: {sources.paper.citation()} {sources.paper.use}",
+        ]
+    assert registry.for_script("arabic").digital.citation() not in section
